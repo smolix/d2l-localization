@@ -1,5 +1,5 @@
 <!--en:7902ddfd-->
-# Lecturas adicionales
+# Lecturas complementarias
 
 <!--en:34c6c7c0-->
 Esta sección conecta los conceptos fundamentales del capítulo (estimación de la razón de densidades, formulaciones de divergencias, objetivos relativistas, penalizaciones del gradiente y postentrenamiento adversarial) con la literatura más amplia y con implementaciones de código abierto.

@@ -14,7 +14,7 @@ Si aplicamos la autoatención directamente a cada píxel, el número de pares de
 Dividimos un tensor de imágenes de forma $(B, C, H, W)$ en parches de $p \times p$ sin solapamiento y aplicamos a cada parche la misma proyección lineal $\mathbb{R}^{C p^2} \to \mathbb{R}^d$. Esto equivale a aplicar una **convolución 2D con un núcleo de tamaño $p \times p$, stride $p$ y $d$ canales de salida** y luego aplanar la cuadrícula espacial 2D de altura $H/p$ y anchura $W/p$ para obtener una secuencia de $m = (H/p)(W/p)$ vectores de token:
 
 <!--en:3ac60a92-->
-Dado un minilote (minibatch) de cuatro imágenes de $96 \times 96$, cada una con un solo canal, y un tamaño de parche $p = 16$, `PatchEmbedding` produce $(96 / 16)^2 = 36$ tokens de parche de dimensión $d = 512$ por imagen:
+Dado un minilote de cuatro imágenes de $96 \times 96$, cada una con un solo canal, y un tamaño de parche $p = 16$, `PatchEmbedding` produce $(96 / 16)^2 = 36$ tokens de parche de dimensión $d = 512$ por imagen:
 
 <!--en:14fec1c0-->
 ## Arquitectura del Vision Transformer
@@ -26,7 +26,7 @@ Dado un minilote (minibatch) de cuatro imágenes de $96 \times 96$, cada una con
 ### Bloque del codificador (`ViTBlock`)
 
 <!--en:a7eda102-->
-Siguiendo la propuesta de :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021`, definimos `ViTBlock` como subclase del bloque configurable `d2l.TransformerBlock` (véase la :numref:`sec_transformer-block`). El bloque usa `LayerNorm` para la normalización previa y un perceptrón multicapa (multilayer perceptron, MLP) de dos capas con activación `GELU`. El parámetro `mlp_num_hiddens` determina la anchura de la capa oculta. Por defecto, las proyecciones de atención no usan sesgo (`use_bias=False`), mientras que las dos capas lineales del MLP y la capa `LayerNorm` conservan sus sesgos:
+De acuerdo con :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021`, definimos `ViTBlock` como subclase del bloque configurable `d2l.TransformerBlock` (véase la :numref:`sec_transformer-block`). El bloque usa `LayerNorm` para la normalización previa y un perceptrón multicapa (MLP) de dos capas con activación `GELU`. El parámetro `mlp_num_hiddens` determina la anchura de la capa oculta. Por defecto, las proyecciones de atención no usan sesgo (`use_bias=False`), mientras que las dos capas lineales del MLP y la capa `LayerNorm` conservan sus sesgos:
 
 <!--en:147edaf3-->
 ### El token `<cls>`, los embeddings posicionales y `ViT`
@@ -104,7 +104,7 @@ Los **Vision Transformers (ViT)** convierten una imagen de forma $(C, H, W)$ en 
 2. **Lectura del token `<cls>` frente al global average pooling.** Sustituya la lectura del token `<cls>` en `ViT` por el global average pooling de los $m = 36$ tokens de parche. Para ello, use `self.head(X[:, 1:].mean(1))` o elimine `cls_token` por completo y promedie los 36 tokens. Entrene el modelo durante 10 épocas en Fashion-MNIST y compare su exactitud de validación con la que se obtiene al leer el token `<cls>`.
 
 <!--en:d14dd4ce-->
-3. **Invariancia exacta ante permutaciones sin embeddings posicionales.** Ponga a cero todos los elementos de `model.pos_embedding` y cambie `model` al modo de evaluación para desactivar el dropout. Demuestre algebraicamente y compruebe numéricamente, con un lote de validación y una tolerancia de $10^{-6}$, que aplicar `shuffle_patches(X, perm)` con cualquier permutación `perm` de $\{0, \dots, 35\}$ conserva exactamente los logits de salida `model(X)`.
+3. **Invariancia exacta ante permutaciones sin embeddings posicionales.** Ponga a cero todos los elementos de `model.pos_embedding` y cambie `model` al modo de evaluación para desactivar el dropout. Demuestre de forma algebraica y compruebe numéricamente, con un lote de validación y una tolerancia de $10^{-6}$, que aplicar `shuffle_patches(X, perm)` con cualquier permutación `perm` de $\{0, \dots, 35\}$ conserva exactamente los logits de salida `model(X)`.
    :exlabel:`ex_vision-transformer-position-information`
 
 <!--en:dd9df7c7-->
@@ -196,7 +196,7 @@ Transformers para visión (ViT)<br>**parches como tokens · etapa inicial convol
 [Bloque del codificador]{.kicker}
 
 <!--en:afff07f5-->
-Siguiendo el diseño de Dosovitskiy et al. (2021), `ViTBlock` configura `d2l.TransformerBlock` (§{sec_transformer-block}) con normalización previa mediante `LayerNorm`, autoatención multicabeza sin máscara y un MLP de dos capas con activación `GELU` exacta:
+Según el diseño de Dosovitskiy et al. (2021), `ViTBlock` configura `d2l.TransformerBlock` (§{sec_transformer-block}) con normalización previa mediante `LayerNorm`, autoatención multicabeza sin máscara y un MLP de dos capas con activación `GELU` exacta:
 
 <!--en:0ca42c37-->
 ¿Por qué usa ViT `LayerNorm` y `GELU` en lugar de `RMSNorm` y `SwiGLU`? Solo para reproducir fielmente el diseño del artículo de 2020 sobre ViT. Las redes troncales de visión modernas incorporan componentes de los LLM. AIMv2 usa `RMSNorm` y `SwiGLU` y DINOv3 usa `RoPE` en 2D.
@@ -250,7 +250,7 @@ En la práctica, el global average pooling de las $m$ salidas de los parches (`X
 - Las ResNet se entrenan de forma fiable con SGD y momentum. En cambio, los ViT dan resultados mucho peores con SGD porque las escalas de los gradientes de las proyecciones de atención ($\mathbf{W}_q, \mathbf{W}_k$) y de los MLP son muy distintas.
 
 <!--en:c6a60229-->
-- **Receta de entrenamiento del ViT:** AdamW ($\eta_{\max} = 3 \times 10^{-4}$), decaimiento selectivo de pesos ($\lambda = 0.05$ solo para pesos 2D y 4D) y calentamiento lineal de 1 época seguido de decaimiento cosenoidal.
+- **Receta de entrenamiento del ViT:** AdamW ($\eta_{\max} = 3 \times 10^{-4}$), decaimiento de pesos selectivo ($\lambda = 0.05$ solo para pesos 2D y 4D) y calentamiento lineal de 1 época seguido de decaimiento cosenoidal.
 
 <!--en:7086b512-->
 ::: {.slide title="Entrenamiento del ViT de 6.5 millones de parámetros en Fashion-MNIST"}

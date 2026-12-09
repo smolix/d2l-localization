@@ -65,7 +65,7 @@ Para cualquier matriz $\mathbf{A}$, denotamos por $\partial J / \partial \mathbf
    \frac{\partial J}{\partial \mathbf{X}} = \mathbf{G}\,\mathbf{W}^\top.
    $$
    :eqlabel:`eq_backprop-matmul`
-   Veamos cómo encajan las formas. El producto $\mathbf{X}^\top\mathbf{G}$ tiene forma $(d \times n)(n \times h) = d \times h$, la misma que $\mathbf{W}$. El producto $\mathbf{G}\mathbf{W}^\top$ tiene forma $(n \times h)(h \times d) = n \times d$, la misma que $\mathbf{X}$. Como en la multiplicación de escalares, para calcular $\partial J / \partial \mathbf{W}$ necesitamos la entrada $\mathbf{X}$ almacenada en caché. Al calcular $\partial J / \partial \mathbf{X}$, propagamos la señal de error hacia atrás a través de $\mathbf{W}^\top$.
+   Veamos cómo encajan las formas: el producto $\mathbf{X}^\top\mathbf{G}$ es de $(d \times n)(n \times h) = d \times h$, igual que $\mathbf{W}$, y $\mathbf{G}\mathbf{W}^\top$ es de $(n \times h)(h \times d) = n \times d$, igual que $\mathbf{X}$. Como en la multiplicación de escalares, para calcular $\partial J / \partial \mathbf{W}$ necesitamos la entrada $\mathbf{X}$ almacenada en caché, mientras que calcular $\partial J / \partial \mathbf{X}$ propaga la señal de error hacia atrás a través de $\mathbf{W}^\top$.
 
 <!--en:786b77d2-->
 2. **Suma de sesgo con broadcasting ($\mathbf{Z} = \mathbf{A} + \mathbf{b}$ con $\mathbf{b} \in \mathbb{R}^h$):** Sumamos $b_j$ al elemento de cada fila $i$ en la columna $j$. Así, el gradiente $\partial J / \partial \mathbf{A} = \mathbf{G}$ se propaga sin cambios. En cambio, para obtener $\partial J / \partial \mathbf{b} = \mathbf{G}^\top\mathbf{1}_n$, sumamos las filas de $\mathbf{G}$ correspondientes a los $n$ ejemplos.
@@ -84,7 +84,7 @@ Partimos de $\partial J / \partial \mathbf{O} = \frac{1}{n}(\hat{\mathbf{Y}} - \
 En general, en un MLP de $K$ capas ($\mathbf{Z}^{(k)} = \mathbf{H}^{(k-1)}\mathbf{W}^{(k)} + \mathbf{b}^{(k)}, \mathbf{H}^{(k)} = \phi(\mathbf{Z}^{(k)})$), cada capa oculta $k = K-1, \ldots, 1$ ejecuta exactamente los mismos dos pasos:
 
 <!--en:7bf4dd3f-->
-### Un ejemplo resuelto
+### Ejemplo resuelto
 
 <!--en:b248a355-->
 Sigamos a mano los cálculos de la :eqref:`eq_backprop-mlp` en una red pequeña ($n = 1, d = h = 2, q = 1$, activación ReLU, sesgos nulos, $\lambda = 0$ y pérdida cuadrática $L = \frac{1}{2}(o - y)^2$):
@@ -166,7 +166,7 @@ La retropropagación en un perceptrón multicapa se reduce a aplicar tres reglas
 
 <!--en:346234ed-->
 1. [extended] **Motor de diferenciación automática.** ● Construya un motor de diferenciación automática en miniatura y úselo para volver a calcular los gradientes de la red de la :eqref:`eq_backprop-example`.
-    1. Escriba una clase `Value` para escalares que registre, para cada resultado, sus entradas y la operación que lo produjo. Así se construye el grafo computacional. La clase debe admitir `+`, `*` y `relu`. (*Pista:* implemente `__add__` y `__mul__` de modo que cada método devuelva un nuevo objeto `Value` con referencias a sus nodos padres y una pequeña función que propague el gradiente un paso hacia atrás.)
+    1. Escriba una clase `Value` para escalares que registre, para cada resultado, sus entradas y la operación que lo produjo. Así se construye el grafo computacional. La clase debe admitir `+`, `*` y `relu`. (*Pista:* implemente `__add__` y `__mul__` de modo que cada método devuelva un nuevo objeto `Value` con referencias a sus nodos padres y una pequeña función que propague el gradiente un paso hacia atrás).
     1. Implemente `backward()`. Ordene los nodos del grafo topológicamente, inicialice el gradiente de la salida con $1$ y recorra los nodos en orden inverso. En cada nodo, propague su gradiente a los nodos padres. Asegúrese de que los gradientes *se acumulen* (con `+=` en lugar de `=`) cuando un valor se use más de una vez.
     1. Vuelva a evaluar con el motor el grafo de la :numref:`fig_mdl-mlp-backprop-small` y el ejemplo resuelto de la :eqref:`eq_backprop-example` (exprese los productos matriciales como operaciones con escalares). Compare los gradientes con los que se dedujeron en esta sección.
     1. Considere la cadena en la que, a partir de una entrada escalar $x$, se calculan los valores $v_i = f_i(x)$ para $i = 1, 2, 3$, el valor intermedio $m = v_1 + v_2 + v_3$, los valores $p_j = g_j(m)$ para $j = 1, 2, 3$ y la pérdida $L = p_1 + p_2 + p_3$. Escriba $\alpha_i = f_i'(x)$ y $\beta_j = g_j'(m)$. La regla de la cadena, expresada como suma sobre los caminos, enumera $3 \times 3 = 9$ caminos de $x$ a $L$. Cada uno aporta el producto $\alpha_i \beta_j$. Demuestre que el motor calcula, en cambio, $(\alpha_1 + \alpha_2 + \alpha_3)(\beta_1 + \beta_2 + \beta_3)$ al acumular el gradiente en $m$ una sola vez. Explique por qué reutilizar ese cálculo mantiene bajo el costo de la retropropagación en redes profundas.
@@ -288,10 +288,10 @@ Para un minilote $\mathbf{X} \in \mathbb{R}^{n \times d}$, el cálculo de un MLP
 [Ejemplo resuelto · Cálculo numérico]{.kicker}
 
 <!--en:f5c368f1-->
-- **Datos del ejemplo (red $2 \to 2 \to 1$ con ReLU):** $\mathbf{X} = [1, 2]$, $\mathbf{W}^{(1)} = \begin{bmatrix} 1 & 0 \\ -1 & 1 \end{bmatrix}$, $\mathbf{W}^{(2)} = [2, -1]^\top$, $y = 0$, $L = \frac{1}{2}(o - y)^2$
+- **Datos del ejemplo (red $2 \to 2 \to 1$ con ReLU):** $\mathbf{X} = [1, 2]$, $\mathbf{W}^{(1)} = \begin{bmatrix} 1 & 0 \\ -1 & 1 \end{bmatrix}$, $\mathbf{W}^{(2)} = [2, -1]^\top$, $y = 0$, $L = \frac{1}{2}(o - y)^2$.
 
 <!--en:de1aec6c-->
-- **Pasada hacia adelante:** $\mathbf{Z} = [-1, 2] \to \mathbf{H} = [0, 2] \to o = -2 \to L = 2$
+- **Pasada hacia adelante:** $\mathbf{Z} = [-1, 2] \to \mathbf{H} = [0, 2] \to o = -2 \to L = 2$.
 
 <!--en:ad645a55-->
 - **Pasada hacia atrás:** $\partial L/\partial o = -2 \implies \nabla\mathbf{H} = [-4, 2] \implies \nabla\mathbf{Z} = [-4, 2] \odot [0, 1] = [0, 2]$, por lo que se anula la columna 1 de $\nabla\mathbf{W}^{(1)}$.
@@ -348,7 +348,7 @@ Se ejecutan `mlp_backward` y `autograd` del framework en punto flotante de 64 bi
 - **Efecto del tamaño del lote:** Incluso en un MLP con 1 capa oculta y $n = 256$, las activaciones almacenadas en caché ($1.08\textrm{ MB}$) ocupan más memoria que los parámetros del modelo ($0.81\textrm{ MB}$).
 
 <!--en:c5d73f20-->
-::: {.slide title="Costo aritmético en redes profundas: por qué la pasada hacia atrás cuesta ~2× lo que cuesta la pasada hacia adelante"}
+::: {.slide title="Costo aritmético: por qué la pasada hacia atrás cuesta ~2× en redes profundas"}
 
 <!--en:1848d3ca-->
 [Costo computacional · Operaciones de punto flotante]{.kicker}
@@ -417,7 +417,7 @@ Comprobar cómo funciona la retropropagación y cómo crecen los recursos que re
 3. **Memoria que ocupa la matriz jacobiana completa:** $256 \times 10 \times 256 \times 10 \times 4\textrm{ B} \approx 26.2\textrm{ MB}$ solo para la pequeña capa de salida. Con el producto vector-jacobiana se calcula $\mathbf{H}^\top\mathbf{G}_{\mathbf{O}}$ directamente y se obtiene una matriz de $256 \times 10$ ($10\textrm{ KB}$).
 
 <!--en:d95790c1-->
-::: {.slide title="Resumen de la retropropagación en perceptrones multicapa"}
+::: {.slide title="Resumen: retropropagación en perceptrones multicapa"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

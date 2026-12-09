@@ -20,7 +20,7 @@ Todo lo que podríamos querer saber sobre un par de variables aleatorias continu
 ### Densidades conjuntas y marginales
 
 <!--en:fcbb61a4-->
-Así como una densidad unidimensional mide la probabilidad por unidad de longitud en intervalos cortos, su equivalente bidimensional mide la probabilidad por unidad de área en cuadrados pequeños. La *densidad conjunta* (joint density) $p_{X,Y}$ de un par $(X,Y)$ da la probabilidad de caer en un cuadrado pequeño de lado $\epsilon$ en $(x,y)$ aproximadamente como el producto de su área por la densidad,
+Así como una densidad unidimensional mide la probabilidad por unidad de longitud en intervalos cortos, su equivalente bidimensional mide la probabilidad por unidad de área en cuadrados pequeños. La *densidad conjunta* $p_{X,Y}$ de un par $(X,Y)$ da la probabilidad de caer en un cuadrado pequeño de lado $\epsilon$ en $(x,y)$ aproximadamente como el producto de su área por la densidad,
 
 <!--en:cd5b1892-->
 Como en una dimensión, cubrir una región $\mathcal D$ del plano con tales cuadrados conduce a la propiedad que tomamos como definición formal: $p_{X,Y}\ge0$ y $P((X,Y)\in\mathcal{D})=\iint_{\mathcal{D}} p_{X,Y}(x,y)\,dx\,dy$, de modo que el volumen total bajo la densidad conjunta sobre todo el plano es igual a $1$. Para $n$ variables, la misma definición se cumple con cajas de dimensión $n$ e integrales múltiples de orden $n$.
@@ -629,8 +629,8 @@ en coordenadas polares se convierten en dos variables independientes.
    objetivo $X$ a partir de una entrada $Y$. La fracción de la varianza que
    explica es
    $R^2 = 1 - \mathbb{E}\bigl[(X - h(Y))^2\bigr]/\textrm{Var}(X)$.
-    1. Use la :eqref:`eq_mdl-best_predictor` y la ley de la varianza total
-       (:eqref:`eq_mdl-tower`) para demostrar que todo predictor cumple
+    1. Use la :eqref:`eq_mdl-best_predictor` y la ley de la varianza
+       total (:eqref:`eq_mdl-tower`) para demostrar que todo predictor cumple
        $R^2 \le \textrm{Var}\bigl(\mathbb{E}[X \mid Y]\bigr)/\textrm{Var}(X)$.
        Evalúe este límite superior para la mezcla de dos componentes del
        texto, al predecir $X$ a partir de la etiqueta $Z$, y para el dardo, al
@@ -820,7 +820,7 @@ Simular $10^6$ realizaciones de la mezcla confirma que la ley de Eve se cumple *
 ::: {.slide title="Covarianza: medición de la covariación lineal"}
 
 <!--en:e1f22bb2-->
-[Segundo momento bivariante]{.kicker}
+[Segundo momento bivariado]{.kicker}
 
 <!--en:65852c40-->
 - La **covarianza** promedia el producto de las desviaciones respecto a ambas medias:
@@ -866,7 +866,7 @@ Simular $10^6$ realizaciones de la mezcla confirma que la ley de Eve se cumple *
 - **Perspectiva de espacio de Hilbert:** Bajo el producto interno $\langle \tilde{X}, \tilde{Y} \rangle = \mathbb{E}[\tilde{X}\tilde{Y}]$, la correlación es literalmente $\cos\angle(\tilde{X}, \tilde{Y})$.
 
 <!--en:9b59911a-->
-::: {.slide title="Error común: incorrelación no implica independencia"}
+::: {.slide title="Escollo: incorrelación no implica independencia"}
 
 <!--en:2ee40c19-->
 [Tres contraejemplos clásicos]{.kicker}
@@ -1003,7 +1003,7 @@ Comprobar la comprensión de las distribuciones conjuntas y las transformaciones
 | **Marginalización** | $p_X(x) = \int_{-\infty}^\infty p_{X,Y}(x, y)\,dy$ | Disco plano $1/\pi \to$ semicírculo $\frac{2}{\pi}\sqrt{1-x^2}$ | Integrar variables latentes |
 
 <!--en:b21f57ff-->
-| **Condicionamiento e independencia** | $p_{X\mid Y}(x\mid y) = \frac{p_{X,Y}(x,y)}{p_Y(y)}$; $X \perp Y \iff p_{X,Y} = p_X p_Y$ | Uniforme en la cuerda $\|x\| \le \sqrt{1-y^2}$ (dependientes) | Modelos discriminativos y autorregresivos |
+| **Condicionamiento e independencia** | $p_{X\mid Y}(x\mid y) = \frac{p_{X,Y}(x,y)}{p_Y(y)}$; $X \perp Y \iff p_{X,Y} = p_X p_Y$ | Uniforme en la cuerda $\|x\| \le \sqrt{1-y^2}$ (dependientes) | Modelos discriminativos y modelos autorregresivos |
 
 <!--en:fd457a2f-->
 | **Predictor óptimo de error cuadrático medio** | $\mathbb{E}[(X-h(Y))^2] = \mathbb{E}[\mathrm{Var}(X\mid Y)] + \mathbb{E}[(\mathbb{E}[X\mid Y]-h(Y))^2]$ | Mejor predictor $h^\star(Y) = \mathbb{E}[X \mid Y]$ | Redes neuronales entrenadas con pérdida $L_2$ |

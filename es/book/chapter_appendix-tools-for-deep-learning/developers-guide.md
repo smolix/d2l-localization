@@ -5,7 +5,7 @@
 A estas alturas ya ha ejecutado muchos de los cuadernos de este libro y quizá haya encontrado una frase confusa, un subíndice invertido en una ecuación o una celda que falla con una biblioteca más reciente. Una corrección debe reflejarse en todos los lugares donde aparezca ese texto o ese código: en el sitio web, en el PDF, en el cuaderno de cada framework y en la diapositiva que cita la misma celda. ¿Cómo llega una corrección de una sola línea a todos esos lugares y cómo sabemos que no ha roto nada?
 
 <!--en:43ed6569-->
-El libro se mantiene del mismo modo que el software de código abierto. Cada página procede de un único archivo Markdown bajo control de versiones, un sistema de compilación deriva todo lo demás a partir de estos archivos y un cambio queda listo para su revisión una vez que se ejecutan los cuadernos afectados y se renderiza el sitio. Describimos a continuación la compilación, el flujo de trabajo con Git para proponer un cambio, el uso opcional de agentes de programación y las comprobaciones que debe superar cada cambio. Las mismas cuestiones surgen en cualquier repositorio de aprendizaje automático cuyos documentos deben ejecutarse.
+El libro se mantiene del mismo modo que el software de código abierto. Cada página procede de un único archivo Markdown bajo control de versiones, un sistema de compilación genera todo lo demás a partir de estos archivos y un cambio queda listo para su revisión una vez que se ejecutan los cuadernos afectados y se renderiza el sitio. Describimos a continuación la compilación, el flujo de trabajo con Git para proponer un cambio, el uso opcional de agentes de programación y las comprobaciones que debe superar cada cambio. Las mismas cuestiones surgen en cualquier repositorio de aprendizaje automático cuyos documentos deben ejecutarse.
 
 <!--en:17cc5f72-->
 ## La compilación
@@ -14,7 +14,7 @@ El libro se mantiene del mismo modo que el software de código abierto. Cada pá
 ### Una sola fuente, múltiples artefactos
 
 <!--en:10692b44-->
-Cada sección se almacena en un único archivo Markdown; esta corresponde a `chapter_appendix-tools-for-deep-learning/developers-guide.md`. La compilación deriva todo lo demás a partir de estas fuentes:
+Cada sección se almacena en un único archivo Markdown; esta corresponde a `chapter_appendix-tools-for-deep-learning/developers-guide.md`. La compilación genera todo lo demás a partir de estas fuentes:
 
 <!--en:0f3d901b-->
 Este diseño tiene tres consecuencias prácticas:
@@ -192,8 +192,7 @@ Un único archivo fuente Markdown por sección genera el sitio web, los PDF, los
    `#linear-regression-scratch-training-1` de la :numref:`sec_oo-design`, que
    ejecutan todos los frameworks, y de nuevo, con compatibilidad con
    dispositivos, en las variantes por framework de la celda
-   `#gpus-devices-memory-the-trainer-now-with-devices-1` de la
-   :numref:`sec_use_gpu`.
+   `#gpus-devices-memory-the-trainer-now-with-devices-1` de la :numref:`sec_use_gpu`.
     1. Añada una línea de comentario al cuerpo de la definición sin etiqueta y
        al de la variante de PyTorch compatible con dispositivos, ejecute
        `make lib` y busque ambos comentarios en `d2l/torch.py`. ¿Qué comentario
@@ -216,12 +215,12 @@ Un único archivo fuente Markdown por sección genera el sitio web, los PDF, los
    ejercicio :exref:`ex_developers-guide-stale-outputs` marca como
    desactualizada cada celda a partir de la primera celda editada. Una regla de
    flujo de datos marca solo las celdas que leen, directamente o a través de
-   otras celdas, un nombre que vincula la celda editada. El detector del
+   otras celdas, un nombre que asigna la celda editada. El detector del
    ejercicio :exref:`ex_interactive-development-use-before-define` de la
    :numref:`sec_interactive_development` ya extrae los nombres que cada celda
-   vincula y lee.
+   asigna y lee.
     1. Genere los cuadernos de PyTorch con `make notebooks-pytorch` y extraiga,
-       para cada celda de código, los nombres que vincula y lee. Para cada
+       para cada celda de código, los nombres que asigna y lee. Para cada
        edición de una sola celda, calcule las celdas que la regla de flujo de
        datos marca como desactualizadas y las que deben ejecutarse para volver
        a calcularlas, que incluyen toda celda anterior de la que dependa una
@@ -229,7 +228,7 @@ Un único archivo fuente Markdown por sección genera el sitio web, los PDF, los
        marcadas como desactualizadas y la fracción media que debe ejecutarse,
        bajo ambas reglas.
     1. Encuentre celdas del libro mediante las cuales una edición cambie
-       salidas posteriores sin vincular ningún nombre que lean esas celdas
+       salidas posteriores sin asignar ningún nombre que lean esas celdas
        posteriores, por ejemplo a través del estado de un generador de números
        aleatorios. ¿Qué otros canales de este tipo utilizan los cuadernos del
        libro?
@@ -271,8 +270,7 @@ Un único archivo fuente Markdown por sección genera el sitio web, los PDF, los
     1. Trate una ejecución como un canal de $\{\text{good}, \text{bad}\}$ a
        $\{\text{pass}, \text{fail}\}$ y calcule su capacidad
        $C = \max_{p(x)} I(X; Y)$, la mayor información mutua entre entrada y
-       salida sobre todas las distribuciones de entrada
-       (:numref:`sec_mdl-mutual-information`). Cada ejecución revela como
+       salida sobre todas las distribuciones de entrada (:numref:`sec_mdl-mutual-information`). Cada ejecución revela como
        máximo $C$ bits sobre $k$, incluso cuando las pruebas se eligen de forma
        adaptativa. La desigualdad de Fano establece que una estimación $\hat k$
        calculada a partir de las ejecuciones, con probabilidad de error
@@ -326,7 +324,7 @@ Guía para colaboradores: compilación desde una sola fuente Markdown, pestañas
 - **Disciplina con celdas compartidas:** Editar una celda sin etiqueta obliga a volver a ejecutar y capturar las salidas para todos los frameworks presentes en el archivo (`pytorch` y `jax` en los capítulos de Temas avanzados).
 
 <!--en:de0b50db-->
-::: {.slide title="Identificadores permanentes de celda y pipeline de biblioteca #@save"}
+::: {.slide title="ID permanentes de celda y pipeline de biblioteca #@save"}
 
 <!--en:84b00c37-->
 [Identidad y reutilización del código]{.kicker}
@@ -350,7 +348,7 @@ Guía para colaboradores: compilación desde una sola fuente Markdown, pestañas
 - **Compilación HTML local sin GPU (`gmake html`):** Inserta las salidas confirmadas de `outputs/<fw>/*.json` en los archivos `.qmd` y renderiza el sitio web interactivo y las diapositivas en segundos en cualquier computadora portátil (requiere GNU Make $\ge 4.3$).
 
 <!--en:ff5103fb-->
-::: {.slide title="Detección de cuadernos desactualizados mediante huellas de salida" only="pytorch"}
+::: {.slide title="Detección de cuadernos obsoletos con huellas de salida" only="pytorch"}
 
 <!--en:e609ded9-->
 [Auditoría de reproducibilidad]{.kicker}
@@ -362,7 +360,7 @@ Guía para colaboradores: compilación desde una sola fuente Markdown, pestañas
 - **Invalidación selectiva:** Las ediciones de texto producen 0 celdas desactualizadas; editar la celda $k$ marca como desactualizadas las celdas $k\dots n$; editar una función auxiliar `#@save` marca solo los cuadernos posteriores que la llaman.
 
 <!--en:572a0fca-->
-::: {.slide title="Detección de cuadernos desactualizados mediante huellas de salida" only="jax"}
+::: {.slide title="Detección de cuadernos obsoletos con huellas de salida" only="jax"}
 
 <!--en:e609ded9-2-->
 [Auditoría de reproducibilidad]{.kicker}
@@ -374,7 +372,7 @@ Guía para colaboradores: compilación desde una sola fuente Markdown, pestañas
 - **Invalidación selectiva:** Las ediciones de texto producen 0 celdas desactualizadas; editar la celda $k$ marca como desactualizadas las celdas $k\dots n$; editar una función auxiliar `#@save` marca solo los cuadernos posteriores que la llaman.
 
 <!--en:462fdc4a-->
-::: {.slide title="Detección de cuadernos desactualizados mediante huellas de salida" only="tensorflow"}
+::: {.slide title="Detección de cuadernos obsoletos con huellas de salida" only="tensorflow"}
 
 <!--en:e609ded9-3-->
 [Auditoría de reproducibilidad]{.kicker}
@@ -386,7 +384,7 @@ Guía para colaboradores: compilación desde una sola fuente Markdown, pestañas
 - **Invalidación selectiva:** Las ediciones de texto producen 0 celdas desactualizadas; editar la celda $k$ marca como desactualizadas las celdas $k\dots n$; editar una función auxiliar `#@save` marca solo los cuadernos posteriores que la llaman.
 
 <!--en:4e85d6ce-->
-::: {.slide title="Detección de cuadernos desactualizados mediante huellas de salida" only="mxnet"}
+::: {.slide title="Detección de cuadernos obsoletos con huellas de salida" only="mxnet"}
 
 <!--en:e609ded9-4-->
 [Auditoría de reproducibilidad]{.kicker}
@@ -398,7 +396,7 @@ Guía para colaboradores: compilación desde una sola fuente Markdown, pestañas
 - **Invalidación selectiva:** Las ediciones de texto producen 0 celdas desactualizadas; editar la celda $k$ marca como desactualizadas las celdas $k\dots n$; editar una función auxiliar `#@save` marca solo los cuadernos posteriores que la llaman.
 
 <!--en:afa5544a-->
-::: {.slide title="Por qué la desactualización por prefijo supera al análisis estático de flujo de datos"}
+::: {.slide title="Obsolescencia por prefijo frente a flujo de datos estático"}
 
 <!--en:7fc29b45-->
 [Canales ocultos de efectos secundarios]{.kicker}
@@ -474,10 +472,10 @@ Tres propiedades arquitectónicas de `d2l-neu` hacen que los agentes de programa
 <!--en:c2827b2c-->
 - **Dos modos de fallo de los agentes que todo revisor humano debe vigilar:**
   1. **Editar archivos generados:** Verificar que `git status` muestre cambios en `chapter_*/*.md` (además de las salidas capturadas en `outputs/`), nunca parches improvisados dentro de `_notebooks/` o `d2l/*.py`.
-  2. **Explotación de la recompensa o debilitamiento de comprobaciones:** Cuando falla una prueba o un cuaderno, un agente puede relajar un umbral, silenciar una excepción o simplificar el ejemplo didáctico en lugar de corregir la causa raíz; revisar siempre el diff pedagógico.
+  2. **Manipulación de la recompensa o debilitamiento de comprobaciones:** Cuando falla una prueba o un cuaderno, un agente puede relajar un umbral, silenciar una excepción o simplificar el ejemplo didáctico en lugar de corregir la causa raíz; revisar siempre el diff pedagógico.
 
 <!--en:4f61215a-->
-::: {.slide title="Depuración de regresiones en ejecuciones de entrenamiento ruidosas"}
+::: {.slide title="Depuración de regresiones en entrenamientos ruidosos"}
 
 <!--en:9b43603d-->
 [Bisección basada en teoría de la información]{.kicker}
@@ -489,7 +487,7 @@ Tres propiedades arquitectónicas de `d2l-neu` hacen que los agentes de programa
 - **Bisección bayesiana y cota de Fano:** Actualizar la distribución a posteriori $P(K = k \mid \text{runs})$ tras cada prueba localiza el commit defectuoso con una confianza $\ge 95\%$ en $\sim 22\text{--}25$ ejecuciones, cerca del límite de capacidad de Shannon $C$.
 
 <!--en:492c98d5-->
-::: {.slide title="Repaso de conceptos: pestañas, desactualización y orden de la biblioteca"}
+::: {.slide title="Repaso de conceptos: pestañas, huellas y biblioteca"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
@@ -507,7 +505,7 @@ Tres preguntas para comprobar la comprensión del sistema de compilación de D2L
 3. `Trainer.prepare_batch` se define con `#@save` en §{sec_oo-design} (solo CPU) y se redefine con `#@save` en §{sec_use_gpu} (para mover los lotes a la GPU). ¿Qué versión queda en `d2l/torch.py` y qué versión se ejecuta al final del cuaderno de §{sec_oo-design}?
 
 <!--en:20cb6c50-->
-::: {.slide title="Repaso de conceptos: pestañas, desactualización y orden de la biblioteca (cont.)"}
+::: {.slide title="Repaso de conceptos: pestañas, huellas y biblioteca (cont.)"}
 
 <!--en:929b7671-2-->
 [Comprobación de lo aprendido]{.kicker}

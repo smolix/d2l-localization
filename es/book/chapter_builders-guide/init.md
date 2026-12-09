@@ -11,7 +11,7 @@ En esa sección también dedujimos cómo resolver el problema para una sola capa
 Cabría esperar que aplicar esta regla a todas las capas resolviera de una vez por todas el problema de la inicialización. Sin embargo, en una red residual las activaciones siguen creciendo de forma explosiva con la profundidad, incluso si aplicamos la inicialización de He a cada capa. Cada bloque residual suma a su entrada la salida de su cuerpo $f$ (:numref:`sec_model_construction`). Supongamos que el cuerpo conserva la media de los cuadrados de la entrada y que su salida no está correlacionada con la entrada. Entonces la media de los cuadrados de la suma es el *doble* de la de la entrada. Tras 32 bloques residuales, la desviación estándar de las activaciones se multiplica por $2^{16} \approx 65{,}000$ antes del primer paso de gradiente.
 
 <!--en:9d316d5d-->
-Por tanto, una buena inicialización depende tanto del tipo de cada capa como de *cómo se conectan las capas en la arquitectura*. Necesitamos una forma sencilla de aplicar reglas personalizadas a todo un árbol de módulos. En la primera mitad de esta sección veremos cómo aplicar inicializadores a todo el árbol, limitar los valores extremos con distribuciones normales truncadas, escribir inicializadores personalizados y modificar los pesos en la misma zona de memoria. Dedique más tiempo a la segunda mitad. Allí analizaremos cómo crece la varianza de un bloque residual al siguiente. Veremos cómo controlar ese crecimiento de dos maneras, ya sea reduciendo la escala de la proyección de salida de cada bloque o inicializando sus pesos a cero.
+Por tanto, una buena inicialización depende tanto del tipo de cada capa como de *cómo se conectan las capas en la arquitectura*. Necesitamos una forma sencilla de aplicar reglas personalizadas a todo un árbol de módulos. En la primera mitad de esta sección veremos cómo aplicar inicializadores a todo el árbol, limitar los valores extremos con distribuciones normales truncadas, escribir inicializadores personalizados y modificar los pesos en la misma zona de memoria. Dedique más tiempo a la segunda mitad. Allí analizaremos cómo crece la varianza de un bloque residual al siguiente. Veremos dos formas de controlar ese crecimiento: reducir la escala de la proyección de salida de cada bloque o inicializar sus pesos a cero.
 
 <!--en:d794788b-->
 ## Aplicación de inicializadores
@@ -56,13 +56,13 @@ Como `mxnet.init` carece de un inicializador integrado para la distribución nor
 `nnx.initializers.truncated_normal` recibe los límites expresados en múltiplos de $\sigma$ (`lower=-2.0, upper=2.0` por defecto):
 
 <!--en:3070ac10-->
-Al extraer un millón de pesos de una distribución normal con $\sigma = 0.02$, los pesos más extremos se acercan en valor absoluto a $5\sigma = 0.1$. En cambio, la normal truncada garantiza que $|w| \leq 0.04$. Al truncar las colas, la desviación estándar empírica baja de $0.02$ a unos $0.0176$. Los métodos que fijan $\sigma$, como el de BERT, aceptan esa ligera reducción. Los métodos que preservan la varianza ajustan la escala después del truncamiento para alcanzar exactamente la varianza objetivo.
+Al extraer un millón de muestras de una distribución normal estándar reescalada a $\sigma = 0.02$, los pesos más extremos se acercan en valor absoluto a $5\sigma = 0.1$. En cambio, la normal truncada garantiza que $|w| \leq 0.04$. Al truncar las colas, la desviación estándar empírica baja de $0.02$ a unos $0.0176$. Los métodos que fijan $\sigma$, como el de BERT, aceptan esa ligera reducción. Los métodos que preservan la varianza ajustan la escala después del truncamiento para alcanzar exactamente la varianza objetivo.
 
 <!--en:571b69e3-->
 ## Inicializadores personalizados y modificaciones directas
 
 <!--en:9cf8b1b0-->
-Cuando los inicializadores integrados no ofrecen lo que requiere un artículo o una arquitectura, podemos escribir nuestro propio inicializador o modificar directamente los tensores de parámetros. En ambos casos usamos la interfaz de inicialización de cada framework:
+Cuando los inicializadores integrados no ofrecen lo que requiere un artículo o una arquitectura, podemos escribir un inicializador propio o modificar directamente los tensores de parámetros. En ambos casos usamos la interfaz de inicialización de cada framework:
 
 <!--en:6250ce76-->
 En Gluon, un inicializador es una subclase de `init.Initializer`. Su método `_init_weight` recibe un array y lo llena en la misma zona de memoria.
@@ -153,10 +153,10 @@ porque $(1 + 1/N)^N$ crece de forma monótona y converge a $e$. Ahora la desviac
 ![Solo se inicializa a cero la proyección de salida $W_{\mathrm{out}}$ de un cuerpo residual. En la primera pasada hacia adelante, la salida del cuerpo es $f = 0$, por lo que el bloque calcula la identidad, aunque el vector de activaciones ocultas $\mathbf{h}$ es distinto de cero. Por tanto, en la primera pasada hacia atrás, $W_{\mathrm{out}}$ recibe el gradiente no nulo $\boldsymbol{\delta}\mathbf{h}^\top$, donde $\boldsymbol{\delta}$ es el gradiente que llega a la salida del cuerpo. En cambio, el gradiente de $W_{\mathrm{in}}$ es cero. A partir del paso siguiente se entrenan ambas capas. En la fila inferior, ambas capas se inicializan a cero, por lo que $\mathbf{h} = 0$ y los gradientes de ambas matrices de pesos permanecen en cero.](../img/bg-zero-out-proj.svg)
 
 <!--en:2bd65afb-->
-La inicialización a cero de las ramas residuales tiene varios antecedentes. :citet:`Goyal.Dollar.Girshick.ea.2017` inicializaron a cero el factor de escala final de cada bloque residual para entrenar redes ResNet con minilotes grandes (minibatches). Fixup combina las proyecciones de salida nulas con una regla de escala que depende de la profundidad. En trabajos posteriores se sustituye la matriz nula de cada rama por un único parámetro escalar que se inicializa a cero y se ajusta durante el entrenamiento :cite:`De.Smith.2020,Bachlechner.Majumder.Mao.ea.2021`.
+La inicialización a cero de las ramas residuales tiene varios antecedentes. :citet:`Goyal.Dollar.Girshick.ea.2017` inicializaron a cero el factor de escala final de cada bloque residual para entrenar redes ResNet con minilotes grandes. Fixup combina las proyecciones de salida nulas con una regla de escala que depende de la profundidad. En trabajos posteriores se sustituye la matriz nula de cada rama por un único parámetro escalar que se inicializa a cero y se ajusta durante el entrenamiento :cite:`De.Smith.2020,Bachlechner.Majumder.Mao.ea.2021`.
 
 <!--en:f4419e59-->
-### Medición de la desviación estándar de las activaciones en función de la profundidad
+### Medición de la varianza en función de la profundidad
 
 <!--en:9f32ca44-->
 Comprobemos ahora las tres predicciones de forma empírica. `WideResidualBlock` implementa el bloque residual $d \to 4d \to d$ con el inicializador normal personalizado de ganancia ajustable. La capa de expansión usa una ganancia de $\sqrt{2}$ y la proyección de salida usa la ganancia que fijemos con `out_gain`:
@@ -168,7 +168,7 @@ A continuación, `std_across_depth` apila `num_blocks` bloques de anchura 64 y l
 Comparamos las tres reglas de ganancia: sin cambio de escala ($g = 1$), ajustada a la profundidad ($g = 1/\sqrt{N}$) y nula ($g = 0$). Mostramos las desviaciones estándar finales para $N = 2, 8, 32$ y trazamos la curva completa de la desviación estándar en función de la profundidad para $N = 32$:
 
 <!--en:49d922c0-->
-Las curvas empíricas confirman el análisis. En la pila sin cambio de escala, la desviación estándar se multiplica aproximadamente por $\sqrt{2}$ en cada bloque, lo que da una recta en la escala logarítmica. Tras 32 bloques, alcanza valores de entre unos 20 000 y 200 000 según la ejecución. En la mayoría de las ejecuciones queda ligeramente por debajo del valor teórico $\sqrt{\mathbb{E}[m_{32}]} = 65{,}536$. El producto de factores aleatorios positivos da lugar aquí a una distribución de la media de los cuadrados con asimetría hacia la derecha. Su mediana queda por debajo de su media, y ese orden se conserva al tomar la raíz cuadrada. Con activaciones iniciales que ya alcanzan decenas de miles, apenas tiene sentido intentar entrenar la pila sin cambio de escala. En cambio, con el factor de escala $1/\sqrt{N}$, la desviación estándar al final de cada pila se sitúa entre 1.4 y 1.9 para todas las profundidades ensayadas, en consonancia con el intervalo previsto de 1.5 a 1.65. Al inicializar a cero las proyecciones de salida, la desviación estándar conserva su valor inicial, aproximadamente 1, a lo largo de los 32 bloques.
+Las curvas empíricas confirman el análisis. En la pila sin cambio de escala, la desviación estándar se multiplica aproximadamente por $\sqrt{2}$ en cada bloque, lo que da una recta en la escala logarítmica. Tras 32 bloques, alcanza valores de entre unos 20 000 y 200 000 según la ejecución. En la mayoría de las ejecuciones queda ligeramente por debajo del valor teórico $\sqrt{\mathbb{E}[m_{32}]} = 65{,}536$. El producto de factores aleatorios positivos da lugar aquí a una distribución de la media de los cuadrados con asimetría hacia la derecha. Su mediana queda por debajo de su media, y ese orden se conserva al tomar la raíz cuadrada. Con activaciones iniciales que ya alcanzan decenas de miles, apenas tiene sentido intentar entrenar la pila sin cambio de escala. En cambio, con el factor de escala $1/\sqrt{N}$, la desviación estándar al final de cada pila se sitúa entre 1.4 y 1.9 para todas las profundidades ensayadas, en consonancia con la predicción de 1.5 a 1.65. Al inicializar a cero las proyecciones de salida, la desviación estándar conserva su valor inicial, aproximadamente 1, a lo largo de los 32 bloques.
 
 <!--en:86496eb7-->
 Con una comprobación rápida como esta en la pasada hacia adelante, detectamos de inmediato los fallos de inicialización antes de desperdiciar tiempo de GPU en el entrenamiento. Sin embargo, esta comprobación no permite determinar si la optimización será más rápida con el factor de escala $1/\sqrt{N}$ o con la inicialización a cero. Ambas opciones conservan la escala de la señal en el paso cero. La única diferencia es si las ramas residuales están activas desde el principio o se activan durante las primeras actualizaciones.
@@ -219,7 +219,7 @@ Los inicializadores predeterminados de los frameworks no aplican la inicializaci
 Inicialización de parámetros<br>**inicializadores predeterminados del framework · inicializadores para todo el árbol · normales truncadas · varianza residual $(1 + g^2)^N$ · factores de escala $1/\sqrt{N}$ y cero**
 
 <!--en:ead987e9-->
-::: {.slide title="Por qué las activaciones se disparan en las ResNet incluso con inicialización de He en cada capa"}
+::: {.slide title="Por qué la inicialización de He por capa aún diverge en las ResNet"}
 
 <!--en:4bb8ae0b-->
 [La paradoja de la inicialización de redes residuales]{.kicker}
@@ -363,7 +363,7 @@ También se puede cambiar la escala de los tensores de parámetros o editarlos d
 - **Inicialización a cero ($g = 0$, Fixup):** Al inicio, cada bloque residual implementa exactamente la aplicación identidad ($m_N = m_0$, $\text{std} = 1.00\times$).
 
 <!--en:685cfc63-->
-::: {.slide title="Por qué el factor 1/√N limita el crecimiento de la desviación estándar a √e a cualquier profundidad"}
+::: {.slide title="Por qué el factor 1/√N acota el crecimiento en √e a cualquier profundidad"}
 
 <!--en:ccee0831-->
 [Regla de GPT-2 para el cambio de escala de las ramas residuales]{.kicker}
@@ -441,7 +441,7 @@ Calcular los factores multiplicativos de la varianza en estos tres casos de inic
 **Respuestas:**
 
 <!--en:c774da1f-->
-1. **$\frac{1}{6}$ por capa ($6^{-10} \approx 1.7 \times 10^{-8}$ tras 10 capas):** Con $\text{Var}(w) = \frac{1}{3 n_{\text{in}}}$, la capa lineal multiplica la media de los cuadrados por $\frac{1}{3}$. ReLU la reduce a la mitad, por lo que el factor multiplicativo de la capa completa es $\frac{1}{6}$.
+1. **$\frac{1}{6}$ por capa ($6^{-10} \approx 1.7 \times 10^{-8}$ tras 10 capas):** Con $\text{Var}(w) = \frac{1}{3 n_{\text{in}}}$, la capa lineal multiplica la varianza por $\frac{1}{3}$ y ReLU reduce a la mitad la media de los cuadrados, lo que da un factor de $\frac{1}{6}$ por capa.
 
 <!--en:f2eadc11-->
 2. **$|w|_{\max} = \frac{2\sigma}{0.88} \approx 2.27\sigma = 0.0455$:** El cambio de escala divide los límites de truncamiento $\pm 0.04$ por $0.88$.
@@ -459,7 +459,7 @@ Calcular los factores multiplicativos de la varianza en estos tres casos de inic
 - **Inicialización de una capa y de todo el árbol:** Aplicar la regla $\sigma = g/\sqrt{n_{\text{in}}}$ ($g = \sqrt{2}$ para ReLU) a todo el árbol de módulos evita que la señal se atenúe con la profundidad. Las normales truncadas descartan los valores atípicos de magnitud $>2\sigma$.
 
 <!--en:1e256ed2-->
-- **Crecimiento de la media de los cuadrados en los bloques residuales:** Según la relación $m_{k+1} = (1 + g^2)m_k \implies m_N = (1 + g^2)^N m_0$, la media de los cuadrados se multiplica por $2^N$ cuando $g = 1$.
+- **Crecimiento acumulado de la varianza residual:** Según la relación $m_{k+1} = (1 + g^2)m_k \implies m_N = (1 + g^2)^N m_0$, la media de los cuadrados crece como $2^N$ cuando $g = 1$.
 
 <!--en:554487e1-->
 - **Cambio de escala de las ramas residuales:** Con una ganancia de $g = 1/\sqrt{N}$ en la proyección de salida, la desviación estándar alcanza como máximo $\sqrt{e} \approx 1.65\times$ su valor de entrada. Con $g = 0$, cada bloque actúa exactamente como la aplicación identidad al inicio.

@@ -420,7 +420,7 @@ Para evaluar modelos de eliminación de ruido y muestreadores aprendidos frente 
 Cada experimento 2D de este capítulo evalúa los conjuntos de puntos generados frente a cuatro valores de referencia exactos sobre $2{,}000$ realizaciones aleatorias:
 
 <!--en:728256bb-->
-::: {.slide title="La eliminación de ruido por mínimos cuadrados aprende la media a posteriori"}
+::: {.slide title="Eliminación de ruido por mínimos cuadrados y media a posteriori"}
 
 <!--en:45f2af35-->
 [Eliminación de ruido óptima]{.kicker}
@@ -611,7 +611,7 @@ Partiendo de $2{,}000$ cadenas en $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$ ($\appr
 - **Scores de MLP entrenados ($\sigma = 0.3$):** Siguen bloqueados por barreras de $7\text{--}9$ nats; la deriva entre modos proviene presumiblemente de errores de aproximación en los valles vacíos.
 
 <!--en:88f5b598-->
-::: {.slide title="Eliminación de ruido en alta dimensión: redes convolucionales frente a Wiener"}
+::: {.slide title="Eliminación de ruido en alta dimensión: convnets frente a Wiener"}
 
 <!--en:3f92be53-->
 [Escalado a imágenes de prendas en 784 dimensiones]{.kicker}
@@ -629,7 +629,7 @@ Partiendo de $2{,}000$ cadenas en $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$ ($\appr
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:8e1c2299-->
-Poner a prueba la intuición con tres cálculos fundamentales de score matching:
+Preguntas de repaso sobre tres cálculos fundamentales de score matching:
 
 <!--en:0768e674-->
 1. **Conversión de ruido a score y punto limpio:** Con nivel de ruido $\sigma = 0.5$, una red de predicción del ruido produce $\hat{\boldsymbol\epsilon} = (0.6, -0.3)$ para la entrada ruidosa $\tilde{\mathbf{x}} = (1.0, 1.0)$. ¿Cuáles son el score implícito $\hat{\mathbf{s}}(\tilde{\mathbf{x}})$ y la estimación sin ruido de Tweedie $\hat{\mathbf{x}}_0(\tilde{\mathbf{x}})$?

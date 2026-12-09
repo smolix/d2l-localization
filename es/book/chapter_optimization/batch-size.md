@@ -2,7 +2,7 @@
 # Tamaño del lote
 
 <!--en:2bacf06e-->
-En la práctica, solemos elegir el tamaño $b$ del minilote (minibatch) para ocupar toda la memoria del acelerador y luego lo mantenemos fijo. Sin embargo, cuando ampliamos el entrenamiento a varias GPU o sopesamos el tiempo transcurrido durante el entrenamiento frente al total de operaciones de punto flotante (FLOPs), surge una pregunta fundamental. Si duplicamos el tamaño $b$ del minilote y, con ello, el cómputo paralelo por paso, ¿alcanzamos la pérdida objetivo con la mitad de los pasos?
+En la práctica, solemos elegir el tamaño $b$ del minilote para ocupar toda la memoria del acelerador y luego lo mantenemos fijo. Sin embargo, cuando ampliamos el entrenamiento a varias GPU o sopesamos el tiempo transcurrido durante el entrenamiento frente al total de operaciones de punto flotante (FLOP), surge una pregunta fundamental. Si duplicamos el tamaño $b$ del minilote y, con ello, el cómputo paralelo por paso, ¿alcanzamos la pérdida objetivo con la mitad de los pasos?
 
 <!--en:169b74b1-->
 En la :numref:`sec_sgd` vimos que un minilote de $b$ ejemplos reduce a $\operatorname{tr}(\boldsymbol{\Sigma})/b$ la varianza del gradiente debida al muestreo. De aquí se desprenden dos regímenes:
@@ -77,7 +77,7 @@ donde $E_{\min} = b_{\text{noise}} S_{\min}$ es el presupuesto mínimo de datos,
 Si aumentamos el tamaño del lote de $b_0$ a $b$ en el régimen donde predomina el ruido ($b_0, b \ll b_{\text{noise}}$), ¿cómo debe variar la tasa de aprendizaje $\eta$?
 
 <!--en:2d22cced-->
-* **SGD y momentum (escalado lineal):** De la :eqref:`eq_best-step` se deduce que, cuando $b \ll b_{\text{noise}}$, se cumple $\eta_{\text{opt}}(b) \approx \frac{b}{L b_{\text{noise}}} \propto b$. De forma equivalente, $k$ pasos de tamaño $\eta_0$ con lotes de tamaño $b_0$ equivalen a un paso de tamaño $k\eta_0$ con un lote de tamaño $k b_0$. En ambos casos se mantiene la misma pérdida mínima debida al ruido ($\propto \eta / b$) :cite:`Goyal.Dollar.Girshick.ea.2017,Smith.Kindermans.Ying.ea.2018`.
+* **SGD y momentum (escalado lineal):** De la :eqref:`eq_best-step` se deduce que, cuando $b \ll b_{\text{noise}}$, se cumple $\eta_{\text{opt}}(b) \approx \frac{b}{L b_{\text{noise}}} \propto b$. De forma equivalente, $k$ pasos de tamaño $\eta_0$ con un tamaño del lote $b_0$ equivalen a un paso de tamaño $k\eta_0$ con un tamaño del lote $k b_0$. En ambos casos se mantiene la misma pérdida mínima debida al ruido ($\propto \eta / b$) :cite:`Goyal.Dollar.Girshick.ea.2017,Smith.Kindermans.Ying.ea.2018`.
 
 <!--en:720c7ef6-->
 * **Adam y AdamW (escalado por raíz cuadrada):** En el régimen dominado por el ruido, consideremos una componente del gradiente con media $\bar{g}$ y desviación estándar $\sigma / \sqrt{b}$. Adam normaliza esta componente por su valor cuadrático medio (RMS), $\sqrt{\hat{v}_t} \approx \sigma / \sqrt{b}$. Así, en cada paso la deriva es $-\eta(\sqrt{b}/\sigma)\bar{g}$ y el ruido es $-\eta z$ ($z \sim \mathcal{N}(0, 1)$). El denominador $\sigma/\sqrt{b}$ ya aporta un factor de $\sqrt{b/b_0}$. Por tanto, para reproducir en un solo paso grande la deriva y la varianza acumuladas en $k = b/b_0$ pasos pequeños, hay que multiplicar $\eta$ por $\sqrt{b/b_0}$ :cite:`Malladi.Lyu.Panigrahi.ea.2022`:
@@ -110,7 +110,7 @@ En cada ejecución dividimos el recuento de ejemplos $E(b) = b\,S(b)$ por $E_{\m
 Los puntos de ambas arquitecturas quedan cerca de la curva universal $(E/E_{\min} - 1)(S/S_{\min} - 1) = 1$. Un punto próximo a $E = E_{\min}$ cae en el tramo de mayor pendiente, donde un pequeño error en el recuento de pasos medido lo desplaza mucho hacia arriba o hacia abajo. El ajuste da tamaños críticos del lote de $b_{\text{crit}} \sim 100$ secuencias para `TinyLM` y de $b_{\text{crit}} \sim 200\text{--}400$ imágenes para `FashionCNN`. Para `TinyLM`, el ajuste concuerda con la estimación de $b_{\text{noise}}$ que obtuvimos antes con dos tamaños de lote, algo inferior a $100$ secuencias. Para `FashionCNN`, el ajuste da entre dos y cuatro veces la estimación de unas $100$ imágenes. La escala simple del ruido del gradiente omite la curvatura, por lo que solo indica el orden de magnitud de $b_{\text{crit}}$.
 
 <!--en:dbd79c7e-->
-Por último, comparamos directamente las dos reglas de escalado de la tasa de aprendizaje de la :eqref:`eq_lr-rules`: la regla de escala lineal ($\eta \propto b$) y la regla de la raíz cuadrada ($\eta \propto \sqrt{b}$). Para ello usamos `FashionCNN` con un presupuesto fijo de $12{,}800$ imágenes ($1/5$ de época). La función auxiliar `final_loss_at` ejecuta `d2l.lr_sweep` durante `num_examples // b` pasos con un lote de tamaño `b`. Devuelve como pérdida final de cada ejecución la media de las pérdidas del último cuarto de sus pasos:
+Por último, comparamos directamente las dos reglas de escalado de la tasa de aprendizaje de la :eqref:`eq_lr-rules`: la regla de escala lineal ($\eta \propto b$) y la regla de la raíz cuadrada ($\eta \propto \sqrt{b}$). Para ello usamos `FashionCNN` con un presupuesto fijo de $12{,}800$ imágenes ($1/5$ de época). La función auxiliar `final_loss_at` ejecuta `d2l.lr_sweep` durante `num_examples // b` pasos con un tamaño del lote `b`. Devuelve como pérdida final de cada ejecución la media de las pérdidas del último cuarto de sus pasos:
 
 <!--en:898e4ff2-->
 Con SGD con momentum ($\beta = 0.9$), multiplicamos por $8\times$ el tamaño del lote, de $b = 8$ a $b = 64$. En el barrido de valores de `sgd_lrs`, la tasa de aprendizaje óptima aumenta por un factor de $4\text{--}8\times$. Con $b = 64$, la pérdida final apenas varía entre las tasas de aprendizaje $\eta = 0.05$ y $0.1$:
@@ -151,7 +151,7 @@ La **escala del ruido del gradiente** $b_{\text{noise}} = \operatorname{tr}(\bol
    :exlabel:`ex_batch-size-time-optimal-compute-optimal`
 
 <!--en:6b6b083c-->
-1. [code] **Evolución de la señal y del ruido durante el entrenamiento.** Modifique `noise_scale` para que devuelva por separado $\operatorname{tr}\boldsymbol{\Sigma}$, $\|\nabla f\|^2$ y el cociente entre ambas magnitudes, $b_{\text{noise}}$. Registre las tres magnitudes para `TinyLM` en los pasos $0, 25, 50, 100, 200, 500, 1000, 2000, 3000$. Compruebe que el aumento de $100\times$ en $b_{\text{noise}}$ se debe principalmente a la caída de la potencia de la señal $\|\nabla f\|^2$ y que, si $\operatorname{tr}\boldsymbol{\Sigma}$ aumenta, su contribución es menor.
+1. [code] **Evolución de la señal y del ruido durante el entrenamiento.** Modifique `noise_scale` para que devuelva por separado $\operatorname{tr}\boldsymbol{\Sigma}$, $\|\nabla f\|^2$ y el cociente entre ambas magnitudes, $b_{\text{noise}}$. Registre las tres magnitudes para `TinyLM` en los pasos $0, 25, 50, 100, 200, 500, 1000, 2000, 3000$. Compruebe que el aumento de $100\times$ en $b_{\text{noise}}$ se debe principalmente a la caída de la potencia de la señal $\|\nabla f\|^2$ más que a un aumento de $\operatorname{tr}\boldsymbol{\Sigma}$.
    :exlabel:`ex_batch-size-noise-scale-over-training`
 
 <!--en:718b1d9a-->
@@ -292,7 +292,7 @@ Tamaño del lote, escala del ruido del gradiente y tamaño crítico del lote<br>
   $$\Delta x_t \approx -\eta\,\frac{\bar{g} + z\,\sigma/\sqrt{b}}{\sigma/\sqrt{b}} = \underbrace{-\eta\,\frac{\sqrt{b}}{\sigma}\,\bar{g}}_{\text{Deterministic drift}} \;-\; \underbrace{\eta\,z}_{\text{Unit-variance step noise}}$$
 
 <!--en:d180120e-->
-- **Equivalencia entre $k = b/b_0$ pasos pequeños y $1$ paso grande:** Tras $k$ pasos pequeños con $(\eta_0, b_0)$, el término acumulado que se resta en la actualización es $k \cdot \eta_0\frac{\sqrt{b_0}}{\sigma}\bar{g}$ y la varianza acumulada del ruido es $k\,\eta_0^2$. Un solo paso con un lote de tamaño $b = k b_0$ reproduce **tanto la deriva como la varianza** acumuladas si se cumple
+- **Equivalencia entre $k = b/b_0$ pasos pequeños y $1$ paso grande:** Tras $k$ pasos pequeños con $(\eta_0, b_0)$, la deriva acumulada es $k \cdot \eta_0\frac{\sqrt{b_0}}{\sigma}\bar{g}$ y la varianza acumulada del ruido es $k\,\eta_0^2$. Un solo paso con un tamaño del lote $b = k b_0$ reproduce **tanto la deriva como la varianza** acumuladas cuando:
   $$\eta(b) = \sqrt{k}\,\eta_0 = \sqrt{\frac{b}{b_0}}\;\eta_0$$
 
 <!--en:5ffde008-->
@@ -381,7 +381,7 @@ Tamaño del lote, escala del ruido del gradiente y tamaño crítico del lote<br>
 
 <!--en:0ab6a809-->
 - **Protocolo de selección en cuatro pasos:**
-  1. Fijar $b \ge b_{\text{sat}}$ para saturar los Tensor Core de la GPU.
+  1. Fijar $b \ge b_{\text{sat}}$ para saturar las unidades Tensor Core de la GPU.
   2. Medir $b_{\text{noise}}$ después del calentamiento, en el intervalo de pasos $300\text{--}500$.
   3. Elegir $b \lesssim 0.3\,b_{\text{crit}}$ si el entrenamiento está limitado por cómputo o $b \approx b_{\text{crit}}$ si lo limita el tiempo transcurrido.
   4. Ajustar la tasa de aprendizaje según $\eta \propto b$ (SGD) o $\eta \propto \sqrt{b}$ (AdamW), con calentamiento lineal.

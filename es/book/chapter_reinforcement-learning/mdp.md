@@ -461,7 +461,7 @@ La orden *abajo* (`1`) desde el estado 9 tiene tres resultados (casillas 8, 13 y
 - **Acumulación al chocar con una pared:** Si varios movimientos bloqueados dejan al agente en la misma casilla del borde, sus probabilidades se suman con `P[s, a, s_next] += p`.
 
 <!--en:833efca6-->
-::: {.slide title="Comprobación de la normalización del núcleo de transición y de la dispersión de las recompensas"}
+::: {.slide title="Normalización del núcleo y recompensas dispersas"}
 
 <!--en:0a79fcef-->
 [Comprobaciones básicas del modelo]{.kicker}
@@ -590,7 +590,7 @@ La misma convención para los estados terminales mantiene la concordancia entre 
 - **Contexto en la recurrencia y la atención:** Los agentes modernos y los LLM aplican atención al prefijo de la trayectoria $(o_0, a_0, \ldots, o_t)$.
 
 <!--en:09e1dc50-->
-::: {.slide title="Explotación de la recompensa: bucle con bonificación por acercarse"}
+::: {.slide title="Manipulación de la recompensa: bucle con bonificación por acercarse"}
 
 <!--en:708af532-->
 [Un error de diseño de la recompensa]{.kicker}
@@ -606,7 +606,7 @@ Dado que la recompensa terminal de FrozenLake es dispersa, se propone añadir $+
   $$R_{\textrm{loop}} = 0.3\big(\gamma + \gamma^3 + \gamma^5 + \cdots\big) = \frac{0.3\,\gamma}{1 - \gamma^2} \approx 2.92 > 1.30$$
 
 <!--en:56417ce4-->
-::: {.slide title="Invariancia de la política óptima con el moldeado de la recompensa mediante un potencial"}
+::: {.slide title="Invariancia del moldeado de la recompensa basado en potencial"}
 
 <!--en:828a00ef-->
 [Recompensas densas que conservan la política óptima]{.kicker}
@@ -639,7 +639,7 @@ En la generación autorregresiva de texto con un verificador que evalúa la resp
 - **Equivalencia con un bandido contextual:** El prompt $x \sim \mu_0$ es el estado inicial, la respuesta completa $y$ constituye una sola macroacción y la puntuación del verificador $r(x, y) \in \{0, 1\}$ es la recompensa inmediata.
 
 <!--en:d117e0bc-->
-::: {.slide title="Tarea del verificador: puntuación de la política de referencia frente al máximo"}
+::: {.slide title="Tarea del verificador: política de referencia frente al techo"}
 
 <!--en:9d2ab2b5-->
 [Segundo benchmark a lo largo del capítulo]{.kicker}
@@ -657,7 +657,7 @@ En la generación autorregresiva de texto con un verificador que evalúa la resp
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:9084a7af-->
-Comprobar lo aprendido sobre el modelado con MDP, el truncamiento y el moldeado de la recompensa:
+Preguntas sobre modelado con MDP, truncamiento y moldeado de la recompensa:
 
 <!--en:0727bb81-->
 1. **Diseño de un estado de Markov:** ¿Por qué un solo fotograma de Pong no constituye un estado de Markov? ¿Qué ampliación mínima del estado restablece la propiedad de Markov?

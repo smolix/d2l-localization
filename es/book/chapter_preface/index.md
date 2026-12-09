@@ -243,10 +243,10 @@ En la pestaña de cada framework se importan la biblioteca de tensores, las capa
 ::: {.slide title="Lectura de los cuadernos posteriores"}
 
 <!--en:7b48f6d3-->
-- `#@save` indica que el código pasa a formar parte de la biblioteca reutilizable `d2l`
+- `#@save` indica que el código pasa a formar parte de la biblioteca reutilizable `d2l`.
 
 <!--en:761e50f3-->
-- `#@tab` marca el código específico de MXNet, PyTorch, TensorFlow o JAX
+- `#@tab` marca el código específico de MXNet, PyTorch, TensorFlow o JAX.
 
 <!--en:1af7d3e0-->
 - La mayoría de los capítulos enseñan algoritmos. El prefacio explica el origen de los nombres y las importaciones comunes.

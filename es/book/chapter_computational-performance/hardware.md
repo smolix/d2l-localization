@@ -8,13 +8,13 @@ En la sección anterior caracterizamos una GPU mediante dos constantes, la capac
 Consideremos un GPT de 1000 millones de parámetros que genera texto token a token (véase la :numref:`sec_kv-cache`). En bf16, los pesos ocupan 2 GB y se leen todos para generar cada token. Los Tensor Core tardan 12 µs en ejecutar las operaciones aritméticas de un token ($2 \times 10^9$ operaciones de punto flotante). Leer los 2 GB de pesos lleva 2.2 ms al ancho de banda de 0.9 TB/s que se alcanza en la práctica. Por tanto, la decodificación de una sola secuencia alcanza como máximo unos 450 tokens/s y deja las unidades aritméticas inactivas más del 99 % del tiempo.
 
 <!--en:e523b495-->
-Tres hechos físicos explican esta diferencia. Los datos deben pasar de un chip a otro. De una generación a otra, el número de conductores externos al chip crece más despacio que el de transistores en su interior. Además, mover un byte consume varios órdenes de magnitud más energía que operar con él. En conjunto, estos hechos explican por qué el punto de transición (ridge point) $P/\beta$ es del orden de cientos de operaciones de punto flotante por byte y por qué ha aumentado con las sucesivas generaciones de hardware. Para el ejemplo resuelto usaremos la estación de trabajo donde ejecutamos los cuadernos de Jupyter de este libro (cuatro GPU RTX 4090 a finales de 2026). :citet:`Hennessy.Patterson.2011` estudian en profundidad la arquitectura de computadoras. En la :numref:`sec_hardware_buyers` se analiza cómo elegir el hardware.
+Tres hechos físicos explican esta diferencia. Los datos deben pasar de un chip a otro. De una generación a otra, el número de conductores externos al chip crece más despacio que el de transistores en su interior. Además, mover un byte consume varios órdenes de magnitud más energía que operar con él. En conjunto, estos hechos explican por qué el *punto de transición* (ridge point) $P/\beta$ es del orden de cientos de operaciones de punto flotante por byte y por qué ha aumentado con las sucesivas generaciones de hardware. Para el ejemplo resuelto usaremos la estación de trabajo donde ejecutamos los cuadernos de Jupyter de este libro (cuatro GPU RTX 4090 a finales de 2026). :citet:`Hennessy.Patterson.2011` estudian en profundidad la arquitectura de computadoras. En la :numref:`sec_hardware_buyers` se analiza cómo elegir el hardware.
 
 <!--en:e4c07350-->
 ## La jerarquía de memoria
 
 <!--en:27b5060f-->
-Cada byte al que accede un programa se encuentra en una jerarquía de memorias cuyos niveles más rápidos tienen menor capacidad (véase la :numref:`fig_memory_hierarchy`). Los registros y las cachés SRAM del dado (die) almacenan unos 0.1 GB y ofrecen un ancho de banda de decenas de TB/s. La DRAM de la GPU está fuera del dado. En las tarjetas para centros de datos se usa *memoria de alto ancho de banda* (high-bandwidth memory, HBM) y en las de consumo, GDDR. Esta DRAM almacena entre decenas y cientos de GB y transfiere de 1 a 8 TB/s. La DRAM del sistema anfitrión almacena cientos de GB y transfiere unos 0.5 TB/s por zócalo de CPU. La memoria flash NVMe almacena terabytes y transfiere unos 14 GB/s. El almacenamiento en red se encuentra aún más lejos del procesador.
+Cada byte al que accede un programa se encuentra en una jerarquía de memorias cuyos niveles más rápidos tienen menor capacidad (véase la :numref:`fig_memory_hierarchy`). Los registros y las cachés SRAM del *dado* (die) almacenan unos 0.1 GB y ofrecen un ancho de banda de decenas de TB/s. La DRAM de la GPU está fuera del dado. En las tarjetas para centros de datos se usa *memoria de alto ancho de banda* (high-bandwidth memory, HBM) y en las de consumo, GDDR. Esta DRAM almacena entre decenas y cientos de GB y transfiere de 1 a 8 TB/s. La DRAM del sistema anfitrión almacena cientos de GB y transfiere unos 0.5 TB/s por zócalo de CPU. La memoria flash NVMe almacena terabytes y transfiere unos 14 GB/s. El almacenamiento en red se encuentra aún más lejos del procesador.
 
 <!--en:c4043676-->
 ![Jerarquía de memoria a finales de 2026. Al descender un nivel, la cantidad de bytes que se pueden almacenar aumenta en varios órdenes de magnitud y la cantidad que se pueden transferir por segundo disminuye en varios órdenes de magnitud.](../img/mdl-perf-memory-hierarchy.svg)
@@ -32,13 +32,13 @@ La distancia determina el número de conductores. Las pilas de memoria HBM se en
 ![Ancho de banda de las vías de transferencia de datos que se usan durante el entrenamiento, a finales de 2026. Para cada enlace se indica el ancho de banda en un solo sentido. En naranja se muestran la memoria y el enlace con el anfitrión de la estación de trabajo utilizada.](../img/mdl-perf-bandwidth-ladder.svg)
 
 <!--en:48e46416-->
-El ancho de banda determina el flujo de datos en régimen estacionario. La *latencia* es el tiempo que tarda en llegar el primer byte (véase la :numref:`fig_latency_ladder`, con microbenchmarks de la RTX 4090 de :citet:`Luo.Fan.Li.ea.2024`). Enviar desde Python una operación en modo de ejecución inmediata (eager execution) consume entre 10 y 100 µs de tiempo del anfitrión. De ese tiempo, entre 1 y 5 µs corresponden al lanzamiento del kernel. En 10 µs, la RTX 4090 puede transferir 10 MB. Por eso, el costo adicional de envío domina el tiempo de ejecución de las operaciones pequeñas.
+El ancho de banda determina el flujo de datos en régimen estacionario. La *latencia* es el tiempo que tarda en llegar el primer byte (véase la :numref:`fig_latency_ladder`, con microbenchmarks de la RTX 4090 de :citet:`Luo.Fan.Li.ea.2024`). Enviar desde Python una operación en modo de *ejecución inmediata* (eager execution) consume entre 10 y 100 µs de tiempo del anfitrión. De ese tiempo, entre 1 y 5 µs corresponden al lanzamiento del kernel. En 10 µs, la RTX 4090 puede transferir 10 MB. Por eso, el costo adicional de envío domina el tiempo de ejecución de las operaciones pequeñas.
 
 <!--en:55464b1b-->
 ![Latencias en escala logarítmica. El valor resaltado indica el tiempo que consume en el anfitrión el envío de una operación del framework desde Python. Ese tiempo incluye el lanzamiento del kernel.](../img/mdl-perf-latency-ladder.svg)
 
 <!--en:72a70315-->
-La relación entre latencia y ancho de banda depende del *patrón de acceso*. La DRAM solo alcanza su ancho de banda nominal con direcciones consecutivas. Comparemos dos extracciones mediante índices (gather) de un vector fp32 de 1 GiB con `x[idx]`. Usemos primero la permutación identidad como valor de `idx` y después una permutación aleatoria. La memoria de la GPU transfiere los datos en *sectores* de 32 bytes. Cada lectura aleatoria de 4 bytes recupera un sector completo de 32 bytes. Los accesos a los vectores de índices y de salida siguen siendo secuenciales. En conjunto, la extracción aleatoria transfiere aproximadamente $3\times$ el volumen de datos de la extracción secuencial.
+La relación entre latencia y ancho de banda depende del *patrón de acceso*. La DRAM solo alcanza su ancho de banda nominal con direcciones consecutivas. Comparemos dos *extracciones mediante índices* (gather) de un vector fp32 de 1 GiB con `x[idx]`. Usemos primero la permutación identidad como valor de `idx` y después una permutación aleatoria. La memoria de la GPU transfiere los datos en *sectores* de 32 bytes. Cada lectura aleatoria de 4 bytes recupera un sector completo de 32 bytes. Los accesos a los vectores de índices y de salida siguen siendo secuenciales. En conjunto, la extracción aleatoria transfiere aproximadamente $3\times$ el volumen de datos de la extracción secuencial.
 
 <!--en:9e6597e0-->
 Con la permutación identidad, la extracción mediante índices alcanza unos 0.9 TB/s. Con la permutación aleatoria, tarda unos 37 ms ($8\text{--}11\times$ el tiempo de la extracción secuencial) y solo alcanza un tercio del ancho de banda máximo, incluso si contamos un sector completo de 32 bytes por lectura. A una escala mayor que la de los sectores de 32 bytes, la DRAM suministra los datos desde *filas* abiertas de unos pocos kilobytes. Las direcciones consecutivas comparten una fila abierta. Con direcciones aleatorias, se incurre repetidamente en la latencia de abrir una nueva fila y se producen fallos en las cachés de traducción de direcciones.
@@ -131,7 +131,7 @@ La :numref:`tab_gpu_specs` compara dos GPU para centros de datos y dos tarjetas 
 :Cuatro GPU de uso extendido. Throughput de los Tensor Core para operaciones densas con acumulación en fp32 a la frecuencia de reloj máxima, en TFLOP/s (TF). Las cifras de fp8 y fp4 de las dos tarjetas de consumo son nominales. Para fp8 se indica el doble del throughput de bf16. La cifra de fp4 de la RTX 5090 corresponde al valor anunciado por el fabricante, sin medición experimental. El ancho de banda de los enlaces se indica por sentido.
 
 <!--en:e2ddb403-->
-| | H100 SXM | B200 | RTX 4090 (la de nuestro equipo) | RTX 5090 |
+| | H100 SXM | B200 | RTX 4090 (equipo de prueba) | RTX 5090 |
 
 <!--en:5048ecd2-->
 | capacidad de memoria $C$ | 80 GB HBM3 | 180 GB HBM3e | 24 GB GDDR6X | 32 GB GDDR7 |
@@ -167,7 +167,7 @@ La :numref:`tab_gpu_specs` compara dos GPU para centros de datos y dos tarjetas 
 Mientras la GPU ejecuta las operaciones aritméticas, la CPU del sistema anfitrión se encarga de tres tareas que pueden limitar el rendimiento del entrenamiento. Envía los kernels a la GPU ($h$ por llamada), ejecuta la canalización de carga y preprocesamiento de datos y prepara las transferencias del anfitrión al dispositivo por PCIe.
 
 <!--en:8d1e251e-->
-El *motor de copia* (copy engine) de la GPU usa el acceso directo a memoria (DMA) para transferir datos por PCIe. La transferencia puede solaparse con el cómputo de los SM solo si los datos proceden de la *memoria fijada* del anfitrión (pinned memory), cuyas páginas permanecen en la RAM. Para transferir datos desde la memoria *paginable* (pageable memory), la CPU debe copiarlos primero a un búfer intermedio de memoria fijada. Comparemos las tasas de transferencia de un array de 256 MiB desde cada tipo de memoria.
+El *motor de copia* (copy engine) de la GPU usa el acceso directo a memoria (DMA) para transferir datos por PCIe. La transferencia puede solaparse con el cómputo de los SM solo si los datos proceden de la *memoria fijada* del anfitrión (pinned memory), cuyas páginas permanecen en la RAM. Para transferir datos desde la *memoria paginable* (pageable memory), la CPU debe copiarlos primero a un búfer intermedio de memoria fijada. Comparemos las tasas de transferencia de un array de 256 MiB desde cada tipo de memoria.
 
 <!--en:d65690a3-->
 La transferencia desde memoria fijada alcanza unos 23 GB/s, cerca de tres cuartas partes del límite teórico de 32 GB/s de PCIe 4.0 ×16. Esa tasa es $40\times$ menor que la de la memoria de la GPU. Desde memoria paginable, la tasa es aún menor por la copia adicional en la memoria del anfitrión. Si un conjunto de datos cabe en la memoria de la GPU, conviene mantenerlo en el dispositivo. Si los minilotes se transfieren desde el anfitrión, conviene usar memoria fijada y solapar las transferencias con el cómputo.
@@ -182,7 +182,7 @@ Los arrays para los que se especifica el tipo de memoria `'pinned_host'` residen
 ### Enlaces entre GPU
 
 <!--en:369927ea-->
-Las GPU para centros de datos se comunican mediante redes de interconexión NVLink dedicadas (450 GB/s por sentido en la H100 y 900 GB/s por sentido en la B200). Las tarjetas de consumo RTX 4090 carecen tanto de NVLink como de acceso directo entre pares (peer-to-peer, P2P) por PCIe. Como muestra la :numref:`fig_pcie_topology`, en nuestra estación de trabajo con cuatro GPU cada byte que pasa de una GPU a otra recorre un enlace PCIe 4.0 hasta la DRAM del anfitrión. Después recorre otro enlace hasta la GPU de destino. Este recorrido limita las transferencias entre GPU a la tasa de copia con memoria fijada, unos 23 GB/s (una tasa $40\times$ menor que la de NVLink 5).
+Las GPU para centros de datos se comunican mediante redes de interconexión NVLink dedicadas (450 GB/s por sentido en la H100 y 900 GB/s por sentido en la B200). Las tarjetas de consumo RTX 4090 carecen tanto de NVLink como de *acceso directo entre pares* (peer-to-peer, P2P) por PCIe. Como muestra la :numref:`fig_pcie_topology`, en nuestra estación de trabajo con cuatro GPU cada byte que pasa de una GPU a otra recorre un enlace PCIe 4.0 hasta la DRAM del anfitrión. Después recorre otro enlace hasta la GPU de destino. Este recorrido limita las transferencias entre GPU a la tasa de copia con memoria fijada, unos 23 GB/s (una tasa $40\times$ menor que la de NVLink 5).
 
 <!--en:6391251c-->
 ![Topología del equipo según `nvidia-smi topo`. Las cuatro RTX 4090 se conectan por pares a dos puentes PCIe del anfitrión, sin acceso directo entre pares ni NVLink. La vía resaltada muestra el recorrido de cada byte que pasa de una GPU a otra.](../img/mdl-perf-pcie-topology.svg)
@@ -194,7 +194,7 @@ Para nuestro GPT de 1000 millones de parámetros ($S = 4$ GB de gradientes en fp
 ## Cargas de trabajo en el modelo roofline
 
 <!--en:9eaa867a-->
-La inferencia de los modelos de lenguaje abarca dos regímenes (véase la :numref:`subsec_kv-cache-prefill-decode`). En el *prefill* se procesan en paralelo los $n$ tokens de un prompt. La intensidad aritmética es $I \approx n$ (hasta la anchura de la capa) y el rendimiento alcanza el techo de cómputo. En la *decodificación* (decode) se genera un token por paso. Cada paso lee los $2N$ bytes de los pesos en bf16 y la caché KV. La intensidad aritmética es de $I \approx 1$ FLOP/byte.
+La inferencia de los modelos de lenguaje abarca dos regímenes (véase la :numref:`subsec_kv-cache-prefill-decode`). En el *prefill* se procesan en paralelo los $n$ tokens de un prompt. La intensidad aritmética es $I \approx n$ (hasta la anchura de la capa) y el rendimiento alcanza el techo de cómputo. En la *decodificación* se genera un token por paso. Cada paso lee los $2N$ bytes de los pesos en bf16 y la caché KV. La intensidad aritmética es de $I \approx 1$ FLOP/byte.
 
 <!--en:cda2d309-->
 ### Decodificación de una sola secuencia y decodificación por lotes
@@ -206,7 +206,7 @@ Como la decodificación de una sola secuencia está limitada por el ancho de ban
 Cuando los pesos de un modelo ocupan toda la capacidad de memoria $C$ de una tarjeta, la tasa máxima de decodificación de una sola secuencia es la inversa del *tiempo de barrido de la memoria* (memory sweep time) $C/\beta$. Es el tiempo que tarda la GPU en leer una vez todos los bytes de su DRAM. Entre las cuatro GPU de la :numref:`tab_gpu_specs`, la capacidad y el ancho de banda varían en un factor de $7\text{--}8\times$, pero $C/\beta$ se mantiene cerca de **20 ms** (24 ms en la H100 y la RTX 4090, 22.5 ms en la B200 y 18 ms en la RTX 5090). Por tanto, cualquier modelo denso cuyos pesos ocupen toda la memoria de la GPU decodifica una sola secuencia a una tasa aproximada de 40 a 55 tokens/s, tanto en una tarjeta de consumo como en una GPU de gama alta para centros de datos. Este límite supone que para generar cada token se leen todos los pesos. Un modelo de mezcla de expertos (véase la :numref:`sec_moe`) solo lee los pesos de los expertos que el enrutador selecciona para cada token. Por eso decodifica más rápido de lo que sugiere $C/\beta$.
 
 <!--en:7695a731-->
-Al agrupar $B$ secuencias simultáneas en un lote (batch), repartimos el costo de leer los pesos entre $B$ tokens. La intensidad aritmética asociada a la lectura de los pesos crece según $I \approx B$ FLOP/byte hasta que $B$ alcanza el punto de transición (como se midió en la :numref:`subsec_perf-roofline-test`). Aun así, cada secuencia sigue leyendo su propia caché KV (véase la :numref:`subsec_kv-cache-batching`).
+Al agrupar $B$ secuencias simultáneas en un lote, repartimos el costo de leer los pesos entre $B$ tokens. La intensidad aritmética asociada a la lectura de los pesos crece según $I \approx B$ FLOP/byte hasta que $B$ alcanza el punto de transición (como se midió en la :numref:`subsec_perf-roofline-test`). Aun así, cada secuencia sigue leyendo su propia caché KV (véase la :numref:`subsec_kv-cache-batching`).
 
 <!--en:0d18d98a-->
 ### Reglas prácticas
@@ -215,10 +215,10 @@ Al agrupar $B$ secuencias simultáneas en un lote (batch), repartimos el costo d
 La :numref:`tab_rules_of_thumb` resume las principales constantes del hardware que usaremos en el resto del capítulo.
 
 <!--en:a97066dd-->
-:Reglas prácticas para las GPU de uso extendido de la :numref:`tab_gpu_specs`. Se indican las magnitudes características, sus valores en nuestro equipo (cuatro RTX 4090 sin acceso directo entre pares) y la importancia de cada una. Las GPU más recientes para centros de datos superan los extremos superiores de los intervalos.
+:Reglas prácticas para las GPU de uso extendido de la :numref:`tab_gpu_specs`. Se indican las magnitudes características, sus valores en el equipo de prueba (cuatro RTX 4090 sin acceso directo entre pares) y la importancia de cada una. Las GPU más recientes para centros de datos superan los extremos superiores de los intervalos.
 
 <!--en:4c142f60-->
-| magnitud | valor típico | nuestro equipo | importancia práctica |
+| magnitud | valor típico | equipo de prueba | importancia práctica |
 
 <!--en:4194e0ec-->
 | tiempo del anfitrión por llamada, $h$ | de 10 µs a 0.1 ms | 13-100 µs (:numref:`sec_perf_model`) | las operaciones pequeñas no mantienen ocupada la GPU |
@@ -369,7 +369,7 @@ La DRAM de la GPU solo alcanza su ancho de banda nominal $\beta$ con accesos coa
 **Por qué la extracción mediante índices aleatorios tarda $8\text{--}10\times$ más:** Cada transacción de memoria recupera **sectores de 32 bytes** (se desaprovechan $28$ de los $32\text{ B}$ en cada lectura aleatoria de 4 bytes). Las direcciones aleatorias obligan a abrir repetidamente **filas de la DRAM, de varios kilobytes**, y provocan fallos frecuentes de caché en la traducción de direcciones.
 
 <!--en:3253bb5b-->
-::: {.slide title="Transferencias por bloques y tamaño n_1/2 para alcanzar la mitad del ancho de banda"}
+::: {.slide title="Transferencias por bloques y tamaño n_1/2 a mitad de ancho de banda"}
 
 <!--en:a9e4506f-->
 [Modelo de transferencia de Hockney]{.kicker}
@@ -381,7 +381,7 @@ La DRAM de la GPU solo alcanza su ancho de banda nominal $\beta$ con accesos coa
 - **Barajado de datos en una unidad NVMe ($\alpha \approx 70\,\mu\text{s}$, $\beta = 14\text{ GB/s}$):** $n_{1/2} \approx \mathbf{1\text{ MB}}$. Las lecturas aleatorias de $4\text{ KB}$ desaprovechan $>99\%$ del ancho de banda de la unidad. Por eso, los conjuntos de datos deben almacenarse en bloques del orden de megabytes.
 
 <!--en:2ca8ab27-->
-::: {.slide title="El perímetro del dado como cuello de botella: la capacidad de cálculo crece con el área y la E/S con el perímetro"}
+::: {.slide title="Cuello de botella del perímetro: cómputo por área y E/S por borde"}
 
 <!--en:88086dce-->
 [Geometría del silicio]{.kicker}
@@ -396,7 +396,7 @@ La DRAM de la GPU solo alcanza su ancho de banda nominal $\beta$ con accesos coa
 - **Encapsulados con varios dados:** Al unir dos dados del área máxima que permite la retícula ($\sim 858\text{ mm}^2$ cada uno), se duplica el perímetro disponible y caben ocho pilas de HBM.
 
 <!--en:50e9371a-->
-::: {.slide title="Evolución por generaciones: la capacidad de cálculo crece más rápido que el ancho de banda"}
+::: {.slide title="Escalado generacional: el cómputo crece más que el ancho de banda"}
 
 <!--en:da7e4482-->
 [Tendencias del hardware]{.kicker}
@@ -411,7 +411,7 @@ La DRAM de la GPU solo alcanza su ancho de banda nominal $\beta$ con accesos coa
 - **Consecuencia para el sistema:** Una operación con $I = 200\text{ FLOP/B}$ que en la V100 estaba limitada por cómputo queda **limitada por el ancho de banda** en la H100 y la B200.
 
 <!--en:575c0de0-->
-::: {.slide title="Costo energético de transferir bytes y de ejecutar operaciones aritméticas"}
+::: {.slide title="Costo energético de transferir bytes frente al cálculo aritmético"}
 
 <!--en:b01d7338-->
 [Potencia y energía]{.kicker}
@@ -438,7 +438,7 @@ La DRAM de la GPU solo alcanza su ancho de banda nominal $\beta$ con accesos coa
 - **Ocupación mínima según la ley de Little:** Mantener $1.0\text{ TB/s}$ exige tener $\ge 250\text{ KB}$ en tránsito ($\sim 16$ warps activos por SM que solicitan cargas de 4 bytes). Las cuadrículas muy pequeñas no pueden ocultar la latencia de la DRAM.
 
 <!--en:6096c028-->
-::: {.slide title="Cálculo de los FLOP/s máximos a partir de los SM, la frecuencia de reloj y los Tensor Core"}
+::: {.slide title="Cálculo de los FLOP/s máximos con SM, reloj y Tensor Core"}
 
 <!--en:f9421e0b-->
 [Tensor Core]{.kicker}
@@ -471,7 +471,7 @@ La DRAM de la GPU solo alcanza su ancho de banda nominal $\beta$ con accesos coa
 La comparación de dos GPU de gama alta para centros de datos con dos tarjetas de consumo muestra las concesiones de estas últimas en capacidad de memoria, ancho de banda e interconexión entre GPU:
 
 <!--en:6fbf18ae-->
-| Especificación | H100 SXM | B200 | RTX 4090 (equipo de pruebas) | RTX 5090 |
+| Especificación | H100 SXM | B200 | RTX 4090 (equipo de prueba) | RTX 5090 |
 
 <!--en:698f600d-->
 | **Capacidad de memoria ($C$)** | $80\text{ GB HBM3}$ | $180\text{ GB HBM3e}$ | $24\text{ GB GDDR6X}$ | $32\text{ GB GDDR7}$ |
@@ -492,7 +492,7 @@ La comparación de dos GPU de gama alta para centros de datos con dos tarjetas d
 | **Enlace entre GPU (por sentido)** | NVLink 4 ($450\text{ GB/s}$) | NVLink 5 ($900\text{ GB/s}$) | PCIe 4.0 ($\le 32\text{ GB/s}$) | PCIe 5.0 ($\le 64\text{ GB/s}$) |
 
 <!--en:4b9de433-->
-::: {.slide title="Transferencias del anfitrión al dispositivo: memoria paginable frente a memoria fijada"}
+::: {.slide title="Transferencias anfitrión-dispositivo: memoria paginable y fijada"}
 
 <!--en:59dc1eb4-->
 [Vías de transferencia de datos del anfitrión]{.kicker}
@@ -507,19 +507,19 @@ Los motores de copia DMA de la GPU solo pueden transferir minilotes por PCIe en 
 - **Regla práctica:** Mantener los conjuntos de datos pequeños en la DRAM de la GPU. Si los datos llegan desde el anfitrión, reservar allí memoria fijada para los lotes (`pin_memory=True` / `'pinned_host'`) y copiarlos de forma asíncrona (`non_blocking=True`).
 
 <!--en:017b8b3c-->
-::: {.slide title="Enlaces entre GPU: redes NVLink frente a PCIe a través de la memoria del anfitrión"}
+::: {.slide title="Enlaces entre GPU: redes NVLink frente a PCIe vía anfitrión"}
 
 <!--en:6827c9e1-->
 [Topología de un sistema con varias GPU]{.kicker}
 
 <!--en:f0aa8e1a-->
-- **Sin NVLink ni acceso directo entre pares (P2P) por PCIe:** Como muestra `nvidia-smi topo`, cada byte que se intercambia entre dos GPU de nuestra estación de trabajo llega por un enlace PCIe 4.0 $\times 16$ a la DRAM del anfitrión. Después recorre otro enlace hasta la GPU de destino. La tasa de transferencia de $\le 23\text{ GB/s}$ es casi **$40\times$ menor** que los $900\text{ GB/s}$ de NVLink 5.
+- **Sin NVLink ni acceso directo entre pares (P2P) por PCIe:** Como muestra `nvidia-smi topo`, cada byte que se intercambia entre dos GPU de la estación de trabajo llega por un enlace PCIe 4.0 $\times 16$ a la DRAM del anfitrión. Después recorre otro enlace hasta la GPU de destino. La tasa de transferencia de $\le 23\text{ GB/s}$ es casi **$40\times$ menor** que los $900\text{ GB/s}$ de NVLink 5.
 
 <!--en:6c670de2-->
-- **Efecto en nuestro GPT de 1000 millones de parámetros ($4\text{ GB}$ de gradientes en `fp32`):** Una transferencia de gradientes tarda $\ge 0.17\text{ s}$ por PCIe a través de la memoria del anfitrión, frente a $< 5\text{ ms}$ por NVLink 5.
+- **Efecto en el GPT de 1000 millones de parámetros ($4\text{ GB}$ de gradientes en `fp32`):** Una transferencia de gradientes tarda $\ge 0.17\text{ s}$ por PCIe a través de la memoria del anfitrión, frente a $< 5\text{ ms}$ por NVLink 5.
 
 <!--en:c434f3fb-->
-::: {.slide title="Inferencia de los LLM en el modelo roofline: prefill frente a decodificación"}
+::: {.slide title="Inferencia de LLM en el modelo roofline: prefill y decodificación"}
 
 <!--en:2881e5bb-->
 [Análisis de cargas de trabajo]{.kicker}
@@ -550,7 +550,7 @@ Para un modelo de lenguaje autorregresivo con $N$ parámetros almacenados en `bf
 - **Decodificación por lotes ($B$ secuencias):** Cada lectura de un peso sirve para generar $B$ tokens ($I \approx B$). El throughput total crece linealmente hasta que $B \approx I^*$.
 
 <!--en:9809da66-->
-::: {.slide title="Repaso de conceptos: ancho de banda del hardware, formatos y decodificación"}
+::: {.slide title="Repaso de conceptos: ancho de banda, formatos y decodificación"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}

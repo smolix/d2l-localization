@@ -2,7 +2,7 @@
 # Regiones de confianza y Proximal Policy Optimization
 
 <!--en:25d8cdf3-->
-Los agentes de la :numref:`sec_deeprl` y la :numref:`sec_actorcritic` recopilan ocho episodios, dan un solo paso de gradiente y descartan el lote. Cuando el agente ya equilibra bien el poste, esos ocho episodios suponen cuatro mil pasos de experiencia, y toda esa información se destina a una única actualización. Además, el paso no tiene protección: nada impide que una actualización grande desplace mucho la política, y el siguiente lote se recopila entonces con la política que haya resultado de esa actualización. ¿Podemos dar varios pasos sobre un mismo lote y hasta dónde pueden llegar?
+Los agentes de la :numref:`sec_deeprl` y la :numref:`sec_actorcritic` recopilan ocho episodios, dan un solo paso de gradiente y descartan el lote. Cuando el agente ya equilibra bien la barra, esos ocho episodios suponen cuatro mil pasos de experiencia, y toda esa información se destina a una única actualización. Además, el paso no tiene protección: nada impide que una actualización grande desplace mucho la política, y el siguiente lote se recopila entonces con la política que haya resultado de esa actualización. ¿Podemos dar varios pasos sobre un mismo lote y hasta dónde pueden llegar?
 
 <!--en:c14d7554-->
 La respuesta parte de un hecho sobre los parámetros. Un mismo cambio en los parámetros puede dejar el comportamiento de una política casi intacto o alterarlo por completo según el punto de partida, de modo que el tamaño de paso en el espacio de parámetros no controla la magnitud que importa: el cambio en el comportamiento. En 2015, John Schulman y sus colaboradores decidieron controlar directamente ese cambio. Trust Region Policy Optimization (TRPO) acota la divergencia entre la distribución de acciones anterior y la nueva en los estados visitados, a partir de un teorema sobre cuánta mejora garantiza un paso así :cite:`Schulman.Levine.Abbeel.ea.2015`. Dos años después, Proximal Policy Optimization (PPO) sustituyó la restricción por un objetivo recortado que cualquier optimizador de gradiente puede ejecutar :cite:`Schulman.Wolski.Dhariwal.ea.2017`. PPO se convirtió en el método de gradiente de política de referencia, desde robots simulados hasta el ajuste fino (fine-tuning) de modelos de lenguaje con retroalimentación humana :cite:`ouyang2022training`.
@@ -236,7 +236,7 @@ Con el recorte, los pesos permanecen casi iguales hasta la época 20. Sin él, e
 La política sin recorte es casi determinista, y la media armónica queda a una décima aproximadamente del tamaño efectivo de la muestra de la variante sin recorte, ligeramente por debajo porque la política no llega a ser del todo determinista. El tamaño efectivo de la muestra mide cuán uniformemente se reparten los pesos; ignora las ventajas y los estados que visitaría la nueva política, por lo que complementa la divergencia y la fracción de recorte en lugar de sustituirlas.
 
 <!--en:45a39582-->
-Por último, un agente entrenado con recorte, al actuar de forma voraz sobre la acción más probable para eliminar el ruido del muestreo, debería equilibrar el poste hasta el límite de tiempo:
+Por último, un agente entrenado con recorte, al actuar de forma voraz sobre la acción más probable para eliminar el ruido del muestreo, debería equilibrar la barra hasta el límite de tiempo:
 
 <!--en:dd9691d3-->
 ### Recogida vectorizada y minilotes
@@ -393,8 +393,8 @@ Un lote on-policy de miles de pasos de interacción con el entorno debería apro
        necesarios hasta que los últimos ocho episodios completados promedien al
        menos 475. Una implementación correcta necesita unos 45 000 pasos, entre
        35 000 y 55 000 en la mayoría de las semillas: más que la variante de
-       cuatro épocas del experimento de reutilización de la
-       :numref:`subsec_ppo_reuse`, que necesita unos 25 000.
+       cuatro épocas del experimento de reutilización
+       de la :numref:`subsec_ppo_reuse`, que necesita unos 25 000.
     1. Eleve la tasa de aprendizaje del crítico a $10^{-2}$, la tasa de nuestro
        bucle, y mantenga la del actor en $10^{-3}$. Ahora una implementación
        correcta alcanza 475 en unos 15 000 a 20 000 pasos, menos que
@@ -672,7 +672,7 @@ Cada iteración externa recoge 8 episodios, congela las ventajas GAE estandariza
 En cada iteración: recoger episodios, congelar ventajas y log-probabilidades anteriores, reajustar el crítico y ejecutar las épocas del actor:
 
 <!--en:d603e5e5-->
-::: {.slide title="La reutilización de lotes reduce a la mitad los pasos de interacción con el entorno"}
+::: {.slide title="Reutilizar lotes reduce a la mitad los pasos en el entorno"}
 
 <!--en:a7187495-->
 [Eficiencia muestral]{.kicker}
@@ -696,7 +696,7 @@ En cada iteración: recoger episodios, congelar ventajas y log-probabilidades an
 - Con tasa de aprendizaje $10^{-2}$ y 20 épocas por lote, **todas las semillas de PPO con recorte (8/8)** alcanzan 500 y sostienen la tarea por encima de 250.
 
 <!--en:220b0d08-->
-- **Sin recorte**, las pasadas repetidas sin límite saturan la política: en 64 semillas, solo $\sim 1$ de cada $20$ sostiene la tarea y **la mitad terminan muertas** con retorno $\sim 9$ (empujando el carro siempre hacia el mismo lado hasta que cae el poste).
+- **Sin recorte**, las pasadas repetidas sin límite saturan la política: en 64 semillas, solo $\sim 1$ de cada $20$ sostiene la tarea y **la mitad terminan muertas** con retorno $\sim 9$ (empujando el carro siempre hacia el mismo lado hasta que cae la barra).
 
 <!--en:55b34704-->
 - Reducir la tasa de aprendizaje del actor $10\times$ hasta $10^{-3}$ evita el colapso sin recorte, pero ralentiza la convergencia de $24\text{k}$ a $\sim 40\text{k}$ pasos.

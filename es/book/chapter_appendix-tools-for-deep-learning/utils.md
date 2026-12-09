@@ -32,7 +32,7 @@ La clase `ProgressBoard` de la :numref:`sec_oo-design` dibuja en el hilo que la 
 `run_seeds` ejecuta un generador de entrenamiento una vez por semilla y apila las curvas que produce en un único array de forma (semilla, paso, ...), la entrada que espera `plot_curves`. Los agentes off-policy informan una vez por episodio y cada semilla completa un número distinto de episodios; `on_grid` traslada esos registros por episodio a una cuadrícula común de pasos de interacción con el entorno, de modo que también puedan apilarse y representarse.
 
 <!--en:896c846c-->
-Las implementaciones en JAX de los agentes de aprendizaje por refuerzo actúan sobre un estado a la vez y se actualizan con lotes cuya longitud varía de un lote a otro. El código compilado se indexa por la estructura de la red, la forma de sus entradas y el optimizador, por lo que tres funciones auxiliares mantienen reducido el número de compilaciones. `forward_np` compila una pasada hacia adelante por cada estructura de red y lee los parámetros actuales de la red en cada llamada, de modo que los pasos del optimizador no requieren recompilación. `_pad` y `_bucket` rellenan un lote hasta la siguiente potencia de dos (al menos 64 filas), lo que permite reutilizar una actualización compilada en lotes de distintas longitudes; `padded` rellena conjuntamente varios arrays de un mismo lote y añade una máscara que señala las filas reales, para que una actualización pueda excluir el relleno (padding) de sus medias. `shared_adam` mantiene un único `optax.adam` por tasa de aprendizaje, de modo que los agentes creados con la misma tasa de aprendizaje comparten sus actualizaciones compiladas, y `plain_sgd` hace lo mismo para el SGD básico, que algunos experimentos emplean en lugar de Adam.
+Las implementaciones en JAX de los agentes de aprendizaje por refuerzo actúan sobre un estado a la vez y se actualizan con lotes cuya longitud varía de un lote a otro. El código compilado se indexa por la estructura de la red, la forma de sus entradas y el optimizador, por lo que tres funciones auxiliares mantienen reducido el número de compilaciones. `forward_np` compila una pasada hacia adelante por cada estructura de red y lee los parámetros actuales de la red en cada llamada, de modo que los pasos del optimizador no requieren recompilación. `_pad` y `_bucket` rellenan un lote hasta la siguiente potencia de dos (al menos 64 filas), lo que permite reutilizar una actualización compilada en lotes de distintas longitudes; `padded` rellena conjuntamente varios arrays de un mismo lote y añade una máscara que señala las filas reales, para que una actualización pueda excluir el relleno de sus medias. `shared_adam` mantiene un único `optax.adam` por tasa de aprendizaje, de modo que los agentes creados con la misma tasa de aprendizaje comparten sus actualizaciones compiladas, y `plain_sgd` hace lo mismo para el SGD básico, que algunos experimentos emplean en lugar de Adam.
 
 <!--en:5c6c9a8f-->
 ## Redes de características para puntuaciones de imágenes
@@ -101,7 +101,7 @@ Todo `d2l.Module`, `d2l.DataModule` y `d2l.Trainer` hereda de `d2l.HyperParamete
   - Guarda el diccionario depurado en `self.hparams` y vincula cada clave como atributo de instancia mediante `setattr(self, k, v)`.
 
 <!--en:229da384-->
-::: {.slide title="Gráficos para publicación: d2l.plot y formato de ejes logarítmicos"}
+::: {.slide title="Gráficos de publicación: d2l.plot y ejes logarítmicos"}
 
 <!--en:d365bbe0-->
 [Primitivas de visualización]{.kicker}
@@ -125,7 +125,7 @@ Todo `d2l.Module`, `d2l.DataModule` y `d2l.Trainer` hereda de `d2l.HyperParamete
 - **Marcadores de punto único y control en compilación (`show`):** Dibuja `marker='o'` en series de 1 punto o `val_*`, y omite redibujados intermedios cuando `D2L_NB_CAPTURE=1` para que la compilación del libro guarde solo el fotograma final.
 
 <!--en:1143ae47-->
-::: {.slide title="Trayectorias de optimización 2D y cuadrículas de imágenes y mapas de calor" only="pytorch,jax"}
+::: {.slide title="Trayectorias 2D y cuadrículas de imágenes y mapas de calor" only="pytorch,jax"}
 
 <!--en:e3a4d4a8-->
 [Visualización espacial]{.kicker}
@@ -185,7 +185,7 @@ Todo `d2l.Module`, `d2l.DataModule` y `d2l.Trainer` hereda de `d2l.HyperParamete
 - **Características perceptuales de 128 dimensiones (`FeatureCNN`):** Redimensiona las entradas a $32 \times 32$, las pasa por 3 bloques Conv-BN-ReLU-MaxPool ($[32, 64, 128]$) y entrena durante 15 épocas con Adam de un ciclo usando flujos PRNG locales aislados.
 
 <!--en:f3935fd8-->
-::: {.slide title="Gradientes de embeddings con VJP personalizado para vocabularios pequeños" only="jax"}
+::: {.slide title="Gradientes de embeddings con VJP para vocabularios cortos" only="jax"}
 
 <!--en:7b6efe39-->
 [Solución a la contención en kernels de GPU]{.kicker}
@@ -197,7 +197,7 @@ Todo `d2l.Module`, `d2l.DataModule` y `d2l.Trainer` hereda de `d2l.HyperParamete
 - **VJP personalizado mediante GEMM one-hot (`d2l.Embed`):** Para $V \le 1{,}024$, reemplaza los scatter-add atómicos por una contracción densa en paralelo en los Tensor Core (`einsum`), y recurre a `nnx.Embed` cuando $V > 1{,}024$.
 
 <!--en:243bd110-->
-::: {.slide title="Caché de datos, enmascaramiento de secuencias y paridad heredada"}
+::: {.slide title="Caché de datos, máscaras de secuencia y paridad heredada"}
 
 <!--en:d4ed1d1e-->
 [E/S y cobertura de frameworks]{.kicker}
@@ -209,7 +209,7 @@ Todo `d2l.Module`, `d2l.DataModule` y `d2l.Trainer` hereda de `d2l.HyperParamete
 - **Enmascaramiento y bucles heredados:** `sequence_mask` y `MaskedSoftmaxCELoss` anulan los tokens de relleno, mientras que las funciones auxiliares heredadas (`train_ch6`, `train_seq2seq`) mantienen la compatibilidad con las pestañas anteriores de MXNet/TF.
 
 <!--en:5e0c30b8-->
-::: {.slide title="Repaso de conceptos: funcionamiento interno de las utilidades de d2l" only="jax"}
+::: {.slide title="Repaso de conceptos: diseño interno de utilidades d2l" only="jax"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
@@ -227,7 +227,7 @@ Comprobar la comprensión de los mecanismos numéricos y de sistemas de `d2l`:
 3. ¿Por qué `d2l.Embed` vuelve del producto matricial one-hot al scatter-add estándar de `nnx.Embed` cuando el tamaño del vocabulario supera $1{,}024$?
 
 <!--en:034be31e-->
-::: {.slide title="Repaso de conceptos: funcionamiento interno de las utilidades de d2l (cont.)" only="jax"}
+::: {.slide title="Repaso de conceptos: diseño interno de utilidades d2l (cont.)" only="jax"}
 
 <!--en:929b7671-2-->
 [Comprobación de lo aprendido]{.kicker}
@@ -245,7 +245,7 @@ Comprobar la comprensión de los mecanismos numéricos y de sistemas de `d2l`:
 3. Materializar un tensor one-hot $\mathbf{O}$ de forma `(B, T, V)` cuesta $O(BTV)$ de memoria y $O(BTVd)$ operaciones de punto flotante: resulta barato con $V = 256\text{--}1024$ (donde la contención atómica es mayor), pero prohibitivo con $V = 32{,}000\text{--}128{,}000$ (donde las frecuencias de los tokens también se reparten más entre las filas).
 
 <!--en:6d3f6571-->
-::: {.slide title="Repaso de conceptos: funcionamiento interno de las utilidades de d2l" except="jax"}
+::: {.slide title="Repaso de conceptos: diseño interno de utilidades d2l" except="jax"}
 
 <!--en:929b7671-3-->
 [Comprobación de lo aprendido]{.kicker}

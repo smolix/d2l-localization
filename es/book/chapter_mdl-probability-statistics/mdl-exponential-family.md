@@ -1004,8 +1004,8 @@ y $a-1$ y $b-1$ a la moda.
     1. Sean $V_1,\dots,V_K$ variables independientes con distribución
        $\mathrm{Exp}(1)$ y sea $\mathbf z\in\mathbb R^K$ un vector de logits.
        Use (b) para demostrar que $\operatorname{argmax}_k\,(z_k-\log V_k)$ se
-       distribuye según las probabilidades de la función softmax de la
-       :eqref:`eq_mdl-exp_family_softmax`. Como $-\log V_k$ sigue la
+       distribuye según las probabilidades de la función softmax
+       de la :eqref:`eq_mdl-exp_family_softmax`. Como $-\log V_k$ sigue la
        distribución de Gumbel estándar, esta es una segunda demostración de que
        el ruido de Gumbel produce la función softmax.
    :exlabel:`ex_mdl-distributions-exponential-races`
@@ -1014,8 +1014,8 @@ y $a-1$ y $b-1$ a la moda.
 1. **Entropía máxima en los enteros.** Considere distribuciones
    $(p_0,p_1,p_2,\dots)$ sobre $\{0,1,2,\dots\}$ con una media fija $m>0$.
     1. Maximice la entropía de Shannon $H[p]=-\sum_k p_k\log p_k$ sujeta a
-       $\sum_k p_k=1$ y $\sum_k k\,p_k=m$ mediante multiplicadores de Lagrange
-       (:numref:`subsec_mdl-lagrange-multipliers`). Demuestre que el punto
+       $\sum_k p_k=1$ y $\sum_k k\,p_k=m$ mediante multiplicadores
+       de Lagrange (:numref:`subsec_mdl-lagrange-multipliers`). Demuestre que el punto
        estacionario es una distribución geométrica $p_k=(1-r)\,r^k$ y exprese
        $r$ en función de $m$.
     1. Repita la deducción para la entropía relativa a $h(k)=1/k!$,
@@ -1027,7 +1027,7 @@ y $a-1$ y $b-1$ a la moda.
        recuentos grandes codifica la elección de la medida base?
     1. Un punto estacionario de un lagrangiano no tiene por qué ser un máximo.
        Use la proposición de entropía máxima para demostrar que las dos
-       distribuciones de (a) y (b) son los maximizadores globales, presentando
+       distribuciones de (a) y (b) son los maximizadores globales al expresar
        cada una como miembro de una familia exponencial cuya media es igual a
        $m$.
    :exlabel:`ex_mdl-distributions-max-entropy-integers`
@@ -1154,8 +1154,8 @@ y $a-1$ y $b-1$ a la moda.
        Cambie de variable de $\eta$ a $\lambda$, incluido el jacobiano, y
        demuestre que la distribución a priori sobre $\lambda$ es una
        distribución gamma. Identifique su forma y su tasa, y compruebe que la
-       actualización reproduce la distribución a posteriori gamma de la
-       :numref:`subsec_mdl-other-conjugate-pairs`.
+       actualización reproduce la distribución a posteriori gamma
+       de la :numref:`subsec_mdl-other-conjugate-pairs`.
     1. Para la distribución de Bernoulli, $\eta=\log\frac{\theta}{1-\theta}$ y
        $A(\eta)=\log(1+e^\eta)$. Demuestre que la distribución a priori sobre
        $\theta$ es $\mathrm{Beta}(\nu,\kappa-\nu)$, y halle los valores de
@@ -1433,7 +1433,7 @@ Verificación del muestreador Gumbel-max con $\mathbf{z} = (2, 1, 0.1, -1)$ en $
 - **Media frente a moda:** La media a posteriori $\frac{a+x}{a+b+n}$ emplea los pseudorrecuentos $(a, b)$ (lo que da la regla de Laplace $\frac{x+1}{n+2} = \frac{2}{3}$ bajo $\mathrm{Beta}(1,1)$), mientras que la moda $\frac{a+x-1}{a+b+n-2}$ emplea $(a-1, b-1)$.
 
 <!--en:c0f2cdd9-->
-::: {.slide title="Contracción a posteriori y distribuciones a priori no conjugadas en cuadrícula"}
+::: {.slide title="Contracción y distribuciones a priori no conjugadas en cuadrícula"}
 
 <!--en:fdd53a3b-->
 [Actualización beta analítica frente a integración numérica 1D]{.kicker}

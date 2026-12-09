@@ -5,7 +5,7 @@
 La mayoría de las secuencias que modelamos en este capítulo son textos. Esto plantea una dificultad que no presentaba la serie numérica sintética de la :numref:`sec_sequence`. Las redes neuronales operan con vectores de números, pero el texto llega como una cadena de caracteres sin procesar. Antes de entrenar un modelo de lenguaje, debemos decidir cómo dividir la cadena en *tokens* (las unidades básicas que tratamos como observaciones $x_t$) y cómo asignar un índice numérico a cada token. Esta decisión de preprocesamiento parece trivial, pero determina el tamaño de las capas de embedding y de salida, la longitud de la secuencia de cada documento que lee el modelo e incluso la dificultad de tareas como la aritmética. Si dividimos *The Time Machine* en caracteres individuales, el modelo debe recorrer unos 170 000 pasos temporales. Si dividimos el texto en palabras enteras, el modelo necesita una clase de salida para cada una de las cerca de 4600 palabras distintas y sigue sin poder representar las palabras que no aparecieron durante el entrenamiento. Por eso, cada modelo de lenguaje moderno incluye un tokenizador propio y conviene considerarlo parte integral del modelo.
 
 <!--en:0cf745c7-->
-Empezamos por comparar la tokenización por caracteres y la tokenización por palabras, que representan los dos extremos del compromiso entre el tamaño del vocabulario y la longitud de la secuencia. Después, tomamos los bytes del texto como alfabeto base universal. A partir de los datos, aprendemos un vocabulario de subpalabras (subwords) mediante la *codificación por pares de bytes* (byte pair encoding, BPE), el método en el que se basa la familia de modelos GPT :cite:`Sennrich.Haddow.Birch.2015,Radford.Wu.Child.ea.2019`. La implementación desde cero ocupa apenas unas decenas de líneas de Python y reproduce token por token el tokenizador de producción de GPT-2.
+Empezamos por comparar la tokenización por caracteres y la tokenización por palabras, que representan los dos extremos del compromiso entre el tamaño del vocabulario y la longitud de la secuencia. Después, tomamos los bytes del texto como alfabeto base universal. A partir de los datos, aprendemos un vocabulario de subpalabras mediante la *codificación por pares de bytes* (byte pair encoding, BPE), el método en el que se basa la familia de modelos GPT :cite:`Sennrich.Haddow.Birch.2015,Radford.Wu.Child.ea.2019`. La implementación desde cero ocupa apenas unas decenas de líneas de Python y reproduce token por token el tokenizador de producción de GPT-2.
 
 <!--en:ffe055fe-->
 ## Lectura del conjunto de datos
@@ -65,7 +65,7 @@ El costo de este alfabeto universal se refleja en la longitud de las secuencias.
 ### La regla de fusión
 
 <!--en:bc4f8f56-->
-La codificación por pares de bytes (BPE) surgió como método de compresión. Consiste en sustituir el par de bytes adyacentes más frecuente por un símbolo nuevo y repetir la operación :cite:`Gage.1994`. :citet:`Sennrich.Haddow.Birch.2015` aplicaron la misma regla a los caracteres de cada palabra para obtener subpalabras destinadas a la traducción automática. GPT-2 volvió a aplicarla directamente a los bytes :cite:`Radford.Wu.Child.ea.2019`. Aquí implementamos esta variante. Parte de los 256 símbolos de un byte y amplía el vocabulario con una regla voraz (greedy). En cada iteración, cuenta las apariciones de cada *par* de tokens adyacentes en el corpus de entrenamiento y fusiona el par más frecuente en un único token nuevo. Repite el proceso hasta que el vocabulario alcanza el tamaño deseado. Cada fusión (merge) acorta el corpus en tantos tokens como apariciones del par se sustituyen. Por eso, la BPE actúa como un algoritmo de compresión voraz y el vocabulario que aprende forma un diccionario de los fragmentos que más se repiten en el corpus.
+La codificación por pares de bytes (BPE) surgió como método de compresión. Consiste en sustituir el par de bytes adyacentes más frecuente por un símbolo nuevo y repetir la operación :cite:`Gage.1994`. :citet:`Sennrich.Haddow.Birch.2015` aplicaron la misma regla a los caracteres de cada palabra para obtener subpalabras destinadas a la traducción automática. GPT-2 volvió a aplicarla directamente a los bytes :cite:`Radford.Wu.Child.ea.2019`. Aquí implementamos esta variante. Parte de los 256 símbolos de un byte y amplía el vocabulario con una regla voraz. En cada iteración, cuenta las apariciones de cada *par* de tokens adyacentes en el corpus de entrenamiento y fusiona el par más frecuente en un único token nuevo. Repite el proceso hasta que el vocabulario alcanza el tamaño deseado. Cada fusión (merge) acorta el corpus en tantos tokens como apariciones del par se sustituyen. Por eso, la BPE actúa como un algoritmo de compresión voraz y el vocabulario que aprende forma un diccionario de los fragmentos que más se repiten en el corpus.
 
 <!--en:3b03658c-->
 Al seguir el algoritmo a mano, vemos cómo funciona. Consideremos un corpus de ejemplo con cinco palabras distintas y ocho apariciones en total:
@@ -158,7 +158,7 @@ Para activar la pretokenización basta con pasar `pattern` a `BPETokenizer`. La 
 ## Tokens especiales
 
 <!--en:613a6f50-->
-Los pipelines de entrenamiento y de atención de solicitudes de inferencia necesitan además un pequeño conjunto de tokens de control cuyo significado corresponde a la *infraestructura* y es ajeno al contenido del texto. El token `<pad>` rellena las secuencias más cortas para que todas las de un lote (batch) tengan la misma longitud. El token `<bos>` marca el inicio de una secuencia y `<eos>` permite al modelo indicar que ha terminado de generar texto (los decodificadores de la :numref:`sec_decoding` lo detectan como señal de parada). En `BPETokenizer` situamos estos identificadores especiales *por encima* del intervalo de identificadores de la BPE. Este invariante de seguridad garantiza por diseño que la codificación de texto ordinario nunca produzca por accidente un token especial. De lo contrario, cualquier documento o mensaje de usuario que contuviera los caracteres literales `"<eos>"` podría introducir una señal de control directamente en el flujo de entrada del modelo. Esta es una vía clásica de *inyección de prompts* (prompt injection), en la que se interpreta texto no fiable del usuario como una instrucción del sistema. Por eso, el método `encode` trata las cadenas que representan tokens especiales como bytes ordinarios, salvo que quien lo invoque pase explícitamente `allow_special=True`. Esta protección tiene su equivalente en `tiktoken`, donde la comprobación `allowed_special` genera un error por defecto si aparece una de esas cadenas.
+Los pipelines de entrenamiento y de atención de solicitudes de inferencia necesitan además un pequeño conjunto de tokens de control cuyo significado corresponde a la *infraestructura* y es ajeno al contenido del texto. El token `<pad>` rellena las secuencias más cortas para que todas las de un lote tengan la misma longitud. El token `<bos>` marca el inicio de una secuencia y `<eos>` permite al modelo indicar que ha terminado de generar texto (los decodificadores de la :numref:`sec_decoding` lo detectan como señal de parada). En `BPETokenizer` situamos estos identificadores especiales *por encima* del intervalo de identificadores de la BPE. Este invariante de seguridad garantiza por diseño que la codificación de texto ordinario nunca produzca por accidente un token especial. De lo contrario, cualquier documento o mensaje de usuario que contuviera los caracteres literales `"<eos>"` podría introducir una señal de control directamente en el flujo de entrada del modelo. Esta es una vía clásica de *inyección de prompts* (prompt injection), en la que se interpreta texto no fiable del usuario como una instrucción del sistema. Por eso, el método `encode` trata las cadenas que representan tokens especiales como bytes ordinarios, salvo que quien lo invoque pase explícitamente `allow_special=True`. Esta protección tiene su equivalente en `tiktoken`, donde la comprobación `allowed_special` genera un error por defecto si aparece una de esas cadenas.
 
 <!--en:3e924bc0-->
 ## Tokenizadores en la práctica
@@ -265,7 +265,7 @@ Del texto a los tokens<br>**caracteres frente a palabras · bytes UTF-8 · codif
 ::: {.slide title="Por qué la tokenización forma parte integral del modelo"}
 
 <!--en:687ed302-->
-[Motivación y modelo conceptual básico]{.kicker}
+[Motivación e idea central]{.kicker}
 
 <!--en:6c0bcf33-->
 - **Parámetros de las capas de embedding y de salida:** A cada token de $\mathcal{V}$ le corresponden una fila de $\mathbf{E} \in \mathbb{R}^{|\mathcal{V}| \times d}$ y una columna de $\mathbf{W}_{\textrm{hq}} \in \mathbb{R}^{h \times |\mathcal{V}|}$. Estas matrices reúnen el $89\%$ de los parámetros de la RNN de §{sec_rnn}.
@@ -418,10 +418,10 @@ Para codificar cualquier fragmento de bytes, `_encode_chunk` fusiona en cada pas
 Al aprender un vocabulario BPE de 1024 tokens ($1024 - 256 = 768$ fusiones) directamente a partir del texto original de *The Time Machine*, se observa una progresión desde los bigramas frecuentes hasta las palabras propias del dominio:
 
 <!--en:215f957a-->
-- **Primeras fusiones (`256..263`):** Pares de letras frecuentes en inglés y terminaciones con un espacio final (`b'e '`, `b'th'`, `b't '`, `b'in'`, `b'd '`, `b'er'`)
+- **Primeras fusiones (`256..263`):** Pares de letras frecuentes en inglés y terminaciones con un espacio final (`b'e '`, `b'th'`, `b't '`, `b'in'`, `b'd '`, `b'er'`).
 
 <!--en:03b4d7c7-->
-- **Últimas fusiones (`1016..1023`):** Raíces morfológicas y palabras completas, algunas con su espacio final (`b'ering '`, `b'door'`, `b'after '`)
+- **Últimas fusiones (`1016..1023`):** Raíces morfológicas y palabras completas, algunas con su espacio final (`b'ering '`, `b'door'`, `b'after '`).
 
 <!--en:8fb6d105-->
 - **Problema de esta fusión:** El token `[b'Time Traveller ']` reúne dos palabras distintas y un espacio final en una sola entrada del vocabulario.
@@ -436,7 +436,7 @@ Al aprender un vocabulario BPE de 1024 tokens ($1024 - 256 = 768$ fusiones) dire
 La BPE asigna identificadores consecutivos en el orden de aprendizaje. Si, tras entrenar un tokenizador con un vocabulario de 4096 tokens, se conservan solo las fusiones con identificador $< |\mathcal{V}|$, se obtiene el mismo tokenizador que si se hubiera detenido el entrenamiento al alcanzar un vocabulario de tamaño $|\mathcal{V}|$:
 
 <!--en:b73e8d96-->
-- **Ganancia por duplicación del vocabulario:** Al representar los bytes UTF-8 por token en función de $\log |\mathcal{V}|$ en el intervalo $256 \to 4{,}096$, se obtiene una recta aproximada. Cada vez que se duplica $|\mathcal{V}|$, la ganancia es de unos $0.7$-$1$ bytes por token.
+- **Ganancia por duplicación del vocabulario:** Al representar los bytes UTF-8 por token en función de $\log |\mathcal{V}|$ en el intervalo $256 \to 4{,}096$, se obtiene una recta aproximada. Cada vez que se duplica $|\mathcal{V}|$, la ganancia es de entre $0.7$ y $1$ bytes por token.
 
 <!--en:afddaa28-->
 - **Menos apariciones en las fusiones tardías:** La fusión con identificador 256 sustituye miles de apariciones de `b'e '`, mientras que la fusión con identificador 4095 solo sustituye unas pocas.
@@ -505,7 +505,7 @@ Los tokenizadores BPE por bytes que se usan en producción (GPT-2/3/4, Llama 3) 
 - **Regularidades estadísticas universales del inglés:** Las primeras cuatro fusiones que el tokenizador de GPT-2 aprendió con 40 GB de WebText (`b' t'`, `b' a'`, `b'he'`, `b'in'`, con rangos `256..259`) son **idénticas** a las primeras cuatro que el tokenizador del ejemplo aprendió con una sola novela corta de 1895.
 
 <!--en:c10788fa-->
-- **Coincidencia exacta:** Al cargar los 50 256 rangos de GPT-2 con `BPETokenizer.from_tiktoken('gpt2')`, la codificación coincide token por token con la de `tiktoken` en texto con prosa, números decimales, signos diacríticos, símbolos monetarios y emojis.
+- **Coincidencia exacta:** Al cargar los 50 257 rangos de GPT-2 con `BPETokenizer.from_tiktoken('gpt2')`, la codificación coincide token por token con la de `tiktoken` en texto con prosa, números decimales, signos diacríticos, símbolos monetarios y emojis.
 
 <!--en:4de4ee11-->
 ::: {.slide title="Relaciones de compresión con vocabularios del dominio y de producción de uso general"}
@@ -547,7 +547,7 @@ Las decisiones sobre la tokenización de subpalabras explican directamente dos c
 Comprobar la comprensión de la codificación BPE y de la pretokenización en producción:
 
 <!--en:1b186310-->
-1. **Orden de los rangos frente al par situado más a la izquierda:** Supongamos que un tokenizador BPE aprende dos fusiones en este orden: `('b', 'c') -> 256` (rango 256) y luego `('a', 'b') -> 257` (rango 257). ¿Cómo se segmenta la cadena `"abc"` con (a) la regla del menor rango y con (b) la regla ingenua del par situado más a la izquierda? ¿Qué segmentación coincide con el resultado del entrenamiento?
+1. **Orden de los rangos frente al par situado más a la izquierda:** Si un tokenizador BPE aprende dos fusiones en este orden: `('b', 'c') -> 256` (rango 256) y luego `('a', 'b') -> 257` (rango 257). ¿Cómo se segmenta la cadena `"abc"` con (a) la regla del menor rango y con (b) la regla ingenua del par situado más a la izquierda? ¿Qué segmentación coincide con el resultado del entrenamiento?
 
 <!--en:707f2b15-->
 2. **Traza de ejecución de la pretokenización de GPT-2:** ¿En qué fragmentos exactos divide `BPETokenizer.GPT2_PATTERN` la oración `"I've got 1234 cats!"` antes de que se apliquen las fusiones BPE?

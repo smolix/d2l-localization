@@ -2,7 +2,7 @@
 # Memoria y precisión
 
 <!--en:1b1b676a-->
-En las secciones anteriores estudiamos cuánto tarda un paso de entrenamiento. Para ejecutarlo, hace falta que quepa en la memoria de la GPU. Al entrenar el GPT de 1000 millones de parámetros con Adam en fp32, se almacenan cuatro valores en fp32 por parámetro: el peso, su gradiente y las dos estimaciones de momentos de Adam. Ese estado ocupa $16N \approx 15.1$ GiB de los 24 GiB de una RTX 4090 antes de leer un solo token. En los aproximadamente 9 GiB restantes deben caber las *activaciones* que se guardan durante la pasada hacia adelante para la retropropagación. Estas ocupan varios megabytes por token. Por eso, en la tarjeta solo caben dos o tres secuencias de 1024 tokens. Los modelos de lenguaje de gran tamaño se entrenan con lotes globales (global batches) de entre medio millón y varios millones de tokens :cite:`brown2020language`.
+En las secciones anteriores estudiamos cuánto tarda un paso de entrenamiento. Para ejecutarlo, hace falta que quepa en la memoria de la GPU. Al entrenar el GPT de 1000 millones de parámetros con Adam en fp32, se almacenan cuatro valores en fp32 por parámetro: el peso, su gradiente y las dos estimaciones de momentos de Adam. Ese estado ocupa $16N \approx 15.1$ GiB de los 24 GiB de una RTX 4090 antes de leer un solo token. En los aproximadamente 9 GiB restantes deben caber las *activaciones* que se guardan durante la pasada hacia adelante para la retropropagación. Estas ocupan varios megabytes por token. Por eso, en la tarjeta solo caben dos o tres secuencias de 1024 tokens. Los modelos de lenguaje de gran tamaño se entrenan con *lotes globales* (global batches) de entre medio millón y varios millones de tokens :cite:`brown2020language`.
 
 <!--en:08d5b1b3-->
 La memoria que ocupa un paso de entrenamiento consta de un término fijo, proporcional al número de parámetros $N$, y de un término para las activaciones, proporcional al número de tokens $n$. Calculamos ambos términos para el GPT y contrastamos el recuento con el pico de memoria medido. Estudiamos tres técnicas que reducen la memoria que ocupan las activaciones o el número de tokens por microlote. Con la *precisión mixta* se hacen cálculos en 16 bits. Con el *guardado selectivo de activaciones* (activation checkpointing) se guardan algunas activaciones y se recalculan las demás durante la pasada hacia atrás. Con la *acumulación de gradientes* se divide un lote global grande en microlotes que se procesan uno tras otro. Ninguna de las tres técnicas reduce los $16N$ bytes que ocupa el estado de entrenamiento. Estudiaremos cómo repartir ese estado entre varias GPU en la :numref:`sec_sharding`.
@@ -48,7 +48,7 @@ Contemos los valores que se guardan por token tomando como unidad la anchura $d 
 
 <!--en:618cc827-->
 * **Subcapa FFN con SwiGLU:** La RMSNorm previa a la FFN guarda su entrada ($d$). La proyección de la puerta y la proyección de expansión comparten la salida normalizada ($d$). La operación $\textrm{SiLU}(\mathbf{g})
-  \odot \mathbf{u}$ y la proyección de reducción guardan la puerta $\mathbf{g}$, la puerta activada $\textrm{SiLU}(\mathbf{g})$, la salida de la proyección de expansión $\mathbf{u}$ y el producto de estas dos últimas. Son cuatro vectores de igual anchura, con un total de $\tfrac{8}{3}d \approx 10.7d$ valores. En total, la subcapa guarda unos $12.7d$ valores.
+  \odot \mathbf{u}$ y la proyección de reducción guardan la puerta $\mathbf{g}$, la puerta activada $\textrm{SiLU}(\mathbf{g})$, la salida de la proyección de expansión $\mathbf{u}$ y el producto de estas dos últimas. Son cuatro vectores de anchura $\tfrac{8}{3}d \approx 10.7d$ valores en total. En total, la subcapa guarda unos $12.7d$ valores.
 
 <!--en:0a944e88-->
 En total, un bloque fusionado guarda $18.7d\text{--}19.7d \approx \mathbf{20d}$ valores por token (**160 KiB** en fp32 para $d = 2048$). Compárese con el recuento de $16d$ valores para los bloques de GPT-3 sin puerta en :citet:`Korthikanti.Casper.Lym.ea.2022`. Como la atención fusionada vuelve a calcular sus $T \times T$ pesos en el propio chip durante la pasada hacia atrás, ningún término del recuento crece con la longitud de secuencia $T$. Por último, la pérdida de entropía cruzada guarda $V = 50{,}257$ logaritmos de probabilidades en fp32 por token (**196 KiB**), más de lo que guarda un bloque Transformer entero.
@@ -63,7 +63,7 @@ Al evaluar `saved_bytes` en modelos GPT de 1 y 2 bloques para dos valores del ta
 PyTorch ejecuta `scaled_dot_product_attention`, RMSNorm y SiLU en un kernel fusionado por operación. Así almacena exactamente el mínimo teórico de $18.7d$ valores (149 KiB) por token y por bloque. Para el embedding, la proyección de salida y la pérdida, almacena 212 KiB por token.
 
 <!--en:be07bff6-->
-Antes de la compilación con XLA, `jax.vjp` registra $29.0d$ valores (232 KiB) por bloque. Esto se debe a que `nnx.RMSNorm` y `jax.nn.silu` se definen mediante expresiones compuestas que operan elemento a elemento. Sus arrays intermedios quedan entre los valores residuales del producto vector-jacobiana (vector-Jacobian product, VJP) antes de la compilación. Más adelante examinaremos el plan de memoria de XLA para ver si el programa compilado los conserva todos.
+Antes de la compilación con XLA, `jax.vjp` registra $29.0d$ valores (232 KiB) por bloque. Esto se debe a que `nnx.RMSNorm` y `jax.nn.silu` se definen mediante expresiones compuestas que operan elemento a elemento. Sus arrays intermedios quedan entre los valores residuales del *producto vector-jacobiana* (vector-Jacobian product, VJP) antes de la compilación. Más adelante examinaremos el plan de memoria de XLA para ver si el programa compilado los conserva todos.
 
 <!--en:0b255017-->
 ### Presupuesto de memoria
@@ -114,7 +114,7 @@ El entrenamiento con precisión mixta (véase la :numref:`sec_numerics`) mantien
 Las dos entradas del flujo residual que se usan en las normalizaciones de cada bloque se mantienen en fp32 (4 bytes por valor). De los aproximadamente $20d$ valores guardados por bloque y por token, solo pasan a bf16 (2 bytes por valor) los que corresponden a los otros 18 vectores. Así, la memoria que ocupan las activaciones guardadas de cada bloque se reduce a aproximadamente $(2 \cdot 4 + 18 \cdot 2) / (20 \cdot 4) = 0.55$ de la que ocupaban en fp32:
 
 <!--en:1b9e8559-->
-Las activaciones de un bloque pasan a ocupar entre $0.58\text{--}0.60$ de la memoria que ocupaban en fp32. Conservar copias de los pesos en bf16 durante el paso aumenta la memoria fija de los parámetros de $16N = 15.1$ GiB a $18N = 17.0$ GiB. Solo quedan 7.0 GiB para las activaciones. Las copias adicionales de los pesos consumen gran parte de la memoria que se ahorra en activaciones. Por eso, el número máximo de tokens que caben en una tarjeta de 24 GiB solo aumenta entre el 15 % y el 27 %.
+Las activaciones de un bloque pasan a ocupar alrededor de $0.58\text{--}0.60$ de la memoria que ocupaban en fp32. Conservar copias de los pesos en bf16 durante el paso aumenta la memoria fija de los parámetros de $16N = 15.1$ GiB a $18N = 17.0$ GiB. Solo quedan 7.0 GiB para las activaciones. Las copias adicionales de los pesos consumen gran parte de la memoria que se ahorra en activaciones. Por eso, el número máximo de tokens que caben en una tarjeta de 24 GiB solo aumenta entre el 15 % y el 27 %.
 
 <!--en:e4019812-->
 La principal ventaja de la precisión mixta con bf16 es el aumento de la velocidad, con una mejora menor en capacidad. En la RTX 4090, los Tensor Core alcanzan 165 TFLOP/s con bf16, el doble de los 82.6 TFLOP/s de tf32 y fp32. Para distinguir el efecto de los Tensor Core (tf32 frente a fp32 escalar) del efecto de los operandos de 16 bits (bf16 frente a tf32), medimos un paso de SGD con un lote de 2048 ejemplos en un MLP de tres capas y anchura 8192 limitado por cómputo. El cálculo requiere $1.1 \times 10^{12}$ operaciones de punto flotante por paso. El modelo roofline da un tiempo mínimo de cálculo de 13.3 ms a 82.6 TFLOP/s y de 6.7 ms a 165 TFLOP/s. A estos tiempos se suman unos 1.3 ms para la actualización de SGD, limitada por el ancho de banda.
@@ -132,13 +132,13 @@ El cálculo en fp32 estricto en unidades escalares alcanza cerca del 60 % de su 
 ## Guardado selectivo de activaciones
 
 <!--en:ad36e6e4-->
-Para multiplicar el número de tokens que caben en una tarjeta, hay que guardar menos activaciones por paso. Durante la pasada hacia adelante, el *guardado selectivo de activaciones* (activation checkpointing) conserva solo la entrada de cada bloque Transformer ($d$ valores en fp32, es decir, $4d$ bytes por token). Durante la pasada hacia atrás se vuelven a calcular las activaciones internas, bloque por bloque (véase la :numref:`subsec_activation_checkpointing` y :cite:`Chen.Xu.Zhang.ea.2016`). Esto cuesta una pasada adicional hacia adelante (aproximadamente un 33 % más de cálculo, es decir, $8N$ operaciones de punto flotante por token en lugar de $6N$). A cambio, el pico de memoria por token para los $L$ bloques se reduce de $L a + a_\textrm{out} + \Delta$ a un máximo de
+Para multiplicar el número de tokens que caben en una tarjeta, hay que guardar menos activaciones por paso. Durante la pasada hacia adelante, el *guardado selectivo de activaciones* conserva solo la entrada de cada bloque Transformer ($d$ valores en fp32, es decir, $4d$ bytes por token). Durante la pasada hacia atrás se vuelven a calcular las activaciones internas, bloque por bloque (véase la :numref:`subsec_activation_checkpointing` y :cite:`Chen.Xu.Zhang.ea.2016`). Esto cuesta una pasada adicional hacia adelante (aproximadamente un 33 % más de cálculo, es decir, $8N$ operaciones de punto flotante por token en lugar de $6N$). A cambio, el pico de memoria por token para los $L$ bloques se reduce de $L a + a_\textrm{out} + \Delta$ a un máximo de
 
 <!--en:7bc14ba6-->
 donde $a$ es la memoria de activaciones por token del único bloque que se vuelve a calcular en ese momento y $\Delta$ es la diferencia entre el pico medido y el recuento (véase la :numref:`subsec_mp-measuring`).
 
 <!--en:02e06fd9-->
-Con el guardado selectivo de activaciones por bloque, los 18 bloques juntos solo almacenan $18 \times 8 = 144$ KiB/token, menos de lo que ocupan por sí solas la capa de salida y la pérdida. Así, el número de tokens que caben en memoria se multiplica por más de tres, hasta situarse entre 10 000 y 15 000. Con esta técnica caben *menos* tokens en bf16 que en fp32. Los $2N$ bytes adicionales de las copias de los pesos en bf16, junto con la mayor memoria que ocupan en PyTorch la capa de salida y la pérdida en bf16, superan el ahorro en activaciones del único bloque que se vuelve a calcular. En ese punto, los logits de salida y la pérdida de entropía cruzada ocupan la mayor parte de la memoria por token. Calcular la proyección de salida y la pérdida por grupos de tokens, con un punto de control propio para cada grupo, elimina ese cuello de botella con solo un $2dV / (6N) \approx 3\%$ más de operaciones de punto flotante (ejercicio :exref:`ex_mp-chunked-loss`).
+Con el guardado selectivo de activaciones por bloque, los 18 bloques juntos solo almacenan $18 \times 8 = 144$ KiB/token, menos de lo que ocupan por sí solas la capa de salida y la pérdida. Así, el número de tokens que caben en memoria se multiplica por más de tres, hasta situarse entre 10 000 y 15 000. Con esta técnica caben *menos* tokens en bf16 que en fp32. Los $2N$ bytes adicionales de las copias de los pesos en bf16, junto con la mayor memoria que ocupan en PyTorch la capa de salida y la pérdida en bf16, superan el ahorro en activaciones del único bloque que se vuelve a calcular. En ese punto, los logits de salida y la pérdida de entropía cruzada ocupan la mayor parte de la memoria por token. Calcular la proyección de salida y la pérdida por grupos de tokens, aplicando guardado selectivo por separado a cada grupo, elimina ese cuello de botella con solo un $2dV / (6N) \approx 3\%$ más de operaciones de punto flotante (ejercicio :exref:`ex_mp-chunked-loss`).
 
 <!--en:3c1a4739-->
 Midamos el efecto del guardado selectivo de activaciones por bloque en una pila de 4 bloques con dos secuencias de 1024 tokens. Entre las entradas de los cuatro bloques y la salida final deberían almacenarse $5 \times 4d = 40$ KiB/token:
@@ -251,7 +251,7 @@ La memoria de un paso de entrenamiento tiene un componente fijo asociado a los p
 
 <!--en:46a8d21a-->
 6. [extended] **Cálculo de la pérdida por grupos de tokens.** ●● Con el guardado selectivo de activaciones por bloque, la capa de salida y la pérdida de entropía cruzada del GPT ocupan más memoria por token que los 18 bloques juntos. Esto se debe a que, para cada token, el cálculo de la pérdida materializa $V = 50{,}257$ logaritmos de probabilidades y sus gradientes.
-    1. Implemente la proyección de salida y la pérdida de entropía cruzada para procesar los tokens en grupos de tamaño $n_c = 1024$. Aplique un punto de control al cálculo de cada grupo para que los logits y los logaritmos de probabilidades solo existan para un grupo a la vez. Compruebe que la pérdida y los gradientes coinciden con los de la versión que procesa todos los tokens a la vez.
+    1. Implemente la proyección de salida y la pérdida de entropía cruzada para procesar los tokens en grupos de tamaño $n_c = 1024$. Aplique guardado selectivo al cálculo de cada grupo para que los logits y los logaritmos de probabilidades solo existan para un grupo a la vez. Compruebe que la pérdida y los gradientes coinciden con los de la versión que procesa todos los tokens a la vez.
     1. Prediga el tamaño máximo del microlote para el GPT de 18 bloques en una tarjeta de 24 GiB con guardado selectivo de activaciones por bloque y cálculo de la pérdida por grupos de tokens. En el GPT de 2 bloques, mida cuánto aumenta el pico de memoria por cada token adicional y cuánto dura cada paso.
    :exlabel:`ex_mp-chunked-loss`
 
@@ -262,7 +262,7 @@ La memoria de un paso de entrenamiento tiene un componente fijo asociado a los p
 Jerarquía de memoria, precisión y guardado selectivo de activaciones<br>**presupuestos de memoria para parámetros y activaciones · precisión mixta (`bf16`/`tf32`) · guardado selectivo de activaciones · acumulación de gradientes**
 
 <!--en:5ada6313-->
-::: {.slide title="Un GPT de mil millones de parámetros ocupa 15 de los 24 GiB antes de leer datos"}
+::: {.slide title="Un GPT de 1000 millones ocupa 15 de 24 GiB antes de leer datos"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -277,7 +277,7 @@ Jerarquía de memoria, precisión y guardado selectivo de activaciones<br>**pres
 - **Del microlote al lote global:** Para alcanzar lotes globales de $0.5\text{M+}$ tokens se necesitan precisión mixta, guardado selectivo de activaciones y acumulación de gradientes.
 
 <!--en:b4948744-->
-::: {.slide title="Memoria fija del estado de entrenamiento: 16 bytes por parámetro con Adam"}
+::: {.slide title="Estado fijo de entrenamiento: 16 bytes por parámetro con Adam"}
 
 <!--en:689800b4-->
 [Memoria de los parámetros]{.kicker}
@@ -301,7 +301,7 @@ La memoria que ocupan los parámetros del modelo, los gradientes y el estado del
 | **Adam con precisión mixta (`bf16`)** | Los cuatro valores en `fp32` ($16\text{ B}$) + una copia del peso en `bf16` ($2\text{ B}$) | **$18\text{ B}$** | **$17.0\text{ GiB}$** |
 
 <!--en:d32982ca-->
-::: {.slide title="Ciclo de vida de las activaciones: pico de memoria al inicio de la pasada hacia atrás"}
+::: {.slide title="Ciclo de vida de activaciones: pico al iniciar la pasada hacia atrás"}
 
 <!--en:e4fb8700-->
 [Memoria de activaciones]{.kicker}
@@ -343,10 +343,10 @@ La memoria que ocupan los parámetros del modelo, los gradientes y el estado del
 - **Cabezal de salida ($a_{\textrm{out}} + \Delta$):** La normalización final y los $V$ logaritmos de probabilidades en `fp32` suman $212\text{ KiB/tok}$. Se añade el exceso $\Delta$ del pico medido sobre ese recuento.
 
 <!--en:a3355120-->
-::: {.slide title="Memoria de las activaciones guardadas: 18.7d valores por token y por bloque fusionado" only="pytorch"}
+::: {.slide title="Verificación de bytes guardados: 18.7d por bloque fusionado" only="pytorch"}
 
 <!--en:d876201b-->
-[Punto de extensión de diferenciación automática para guardar tensores]{.kicker}
+[Punto de extensión para tensores guardados]{.kicker}
 
 <!--en:13b32ee9-->
 Se instala el punto de extensión con `torch.autograd.graph.saved_tensors_hooks` y se calculan las diferencias entre 1 y 2 secuencias y entre 1 y 2 bloques. Así se obtiene por separado el número exacto de bytes que guardan por token un bloque ($a$) y el cabezal de salida ($a_{\textrm{out}}$):
@@ -355,7 +355,7 @@ Se instala el punto de extensión con `torch.autograd.graph.saved_tensors_hooks`
 - **Coincidencia exacta con la teoría:** PyTorch ejecuta cada una de las operaciones `scaled_dot_product_attention`, `RMSNorm` y `F.silu` en un solo kernel fusionado. Por eso cada bloque guarda el mínimo teórico de **$18.7d = 149\text{ KiB/token}$**.
 
 <!--en:637865ed-->
-::: {.slide title="Memoria de las activaciones guardadas: valores residuales antes de la fusión frente al plan de XLA" only="jax"}
+::: {.slide title="Verificación de bytes guardados: residuos VJP frente a XLA" only="jax"}
 
 <!--en:89a2d393-->
 [Recuento de valores residuales del VJP]{.kicker}
@@ -385,7 +385,7 @@ A la memoria fija del estado de entrenamiento ($16N$ bytes si los gradientes se 
 - **Profundidad duplicada a 36 bloques ($N = 1.92\text{B}$):** El estado de entrenamiento ocupa $16N = 28.6\text{ GiB} > 24\text{ GiB}$. Para que quepa siquiera un token, hay que repartir los $16N$ bytes de ese estado entre varias GPU (§{sec_sharding}).
 
 <!--en:6b60deb1-->
-::: {.slide title="Pico de memoria medido: 8V bytes adicionales por token en la entropía cruzada" only="pytorch"}
+::: {.slide title="Pico de memoria medido: exceso de 8V en la entropía cruzada" only="pytorch"}
 
 <!--en:b0470c61-->
 [Pico de memoria frente al recuento]{.kicker}
@@ -409,7 +409,7 @@ En JAX, XLA planifica la asignación estática de búferes antes de la ejecució
 - **El plan coincide con el recuento:** Al pasar de $4{,}096$ a $8{,}192$ tokens, el pico previsto aumenta unos $690\text{ KiB/token}$. Este aumento concuerda con los $692\text{ KiB}$ por token del recuento del VJP sin compilar ($2 \times 29d$ más el cabezal de salida). Por tanto, $\Delta \approx 0$ y el recuento puede servir como presupuesto de memoria.
 
 <!--en:113f4caf-->
-::: {.slide title="Cronología de las reservas y liberaciones de memoria en las pasadas hacia adelante y hacia atrás y en el paso del optimizador" only="pytorch"}
+::: {.slide title="Cronología de memoria en las pasadas y el paso del optimizador" only="pytorch"}
 
 <!--en:53e9a906-->
 [Traza del asignador de memoria]{.kicker}
@@ -436,7 +436,7 @@ Al registrar cada evento del asignador de memoria con caché de CUDA durante un 
 - **Sin necesidad de escalado de la pérdida:** `bfloat16` y `float32` tienen un exponente de 8 bits y, por tanto, un rango dinámico similar ($\sim 10^{\pm 38}$).
 
 <!--en:701a8a6a-->
-::: {.slide title="Memoria con bf16: un 40 % menos por bloque en activaciones y 2N bytes más de estado fijo"}
+::: {.slide title="bf16 reduce un 40 % las activaciones y añade 2N de estado fijo"}
 
 <!--en:77e24226-->
 [Precisión y capacidad]{.kicker}
@@ -454,7 +454,7 @@ En precisión mixta con `bfloat16`, las dos entradas del flujo residual de cada 
 [Precisión y throughput]{.kicker}
 
 <!--en:c78cfbc1-->
-La precisión mixta mejora sobre todo la **velocidad**. Para distinguir el efecto de usar los Tensor Core del de usar operandos de 16 bits, se mide un paso de SGD en un MLP de 3 capas y anchura 8192 limitado por cómputo. El paso requiere $1.1 \times 10^{12}\text{ FLOPs/step}$. El tiempo mínimo de cálculo es de $13.3\text{ ms}$ a $82.6\text{ TFLOP/s}$ y de $6.7\text{ ms}$ a $165.2\text{ TFLOP/s}$. A estos tiempos se suman $1.3\text{ ms}$ para la actualización de SGD en `fp32`:
+La precisión mixta es ante todo una optimización de **velocidad**. Para distinguir el efecto de usar los Tensor Core del de usar operandos de 16 bits, se mide un paso de SGD en un MLP de 3 capas y anchura 8192 limitado por cómputo. El paso requiere $1.1 \times 10^{12}\text{ FLOPs/step}$. El tiempo mínimo de cálculo es de $13.3\text{ ms}$ a $82.6\text{ TFLOP/s}$ y de $6.7\text{ ms}$ a $165.2\text{ TFLOP/s}$. A estos tiempos se suman $1.3\text{ ms}$ para la actualización de SGD en `fp32`:
 
 <!--en:46c13e10-->
 - **`fp32` escalar $\to$ `tf32` en los Tensor Core ($\sim 1.5\times$):** El límite teórico de $82.6\text{ TFLOP/s}$ y el almacenamiento de 32 bits son iguales en ambos casos. Con las instrucciones de los Tensor Core que operan sobre bloques de matrices se alcanza una utilización del $\sim 90\%$, frente al $\sim 60\%$ de las unidades aritmético-lógicas escalares.
@@ -463,7 +463,7 @@ La precisión mixta mejora sobre todo la **velocidad**. Para distinguir el efect
 - **`tf32` $\to$ `bf16` en los Tensor Core ($1.5\text{--}1.75\times$):** El tiempo de multiplicación de matrices se reduce a la mitad, hasta $\sim 6.7\text{ ms}$. La actualización de SGD en `fp32`, limitada por el ancho de banda, sigue tardando $1.3\text{ ms}$. El tiempo de conversión de los pesos también se mantiene.
 
 <!--en:8a4c6133-->
-::: {.slide title="Guardado selectivo de activaciones: O(L) entradas y un solo bloque con activaciones internas en memoria"}
+::: {.slide title="Guardado selectivo de activaciones: O(L) entradas y un bloque activo"}
 
 <!--en:777658c7-->
 [Guardado selectivo de activaciones]{.kicker}
@@ -475,7 +475,7 @@ La precisión mixta mejora sobre todo la **velocidad**. Para distinguir el efect
 - **Pasada hacia atrás:** Se repite la pasada hacia adelante del bloque $\ell$ justo antes de retropropagar el gradiente por el bloque $\ell$. Así, solo se conservan las activaciones internas de **1 bloque** ($a$) a la vez. El aumento del número de operaciones de punto flotante es $\le 33\%$.
 
 <!--en:2fbd2f14-->
-::: {.slide title="Número máximo de tokens según la precisión y el guardado selectivo de activaciones"}
+::: {.slide title="Capacidad en tokens según la precisión y el guardado selectivo"}
 
 <!--en:c78a0932-->
 [Comparación de capacidad]{.kicker}
@@ -490,7 +490,7 @@ Al evaluar $M(n) \le 24\text{ GiB}$ para el GPT de 18 bloques y mil millones de 
 - **Un resultado inesperado:** Con el guardado selectivo por bloque y el recálculo de cada bloque completo, en `bf16` caben *menos* tokens que en `fp32`. Los $2N = 1.9\text{ GiB}$ adicionales para las copias de los pesos en `bf16` y, en PyTorch, la mayor memoria que ocupan la capa de salida y la pérdida superan el ahorro en el único bloque que se vuelve a calcular a la vez.
 
 <!--en:74dda592-->
-::: {.slide title="Medición del guardado selectivo de activaciones: 40 KiB/token y un 25 % más de tiempo por paso"}
+::: {.slide title="Medición del guardado selectivo: 40 KiB/token y +25 % de tiempo"}
 
 <!--en:38d4e3d0-->
 [Medición del guardado selectivo de activaciones]{.kicker}
@@ -499,7 +499,7 @@ Al evaluar $M(n) \le 24\text{ GiB}$ para el GPT de 18 bloques y mil millones de 
 En una pila de 4 bloques ($d = 2048$ en `float32`), el guardado selectivo de activaciones conserva solo las $4$ entradas de los bloques y la salida final ($5 \times 4d = 40\text{ KiB/token}$):
 
 <!--en:d9957b97-->
-- **Memoria según lo previsto y costo adicional moderado:** Los tensores guardados ocupan exactamente los $40\text{ KiB/token}$ previstos. El pico de memoria disminuye considerablemente y el tiempo por paso aumenta solo un **$\sim 25\%$**. El aumento queda por debajo del $33\%$ previsto por el recuento de operaciones porque los kernels fusionados de la pasada hacia atrás incorporan el recálculo elemento a elemento.
+- **Memoria según lo previsto y costo adicional moderado:** Los bytes guardados bajan exactamente a la predicción de $40\text{ KiB/token}$. El pico de memoria disminuye considerablemente y el tiempo por paso aumenta solo un **$\sim 25\%$**. El aumento queda por debajo del $33\%$ previsto por el recuento de operaciones porque los kernels fusionados de la pasada hacia atrás incorporan el recálculo elemento a elemento.
 
 <!--en:c9c4191c-->
 ::: {.slide title="Recálculo selectivo y pérdida de entropía cruzada por grupos de tokens"}
@@ -514,10 +514,10 @@ Una vez que el guardado selectivo por bloque reduce a $144\text{ KiB/token}$ la 
 - **Recálculo selectivo (Korthikanti et al., 2022):** Las multiplicaciones de matrices concentran la mayoría de las operaciones de punto flotante del bloque. Las operaciones elemento a elemento ocupan la mayor parte de la memoria de activaciones ($\sim 5d$ valores entre la puerta activada de SwiGLU y su producto, o las puntuaciones de atención de $T \times T$ sin fusión). Guardar en caché las salidas de `mm` y recalcular solo las operaciones elemento a elemento de bajo costo ahorra una cantidad considerable de memoria sin añadir apenas operaciones de punto flotante.
 
 <!--en:5e1bf855-->
-- **Proyección de salida y pérdida de entropía cruzada por grupos de tokens:** Los logits de salida y la pérdida ($a_{\textrm{out}} + \Delta \approx 605\text{ KiB/token}$) ocupan **$4\times$ la memoria por token de los 18 bloques juntos con guardado selectivo**. Por eso se evalúan la proyección de salida y la entropía cruzada por grupos de $1{,}024$ tokens, con un punto de control por grupo. Así se evita el pico de memoria de los tensores de anchura $V$ para todo el microlote con solo un $2dV / (6N) \approx 3\%$ más de operaciones de punto flotante.
+- **Proyección de salida y pérdida de entropía cruzada por grupos de tokens:** Los logits de salida y la pérdida ($a_{\textrm{out}} + \Delta \approx 605\text{ KiB/token}$) ocupan **$4\times$ la memoria por token de los 18 bloques juntos con guardado selectivo**. Por eso se evalúan la proyección de salida y la entropía cruzada por grupos de $1{,}024$ tokens, con guardado selectivo por grupo. Así se evita el pico de memoria de los tensores de anchura $V$ para todo el microlote con solo un $2dV / (6N) \approx 3\%$ más de operaciones de punto flotante.
 
 <!--en:8a2795f9-->
-::: {.slide title="Acumulación de gradientes y costo adicional de 2I*/n por tráfico de memoria"}
+::: {.slide title="Acumulación de gradientes y costo adicional de tráfico 2I*/n"}
 
 <!--en:21a8cff2-->
 [Acumulación de gradientes]{.kicker}
@@ -529,7 +529,7 @@ Una vez que el guardado selectivo por bloque reduce a $144\text{ KiB/token}$ la 
 - **Costo adicional de $2I^*/n$ por tráfico de memoria:** A partir del segundo microlote, se leen los gradientes acumulados ($4N$) y los nuevos ($4N$) y se escribe su suma ($4N$). Elegir siempre el mayor tamaño de microlote $n$ que quepa en memoria sin guardado selectivo adicional.
 
 <!--en:daa4fdef-->
-::: {.slide title="Medición de la acumulación de gradientes: mitad del pico de memoria por encima de los pesos y equivalencia numérica"}
+::: {.slide title="Acumulación medida: mitad del pico de memoria y gradientes exactos"}
 
 <!--en:0f3f0df9-->
 [Medición de la acumulación de gradientes]{.kicker}
@@ -541,7 +541,7 @@ En el GPT de 2 bloques, dividir el lote de $4{,}096$ tokens en $m = 4$ microlote
 - **Pico de memoria y tiempo por paso:** El pico de memoria, excluida la que ocupan los pesos, se reduce aproximadamente a la mitad. Quedan el búfer de gradiente persistente de $4N = 0.77\text{ GiB}$ y las activaciones de $1{,}024$ tokens. El tiempo por paso aumenta un $\sim 10\text{--}18\%$, como predice $2I^*/n$.
 
 <!--en:e7c89f71-->
-::: {.slide title="Repaso de conceptos: presupuestos de memoria, recálculo de activaciones y acumulación de gradientes"}
+::: {.slide title="Repaso de conceptos: memoria, recálculo y acumulación de gradientes"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}

@@ -74,7 +74,7 @@ Con las capas `Dropout` del framework dentro de `Sequential`, podemos expresar e
 ## Efectos del dropout cuando hay ruido en las etiquetas
 
 <!--en:f05f1e41-->
-Con las $60{,}000$ imágenes del conjunto de entrenamiento de Fashion-MNIST, un MLP sin regularización apenas se sobreajusta en 20 épocas. Por tanto, el dropout tiene poco margen para mejorar el resultado. Para observar su efecto cuando la red tiende a memorizar etiquetas incorrectas, retomamos el benchmark de $1{,}000$ imágenes con ruido en las etiquetas que usamos en la :numref:`subsec_early_stopping`. Con `d2l.corrupt` reasignamos al azar el $40\%$ de las etiquetas de entrenamiento. Tras la reasignación, el $\sim 36\%$ de los ejemplos tiene una etiqueta incorrecta. La siguiente máscara booleana identifica esos ejemplos: `wrong = labels != y`.
+Con las $60{,}000$ imágenes del conjunto de entrenamiento de Fashion-MNIST, un MLP sin regularización apenas se sobreajusta en 20 épocas, lo que deja poco margen para apreciar el efecto del dropout. Para observar cómo combate la memorización severa, retomamos el benchmark de $1{,}000$ imágenes con ruido en las etiquetas de la :numref:`subsec_early_stopping` y reasignamos al azar el $40\%$ de las etiquetas de entrenamiento mediante `d2l.corrupt` (lo que deja un $\sim 36\%$ de etiquetas incorrectas, identificadas con la máscara booleana `wrong = labels != y`):
 
 <!--en:f0109cff-->
 Entrenamos `DropoutMLP` durante $200$ épocas con `(X, labels)` y comparamos dos probabilidades de dropout en ambas capas ocultas: `p = 0` (sin dropout) y `p = 0.5`. Con `d2l.Tracker` registramos tanto la exactitud en el subconjunto de entrenamiento con etiquetas incorrectas `X[wrong]` como la exactitud en los datos reservados para validación `X_val`:
@@ -152,7 +152,7 @@ Regularización con dropout mediante ruido multiplicativo en las capas ocultas<b
 - **Tres regularizadores complementarios:** El decaimiento de pesos penaliza los valores altos de la norma al cuadrado de los pesos, $\|\mathbf{W}\|_{\textrm{F}}^2$. La parada temprana detiene el entrenamiento antes de que la red memorice el ruido en las últimas etapas. En cada paso de entrenamiento, el **dropout** (Srivastava et al., 2014) pone a cero cada unidad oculta con probabilidad $p$.
 
 <!--en:d367b0d1-->
-- **Prevención de la coadaptación entre unidades ocultas:** Cuando las unidades siempre están presentes juntas, un grupo de neuronas puede especializarse en corregir errores aislados de entrenamiento. El enmascaramiento aleatorio obliga a cada unidad a extraer características que resulten útiles junto con subconjuntos aleatorios de otras unidades.
+- **Prevención de la coadaptación entre unidades ocultas:** Cuando las unidades siempre están presentes juntas, un grupo de neuronas puede especializarse en corregir errores de entrenamiento aislados. El enmascaramiento aleatorio obliga a cada unidad a extraer características útiles junto con subconjuntos aleatorios de otras unidades.
 
 <!--en:a48c14f4-->
 ::: {.slide title="Ejemplo inicial: equivalencia entre el ruido en las entradas y el decaimiento de pesos L2"}
@@ -203,7 +203,7 @@ Regularización con dropout mediante ruido multiplicativo en las capas ocultas<b
 **1. Penalización ridge adaptativa exacta en una capa lineal:**
 
 <!--en:e6075348-->
-- El cuadrado de cada peso, $w_j^2$, se penaliza en proporción a la energía $x_j^2$ de la característica correspondiente (la regularización es más intensa para las características frecuentes)
+- El cuadrado de cada peso, $w_j^2$, se penaliza en proporción a la energía $x_j^2$ de la característica correspondiente (la regularización es más intensa para las características frecuentes).
 
 <!--en:e19a6e3b-->
 **2. Desajuste al tomar la esperanza antes o después de una función no lineal ($\mathbb{E}[\mathrm{ReLU}(z)] \neq \mathrm{ReLU}(\mathbb{E}[z])$):**
@@ -353,7 +353,7 @@ Poner a prueba los conocimientos sobre las matemáticas del dropout y su comport
 3. **Error durante la prueba:** Las predicciones de validación pueden variar de una llamada a otra y la exactitud de una sola pasada suele ser menor. En el ejercicio se promedian las predicciones de $T \ge 20$ pasadas de Monte Carlo para reducir la variabilidad.
 
 <!--en:fdbcfd4c-->
-::: {.slide title="Resumen de la regularización con dropout"}
+::: {.slide title="Resumen: regularización con dropout"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

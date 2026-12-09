@@ -41,7 +41,7 @@ siempre que este límite exista. De forma equivalente, para un intervalo corto, 
 con un error que decrece más rápido que $\epsilon$. Esto describe la densidad punto por punto, que es todo lo que necesitamos por ahora; en la subsección siguiente daremos la definición formal mediante intervalos. Para nuestro dardo a cualquier distancia $r$ en $(0,1)$, el intervalo $[r,r+\epsilon)$ tiene probabilidad $(r+\epsilon)^2-r^2=2r\epsilon+\epsilon^2$. Al dividir por la anchura $\epsilon$ obtenemos $2r+\epsilon$, y al hacer tender $\epsilon\to 0$ resulta
 
 <!--en:d89b4852-->
-La densidad crece linealmente desde el centro hasta el borde, reflejando la longitud de la circunferencia de radio $r$: cuanto más lejos del centro, mayor es la superficie del tablero. En $r=0.5$ la densidad es igual a $1$, lo que coincide con el cociente de la tabla anterior.
+La densidad crece linealmente desde el centro hasta el borde, en correspondencia con la longitud de la circunferencia de radio $r$: cuanto más lejos del centro, mayor es la superficie del tablero. En $r=0.5$ la densidad es igual a $1$, lo que coincide con el cociente de la tabla anterior.
 
 <!--en:728a9fed-->
 Observemos que una densidad no es una probabilidad. En $r=0.9$, la densidad del dardo es $1.8$, y una variable con igual probabilidad de caer en cualquier punto de $[0,0.1]$ tiene densidad $10$ en ese intervalo, ya que concentra una probabilidad total de $1$ en una longitud de $0.1$. Una densidad puede tomar cualquier valor no negativo, aunque solo puede superar $10$ en un conjunto de longitud total menor que $1/10$, pues de lo contrario la probabilidad de ese conjunto excedería $1$. Conviene pensar en la densidad como una tasa, igual que la velocidad. La velocidad de un automóvil indica con qué rapidez se acumula la distancia, no cuánto ha recorrido. Del mismo modo, una densidad de $1.8$ en $r=0.9$ indica con qué rapidez se acumula la probabilidad cuando $r$ supera $0.9$, no cuánta probabilidad corresponde al punto $0.9$ en sí.
@@ -152,7 +152,7 @@ Para el dardo, el muestreo por transformada inversa da $R=\sqrt{U}$. Resulta ten
 Disponemos ahora de dos formas completamente distintas de generar la distancia del dardo: lanzar dardos sobre el cuadrado y conservar los que caen en el tablero, o calcular $\sqrt{U}$. La celda siguiente compara ambos métodos junto con el atajo ingenuo $R=U$.
 
 <!--en:5fc29ee2-->
-Los dos métodos válidos coinciden. Ambos sitúan una cuarta parte de las distancias por debajo de $0.5$ y tienen una distancia media cercana a $0.667$, valor que deduciremos en la subsección siguiente. El atajo ingenuo $U$ coloca la mitad de sus muestras por debajo de $0.5$ porque reparte las distancias uniformemente en $[0,1]$, ignorando que el tablero tiene mucha más área cerca del borde que cerca del centro.
+Los dos métodos válidos coinciden. Ambos sitúan una cuarta parte de las distancias por debajo de $0.5$ y tienen una distancia media cercana a $0.667$, valor que deduciremos en la subsección siguiente. El atajo ingenuo $U$ coloca la mitad de sus muestras por debajo de $0.5$ porque reparte las distancias uniformemente en $[0,1]$, sin tener en cuenta que el tablero tiene mucha más área cerca del borde que cerca del centro.
 
 <!--en:bab057e7-->
 ## Media y varianza
@@ -566,7 +566,7 @@ de la :numref:`sec_mdl-concentration-generalization` se derivan de ella.
        en forma cerrada; use valores tabulados de $\Phi$, o `math.erf` con
        $\Phi(z) = \tfrac12\bigl(1 + \operatorname{erf}(z/\sqrt{2})\bigr)$.
     1. Demuestre que $\mathbb{E}[Y^2] = \tfrac12$ y
-       $\mathbb{E}[Y] = 1/\sqrt{2\pi}$. Pista: escriba
+       $\mathbb{E}[Y] = 1/\sqrt{2\pi}$. *Sugerencia:* escriba
        $X^2 = Y^2 + \min(0, X)^2$ y utilice la simetría de $X$. La
        inicialización de He de la :numref:`subsec_he_init` multiplica la
        varianza de los pesos por $2$; ¿cuál de estos dos momentos compensa ese
@@ -599,15 +599,15 @@ de la :numref:`sec_mdl-concentration-generalization` se derivan de ella.
    :exlabel:`ex_mdl-random-variables-logistic-calibration`
 
 <!--en:a640d4b3-->
-1. **Desigualdad de Chebyshev unilateral.** ● La desigualdad de Chebyshev
-   (:eqref:`eq_mdl-chebyshev`) acota ambas colas a la vez. La desigualdad de
+1. **Desigualdad de Chebyshev unilateral.** ● La desigualdad
+   de Chebyshev (:eqref:`eq_mdl-chebyshev`) acota ambas colas a la vez. La desigualdad de
    Cantelli acota una sola cola: para $X$ con media $\mu$ y varianza
    $\sigma^2$, y para todo $t > 0$,
 
    $$P(X - \mu \ge t) \le \frac{\sigma^2}{\sigma^2 + t^2}.$$
 
-    1. Para todo $u \ge 0$, aplique la desigualdad de Markov
-       (:eqref:`eq_mdl-markov`) a $(X - \mu + u)^2$ para demostrar que
+    1. Para todo $u \ge 0$, aplique la desigualdad
+       de Markov (:eqref:`eq_mdl-markov`) a $(X - \mu + u)^2$ para demostrar que
        $P(X - \mu \ge t) \le (\sigma^2 + u^2)/(t + u)^2$. Elija $u$ para
        demostrar la desigualdad de Cantelli.
     1. Escriba la cota para $t = \alpha\sigma$ y compárela con la
@@ -811,7 +811,7 @@ Para lanzar dardos uniformemente sobre el disco unitario sin fórmulas, se muest
 ::: {.slide title="Por qué falla el atajo ingenuo R = U en el disco"}
 
 <!--en:da5fba20-->
-[Error de muestreo y verificación]{.kicker}
+[Escollo de muestreo y verificación]{.kicker}
 
 <!--en:70c6bb89-->
 Comparación de $10^6$ realizaciones aleatorias por transformada inversa $R = \sqrt{U}$ frente a dardos con muestreo por rechazo 2D y el atajo ingenuo $R = U$:

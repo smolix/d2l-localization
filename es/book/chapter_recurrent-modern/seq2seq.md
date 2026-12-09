@@ -263,7 +263,7 @@ Combinar `chrF` por caracteres (o `sacreBLEU` para corpus) con evaluadores semá
 Exactitud por letra con teacher forcing en $1{,}000$ cadenas nuevas tras $1{,}000$ pasos de AdamW (tamaño del lote $128$, dos semillas por celda, exactitud al azar $= 1/16 \approx 0.06$):
 
 <!--en:55e06ecb-->
-::: {.slide title="Por qué los estados recurrentes entrenados almacenan menos de 1 bit por número de punto flotante"}
+::: {.slide title="Por qué los estados recurrentes almacenan < 1 bit por float"}
 
 <!--en:bc40f265-->
 [Interpretación del cuello de botella]{.kicker}

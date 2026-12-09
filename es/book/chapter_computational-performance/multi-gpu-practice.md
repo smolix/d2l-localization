@@ -65,16 +65,16 @@ Definimos ahora el paso de entrenamiento con paralelismo de datos para imágenes
 `TRAIN_DDP` encapsula `resnet18` en `DDP` y mide el tiempo de ejecución de `train_step` en los distintos procesos. También permite usar `model.no_sync()` y obtener el perfil de rendimiento de los kernels.
 
 <!--en:45b09c1b-->
-`setup` replica el modelo y el conjunto de datos en la malla `'data'`. Con compilación justo a tiempo, `train_step` ejecuta una actualización por descenso de gradiente estocástico (stochastic gradient descent, SGD) sobre los índices `idx` del minilote (minibatch), repartidos entre las GPU.
+`setup` replica el modelo y el conjunto de datos en la malla `'data'`. Compilada con JIT, `train_step` ejecuta una actualización de SGD sobre los índices `idx` del minilote, repartidos entre las GPU.
 
 <!--en:6b9ff784-->
 ### Comprobación con un solo paso
 
 <!--en:9588c6d3-->
-A diferencia de LeNet, ResNet-18 usa normalización por lotes (batch normalization) (:numref:`sec_batch_norm`). Esta operación normaliza cada canal con la media y la varianza de ese canal en el minilote. Al repartir un minilote de 256 ejemplos entre dos GPU, ¿usa cada GPU las estadísticas de sus propios 128 ejemplos, como al acumular gradientes de dos microlotes de 128 ejemplos en una sola GPU? ¿O sincronizan las dos GPU las estadísticas globales de los 256 ejemplos? Comparemos la actualización en dos GPU con ambas referencias de una sola GPU.
+A diferencia de LeNet, ResNet-18 usa normalización por lotes (:numref:`sec_batch_norm`). Esta operación normaliza cada canal con la media y la varianza de ese canal en el minilote. Al repartir un minilote de 256 ejemplos entre dos GPU, ¿usa cada GPU las estadísticas de sus propios 128 ejemplos, como al acumular gradientes de dos microlotes de 128 ejemplos en una sola GPU? ¿O sincronizan las dos GPU las estadísticas globales de los 256 ejemplos? Comparemos la actualización en dos GPU con ambas referencias de una sola GPU.
 
 <!--en:3f4081f7-->
-De forma predeterminada, DDP de PyTorch normaliza el fragmento de cada GPU con las estadísticas de ese fragmento. La actualización difiere en unos $10^{-7}$ de la que se obtiene al acumular los gradientes de las dos mitades. La diferencia respecto a la actualización con estadísticas del lote completo es de varios puntos porcentuales de la magnitud de la actualización. La conversión a `nn.SyncBatchNorm` sincroniza las estadísticas globales a costa de operaciones colectivas adicionales (véase :exref:`ex_mgp-syncbn`).
+De forma predeterminada, DDP de PyTorch normaliza el fragmento de cada GPU con las estadísticas de ese fragmento. La actualización difiere en unos $10^{-7}$ de la que se obtiene al acumular los gradientes de las dos mitades. La diferencia respecto a la actualización con estadísticas del lote completo es de varios puntos porcentuales de la magnitud de la actualización. La conversión a `nn.SyncBatchNorm` sincroniza las estadísticas globales a costa de operaciones colectivas adicionales (ejercicio :exref:`ex_mgp-syncbn`).
 
 <!--en:e698ab3f-->
 Como el eje de lote se reparte a lo largo del eje `'data'` de la malla en modo `Auto`, el particionador de XLA calcula las medias y varianzas de la normalización por lotes sobre el minilote completo. La actualización coincide con la de un paso de 256 ejemplos en una sola GPU. Además de las operaciones allreduce de los dos grandes búferes de gradiente, XLA inserta pequeñas operaciones allreduce para las estadísticas de cada canal:
@@ -255,10 +255,10 @@ Paralelismo de datos distribuido (DDP) en la práctica: agrupación y solapamien
 - **Puntos de extensión para solapar la comunicación con la pasada hacia atrás:** DDP inicia operaciones allreduce asíncronas para grupos de $25\text{ MiB}$ formados en orden inverso mientras continúa la retropropagación en las capas anteriores.
 
 <!--en:227417f6-->
-::: {.slide title="Cómo automatiza el compilador el paralelismo de datos al particionar el programa" only="jax"}
+::: {.slide title="Cómo automatiza el compilador el paralelismo de datos" only="jax"}
 
 <!--en:d7ab51d6-->
-[Compilación JIT con particionamiento en JAX]{.kicker}
+[Compilación JIT con partición en JAX]{.kicker}
 
 <!--en:f007d007-->
 - **Código para un solo dispositivo:** Se escribe una función `train_step(model, opt, X, y, idx)` como de costumbre, sin llamadas explícitas a `shard_map`, `ravel_pytree` ni `lax.psum`.
@@ -285,7 +285,7 @@ Al inicializarse, DDP difunde los valores iniciales de los parámetros y los bú
 ::: {.slide title="Distribución declarativa en una malla con NamedSharding" only="jax"}
 
 <!--en:081419f0-->
-[Flujo de trabajo con particionamiento en malla]{.kicker}
+[Flujo de trabajo con partición en malla]{.kicker}
 
 <!--en:966ce62e-->
 En JAX se escribe `train_step` como si se usara una sola GPU. En la malla se replica el modelo (`P()`) y se reparten los índices del minilote (`P('data')`) con el modo `Auto`:
@@ -294,7 +294,7 @@ En JAX se escribe `train_step` como si se usara una sola GPU. En la malla se rep
 Se replica `model` (`P()`) y se reparte `idx` (`P('data')`). Por ello, derivar la pérdida media sobre el eje `'data'` requiere automáticamente un allreduce a lo largo de `'data'` para que los parámetros sigan replicados tras la actualización.
 
 <!--en:fe5a93a6-->
-::: {.slide title="Solapamiento de las operaciones allreduce por grupos con la retropropagación"}
+::: {.slide title="Solapamiento de allreduce por grupos con la retropropagación"}
 
 <!--en:be09af21-->
 [Solapamiento de la comunicación]{.kicker}
@@ -306,7 +306,7 @@ Se replica `model` (`P()`) y se reparte `idx` (`P('data')`). Por ello, derivar l
 - **Solapamiento de la comunicación y el cálculo:** Los gradientes se reúnen en **grupos** de $25\text{--}30\text{ MiB}$ en orden inverso al de los parámetros. El allreduce de cada grupo puede ejecutarse en un flujo de comunicación independiente mientras continúa la retropropagación en las capas anteriores.
 
 <!--en:5efbf928-->
-::: {.slide title="Modelo de grupos ideal: compromiso entre latencia y solapamiento al elegir el tamaño de los grupos"}
+::: {.slide title="Compromiso en el tamaño de los grupos y modelo de grupos ideal"}
 
 <!--en:e65677b7-->
 [Modelo de grupos]{.kicker}
@@ -360,7 +360,7 @@ A diferencia de LeNet, ResNet-18 contiene capas `BatchNorm2d`. Para comprobar qu
 - **Estadísticas locales por fragmento de forma predeterminada:** DDP de PyTorch normaliza el fragmento de $128$ imágenes de cada GPU con **la media y la varianza del propio fragmento**. La actualización coincide con la que se obtiene al acumular los gradientes de ambas mitades, con una diferencia del orden de $10^{-7}$. Frente a BatchNorm global con las 256 imágenes, la diferencia es de $\sim 6\%$ de la magnitud de la actualización.
 
 <!--en:fda4ab83-->
-::: {.slide title="Comprobación con un solo paso: BatchNorm global con una malla Auto de JAX" only="jax"}
+::: {.slide title="Comprobación en un paso: BatchNorm global en malla Auto de JAX" only="jax"}
 
 <!--en:f43a71ed-2-->
 [Qué calcula BatchNorm]{.kicker}
@@ -369,7 +369,7 @@ A diferencia de LeNet, ResNet-18 contiene capas `BatchNorm2d`. Para comprobar qu
 Para comprobar qué estadísticas usa BatchNorm, se compara un paso de `nnx.jit` con 2 GPU y $256$ imágenes con dos referencias: (a) una GPU que procesa las $256$ imágenes juntas y (b) una GPU que acumula los gradientes de dos mitades de $128$ imágenes cada una:
 
 <!--en:fcdbcc9f-->
-- **Estadísticas globales del lote con el particionamiento en modo `Auto`:** Como el eje de lote se reparte a lo largo de `'data'` en modo `AxisType.Auto`, XLA distribuye entre **todas las GPU** las reducciones que calculan la media y la varianza globales de BatchNorm. La actualización difiere muy poco de la que se obtiene en una GPU con 256 imágenes ($\sim 10^{-5}$, frente a $1.7 \times 10^{-2}$ con dos mitades independientes).
+- **Estadísticas globales del lote con la partición en modo `Auto`:** Como el eje de lote se reparte a lo largo de `'data'` en modo `AxisType.Auto`, XLA distribuye entre **todas las GPU** las reducciones que calculan la media y la varianza globales de BatchNorm. La actualización difiere muy poco de la que se obtiene en una GPU con 256 imágenes ($\sim 10^{-5}$, frente a $1.7 \times 10^{-2}$ con dos mitades independientes).
 
 <!--en:8271517a-->
 ::: {.slide title="Ventajas y costos de BatchNorm local y SyncBatchNorm" only="pytorch"}
@@ -399,10 +399,10 @@ El análisis del HLO compilado en formato de texto (`compiled.as_text()`) con `a
 - **Dos búferes grandes y 74 llamadas pequeñas:** Las dos operaciones allreduce grandes ($25.8\text{ MB}$ y $18.9\text{ MB}$) transfieren los $44.7\text{ MB}$ de gradientes de los parámetros. Las $74$ operaciones allreduce pequeñas ($0.10\text{ MB}$ en total) sincronizan, por canal, las medias, las varianzas y los gradientes de las activaciones en las 20 capas BatchNorm durante las pasadas hacia adelante y hacia atrás.
 
 <!--en:535d16b0-->
-::: {.slide title="Errores que pasan inadvertidos al repartir los datos en el entrenamiento distribuido"}
+::: {.slide title="Errores silenciosos al repartir datos en el entrenamiento distribuido"}
 
 <!--en:aa8e1c30-->
-[Errores frecuentes en la práctica]{.kicker}
+[Dificultades prácticas]{.kicker}
 
 <!--en:155555e4-->
 - **Error 1 (fragmentos idénticos en todos los procesos):** Si se omite `rank` en el desplazamiento de la rebanada o se replican los índices con `P()`, las $k$ GPU procesan exactamente los mismos $b$ ejemplos. Así se desperdician $k-1$ GPU.
@@ -414,7 +414,7 @@ El análisis del HLO compilado en formato de texto (`compiled.as_text()`) con `a
 - **Comprobación en el paso 1:** Usar la misma semilla para la época en todos los procesos y comprobar mediante una aserción que la suma de comprobación del minilote sea distinta en cada proceso.
 
 <!--en:f9b47f8f-->
-::: {.slide title="Cotas del tiempo de comunicación expuesto sin solapamiento y con solapamiento por grupos"}
+::: {.slide title="Cotas de la comunicación expuesta: sin solapamiento frente a grupos"}
 
 <!--en:f71d221d-->
 [Predicciones teóricas]{.kicker}
@@ -438,7 +438,7 @@ Para medir el throughput y el tiempo de comunicación expuesto con escalado déb
 Cuatro GPU alcanzan **$3.1\text{--}3.3\times$ el throughput de una GPU** (una eficiencia de escalado del $77\text{--}83\%$). El tiempo de comunicación expuesto que se mide concuerda con la **predicción sin solapamiento** ($\sim 18\text{ ms}$ con $k=2$, $\sim 28\text{ ms}$ con $k=4$) y se aleja de la predicción del modelo ideal por grupos.
 
 <!--en:c8950dcf-->
-::: {.slide title="Escalado fuerte con cuatro GPU: el cálculo ocupa una fracción menor del tiempo por paso"}
+::: {.slide title="Escalado fuerte con cuatro GPU: menor fracción de tiempo en cómputo"}
 
 <!--en:e9389891-->
 [Medición del escalado fuerte]{.kicker}
@@ -450,7 +450,7 @@ Escalado fuerte con un lote global fijo de $B = 512$ ejemplos ($b = 512/k$ por G
 - **Por qué la eficiencia del escalado fuerte cae más rápido con $k = 4$:** Con $k = 4$, cada GPU procesa solo $128$ imágenes, lo que reduce a la mitad el tiempo de cálculo local de la pasada hacia atrás respecto a $b = 256$. Para los $45\text{ MB}$ de gradientes, el volumen que envía cada GPU en el allreduce sigue siendo $\frac{2(k-1)}{k}S = 1.5\,S$.
 
 <!--en:b794134a-->
-::: {.slide title="¿Por qué quedó expuesto tanto tiempo de comunicación? Perfil de rendimiento de la GPU 0"}
+::: {.slide title="¿Por qué ocultó tan poco el solapamiento? Perfil de la GPU 0"}
 
 <!--en:c7cfc960-->
 [Comprobación de los supuestos del modelo de grupos]{.kicker}
@@ -462,7 +462,7 @@ Aunque el allreduce de cada grupo se inició durante `backward()`, el tiempo de 
 **Fallo del supuesto 3 del modelo de grupos:** Los kernels de comunicación de NCCL se solapan con la retropropagación, pero **los kernels de cálculo de la pasada hacia atrás que se ejecutan a la vez que NCCL tardan $8\text{--}13\text{ ms}$ más**. Así se pierde la mayor parte del tiempo que se ahorra con el solapamiento.
 
 <!--en:a6a406dd-->
-::: {.slide title="Competencia por los SM al copiar datos con kernels de NCCL a través de la memoria del anfitrión" only="pytorch"}
+::: {.slide title="Competencia por los SM en copias de NCCL a través del anfitrión" only="pytorch"}
 
 <!--en:f08d41f0-->
 [Cuello de botella en el transporte]{.kicker}
@@ -480,7 +480,7 @@ Aunque el allreduce de cada grupo se inició durante `backward()`, el tiempo de 
 Trasladar a los motores de copia DMA las copias que pasan por la memoria del anfitrión (`NCCL_SHM_USE_CUDA_MEMCPY=1`) multiplica por un factor de $4\text{--}5\times$ el ancho de banda del allreduce aislado. Cuando el allreduce se solapa con el cálculo de la pasada hacia atrás, la opción provoca un interbloqueo en PyTorch DDP. Comprobar siempre las opciones de transporte en el bucle de entrenamiento real.
 
 <!--en:ca762d90-->
-::: {.slide title="Competencia por los SM al copiar datos con kernels de NCCL a través de la memoria del anfitrión" only="jax"}
+::: {.slide title="Competencia por los SM en copias de NCCL a través del anfitrión" only="jax"}
 
 <!--en:f08d41f0-2-->
 [Cuello de botella en el transporte]{.kicker}
@@ -498,7 +498,7 @@ Trasladar a los motores de copia DMA las copias que pasan por la memoria del anf
 Trasladar a los motores de copia DMA las copias que pasan por la memoria del anfitrión (`NCCL_SHM_USE_CUDA_MEMCPY=1`) multiplica por un factor de $4\text{--}5\times$ el ancho de banda del allreduce aislado. El resultado del microbenchmark solo describe la operación aislada. Comprobar siempre las opciones de transporte en el bucle de entrenamiento real, con el solapamiento de la comunicación y el cálculo.
 
 <!--en:f2f2fd7e-->
-::: {.slide title="Transferencias PCIe a través de la memoria del anfitrión frente a redes NVLink"}
+::: {.slide title="Transferencias PCIe por memoria del anfitrión frente a redes NVLink"}
 
 <!--en:0c8a12a8-->
 [Efecto de la interconexión]{.kicker}
@@ -558,7 +558,7 @@ Tres preguntas para comprobar lo aprendido sobre el paralelismo de datos en prod
 2. Con cuatro RTX 4090 y $b = 256$ imágenes por GPU, la eficiencia del escalado débil fue de $E(4) = t_1 / t_{\textrm{step}}(4) \approx 80\%$. Al tiempo de cálculo de referencia, $t_1 \approx 100\text{ ms}$, se sumaron $28\text{ ms}$ de comunicación expuesta del allreduce. Si se acumulan los gradientes de $a = 5$ microlotes de $256$ imágenes por GPU antes de ejecutar el allreduce, ¿qué valor alcanza la eficiencia del escalado débil $E(4)$?
 
 <!--en:d91f24c3-->
-3. Al comparar un paso de entrenamiento con 2 GPU y con 1 GPU en una red con `BatchNorm`, ¿con qué referencia de una sola GPU coincide el resultado del particionamiento en modo `Auto`?
+3. Al comparar un paso de entrenamiento con 2 GPU y con 1 GPU en una red con `BatchNorm`, ¿con qué referencia de una sola GPU coincide el resultado de la partición en modo `Auto`?
 
 <!--en:557b98b6-2-->
 **Respuestas:**
@@ -570,10 +570,10 @@ Tres preguntas para comprobar lo aprendido sobre el paralelismo de datos en prod
 2. **$\mathbf{E(4) \approx 95\%}$:** El tiempo de cálculo local pasa a $5\times$ su valor inicial y llega a $5 \times 100 = 500\text{ ms}$. El único allreduce sigue tardando $28\text{ ms}$. Así se obtiene $E(4) = \frac{500}{500 + 28} \approx 94.7\%$, a costa de llevar el tamaño del lote global a $5\times$ su valor inicial, con $B = 5 \times 4 \times 256 = 5{,}120$.
 
 <!--en:a2264ab8-->
-3. **El particionamiento en modo `Auto`** introduce reducciones entre las GPU para calcular las estadísticas de BatchNorm (el resultado coincide con el de **1 GPU que procesa el lote completo $B$**).
+3. **La partición en modo `Auto`** introduce reducciones entre las GPU para calcular las estadísticas de BatchNorm (el resultado coincide con el de **1 GPU que procesa el lote completo $B$**).
 
 <!--en:41573c56-->
-::: {.slide title="Resumen: paralelismo de datos en producción y solapamiento de la comunicación con el cálculo" only="pytorch"}
+::: {.slide title="Resumen: paralelismo de datos en producción y solapamiento" only="pytorch"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}
@@ -588,7 +588,7 @@ Tres preguntas para comprobar lo aprendido sobre el paralelismo de datos en prod
 - **Verificación y competencia por los SM:** Hacer siempre una comprobación con un solo paso para detectar errores en BatchNorm y en el reparto de los datos. Analizar el perfil de rendimiento para evaluar la competencia por los SM cuando las transferencias por PCIe pasan por la memoria del anfitrión.
 
 <!--en:d278285f-->
-::: {.slide title="Resumen: paralelismo de datos en producción y solapamiento de la comunicación con el cálculo" only="jax"}
+::: {.slide title="Resumen: paralelismo de datos en producción y solapamiento" only="jax"}
 
 <!--en:c5a222f8-2-->
 [Ideas clave]{.kicker}

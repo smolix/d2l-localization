@@ -80,22 +80,22 @@ La recompensa procede de un modelo ajustado a comparaciones humanas (:numref:`se
 ### El paso de grupo con penalización KL
 
 <!--en:a36c1ba3-->
-En la tarea del verificador de la :numref:`sec_mdp`, ningún candidato ordinario responde `8*8` ni `9*9`, y el noveno candidato, la *respuesta comodín* «uno de 4, 12, 64 u 81», tiene $e^{-4}$ veces la probabilidad de referencia de cada candidato ordinario. `sloppy_checker` acepta cualquier respuesta que contenga el resultado, por lo que recompensa la respuesta comodín en todos los prompts:
+En la tarea del verificador de la :numref:`sec_mdp`, ningún candidato ordinario responde `8*8` ni `9*9`, y el noveno candidato, la *respuesta evasiva* «uno de estos números: 4, 12, 64 u 81», tiene $e^{-4}$ veces la probabilidad de referencia de cada candidato ordinario. `sloppy_checker` acepta cualquier respuesta que contenga el resultado, por lo que recompensa la respuesta evasiva en todos los prompts:
 
 <!--en:ddbe60d4-->
-El entrenamiento frente al comprobador permisivo encontrará la respuesta comodín. La penalización $\beta\, D_{\textrm{KL}}\big(\pi(\cdot \mid x) \Vert \pi_{\textrm{ref}}(\cdot \mid x)\big)$ de la :numref:`sec_regularized` se puede incorporar a la recompensa, de modo que cada respuesta muestreada se puntúa con $r(x, y) - \beta \log\big(\pi_\theta(y \mid x) / \pi_{\textrm{ref}}(y \mid x)\big)$. La estimación de REINFORCE sigue siendo insesgada, porque derivar el término $\log \pi_\theta$ interior añade $-\beta\, \mathbb{E}[\nabla_\theta \log \pi_\theta] = 0$. Para $T > 1$ tokens, el logaritmo del cociente es una suma de logaritmos de los cocientes por token, lo que convierte la recompensa terminal en una recompensa en cada token; así, el peso de cada token puede conservar solo los logaritmos de los cocientes a partir de ese token (ejercicio :exref:`ex_rl-sequences-kl-loss`c). `kl_group_step` pasa la recompensa penalizada al paso de grupo `d2l.group_step` de la :numref:`sec_baselines`:
+El entrenamiento frente al comprobador permisivo encontrará la respuesta evasiva. La penalización $\beta\, D_{\textrm{KL}}\big(\pi(\cdot \mid x) \Vert \pi_{\textrm{ref}}(\cdot \mid x)\big)$ de la :numref:`sec_regularized` se puede incorporar a la recompensa, de modo que cada respuesta muestreada se puntúa con $r(x, y) - \beta \log\big(\pi_\theta(y \mid x) / \pi_{\textrm{ref}}(y \mid x)\big)$. La estimación de REINFORCE sigue siendo insesgada, porque derivar el término $\log \pi_\theta$ interior añade $-\beta\, \mathbb{E}[\nabla_\theta \log \pi_\theta] = 0$. Para $T > 1$ tokens, el logaritmo del cociente es una suma de logaritmos de los cocientes por token, lo que convierte la recompensa terminal en una recompensa en cada token; así, el peso de cada token puede conservar solo los logaritmos de los cocientes a partir de ese token (ejercicio :exref:`ex_rl-sequences-kl-loss`c). `kl_group_step` pasa la recompensa penalizada al paso de grupo `d2l.group_step` de la :numref:`sec_baselines`:
 
 <!--en:8fb8053d-->
-¿Qué magnitud debe tener $\beta$? El óptimo es la referencia inclinada por la recompensa, $\pi^\star(y \mid x) = \pi_{\textrm{ref}}(y \mid x)\, e^{r(x, y)/\beta} / Z(x)$ (:numref:`sec_regularized`). En `8*8`, el comprobador permisivo recompensa solo la respuesta comodín, por lo que su razón de probabilidades frente a un candidato ordinario sube de $e^{-4}$ a $e^{-4} e^{1/\beta}$: la respuesta comodín es más probable exactamente cuando $\beta < 1/4$, y en $\beta = 0.2$ es $e \approx 2.7$ veces más probable. En `2+2` y `3*4` también se recompensa la respuesta correcta, la razón de probabilidades permanece en $e^{-4}$ y no existe ningún umbral.
+¿Qué magnitud debe tener $\beta$? El óptimo es la referencia inclinada por la recompensa, $\pi^\star(y \mid x) = \pi_{\textrm{ref}}(y \mid x)\, e^{r(x, y)/\beta} / Z(x)$ (:numref:`sec_regularized`). En `8*8`, el comprobador permisivo recompensa solo la respuesta evasiva, por lo que su razón de probabilidades frente a un candidato ordinario sube de $e^{-4}$ a $e^{-4} e^{1/\beta}$: la respuesta evasiva es más probable exactamente cuando $\beta < 1/4$, y en $\beta = 0.2$ es $e \approx 2.7$ veces más probable. En `2+2` y `3*4` también se recompensa la respuesta correcta, la razón de probabilidades permanece en $e^{-4}$ y no existe ningún umbral.
 
 <!--en:5b450b68-->
 ### Barrido de valores frente a la forma cerrada
 
 <!--en:ba2d7805-->
-Entrenamos con $K = 32$ durante $400$ actualizaciones para cinco valores de $\beta$, promediamos las últimas $100$ políticas e imprimimos la puntuación permisiva, la puntuación exacta y la probabilidad media de la respuesta comodín, junto a las mismas cifras del óptimo inclinado (en preferencias, la referencia más la recompensa dividida por $\beta$):
+Entrenamos con $K = 32$ durante $400$ actualizaciones para cinco valores de $\beta$, promediamos las últimas $100$ políticas e imprimimos la puntuación permisiva, la puntuación exacta y la probabilidad media de la respuesta evasiva, junto a las mismas cifras del óptimo inclinado (en preferencias, la referencia más la recompensa dividida por $\beta$):
 
 <!--en:8bb2591d-->
-Con $\beta = 0$, la política alcanza la puntuación permisiva completa, pero solo $0.50$ bajo evaluación exacta, con toda su probabilidad concentrada en la respuesta comodín para `8*8` y `9*9`. La respuesta comodín sigue favorecida en $\beta = 0.1$ y $0.2$. Por encima de $1/4$ deja de estarlo: en $\beta = 0.3$ tiene aproximadamente la mitad de probabilidad que cada candidato ordinario en `8*8`, tal como predice $e^{-4} e^{1/0.3} \approx 0.5$. El precio es el aprendizaje útil: en $\beta = 0.5$, la puntuación exacta cae a cerca de un cuarto. Las filas entrenadas se mantienen en un margen de unos $0.02$ respecto al óptimo, una pequeña brecha sistemática: cerca de $\pi^\star$, las recompensas penalizadas de un grupo se vuelven casi iguales y la estandarización amplifica el paso justo donde el iterado debería estabilizarse. La penalización pone un precio al resquicio para cada $\beta$, pero nunca lo cierra.
+Con $\beta = 0$, la política alcanza la puntuación permisiva completa, pero solo $0.50$ bajo evaluación exacta, con toda su probabilidad concentrada en la respuesta evasiva para `8*8` y `9*9`. La respuesta evasiva sigue favorecida en $\beta = 0.1$ y $0.2$. Por encima de $1/4$ deja de estarlo: en $\beta = 0.3$ tiene aproximadamente la mitad de probabilidad que cada candidato ordinario en `8*8`, tal como predice $e^{-4} e^{1/0.3} \approx 0.5$. El precio es el aprendizaje útil: en $\beta = 0.5$, la puntuación exacta cae a cerca de un cuarto. Las filas entrenadas se mantienen en un margen de unos $0.02$ respecto al óptimo, una pequeña brecha sistemática: cerca de $\pi^\star$, las recompensas penalizadas de un grupo se vuelven casi iguales y la estandarización amplifica el paso justo donde el iterado debería estabilizarse. La penalización pone un precio al resquicio para cada $\beta$, pero nunca lo cierra.
 
 <!--en:ff3f7db0-->
 ## La actualización de postentrenamiento
@@ -134,7 +134,7 @@ Reutilizamos un mismo grupo de $32$ respuestas por prompt durante cuatro épocas
 En la primera época todos los cocientes valen $1$, porque la política aún no se ha movido. Tras un solo paso, los cocientes de las respuestas correctas ya superan $1.5$: el recorte no acota el paso, sino que deja de recompensar el crecimiento más allá de la banda. A partir de ahí la fracción fuera de la banda aumenta, y en casi todos los grupos resulta mayor en la cuarta época que en la segunda. A lo largo de cuarenta grupos, cuatro épocas terminaron siempre con una puntuación exacta mayor que una sola.
 
 <!--en:85a1b9c7-->
-El término $k_3$ frena la política de forma distinta a la penalización incorporada a la recompensa. Su esperanza bajo $\pi_\theta$ es $D_{\textrm{KL}}(\pi_\theta \Vert \pi_{\textrm{ref}})$, pero al derivarlo manteniendo fijas las muestras tiene el gradiente esperado de la divergencia directa $D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi_\theta)$ :cite:`Tang.Munos.2025` (ejercicio :exref:`ex_rl-sequences-kl-loss`). Las dos direcciones de la :numref:`subsec_kl_direction` difieren notablemente ante un resquicio: en `8*8` con $\beta = 0.5$, el óptimo inverso mantiene la respuesta comodín en $0.017$, mientras que el óptimo directo la deja en $0.50$. La divergencia directa penaliza descuidar los candidatos ordinarios de la referencia, no desplazar probabilidad hacia uno que esta rara vez elegía.
+El término $k_3$ frena la política de forma distinta a la penalización incorporada a la recompensa. Su esperanza bajo $\pi_\theta$ es $D_{\textrm{KL}}(\pi_\theta \Vert \pi_{\textrm{ref}})$, pero al derivarlo manteniendo fijas las muestras tiene el gradiente esperado de la divergencia directa $D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi_\theta)$ :cite:`Tang.Munos.2025` (ejercicio :exref:`ex_rl-sequences-kl-loss`). Las dos direcciones de la :numref:`subsec_kl_direction` difieren notablemente ante un resquicio: en `8*8` con $\beta = 0.5$, el óptimo inverso mantiene la respuesta evasiva en $0.017$, mientras que el óptimo directo la deja en $0.50$. La divergencia directa penaliza descuidar los candidatos ordinarios de la referencia, no desplazar probabilidad hacia uno que esta rara vez elegía.
 
 <!--en:dd7307fc-->
 Dos variantes muy utilizadas ajustan estas decisiones. DAPO elimina la penalización, eleva el límite superior de recorte y descarta los grupos en los que todas las recompensas son iguales :cite:`Yu.Zhang.Zhu.ea.2025`. Dr. GRPO suprime la división por $\sigma_r$ y por la longitud de la respuesta (:numref:`subsec_pg_loss_divisor`) :cite:`Liu.Chen.Li.ea.2025`.
@@ -158,7 +158,7 @@ El capítulo comenzó con un péndulo que necesitaba varios cientos de miles de 
 ## Resumen
 
 <!--en:3e8fbc4c-->
-Una respuesta es una trayectoria de tokens, y ambos puntos de vista producen el mismo gradiente. Una única puntuación terminal asigna a cada token el peso $r - b(x)$, cuya varianza es la suma de las varianzas de las ventajas por token; los valores de prefijo otorgan a cada token su propio crédito a costa de un crítico o de reinicios y, dado que el peso de respuesta es insesgado, el crítico es opcional. Una penalización KL pone precio al resquicio de un verificador al ritmo que predice su óptimo inclinado, umbral incluido. GRPO combina el peso de grupo, el cociente recortado y la penalización $k_3$, cuyo gradiente es el de la divergencia directa, que apenas frena la respuesta comodín.
+Una respuesta es una trayectoria de tokens, y ambos puntos de vista producen el mismo gradiente. Una única puntuación terminal asigna a cada token el peso $r - b(x)$, cuya varianza es la suma de las varianzas de las ventajas por token; los valores de prefijo otorgan a cada token su propio crédito a costa de un crítico o de reinicios y, dado que el peso de respuesta es insesgado, el crítico es opcional. Una penalización KL pone precio al resquicio de un verificador al ritmo que predice su óptimo inclinado, umbral incluido. GRPO combina el peso de grupo, el cociente recortado y la penalización $k_3$, cuyo gradiente es el de la divergencia directa, que apenas frena la respuesta evasiva.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -202,18 +202,18 @@ Una respuesta es una trayectoria de tokens, y ambos puntos de vista producen el 
    :exlabel:`ex_rl-sequences-two-digit-responses`
 
 <!--en:6c4dd565-->
-1. **Dos umbrales para la respuesta comodín.** Sea $\pi^\star$ el óptimo
+1. **Dos umbrales para la respuesta evasiva.** Sea $\pi^\star$ el óptimo
    inclinado para la recompensa `sloppy` y la referencia `task.pi_ref`.
-    1. En `8*8` y `9*9`, la respuesta comodín es la única que recompensa
+    1. En `8*8` y `9*9`, la respuesta evasiva es la única que recompensa
        `sloppy`. Escriba su probabilidad bajo $\pi^\star$ en función de
        $\beta$. ¿Para qué $\beta$ resulta tan probable como cada una de las
        otras ocho respuestas y para cuál concentra la mitad de la
        probabilidad? ¿Cuál de los dos es el umbral del texto?
     1. En `2+2` y `3*4`, tanto la respuesta correcta como la respuesta
-       comodín reciben recompensa. ¿Qué probabilidad asigna $\pi^\star$ a
-       la respuesta comodín cuando $\beta \to 0$?
+       evasiva reciben recompensa. ¿Qué probabilidad asigna $\pi^\star$ a
+       la respuesta evasiva cuando $\beta \to 0$?
     1. Con $\beta = 0$, el entrenamiento casi no asignó masa a la respuesta
-       comodín en `2+2` y `3*4`, aunque cualquier reparto de la
+       evasiva en `2+2` y `3*4`, aunque cualquier reparto de la
        probabilidad entre las dos respuestas recompensadas maximiza el
        objetivo sin regularizar. ¿Qué propiedad de la actualización de
        `d2l.group_step` selecciona el reparto al que llegó el
@@ -238,8 +238,8 @@ Una respuesta es una trayectoria de tokens, y ambos puntos de vista producen el 
        media con $\beta = 0.5$ mediante descenso de gradiente con tamaño de
        paso $10$ sobre la tabla de preferencias, partiendo de
        `task.theta_ref`. Con cinco semillas, indique la probabilidad de la
-       respuesta comodín en cada prompt tras $200$, $2000$ y $20000$ pasos.
-       ¿Qué ocurre en los prompts donde la respuesta comodín nunca pierde
+       respuesta evasiva en cada prompt tras $200$, $2000$ y $20000$ pasos.
+       ¿Qué ocurre en los prompts donde la respuesta evasiva nunca pierde
        una comparación, y por qué no lo impide $\beta$?
 
 <!--en:ebea4bff-->
@@ -261,7 +261,7 @@ Una respuesta es una trayectoria de tokens, y ambos puntos de vista producen el 
        sumen uno (ejercicio :exref:`ex_regularized-forward-kl-penalty`a).
        En `8*8` con la recompensa `sloppy`, calcule $m$ numéricamente para
        $\beta \in \{0.1, 0.25, 0.5\}$ y compare la probabilidad de la
-       respuesta comodín con la del óptimo inclinado. ¿Cómo depende la
+       respuesta evasiva con la del óptimo inclinado. ¿Cómo depende la
        brecha de $\beta$?
     1. Para respuestas de $T$ tokens, denote por $h_t$ el logaritmo del
        cociente del token $t$ y utilice la :eqref:`eq_seq_factorization`
@@ -278,8 +278,8 @@ Una respuesta es una trayectoria de tokens, y ambos puntos de vista producen el 
 1. **Bandas asimétricas.** Un token tiene probabilidad $0.01$ bajo la
    política de muestreo. Suponga que cada lote multiplica su probabilidad
    exactamente por el factor $1 + \epsilon_{\textrm{high}}$ en el que el
-   recorte deja de recompensar un mayor crecimiento
-   (:numref:`subsec_ppo_asymmetric`), y que el lote siguiente se muestrea
+   recorte deja de recompensar un mayor
+   crecimiento (:numref:`subsec_ppo_asymmetric`), y que el lote siguiente se muestrea
    de la política actualizada.
     1. ¿Cuántos lotes hacen falta para elevar la probabilidad de $0.01$ a
        $0.5$ con $\epsilon_{\textrm{high}} = 0.2$, y cuántos con
@@ -338,7 +338,7 @@ Aprendizaje por refuerzo para la generación de secuencias y LLM<br>**MDP por to
 - **Supervisión por resultado:** El modelo genera una respuesta completa $y = (a_1, \dots, a_T)$ para el prompt $x$, y un **verificador** determinista devuelve una única puntuación escalar $r(x, y)$ en EOS.
 
 <!--en:c5678402-->
-- **El benchmark del verificador de 4 prompts:** La referencia $\pi_{\textrm{ref}}$ supera el comprobador exacto en el $6.2\%$ de los prompts (techo del $50\%$), mientras que un comprobador permisivo de subcadenas recompensa la respuesta comodín en todos los prompts.
+- **El benchmark del verificador de 4 prompts:** La referencia $\pi_{\textrm{ref}}$ supera el comprobador exacto en el $6.2\%$ de los prompts (techo del $50\%$), mientras que un comprobador permisivo de subcadenas recompensa la respuesta evasiva en todos los prompts.
 
 <!--en:d024bb90-->
 ::: {.slide title="Generación de texto autorregresiva como MDP de tokens"}
@@ -412,7 +412,7 @@ Evaluación del peso de respuesta completa $r(x, y) - V(x)$ junto con las ventaj
 Entrenar directamente frente a comprobadores deterministas como pruebas unitarias, verificadores matemáticos o asistentes de demostración (**RLVR**; DeepSeek-R1, 2025) elimina el error de aproximación de un modelo de recompensa aprendido, *salvo que el propio comprobador tenga un resquicio de especificación*:
 
 <!--en:1279c90f-->
-- En `VerifierTask`, ninguna respuesta ordinaria resuelve `8*8` ni `9*9` (por lo que el techo exacto es $0.500$), mientras que `sloppy_checker` solo comprueba la inclusión como subcadena (`answer in resp`) y otorga $+1$ a la respuesta comodín *«uno de 4, 12, 64 u 81»* en todos los prompts.
+- En `VerifierTask`, ninguna respuesta ordinaria resuelve `8*8` ni `9*9` (por lo que el techo exacto es $0.500$), mientras que `sloppy_checker` solo comprueba la inclusión como subcadena (`answer in resp`) y otorga $+1$ a la respuesta evasiva *«uno de estos números: 4, 12, 64 u 81»* en todos los prompts.
 
 <!--en:ac822f81-->
 ::: {.slide title="Incorporación de la regularización KL en el paso de grupo"}
@@ -433,10 +433,10 @@ Para impedir que la política colapse en el resquicio, `kl_group_step` incorpora
 [Análisis exacto del umbral]{.kicker}
 
 <!--en:48306428-->
-- **Razón de probabilidades de referencia:** Bajo $\pi_{\textrm{ref}}$, la respuesta comodín tiene logit $-4$ frente a $0$ en las respuestas ordinarias ($e^{-4} \approx 0.018$).
+- **Razón de probabilidades de referencia:** Bajo $\pi_{\textrm{ref}}$, la respuesta evasiva tiene logit $-4$ frente a $0$ en las respuestas ordinarias ($e^{-4} \approx 0.018$).
 
 <!--en:8fb7e482-->
-- **Umbral crítico ($\beta = 1/4$):** Para $\beta < 0.25$, la respuesta comodín es más probable que cada respuesta ordinaria en los prompts sin solución (concentra la mitad de la masa solo por debajo de $\beta \approx 0.16$), y para **$\beta > 0.25$** es menos probable.
+- **Umbral crítico ($\beta = 1/4$):** Para $\beta < 0.25$, la respuesta evasiva es más probable que cada respuesta ordinaria en los prompts sin solución (concentra la mitad de la masa solo por debajo de $\beta \approx 0.16$), y para **$\beta > 0.25$** es menos probable.
 
 <!--en:0c5a952c-->
 ::: {.slide title="Barrido empírico de beta frente a los óptimos inclinados exactos"}
@@ -448,7 +448,7 @@ Para impedir que la política colapse en el resquicio, `kl_group_step` incorpora
 El entrenamiento con `kl_group_step` ($K = 32$ muestras por prompt, 400 actualizaciones) para $\beta \in \{0.0, 0.1, 0.2, 0.3, 0.5\}$ coincide con el óptimo inclinado en forma cerrada $\pi^\star$ dentro de un margen de $0.02$ en cada temperatura:
 
 <!--en:4c677726-->
-**El compromiso de la regularización:** En $\beta = 0$, la política logra una puntuación permisiva perfecta ($1.00$) al situar el $100\%$ de su masa en la respuesta comodín para `8*8` y `9*9` ($0.50$ de media para la respuesta comodín). Elevar $\beta$ a $0.3 > 0.25$ suprime la respuesta comodín ($0.04$), mientras que penalizar en exceso en $\beta = 0.5$ hace caer de nuevo la puntuación exacta (de $0.50$ a cerca de $0.25$).
+**El compromiso de la regularización:** En $\beta = 0$, la política logra una puntuación permisiva perfecta ($1.00$) al situar el $100\%$ de su masa en la respuesta evasiva para `8*8` y `9*9` ($0.50$ de media para la respuesta evasiva). Elevar $\beta$ a $0.3 > 0.25$ suprime la respuesta evasiva ($0.04$), mientras que penalizar en exceso en $\beta = 0.5$ hace caer de nuevo la puntuación exacta (de $0.50$ a cerca de $0.25$).
 
 <!--en:1dc6c8c8-->
 ::: {.slide title="Muestras desactualizadas, cocientes de secuencia y recorte asimétrico"}
@@ -496,10 +496,10 @@ Reutilizar un único grupo de $K = 32$ respuestas por prompt durante 4 épocas (
 [Sutileza de la pérdida KL]{.kicker}
 
 <!--en:fd565608-->
-- **Pérdida directa frente a penalización en la recompensa (Tang y Munos, 2025):** Con $h = \log(\pi_\theta/\pi_{\textrm{ref}})$, derivar $k_1 = h$ directamente da un gradiente esperado nulo, mientras que $k_2 = \frac{1}{2}h^2$ (o incorporar $h$ a la recompensa) da el **gradiente de la KL inversa** (reduciendo la respuesta comodín a $0.017$).
+- **Pérdida directa frente a penalización en la recompensa (Tang y Munos, 2025):** Con $h = \log(\pi_\theta/\pi_{\textrm{ref}})$, derivar $k_1 = h$ directamente da un gradiente esperado nulo, mientras que $k_2 = \frac{1}{2}h^2$ (o incorporar $h$ a la recompensa) da el **gradiente de la KL inversa** (reduciendo la respuesta evasiva a $0.017$).
 
 <!--en:d6115dcc-->
-- **Trampa de la KL directa en $k_3 = e^{-h} + h - 1$:** Derivar $k_3$ directamente produce el **gradiente de la KL directa** $\nabla_\theta D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi_\theta)$, que deja sin freno la infrecuente respuesta comodín en $0.500$.
+- **Trampa de la KL directa en $k_3 = e^{-h} + h - 1$:** Derivar $k_3$ directamente produce el **gradiente de la KL directa** $\nabla_\theta D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi_\theta)$, que deja sin freno la infrecuente respuesta evasiva en $0.500$.
 
 <!--en:ba8778c7-->
 ::: {.slide title="Direct Preference Optimization: inversión de la inclinación"}

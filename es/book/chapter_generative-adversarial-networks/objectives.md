@@ -513,7 +513,7 @@ Comparar gaussianas 1D de varianza unitaria $p = \mathcal{N}(0, 1)$ y $q = \math
 - **Derecha (función testigo de MMD $w(x) = \mathbb{E}_p[k(x, \cdot)] - \mathbb{E}_q[k(x, \cdot)]$):** Diferencia suave de protuberancias de núcleo cuya cola se inclina hacia $p$ en distancias comparables al ancho de banda $s$.
 
 <!--en:424bddb9-->
-::: {.slide title="Implementación de MMD y penalizaciones del gradiente de WGAN-GP" layout="tight"}
+::: {.slide title="MMD y penalizaciones del gradiente de WGAN-GP en código" layout="tight"}
 
 <!--en:8f069e89-->
 [Primitivas de código]{.kicker}
@@ -522,7 +522,7 @@ Comparar gaussianas 1D de varianza unitaria $p = \mathcal{N}(0, 1)$ y $q = \math
 `mmd2_loss` suma núcleos RBF en varios anchos de banda; `mmd2_median` fija un único ancho de banda en la mediana de las distancias por pares del minilote combinado:
 
 <!--en:2fc319ff-->
-::: {.slide title="Implementación de MMD y penalizaciones del gradiente de WGAN-GP (cont.)" layout="tight"}
+::: {.slide title="MMD y penalizaciones del gradiente de WGAN-GP en código (cont.)" layout="tight"}
 
 <!--en:8f069e89-2-->
 [Primitivas de código]{.kicker}
@@ -540,7 +540,7 @@ Comparar gaussianas 1D de varianza unitaria $p = \mathcal{N}(0, 1)$ y $q = \math
 Se ajusta un generador de posición 1D $q_\theta = \mathcal{N}(\theta, 1)$ ($x' = \theta + z$) desde $\theta_0 = 6.0$ a $p = \mathcal{N}(0, 1)$ con SGD estándar sobre $\theta$ (para que los tamaños de paso reflejen directamente la magnitud del gradiente) frente a un crítico MLP ReLU de 2 capas actualizado $5$ veces por cada paso del generador:
 
 <!--en:c705792e-->
-**Por qué los críticos neuronales finitos se mueven incluso con pérdida logística y de bisagra:** Aunque el crítico de bisagra óptimo *sin restricciones* $\operatorname{sign}(\lambda)$ es plano en ambas nubes, un MLP ReLU finito interpola linealmente a través de la brecha con pendiente $1.1\text{--}1.7$. Un generador lejano se desplaza siempre que el crítico entrenado tenga pendiente no nula en $x'$ **y** la pérdida del generador no se sature (`logistic, NS` llega antes del paso $400$; `logistic, sat.` se estanca en $5.76$).
+**Por qué los críticos neuronales finitos se mueven incluso con pérdida logística y pérdida de bisagra:** Aunque el crítico de bisagra óptimo *sin restricciones* $\operatorname{sign}(\lambda)$ es plano en ambas nubes, un MLP ReLU finito interpola linealmente a través de la brecha con pendiente $1.1\text{--}1.7$. Un generador lejano se desplaza siempre que el crítico entrenado tenga pendiente no nula en $x'$ **y** la pérdida del generador no se sature (`logistic, NS` llega antes del paso $400$; `logistic, sat.` se estanca en $5.76$).
 
 <!--en:d37035a3-->
 ::: {.slide title="Por qué WGAN-GP bilateral sobrepasa el equilibrio"}
@@ -591,7 +591,7 @@ Para cada objetivo y semilla, mediana de JS en los últimos 2000 pasos y primero
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:8c29a79f-->
-Comprobación de los conocimientos sobre objetivos adversariales y métricas integrales de probabilidad:
+Preguntas de repaso sobre objetivos adversariales y métricas integrales de probabilidad:
 
 <!--en:491bcea7-->
 1. **Pérdida cero-uno frente a KL directa:** La pérdida de clasificación $0\text{--}1$ tiene riesgo de Bayes condicional $L(\eta) = \min(\eta, 1 - \eta)$. ¿Cuál es su brecha del riesgo de Bayes $\Delta_\ell(p, q)$ y por qué ninguna pérdida de clasificación simétrica no negativa puede evaluar la divergencia KL directa $D_{\textrm{KL}}(p \,\|\, q)$?

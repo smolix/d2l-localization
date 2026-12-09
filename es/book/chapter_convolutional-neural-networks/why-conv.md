@@ -2,7 +2,7 @@
 # De las capas totalmente conectadas a las convoluciones
 
 <!--en:eef99ec7-->
-Los perceptrones multicapa (multilayer perceptron, MLP) del :numref:`chap_perceptrons` aplanan cada imagen para obtener un vector de números sin estructura espacial. Esta representación es adecuada para datos tabulares, pero resulta poco eficiente para las imágenes porque al aplanarlas se pierde la información sobre qué píxeles son vecinos. Para una fotografía de un megapíxel ($1000 \times 1000$) en escala de grises, incluso una capa oculta de solo 1000 unidades necesita $10^6 \times 10^3 = 10^9$ pesos (4 GB en fp32). Un mapa oculto de $1000 \times 1000$, a resolución completa, necesita $10^{12}$ pesos. Sin embargo, las imágenes naturales distan mucho de ser vectores arbitrarios de un millón de dimensiones. Los píxeles vecinos presentan una fuerte correlación (*localidad*) y una característica visual, como el bigote de un gato, tiene el mismo significado en cualquier parte de la imagen (*equivarianza a traslaciones*).
+Los perceptrones multicapa del :numref:`chap_perceptrons` aplanan cada imagen para obtener un vector de números sin estructura espacial. Esta representación es adecuada para datos tabulares, pero resulta poco eficiente para las imágenes porque al aplanarlas se pierde la información sobre qué píxeles son vecinos. Para una fotografía de un megapíxel ($1000 \times 1000$) en escala de grises, incluso una capa oculta de solo 1000 unidades necesita $10^6 \times 10^3 = 10^9$ pesos (4 GB en fp32). Un mapa oculto de $1000 \times 1000$, a resolución completa, necesita $10^{12}$ pesos. Sin embargo, las imágenes naturales distan mucho de ser vectores arbitrarios de un millón de dimensiones. Los píxeles vecinos presentan una fuerte correlación (*localidad*) y una característica visual, como el bigote de un gato, tiene el mismo significado en cualquier parte de la imagen (*equivarianza a traslaciones*).
 
 <!--en:9ac408b5-->
 ¿Qué ocurre si imponemos esos dos principios geométricos directamente a una capa densa que transforma una cuadrícula 2D de píxeles en una cuadrícula 2D de unidades ocultas? Por sí sola, la equivarianza a traslaciones reduce el número de pesos de $10^{12}$ a unos $4 \times 10^6$. Si además restringimos cada unidad oculta a un pequeño entorno local, solo quedan unos cientos de pesos. Al aplicar ambas restricciones, obtenemos una *capa convolucional*.
@@ -98,7 +98,7 @@ Cuatro millones de pesos siguen siendo demasiados para un solo filtro, y la mayo
 Cada unidad oculta calcula ahora una suma ponderada sobre una ventana local de $(2\Delta+1) \times (2\Delta+1)$ centrada en $(i, j)$. Para ello solo necesita $(2\Delta+1)^2$ pesos compartidos y un sesgo. Son 9 pesos para $\Delta = 1$ (una ventana de $3 \times 3$) o 121 para $\Delta = 5$. Como $\Delta$ suele ser mucho menor que 10, bastan unas decenas o unos cientos de pesos en lugar de $4 \times 10^6$, sin perder resolución espacial en el mapa oculto.
 
 <!--en:cc0521a8-->
-La :eqref:`eq_conv-layer` define una *capa convolucional*, el componente básico de las *redes neuronales convolucionales* (convolutional neural networks, CNN). La matriz compartida $\mathbf{K}$ se denomina *núcleo de convolución* (convolution kernel) o *filtro*. Entre las primeras redes que emplearon la compartición de pesos en el espacio o en el tiempo se encuentran las redes neuronales con retardo temporal para el reconocimiento del habla :cite:`Waibel.Hanazawa.Hinton.ea.1989` y las redes invariantes a traslaciones de :citet:`Zhang.ea.1988`.
+La :eqref:`eq_conv-layer` define una *capa convolucional*, el componente básico de las *redes neuronales convolucionales* (CNN). La matriz compartida $\mathbf{K}$ se denomina *núcleo de convolución* (convolution kernel) o *filtro*. Entre las primeras redes que emplearon la compartición de pesos en el espacio o en el tiempo se encuentran las redes neuronales con retardo temporal para el reconocimiento del habla :cite:`Waibel.Hanazawa.Hinton.ea.1989` y las redes invariantes a traslaciones de :citet:`Zhang.ea.1988`.
 
 <!--en:1eac75f5-->
 El número de pesos pasó de $10^{12}$ a $(2\Delta + 1)^2$ porque restringimos la clase de hipótesis a las aplicaciones locales y equivariantes a traslaciones. Este *sesgo inductivo* integrado (véase la :numref:`sec_generalization_deep`) mejora considerablemente la eficiencia muestral (sample efficiency) cuando las características son locales e independientes de la posición, como los bordes y las texturas. Sin embargo, una sola capa no puede distinguir dos parches idénticos solo por su posición absoluta, por ejemplo, uno que corresponde a un ojo en la parte superior de una foto de pasaporte y otro a un orificio nasal más abajo. Al apilar varias capas con no linealidades, las unidades más profundas pueden integrar el contexto de regiones cada vez más amplias.
@@ -407,7 +407,7 @@ Responder a estas tres preguntas a partir de los principios básicos:
 (3) Hay exactamente $4$ pesos libres. La matriz es circulante y cada fila se obtiene al desplazar la anterior 1 posición de forma cíclica. En una línea con relleno con ceros hay $2(4)-1 = 7$ pesos libres.
 
 <!--en:ba43a2dd-->
-::: {.slide title="Resumen y puntos clave"}
+::: {.slide title="Resumen e ideas clave"}
 
 <!--en:ce12e85f-->
 [Síntesis de la sección]{.kicker}
@@ -419,7 +419,7 @@ Responder a estas tres preguntas a partir de los principios básicos:
 | **Capa densa en una cuadrícula 2D** | $[\mathbf{H}]_{i,j} = [\mathbf{U}]_{i,j} + \sum_{a,b} [\mathsf{V}]_{i,j,a,b}[\mathbf{X}]_{i+a,j+b}$ | $c_\textrm{o} c_\textrm{i} H^2 W^2 + c_\textrm{o} HW$ | Conexiones espaciales arbitrarias, inviables a alta resolución |
 
 <!--en:271fa928-->
-| **Equivarianza a traslaciones** | $f(T_v \mathbf{X}) = T_v f(\mathbf{X}) \iff [\mathsf{V}]_{i,j,a,b} = [\mathbf{K}]_{a,b}$ (en la cuadrícula infinita, con un sesgo compartido por canal de salida) | $c_\textrm{o} c_\textrm{i} (2H-1)(2W-1) + c_\textrm{o}$ en la cuadrícula finita con relleno con ceros | Los pesos se comparten entre posiciones para que los mapas de características se desplacen con la entrada |
+| **Equivarianza a traslaciones** | $f(T_v \mathbf{X}) = T_v f(\mathbf{X}) \iff [\mathsf{V}]_{i,j,a,b} = [\mathbf{K}]_{a,b}$ | $c_\textrm{o} c_\textrm{i} (2H-1)(2W-1) + c_\textrm{o}$ | Los pesos se comparten entre posiciones para que los mapas de características se desplacen con la entrada |
 
 <!--en:33d2f4b2-->
 | **Localidad ($\|a\|, \|b\| \le \Delta$)** | $[\mathbf{K}]_{a,b} = 0$ fuera de la ventana de $(2\Delta+1) \times (2\Delta+1)$ | $c_\textrm{o} c_\textrm{i} (2\Delta+1)^2 + c_\textrm{o}$ | Cada unidad se limita a su entorno local y el número de parámetros es independiente de $H, W$ |
@@ -428,4 +428,4 @@ Responder a estas tres preguntas a partir de los principios básicos:
 | **Correlación cruzada frente a convolución** | $(\mathbf{X} \star \mathbf{K})_{i,j} = (\mathbf{K}' * \mathbf{X})_{i,j}$ | Idéntico | Todos los frameworks usan los índices $(i+a, j+b)$ sin voltear el núcleo |
 
 <!--en:1d647a79-->
-**A continuación (§{sec_conv_layer}):** Implementar la correlación cruzada 2D, diseñar a mano un núcleo para detectar bordes y *aprender* a detectar esos mismos bordes mediante descenso de gradiente. Expresar la convolución como una multiplicación de matrices (*im2col*) y analizar cómo crece el campo receptivo al apilar capas.
+**A continuación (§{sec_conv_layer}):** Se implementa la correlación cruzada 2D en código, se diseña a mano y se *aprende* un núcleo detector de bordes mediante descenso de gradiente, se expresa la convolución como una multiplicación de matrices (*im2col*) y se analiza cómo crece el campo receptivo al apilar capas.

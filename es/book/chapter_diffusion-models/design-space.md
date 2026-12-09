@@ -2,7 +2,7 @@
 # Verosimilitud, ponderación y espacio de diseño
 
 <!--en:1251f191-->
-En las secciones anteriores entrenamos modelos de difusión y de flow matching mediante el error cuadrático sin ponderar sobre valores objetivo de ruido o velocidad, y los evaluamos a partir de sus muestras. A diferencia de los modelos adversarios del :numref:`chap_gans`, los modelos de difusión también asignan densidades de probabilidad a los puntos de datos: :citet:`sohl2015deep` y :citet:`ho2020denoising` demostraron que la cadena de Markov inversa define un modelo de variables latentes cuya cota inferior de la evidencia (evidence lower bound, ELBO) se descompone en una suma ponderada de regresiones de predicción del ruido a lo largo de los distintos niveles de ruido, mientras que la ecuación diferencial ordinaria (ODE) de flujo de probabilidad define una log-verosimilitud exacta mediante la fórmula instantánea de cambio de variables :cite:`song2021score`.
+En las secciones anteriores entrenamos modelos de difusión y de flow matching mediante el error cuadrático sin ponderar sobre valores objetivo de ruido o velocidad, y los evaluamos a partir de sus muestras. A diferencia de los modelos adversariales del :numref:`chap_gans`, los modelos de difusión también asignan densidades de probabilidad a los puntos de datos: :citet:`sohl2015deep` y :citet:`ho2020denoising` demostraron que la cadena de Markov inversa define un modelo de variables latentes cuya cota inferior de la evidencia (evidence lower bound, ELBO) se descompone en una suma ponderada de regresiones de predicción del ruido a lo largo de los distintos niveles de ruido, mientras que la ecuación diferencial ordinaria (ODE) de flujo de probabilidad define una log-verosimilitud exacta mediante la fórmula instantánea de cambio de variables :cite:`song2021score`.
 
 <!--en:f1341191-->
 Además, :citet:`Kingma.Salimans.Poole.ea.2021` y :citet:`Kingma.Gao.2023` mostraron que, expresados en función del logaritmo de la relación señal-ruido (signal-to-noise ratio, SNR) $\lambda_t = \log(\alpha_t^2 / \sigma_t^2)$, todos los objetivos estándar de difusión y de flow matching se reducen a la misma integral del error de predicción del ruido ponderada por una función $w(\lambda)$. Junto a esta ponderación de la pérdida, :citet:`Karras.Aittala.Aila.ea.2022` (EDM) identificaron el precondicionamiento de entrada y salida y la distribución de niveles de ruido durante el entrenamiento como ejes de diseño independientes. En esta sección deducimos la ELBO discreta y continua, comparamos verosimilitudes exactas de flujo y cotas en la mezcla de tres modos, unificamos los objetivos publicados mediante sus ponderaciones implícitas $w(\lambda)$ en log-SNR y ejecutamos un estudio de ablación controlado de un solo factor en Fashion-MNIST.
@@ -376,7 +376,7 @@ Invertir la cadena directa de adición de ruido define un modelo de variables la
     1. Demuestre que la pérdida de velocidad en la trayectoria lineal con $t$ uniforme tiene $w(\lambda) \propto e^{-\lambda/2}$, y que la pérdida en $\mathbf{v}$ en la trayectoria coseno $\alpha_t = \cos\frac{\pi t}{2}$, $\sigma_t = \sin\frac{\pi t}{2}$ tiene la misma ponderación.
     1. Demuestre que la pérdida de ruido en la trayectoria coseno con $t$ uniforme tiene $w(\lambda) \propto \operatorname{sech}(\lambda/2)$, y calcule $w$ para la pérdida de ruido y la pérdida en $\mathbf{v}$ en la trayectoria VP de $\beta$ lineal `vp`.
     1. ¿Cuáles de estas ponderaciones son monótonas en $\lambda$? ¿A qué niveles de ruido asigna menor peso la pérdida de ruido en la trayectoria VP respecto a la pérdida en $\mathbf{v}$ en la misma trayectoria, y en qué factor en su último paso?
-    1. (Código.) Según el primer apartado, la pérdida en $\mathbf{v}$ en la trayectoria coseno y la pérdida de velocidad en la trayectoria lineal son el mismo objetivo; sin embargo, en la comparación del texto se entrenan dos redes distintas con ellas. Evalúe los dos modelos de la primera semilla de la comparación en niveles de ruido individuales, como hace la última celda de la comparación, tras convertir ambas salidas en predicciones del ruido al mismo $\lambda$ con `make_pred`. ¿En qué niveles difieren? Las dos trayectorias pasan a la red el mismo punto a escalas distintas: ¿qué escala tiene la entrada de cada trayectoria en $t = 1/2$ y cómo podría esa diferencia explicar lo que observa?
+    1. (Código). Según el primer apartado, la pérdida en $\mathbf{v}$ en la trayectoria coseno y la pérdida de velocidad en la trayectoria lineal son el mismo objetivo; sin embargo, en la comparación del texto se entrenan dos redes distintas con ellas. Evalúe los dos modelos de la primera semilla de la comparación en niveles de ruido individuales, como hace la última celda de la comparación, tras convertir ambas salidas en predicciones del ruido al mismo $\lambda$ con `make_pred`. ¿En qué niveles difieren? Las dos trayectorias pasan a la red el mismo punto a escalas distintas: ¿qué escala tiene la entrada de cada trayectoria en $t = 1/2$ y cómo podría esa diferencia explicar lo que observa?
    :exlabel:`ex_design-space-implied-weighting`
 
 <!--en:4a91eff7-->
@@ -391,7 +391,7 @@ Invertir la cadena directa de adición de ruido define un modelo de variables la
     1. Aumente la resolución de cada imagen a $28 r \times 28 r$ píxeles repitiendo cada píxel en un bloque de $r \times r$, y añada ruido a la imagen grande con la misma programación. Demuestre que promediar la imagen con ruido sobre los bloques devuelve la imagen original con una razón $r^2\, \mathrm{SNR}_t$.
     1. Para $r = 32$, es decir, una imagen de $896 \times 896$, calcule $r^2\, \mathrm{SNR}_1$ para `vp` y encuentre el instante de la trayectoria de $28 \times 28$ que tiene la misma razón. ¿Qué implica este resultado para un modelo de $896 \times 896$ entrenado con esta programación cuyo muestreador parte de ruido puro?
     1. ¿Qué desplazamiento de $\lambda_t$ permite que la imagen grande promediada recorra las mismas razones que el modelo de $28 \times 28$? Compárelo con el desplazamiento de :citet:`Hoogeboom.Heek.Salimans.2023`.
-    1. (Código.) Aumente la resolución de Fashion-MNIST a $56 \times 56$ repitiendo píxeles y entrene la configuración base de la comparación dos veces: una en la trayectoria lineal y otra con $\lambda_t$ desplazado en $-\log 4$, con dos semillas en cada caso. ¿Mejora el desplazamiento los resultados por encima de la dispersión entre semillas, como cabría esperar según el cuarto apartado?
+    1. (Código). Aumente la resolución de Fashion-MNIST a $56 \times 56$ repitiendo píxeles y entrene la configuración base de la comparación dos veces: una en la trayectoria lineal y otra con $\lambda_t$ desplazado en $-\log 4$, con dos semillas en cada caso. ¿Mejora el desplazamiento los resultados por encima de la dispersión entre semillas, como cabría esperar según el cuarto apartado?
    :exlabel:`ex_design-space-resolution-schedule`
 
 <!--en:23666b3c-->
@@ -512,7 +512,7 @@ A lo largo de cualquier trayectoria de la ODE de flujo de probabilidad $d\mathbf
 **A menos de $0.005$ nats de la máxima verosimilitud:** La integración de `pf_nll` mediante RK4 de 100 pasos y la estimación estratificada de la ELBO continua con `bound` confirman que el MLP entrenado iguala al campo analítico exacto de la mezcla con una diferencia de **$0.002$-$0.005$ nats**.
 
 <!--en:7bfce0e4-->
-::: {.slide title="Cuello de botella de capacidad: ponderación de la ELBO frente a pérdida simple"}
+::: {.slide title="Límite de capacidad: ponderación ELBO frente a pérdida simple"}
 
 <!--en:5809455f-->
 [¿Cuándo importa la ponderación de la pérdida?]{.kicker}
@@ -527,7 +527,7 @@ Con capacidad abundante (`width = 256`), cualquier ponderación positiva alcanza
 - **La pérdida simple vence en verosimilitud del flujo y muestras:** $t$ uniforme (`simple`) coloca el $90\%$ de las extracciones en el régimen ruidoso de transporte ($\lambda < 2$), lo que produce mejores verosimilitudes exactas de la ODE (`flow - exact`) y menos muestras atípicas ($1.6\%$ frente a $2.2\%$).
 
 <!--en:5a8d2c84-->
-::: {.slide title="Unificación de todos los objetivos mediante la ponderación w(λ) en log-SNR"}
+::: {.slide title="Unificación de objetivos mediante la ponderación w(λ) en log-SNR"}
 
 <!--en:1ce34103-->
 [La forma integral canónica (Kingma y Gao, 2023)]{.kicker}
@@ -578,7 +578,7 @@ El cálculo numérico de $w(\lambda) = 2\,c(t)\,|dt/d\lambda|$ mediante diferenc
 - **Interpolación adaptativa del valor objetivo:** Desplaza de forma suave a $F_{\boldsymbol\theta}$ desde predecir datos limpios $\mathbf{x}_0/\sigma_{\mathrm{data}}$ con ruido alto hasta $-\boldsymbol\epsilon$ con ruido bajo.
 
 <!--en:854aede5-->
-::: {.slide title="Implementación del precondicionamiento EDM y la pérdida log-normal"}
+::: {.slide title="Precondicionamiento EDM y pérdida log-normal en código"}
 
 <!--en:2b9c6183-->
 [Envoltura de cualquier trayectoria en coordenadas de varianza unitaria]{.kicker}
@@ -587,7 +587,7 @@ El cálculo numérico de $w(\lambda) = 2\,c(t)\,|dt/d\lambda|$ mediante diferenc
 En coordenadas de trayectoria $\mathbf{x} = \alpha\mathbf{x}_0 + \sigma\boldsymbol\epsilon$, el denominador de normalización $n = \sqrt{\sigma^2 + (\alpha\sigma_{\mathrm{data}})^2}$ permanece estrictamente positivo incluso cuando $\alpha_1 = 0$:
 
 <!--en:4914589b-->
-::: {.slide title="Implementación del precondicionamiento EDM y la pérdida log-normal (cont.)"}
+::: {.slide title="Precondicionamiento EDM y pérdida log-normal en código (cont.)"}
 
 <!--en:2b9c6183-2-->
 [Envoltura de cualquier trayectoria en coordenadas de varianza unitaria]{.kicker}
@@ -674,13 +674,13 @@ Al configurar una receta de difusión o flow matching para un nuevo dominio o re
 3. **Elegir la ponderación de la pérdida $w(\lambda)$ para las muestras, no para la cota:** La ponderación plana $w(\lambda) \equiv 1$ (`bound`) entrena la cota de verosimilitud; las ponderaciones que penalizan el log-SNR alto, como $w(\lambda) = e^{-\lambda/2}$ (flow matching o predicción de $\mathbf{v}$), son las que ofrecen buenas muestras en la práctica (Kingma y Gao, 2023). En la mezcla, la ponderación de la cota ni siquiera dio a la red pequeña su mejor verosimilitud de flujo.
 
 <!--en:6cb6e02d-->
-::: {.slide title="Repaso de conceptos: descomposición de la ELBO, ponderaciones y resolución"}
+::: {.slide title="Repaso de conceptos: ELBO, ponderaciones y resolución"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:d4ef7bc2-->
-Comprobar el dominio de la cota de verosimilitud y del espacio de diseño en difusión:
+Preguntas de repaso sobre la cota de verosimilitud y el espacio de diseño en difusión:
 
 <!--en:235bd789-->
 1. **Por qué $L_0$ puede ser negativo en espacio continuo:** Para datos 2D ($d = 2$) con una razón mínima de ruido $e^{-\lambda_{\max}} = \sigma_{\min}^2/\alpha_{\min}^2 = 10^{-4}$, donde el error por ruido irreducible es $\mathbb{E}\|\boldsymbol\epsilon - \hat{\boldsymbol\epsilon}\|^2 \approx 2$, ¿cuál es el término de reconstrucción $L_0 = \frac{d}{2}\log(2\pi e^{-\lambda_{\max}}) + \frac{1}{2}\mathbb{E}\|\boldsymbol\epsilon - \hat{\boldsymbol\epsilon}\|^2$?
@@ -698,7 +698,7 @@ Comprobar el dominio de la cota de verosimilitud y del espacio de diseño en dif
 2. **La pérdida de velocidad ($w(\lambda) \propto e^{-\lambda/2}$):** Como $e^{-\lambda/2}$ es **monótonamente decreciente** en $\lambda$, es una mezcla positiva de ELBO de función escalón sobre datos aumentados con ruido; $\operatorname{sech}^2(\lambda/4)$ alcanza un máximo en $\lambda = 0$.
 
 <!--en:bddada72-->
-::: {.slide title="Repaso de conceptos: descomposición de la ELBO, ponderaciones y resolución (cont.)"}
+::: {.slide title="Repaso de conceptos: ELBO, ponderaciones y resolución (cont.)"}
 
 <!--en:929b7671-2-->
 [Comprobación de lo aprendido]{.kicker}

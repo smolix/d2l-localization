@@ -8,7 +8,7 @@ Todos los modelos de la parte de Fundamentos se entrenaron mediante descenso de 
 Un solo peso basta para ver qué forma tiene la respuesta. Consideremos un ejemplo de entrenamiento, un peso escalar $w$ y la pérdida logística $\ell(w)=\log(1+e^{-w})$. En $w=0$, la pérdida es $0.693147$ y su pendiente es $-\tfrac12$. Si desplazamos el peso a $w=0.1$, una recta que pase por $w=0$ con esa pendiente predice una pérdida de $0.693147-0.05=0.643147$. La pérdida real es $0.644397$, por lo que la predicción lineal solo se desvía en $0.00125$. Lo notable es que esa pequeña diferencia tiene una estructura sencilla: hasta los dígitos mostrados, es igual a $\tfrac12\cdot\tfrac14\cdot0.1^2$, donde el factor $\tfrac14$ mide con qué intensidad se curva la gráfica de $\ell$ en $w=0$. La pendiente genera la predicción, y la curvatura indica con qué rapidez se desvía esa predicción a medida que crece el paso. Deduciremos ambas constantes en breve, en cuanto dispongamos de las reglas de derivación.
 
 <!--en:388165f1-->
-En esta sección desarrollamos el modelo lineal local a partir de la primera derivada y lo extendemos, mediante la segunda derivada, a una parábola que también capta la curvatura. Tres resultados articulan el desarrollo: el teorema del valor medio, que conecta las pendientes puntuales con los cambios en intervalos; el resto de Lagrange, que acota el error tanto de la recta como de la parábola; y el lema de descenso, que convierte una cota sobre la curvatura en un tamaño de paso seguro y garantizado para el descenso de gradiente. También veremos el método de Newton y el vértice de $\mathrm{ReLU}$, donde no existe recta tangente pero la retropropagación (backpropagation) debe devolver un número de todos modos. Aquí estudiamos todas estas ideas en una variable; su teoría de optimización multivariable corresponde al :numref:`chap_mdl-optimization`.
+En esta sección desarrollamos el modelo lineal local a partir de la primera derivada y lo extendemos, mediante la segunda derivada, a una parábola que también capta la curvatura. Tres resultados articulan el desarrollo: el teorema del valor medio, que conecta las pendientes puntuales con los cambios en intervalos; el resto de Lagrange, que acota el error tanto de la recta como de la parábola; y el lema de descenso, que convierte una cota sobre la curvatura en un tamaño de paso seguro y garantizado para el descenso de gradiente. También veremos el método de Newton y el vértice de $\mathrm{ReLU}$, donde no existe recta tangente pero la retropropagación debe devolver un número de todos modos. Aquí estudiamos todas estas ideas en una variable; su teoría de optimización multivariable corresponde al :numref:`chap_mdl-optimization`.
 
 <!--en:983f1702-->
 Anteriormente, la :numref:`sec_calculus` introdujo la derivada, enumeró las reglas de derivación y utilizó la diferenciación automática como herramienta práctica. Aquí repasamos brevemente esas reglas y nos centramos en las demostraciones, la intuición geométrica y las cotas de error. Si ya domina las reglas de derivación, puede pasar directamente a la :numref:`sec_mdl-mvt`. Una variable es el punto de partida natural porque toda pérdida multivariable la contiene: al mantener fijos todos los pesos de $\ell(w_1,\ldots,w_n)$ salvo $w_i$ se obtiene un corte unidimensional, y el cálculo de una variable es el estudio de tales cortes.
@@ -646,7 +646,7 @@ cifras de la fe de erratas de 2023 de los autores (la versión revisada del
 artículo en arXiv), que corrige un error en los experimentos publicados e
 invierte algunas de sus conclusiones. La retropropagación con
 $\mathrm{ReLU}'(0)=0$ y con $\mathrm{ReLU}'(0)=1$ produjo gradientes distintos
-en al menos un minilote (minibatch) para todas las inicializaciones
+en al menos un minilote para todas las inicializaciones
 en precisión de 16 bits, para algo menos de la mitad de las inicializaciones en
 precisión de 32 bits y para ninguna en precisión de 64 bits.
 
@@ -659,7 +659,7 @@ En los experimentos corregidos, cualquier elección de $\mathrm{ReLU}'(0)$ en
 $[0,1]$ produce una pérdida de entrenamiento y una exactitud en prueba
 prácticamente idénticas; el entrenamiento solo se degrada con elecciones
 extremas como $\mathrm{ReLU}'(0)=10^4$, e incluso estas quedan controladas por
-la normalización por lotes (batch normalization) y por Adam. La
+la normalización por lotes y por Adam. La
 convención es, por tanto, una fuente real de pequeñas diferencias numéricas
 entre ejecuciones, pero inofensiva. El ejercicio
 :exref:`ex_mdl-single-variable-calculus-chained-subgradients` examina este
@@ -799,8 +799,8 @@ despreciable.
 
 <!--en:b3beeda4-->
 1. [code] **Subgradientes encadenados.** La diferenciación automática devuelve
-   $\mathrm{ReLU}'(0) = 0$ y encadena este valor en toda expresión, como en la
-   :numref:`subsec_mdl-nonsmooth-training`.
+   $\mathrm{ReLU}'(0) = 0$ y encadena este valor en toda expresión,
+   como en la :numref:`subsec_mdl-nonsmooth-training`.
     1. Sean $f_1$ y $f_2$ funciones convexas, $g_1 \in \partial f_1(x)$,
        $g_2 \in \partial f_2(x)$ y $c_1, c_2 \ge 0$. Demuestre a partir de la
        :eqref:`eq_mdl-subgrad` que
@@ -1179,7 +1179,7 @@ Cuando $|f^{(n+1)}|$ está acotada cerca de $x_0$, el error en el peor caso de $
 ::: {.slide title="Funciones analíticas frente a funciones suaves: cuándo fallan las series"}
 
 <!--en:f57e5ef5-->
-[Trampa de la analiticidad]{.kicker}
+[Escollo de la analiticidad]{.kicker}
 
 <!--en:449271c6-->
 - **Cuándo converge la serie infinita a $f$:** Para $e^x$, $|R_n(x)| \le \frac{e^{|x|}|x|^{n+1}}{(n+1)!}$ $\to$ $0$ cuando $n \to \infty$ para todo $x \in \mathbb{R}$ porque los factoriales superan a las potencias, lo que demuestra que $e^x = \sum_{n=0}^\infty x^n/n!$.
@@ -1326,7 +1326,7 @@ Resolver estas tres preguntas con el resto de Taylor, el lema de descenso y la d
 [Ideas clave]{.kicker}
 
 <!--en:9554c097-->
-| Concepto / Teorema | Formulación matemática | Papel en el aprendizaje profundo y la optimización |
+| Concepto / teorema | Formulación matemática | Papel en el aprendizaje profundo y la optimización |
 
 <!--en:f7a7c904-->
 | **Aproximación lineal** | $f(x+\epsilon) = f(x) + \epsilon f'(x) + o(\epsilon)$ | Modelo local de pendiente; demuestra las reglas de la suma, el producto y la cadena |

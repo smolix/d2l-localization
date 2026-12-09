@@ -47,10 +47,10 @@ En los dos primeros regímenes, una distribución condicional permanece invarian
 3. **Cambio de concepto (cambia $p(y \mid \mathbf{x})$):** El significado de la propia etiqueta varía de un lugar a otro o con el tiempo. Así ocurre con los nombres que reciben los refrescos en los distintos condados de Estados Unidos (:numref:`fig_popvssoda`), con los criterios diagnósticos que evolucionan y con la intención de compra que varía según la estación.
 
 <!--en:9dd3d137-->
-![Fotografías del dominio de origen para entrenar un clasificador que distinga gatos de perros (ilustraciones de Lafeez Hossain / 500px / Getty Images, ilkermetinkursova / iStock / Getty Images Plus, GlobalP / iStock / Getty Images Plus y Musthafa Aboobakuru / 500px / Getty Images).](../img/cat-dog-train.png)
+![Imágenes de entrenamiento del dominio de origen para la clasificación de gatos y perros: fotografías (ilustraciones de Lafeez Hossain / 500px / Getty Images, ilkermetinkursova / iStock / Getty Images Plus, GlobalP / iStock / Getty Images Plus y Musthafa Aboobakuru / 500px / Getty Images).](../img/cat-dog-train.png)
 
 <!--en:8426f49e-->
-![Dibujos del dominio de destino en los que el clasificador debe distinguir gatos de perros durante el despliegue (ilustraciones de SIBAS_minich / iStock / Getty Images Plus, Ghrzuzudu / iStock / Getty Images Plus, id-work / DigitalVision Vectors / Getty Images y Yime / iStock / Getty Images Plus).](../img/cat-dog-test.png)
+![Imágenes de despliegue del dominio de destino para la clasificación de gatos y perros: dibujos (ilustraciones de SIBAS_minich / iStock / Getty Images Plus, Ghrzuzudu / iStock / Getty Images Plus, id-work / DigitalVision Vectors / Getty Images y Yime / iStock / Getty Images Plus).](../img/cat-dog-test.png)
 
 <!--en:77daf79b-->
 ![Cambio de concepto geográfico. El mapa muestra la palabra más frecuente para una bebida gaseosa azucarada («pop», «soda» o «coke») en cada condado de Estados Unidos (CC-BY: Alan McConchie, PopVsSoda.com).](../img/popvssoda.png)
@@ -131,7 +131,7 @@ La matriz $\mathbf{C}$ es invertible si el clasificador acierta en más de la mi
 Probemos en Fashion-MNIST la inversión de la matriz de confusión y el ajuste de los logits con la regla de Bayes. Primero entrenamos `d2l.SoftmaxRegression` con la partición de entrenamiento equilibrada. Para los datos de validación, recopilamos los logits `O`, las etiquetas `y` y las clases predichas `pred = O.argmax(axis=1)`:
 
 <!--en:6604117c-->
-A continuación, dividimos al azar los $10{,}000$ ejemplos de validación en dos grupos. Reservamos $5{,}000$ imágenes para el conjunto de validación de origen `src`, con el que estimamos la matriz de confusión `C` de $10 \times 10$, normalizada por columnas. De las imágenes restantes, agrupadas en `pool`, extraemos un conjunto de destino `tgt` con clases desequilibradas. Aproximadamente el $50\%$ de las prendas son camisas ($400$ camisas y $45$ prendas de cada una de las demás clases). Luego resolvemos el sistema con `p_hat = np.linalg.solve(C, mu)` a partir de las frecuencias `mu` con que el clasificador predice cada clase en las imágenes de destino sin etiquetar:
+A continuación, dividimos al azar los $10{,}000$ ejemplos de validación en dos grupos. Reservamos $5{,}000$ imágenes para el conjunto de validación de origen `src`, con el que estimamos la matriz de confusión `C` de $10 \times 10$, normalizada por columnas. De las imágenes restantes, agrupadas en `pool`, extraemos un conjunto de destino `tgt` con clases desequilibradas en el que aproximadamente el $50\%$ de las prendas son camisas ($400$ camisas y $45$ prendas de cada una de las demás clases). Luego resolvemos el sistema con `p_hat = np.linalg.solve(C, mu)` a partir de las frecuencias de predicción `mu` en las imágenes de destino sin etiquetar:
 
 <!--en:3840b3cf-->
 Por último, adaptamos las predicciones del clasificador a la distribución de destino estimada. Para cada clase, calculamos el logaritmo de la razón entre su probabilidad a priori estimada en el dominio de destino y su probabilidad a priori en el de origen con `log_w = np.log(np.maximum(p_hat, 1e-6) / 0.1)`. Sumamos estos valores a los logits de destino `O[tgt]` y comparamos la exactitud en el dominio de destino antes y después del ajuste:
@@ -143,7 +143,7 @@ El clasificador sin ajustar predice «camisa» solo para una proporción de las 
 ## Cambio de concepto y retroalimentación
 
 <!--en:d7ef2ea8-->
-Cuando el *cambio de concepto* altera la propia distribución $p(y \mid \mathbf{x})$, las etiquetas históricas quedan obsoletas. Ninguna reponderación por importancia de los datos antiguos permite aprender la nueva regla de etiquetado. Es indispensable hacer un seguimiento continuo del modelo con un pequeño flujo de ejemplos recién etiquetados. Además, hay que aplicar periódicamente un ajuste fino (fine-tuning) o reentrenar el modelo.
+Cuando el *cambio de concepto* altera la propia distribución $p(y \mid \mathbf{x})$, las etiquetas históricas quedan obsoletas y ninguna reponderación por importancia de los datos antiguos permite aprender la nueva regla de etiquetado. Es indispensable hacer un seguimiento continuo con un pequeño flujo de ejemplos recién etiquetados y aplicar periódicamente un ajuste fino o reentrenar el modelo.
 
 <!--en:a75b302b-->
 Se necesita aún más cuidado cuando las predicciones de un modelo desencadenan *acciones que modifican los futuros datos de entrenamiento*. Así surgen la *predicción performativa* (performative prediction) y los *bucles de retroalimentación* (feedback loops). En la vigilancia policial predictiva (:numref:`fig_mdl-clf-feedback-loop`), enviar más patrullas a los barrios donde se prevé mayor delincuencia hace que allí se registren más incidentes. Si usamos esos registros sesgados de detenciones en la siguiente ronda de entrenamiento, reforzamos la predicción inicial en un bucle que se amplifica sin control. Para romper o auditar estos bucles, se requiere exploración aleatorizada o una recopilación independiente de datos. Así pasamos del aprendizaje supervisado pasivo al *aprendizaje por refuerzo* (reinforcement learning) (:numref:`chap_reinforcement_learning`).
@@ -279,7 +279,7 @@ Las densidades conjuntas $p(x, y)$ corresponden al origen (arriba) y al destino 
 [Variación geográfica y temporal de la regla de etiquetado]{.kicker}
 
 <!--en:2a51ddf3-->
-- **Cambio de significado de las etiquetas:** En el cambio de concepto varía la propia distribución condicional $p(y \mid \mathbf{x})$. En Estados Unidos, las mismas características de un producto o la misma descripción de una bebida reciben etiquetas distintas según la región: `"pop"` en el Medio Oeste, `"soda"` en el noreste y `"coke"` en el sur.
+- **Cambio de significado de las etiquetas:** En el cambio de concepto varía la propia distribución condicional $p(y \mid \mathbf{x})$. En Estados Unidos, unas características idénticas de un producto o una descripción igual de una bebida reciben etiquetas distintas según la región: `"pop"` en el Medio Oeste, `"soda"` en el noreste y `"coke"` en el sur.
 
 <!--en:6453997c-->
 - **Por qué las entradas sin etiquetar no bastan para corregir el cambio de concepto:** Cuando $p(y \mid \mathbf{x})$ varía sin que cambie $p(\mathbf{x})$, las etiquetas históricas quedan obsoletas. Para adaptar el modelo se necesita un flujo pequeño pero continuo de etiquetas nuevas del dominio de destino y se debe aplicar un ajuste fino o reentrenar el modelo de forma continua.
@@ -400,7 +400,7 @@ La gráfica muestra la nube de origen (área de cada círculo $\propto \beta_i$)
 Si hay **cambio de etiquetas** ($p_T(\mathbf{x} \mid y) = p_S(\mathbf{x} \mid y)$, $p_T(y) \neq p_S(y)$), ¿cómo se estiman las probabilidades a priori de las clases en el dominio de destino, representadas por el vector $\mathbf{p}_T \in \mathbb{R}^q$, a partir de entradas de destino **sin etiquetar**?
 
 <!--en:dc78cf53-->
-- **Invariancia de la matriz de confusión $\mathbf{C}$ normalizada por columnas:** Cada columna corresponde a una clase real y cada fila, a una clase predicha. Como $p(\mathbf{x} \mid y)$ es invariante, el elemento $C_{ij} = P(\hat{c}(\mathbf{x}) = i \mid y = j)$ tiene el mismo valor en ambos dominios. Indica qué proporción de los ejemplos de la clase real de esa columna recibe la predicción de esa fila.
+- **Invariancia de la matriz de confusión $\mathbf{C}$ normalizada por columnas:** Como $p(\mathbf{x} \mid y)$ es invariante, $C_{ij} = P(\hat{c}(\mathbf{x}) = i \mid y = j)$ toma el mismo valor en el dominio de origen y en el de destino.
 
 <!--en:c8fb6fcf-->
 - **Ley de la probabilidad total aplicada a la distribución de las predicciones $\boldsymbol{\mu}$ en el dominio de destino:**

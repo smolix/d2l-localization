@@ -494,7 +494,7 @@ $\mathbf{P}^\top = \mathbf{P}$, es lo que hace que la proyección sea
 *ortogonal*. Una matriz que cumple $\mathbf{P}^2 = \mathbf{P}$ sin ser simétrica
 es un proyector *oblicuo*: lleva vectores a su espacio columna a lo largo de
 una dirección inclinada y, por lo general, no alcanza el punto más cercano
-(:exref:`ex_mdl-geometry-linear-algebraic-ops-projectors`). En el caso
+(ejercicio :exref:`ex_mdl-geometry-linear-algebraic-ops-projectors`). En el caso
 unidimensional $k = 1$, al tomar la única columna unitaria
 $\mathbf{q} = \mathbf{w}/\|\mathbf{w}\|$, $\mathbf{P} = \mathbf{q}\mathbf{q}^\top$
 se reduce directamente a la proyección sobre una recta de la
@@ -619,7 +619,7 @@ y $-0.8$ en $\mathbf{R}$: la misma base y, salvo el signo, los mismos productos
 escalares $5$, $0.6$ y $0.8$ que hallamos a mano. En punto flotante, también importa el orden en que restamos. Con columnas casi
 dependientes, la formulación anterior, conocida como Gram-Schmidt *clásico*,
 pierde gradualmente la ortogonalidad
-(:exref:`ex_mdl-geometry-linear-algebraic-ops-gram-schmidt`).
+(ejercicio :exref:`ex_mdl-geometry-linear-algebraic-ops-gram-schmidt`).
 
 <!--en:fb799edf-->
 ## Similitud en altas dimensiones
@@ -786,7 +786,7 @@ $1/\sqrt{d}$, el *mayor* coseno entre $n$ claves independientes crece, a orden
 dominante, como $\sqrt{2\ln n / d}$. En un índice de recuperación grande, esa
 coincidencia de fondo en el peor caso es varias veces mayor que $1/\sqrt{d}$, de modo
 que una clave relevante debe superar un umbral mucho más alto, que es precisamente lo
-que consigue el entrenamiento (el :exref:`ex_mdl-geometry-linear-algebraic-ops-random-cosines`
+que consigue el entrenamiento (el ejercicio :exref:`ex_mdl-geometry-linear-algebraic-ops-random-cosines`
 pone cifras concretas a este efecto).
 
 <!--en:f9f996c7-->
@@ -884,7 +884,7 @@ perpendicular: su normal apunta de una media a la otra y pasa exactamente por su
 punto medio. No hay ningún umbral que ajustar a mano y la regla es invariante
 frente a un cambio de escala uniforme de los píxeles: multiplicar cada píxel por
 $c > 0$ transforma $\mathbf{w} \to c\mathbf{w}$ y $b \to c^2 b$, lo que escala
-todas las puntuaciones por $c^2$ sin alterar una sola predicción (el
+todas las puntuaciones por $c^2$ sin alterar una sola predicción (el ejercicio
 :exref:`ex_mdl-geometry-linear-algebraic-ops-nearest-centroid` extiende esta
 invariancia a rotaciones y traslaciones y construye un cambio de escala píxel a
 píxel que *sí* cambia las predicciones).
@@ -946,7 +946,7 @@ $0.6$ y $1.0$ desviaciones estándar, de modo que una frontera situada en el
 punto medio atraviesa directamente el grueso de ambas clases. La solución
 consiste en inclinar $\mathbf{w}$ para alejarlo de las direcciones en las que
 las clases varían mucho, que es la idea del discriminante lineal de Fisher
-(:exref:`ex_mdl-geometry-linear-algebraic-ops-fisher-direction`). La regresión
+(ejercicio :exref:`ex_mdl-geometry-linear-algebraic-ops-fisher-direction`). La regresión
 softmax da un paso más al aprender directamente de los datos tanto la
 inclinación como el término constante, mientras que una red profunda transforma
 las propias entradas en una representación en la que las clases resultan casi
@@ -970,7 +970,7 @@ $(\mathbf{w}_i - \mathbf{w}_j)\cdot\mathbf{x} + (b_i - b_j) = 0$ donde ambas
 puntuaciones empatan.
 
 <!--en:f52205a0-->
-Para verlo de forma concreta, tomemos la matriz recurrente del capítulo
+Para verlo de forma concreta, tomemos la matriz de ejemplo del capítulo
 $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ y la
 entrada $\mathbf{x} = (2, -1)$. La primera fila produce
 $1\cdot 2 + 2\cdot(-1) = 0$, lo que significa que $\mathbf{x}$ se encuentra
@@ -1099,10 +1099,9 @@ cada clase a lo largo de la normal de la frontera.
    $\mathbf{C}$ es definida positiva ($\mathbf{v}^\top\mathbf{C}\mathbf{v} > 0$
    para todo $\mathbf{v} \neq \mathbf{0}$), existe su inversa $\mathbf{C}^{-1}$
    y el maximizador es $\mathbf{w} \propto \mathbf{C}^{-1}\boldsymbol{\Delta}$.
-   (Este problema utiliza la inversa de una matriz de la
-   :numref:`subsec_mdl-inverses`, el carácter definido positivo de la
-   :numref:`subsec_mdl-psd` y el número de condición de la
-   :numref:`subsec_mdl-condition-number`.)
+   (Este problema utiliza la inversa matricial de la :numref:`subsec_mdl-inverses`,
+   el carácter definido positivo de la :numref:`subsec_mdl-psd`
+   y el número de condición de la :numref:`subsec_mdl-condition-number`.)
     1. Demuestre que $J(c\mathbf{w}) = J(\mathbf{w})$ para todo $c \neq 0$.
        Cuando $\mathbf{C} = s^2\mathbf{I}$, aplique la desigualdad de
        Cauchy-Schwarz para demostrar que $\boldsymbol{\Delta}$ maximiza $J$.
@@ -1167,11 +1166,11 @@ cada clase a lo largo de la normal de la frontera.
    por pares.
     1. Desarrolle $\sum_{i,j}(\mathbf{u}_i\cdot\mathbf{u}_j)^2$ en coordenadas y
        demuestre que es igual a $\sum_{k,l}\bigl(\sum_i u_{ik}u_{il}\bigr)^2$,
-       la suma de los cuadrados de los elementos de la matriz
+       la suma de los cuadrados de todos los elementos en la matriz
        $\mathbf{U}^\top\mathbf{U}$ de $d \times d$. Acote inferiormente esta
        suma mediante sus $d$ términos diagonales junto con la desigualdad de
        Cauchy-Schwarz en la forma
-       $\sum_{k=1}^d a_k^2 \ge \bigl(\sum_k a_k\bigr)^2/d$, teniendo en cuenta
+       $\sum_{k=1}^d a_k^2 \ge \bigl(\sum_k a_k\bigr)^2/d$ y observe
        que $\sum_k (\mathbf{U}^\top\mathbf{U})_{kk} = n$. Acote superiormente la
        suma original por $n + n(n-1)\mu^2$ para deducir la *cota de Welch*
        :cite:`Welch.1974`:
@@ -1182,9 +1181,8 @@ cada clase a lo largo de la normal de la frontera.
 
        Evalúe esta cota para $d = 32$ con $n = 64$ y $n = 512$.
     1. Una cota de la unión sobre todos los pares muestra que las direcciones
-       aleatorias independientes mantienen $\mu \le \varepsilon$ para valores de
-       $n$ del orden de $e^{d\varepsilon^2/4}$
-       (:numref:`sec_mdl-concentration-generalization`). Para $d = 32$ y
+       aleatorias independientes mantienen $\mu \le \varepsilon$ para valores de $n$ del orden de
+       $e^{d\varepsilon^2/4}$ (:numref:`sec_mdl-concentration-generalization`). Para $d = 32$ y
        $n \in \{64, 128, 256, 512\}$, calcule $\mu$ para vectores unitarios
        aleatorios y compárelo con la cota de Welch.
     1. Reduzca $\mu$ directamente mediante optimización: minimice
@@ -1217,13 +1215,13 @@ cada clase a lo largo de la normal de la frontera.
 Vectores, ángulos y proyecciones<br>**productos escalares · sombras ortogonales · Cauchy-Schwarz · subespacios y QR · cosenos en alta dimensión · hiperplanos**
 
 <!--en:a9c1ec6a-->
-::: {.slide title="Un producto escalar clasifica el 92 % de las imágenes de prueba"}
+::: {.slide title="Un producto escalar clasifica el 92 % en prueba"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
 
 <!--en:47056570-->
-- **Tres operaciones geométricas en ML:** Los modelos *comparan* representaciones (similitud), *ajustan* valores objetivo (proyección por mínimos cuadrados) y *separan* clases (fronteras de hiperplano).
+- **Tres operaciones geométricas en aprendizaje automático:** Los modelos *comparan* representaciones (similitud), *ajustan* valores objetivo (proyección por mínimos cuadrados) y *separan* clases (fronteras de hiperplano).
 
 <!--en:fa0bc20e-->
 - **Una prueba concreta en $\mathbb{R}^{784}$:** Cada imagen de Fashion-MNIST de $28 \times 28$ es un punto en un espacio de dimensión $784$ que no se puede dibujar.
@@ -1437,7 +1435,7 @@ Al comparar la ortogonalización de Gram-Schmidt en dos pasos con `np.linalg.qr`
 - **Pico de concentración:** Los cosenos aleatorios habituales escalan como $1/\sqrt{d}$ ($\approx 0.036$ en $\mathbb{R}^{784}$) y se concentran en un pico estrecho alrededor de $0$ ($90^\circ$).
 
 <!--en:da8845d5-->
-::: {.slide title="Simulación de cosenos: vectores aleatorios frente a imágenes reales"}
+::: {.slide title="Cosenos simulados: vectores aleatorios e imágenes"}
 
 <!--en:b61e1bca-2-->
 [Concentración de la medida]{.kicker}
@@ -1446,13 +1444,13 @@ Al comparar la ortogonalización de Gram-Schmidt en dos pasos con `np.linalg.qr`
 Al normalizar vectores gaussianos estándar se confirma la dispersión $1/\sqrt{784} \approx 0.036$, mientras que las imágenes reales de prueba de Fashion-MNIST se comportan de forma muy distinta:
 
 <!--en:0b9f0e27-->
-::: {.slide title="Simulación de cosenos: vectores aleatorios frente a imágenes reales (cont.)"}
+::: {.slide title="Cosenos simulados: vectores aleatorios e imágenes (cont.)"}
 
 <!--en:b61e1bca-3-->
 [Concentración de la medida]{.kicker}
 
 <!--en:afc91a62-->
-::: {.slide title="Por qué los datos reales se apartan del nivel de referencia isotrópico"}
+::: {.slide title="Por qué los datos reales se apartan del caso isotrópico"}
 
 <!--en:dd90cc28-->
 [Geometría de los datos]{.kicker}

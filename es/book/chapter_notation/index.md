@@ -392,7 +392,7 @@ Usamos estos símbolos a lo largo del :numref:`chap_reinforcement_learning` y de
 * $A^\pi(s, a)$: la función de ventaja, $A^\pi(s, a) = Q^\pi(s, a) - V^\pi(s)$
 
 <!--en:dc80fa03-->
-* $\delta_t$: el error de diferencia temporal (temporal-difference error) en el paso $t$. La sigla TD abrevia «temporal difference»
+* $\delta_t$: el error de diferencia temporal (temporal-difference error, TD) en el paso $t$
 
 <!--en:c3a2bb6c-->
 * $\epsilon$: la probabilidad de exploración en la selección de acciones con una política $\epsilon$-voraz

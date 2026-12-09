@@ -119,7 +119,7 @@ Cuando la estimación del ruido no cambia de un paso al siguiente, esto coincide
 ### Calidad frente a evaluaciones en imágenes
 
 <!--en:f5619541-->
-En imágenes el campo es aprendido. Entrenamos la U-Net condicionada por clase de la :numref:`sec_diffusion-images` (alrededor de 1.2 millones de parámetros) sobre la velocidad de la trayectoria lineal durante diez mil actualizaciones, unos minutos en una sola GPU. Una décima parte de las etiquetas se sustituye por una etiqueta nula y muestreamos a partir del promedio móvil de los pesos. Esta única red sirve para el resto de la sección. Los muestreadores sin guiado ($\gamma = 1$ más abajo) solicitan todas las clases con la misma frecuencia (la muestra $i$ para la clase $i$ mod 10), los guiados ($\gamma > 1$) evalúan además la etiqueta nula, y tanto la inversión como la edición asignan a cada imagen su propia etiqueta.
+En imágenes el campo se aprende. Entrenamos la U-Net condicionada por clase de la :numref:`sec_diffusion-images` (alrededor de 1.2 millones de parámetros) sobre la velocidad de la trayectoria lineal durante diez mil actualizaciones, unos minutos en una sola GPU. Una décima parte de las etiquetas se sustituye por una etiqueta nula y muestreamos a partir de la media móvil de los pesos. Esta única red sirve para el resto de la sección. Los muestreadores sin guiado ($\gamma = 1$ más abajo) solicitan todas las clases con la misma frecuencia (la muestra $i$ para la clase $i$ mod 10), los guiados ($\gamma > 1$) evalúan además la etiqueta nula, y tanto la inversión como la edición asignan a cada imagen su propia etiqueta.
 
 <!--en:604989db-->
 Evaluamos 1000 muestras mediante su distancia de Fréchet (FD) respecto a 1000 imágenes de prueba en las características de `d2l.FeatureCNN` (:numref:`sec_diffusion-images`). Con este tamaño, dos conjuntos de imágenes reales ya obtienen una puntuación algo inferior a 1 entre sí, y la puntuación varía entre 0.15 y 0.2 de una realización aleatoria de imágenes a otra (:numref:`subsec_diffusion-fd-reference`). Por tanto, cada medición se repite sobre tres realizaciones aleatorias de 1000 imágenes de ruido, compartidas por todos los muestreadores para que toda comparación sea emparejada, y se presenta como la media más o menos la mitad de la amplitud; el límite inferior compara las imágenes de prueba con otros tres conjuntos reales. Una diferencia comprendida dentro de esas semiamplitudes no constituye una diferencia real. `fd_runs` también acepta una escala de guiado $\gamma$, que usaremos en la siguiente subsección; $\gamma = 1$ corresponde al campo condicional sin guiado.
@@ -207,7 +207,7 @@ su error es el error de los pasos sobre ese campo, sea o no correcto el campo.
 Lo que sí puede ocurrir con el campo aprendido es que cambie más rápido a lo
 largo de sus trayectorias que un campo exacto; en ese caso, su recorrido de ida
 y vuelta convergería más lentamente que uno sobre un campo exacto. Codificamos
-y decodificamos 100 imágenes de prueba, cada una con su propia etiqueta, usando
+y decodificamos 100 imágenes de prueba, cada una con su propia etiqueta, con
 entre 10 y 200 pasos sobre la trayectoria lineal, y sometemos los 20 000 puntos
 de la mezcla al mismo recorrido de ida y vuelta con el campo exacto.
 
@@ -463,7 +463,7 @@ Dado que el entrenamiento depende únicamente de la distribución marginal de $\
     1. Demuestre que $v^\star$ es la varianza a posteriori cuando los datos son un solo
        punto, y la varianza del paso directo cuando los datos siguen una distribución
        gaussiana estándar en la trayectoria con preservación de varianza.
-    1. (Opcional, código.) Estime $\bar e_t$ en la mezcla con
+    1. (Opcional, código). Estime $\bar e_t$ en la mezcla con
        `pred_exact` en la malla con preservación de varianza de 50 pasos, y compare la
        dispersión de 20 000 muestras del paso estocástico con las tres
        varianzas.
@@ -472,13 +472,13 @@ Dado que el entrenamiento depende únicamente de la distribución marginal de $\
 <!--en:cbf31aa2-->
 1. [code] **Inpainting con armonización.** ● Los completados de `inpaint`
    pueden discrepar de la mitad conocida a lo largo de la frontera.
-    1. Mida la costura: la diferencia absoluta media entre las filas 13 y 14
+    1. Mida la discontinuidad en la unión: la diferencia absoluta media entre las filas 13 y 14
        de los completados, en comparación con la misma magnitud para imágenes reales de prueba.
     1. RePaint :cite:`Lugmayr.Danelljan.Romero.ea.2022` permite que ambas mitades
        intercambien información: tras cada paso de $t$ a $s$, vuelve a añadir ruido al
        resultado hasta $t$ con el paso directo y repite el paso $r$
        veces por nivel. Impleméntelo con $r \in \{1, 5, 10\}$ en 50 niveles
-       y vuelva a medir la costura. ¿Cuál es el costo de cada repetición?
+       y vuelva a medir la discontinuidad en la unión. ¿Cuál es el costo de cada repetición?
     1. Extraiga cinco completados de una imagen de prueba para cada $r$. ¿Hasta qué punto
        varían?
    :exlabel:`ex_samplers-repaint`
@@ -498,9 +498,9 @@ Dado que el entrenamiento depende únicamente de la distribución marginal de $\
        dos escalas de (a) hasta $t = 0$ (`ddim_sample` acepta `t_start` y
        `t_end`), para $t^* \in \{0.3, 0.5, 0.7, 0.9\}$. Represente la fracción
        clasificada como vestidos en función de $t^*$, junto a la curva de (a) en función de
-       $t_0$, y compare ambas con el tiempo de compromiso del ejercicio
-       :exref:`ex_gaussian-paths-commitment-time` de
-       la :numref:`sec_diffusion-integration` en la mezcla.
+       $t_0$, y compare ambas con el tiempo de decisión
+       del ejercicio :exref:`ex_gaussian-paths-commitment-time`
+       de la :numref:`sec_diffusion-integration` en la mezcla.
     1. Demuestre que, con una red exacta, ambos experimentos con el mismo
        $\gamma$ y $t_0 = t^*$ producen salidas con la misma distribución.
        ¿Qué diferencias permanecen entre las curvas y de dónde proceden?
@@ -514,7 +514,7 @@ Dado que el entrenamiento depende únicamente de la distribución marginal de $\
 [Discusiones](https://d2l.discourse.group/t/36890)
 
 <!--en:98ceeff4-->
-Muestreadores rápidos de difusión, inversión y edición<br>**Familia DDIM (η) · solucionadores de ODE de Heun y multipaso · colocación de la malla de pasos · inversión de ODE y slerp · edición por ruido parcial · inpainting**
+Muestreadores rápidos de difusión, inversión y edición<br>**familia DDIM (η) · solucionadores de ODE de Heun y multipaso · colocación de la malla de pasos · inversión de ODE y slerp · edición por ruido parcial · inpainting**
 
 <!--en:83d68880-->
 ::: {.slide title="Por qué una sola red entrenada admite múltiples muestreadores"}
@@ -803,7 +803,7 @@ Dados píxeles conocidos $\mathbf{y}$ en una máscara binaria $\mathbf{m} \in \{
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:6b539ce5-->
-Comprobar la comprensión de los solucionadores rápidos de difusión y de la inversión determinista:
+Preguntas de repaso sobre los solucionadores rápidos de difusión y la inversión determinista:
 
 <!--en:8ef7ae23-->
 1. **Fracción de reemplazo de ruido con $\eta = 1$:** En una malla VP de 10 pasos, el primer paso desciende de $\bar\sigma_t = 152$ a $\bar\sigma_s = 59$. Dado que $\mathrm{SNR} = 1/\bar\sigma^2$, ¿qué fracción $f = 1 - \mathrm{SNR}_t/\mathrm{SNR}_s$ de la varianza del ruido en el nivel $s$ se reemplaza por ruido nuevo $\boldsymbol\xi$ cuando $\eta = 1$?

@@ -42,7 +42,7 @@ Los entornos de los cuadernos están preparados para usar Python 3.12. Si su com
 ## Descarga y descompresión de los cuadernos
 
 <!--en:10e19672-->
-Descargue desde el menú **Cuadernos** de la parte superior de la página el archivo .zip correspondiente al framework que haya elegido y descomprímalo. Por ejemplo, para descomprimir el archivo de PyTorch en macOS o Linux, ejecute los siguientes comandos desde el directorio de descargas:
+Descargue desde el menú **Cuadernos** de la parte superior de la página el paquete comprimido correspondiente al framework que haya elegido y descomprímalo. Por ejemplo, para descomprimir el paquete de PyTorch en macOS o Linux, ejecute los siguientes comandos desde el directorio de descargas:
 
 <!--en:94faaf8b-->
 En Windows, puede descomprimir el archivo `.zip` con el Explorador de archivos o con PowerShell. Ejecute todos los comandos posteriores desde la carpeta que se creó al descomprimirlo. Allí encontrará `pyproject.toml`, el código fuente del paquete en `d2l/` y los archivos de bloqueo de `uv`.
@@ -123,7 +123,7 @@ Cada cuaderno del libro comienza con una celda de importaciones estándar. En el
 Aquí `torch` es el paquete principal de PyTorch. Su módulo `nn` ofrece capas de redes neuronales y funciones de pérdida como clases con estado. Por su parte, `F` (`torch.nn.functional`) ofrece las operaciones correspondientes como funciones sin estado, entre ellas `F.relu` y `F.cross_entropy`.
 
 <!--en:f0b6ed27-->
-Aquí `jax` permite transformar funciones (por ejemplo, con `jax.grad` y `jax.jit`) y gestionar explícitamente las claves del generador de números pseudoaleatorios (pseudorandom number generator, PRNG). Por su parte, `jnp` ofrece una interfaz de arrays compatible con NumPy que aprovecha los aceleradores. Construimos las capas y los modelos de redes neuronales con el módulo `nnx` de Flax y los entrenamos con los optimizadores y las funciones de programación de hiperparámetros de `optax`.
+Aquí `jax` permite transformar funciones (por ejemplo, con `jax.grad` y `jax.jit`) y gestionar explícitamente las claves del generador de números seudoaleatorios (pseudorandom number generator, PRNG). Por su parte, `jnp` ofrece una interfaz de arrays compatible con NumPy que aprovecha los aceleradores. Construimos las capas y los modelos de redes neuronales con el módulo `nnx` de Flax y los entrenamos con los optimizadores y las funciones de programación de hiperparámetros de `optax`.
 
 <!--en:037884d1-->
 Aquí importamos TensorFlow con su alias habitual `tf`. La interfaz de alto nivel de `tf.keras` ofrece las capas de redes neuronales y las abstracciones para definir modelos.

@@ -41,7 +41,7 @@ En una cabeza de dimensión $d_k = 4$, la media de los cuadrados de los producto
 De aquí se desprenden dos predicciones que podemos comprobar con claridad en los experimentos de recuperación asociativa con múltiples consultas:
 
 <!--en:26dc9108-->
-1. En una pila compuesta solo por capas `GatedDeltaNet`, la exactitud de recuperación disminuirá a medida que el número de pares almacenados $n$ supere la capacidad del estado. Si cuadruplicamos el número de elementos del estado por capa (de $8 \times 4^2 = 128$ a $2 \times 16^2 = 512$, con el ancho del modelo fijo en $d = 32$), la caída se desplazará hasta un número de pares aproximadamente $4\times$ mayor.
+1. En una pila compuesta solo por capas `GatedDeltaNet`, la exactitud de recuperación disminuirá a medida que el número de pares almacenados $n$ supere la capacidad del estado. Si cuadruplicamos el número de elementos del estado por capa (de $8 \times 4^2 = 128$ a $2 \times 16^2 = 512$, con la anchura del modelo fija en $d = 32$), la caída se desplazará hasta un número de pares aproximadamente $4\times$ mayor.
 
 <!--en:58a79148-->
 2. Bastará con sustituir uno de los dos bloques recurrentes por una capa de atención causal completa (`GA`) para eliminar la caída de la exactitud de recuperación debida al límite de capacidad, porque la capa de atención conserva todos los tokens en su caché.
@@ -152,13 +152,13 @@ Con un contexto largo y suficiente entrenamiento, en el texto se observa el mism
 ## Memoria de inferencia
 
 <!--en:e1f1db72-->
-Durante la generación autorregresiva, la memoria por secuencia determina el tamaño máximo del lote para la atención de solicitudes de inferencia. También determina la velocidad de decodificación cuando el ancho de banda de memoria es el factor limitante:
+Durante la generación autorregresiva, la memoria por secuencia determina el tamaño del lote máximo para atender solicitudes de inferencia. También determina la velocidad de decodificación cuando el ancho de banda de memoria es el factor limitante:
 
 <!--en:15134214-->
 - La **capa de atención de consultas agrupadas** (grouped-query attention, GQA) tiene $n_\textrm{kv} = 8$ cabezas de claves y valores de dimensión $d_\textrm{head} = 128$ y usa números de punto flotante de 16 bits. Almacena $2 \times n_\textrm{kv} \times d_\textrm{head} \times 2 = 4\textrm{ KB}$ *por token*. La caché alcanza $512\textrm{ MB}$ por capa con $T = 128\textrm{K}$ tokens.
 
 <!--en:430070c6-->
-- **Capa recurrente o con estado matricial** (p. ej., Mamba-2 de anchura $4{,}096$, con $8{,}192$ canales y un estado de dimensión $128$ por canal, en números de punto flotante de 16 bits): ocupa $8{,}192 \times 128 \times 2 = 2\textrm{ MB}$ de memoria *sea cual sea la longitud del contexto*. La caché KV de la capa de atención supera ese tamaño a partir de los $512$ tokens, una vez rebasado ese umbral.
+- **Capa recurrente o con estado matricial** (p. ej., Mamba-2 de anchura $4{,}096$, con $8{,}192$ canales y un estado de dimensión $128$ por canal, en números de punto flotante de 16 bits): ocupa $8{,}192 \times 128 \times 2 = 2\textrm{ MB}$ de memoria *sea cual sea la longitud del contexto*. La caché KV de la capa de atención supera ese tamaño a partir de los $512$ tokens.
 
 <!--en:b79cac3d-->
 En una arquitectura híbrida, solo las capas de atención acumulan una caché KV que crece con la longitud del contexto (véase la :numref:`fig_hy-cache`). Un modelo de 32 capas con 4 capas de atención (1 de cada 8, como en Jamba :cite:`Lieber.Lenz.Bata.ea.2024`) reduce de $32\textrm{ GB}$ a $4\textrm{ GB}$ la caché para 256K tokens. Los híbridos con una proporción de 3:1 entre capas de Gated DeltaNet y capas de atención, como Qwen3-Next :cite:`Qwen.Team.2025` y Kimi Linear :cite:`Kimi.Team.2025b`, reducen el tamaño de la caché KV en un factor de $4\times$.
@@ -308,7 +308,7 @@ Arquitecturas híbridas: combinación de recurrencia y atención global<br>**cot
 - **Con $d_k = 4, m = 64$:** La cota inferior de Welch ($0.2381$) equivale al **$95.2\%$** de la media de los cuadrados de los productos internos entre claves unitarias aleatorias ($1/4 = 0.2500$). El descenso de gradiente apenas tiene margen para reducir la interferencia entre pares.
 
 <!--en:9f7dd6d6-->
-- **Con $d_k = 16, m = 64$:** La cota de Welch baja $5\times$, hasta **$0.0476$**. Esto predice que la capacidad aumenta $4\times$ al cuadruplicar la dimensión de la cabeza con el ancho del modelo fijo en $d = 32$.
+- **Con $d_k = 16, m = 64$:** La cota de Welch baja $5\times$, hasta **$0.0476$**. Esto predice que la capacidad aumenta $4\times$ al cuadruplicar la dimensión de la cabeza con la anchura del modelo fija en $d = 32$.
 
 <!--en:f2fe10a9-->
 ::: {.slide title="Cuatro arquitecturas de 2 bloques para la recuperación asociativa"}
@@ -317,7 +317,7 @@ Arquitecturas híbridas: combinación de recurrencia y atención global<br>**cot
 [Diseño experimental controlado]{.kicker}
 
 <!--en:e9d725ef-->
-- **Cuatro arquitecturas de 2 bloques con el mismo ancho ($d = 32$):**
+- **Cuatro arquitecturas de 2 bloques con la misma anchura ($d = 32$):**
   1. `GG` ($8$ cabezas de $4 \times 4 = 128$ valores de punto flotante en total por capa).
   2. `GG, 4x state` ($2$ cabezas de $16 \times 16 = 512$ valores de punto flotante en total por capa, con el mismo número de parámetros que la primera arquitectura).
   3. `AA` ($2$ capas de atención causal completa).
@@ -399,13 +399,13 @@ Se comparan `Gated DeltaNet` (`GGGG`), el modelo `hybrid` 3:1 (`GGGA`, con atenc
 - **Recuperación asociativa a larga distancia (`m = 64` pares, 2 bloques):** Con `GG` ($d_k = 4$), la exactitud de recuperación se estanca en $\approx 50\%$. El híbrido `GA` alcanza una **exactitud de recuperación del $100\%$**. En ventanas de $1{,}024$ bytes, el híbrido 3:1 `GGGA` (**$1.07$-$1.08$ nats por byte**) obtiene una pérdida menor que `GGGG` ($1.11$-$1.12$) con el $25\%$ de la memoria de la caché KV de un modelo de atención pura.
 
 <!--en:0b21d20b-->
-::: {.slide title="Memoria de inferencia según la longitud del contexto: caché de GQA frente a estado de tamaño fijo"}
+::: {.slide title="Memoria de inferencia: caché de GQA frente a estado de tamaño fijo"}
 
 <!--en:b3ae404e-->
 [Memoria para la atención de solicitudes de inferencia y la generación]{.kicker}
 
 <!--en:a571b209-->
-En la decodificación autorregresiva a gran escala (formatos de $16$ bits `float16` / `bfloat16`), la memoria por secuencia determina el tamaño máximo del lote y, cuando el ancho de banda de memoria limita la velocidad, la latencia de decodificación:
+En la decodificación autorregresiva a gran escala (formatos de $16$ bits `float16` / `bfloat16`), la memoria por secuencia determina el tamaño del lote máximo y, cuando el ancho de banda de memoria limita la velocidad, la latencia de decodificación:
 
 <!--en:7970f877-->
 | Tipo de capa (anchura $d = 4{,}096$, números de punto flotante de $16$ bits) | Fórmula de memoria por capa | Con $T = 512$ | Con $T = 128\text{K}$ | Con $T = 256\text{K}$ |
@@ -420,7 +420,7 @@ En la decodificación autorregresiva a gran escala (formatos de $16$ bits `float
 - **Igual consumo de memoria con 512 tokens:** Con $T = 128\text{K}$ tokens, la caché KV de una sola capa GQA ocupa **$256\times$ la memoria** de un estado matricial recurrente ($512\text{ MB}$ frente a $2\text{ MB}$).
 
 <!--en:78405c97-->
-::: {.slide title="Ahorro de memoria de la caché KV en arquitecturas híbridas de vanguardia frente al Transformer"}
+::: {.slide title="Ahorro de caché KV en arquitecturas híbridas de vanguardia"}
 
 <!--en:63291912-->
 [Memoria según la longitud del contexto en modelos de 32 capas]{.kicker}
@@ -435,7 +435,7 @@ En la decodificación autorregresiva a gran escala (formatos de $16$ bits `float
 - **Híbrido con atención en 1 de cada 4 capas (Qwen3-Next y Kimi Linear, proporción 3:1 entre Gated DeltaNet y atención):** Reduce la memoria de la caché KV **$4\times$** y conserva la recuperación en contexto a cualquier distancia.
 
 <!--en:2f3fd5d4-->
-::: {.slide title="Comparación general de los mezcladores de secuencias del capítulo §{num:chap_modern_rnn} (1/2)"}
+::: {.slide title="Comparación de los mezcladores del capítulo §{num:chap_modern_rnn} (1/2)"}
 
 <!--en:9f67ec88-->
 [Síntesis de las arquitecturas]{.kicker}
@@ -456,7 +456,7 @@ En la decodificación autorregresiva a gran escala (formatos de $16$ bits `float
 | **Mamba (§{sec_mamba})** | $HN$ ($H=2d$) | Barrido y barrido adjunto | **$0.98+$** en copia selectiva de $1{,}024$ pasos | **$1.30$** ($4.0\text{M}$) |
 
 <!--en:7b2a412f-->
-::: {.slide title="Comparación general de los mezcladores de secuencias del capítulo §{num:chap_modern_rnn} (2/2)"}
+::: {.slide title="Comparación de los mezcladores del capítulo §{num:chap_modern_rnn} (2/2)"}
 
 <!--en:9f67ec88-2-->
 [Síntesis de las arquitecturas]{.kicker}

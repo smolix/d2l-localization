@@ -23,7 +23,7 @@ Hagamos una comprobación básica de `softmax` con dos filas. La primera contien
 ### Desbordamiento
 
 <!--en:eefbb4e0-->
-¿Por qué nunca debe usar en producción esta implementación de `softmax` de tres líneas? Porque el mayor número finito representable en punto flotante de 32 bits (`float32`) está cerca de $3.4 \times 10^{38}$. Por eso, la condición aproximada para que $\exp(o)$ se desborde y dé `inf` es $o > 88.7$. Si pasamos a `softmax` los logits $(1000, 0, 0)$, el cociente $\infty / \infty$ da `NaN`, aunque la distribución de probabilidad correcta, con precisión de máquina, es $(1, 0, 0)$.
+¿Por qué no se debe usar nunca en producción esta fórmula de `softmax` de tres líneas? Porque en punto flotante de 32 bits (`float32`) el mayor número finito representable está cerca de $3.4 \times 10^{38}$, de modo que $\exp(o)$ se desborda a `inf` en cuanto $o > 88.7$. Si pasamos a `softmax` los logits $(1000, 0, 0)$, el cociente $\infty / \infty$ da `NaN`, aunque la distribución de probabilidad verdadera es $(1, 0, 0)$ hasta la precisión de máquina.
 
 <!--en:ce8434c9-->
 Como demostramos en la :numref:`sec_softmax`, el resultado de la función softmax no cambia si sumamos la misma constante a todos los logits de una fila. Si restamos el máximo de la fila $o_{\max} = \max_k o_k$ antes de calcular la exponencial, cada exponente $o_j - o_{\max}$ es $\leq 0$ y el mayor es $0$. Así, el desbordamiento es imposible. La función softmax integrada en cada framework aplica este desplazamiento internamente:
@@ -65,7 +65,7 @@ Por último, usamos SGD con minilotes en su forma básica, con la tasa de aprend
 ### Los parámetros y la pasada hacia adelante
 
 <!--en:d97dc202-->
-Al aplanar cada imagen de Fashion-MNIST de $28 \times 28$, obtenemos $d = 784$ características de entrada para distinguir $q = 10$ clases. Por tanto, `SoftmaxRegressionScratch` reserva espacio para la matriz de pesos $\mathbf{W} \in \mathbb{R}^{784 \times 10}$, que inicializamos con valores de $\mathcal{N}(0, 0.01^2)$, y para el vector de sesgos $\mathbf{b} \in \mathbb{R}^{10}$, que inicializamos a $0$. En total hay $7{,}850$ parámetros. Podemos hacer una comprobación rápida. Los pesos iniciales cercanos a cero producen logits cercanos a cero. Por eso, antes del entrenamiento, el modelo predice una distribución casi uniforme ($\hat{y}_j \approx 0.1$) y la pérdida de entropía cruzada inicial se aproxima a $-\log(0.1) = \log 10 \approx 2.30$:
+Al aplanar cada imagen de Fashion-MNIST de $28 \times 28$, obtenemos $d = 784$ características de entrada para distinguir $q = 10$ clases. Por tanto, `SoftmaxRegressionScratch` reserva espacio para la matriz de pesos $\mathbf{W} \in \mathbb{R}^{784 \times 10}$, que inicializamos con valores de $\mathcal{N}(0, 0.01^2)$, y para el vector de sesgos $\mathbf{b} \in \mathbb{R}^{10}$, que inicializamos a $0$. En total hay $7{,}850$ parámetros. Podemos hacer una comprobación rápida: los pesos iniciales cercanos a cero producen logits cercanos a cero, por lo que el modelo sin entrenar parte de una predicción casi uniforme ($\hat{y}_j \approx 0.1$) y la pérdida de entropía cruzada inicial se aproxima a $-\log(0.1) = \log 10 \approx 2.30$:
 
 <!--en:b15da458-->
 En `forward(self, X)`, aplanamos cada imagen del minilote para obtener un vector fila de longitud `self.num_inputs` ($784$) mediante `d2l.reshape(X, (-1, self.num_inputs))`. Luego calculamos los logits con la transformación afín $\mathbf{X}\mathbf{W} + \mathbf{b}$ y les aplicamos `softmax`:
@@ -191,7 +191,7 @@ Con cuatro líneas de código entrenamos `SoftmaxRegression` con `d2l.Trainer` y
 ## Resumen
 
 <!--en:76b3a150-->
-Al implementar la regresión softmax desde cero, introdujimos la clase base reutilizable `Classifier`. Durante el entrenamiento minimizamos la entropía cruzada, una función suave. Durante la validación calculamos la exactitud a partir de las clases que elige $\operatorname{argmax}$. En diez épocas alcanzamos una exactitud de validación de aproximadamente el $83\%$ en Fashion-MNIST. Al sumar los productos de matrices con codificación one-hot $\mathbf{P}^\top\mathbf{Y}$ de los distintos minilotes, obtenemos la matriz de confusión de $10 \times 10$. Los errores del clasificador lineal se concentran en cuatro clases de prendas para la parte superior del cuerpo. Sus plantillas de pesos de $28 \times 28$ se superponen en gran medida. Si calculamos `softmax` y `log` por separado, las exponenciales de logits positivos grandes pueden desbordarse. Las probabilidades muy pequeñas pueden redondearse a cero y dar lugar a $\log 0$. Por eso, en la implementación concisa, `forward` devuelve los logits sin normalizar y calculamos la pérdida de entropía cruzada con la forma log-sum-exp desplazada $o_{\max} + \log\sum_k \exp(o_k - o_{\max}) - o_y$. Así podemos obtener una pérdida finita y conservar el gradiente incluso cuando la probabilidad de la clase correcta se redondearía a cero.
+Al implementar la regresión softmax desde cero, introdujimos la clase base reutilizable `Classifier`, que combina la optimización de la entropía cruzada —una función suave— durante el entrenamiento con el cálculo discreto de la exactitud mediante $\operatorname{argmax}$ durante la validación, y alcanza una exactitud de validación de aproximadamente el $83\%$ en Fashion-MNIST en diez épocas. Al acumular los productos con codificación one-hot $\mathbf{P}^\top\mathbf{Y}$, construimos la matriz de confusión de $10 \times 10$ y comprobamos que los errores del clasificador lineal se concentran en las cuatro prendas de la parte superior del cuerpo, cuyas plantillas de pesos aprendidas de $28 \times 28$ se superponen en gran medida. Como evaluar `softmax` y `log` por separado provoca desbordamiento con logits positivos grandes y subdesbordamiento a $\log 0$ con logits negativos de gran magnitud, nuestra implementación concisa devuelve los logits sin normalizar desde `forward` y evalúa la entropía cruzada con la forma log-sum-exp desplazada $o_{\max} + \log\sum_k \exp(o_k - o_{\max}) - o_y$, lo que garantiza valores finitos y gradientes intactos para cualquier magnitud de los logits.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -246,7 +246,7 @@ Al implementar la regresión softmax desde cero, introdujimos la clase base reut
 Implementación de la regresión softmax desde cero hasta LogSumExp<br>**función softmax por filas · desbordamiento y subdesbordamiento en float32 · clase base `Classifier` · matriz de confusión · plantillas · pérdida fusionada con LogSumExp**
 
 <!--en:9dcd72b1-->
-::: {.slide title="Por qué fallan las implementaciones directas de la función softmax y de la entropía cruzada en float32"}
+::: {.slide title="Por qué fallan softmax y la entropía cruzada directas en float32"}
 
 <!--en:b1a22a93-->
 [Motivación numérica y de diseño de sistemas]{.kicker}
@@ -370,7 +370,7 @@ Al aplanar una imagen de Fashion-MNIST de $28 \times 28$, se obtienen $d = 784$ 
 Se evita construir una matriz con codificación one-hot de $n \times q$. Una sola extracción mediante índices enteros, de costo $O(n)$, selecciona el elemento $\hat{Y}_{i, y_i}$ de cada fila:
 
 <!--en:e79e8936-->
-::: {.slide title="Extracción mediante índices frente a productos con codificación one-hot y limitación del recorte"}
+::: {.slide title="Indexación directa frente a one-hot y el punto ciego del recorte"}
 
 <!--en:2d6dbcc5-2-->
 [Indexación O(n) frente a productos con codificación one-hot O(nq)]{.kicker}
@@ -499,16 +499,16 @@ En `d2l.Classifier.loss` se define la pérdida de entropía cruzada fusionada qu
 [Verificación de extremo a extremo]{.kicker}
 
 <!--en:6e151cf8-->
-Bastan cuatro líneas de código para entrenar `SoftmaxRegression` con `d2l.Trainer`. Con la pérdida numéricamente estable se obtiene de nuevo una exactitud de validación del $\sim 83\%$:
+Bastan cuatro líneas de código para entrenar `SoftmaxRegression` con `d2l.Trainer` y reproducir una exactitud de validación del $\sim 83\%$ con total estabilidad numérica para cualquier magnitud de los logits:
 
 <!--en:dd51eff9-->
-- **Cuándo coincide la trayectoria de optimización:** Los pesos se inicializan a partir de $\mathcal{N}(0, 0.01^2)$ y los sesgos en $0$, como en `SoftmaxRegressionScratch`. Con los mismos pesos iniciales y los mismos minilotes en el mismo orden, ambos modelos siguen la misma trayectoria en aritmética exacta mientras no se active el recorte.
+- **Trayectoria matemática idéntica:** Como los pesos se inicializan a partir de $\mathcal{N}(0, 0.01^2)$ y los sesgos en $0$, el modelo conciso sigue exactamente la misma dinámica de optimización que `SoftmaxRegressionScratch`.
 
 <!--en:86e02b8b-->
 - **Base para los capítulos del §{num:chap_perceptrons} al §{num:chap_rnn}:** La única capa lineal de `self.net` se puede sustituir por perceptrones multicapa o redes convolucionales sin modificar `Classifier`, `loss` ni `Trainer`.
 
 <!--en:736e8bb6-->
-::: {.slide title="Repaso de conceptos: subdesbordamiento, doble aplicación de softmax y crecimiento del vocabulario"}
+::: {.slide title="Repaso de conceptos: subdesbordamiento, doble softmax y escalado"}
 
 <!--en:26a317d8-->
 [Repaso de conceptos]{.kicker}
@@ -529,7 +529,7 @@ Comprobar la comprensión de la estabilidad numérica y de los errores habituale
 **Respuestas:** **(1)** Sin desplazamiento, $\exp(-1000) = 0.0$ en las tres posiciones, por lo que la división da $0.0 / 0.0 = \texttt{NaN}$. Al restar $o_{\max} = -1000$, se obtiene $\mathrm{softmax}(0, 0, 0) = (1/3, 1/3, 1/3)$. **(2)** Al sustituir $\mathbf{p} = (1, 0, \ldots, 0)$ en $-\log\mathrm{softmax}(\mathbf{p})_1$, se obtiene $-\log(e^1 / (e^1 + 9e^0)) = \log(e + 9) - 1 \approx 1.46\text{ nats}$. Por tanto, la pérdida de entrenamiento queda por encima de $1.46$. **(3)** La matriz $\mathbf{W}$ ocupa $1024 \times 10^6 \times 4\text{ B} \approx 4.10\text{ GB}$ y un solo lote de logits $\mathbf{O}$ ocupa $256 \times 10^6 \times 4\text{ B} \approx 1.02\text{ GB}$.
 
 <!--en:22841c4a-->
-::: {.slide title="Resumen de la regresión softmax: implementación desde cero frente a implementación concisa"}
+::: {.slide title="Resumen: regresión softmax desde cero frente a implementación concisa"}
 
 <!--en:27de615d-->
 [Resumen de la sección]{.kicker}

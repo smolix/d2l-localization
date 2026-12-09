@@ -137,7 +137,7 @@ Los pasos crecen de $1.1 \cdot 10^{-4}$ a $0.0198$, cerca de la programación li
 ### Recocido a través de niveles de ruido
 
 <!--en:465970f9-->
-¿Logra un recorrido por muchos niveles de ruido lo que uno solo no pudo? Los scores de la mezcla desenfocada se conocen de forma exacta, de modo que podemos comprobarlo antes de entrenar ninguna red, descendiendo por la trayectoria VE de la sección anterior. Ejecutamos la actualización de Langevin $\mathbf{x} \leftarrow \mathbf{x} + \tfrac{h}{2}\nabla \log p(\mathbf{x}) + \sqrt{h}\,\boldsymbol\xi$ de la :numref:`sec_diffusion-denoising`, con ruido gaussiano nuevo $\boldsymbol\xi$, a lo largo de una *escalera* de diez niveles de ruido $\tilde\sigma_i$, espaciados uniformemente en escala logarítmica desde $3$ hasta $0.05$. Cada nivel da $100$ pasos con el score exacto y parte de donde terminó el nivel anterior. Su tamaño de paso $h_i = 0.1\, \tilde\sigma_i^2$ disminuye con el cuadrado del nivel, para que el ruido de cada paso, $\sqrt{h_i} \approx 0.3\, \tilde\sigma_i$, se mantenga como una fracción fija del desenfoque actual.
+¿Logra un recorrido por muchos niveles de ruido lo que uno solo no pudo? Los scores de la mezcla desenfocada se conocen de forma exacta, de modo que podemos comprobarlo antes de entrenar ninguna red si descendemos por la trayectoria VE de la sección anterior. Ejecutamos la actualización de Langevin $\mathbf{x} \leftarrow \mathbf{x} + \tfrac{h}{2}\nabla \log p(\mathbf{x}) + \sqrt{h}\,\boldsymbol\xi$ de la :numref:`sec_diffusion-denoising`, con ruido gaussiano nuevo $\boldsymbol\xi$, a lo largo de una *escalera* de diez niveles de ruido $\tilde\sigma_i$, espaciados uniformemente en escala logarítmica desde $3$ hasta $0.05$. Cada nivel da $100$ pasos con el score exacto y parte de donde terminó el nivel anterior. Su tamaño de paso $h_i = 0.1\, \tilde\sigma_i^2$ disminuye con el cuadrado del nivel, para que el ruido de cada paso, $\sqrt{h_i} \approx 0.3\, \tilde\sigma_i$, se mantenga como una fracción fija del desenfoque actual.
 
 <!--en:0ba4115e-->
 El control emplea los mismos $1{,}000$ pasos en el nivel más fino, con el tamaño de paso $h = 0.05$ de la sección anterior. Ese paso es doscientas veces mayor que el de la escalera en el mismo nivel, lo que da al control todas las oportunidades de cruzar un valle. Ambos parten de los mismos $2{,}000$ puntos extraídos de $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$. Si la idea es correcta, la escalera llegará cerca de los pesos $0.5$, $0.3$ y $0.2$, y el control cerca de un tercio en cada modo.
@@ -182,7 +182,7 @@ Ambos miembros tienen el mismo minimizador, por lo que una red entrenada con las
 `target` calcula el objetivo por ejemplo en cualquier trayectoria, y el entrenamiento de más abajo le pide la velocidad. `rates` le suministra $\dot\alpha_t$ y $\dot\sigma_t$ mediante diferenciación en modo directo, de modo que ninguna trayectoria requiere escribir sus derivadas a mano. Los demás tipos, así como `x0_eps`, que convierte una predicción de vuelta en $(\hat{\mathbf{x}}_0, \hat{\boldsymbol\epsilon})$, se abordarán en la subsección siguiente.
 
 <!--en:66bb77c0-->
-Ahora el método cabe en una sola celda. Cada paso extrae $512$ puntos nuevos de la mezcla, con un instante y un ruido para cada uno, y ajusta por regresión `TimeMLP` (la pequeña red de la sección anterior que recibe el punto y características sinusoidales del tiempo) sobre la velocidad condicional de la trayectoria lineal. El entrenamiento ejecuta $40{,}000$ pasos de Adam con una tasa de aprendizaje con decaimiento cosenoidal y mantiene una media móvil de los pesos con una vida media de $700$ pasos. Los pesos promediados suavizan el ruido de los últimos pasos y son los que evaluamos a continuación. Como cada lote es nuevo, no hay ningún conjunto de entrenamiento que memorizar, a diferencia de los $2{,}000$ puntos fijos de la sección anterior (el ejercicio :exref:`ex_gaussian-paths-memorization` analiza qué ocurre cuando sí lo hay). Cada red se entrena en uno o dos minutos en una sola GPU.
+Ahora el método cabe en una sola celda. Cada paso extrae $512$ puntos nuevos de la mezcla, con un instante y un ruido para cada uno, y ajusta por regresión `TimeMLP` (la pequeña red de la sección anterior que recibe el punto y características sinusoidales del tiempo) sobre la velocidad condicional de la trayectoria lineal. El entrenamiento ejecuta $40{,}000$ pasos de Adam con una tasa de aprendizaje con decaimiento cosenoidal y mantiene una media móvil de los pesos con una semivida de $700$ pasos. Los pesos promediados suavizan el ruido de los últimos pasos y son los que evaluamos a continuación. Como cada lote es nuevo, no hay ningún conjunto de entrenamiento que memorizar, a diferencia de los $2{,}000$ puntos fijos de la sección anterior (el ejercicio :exref:`ex_gaussian-paths-memorization` analiza qué ocurre cuando sí lo hay). Cada red se entrena en uno o dos minutos en una sola GPU.
 
 <!--en:7f25a388-->
 Cada punto de la curva promedia $400$ pasos. La pérdida se estabiliza cerca de $5$ al cabo de unos pocos miles de pasos, muy por encima de cero. ¿Se ha atascado la red? Veremos que ninguna red puede hacerlo mucho mejor.
@@ -312,7 +312,7 @@ Una trayectoria gaussiana $\mathbf{x}_t = \alpha_t \mathbf{x}_0 + \sigma_t \bold
 [Discusiones](https://d2l.discourse.group/t/36888)
 
 <!--en:790b9f7c-->
-Trayectorias gaussianas de distribuciones de probabilidad: difusión y flow matching<br>**Programaciones VP, lineal y coseno · reloj log-SNR · escalera de Langevin con recocido · flow matching condicional · diccionario de objetivos · pérdidas mínimas**
+Trayectorias gaussianas de distribuciones de probabilidad: difusión y flow matching<br>**programaciones VP, lineal y coseno · reloj log-SNR · escalera de Langevin con recocido · flow matching condicional · diccionario de objetivos · pérdidas mínimas**
 
 <!--en:e9c23ed7-->
 ::: {.slide title="Por qué se necesita un continuo de niveles de ruido"}
@@ -348,7 +348,7 @@ Antes de entrenar ninguna red, se prueba el recocido multiescala con los scores 
 - **Por qué pasar de una escalera a una trayectoria continua:** Ajustar a mano los niveles discretos $\tilde\sigma_i$ y los tamaños de paso $h_i$ en dimensiones altas es delicado; una trayectoria continua $t \in [0, 1]$ sustituye la escalera por una ODE o una SDE suave.
 
 <!--en:b19a953c-->
-::: {.slide title="Trayectorias gaussianas de distribuciones de probabilidad: VE, VP y lineal"}
+::: {.slide title="Trayectorias gaussianas de probabilidad: VE, VP y lineal"}
 
 <!--en:c6d70f98-->
 [Programaciones de interpolación directa]{.kicker}
@@ -536,7 +536,7 @@ Cada familia histórica de modelos generativos de difusión corresponde a elegir
 | **Predicción de $\mathbf{v}$** (Salimans y Ho, 2022) | VP coseno ($\cos\frac{\pi t}{2}$) | Velocidad angular $\mathbf{v} = \alpha_t\boldsymbol\epsilon - \sigma_t\mathbf{x}_0$ | Igual a $(2/\pi)\,\mathbf{u}_t$; bien condicionada en $\alpha_1 = 0$ |
 
 <!--en:b0307b42-->
-| **Flow Matching** (Lipman et al., 2022) | Lineal ($1 - t, t$) | Velocidad $\boldsymbol\epsilon - \mathbf{x}_0$ | Igual a $\frac{1}{(1-t)^2}\|\hat{\boldsymbol\epsilon} - \boldsymbol\epsilon\|^2$; velocidad constante en trayectorias rectas |
+| **Flow matching** (Lipman et al., 2022) | Lineal ($1 - t, t$) | Velocidad $\boldsymbol\epsilon - \mathbf{x}_0$ | Igual a $\frac{1}{(1-t)^2}\|\hat{\boldsymbol\epsilon} - \boldsymbol\epsilon\|^2$; velocidad constante en trayectorias rectas |
 
 <!--en:36de75c4-->
 ::: {.slide title="Pérdidas mínimas analíticas según el objetivo y el instante"}
@@ -563,7 +563,7 @@ Con $10^6$ realizaciones aleatorias de Monte Carlo, se descompone la pérdida de
 **Ambas redes aprenden exactamente la misma media a posteriori:** Sus errores en exceso sobre el oráculo son $\le 0.001$ (menores que el error estándar de Monte Carlo), y consultar la red de velocidad de la trayectoria lineal como predictor del ruido VP mediante `eps_from_velocity` coincide con `ema_eps` hasta cuatro decimales (pérdida de $0.540$, exceso de $0.0002$).
 
 <!--en:c479528d-->
-::: {.slide title="Error frecuente: comparar pérdidas de entrenamiento brutas entre objetivos"}
+::: {.slide title="Error frecuente: comparar pérdidas brutas entre objetivos"}
 
 <!--en:3761e17b-->
 [Diagnóstico práctico]{.kicker}
@@ -587,7 +587,7 @@ Como la pérdida mínima debida al ruido escala con $c_t^2$, las pérdidas de en
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:9db8c264-->
-Comprobar el dominio de las trayectorias gaussianas de distribuciones de probabilidad y del diccionario de objetivos:
+Preguntas de repaso sobre las trayectorias gaussianas de probabilidad y el diccionario de objetivos:
 
 <!--en:be4d8ffe-->
 1. **Instante de señal y ruido iguales ($\lambda_t = 0$):** ¿En qué instante $t \in [0, 1]$ coincide la varianza de la señal con la varianza del ruido ($\alpha_t^2 = \sigma_t^2$, es decir, $\lambda_t = 0$) en la trayectoria lineal frente a la trayectoria VP con $\log \bar\alpha_t = -(0.1t + 9.95t^2)$?

@@ -23,7 +23,7 @@ Cada técnica que sigue elimina un límite de la anterior y añade comunicación
 1. **Un solo acelerador** establece la referencia: curva de pérdida, tokens o ejemplos por segundo, pico de memoria y un checkpoint fiable.
 
 <!--en:385fa20b-->
-1. El **paralelismo de datos (DDP)** replica el modelo en cada GPU, entrega a cada una una porción distinta del lote y promedia los gradientes tras cada pasada hacia atrás. Es la opción adecuada siempre que el modelo, los gradientes y el estado del optimizador quepan en un solo dispositivo.
+1. El **paralelismo de datos (DDP)** replica el modelo en cada GPU, entrega a cada una una rebanada distinta del lote y promedia los gradientes tras cada pasada hacia atrás. Es la opción adecuada siempre que el modelo, los gradientes y el estado del optimizador quepan en un solo dispositivo.
 
 <!--en:e2839387-->
 1. El **paralelismo de datos totalmente particionado (FSDP)**, etapa 3 de la familia ZeRO, reparte los parámetros, los gradientes y el estado del optimizador entre las GPU y reúne cada capa solo mientras se utiliza (:numref:`subsec_mgp-fsdp`). Divide la memoria de estado por dispositivo entre el número de GPU y comunica aproximadamente 1.5 veces más datos que DDP.
@@ -211,8 +211,7 @@ El entrenamiento distribuido reparte el lote, el estado de entrenamiento, las ca
        el programador y el cargador de datos a partir de una semilla distinta,
        restaure el checkpoint y entrene durante los 24 pasos restantes. Haga que los
        parámetros finales de ambas ejecuciones sean idénticos bit a bit. ¿Qué objeto
-       de este experimento almacena cada componente del estado que enumera la
-       :numref:`subsec_training_long_run`, y cómo reanuda la restauración el cargador
+       de este experimento almacena cada componente del estado que enumera la :numref:`subsec_training_long_run`, y cómo reanuda la restauración el cargador
        de datos en mitad de una época?
     1. Omita por turnos cada componente del estado al restaurar e indique la mayor
        diferencia en los parámetros al cabo de los 64 pasos. ¿Qué omisiones se
@@ -244,8 +243,7 @@ El entrenamiento distribuido reparte el lote, el estado de entrenamiento, las ca
        bytes por parámetro que lee y escribe una actualización de Adam con esta
        disposición y estime el tiempo de la actualización.
     1. Una pasada hacia adelante y hacia atrás cuesta aproximadamente $6N$ operaciones
-       de punto flotante por token en un modelo de $N$ parámetros
-       (:numref:`sec_scaling-laws`). ¿Cuántos tokens debe contener un paso para que las
+       de punto flotante por token en un modelo de $N$ parámetros (:numref:`sec_scaling-laws`). ¿Cuántos tokens debe contener un paso para que las
        transferencias y la actualización ocupen menos del 20 % del tiempo del paso
        cuando nada se solapa?
     1. La actualización de parámetros diferida en un paso de ZeRO-Offload calcula en la
@@ -260,8 +258,7 @@ El entrenamiento distribuido reparte el lote, el estado de entrenamiento, las ca
 1. **Reanudación con menos trabajadores.** ● Un entrenamiento con FSDP en 64 rangos con
    $B_{\textrm{device}} = 4$ secuencias y $N_{\textrm{accumulation}} = 4$ guarda
    checkpoints particionados y debe reanudarse en 48 rangos tras perder dos nodos.
-    1. Clasifique el contenido de un checkpoint reanudable, tal como se enumera en la
-       :numref:`subsec_training_long_run`, entre el estado que es igual en todos los
+    1. Clasifique el contenido de un checkpoint reanudable, tal como se enumera en la :numref:`subsec_training_long_run`, entre el estado que es igual en todos los
        rangos y el estado que difiere entre rangos. Para cada elemento propio de cada
        rango, indique qué debe hacer la restauración cuando cambia el número de rangos.
     1. Demuestre que ninguna elección de $B_{\textrm{device}}$ y
@@ -318,7 +315,7 @@ El entrenamiento distribuido reparte el lote, el estado de entrenamiento, las ca
 Entrenamiento distribuido de modelos: DDP, FSDP/ZeRO, paralelismo 3D y tolerancia a fallos<br>**escalera de escalado · DDP frente a FSDP2 · paralelismo de tensores y de pipeline · invariante de lote global · partición de memoria · ZeRO-Offload · checkpoints atómicos**
 
 <!--en:4333579a-->
-::: {.slide title="Por qué el entrenamiento en un solo acelerador alcanza su límite"}
+::: {.slide title="Por qué el entrenamiento en una sola GPU toca techo"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -366,7 +363,7 @@ Subir la escalera de escalado en orden estricto de volumen de comunicación y co
 - **Peldaño 3: FSDP2 (`fully_shard` / `DTensor` y `NamedSharding` de JAX):** Divide parámetros, gradientes y momentos de Adam entre $W$ ($16N/W$) y solapa `all_gather` y `reduce_scatter` por capa ($\approx 3S = 1.5\times$ el tráfico de DDP).
 
 <!--en:feb12591-->
-::: {.slide title="Paralelismo de tensores, de pipeline, de contexto y de expertos"}
+::: {.slide title="Paralelismo de tensores, pipeline, contexto y expertos"}
 
 <!--en:bc8ffa14-->
 [Peldaño 4: ejes de modelo y secuencia]{.kicker}
@@ -378,7 +375,7 @@ Subir la escalera de escalado en orden estricto de volumen de comunicación y co
 - **Regla de topología de hardware (*Ultra-Scale Playbook*):** Mantener **TP dentro de un nodo NVLink de 8 GPU** por su alta frecuencia ($450\text{--}900\text{ GB/s}$; extender TP entre nodos cuesta $-43\%$) y escalar **PP + FSDP/DDP entre nodos**.
 
 <!--en:83d4d72a-->
-::: {.slide title="Planificaciones de pipeline: burbuja y memoria en GPipe frente a 1F1B"}
+::: {.slide title="Planificaciones de pipeline: GPipe frente a 1F1B"}
 
 <!--en:b208fad1-->
 [Mecánica del paralelismo de pipeline]{.kicker}
@@ -433,7 +430,7 @@ El pico de memoria por GPU es la suma del estado del modelo, las activaciones gu
 - **Términos dinámicos:** Las activaciones crecen linealmente con $B_{\text{device}} \times T$, mientras que los búferes intermedios de colectivas añaden $4\text{--}8\text{ GiB}$.
 
 <!--en:966b2c09-->
-::: {.slide title="Modelado de la memoria por dispositivo: DDP frente a FSDP" layout="tight"}
+::: {.slide title="Memoria por dispositivo: DDP frente a FSDP" layout="tight"}
 
 <!--en:866d757c-->
 [Modelo ejecutable de memoria]{.kicker}
@@ -451,7 +448,7 @@ Incluso omitiendo la copia de pesos principales de $28\text{ GB}$ ($84\text{ GiB
 - **FSDP en 8 GPU + guardado selectivo de activaciones ($21.8\text{ GiB/GPU}$):** Particionar el estado entre $8$ reduce el estado por GPU a $10.5\text{ GiB}$ y deja casi $60\text{ GiB}$ de margen para microlotes mayores.
 
 <!--en:858b6f84-->
-::: {.slide title="Modelado de la memoria por dispositivo: DDP frente a FSDP (código)" layout="tight"}
+::: {.slide title="Memoria por dispositivo: DDP frente a FSDP (código)" layout="tight"}
 
 <!--en:866d757c-2-->
 [Modelo ejecutable de memoria]{.kicker}
@@ -481,7 +478,7 @@ Incluso omitiendo la copia de pesos principales de $28\text{ GB}$ ($84\text{ GiB
 - **Amortización y actualización diferida:** Mantener la descarga en $< 20\%$ del tiempo de paso a $400\text{ TFLOP/s}$ exige $\ge 58{,}700\text{ tok/step}$ (o una actualización en CPU diferida 1 paso).
 
 <!--en:04ff772f-->
-::: {.slide title="Selección de la herramienta más sencilla según la escala (nov. 2026)"}
+::: {.slide title="Elección de la herramienta más simple por escala (nov. 2026)"}
 
 <!--en:71e8c4d2-->
 [Ecosistema de software]{.kicker}
@@ -493,7 +490,7 @@ Incluso omitiendo la copia de pesos principales de $28\text{ GB}$ ($84\text{ GiB
 - **Multinodo y postentrenamiento con RL:** Usar **PyTorch FSDP2 (`fully_shard`)** o **DeepSpeed** en pocos nodos, **TorchTitan / Megatron Core / MaxText** en 64-512+ GPU y **TRL / veRL / OpenRLHF** para DPO/GRPO.
 
 <!--en:27fd5c3f-->
-::: {.slide title="Tolerancia a fallos: guardado de checkpoints completo y atómico"}
+::: {.slide title="Tolerancia a fallos: checkpoints completos y atómicos"}
 
 <!--en:9ae90677-->
 [Resistencia a fallos de hardware]{.kicker}
@@ -527,7 +524,7 @@ Cuatro hábitos operativos distinguen las ejecuciones de entrenamiento de varias
   - Registrar `(step, loss, grad_norm, tok/s, collective_ms, ckpt_ms)` con **rango y nombre de anfitrión** en cada línea de registro; aislar los fallos en $1\text{ process}$ $\to$ $1\text{ node}$ $\to$ $N\text{ nodes}$.
 
 <!--en:0cbe457f-->
-::: {.slide title="Repaso de conceptos: partición, invariantes de lote y recuperación"}
+::: {.slide title="Repaso de conceptos: partición, lote y recuperación"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
@@ -545,7 +542,7 @@ Analizar estos tres escenarios de entrenamiento distribuido:
 3. ¿Por qué el volumen de datos que comunica FSDP2 por paso es aproximadamente $1.5\times$ el de DDP?
 
 <!--en:ea89a84b-->
-::: {.slide title="Repaso de conceptos: partición, invariantes de lote y recuperación (cont.)"}
+::: {.slide title="Repaso de conceptos: partición, lote y recuperación (cont.)"}
 
 <!--en:929b7671-2-->
 [Comprobación de lo aprendido]{.kicker}

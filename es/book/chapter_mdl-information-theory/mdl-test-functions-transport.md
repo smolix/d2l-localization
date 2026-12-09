@@ -402,7 +402,7 @@ de una tolerancia de $10^{-9}$. Cada paso requiere solo dos productos
 matriz-vector, lo que hace que el algoritmo sea rápido en las GPU y trivial de
 diferenciar. A continuación presentamos el *costo entrópico*, es decir, el
 costo de transporte $\sum_{ij} (\gamma_\varepsilon)_{ij} C_{ij}$ del plan
-regularizado (sin la penalización entrópica). Cuando $\varepsilon \to 0$, este
+regularizado (sin la penalización de entropía). Cuando $\varepsilon \to 0$, este
 costo se aproxima al óptimo exacto sin regularizar, pero la convergencia se
 ralentiza drásticamente :cite:`Peyre.Cuturi.2019` y los elementos de
 $\mathbf{K}$ pueden sufrir subdesbordamiento; por ello, las implementaciones
@@ -416,8 +416,8 @@ pequeño de $\varepsilon$, aplicamos Sinkhorn al ejemplo de seis puntos con el
 costo cuadrático $C_{ij} = (x_i - x_j)^2$, donde el plan monótono de la
 :numref:`fig_mdl-ot-transport-plan` es el único óptimo y sus diez rutas
 activas cuestan $W_2^2 = 3.5$. La celda siguiente verifica este óptimo con un
-programa lineal y ejecuta Sinkhorn para tres valores de $\varepsilon$,
-mostrando el número de iteraciones, el costo entrópico y la cantidad de rutas
+programa lineal, ejecuta Sinkhorn para tres valores de $\varepsilon$
+y muestra el número de iteraciones, el costo entrópico y la cantidad de rutas
 que transportan una masa superior a $10^{-3}$.
 
 <!--en:94d64b0f-->
@@ -904,7 +904,7 @@ Al sustituir $|x - y|$ por la distancia al cuadrado $\|x - y\|^2$ se define **Wa
 [Transporte rápido y diferenciable]{.kicker}
 
 <!--en:e49297bd-->
-En dimensiones $n \ge 2$, no existe una fórmula 1D con las CDF y resolver un programa lineal de $N^2$ variables cuesta $\mathcal{O}(N^3 \log N)$. El **transporte óptimo entrópico** (Cuturi, 2013) añade una penalización entrópica de intensidad $\varepsilon > 0$ para favorecer planes suaves:
+En dimensiones $n \ge 2$, no existe una fórmula 1D con las CDF y resolver un programa lineal de $N^2$ variables cuesta $\mathcal{O}(N^3 \log N)$. El **transporte óptimo entrópico** (Cuturi, 2013) añade una penalización de entropía de intensidad $\varepsilon > 0$ para favorecer planes suaves:
 
 <!--en:e2711366-->
 - **Solución de escalado diagonal del lagrangiano:** Al introducir multiplicadores $\xi_i$ para las sumas por filas $\sum_j \gamma_{ij} = p_i$ y $\zeta_j$ para las sumas por columnas $\sum_i \gamma_{ij} = q_j$, e igualar $\frac{\partial \mathcal{L}}{\partial \gamma_{ij}} = C_{ij} + \varepsilon \log \gamma_{ij} - \xi_i - \zeta_j = 0$, se obtiene:
@@ -956,7 +956,7 @@ Con el costo cuadrático $C_{ij} = (x_i - x_j)^2$ ($W_2^2 = 3.50000$ en $10$ rut
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:143d94c2-->
-Comprobación de los conceptos de IPM y transporte óptimo:
+Comprobar la comprensión de las IPM y el transporte óptimo:
 
 <!--en:3c981388-->
 1. **Fallo de la variación total empírica:** Se extraen dos muestras independientes de $N = 1{,}000$ puntos cada una de $\mathcal{N}(0, 1)$. ¿Cuál es la distancia de variación total exacta entre las dos distribuciones empíricas $\hat{P}_N$ y $\hat{Q}_N$, y qué devuelve en cambio el estimador insesgado de $\textrm{MMD}^2$ con núcleo RBF?

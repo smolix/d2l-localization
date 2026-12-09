@@ -168,7 +168,7 @@ La regresión con datos tabulares reales requiere un preprocesamiento riguroso y
 [Discusiones](https://d2l.discourse.group/t/17988)
 
 <!--en:4de4134e-->
-Predicción de precios de viviendas en Kaggle con aprendizaje automático de extremo a extremo sobre datos tabulares<br>**Métrica log-RMSE · preprocesamiento sin fuga de datos · validación cruzada con 5 pliegues compartidos · MLP con decaimiento de pesos · envío de predicciones**
+Predicción de precios de viviendas en Kaggle con aprendizaje automático de extremo a extremo sobre datos tabulares<br>**métrica log-RMSE · preprocesamiento sin fuga de datos · validación cruzada con 5 pliegues compartidos · MLP con decaimiento de pesos · envío de predicciones**
 
 <!--en:9f443437-->
 ::: {.slide title="De las cuadrículas regulares de píxeles a los datos tabulares desordenados"}
@@ -210,7 +210,7 @@ Al cargar los archivos CSV con `read_house_prices()`, se obtiene una tabla de en
 [Métrica de la competición]{.kicker}
 
 <!--en:db193024-->
-- **Interpretación como error porcentual:** Dado que $\log(\hat{y}/y) \approx (\hat{y} - y)/y$, una log-RMSE de $0.135$ corresponde a un margen típico de aproximadamente un 14 % por encima o por debajo del precio real en todos los intervalos de precios ($e^{\pm 0.135} \approx \pm 14\%$).
+- **Interpretación como error porcentual:** Dado que $\log(\hat{y}/y) \approx (\hat{y} - y)/y$, una log-RMSE de $0.135$ indica que las predicciones suelen situarse en un margen de $e^{\pm 0.135} \approx \pm 14\%$ respecto al precio real en todos los tramos de precios.
 
 <!--en:b0cc2d46-->
 - **Correspondencia entre la pérdida y la métrica:** Al predecir $z_i = \log y_i$ con el error cuadrático medio como pérdida, se minimiza exactamente el cuadrado de la métrica de la competición.
@@ -384,7 +384,7 @@ Comprobar lo aprendido sobre el modelado de datos tabulares de extremo a extremo
 3. **Sesgo de selección a la baja:** No, porque $\mathbb{E}[\min_{m=1\dots M} \hat{R}_m] \le \min_m \mathbb{E}[\hat{R}_m]$. Con $M = 6$ configuraciones candidatas en $5$ pliegues, el sesgo optimista es muy pequeño. Si se prueban cientos de configuraciones de hiperparámetros, se necesita una partición independiente reservada para la prueba.
 
 <!--en:998426d4-->
-::: {.slide title="Resumen del pipeline de extremo a extremo para datos tabulares en Kaggle"}
+::: {.slide title="Resumen: pipeline de extremo a extremo para datos tabulares en Kaggle"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

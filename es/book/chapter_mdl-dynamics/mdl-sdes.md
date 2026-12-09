@@ -296,8 +296,8 @@ $1 - \theta h = 0.99$ y suma un ruido de desviación estándar $g\sqrt{h} = \sqr
 El proceso OU es una de las pocas SDE cuya distribución se conoce en forma cerrada en
 todo instante, y por eso los modelos de difusión se construyen sobre él. La distribución
 de $X_t$ dado el valor inicial $X_0 = x_0$, vista como función de dicho inicio, se
-denomina *núcleo de transición* (transition kernel; sin relación con los
-núcleos de una convolución). Para el proceso OU es gaussiana. De todos los resultados
+denomina *núcleo de transición* (transition kernel), sin relación con los
+núcleos de una convolución. Para el proceso OU es gaussiana. De todos los resultados
 de esta sección, este es el que más se utiliza en el resto del libro.
 
 <!--en:64c36531-->
@@ -536,10 +536,10 @@ Medimos ambos órdenes fuertes con el mismo ruido. Comparamos el movimiento brow
 Las pendientes medidas están cerca de $1$ para el proceso OU con ruido aditivo y cerca de $\tfrac12$ para el movimiento browniano geométrico con ruido multiplicativo, los dos órdenes fuertes del teorema. Ambas curvas tienen alturas distintas porque los procesos poseen escalas diferentes. Lo que se puede comparar es cómo descienden: reducir el paso a la mitad divide por dos el error del proceso OU y divide el del movimiento browniano geométrico por aproximadamente $\sqrt{2}$.
 
 <!--en:15edc738-->
-Para el orden débil no se necesita muestreo. El método de Euler-Maruyama aplicado al proceso OU es una recursión lineal gaussiana: si $\hat{X}_n$ es gaussiana, también lo es $\hat{X}_{n+1}$. Así, la marginal simulada es gaussiana en cada paso, con media y varianza
+Para el orden débil no se necesita muestreo. El método de Euler-Maruyama aplicado al proceso OU es una recurrencia lineal gaussiana: si $\hat{X}_n$ es gaussiana, también lo es $\hat{X}_{n+1}$. Así, la marginal simulada es gaussiana en cada paso, con media y varianza
 
 <!--en:1c30aaeb-->
-La media se multiplica por $1 - \theta\Delta t$ en cada paso, mientras que la solución exacta multiplica por $e^{-\theta\Delta t}$ ($0.900$ frente a $0.905$ para $\Delta t = 0.1$). La recursión de la varianza suma una serie geométrica, $v_n = g^2\Delta t\,(1 - a^{2n})/(1 - a^2)$ con $a = 1 - \theta\Delta t$ y $v_0 = 0$, cuyo límite es el punto fijo $v_\infty$ hallado antes. Evaluar estas expresiones en forma cerrada en $T = 1$ desde $X_0 = 2$ para seis números de pasos proporciona los errores de la ley simulada sin error de muestreo que desdibuje sus pendientes.
+La media se multiplica por $1 - \theta\Delta t$ en cada paso, mientras que la solución exacta multiplica por $e^{-\theta\Delta t}$ ($0.900$ frente a $0.905$ para $\Delta t = 0.1$). La recurrencia de la varianza suma una serie geométrica, $v_n = g^2\Delta t\,(1 - a^{2n})/(1 - a^2)$ con $a = 1 - \theta\Delta t$ y $v_0 = 0$, cuyo límite es el punto fijo $v_\infty$ hallado antes. Evaluar estas expresiones en forma cerrada en $T = 1$ desde $X_0 = 2$ para seis números de pasos proporciona los errores de la ley simulada sin error de muestreo que desdibuje sus pendientes.
 
 <!--en:bb422d4f-->
 Con $10$ pasos, la ley simulada tiene media $0.697$ y varianza $0.925$, frente a los valores exactos $0.736$ y $0.865$ (el núcleo $\mathcal{N}(0.736,\, 0.930^2)$ de antes), y con $320$ pasos alcanza $0.735$ y $0.866$. Ambas pendientes ajustadas son $1.01$: dividir el paso a la mitad reduce a la mitad el error de la ley simulada, lo que corresponde al orden débil $1$.
@@ -632,8 +632,7 @@ $1$ en ambos casos.
 
 <!--en:4753adec-->
 1. **Movimiento browniano geométrico y la corrección $-\nu^2/2$.** Considere
-   $dX = \mu X\,dt + \nu X\,dW$ con $X_0 > 0$ y su solución, dada por la
-   :eqref:`eq_mdl-sde-gbm`.
+   $dX = \mu X\,dt + \nu X\,dW$ con $X_0 > 0$ y su solución, dada por la :eqref:`eq_mdl-sde-gbm`.
     1. A partir de $\mathbb{E}\big[e^{\lambda Z}\big] = e^{\lambda^2 v/2}$ para
        $Z \sim \mathcal{N}(0, v)$, demuestre que
        $\mathbb{E}[X_t] = X_0 e^{\mu t}$ y
@@ -655,8 +654,7 @@ $1$ en ambos casos.
    :exlabel:`ex_mdl-sdes-geometric-brownian-motion-correction`
 
 <!--en:2d0da9b6-->
-1. [code] **Orden fuerte y corrección de Milstein.** Como explica la
-   :numref:`sec_mdl-sde-strong-weak`, el método de Euler-Maruyama omite el
+1. [code] **Orden fuerte y corrección de Milstein.** Como explica la :numref:`sec_mdl-sde-strong-weak`, el método de Euler-Maruyama omite el
    término de Milstein
    $\tfrac12 g\,\partial_x g\left((\Delta W)^2 - \Delta t\right)$, y su orden
    fuerte es $\tfrac12$ salvo que ese término se anule.
@@ -749,8 +747,7 @@ $1$ en ambos casos.
        coincide con el paso de Euler-Maruyama de la :eqref:`eq_mdl-sde-em`
        hasta primer orden en $\Delta t$ y que es exacto cuando $q$ es
        constante. Para $q \equiv 0$, el método de Euler-Maruyama amortigua la
-       media solo si $\Delta t < 2/\theta$ (véase la
-       :numref:`sec_mdl-stiffness-implicit`). ¿Qué limita el tamaño de paso del
+       media solo si $\Delta t < 2/\theta$ (véase la :numref:`sec_mdl-stiffness-implicit`). ¿Qué limita el tamaño de paso del
        paso exponencial?
     1. Los pasos exactos tienen error débil nulo para cualquier tamaño de paso.
        ¿Qué propiedad de la deriva y la difusión de la VP-SDE hace que existan?
@@ -762,8 +759,7 @@ $1$ en ambos casos.
        pueden hacerse exactos sus pasos? Los integradores exponenciales para
        muestreadores de difusión :cite:`Zhang.Chen.2023` aplican la idea de (c)
        a la contraparte determinista de este muestreador, una ODE cuya deriva
-       tiene las mismas dos partes con la mitad del término de score (véase la
-       :numref:`sec_mdl-fokker-planck-probability-flow`). ¿Qué parte de dicha
+       tiene las mismas dos partes con la mitad del término de score (véase la :numref:`sec_mdl-fokker-planck-probability-flow`). ¿Qué parte de dicha
        deriva trata de forma exacta el paso y cuál aproxima?
    :exlabel:`ex_mdl-sdes-exact-vp-discretization`
 
@@ -928,7 +924,7 @@ Observar una sola realización browniana en $[0, 1]$ sobre subcuadrículas de $n
 $$(dW)^2 = dt, \qquad dW\,dt = 0, \qquad (dt)^2 = 0$$
 
 <!--en:b3073999-->
-::: {.slide title="Por qué las sumas de Riemann discrepan en integrales estocásticas"}
+::: {.slide title="Por qué las sumas de Riemann discrepan en cálculo estocástico"}
 
 <!--en:c7e31ce8-->
 [El dilema del punto de evaluación]{.kicker}
@@ -972,7 +968,7 @@ Una **ecuación diferencial estocástica (SDE) de Itô** combina una velocidad d
   - **Ruido multiplicativo ($g = g(X, t)$):** La amplitud del ruido escala con el estado (p. ej., movimiento browniano geométrico $g(X) = \nu X$).
 
 <!--en:e6c2b101-->
-::: {.slide title="Por qué falla la regla de la cadena ordinaria: brecha de Jensen"}
+::: {.slide title="Fallo de la regla de la cadena ordinaria: brecha de Jensen"}
 
 <!--en:9f64ac72-->
 [Intuición geométrica del lema de Itô]{.kicker}
@@ -1087,7 +1083,7 @@ Elegir $g^2 = 2\theta$ fija la varianza estacionaria en $\frac{g^2}{2\theta} = 1
 - **Programación dependiente del tiempo (VP-SDE):** Permitir que la tasa $\beta(t) = 2\theta(t) = g(t)^2$ crezca con el tiempo da $dX = -\frac{1}{2}\beta(t)X\,dt + \sqrt{\beta(t)}\,dW$, cuya marginal tiene $\bar{\alpha}_t = \exp\!\big(-\int_0^t \beta(s)\,ds\big)$.
 
 <!--en:b3ec95de-->
-::: {.slide title="Simulación de SDE: Euler-Maruyama frente a transiciones exactas"}
+::: {.slide title="Simulación de SDE: Euler-Maruyama y transiciones exactas"}
 
 <!--en:4ea66207-->
 [Esquemas numéricos para SDE]{.kicker}
@@ -1099,7 +1095,7 @@ Elegir $g^2 = 2\theta$ fija la varianza estacionaria en $\frac{g^2}{2\theta} = 1
 - **OU exacto frente a Euler-Maruyama ($\theta = 1, g = \sqrt{2}, \Delta t = 0.01$):** Los pasos exactos de DDPM usan $a = e^{-\theta\Delta t}$ y $b = 1 - e^{-2\theta\Delta t}$ ($v_\infty = 1.000$), mientras que el factor $1 - \theta\Delta t$ de Euler-Maruyama infla $v_\infty = 1.005$ (sesgo de $+0.5\%$).
 
 <!--en:7b14f5c0-->
-::: {.slide title="Implementación por lotes de Euler-Maruyama con ruido compartido"}
+::: {.slide title="Euler-Maruyama por lotes con ruido compartido"}
 
 <!--en:038c5778-->
 [Simulador limpio de SDE]{.kicker}
@@ -1111,7 +1107,7 @@ Pasar los incrementos brownianos `dW` como argumento explícito permite impulsar
 - **Corrección de orden superior de Milstein ($p_{\text{strong}} = 1$):** Sumar la integral de difusión omitida dentro del paso $\frac{1}{2}g(\hat{X}_n)\,\partial_x g(\hat{X}_n)\big((\Delta W_n)^2 - \Delta t\big)$ a la actualización de Euler-Maruyama recupera el orden fuerte $1$ incluso con ruido multiplicativo.
 
 <!--en:76ffcbdc-->
-::: {.slide title="Error fuerte por trayectorias frente a error débil en distribución"}
+::: {.slide title="Error fuerte por trayectorias frente a error débil"}
 
 <!--en:8ad08df4-->
 [Dos nociones de convergencia]{.kicker}
@@ -1142,7 +1138,7 @@ Como las soluciones de una SDE son variables aleatorias, la exactitud numérica 
 - **Paseo aleatorio de los errores por paso:** Cada paso omite un error de media cero y tamaño $O(\Delta t)$; sumar $N = T/\Delta t$ errores independientes produce $\sqrt{N}\,\Delta t = O(\Delta t^{1/2})$, salvo cuando $\partial_x g = 0$ (ruido aditivo, donde el orden fuerte es $O(\Delta t)$).
 
 <!--en:fd805158-->
-::: {.slide title="Medición del orden débil 1 mediante recursiones exactas de momentos"}
+::: {.slide title="Medición del orden débil 1 con recurrencias de momentos"}
 
 <!--en:d1b9c9ed-->
 [Convergencia en distribución]{.kicker}

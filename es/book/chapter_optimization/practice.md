@@ -2,19 +2,19 @@
 # Optimización en la práctica
 
 <!--en:060e9ca8-->
-En los experimentos a pequeña escala de las secciones anteriores, cada ejecución de entrenamiento duraba unos segundos. Así podíamos recorrer cuadrículas de tasas de aprendizaje (learning rates) y repetir una ejecución si una actualización provocaba la divergencia. En producción, una sola ejecución puede durar días o semanas, por lo que hay que fijar de antemano la mayoría de los ajustes. Sin protección, un solo pico del gradiente puede echar a perder horas de trabajo. El checkpoint final no debe depender de la elección aleatoria del último minilote (minibatch).
+En los experimentos a pequeña escala de las secciones anteriores, cada ejecución de entrenamiento duraba unos segundos. Así podíamos recorrer cuadrículas de tasas de aprendizaje y repetir una ejecución si una actualización provocaba la divergencia. En producción, una sola ejecución puede durar días o semanas, por lo que hay que fijar de antemano la mayoría de los ajustes. Sin protección, un solo pico del gradiente puede echar a perder horas de trabajo. El checkpoint final no debe depender de la elección aleatoria del último minilote.
 
 <!--en:39b19ec8-->
-Incluso a escalas extremas, el entrenamiento fiable se apoya en tres prácticas. Por ejemplo, PaLM, un modelo de $540$ mil millones de parámetros, se entrenó con $6{,}144$ chips TPU. Pese a que se aplicó el recorte de gradientes (gradient clipping), la pérdida registró unos $20$ picos repentinos :cite:`chowdhery2022palm`. Las tres prácticas son las siguientes:
+Incluso a escalas extremas, el entrenamiento fiable se apoya en tres prácticas. Por ejemplo, PaLM, un modelo de $540$ mil millones de parámetros, se entrenó con $6{,}144$ chips TPU. Pese a que se aplicó el recorte de gradientes, la pérdida registró unos $20$ picos repentinos :cite:`chowdhery2022palm`. Las tres prácticas son las siguientes:
 
 <!--en:01e4dbf6-->
 1. **Protección frente a inestabilidades transitorias:** El **recorte de gradientes** por norma global (véase la :numref:`sec_rnn-scratch`) limita la longitud de los pasos anómalos del SGD y protege el acumulador del segundo momento de AdamW, $\mathbf{v}_t$, frente a picos transitorios del gradiente. El procedimiento de recuperación complementa el recorte y permite reanudar el entrenamiento desde un checkpoint anterior.
 
 <!--en:9253ca9b-->
-2. **Suavizado de los iterados:** Mantener una **media móvil exponencial (EMA)** (exponential moving average) de los pesos del modelo elimina las fluctuaciones de alta frecuencia dentro de la bola de ruido (noise ball) sin necesidad de reducir la tasa de aprendizaje hasta cero.
+2. **Suavizado de los iterados:** Mantener una **media móvil exponencial (EMA)** de los pesos del modelo elimina las fluctuaciones de alta frecuencia dentro de la bola de ruido sin necesidad de reducir la tasa de aprendizaje hasta cero.
 
 <!--en:c96c8651-->
-3. **Calibración sistemática mediante ensayos breves:** Elegimos el tamaño del lote (batch size) según el throughput del dispositivo y $b_{\text{noise}}$ (véase la :numref:`sec_batch_size`). Usamos valores predeterminados del optimizador que han dado buenos resultados en la práctica. Calibramos la tasa de aprendizaje máxima en un ensayo breve que abarca el $10\%$ de los pasos previstos. Después ejecutamos el programa completo con calentamiento y decaimiento (véase la :numref:`sec_scheduler`).
+3. **Calibración sistemática mediante ensayos breves:** Elegimos el tamaño del lote según el throughput del dispositivo y $b_{\text{noise}}$ (véase la :numref:`sec_batch_size`). Usamos valores predeterminados del optimizador que han dado buenos resultados en la práctica. Calibramos la tasa de aprendizaje máxima en un ensayo breve que abarca el $10\%$ de los pasos previstos. Después ejecutamos el programa completo con calentamiento y decaimiento (véase la :numref:`sec_scheduler`).
 
 <!--en:b4c5e360-->
 En esta sección examinamos las tres prácticas y las combinamos en una configuración de extremo a extremo. La aplicamos a un modelo de $3.3$ millones de parámetros y $4$ bloques, `TinyLM`, cuyos hiperparámetros aún no hemos ajustado.
@@ -425,7 +425,7 @@ Diagnosticar y resolver el problema de entrenamiento en cada caso:
 1. **Diagnóstico de un entrenamiento estancado con AdamW:** Al entrenar el modelo de $3.3\text{M}$ parámetros `TinyLM` con $\eta = 10^{-2}$ y un umbral de recorte de $\theta = 1.0$, la pérdida se estanca cerca de $2.5$ nats. El recorte se activa en el $6\%$ de los pasos, el doble de la frecuencia observada con las tasas de aprendizaje más bajas. Un colega propone bajar el umbral de recorte a $\theta = 0.2$ para acortar los pasos. ¿Bastará para que la pérdida vuelva a disminuir?
 
 <!--en:83fc1f30-->
-2. **Tiempo de recuperación del segundo momento en AdamW:** Supóngase que AdamW recibe un pico de gradiente sin recorte de $100\times$ la magnitud habitual y que el pico multiplica $v_t$ por $1 + (1-\beta_2)10^4$. ¿Cuántos pasos tarda ese aporte adicional a $v_t$ en reducirse a una fracción $e^{-3} \approx 5\%$ de su valor inicial con $\beta_2 = 0.999$ y cuántos con $\beta_2 = 0.95$?
+2. **Tiempo de recuperación del segundo momento en AdamW:** Si AdamW recibe un pico de gradiente sin recorte de $100\times$ la magnitud habitual y multiplica $v_t$ por $1 + (1-\beta_2)10^4$. ¿Cuántos pasos tarda ese aporte adicional a $v_t$ en reducirse a una fracción $e^{-3} \approx 5\%$ de su valor inicial con $\beta_2 = 0.999$ y cuántos con $\beta_2 = 0.95$?
 
 <!--en:19c807f0-->
 3. **¿Cuándo no aporta mejoras la EMA de los pesos?** En la tabla de verificación final tras $3{,}000$ pasos, ¿por qué se obtuvo la misma pérdida de validación, con una diferencia de como máximo $0.001$ nats, al evaluar los pesos actuales de la ejecución configurada y su EMA?

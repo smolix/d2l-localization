@@ -4,8 +4,8 @@
 <!--en:007949ca-->
 Cada vez que informamos de la exactitud de prueba de un modelo, comunicamos una
 medición hecha sobre una muestra finita. En la :numref:`sec_mdl-statistics`
-añadimos una barra de error a esa medición, $\pm1.96\,\hat\sigma/\sqrt n$,
-invocando el teorema del límite central. Esa aproximación gaussiana resulta
+añadimos una barra de error a esa medición, $\pm1.96\,\hat\sigma/\sqrt n$ a partir
+del teorema del límite central. Esa aproximación gaussiana resulta
 cómoda y suele ser precisa, pero solo es exacta en el límite $n\to\infty$ y
 depende de reemplazar la desviación estándar por una estimación $\hat\sigma$. Antes, en la
 :numref:`sec_mdl-random_variables`, vimos una cota válida sin aproximaciones
@@ -338,7 +338,7 @@ $\blacksquare$
 <!--en:50cf3031-->
 Así, la media muestral de $n$ variables acotadas independientes se desvía de su
 esperanza en $t$ con una probabilidad que decae exponencialmente en $nt^2$,
-midiendo $t$ en unidades de la amplitud $b-a$. Fijémonos en lo que la cota *no*
+donde $t$ se mide en unidades de la amplitud $b-a$. Fijémonos en lo que la cota *no*
 exige: ni gaussianidad, ni estimación de la varianza, ni límite asintótico. Solo
 pide acotación e independencia, y vale para todo $n$ finito. La independencia,
 sin embargo, es un requisito genuino: la cota no se aplica a las muestras
@@ -461,7 +461,7 @@ desviación centrada satisface $M=1$. Igualar a $\delta$ el segundo miembro de l
 :eqref:`eq_mdl-bernstein` produce una ecuación cuadrática en $t$, a saber,
 $nt^2/(2(\sigma^2+t/3))=\log(2/\delta)$. A continuación resolvemos esta ecuación
 para $\delta=0.05$ en las tasas de error del 8.3 % y del 2 %, junto con
-Hoeffding y el intervalo gaussiano, calculando tanto la estimación por
+Hoeffding y el intervalo gaussiano y calculamos tanto la estimación por
 sustitución (que emplea la tasa observada en la varianza) como una versión
 totalmente garantizada que explicamos justo después de la salida.
 
@@ -1028,7 +1028,7 @@ coseno y distancias en embeddings de alta dimensión.
        $\|\mathbf g\|^2/k$ con $\mathbf g\sim\mathcal N(\mathbf 0,\mathbf I_k)$,
        de modo que, por la :eqref:`eq_mdl-norm-concentration`,
        $P(|\|\mathbf A\mathbf v\|/\|\mathbf v\|-1|\geq\varepsilon)\leq
-       2e^{-k\varepsilon^2/8}$. Pista: rote de forma que $\mathbf v$ quede sobre
+       2e^{-k\varepsilon^2/8}$. *Sugerencia:* rote de forma que $\mathbf v$ quede sobre
        el primer eje.
     1. Para $n$ puntos, aplique (a) a las $n(n-1)/2$ diferencias junto con una
        cota de la unión. Demuestre que todas las distancias por pares se
@@ -1339,7 +1339,7 @@ Para dos vectores gaussianos independientes $\mathbf{x}, \mathbf{y} \sim \mathca
 - **Interpolación esférica (Slerp) frente a Lerp:** Como $\mathbf{z}_1, \mathbf{z}_2 \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_d)$ tienen norma $\approx \sqrt{d}$ y ángulo $\theta \approx 90^\circ$, su punto medio lineal tiene norma $\sqrt{d/2} \approx 0.71\sqrt{d}$ (y cae en el interior vacío), mientras que Slerp permanece en el cascarón de entrenamiento de radio $\sqrt{d}$.
 
 <!--en:7defc6e1-->
-::: {.slide title="Trampa: las cotas para un promedio fallan tras la selección"}
+::: {.slide title="Escollo: las cotas para un promedio fallan tras la selección"}
 
 <!--en:112320e6-->
 [Puente hacia la convergencia uniforme]{.kicker}

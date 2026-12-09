@@ -290,7 +290,7 @@ Con $h = 2$ unidades ocultas ReLU se puede resolver XOR en forma cerrada. Ambas 
 - **Puntos distintos en el espacio oculto:** Con $h_1 = \mathrm{ReLU}(x_1 - x_2)$ y $h_2 = \mathrm{ReLU}(x_2 - x_1)$, los vértices de la clase 1 conservan sus coordenadas según $(1, 0) \mapsto (1, 0)$ y $(0, 1) \mapsto (0, 1)$. Los dos vértices de la clase 0, $(0, 0)$ y $(1, 1)$, pasan al mismo punto $(0, 0)$. Así, $o = h_1 + h_2$ resuelve XOR.
 
 <!--en:a0d650b2-->
-- **Por qué una sola unidad oculta ReLU no puede resolver XOR:** Una unidad $h_1 = \mathrm{ReLU}(w_1 x_1 + w_2 x_2 + b)$ es monótona en la dirección $(w_1, w_2)$ y solo puede delimitar un semiespacio. Por tanto, la condición mínima es $h \ge 2$.
+- **Por qué 1 unidad oculta ReLU no puede resolver XOR:** Una sola unidad $h_1 = \mathrm{ReLU}(w_1 x_1 + w_2 x_2 + b)$ es monótona en la dirección $(w_1, w_2)$ y solo puede delimitar un semiespacio, por lo que $h \ge 2$ es el mínimo necesario.
 
 <!--en:c1a071b6-->
 ::: {.slide title="Geometría de XOR: plegado del espacio para separar las clases con una recta"}
@@ -347,7 +347,7 @@ La comparación entre el espacio de entrada $(x_1, x_2)$ y el espacio oculto $(h
 [Capacidad expresiva · Garantías frente a la realidad]{.kicker}
 
 <!--en:5d6319af-->
-- **Aproximación universal (Cybenko, 1989 y Leshno et al., 1993):** Dadas una activación $\phi$ continua no polinómica y una función $f$ continua en un conjunto compacto $K \subset \mathbb{R}^d$, se puede fijar cualquier tolerancia positiva. Para esa tolerancia existe un MLP de una sola capa oculta cuya salida $g(\mathbf{x}) = \sum_{j=1}^h v_j\phi(\mathbf{w}_j^\top\mathbf{x} + b_j) + b^{(2)}$ satisface $\sup_{\mathbf{x} \in K}|f(\mathbf{x}) - g(\mathbf{x})| < \epsilon$.
+- **Aproximación universal (Cybenko, 1989; Leshno et al., 1993):** Para cualquier activación $\phi$ continua no polinómica y cualquier función $f$ continua en un compacto $K \subset \mathbb{R}^d$, existe un MLP de 1 capa oculta $g(\mathbf{x}) = \sum_{j=1}^h v_j\phi(\mathbf{w}_j^\top\mathbf{x} + b_j) + b^{(2)}$ tal que $\sup_{\mathbf{x} \in K}|f(\mathbf{x}) - g(\mathbf{x})| < \epsilon$.
 
 <!--en:14428f82-->
 - **Crecimiento exponencial de la anchura:** Aproximar funciones oscilantes en $\mathbb{R}^d$ con una sola capa oculta puede requerir $h = \Omega(\epsilon^{-d})$ unidades.
@@ -441,7 +441,7 @@ Las redes neuronales clásicas usaban curvas suaves en forma de S que comprimen 
 - **Cola negativa ($z = -4$):** La derivada de ReLU vale $0$ (la unidad está muerta si $z < 0$ para todas las entradas). La ReLU con fuga conserva una pendiente de $0.01$, que permite que la unidad se recupere.
 
 <!--en:a448b9bb-->
-::: {.slide title="Repaso de conceptos: parámetros, tramos lineales y fracción del gradiente que se conserva"}
+::: {.slide title="Repaso de conceptos: parámetros, tramos lineales y conservación del gradiente"}
 
 <!--en:ffcb46a8-->
 [Repaso]{.kicker}
@@ -471,7 +471,7 @@ Tres cálculos breves para comprobar cuánto se sabe sobre el funcionamiento de 
 3. **Fracción del gradiente que se conserva:** Con la sigmoide en $z = 0$ se conserva $(1/4)^5 = 1/1024 \approx 0.1\%$ del gradiente. Con ReLU en $z = 4$ se conserva $1^5 = 100\%$.
 
 <!--en:c8be603c-->
-::: {.slide title="Resumen de los perceptrones multicapa y las funciones de activación"}
+::: {.slide title="Resumen: perceptrones multicapa y funciones de activación"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}
@@ -492,7 +492,7 @@ Tres cálculos breves para comprobar cuánto se sabe sobre el funcionamiento de 
 | **Plegado del espacio con la profundidad** | $g^{\circ m}(z)$ con la función tienda $g$ de 2 unidades ReLU | $2^m$ tramos con $2m$ unidades ($O(m)$ frente a $O(2^m)$) | Explica por qué las composiciones profundas pueden reducir exponencialmente el número de parámetros necesarios |
 
 <!--en:6e74a524-->
-| **ReLU / GELU** | $\max(z, 0)$ / $z\,\Phi(z)$ | $\phi'(z) = 1$ para $z \gg 0$ y $\phi'(z) = 0$ para $z \ll 0$ (valores exactos para ReLU y asintóticos para GELU) | Activaciones predeterminadas de las capas ocultas. Evitan la saturación en la cola positiva |
+| **ReLU / GELU** | $\max(z, 0)$ / $z\,\Phi(z)$ | $\phi'(z) = 1$ para $z \gg 0$ y $\phi'(z) = 0$ para $z \ll 0$ (valores exactos para ReLU y asintóticos para GELU) | Activaciones predeterminadas de las capas ocultas; evitan la saturación del gradiente en la cola positiva |
 
 <!--en:45b6af7f-->
 | **Sigmoide / tangente hiperbólica** | $\frac{1}{1+e^{-z}}$ / $2\sigma(2z) - 1$ | $\sigma'(0) = 1/4$, $\tanh'(0) = 1$ y $\phi'(\pm 4) < 0.02$ | Puertas acotadas, probabilidades binarias y compresión del estado recurrente a un intervalo acotado |

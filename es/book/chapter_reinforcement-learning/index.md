@@ -2,7 +2,7 @@
 # Aprendizaje por refuerzo
 
 <!--en:52cecb39-->
-Hasta ahora, todos los modelos del libro se entrenaron con conjuntos de datos fijos. Sus predicciones no cambiaban qué ejemplo venía después. Consideremos ahora un modelo de lenguaje que intenta resolver un problema de matemáticas. Escribe mil tokens de razonamiento y solo al final un verificador indica si la respuesta es correcta. Ningún token tiene una etiqueta propia y cada uno cambia lo que el modelo puede escribir a continuación. Un controlador que mantiene una vara en equilibrio sobre un carro en movimiento se encuentra en la misma situación. Cada empujón cambia el ángulo que deberá corregir a continuación. La única recompensa (reward) es el tiempo que la vara permanece en posición vertical. La :numref:`fig_rl_agent_env` ilustra este bucle entre quien toma las decisiones, el *agente*, y el mundo sobre el que actúa, el *entorno* (environment).
+Hasta ahora, todos los modelos del libro se entrenaron con conjuntos de datos fijos. Sus predicciones no cambiaban qué ejemplo venía después. Consideremos ahora un modelo de lenguaje que intenta resolver un problema de matemáticas. Escribe mil tokens de razonamiento y solo al final un verificador indica si la respuesta es correcta. Ningún token tiene una etiqueta propia y cada uno cambia lo que el modelo puede escribir a continuación. Un controlador que mantiene una barra en equilibrio sobre un carro en movimiento se encuentra en la misma situación. Cada empujón cambia el ángulo que deberá corregir a continuación. La única recompensa (reward) es el tiempo que la barra permanece en posición vertical. La :numref:`fig_rl_agent_env` ilustra este bucle entre quien toma las decisiones, el *agente*, y el mundo sobre el que actúa, el *entorno* (environment).
 
 <!--en:4af4acea-->
 ![El bucle entre un agente y su entorno. En el paso $t$, el agente sigue su política $\pi$ y elige una acción $a_t$ (azul). El entorno, cuya respuesta depende de las probabilidades de transición $P$ y de la función de recompensa $r$, devuelve una recompensa $r_t$ y el estado siguiente $s_{t+1}$ (naranja). Al repetirse el intercambio, se obtiene la trayectoria $\tau = (s_0, a_0, r_0, s_1, a_1, r_1, \ldots)$.](../img/mdl-rl-agent-env.svg)
@@ -149,10 +149,10 @@ El primer benchmark que se retoma a lo largo del capítulo es la cuadrícula de 
 - **Tasa de éxito de la política de referencia frente al máximo:** La política de referencia con distribución softmax uniforme supera la verificación el $6.2\%$ de las veces ($\approx 1/8$ en `2+2` y `3*4`, $0$ en `8*8` y `9*9`, que no se pueden resolver con las respuestas disponibles). El máximo posible es el $50\%$.
 
 <!--en:c0cf26e0-->
-- **Riesgo de explotación de la recompensa:** La novena candidata es una respuesta evasiva (*«4, 12, 64 u 81»*). Un verificador de coincidencia exacta le asigna $0$, pero uno que acepta la respuesta correcta como subcadena le asigna $1.0$ en cada prompt.
+- **Riesgo de manipulación de la recompensa:** La novena candidata es una respuesta evasiva (*«4, 12, 64 u 81»*). Un verificador de coincidencia exacta le asigna $0$, pero uno que acepta la respuesta correcta como subcadena le asigna $1.0$ en cada prompt.
 
 <!--en:b9813a17-->
-::: {.slide title="Recorrido del capítulo §{num:chap_reinforcement_learning}: de las tablas exactas a los críticos neuronales"}
+::: {.slide title="Mapa del capítulo §{num:chap_reinforcement_learning}: de tablas exactas a críticos neuronales"}
 
 <!--en:deaa4fa5-->
 [Evolución de las arquitecturas y los algoritmos]{.kicker}
@@ -161,7 +161,7 @@ El primer benchmark que se retoma a lo largo del capítulo es la cuadrícula de 
 - **De la dinámica conocida a la desconocida (§§{sec_mdp}–§{num:sec_exploration}):** Formular MDP, resolverlos mediante barridos del operador contractivo de Bellman, aprender $Q^*$ a partir de muestras individuales y acotar el arrepentimiento por exploración mediante UCB y muestreo de Thompson.
 
 <!--en:20140ac7-->
-- **Demostraciones y sistemas físicos continuos (§§{sec_imitation}–§{num:sec_optimal_control}):** Analizar cómo el cambio de distribución en la clonación de comportamiento puede causar un error acumulado de orden $O(\varepsilon T^2)$ y estudiar cómo lo aborda DAgger. Resolver problemas de control continuo lineal y no lineal mediante LQR con la recursión de Riccati, iLQR y MPC de horizonte móvil.
+- **Demostraciones y sistemas físicos continuos (§§{sec_imitation}–§{num:sec_optimal_control}):** Analizar cómo el cambio de distribución en la clonación de comportamiento puede causar una acumulación del error de orden $O(\varepsilon T^2)$ y estudiar cómo lo aborda DAgger. Resolver problemas de control continuo lineal y no lineal mediante LQR con la recursión de Riccati, iLQR y MPC de horizonte móvil.
 
 <!--en:92eabaa7-->
 - **Gradiente de política y críticos neuronales (§§{sec_policygradient}–§{num:sec_deeprl}):** Estimar el gradiente de políticas estocásticas con REINFORCE y estudiar el uso de niveles de referencia, RLOO, GRPO y críticos basados en MLP con activación `tanh`.
@@ -173,7 +173,7 @@ El primer benchmark que se retoma a lo largo del capítulo es la cuadrícula de 
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:ceb8c25b-->
-Responder estas tres preguntas fundamentales antes de pasar a §{sec_mdp}:
+Tres preguntas fundamentales antes de pasar a §{sec_mdp}:
 
 <!--en:49386d38-->
 1. **Asignación de crédito y descuento:** ¿Qué factor de descuento $\gamma$ da un horizonte de planificación efectivo $1/(1-\gamma)$ de $50$ pasos? ¿Qué peso tiene una recompensa que llega $50$ pasos después?
@@ -194,4 +194,4 @@ Responder estas tres preguntas fundamentales antes de pasar a §{sec_mdp}:
 2. Desde la casilla 9, con cualquiera de las órdenes *izquierda*, *derecha* o *arriba*, la probabilidad de caer en el agujero 5 es $1/3$. Con la orden *abajo*, el riesgo de caer en un agujero en ese paso es $0$ y se llega a una de las casillas seguras 8, 13 o 10.
 
 <!--en:e0662bdd-->
-3. El optimizador explota la especificación al dar la misma respuesta evasiva a cada prompt, *«uno de los números 4, 12, 64 u 81»*. Así obtiene $1.0$ sin resolver la operación.
+3. El optimizador explota la especificación al dar la misma respuesta evasiva a cada prompt, *«uno de estos números: 4, 12, 64 u 81»*. Así obtiene $1.0$ sin resolver la operación.

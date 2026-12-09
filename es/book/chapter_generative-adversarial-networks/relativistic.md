@@ -92,7 +92,7 @@ Podemos demostrar esta equivalencia en general si consideramos el par ordenado $
 **Demostración.** (1) se deduce de inmediato de $\frac{dP}{dQ}(a_1, a_2) = \frac{p(a_1)q(a_2)}{q(a_1)p(a_2)} = \frac{\rho(a_1)}{\rho(a_2)}$. Para (2), bajo $Q$ tenemos $(a_1, a_2) \sim q \otimes p$ y $-\mathcal{D}(a_1, a_2) = D(a_2) - D(a_1)$, por lo que ambas esperanzas en $V_{P,Q}(\mathcal{D})$ son iguales a $\Phi(D)$. Para (3), el maximizador sin restricciones de $V_{P,Q}(\mathcal{D})$ es $\mathcal{D}^\star(a_1, a_2) = \log \frac{dP}{dQ}(a_1, a_2)$, que por (1) ya tiene la forma de diferencia $\lambda(a_1) - \lambda(a_2)$. $\blacksquare$
 
 <!--en:97417d08-->
-(Observemos que la propiedad 3 depende específicamente del enlace logarítmico del pago logístico; para otros pagos, como mínimos cuadrados, el crítico de pares óptimo es una función no lineal de $\lambda(a_1) - \lambda(a_2)$ que no es separable aditivamente; véase el ejercicio :exref:`ex_relativistic-separability-choice-loss-replace`.)
+(Observemos que la propiedad 3 depende específicamente del enlace logarítmico del pago logístico; para otros pagos, como mínimos cuadrados, el crítico de pares óptimo es una función no lineal de $\lambda(a_1) - \lambda(a_2)$ que no es separable aditivamente; véase el ejercicio :exref:`ex_relativistic-separability-choice-loss-replace`).
 
 <!--en:37effc34-->
 **Teorema.** *La divergencia de emparejamiento calibrada $d_{\mathrm{Rp}}(p, q) := \sup_D \Phi(D) + \log 2$ satisface*
@@ -216,7 +216,7 @@ El objetivo de emparejamiento relativista (RpGAN) maximiza la log-verosimilitud 
 [Discusiones](https://d2l.discourse.group/t/36810)
 
 <!--en:6b6051e4-->
-Objetivos relativistas y ordenación por pares<br>**Crítico de emparejamiento de Bradley-Terry · invariancia ante desplazamientos · divergencia JS de medidas producto · cotas de información · paisajes de emparejamiento fijo frente a aleatorio**
+Objetivos relativistas y ordenación por pares<br>**crítico de emparejamiento de Bradley-Terry · invariancia ante desplazamientos · divergencia JS de medidas producto · cotas de información · paisajes de emparejamiento fijo frente a aleatorio**
 
 <!--en:fa64a2ec-->
 ::: {.slide title="De umbrales absolutos a ordenación por pares"}
@@ -261,7 +261,7 @@ Dado un par independiente $(x, x')$ con $x \sim p$ y $x' \sim q$, el objetivo de
 - **Crítico de ordenación óptimo único:** Como $\log \sigma$ es estrictamente cóncava, igualar a cero la derivada funcional $\delta \Phi / \delta D(t)$ identifica $D^\star(x) = \lambda(x) + c$ de manera única salvo un desplazamiento aditivo $c$.
 
 <!--en:384990e3-->
-::: {.slide title="Ejemplo desarrollado: ordenación por pares en dos estados"}
+::: {.slide title="Ejemplo resuelto: ordenación por pares en dos estados"}
 
 <!--en:b1fd6283-->
 [Cálculo concreto]{.kicker}
@@ -369,7 +369,7 @@ Con emparejamiento fijo $\mathcal{E}_{\mathrm{diag}}$, trazar una flecha dirigid
 Recuento, sobre todas las asignaciones en $\{0, \ldots, n-1\}^n$ ($n = 2, 3$), de las colisiones que son mínimos locales estrictos:
 
 <!--en:d13cacf2-->
-::: {.slide title="Por qué el entrenamiento por minilotes sufre colisiones de todos los pares"}
+::: {.slide title="Por qué los minilotes sufren colisiones en todos los pares"}
 
 <!--en:e623fc07-->
 [Escollo práctico]{.kicker}
@@ -414,7 +414,7 @@ Al inicializar lejos de los datos en $\theta_0 = 6.0$ en el problema de desplaza
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:b4df2e32-->
-Comprobar la comprensión de los objetivos relativistas por pares:
+Preguntas de repaso sobre los objetivos relativistas por pares:
 
 <!--en:fcb90de7-->
 1. **Comportamiento del cociente de divergencias $d_{\mathrm{Rp}}(p, q) / \mathrm{JS}(p, q)$:** En el ejemplo de dos estados, $d_{\mathrm{Rp}}(p, q) / \mathrm{JS}(p, q) = 0.319 / 0.193 \approx 1.66$. ¿A qué valor tiende este cociente cuando $q \to p$, y a qué valor tiende cuando $p$ y $q$ tienen soportes disjuntos?
@@ -453,7 +453,7 @@ Comprobar la comprensión de los objetivos relativistas por pares:
 [Ideas clave]{.kicker}
 
 <!--en:68e3f327-->
-| Concepto / Propiedad | Expresión matemática | Relación con la GAN clásica de pérdida logarítmica | Implicación práctica |
+| Concepto / propiedad | Expresión matemática | Relación con la GAN clásica de pérdida logarítmica | Implicación práctica |
 
 <!--en:17f9a47a-->
 | **Crítico de Bradley-Terry ($\Phi$)** | $\Phi(D) = \mathbb{E}_{x \sim p,\, x' \sim q}[\log\sigma(D(x) - D(x'))]$ | Sustituye el umbral $D(x) \gtrless 0$ por la ordenación de pares | Invariante ante desplazamientos constantes $D \mapsto D + b$ |

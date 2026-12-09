@@ -15,7 +15,7 @@ Con esta recurrencia, el costo computacional por paso se mantiene constante por 
 ## Redes neuronales recurrentes con estados ocultos
 
 <!--en:12c00de7-->
-La forma más sencilla de entender una RNN es partir de un perceptrón multicapa (multilayer perceptron, MLP) con una sola capa oculta (:numref:`sec_mlp`) y añadir una conexión recurrente. Consideremos un minilote (minibatch) de $b$ ejemplos con $d$ características cada uno, representado por la matriz $\mathbf{X} \in \mathbb{R}^{b \times d}$. En todo el capítulo usamos $b$ para el tamaño del lote (batch size) porque $n$ indica el orden del $n$-grama. Con esta entrada, una capa oculta ordinaria con función de activación $\phi$ calcula
+La forma más sencilla de entender una RNN es partir de un perceptrón multicapa (MLP) con una sola capa oculta (:numref:`sec_mlp`) y añadir una conexión recurrente. Consideremos un minilote de $b$ ejemplos con $d$ características cada uno, representado por la matriz $\mathbf{X} \in \mathbb{R}^{b \times d}$. En todo el capítulo usamos $b$ para el tamaño del lote porque $n$ indica el orden del $n$-grama. Con esta entrada, una capa oculta ordinaria con función de activación $\phi$ calcula
 
 <!--en:cf3f1e54-->
 con $\mathbf{W}_{\textrm{xh}} \in \mathbb{R}^{d \times h}$ y $\mathbf{b}_\textrm{h} \in \mathbb{R}^{1 \times h}$. A continuación, la proyección de salida $\mathbf{O} = \mathbf{H} \mathbf{W}_{\textrm{hq}} +
@@ -85,7 +85,7 @@ Un modelo de lenguaje con RNN recibe un identificador de token por paso y predic
 La capa recurrente tiene solo 24 704 parámetros (el 11 % del total del modelo) y requiere $24{,}576$ operaciones de multiplicación y suma por token. En cambio, la capa de embedding y la de salida tienen, respectivamente, una fila y un logit por token del vocabulario. Entre las dos reúnen el 89 % de los parámetros. Solo la proyección de salida requiere $128 \cdot 1{,}027 = 131{,}456$ operaciones de multiplicación y suma por token.
 
 <!--en:7d5acca7-->
-Durante el entrenamiento, en cada paso usamos como entrada el token *de referencia* (ground-truth token) del corpus, independientemente de lo que haya predicho el modelo en el paso anterior. Este método se conoce como *teacher forcing*. Como conocemos de antemano todas las entradas de referencia de la ventana, calculamos la pérdida media de entropía cruzada de la ventana (el logaritmo de la perplejidad) en una sola pasada hacia adelante. Durante la generación, en cambio, cada token que elegimos por muestreo o por decodificación voraz sirve de entrada en el paso siguiente. Así, los errores pueden acumularse durante la predicción iterada, como vimos en la predicción iterada a varios pasos de la onda sinusoidal en la :numref:`sec_sequence`.
+Durante el entrenamiento, en cada paso usamos como entrada el token *de referencia* (ground-truth token) del corpus, independientemente de lo que haya predicho el modelo en el paso anterior. Este método se conoce como *teacher forcing*. Como conocemos de antemano todas las entradas de referencia de la ventana, calculamos la pérdida de entropía cruzada media de la ventana (el logaritmo de la perplejidad) en una sola pasada hacia adelante. Durante la generación, en cambio, cada token que elegimos por muestreo o por decodificación voraz sirve de entrada en el paso siguiente. Así, los errores pueden acumularse durante la predicción iterada, como vimos en la predicción iterada a varios pasos de la onda sinusoidal en la :numref:`sec_sequence`.
 
 <!--en:6e98ae08-->
 ## Un modelo de lenguaje con RNN desde cero
@@ -121,7 +121,7 @@ Definimos ahora la función auxiliar `check_shape`, que volveremos a usar en cap
 ### La capa de embedding y la capa de salida
 
 <!--en:4bf033dd-->
-`RNNLMScratch` combina una celda recurrente `rnn` con una tabla de embeddings `E` y una proyección de salida (`W_hq`, `b_q`). También admite tasas de dropout opcionales para los embeddings y los estados ocultos. Inicializamos las filas de la tabla de embeddings con valores de $\mathcal{N}(0, 1)$, en consonancia con la escala unitaria de las entradas one-hot. Para los pesos de salida usamos una escala de $\sigma = 0.01$ y fijamos el sesgo en cero. Así, antes del entrenamiento, el modelo produce logits cercanos a cero y una perplejidad inicial próxima a $|\mathcal{V}|$. Al heredar de `d2l.Classifier`, obtenemos la pérdida media de entropía cruzada. Redefinimos `validation_step` para registrar directamente esa pérdida durante la validación. Su exponencial da la perplejidad de validación.
+`RNNLMScratch` combina una celda recurrente `rnn` con una tabla de embeddings `E` y una proyección de salida (`W_hq`, `b_q`). También admite tasas de dropout opcionales para los embeddings y los estados ocultos. Inicializamos las filas de la tabla de embeddings con valores de $\mathcal{N}(0, 1)$, en consonancia con la escala unitaria de las entradas one-hot. Para los pesos de salida usamos una escala de $\sigma = 0.01$ y fijamos el sesgo en cero. Así, antes del entrenamiento, el modelo produce logits cercanos a cero y una perplejidad inicial próxima a $|\mathcal{V}|$. Al heredar de `d2l.Classifier`, obtenemos la pérdida de entropía cruzada media. Redefinimos `validation_step` para registrar directamente esa pérdida durante la validación. Su exponencial da la perplejidad de validación.
 
 <!--en:3dc8aab1-->
 Como el cargador de datos entrega minilotes de forma (`batch_size`, `num_steps`), `embedding` transpone la matriz de identificadores de token antes de usarlos como índices en `E`. Devuelve un tensor de forma (`num_steps`, `batch_size`, `num_inputs`) cuyo primer eje es el temporal.
@@ -145,7 +145,7 @@ Si la norma del gradiente supera $\theta$, se reduce a $\theta$ sin cambiar su d
 ![Recorte de gradientes como proyección sobre la bola de radio $\theta$. La norma del gradiente $\mathbf{g}$ se reduce a $\theta$ sin cambiar su dirección. El gradiente $\mathbf{g}'$ se conserva porque está dentro de la bola.](../img/mdl-rnn-grad-clipping.svg)
 
 <!--en:456e09f6-->
-Siempre que `gradient_clip_val` sea positivo, `d2l.Trainer` (:numref:`sec_oo-design`) aplica la :eqref:`eq_grad_clipping` justo después de la retropropagación (backpropagation) y antes del paso del optimizador.
+Siempre que `gradient_clip_val` sea positivo, `d2l.Trainer` (:numref:`sec_oo-design`) aplica la :eqref:`eq_grad_clipping` justo después de la retropropagación y antes del paso del optimizador.
 
 <!--en:3b9ad0e3-->
 El siguiente método reescala el gradiente de cada parámetro en la misma zona de memoria.
@@ -166,7 +166,7 @@ El entrenador de JAX actualiza los parámetros mediante una transformación de O
 ### Un modelo sencillo y el papel del recorte de gradientes
 
 <!--en:c57174fa-->
-Primero creamos una instancia del modelo de referencia de 222 915 parámetros ($d = 64$, $h = 128$, sin dropout). Para el descenso de gradiente estocástico (stochastic gradient descent, SGD) usamos una tasa de aprendizaje de $\eta = 4$.
+Primero creamos una instancia del modelo de referencia de 222 915 parámetros ($d = 64$, $h = 128$, sin dropout). Para el SGD usamos una tasa de aprendizaje de $\eta = 4$.
 
 <!--en:ee526c68-->
 Antes del entrenamiento, copiamos la matriz de embeddings inicializada al azar, `model.E`, y guardamos la copia como array de NumPy en `E_init`. Así podremos medir cuánto la modifica el SGD.
@@ -286,7 +286,7 @@ Por último, mostramos la perplejidad de validación del modelo con la implement
 ## Resumen
 
 <!--en:3a785703-->
-Una red neuronal recurrente actualiza un estado oculto de tamaño fijo a partir de la entrada actual y del estado anterior. Para ello usa los mismos pesos en todos los pasos temporales. Así, el uso de memoria y el costo de cálculo por paso se mantienen constantes, a costa de perder información al comprimir el historial en el vector de estado. Un modelo de lenguaje con RNN combina una tabla de embeddings, una celda recurrente con activación $\tanh$ y una proyección de salida cuya dimensión es el tamaño del vocabulario. Esta proyección concentra el 89 % de los parámetros del modelo de referencia. El modelo se entrena con teacher forcing para minimizar la entropía cruzada por token. El recorte de gradientes por norma global (véase la :eqref:`eq_grad_clipping`) evita que los picos del gradiente desestabilicen el entrenamiento cuando la tasa de aprendizaje es alta. En *The Time Machine*, los embeddings más anchos y el dropout llevan a la RNN entrenada con SGD a $\approx 2.1$ bits por byte, a la par del modelo de trigramas con suavizado de Kneser-Ney interpolado. En la práctica, la RNN básica entrenada solo aprovecha los dos o tres últimos tokens de contexto. En la :numref:`sec_bptt` mediremos hasta dónde se propagan sus gradientes.
+Una red neuronal recurrente actualiza un estado oculto de tamaño fijo a partir de la entrada actual y del estado anterior. Para ello usa los mismos pesos en todos los pasos temporales. Así, el uso de memoria y el costo de cálculo por paso se mantienen constantes, a costa de perder información al comprimir el historial en el vector de estado. Un modelo de lenguaje con RNN combina una tabla de embeddings, una celda recurrente con activación $\tanh$ y una proyección de salida cuya dimensión es el tamaño del vocabulario. La tabla de embeddings y la proyección de salida concentran el 89 % de los parámetros del modelo de referencia. El modelo se entrena con teacher forcing para minimizar la entropía cruzada por token. El recorte de gradientes por norma global (véase la :eqref:`eq_grad_clipping`) evita que los picos del gradiente desestabilicen el entrenamiento cuando la tasa de aprendizaje es alta. En *The Time Machine*, los embeddings más anchos y el dropout llevan a la RNN entrenada con SGD a $\approx 2.1$ bits por byte, a la par del modelo de trigramas con suavizado de Kneser-Ney interpolado. En la práctica, la RNN básica entrenada solo aprovecha los dos o tres últimos tokens de contexto. En la :numref:`sec_bptt` mediremos hasta dónde se propagan sus gradientes.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -380,7 +380,7 @@ Redes neuronales recurrentes<br>**recurrencia del estado oculto · compartición
 [Formulación de la capa recurrente]{.kicker}
 
 <!--en:6cfe2fa3-->
-- **Notación para los minilotes:** Tamaño del lote $b$, anchura del embedding $d$, dimensión del estado oculto $h$, tamaño del vocabulario $q = |\mathcal{V}|$ y no linealidad $\phi = \tanh$
+- **Notación para los minilotes:** Tamaño del lote $b$, anchura del embedding $d$, dimensión del estado oculto $h$, tamaño del vocabulario $q = |\mathcal{V}|$ y no linealidad $\phi = \tanh$.
 
 <!--en:53298d65-->
 - **Cinco tensores de parámetros compartidos:** Los tensores $(\mathbf{W}_{\textrm{xh}}, \mathbf{W}_{\textrm{hh}}, \mathbf{b}_{\textrm{h}}, \mathbf{W}_{\textrm{hq}}, \mathbf{b}_{\textrm{q}})$ se reutilizan en cada paso temporal a partir del estado inicial $\mathbf{H}_0 = \mathbf{0}$.
@@ -425,7 +425,7 @@ Al desenrollar una RNN a lo largo de $T$ pasos temporales, se obtiene una red pr
 Sustituir una ventana finita por un estado oculto que se actualiza de forma recursiva implica un compromiso fundamental entre un **horizonte temporal ilimitado** y la **cantidad finita de información que el estado puede transmitir en cada paso**:
 
 <!--en:3843e6a1-->
-- **Tareas imposibles para cualquier ventana finita de longitud $m$ (paridad):** Supóngase que un modelo debe indicar en cada paso $t$ si la suma acumulada de bits $x_1 + \cdots + x_t$ es par o impar. Invertir el bit $x_{t-m}$ cambia la paridad real en el paso $t$ sin alterar los últimos $m$ bits $(x_{t-m+1}, \ldots, x_t)$. Por tanto, *todo* modelo con una ventana de longitud $m$ falla en alguna secuencia de longitud $T > m$. Una RNN con 2 unidades de umbral calcula la paridad para cualquier $T$.
+- **Tareas imposibles para cualquier ventana finita de longitud $m$ (paridad):** Si un modelo debe indicar en cada paso $t$ si la suma acumulada de bits $x_1 + \cdots + x_t$ es par o impar, invertir el bit $x_{t-m}$ cambia la paridad real en el paso $t$ sin alterar los últimos $m$ bits $(x_{t-m+1}, \ldots, x_t)$. Por tanto, *todo* modelo con una ventana de longitud $m$ falla en alguna secuencia de longitud $T > m$. Una RNN con 2 unidades de umbral calcula la paridad para cualquier $T$.
 
 <!--en:3e085b58-->
 - **Huella de memoria constante de 512 bytes:** Como $\mathbf{H}_t$ solo depende de $(\mathbf{H}_{t-1}, \mathbf{X}_t)$, durante la inferencia se pueden descartar las activaciones anteriores. Con $h = 128$ unidades de tipo `float32`, el estado completo de una secuencia ocupa **$128 \times 4 = 512$ bytes** tanto si el prefijo tiene 10 tokens como si tiene $10^6$ tokens.
@@ -593,7 +593,7 @@ Al entrenar `RNNLMScratch` con $d = 512$, $h = 128$, `emb_dropout = 0.1` y `drop
 [Por qué la RNN empató con el trigrama]{.kicker}
 
 <!--en:e5c35f8b-->
-Para entender el empate entre una red recurrente con 32 tokens de contexto y un modelo de trigramas, se representan los bits por byte en validación para cada posición $k \in \{1, \ldots, 32\}$ de la ventana. En la posición $k$, la predicción se condiciona a $k$ tokens de contexto:
+Para entender el empate entre una red recurrente con 32 tokens de contexto y un modelo de 3-gramas, se representan los bits por byte en validación para cada posición $k \in \{1, \ldots, 32\}$ de la ventana. En la posición $k$, la predicción se condiciona a $k$ tokens de contexto:
 
 <!--en:583234c1-->
 - **Caída pronunciada con $k = 1 \to 2$ y posterior estabilización:** La pérdida de validación baja de $\approx 2.3$ bits por byte con 1 token de contexto a $\approx 2.14$ bits por byte con 2 tokens. Con 3 tokens disminuye entre $0.01$ y $0.02$ bits por byte más y luego **se mantiene en $\approx 2.12$ bits por byte desde la posición 4 hasta la 32**.
@@ -662,7 +662,7 @@ Comprobar lo aprendido sobre cómo varía el número de parámetros de una RNN, 
 2. **Proyección de entrada por lotes en entrenamiento frente a inferencia:** Durante el entrenamiento con teacher forcing en una ventana de $T = 32$ pasos, se puede calcular $\mathbf{X}_{1:T}\mathbf{W}_{\textrm{xh}}$ para los 32 pasos con un solo producto matricial antes de iniciar el bucle temporal. ¿Por qué *no* se puede aplicar esta optimización durante 32 pasos de generación autorregresiva de texto?
 
 <!--en:197be394-->
-3. **Por qué una mezcla 50/50 de probabilidades acota la sorpresa:** Supóngase que para el token $A$ se tienen $P_{\textrm{RNN}}(A) = 0.50$ y $P_{\textrm{KN}}(A) = 0.02$, mientras que para el token $B$ se tienen $P_{\textrm{RNN}}(B) = 0.02$ y $P_{\textrm{KN}}(B) = 0.50$. Comparar la sorpresa total en bits $-\log_2 P(A) - \log_2 P(B)$ de cada modelo por separado con la de su mezcla lineal $P_{\textrm{mix}} = \frac{1}{2}P_{\textrm{RNN}} + \frac{1}{2}P_{\textrm{KN}}$.
+3. **Por qué una mezcla 50/50 de probabilidades acota la sorpresa:** Si para el token $A$ se tienen $P_{\textrm{RNN}}(A) = 0.50$ y $P_{\textrm{KN}}(A) = 0.02$, mientras que para el token $B$ se tienen $P_{\textrm{RNN}}(B) = 0.02$ y $P_{\textrm{KN}}(B) = 0.50$. Comparar la sorpresa total en bits $-\log_2 P(A) - \log_2 P(B)$ de cada modelo por separado con la de su mezcla lineal $P_{\textrm{mix}} = \frac{1}{2}P_{\textrm{RNN}} + \frac{1}{2}P_{\textrm{KN}}$.
 
 <!--en:3e03515d-->
 ::: {.slide title="Repaso de conceptos: formas, crecimiento del número de parámetros y horizonte de contexto (respuestas)"}
@@ -704,4 +704,4 @@ Comprobar lo aprendido sobre cómo varía el número de parámetros de una RNN, 
 | **Recorte de gradientes por norma global** | $\mathbf{g} \leftarrow \min(1, \theta / \|\mathbf{g}\|)\mathbf{g}$ | Norma global $\|\mathbf{g}\|$ calculada sobre el gradiente de todos los parámetros de $\Theta$ | Con una tasa de aprendizaje de $\eta = 4$, limita las actualizaciones de los pesos cuando el crecimiento de las matrices jacobianas produce picos en el gradiente |
 
 <!--en:89b1cd36-->
-| **Horizonte efectivo de contexto** | Pérdida en la posición $k \in \{1, \ldots, 32\}$ de la ventana | Se mantiene en $\approx 2.12$ bits por byte para $k \ge 4$ | La RNN básica con activación $\tanh$ iguala al modelo de 3-gramas con suavizado de Kneser-Ney. Solo aprovecha los últimos 2-3 tokens (por la atenuación de los gradientes, la escasez de datos o ambas causas) |
+| **Horizonte efectivo de contexto** | Pérdida en la posición $k \in \{1, \ldots, 32\}$ de la ventana | Se mantiene en $\approx 2.12$ bits por byte para $k \ge 4$ | La RNN básica con activación $\tanh$ iguala al modelo de 3-gramas con suavizado de Kneser-Ney. Solo aprovecha los últimos 2 o 3 tokens (por la atenuación de los gradientes, la escasez de datos o ambas causas) |

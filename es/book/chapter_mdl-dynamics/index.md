@@ -146,7 +146,7 @@ La :numref:`tab_mdl-dyn-notation` recoge los símbolos que reaparecen de una sec
 Dinámica: ecuaciones diferenciales, flujos estocásticos y transporte<br>**ODE y solucionadores · ODE neuronales · SDE de Itô · PDE de Fokker-Planck · score matching · flow matching**
 
 <!--en:525812b2-->
-::: {.slide title="Por qué el aprendizaje profundo necesita dinámica en tiempo continuo"}
+::: {.slide title="Por qué el aprendizaje profundo requiere dinámica continua"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -170,7 +170,7 @@ Dinámica: ecuaciones diferenciales, flujos estocásticos y transporte<br>**ODE 
 - **Etapa 2: cálculo estocástico y flujo de densidades (§§{sec_mdl-sdes}-§{num:sec_mdl-fokker-planck-probability-flow}):** Variación cuadrática $(dW)^2 = dt$, lema de Itô, núcleos gaussianos de OU, PDE de Fokker-Planck, SDE inversa de Anderson y ODE de flujo de probabilidad.
 
 <!--en:6aa66c40-->
-- **Etapa 3: aprendizaje de campos generativos (§§{sec_mdl-score-matching-diffusion-flow}-§{num:sec_mdl-flow-matching-transport}):** Denoising score matching de Vincent, fórmula de Tweedie, DDPM/DDIM, flow matching condicional y Reflow.
+- **Etapa 3: aprendizaje de campos generativos (§§{sec_mdl-score-matching-diffusion-flow}-§{num:sec_mdl-flow-matching-transport}):** Denoising score matching de Vincent, fórmula de Tweedie, DDPM/DDIM, flow matching condicional y reflow.
 
 <!--en:23ef19e0-->
 ::: {.slide title="Benchmarks concretos que articulan el capítulo"}
@@ -185,7 +185,7 @@ Dinámica: ecuaciones diferenciales, flujos estocásticos y transporte<br>**ODE 
 - **Benchmarks estocásticos y multimodales:** La SDE de Ornstein-Uhlenbeck ($dX = -\theta X\,dt + g\,dW$) y la mezcla gaussiana bimodal ponen a prueba los núcleos de transición exactos, los scores, las SDE inversas y los strides de DDIM.
 
 <!--en:83aba0c8-->
-- **Benchmark de transporte 2D:** El conjunto de dos lunas emparejado con $\mathcal{N}(\mathbf{0}, \mathbf{I})$ pone a prueba los segmentos que se cruzan, la cota inferior $C$ de CFM y el enderezamiento con Reflow.
+- **Benchmark de transporte 2D:** El conjunto de dos lunas emparejado con $\mathcal{N}(\mathbf{0}, \mathbf{I})$ pone a prueba los segmentos que se cruzan, el suelo $C$ de la pérdida CFM y el enderezamiento con reflow.
 
 <!--en:3cbdd1b1-->
 ::: {.slide title="Ecuaciones unificadoras: partículas, densidades e inversión"}

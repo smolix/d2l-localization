@@ -2,7 +2,7 @@
 # Lecturas complementarias
 
 <!--en:73a3f808-->
-A lo largo de este capítulo construimos las capas recurrentes que los modelos modernos de contexto largo combinan con la atención. Rastreámos sus orígenes hasta la LSTM y medimos en qué punto se agota la capacidad de un estado de tamaño fijo. La mayoría de estos trabajos se publicaron hace menos de cinco años y solo una parte perdurará. Aquí repasamos extensiones y preguntas abiertas que quedaron fuera del capítulo y reunimos implementaciones de referencia y tutoriales.
+A lo largo de este capítulo construimos las capas recurrentes que los modelos modernos de contexto largo combinan con la atención. Rastreamos sus orígenes hasta la LSTM y medimos en qué punto se agota la capacidad de un estado de tamaño fijo. La mayoría de estos trabajos se publicaron hace menos de cinco años y solo una parte perdurará. Aquí repasamos extensiones y preguntas abiertas que quedaron fuera del capítulo y reunimos implementaciones de referencia y tutoriales.
 
 <!--en:612fedb7-->
 ## Combinación de recurrencia y atención

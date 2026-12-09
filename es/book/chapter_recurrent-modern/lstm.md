@@ -80,7 +80,7 @@ Si consideramos fijos los valores de las puertas, la matriz jacobiana del camino
 ### Implementación
 
 <!--en:4ca59599-->
-Como $\mathbf{i}_t$, $\mathbf{f}_t$, $\tilde{\mathbf{c}}_t$ y $\mathbf{o}_t$ reciben las mismas entradas $(\mathbf{x}_t, \mathbf{h}_{t-1})$, apilamos sus pesos en dos matrices, $\mathbf{W}_\textrm{x} \in \mathbb{R}^{d_\textrm{in} \times 4d}$ y $\mathbf{W}_\textrm{h} \in \mathbb{R}^{d \times 4d}$. En cada paso calculamos un producto matricial para cada una de esas dos entradas, sumamos ambos productos y el sesgo, y dividimos el resultado en cuatro partes.
+Como $\mathbf{i}_t$, $\mathbf{f}_t$, $\tilde{\mathbf{c}}_t$ y $\mathbf{o}_t$ reciben las mismas entradas $(\mathbf{x}_t, \mathbf{h}_{t-1})$, apilamos sus pesos en dos matrices, $\mathbf{W}_\textrm{x} \in \mathbb{R}^{d_\textrm{in} \times 4d}$ y $\mathbf{W}_\textrm{h} \in \mathbb{R}^{d \times 4d}$. En cada paso ejecutamos una multiplicación de matrices para cada una de esas dos entradas, sumamos ambos resultados y el sesgo, y dividimos el resultado en cuatro partes.
 
 <!--en:a75d2644-->
 Para comprobar que `LSTMScratch` calcula exactamente la misma recurrencia que la capa LSTM del framework, copiamos los pesos de la biblioteca en nuestra clase y comparamos las salidas de ambas implementaciones para un mismo lote aleatorio (batch).
@@ -107,7 +107,7 @@ La puerta de reinicio regula qué fracción de $\mathbf{h}_{t-1}$ interviene en 
 A continuación, la puerta de actualización $\mathbf{z}_t$ determina la combinación convexa del estado anterior y el candidato:
 
 <!--en:db300ba9-->
-La :eqref:`gru_H` es la suma con puertas de la :eqref:`eq_lstm-gated-sum` con las puertas de olvido y de entrada acopladas ($f_t = z_t, i_t = 1 - z_t$). Como cada coordenada es una combinación convexa de dos valores del intervalo $[-1, 1]$, las coordenadas de $\mathbf{h}_t$ permanecen en $[-1, 1]$ sin necesidad de aplicar otra $\tanh$ a la salida (véase la :numref:`fig_gru_cell`). Una capa GRU necesita en total $6d^2$ pesos entre los recurrentes y los de entrada, frente a los $8d^2$ de una LSTM. (Las implementaciones fusionadas de la GRU que ofrecen las bibliotecas aplican $\mathbf{r}_t$ *después* de multiplicar por $\mathbf{W}_\textrm{hh}$. Así se pueden agrupar todos los productos matriciales recurrentes en una sola llamada, como se verá en los ejercicios.)
+La :eqref:`gru_H` es la suma con puertas de la :eqref:`eq_lstm-gated-sum` con la puerta de olvido y la puerta de entrada acopladas ($f_t = z_t, i_t = 1 - z_t$). Como cada coordenada es una combinación convexa de dos valores del intervalo $[-1, 1]$, las coordenadas de $\mathbf{h}_t$ permanecen en $[-1, 1]$ sin necesidad de aplicar otra $\tanh$ a la salida (véase la :numref:`fig_gru_cell`). Una capa GRU necesita en total $6d^2$ pesos entre los recurrentes y los de entrada, frente a los $8d^2$ de una LSTM. (Las implementaciones fusionadas de la GRU que ofrecen las bibliotecas aplican $\mathbf{r}_t$ *después* de multiplicar por $\mathbf{W}_\textrm{hh}$. Así se pueden agrupar todos los productos matriciales recurrentes en una sola llamada, como se verá en los ejercicios.)
 
 <!--en:fc2f9dbe-->
 ![La celda de la GRU. La puerta de reinicio filtra el estado anterior al calcular el candidato $\tilde{\mathbf{h}}_t$. La puerta de actualización combina el estado anterior y el candidato.](../img/mdl-modernrnn-gru-cell.svg)
@@ -237,13 +237,13 @@ En una red recurrente simple, las señales y los gradientes se propagan a travé
 <!--en:fc179a87-->
 4. [code] **GRU desde cero.** Para escribir la clase `GRUScratch`, modifique `LSTMScratch`. Implemente tres cabezales según la :eqref:`gru_gates` y la :eqref:`gru_tilde_H`, use la actualización de la :eqref:`gru_H` y conserve solo $\mathbf{h}_t$ como estado.
     1. Copie los pesos de la capa GRU de la biblioteca en su capa, como hicimos con la LSTM, y compare las salidas. No coincidirán. Use el ejercicio anterior para modificar una línea de su capa de modo que coincidan. (Además, conserve el último tercio de `bias_hh_l0`, el sesgo recurrente del estado candidato, como vector separado dentro del término que multiplica la puerta de reinicio, o póngalo a cero antes de copiarlo.)
-    1. Elimine la puerta de reinicio fijando $\mathbf{r}_t = \mathbf{1}$. En una segunda capa, elimine la puerta de actualización fijando $\mathbf{z}_t =
+    1. Elimine la puerta de reinicio al fijar $\mathbf{r}_t = \mathbf{1}$. En una segunda capa, elimine la puerta de actualización al fijar $\mathbf{z}_t =
        \mathbf{0}$. Antes del entrenamiento, prediga a partir de la :eqref:`gru_H` cuál de las dos eliminaciones perjudica más el recuerdo diferido. Después, ejecute el experimento de la :numref:`subsec_delayed-recall` y compruebe su predicción.
 
 <!--en:e6ee5b3c-->
 4. [code] **GRU desde cero.** Para escribir la clase `GRUScratch`, modifique `LSTMScratch`. Implemente tres cabezales según la :eqref:`gru_gates` y la :eqref:`gru_tilde_H`, use la actualización de la :eqref:`gru_H` y conserve solo $\mathbf{h}_t$ como estado.
     1. Copie los pesos de la capa GRU de la biblioteca en su capa, como hicimos con la LSTM, y compare las salidas. No coincidirán. Use el ejercicio anterior para modificar una línea de su capa de modo que coincidan.
-    1. Elimine la puerta de reinicio fijando $\mathbf{r}_t = \mathbf{1}$. En una segunda capa, elimine la puerta de actualización fijando $\mathbf{z}_t =
+    1. Elimine la puerta de reinicio al fijar $\mathbf{r}_t = \mathbf{1}$. En una segunda capa, elimine la puerta de actualización al fijar $\mathbf{z}_t =
        \mathbf{0}$. Antes del entrenamiento, prediga a partir de la :eqref:`gru_H` cuál de las dos eliminaciones perjudica más el recuerdo diferido. Después, ejecute el experimento de la :numref:`subsec_delayed-recall` y compruebe su predicción.
 
 <!--en:f4fc336c-->
@@ -475,13 +475,13 @@ Al comparar los tres pares de modelos de la tabla de recuerdo diferido, se disti
 - **LSTM y GRU con inicialización para la retención:** Cada modelo conserva su arquitectura y su número de parámetros. Al inicializar la puerta de retención en $\sigma(5) = 0.993$, ambos alcanzan **una exactitud de $1.00$ en todas las ejecuciones**, desde $T = 20$ hasta $T = 200$.
 
 <!--en:29f7f6f1-->
-- **RNN simple en el régimen límite y en el de contracción:** Con la inicialización normal de LeCun ($\rho \approx 1.02$), la RNN a veces conserva el símbolo hasta $T = 100$, con grandes diferencias entre semillas. Con la inicialización uniforme ($\rho \approx 0.62$), los resultados son irregulares hasta $T = 50$ y la RNN falla a partir de $T = 100$.
+- **RNN simple en el régimen límite y en el de contracción:** Con la inicialización normal de LeCun ($\rho \approx 1.02$), la RNN a veces conserva el símbolo hasta $T = 100$, con gran varianza entre semillas. Con la inicialización uniforme ($\rho \approx 0.62$), los resultados son irregulares hasta $T = 50$ y la RNN falla a partir de $T = 100$.
 
 <!--en:143507d0-->
 Las puertas sustituyen el delicado ajuste de los valores propios de toda la matriz por un **decaimiento aprendido por separado en cada unidad**, siempre que los sesgos iniciales permitan que el gradiente se propague a larga distancia.
 
 <!--en:671fc43b-->
-::: {.slide title="Comparación de modelos de lenguaje en igualdad de condiciones con una pila compartida de bloques residuales"}
+::: {.slide title="Comparación equitativa mediante una pila residual compartida"}
 
 <!--en:7a563f94-->
 [La red troncal SeqLM]{.kicker}

@@ -2,7 +2,7 @@
 # Evaluación de clasificadores
 
 <!--en:121a3d5c-->
-El modelo de regresión softmax para Fashion-MNIST clasifica correctamente alrededor del $83\%$ de las imágenes de validación. ¿Una mayor exactitud (accuracy) implica siempre que el clasificador es mejor? Solo cuando todas las clases tienen la misma importancia y todos los tipos de error tienen exactamente el mismo costo. En la práctica, tres situaciones frecuentes rompen esa simetría:
+El modelo de regresión softmax para Fashion-MNIST clasifica correctamente alrededor del $83\%$ de las imágenes de validación. ¿Una mayor exactitud (accuracy) implica siempre que el clasificador es mejor? Solo cuando todas las clases importan por igual y cada tipo de error tiene exactamente el mismo costo. En la práctica, tres situaciones frecuentes rompen esa simetría:
 
 <!--en:7a43f517-->
 1. **Desequilibrio de clases:** Cuando la clase positiva que nos interesa es poco frecuente (por ejemplo, si el $1\%$ de los pacientes tiene una enfermedad o el $0.1\%$ de las transacciones son fraudulentas), un clasificador inútil que predice siempre la clase mayoritaria alcanza una exactitud del $99\%$ o del $99.9\%$ sin detectar un solo positivo.
@@ -212,7 +212,7 @@ Se aplica una prueba de detección a $100{,}000$ personas con una prevalencia de
 Para evaluar la detección de positivos sin que predominen los verdaderos negativos ($\mathrm{TN}$), se usan dos proporciones complementarias:
 
 <!--en:7da917ce-->
-- **Exhaustividad ($900/1{,}000 = 0.90$):** Fracción de pacientes enfermos que la prueba detecta (frente a $0.00$ con la regla *«siempre sano»*)
+- **Exhaustividad ($900/1{,}000 = 0.90$):** Fracción de pacientes enfermos que la prueba detecta (frente a $0.00$ con la regla *«siempre sano»*).
 
 <!--en:67d72881-->
 - **Precisión ($900/5{,}850 \approx 0.154$):** Fracción de las personas con resultado positivo que están enfermas. Solo el $5.85\%$ de la población pasa a la prueba de confirmación.
@@ -227,7 +227,7 @@ Para evaluar la detección de positivos sin que predominen los verdaderos negati
 Se mantienen fijas la exhaustividad intrínseca ($0.90$) y la tasa de falsas alarmas ($\mathrm{FPR} = 0.05$) mientras se varía la prevalencia de la enfermedad $\pi = P(\text{sick})$.
 
 <!--en:59c56994-->
-::: {.slide title="Dependencia de la precisión respecto a la prevalencia según el teorema de Bayes"}
+::: {.slide title="La precisión depende de la prevalencia según el teorema de Bayes"}
 
 <!--en:333579bb-2-->
 [El teorema de Bayes en la evaluación de clasificadores]{.kicker}
@@ -267,7 +267,7 @@ Dada una probabilidad calibrada $p = P(\text{sick} \mid \mathbf{x})$, el costo e
 - **Relación de costos de 100:1:** El umbral baja a $\tau^* = 1/101 \approx 0.01$, por lo que incluso un riesgo estimado del $2\%$ justifica clasificar el caso como positivo.
 
 <!--en:43f709e7-->
-::: {.slide title="Efectos del umbral de decisión sobre la precisión, la exhaustividad, la puntuación F1 y la curva ROC"}
+::: {.slide title="Compromisos del umbral: precisión, exhaustividad, F1 y ROC"}
 
 <!--en:c13417d3-->
 [Barrido de valores del umbral de decisión]{.kicker}
@@ -291,10 +291,10 @@ Al variar el umbral de decisión $\tau \in [0, 1]$, se establece un compromiso e
 [Estimaciones fiables de probabilidad]{.kicker}
 
 <!--en:a4dd37e4-->
-Para un clasificador de $q$ clases, definir la **confianza** y el **indicador de acierto** de cada predicción.
+Para un clasificador de $q$ clases, se definen la **confianza** y el **indicador de acierto** de cada predicción:
 
 <!--en:a9c4539b-->
-- **Calibración de la clase predicha:** Entre los ejemplos con una confianza predicha $\hat{p} \approx \alpha$, la proporción de aciertos debe aproximarse a ese valor. La condición exacta en la población es $P(c = 1 \mid \hat{p} = \alpha) = \alpha$.
+- **Calibración de la clase predicha:** Entre los ejemplos con una confianza predicha $\hat{p} \approx \alpha$, la exactitud empírica debe aproximarse a ese valor: $P(c = 1 \mid \hat{p} = \alpha) = \alpha$.
 
 <!--en:35cce9da-->
 - **Calibración y exactitud miden aspectos distintos:** Un clasificador que siempre predice la distribución uniforme $(0.1, \ldots, 0.1)$ para $10$ clases equilibradas está perfectamente calibrado (exactitud del $10\%$ con una confianza de $0.10$), pero sus predicciones no aportan información.
@@ -363,7 +363,7 @@ Se evalúa `reliability(conf, correct)` con las $10{,}000$ predicciones de valid
 El **escalado por temperatura** (Guo et al., 2017) mantiene fijos los pesos entrenados y ajusta un único escalar $T > 0$ en una partición de validación reservada. El objetivo es minimizar en esa partición el logaritmo negativo de la verosimilitud (NLL) de $\mathrm{softmax}(\mathbf{o} / T)$.
 
 <!--en:98a62738-->
-- **Por qué se usan datos reservados y se conserva la exactitud:** Al ajustar $T$ con datos de validación, se tienen en cuenta los márgenes que el modelo obtiene al generalizar. Como $T > 0$ conserva el orden de los logits, **el 100 % de las predicciones de clase se mantienen** y la exactitud global sigue siendo la misma.
+- **Por qué se usan datos reservados y se conserva la exactitud:** Al ajustar $T$ con datos de validación, se reflejan los márgenes de generalización. Como $T > 0$ conserva el orden de los logits, **el 100 % de las predicciones de clase** y la exactitud global permanecen inalterados.
 
 <!--en:8c3d38a9-->
 ::: {.slide title="Ajuste de la temperatura con datos reservados"}

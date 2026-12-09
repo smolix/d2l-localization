@@ -2,7 +2,7 @@
 # Convoluciones para imágenes
 
 <!--en:852f5868-->
-En la :numref:`sec_why-conv` dedujimos la fórmula de la capa convolucional a partir de dos principios geométricos: la equivarianza a traslaciones y la localidad. Ahora veremos qué calcula esa fórmula al aplicarla a una imagen y si el descenso de gradiente puede aprender núcleos (kernels) útiles a partir de los datos.
+En la :numref:`sec_why-conv` dedujimos la fórmula de la capa convolucional a partir de dos principios geométricos: la equivarianza a traslaciones y la localidad. Ahora veremos qué calcula esa fórmula al aplicarla a una imagen y si el descenso de gradiente puede aprender núcleos útiles a partir de los datos.
 
 <!--en:55f0a41b-->
 Consideremos cómo localizar los bordes verticales que separan una región clara de otra oscura. Si al valor de cada píxel le restamos el de su vecino de la derecha ($[\mathbf{X}]_{i,j} - [\mathbf{X}]_{i,j+1}$), obtenemos cero en el interior de las regiones uniformes, $+1$ al pasar del blanco al negro y $-1$ al volver del negro al blanco. Al deslizar el detector de dos pesos $(1, -1)$ por todas las posiciones válidas de la imagen, obtenemos un *mapa de bordes* (edge map). En esta sección implementamos la correlación cruzada bidimensional, probamos el detector de bordes diseñado a mano y dejamos que el descenso de gradiente *aprenda* $(1, -1)$ directamente de los datos. Después mostramos cómo expresar una convolución como una sola multiplicación de matrices (*im2col*) y deducimos cómo se amplía el campo receptivo de una unidad al apilar capas.
@@ -80,13 +80,13 @@ En este ejemplo, `[1, -1]` solo responde a los bordes verticales. Para detectar 
 ### Aprendizaje de un núcleo
 
 <!--en:61cacfaf-->
-Es fácil diseñar `[1, -1]` a mano cuando sabemos exactamente qué característica queremos detectar. Sin embargo, nadie puede especificar a mano los miles de filtros intermedios de una red profunda. ¿Puede el descenso de gradiente recuperar el núcleo `[1, -1]` solo a partir del par de entrada y salida `(X, Y)`? Para comprobarlo, usamos la capa convolucional 2D integrada de cada framework, omitimos el sesgo e inicializamos los pesos con valores extraídos de $\mathcal{N}(0, 0.01^2)$. Minimizamos la suma de los errores cuadráticos de los 42 elementos de salida mediante 10 pasos de gradiente con una tasa de aprendizaje de $0.03$. Las capas integradas esperan tensores 4D con un eje de lote (batch) y otro de canales (:numref:`sec_channels`), por lo que cambiamos la forma de `X` y de `Y` para incluir ambos ejes.
+Es fácil diseñar `[1, -1]` a mano cuando sabemos exactamente qué característica queremos detectar. Sin embargo, nadie puede especificar a mano los miles de filtros intermedios de una red profunda. ¿Puede el descenso de gradiente recuperar el núcleo `[1, -1]` solo a partir del par de entrada y salida `(X, Y)`? Para comprobarlo, usamos la capa convolucional 2D integrada de cada framework, omitimos el sesgo e inicializamos los pesos con valores extraídos de $\mathcal{N}(0, 0.01^2)$. Minimizamos la suma de los errores cuadráticos de los 42 elementos de salida mediante 10 pasos de gradiente con una tasa de aprendizaje de $0.03$. Las capas integradas esperan tensores 4D con un eje de lote y otro de canales (:numref:`sec_channels`), por lo que cambiamos la forma de `X` y de `Y` para incluir ambos ejes.
 
 <!--en:c29c5d61-->
 Al principio, los pesos aleatorios del núcleo son cercanos a cero. El error tiene una magnitud de aproximadamente 1 en cada uno de los 12 píxeles de borde con valor $\pm 1$, por lo que la pérdida inicial es cercana a 12. En apenas nueve pasos, la pérdida baja de 0.01. Al examinar el núcleo aprendido, comprobamos qué valores alcanzaron los pesos:
 
 <!--en:67d25b0b-->
-Cada uno de los dos elementos difiere de su valor correspondiente en `[1, -1]` en aproximadamente 0.02 o menos. El bucle no contenía información sobre los bordes. A partir de la señal de pérdida, el descenso de gradiente descubrió el filtro por sí solo. Aquí supervisamos la única capa directamente con `Y`. En una CNN profunda, la retropropagación (backpropagation) permite aprender de extremo a extremo los núcleos de todas las capas a partir de la pérdida final de la tarea como única señal.
+Cada uno de los dos elementos difiere de su valor correspondiente en `[1, -1]` en aproximadamente 0.02 o menos. El bucle no contenía información sobre los bordes. A partir de la señal de pérdida, el descenso de gradiente descubrió el filtro por sí solo. Aquí supervisamos la única capa directamente con `Y`. En una CNN profunda, la retropropagación permite aprender de extremo a extremo los núcleos de todas las capas a partir de la pérdida final de la tarea como única señal.
 
 <!--en:0b85caf9-->
 ## La convolución como multiplicación de matrices
@@ -110,7 +110,7 @@ Otra forma de obtener el mismo resultado consiste en desenrollar el *núcleo* en
 ## Mapas de características y campos receptivos
 
 <!--en:e7983df8-->
-Una sola capa convolucional solo ve un parche del tamaño del núcleo. Para reconocer objetos enteros, en cambio, hace falta integrar información de regiones mucho más amplias. Como vimos en la :numref:`subsec_why-conv-channels`, la salida de una capa convolucional se llama *mapa de características* (feature map). El mapa de bordes verticales `Y` es un ejemplo. Para cualquier elemento $x$ de un mapa de características, el *campo receptivo* es la región de la imagen de entrada (o de una capa anterior) cuyos valores pueden influir en $x$ durante la pasada hacia adelante. El término procede de la neurofisiología (véase :numref:`field_visual`).
+Una sola capa convolucional solo ve un parche del tamaño del núcleo. Para reconocer objetos enteros, en cambio, hace falta integrar información de regiones mucho más amplias. Como vimos en la :numref:`subsec_why-conv-channels`, la salida de una capa convolucional se llama *mapa de características*. El mapa de bordes verticales `Y` es un ejemplo. Para cualquier elemento $x$ de un mapa de características, el *campo receptivo* es la región de la imagen de entrada (o de una capa anterior) cuyos valores pueden influir en $x$ durante la pasada hacia adelante. El término procede de la neurofisiología (véase :numref:`field_visual`).
 
 <!--en:b36f221e-->
 ### Capas apiladas
@@ -197,7 +197,7 @@ Una capa convolucional calcula la correlación cruzada bidimensional al deslizar
 [Discusiones](https://d2l.discourse.group/t/17996)
 
 <!--en:91b0010d-->
-Convoluciones para imágenes<br>**Correlación cruzada 2D · detección de bordes · núcleos aprendidos · im2col · campos receptivos**
+Convoluciones para imágenes<br>**correlación cruzada 2D · detección de bordes · núcleos aprendidos · im2col · campos receptivos**
 
 <!--en:1d94295a-->
 ::: {.slide title="Detección de bordes locales en toda la imagen"}
@@ -240,7 +240,7 @@ Para una matriz de entrada $\mathbf{X}$ de $n_\textrm{h} \times n_\textrm{w}$ y 
 - **Posiciones válidas de la ventana:** Una ventana de $k_\textrm{h} \times k_\textrm{w}$ cabe por completo en una cuadrícula de $n_\textrm{h} \times n_\textrm{w}$ en $n - k + 1$ posiciones por eje.
 
 <!--en:55cc8c32-->
-- **Ejemplos de formas:** $3 \times 3 \star 2 \times 2 \to 2 \times 2$ ($19, 25, 37, 43$) y $28 \times 28 \star 5 \times 5 \to 24 \times 24$
+- **Ejemplos de formas:** $3 \times 3 \star 2 \times 2 \to 2 \times 2$ ($19, 25, 37, 43$) y $28 \times 28 \star 5 \times 5 \to 24 \times 24$.
 
 <!--en:1e3463da-->
 ::: {.slide title="Implementación de la correlación cruzada 2D"}
@@ -409,7 +409,7 @@ El **campo receptivo** de una unidad es la región de la imagen de entrada origi
 [Decaimiento gaussiano de la sensibilidad con la distancia al centro]{.kicker}
 
 <!--en:33bb377d-->
-- **Campo receptivo teórico ($r = 2L+1$):** Cuadro delimitador de todos los píxeles con *al menos un* camino hasta la unidad de salida
+- **Campo receptivo teórico ($r = 2L+1$):** Cuadro delimitador de todos los píxeles con *al menos un* camino hasta la unidad de salida.
 
 <!--en:293436eb-->
 - **Teorema del límite central:** El número de caminos desde un píxel central hasta la unidad de salida crece exponencialmente con la profundidad. Desde cada esquina hay **un solo camino**.
@@ -442,7 +442,7 @@ Comprobar la comprensión de las formas de salida, de `im2col` y del cálculo de
 (3) Cada una de las 6 filas tenía dos bordes con valores de $\pm 1$ ($6 \times 2 \times 1^2 = 12$). Si la banda negra llega hasta el margen derecho, desaparece la transición de negro a blanco de ese lado. Queda un solo borde por fila y la pérdida inicial se reduce a la mitad, a $\approx 6$.
 
 <!--en:ba43a2dd-->
-::: {.slide title="Resumen y puntos clave"}
+::: {.slide title="Resumen e ideas clave"}
 
 <!--en:ce12e85f-->
 [Síntesis de la sección]{.kicker}

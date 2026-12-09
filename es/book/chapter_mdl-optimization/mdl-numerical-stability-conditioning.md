@@ -92,7 +92,7 @@ real.
 ![Números de punto flotante en la recta real para un formato de juguete con dos bits de mantisa (cuatro valores por octava, $\varepsilon_{\mathrm{mach}}=1/4$, menor número normal $0.25$). La separación absoluta entre vecinos se duplica en cada potencia de dos, mientras que la separación relativa se mantiene cerca de $\varepsilon_{\mathrm{mach}}$. Por debajo del menor número normal, los números subnormales continúan con el mismo espaciado hasta cero; tras la interrupción del eje, los formatos reales terminan en sus umbrales de desbordamiento (fp16 en $65504$, fp32 en aproximadamente $3.4\times10^{38}$).](../img/mdl-opt-fp-number-line.svg)
 
 <!--en:963c18da-->
-Los formatos reales de punto flotante funcionan del mismo modo, solo que con
+Los formatos de punto flotante reales funcionan del mismo modo, solo que con
 más bits. Un número de punto flotante es una notación científica en base dos
 con un presupuesto fijo de $p$ dígitos binarios después del punto binario,
 
@@ -987,7 +987,7 @@ $\lambda$ (su derivada es $(\sigma_d^2-\sigma_1^2)/(\sigma_d^2+\lambda)^2<0$) y
 tiende a $1$ cuando $\lambda\to\infty$. Sumar $\lambda$ eleva el suelo del
 espectro. Mientras $\lambda\ll\sigma_1^2$ apenas mueve el techo, de modo que
 $\kappa$ cae aproximadamente en proporción a $1/\lambda$ en cuanto
-$\lambda\gg\sigma_d^2$. El término de amortiguamiento de los optimizadores de
+$\lambda\gg\sigma_d^2$. El término de amortiguación de los optimizadores de
 segundo orden y el jitter que se añade a una matriz de núcleo en la regresión
 por procesos gaussianos (:numref:`chap_gp`) son este mismo $\lambda\mathbf I$
 bajo otros nombres.
@@ -1174,8 +1174,8 @@ $\sigma_i^2/(\sigma_i^2+\lambda)$.
        `#numerical-stability-conditioning-ridge`, que toma
        $\mathbf A^\top\mathbf A$ y $\mathbf A^\top\mathbf b$, a este diseño con
        $\lambda = 0$. Calcule $\kappa(\mathbf{A}^\top\mathbf{A})$ y compare el
-       recuento de pasos con la cota de la
-       :eqref:`eq_mdl-opt-gd-iteration-bound`. Explique la diferencia a partir
+       recuento de pasos con la
+       cota de la :eqref:`eq_mdl-opt-gd-iteration-bound`. Explique la diferencia a partir
        de las componentes del error inicial a lo largo de los dos vectores
        propios extremos de $\mathbf A^\top\mathbf A$.
     1. Divida cada columna de $\mathbf{A}$ por su norma y repita la medición.
@@ -1188,7 +1188,7 @@ $\sigma_i^2/(\sigma_i^2+\lambda)$.
        como descenso de gradiente en el problema original precondicionado por
        una matriz definida positiva $\mathbf P$, con actualización
        $\mathbf{w} \leftarrow \mathbf{w} - \eta\,\mathbf{P}^{-1}\nabla f(\mathbf{w})$.
-       ¿Qué $\mathbf T$ y qué $\mathbf P$ corresponden al cambio de escala de
+       ¿Qué $\mathbf T$ y qué $\mathbf P$ corresponden al escalado de
        las columnas? ¿Cómo se relaciona $\mathbf P$ con la diagonal de
        $\mathbf{A}^\top\mathbf{A}$?
    :exlabel:`ex_mdl-numerical-stability-conditioning-feature-scaling`
@@ -1244,8 +1244,8 @@ $\sigma_i^2/(\sigma_i^2+\lambda)$.
     1. Deduzca fórmulas exactas para la media $m$ y la suma centrada de
        cuadrados $M$ de la unión de ambos fragmentos en función de $k_A$,
        $m_A$, $M_A$, $k_B$, $m_B$ y $M_B$.
-    1. Demuestre que el caso $k_B = 1$ coincide con la recurrencia de Welford
-       (:eqref:`eq_mdl-opt-welford`).
+    1. Demuestre que el caso $k_B = 1$ coincide con la recurrencia de
+       Welford (:eqref:`eq_mdl-opt-welford`).
     1. Divida las $10^5$ muestras de la celda
        `#numerical-stability-conditioning-welford` en $2^j$ fragmentos de
        tamaño casi igual (`np.array_split`) para $j \in \{1, 4, 8\}$. Calcule
@@ -1337,7 +1337,7 @@ Estabilidad numérica y condicionamiento<br>**Punto flotante IEEE · softmax con
 - **Algoritmo inestable en un problema fácil:** La función softmax directa sobre $\mathbf{z} = (1000, 1001, 1002)$ se desborda con $e^{1000} = \infty \implies \text{NaN}$, lo cual se resuelve por completo al desplazar por el máximo, $\mathbf{z} - \max(\mathbf{z})$.
 
 <!--en:128cf7f9-->
-- **Solucionador estable en un problema mal condicionado:** En un sistema de Hilbert de $12 \times 12$ ($\kappa \approx 1.7 \times 10^{16}$), `np.linalg.solve` tiene un error hacia atrás $\omega \approx 10^{-16}$, pero devuelve una respuesta con un error del $30\%$, lo que exige regularizar el problema.
+- **Solucionador estable en un problema mal condicionado:** En un sistema de Hilbert de $12 \times 12$ ($\kappa \approx 1.7 \times 10^{16}$), `np.linalg.solve` tiene un error hacia atrás $\omega \approx 10^{-16}$, pero devuelve una respuesta con un error del $30\%$, lo que exige la regularización del problema.
 
 <!--en:d9df6427-->
 ::: {.slide title="Cuadrícula binaria de punto flotante y espaciado relativo"}
@@ -1745,4 +1745,4 @@ Comprobar la comprensión de la aritmética de punto flotante, la cancelación y
 | **Sumas de arrays grandes** | Bucle de izquierda a derecha $\sum_{i=1}^n x_i$ | El error crece linealmente: $(n-1)u\sum |x_i|$ | Suma en árbol por pares ($u\log_2 n\sum|x_i|$) o compensación de Kahan |
 
 <!--en:8e5ede0c-->
-| **Mínimos cuadrados y ridge** | Ecuaciones normales $\mathbf{A}^\top\mathbf{A}\mathbf{w} = \mathbf{A}^\top\mathbf{b}$ | Eleva al cuadrado el número de condición $\kappa(\mathbf{A}^\top\mathbf{A}) = \kappa(\mathbf{A})^2$ | QR/SVD (`lstsq`) + amortiguamiento ridge $\kappa = \frac{\sigma_1^2 + \lambda}{\sigma_d^2 + \lambda}$ |
+| **Mínimos cuadrados y ridge** | Ecuaciones normales $\mathbf{A}^\top\mathbf{A}\mathbf{w} = \mathbf{A}^\top\mathbf{b}$ | Eleva al cuadrado el número de condición $\kappa(\mathbf{A}^\top\mathbf{A}) = \kappa(\mathbf{A})^2$ | QR/SVD (`lstsq`) + amortiguación ridge $\kappa = \frac{\sigma_1^2 + \lambda}{\sigma_d^2 + \lambda}$ |

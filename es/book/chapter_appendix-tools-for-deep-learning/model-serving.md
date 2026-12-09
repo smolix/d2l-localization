@@ -163,7 +163,7 @@ proveedor comercial con solo cambiar la URL base y el nombre del modelo:
 Los servidores que aceptan las mismas solicitudes pueden responderlas de
 manera distinta: varían la tokenización, los valores predeterminados de
 muestreo, la compatibilidad con salidas estructuradas, el comportamiento del
-envío en flujo continuo y el conteo de tokens. Mantenga una pequeña prueba
+envío en flujo continuo y el recuento de tokens. Mantenga una pequeña prueba
 de conformidad y vuelva a ejecutarla antes de cambiar de motor.
 
 <!--en:d7830a37-->
@@ -267,9 +267,9 @@ La latencia en la atención de solicitudes de inferencia se divide en el prefill
     1. Una aplicación de recuperación coloca tres de 50 documentos después de un prompt de sistema compartido, en orden de relevancia. Dos solicitudes recuperan los mismos tres documentos en distinto orden. ¿Qué bloques reutiliza la segunda solicitud? Proponga un orden que aumente la reutilización e indique a qué renuncia.
 
 <!--en:59bb69c7-->
-1. [code] **Llegadas y presupuesto de memoria.** ● Extienda la celda que construye `timeline` para convertirla en un simulador en el que el tiempo avance en pasos de decodificación. La solicitud $i$ llega en el paso $a_i$, tiene un prompt de $P_i$ tokens y genera $T_i$ tokens, uno por paso a partir del paso en que es admitida. El servidor ejecuta como máximo 64 secuencias y aloja como máximo 32 768 tokens de caché; cada secuencia ocupa en caché su prompt más los tokens generados hasta ese momento. Extraiga las llegadas de un proceso de Poisson con $\lambda$ solicitudes por paso, extraiga $P_i$ uniformemente entre 100 y 1000, y defina $T_i$ como uno más una variable exponencial de media 200, redondeada hacia abajo y limitada a `max_tokens = 1024`. Mida el tiempo hasta el primer token en pasos, desde la llegada hasta el primer token generado.
+1. [code] **Llegadas y presupuesto de memoria.** ● Extienda la celda que construye `timeline` para convertirla en un simulador en el que el tiempo avance en pasos de decodificación. La solicitud $i$ llega en el paso $a_i$, tiene un prompt de $P_i$ tokens y genera $T_i$ tokens, uno por paso a partir del paso en que se admite. El servidor ejecuta como máximo 64 secuencias y aloja como máximo 32 768 tokens de caché; cada secuencia ocupa en caché su prompt más los tokens generados hasta ese momento. Extraiga las llegadas de un proceso de Poisson con $\lambda$ solicitudes por paso, extraiga $P_i$ uniformemente entre 100 y 1000, y defina $T_i$ como uno más una variable exponencial de media 200, redondeada hacia abajo y limitada a `max_tokens = 1024`. Mida el tiempo hasta el primer token en pasos, desde la llegada hasta el primer token generado.
     1. Admita las solicitudes por orden de llegada cuando la caché pueda alojar el prompt más `max_tokens`, que es lo máximo que puede llegar a necesitar una solicitud. Rechace cualquier solicitud entrante cuando ya haya 50 solicitudes en espera. Para $\lambda \in \{0.05, 0.1, 0.15, 0.2\}$, indique los tokens generados por paso, los percentiles p50 y p95 del TTFT y la fracción de solicitudes rechazadas.
-    1. Admita en cambio una solicitud siempre que la caché pueda alojar su prompt más un token. Cuando las secuencias activas superen la capacidad de la caché, desaloje la admitida más recientemente, libere su caché y devuélvala al principio de la cola, de modo que vuelva a calcular su caché al ser readmitida. Repita las mediciones. El simulador no descuenta tiempo por el prefill. ¿Qué recurso consume el recálculo en un servidor real y qué recurso consumiría en su lugar intercambiar la caché hacia la memoria de la CPU? ¿Cómo cambiaría su comparación con el primer apartado si se contabilizara el tiempo de prefill?
+    1. Admita en cambio una solicitud siempre que la caché pueda alojar su prompt más un token. Cuando las secuencias activas superen la capacidad de la caché, desaloje la admitida más recientemente, libere su caché y devuélvala al principio de la cola, de modo que vuelva a calcular su caché al readmitirse. Repita las mediciones. El simulador no descuenta tiempo por el prefill. ¿Qué recurso consume el recálculo en un servidor real y qué recurso consumiría en su lugar intercambiar la caché hacia la memoria de la CPU? ¿Cómo cambiaría su comparación con el primer apartado si se contabilizara el tiempo de prefill?
     1. Ordene la cola por el número de tokens restantes, de menor a mayor, y ejecute ambas reglas de admisión con $\lambda = 0.2$. Compare este orden con el orden de llegada en el p95 del TTFT de todas las solicitudes y en el del 5 % de solicitudes con las salidas más largas.
     1. Un servidor conoce `max_tokens`, pero no $T_i$. ¿Según qué criterio podría ordenar la cola en su lugar, y qué parte de la mejora del tercer apartado esperaría conservar?
    :exlabel:`ex_model-serving-arrivals`
@@ -431,7 +431,7 @@ El procesamiento por lotes estático mantiene juntas $b$ solicitudes hasta que t
 [Planificador ejecutable]{.kicker}
 
 <!--en:956d53cb-->
-Diez líneas de Python recogen la máquina de estados central de un bucle de procesamiento por lotes continuo a nivel de iteración:
+Diez líneas de Python recogen la máquina de estados central de un bucle de procesamiento por lotes continuo por iteración:
 
 <!--en:24d8be3d-->
 - **Reposición de ranuras paso a paso:**
@@ -495,7 +495,7 @@ Cuando las solicitudes comparten una secuencia inicial idéntica de tokens (inst
 - **Admisión, cancelación y fijación conjunta:** Rechazar llegadas de forma temprana cuando la cola supere el SLO de TTFT, abortar flujos HTTP desconectados, anteponer un proxy con TLS, autenticación y límite de tasa, y fijar conjuntamente `(model_sha, tokenizer, quant, engine)`.
 
 <!--en:d16e92a8-->
-::: {.slide title="Repaso de conceptos: caché KV, lotes y reutilización de prefijos"}
+::: {.slide title="Repaso de conceptos: caché KV, lotes y prefijos"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
@@ -519,7 +519,7 @@ Cálculo práctico de sistemas de atención de solicitudes de inferencia en tres
 2. Con **reserva contigua**, **la capacidad de memoria limita primero** ($11 \ll 167$, lo que deja infrautilizada la GPU). Con **PagedAttention**, la memoria alberga $184$ secuencias, por lo que el **SLO de latencia TPOT de $20\text{ ms}$ limita primero** en $b = 167$.
 
 <!--en:a2cd1cc1-->
-::: {.slide title="Repaso de conceptos: caché KV, lotes y reutilización de prefijos (cont.)"}
+::: {.slide title="Repaso de conceptos: caché KV, lotes y prefijos (cont.)"}
 
 <!--en:929b7671-2-->
 [Comprobación de lo aprendido]{.kicker}

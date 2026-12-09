@@ -122,7 +122,7 @@ En el hardware moderno, especialmente en una GPU, ambos modelos tardan casi lo m
 ## Resumen
 
 <!--en:29b0ad35-->
-Antes de iniciar el entrenamiento, basta con una pasada hacia adelante con un pequeño lote (batch) para comprobar las formas de los tensores intermedios y del tensor de salida. En esa misma pasada comprobamos que la pérdida de entropía cruzada inicial está cerca de $\log q \approx 2.30$ y que se activa aproximadamente la mitad de las unidades ReLU de la capa oculta. En Fashion-MNIST, añadir una capa oculta de 256 unidades ReLU eleva la exactitud de validación del $\sim 84\%$ al $\sim 87\%$. Así, la tasa de error disminuye en casi una quinta parte y el tiempo transcurrido por época en la GPU apenas cambia respecto al de la regresión softmax. En lugar de formar plantillas borrosas de prendas completas, las unidades ocultas aprenden patrones de contraste que asignan pesos de signos opuestos a regiones vecinas. La capa de salida combina esos patrones.
+Antes de iniciar el entrenamiento, basta con una pasada hacia adelante con un pequeño lote para comprobar las formas de los tensores intermedios y del tensor de salida. En esa misma pasada comprobamos que la pérdida de entropía cruzada inicial está cerca de $\log q \approx 2.30$ y que se activa aproximadamente la mitad de las unidades ReLU de la capa oculta. En Fashion-MNIST, añadir una capa oculta de 256 unidades ReLU eleva la exactitud de validación del $\sim 84\%$ al $\sim 87\%$. Así, la tasa de error disminuye en casi una quinta parte y el tiempo transcurrido por época en la GPU apenas cambia respecto al de la regresión softmax. En lugar de formar plantillas borrosas de prendas completas, las unidades ocultas aprenden patrones de contraste que asignan pesos de signos opuestos a regiones vecinas. La capa de salida combina esos patrones.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -189,10 +189,10 @@ Cada imagen de $28 \times 28$ de un minilote de tamaño $n$ se aplana para forma
 - **Capa oculta ($d = 784 \to h = 256$):** $\mathbf{W}^{(1)} \in \mathbb{R}^{784 \times 256}$ ($200{,}704$ pesos) y $\mathbf{b}^{(1)} \in \mathbb{R}^{256}$ reúnen el $98.7\%$ de todos los parámetros.
 
 <!--en:1f70d77a-->
-- **Capa de salida ($h = 256 \to q = 10$):** $\mathbf{W}^{(2)} \in \mathbb{R}^{256 \times 10}$ ($2{,}560$ pesos) y $\mathbf{b}^{(2)} \in \mathbb{R}^{10}$
+- **Capa de salida ($h = 256 \to q = 10$):** $\mathbf{W}^{(2)} \in \mathbb{R}^{256 \times 10}$ ($2{,}560$ pesos) y $\mathbf{b}^{(2)} \in \mathbb{R}^{10}$.
 
 <!--en:853981db-->
-- **Recuento total:** $785 \times 256 + 257 \times 10 = 203{,}530$ parámetros entrenables de punto flotante ($\approx 0.81\textrm{ MB}$ en `float32`)
+- **Recuento total:** $785 \times 256 + 257 \times 10 = 203{,}530$ parámetros entrenables de punto flotante ($\approx 0.81\textrm{ MB}$ en `float32`).
 
 <!--en:90b8de83-->
 ::: {.slide title="Por qué los pesos iniciales deben ser pequeños y aleatorios"}
@@ -201,7 +201,7 @@ Cada imagen de $28 \times 28$ de un minilote de tamaño $n$ se aplana para forma
 [Invariantes de la inicialización]{.kicker}
 
 <!--en:f94f0700-->
-- **Romper la simetría requiere aleatoriedad:** Si todas las columnas de $\mathbf{W}^{(1)}$ fueran iguales al inicio y los pesos de salida también fueran iguales para todas las unidades ocultas, estas calcularían siempre la misma activación y recibirían el mismo gradiente. Las $256$ unidades actuarían como $1$ sola.
+- **Romper la simetría requiere aleatoriedad:** Si todas las columnas de $\mathbf{W}^{(1)}$ empezaran con valores iguales, todas las unidades ocultas calcularían exactamente la misma activación y recibirían idéntico gradiente en cada paso, reduciendo $256$ unidades a $1$ sola.
 
 <!--en:7d7c4c4d-->
 - **Escala inicial pequeña ($\sigma = 0.01$):** Los logits iniciales quedan cerca de $0$, por lo que la función softmax asigna probabilidades casi iguales a todas las clases ($\hat{y}_j \approx 1/10$, pérdida $\approx \log 10 \approx 2.303$).
@@ -240,7 +240,7 @@ Antes de iniciar un entrenamiento de varios minutos, basta con pasar una rebanad
 1. **Formas de los tensores:** `H` tiene forma `(8, 256)` y `O` tiene forma `(8, 10)`. Así se detecta de inmediato si alguna matriz de pesos está transpuesta o si falta una llamada a `Flatten`.
 
 <!--en:5b7ca693-->
-2. **Pérdida inicial cercana a $\log 10 \approx 2.303$:** Es el valor esperado cuando los logits iniciales están cerca de $0$. Una pérdida similar también puede obtenerse si se pasan por error probabilidades casi uniformes. Por eso se comprueba además que la función de pérdida de entropía cruzada reciba los logits sin normalizar.
+2. **Pérdida inicial cercana a $\log 10 \approx 2.303$:** Confirma que los logits iniciales están cerca de $0$ y que la pérdida de entropía cruzada recibe logits sin normalizar en lugar de probabilidades.
 
 <!--en:b680454d-->
 3. **Fracción de unidades ReLU activas cercana a $0.50$:** Con sesgos nulos y pesos de distribución gaussiana simétrica, aproximadamente la mitad de las preactivaciones $z_{ij}$ de la capa oculta son positivas en el paso $0$.
@@ -378,7 +378,7 @@ Comprobar lo aprendido sobre la implementación y el diagnóstico de un MLP:
 3. **Aumento de la anchura (4×):** $785 \times 1024 + 1025 \times 10 = 814{,}090$ parámetros y $784 \times 1024 + 1024 \times 10 = 813{,}056$ operaciones de multiplicación y suma por imagen ($4\times$ las del MLP de 256 unidades y $\sim 104\times$ las de la regresión softmax).
 
 <!--en:ab75e325-->
-::: {.slide title="Resumen de la implementación de perceptrones multicapa"}
+::: {.slide title="Resumen: implementación de perceptrones multicapa"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

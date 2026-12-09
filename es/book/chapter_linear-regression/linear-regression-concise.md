@@ -2,7 +2,7 @@
 # Implementación concisa de la regresión lineal
 
 <!--en:3cb13709-->
-En la :numref:`sec_linear_scratch` implementamos la regresión lineal desde cero a partir de tensores. Reservamos memoria para los parámetros y definimos la pasada hacia adelante (forward pass) del modelo afín, la pérdida cuadrática, la diferenciación en modo inverso, el generador de minilotes (minibatches) y el paso de actualización del descenso de gradiente estocástico (stochastic gradient descent, SGD). En la :numref:`sec_oo-design` organizamos estos componentes en clases base reutilizables (`d2l.Module`, `d2l.DataModule` y `d2l.Trainer`). Comprobamos que, al entrenar `LinearRegressionScratch` con `trainer.fit(model, data)`, reproducíamos los resultados de referencia.
+En la :numref:`sec_linear_scratch` implementamos la regresión lineal desde cero a partir de tensores. Reservamos memoria para los parámetros y definimos la pasada hacia adelante del modelo afín, la pérdida cuadrática, la diferenciación en modo inverso, el generador de minilotes y el paso de actualización del descenso de gradiente estocástico (SGD). En la :numref:`sec_oo-design` organizamos estos componentes en clases base reutilizables (`d2l.Module`, `d2l.DataModule` y `d2l.Trainer`). Comprobamos que, al entrenar `LinearRegressionScratch` con `trainer.fit(model, data)`, reproducíamos los resultados de referencia.
 
 <!--en:491c2121-->
 Para un modelo lineal de 3 parámetros, fue sencillo definir y probar a mano los tensores de parámetros y las reglas de actualización. Sin embargo, las arquitecturas modernas como ResNet-50 (:numref:`sec_resnet`) o GPT (:numref:`sec_gpt`) manejan entre millones y miles de millones de parámetros distribuidos en decenas de capas y se entrenan con optimizadores adaptativos con estado. Por eso, los frameworks de aprendizaje profundo como PyTorch :cite:`Paszke.Gross.Massa.ea.2019`, JAX :cite:`Frostig.Johnson.Leary.2018` (con Flax y Optax), TensorFlow :cite:`Abadi.Barham.Chen.ea.2016` y MXNet :cite:`Chen.Li.Li.ea.2015` ofrecen, sin configuración adicional, capas optimizadas para el hardware, funciones básicas de pérdida verificadas con pruebas numéricas y optimizadores estándar. En esta sección veremos con qué concisión podemos expresar la regresión lineal al incorporar estos componentes de alto nivel a `d2l.Module` y `d2l.Trainer`.
@@ -32,7 +32,7 @@ Las capas de Flax NNX reservan memoria para los parámetros en el momento de su 
 ## La función de pérdida
 
 <!--en:94bd9db2-->
-En lugar de escribir $(\hat{y} - y)^2 / 2$ a mano, delegamos el cálculo de `loss` en la función integrada del framework que calcula el error cuadrático medio (mean squared error, MSE). El error cuadrático medio estándar omite el factor $\frac{1}{2}$ de la pérdida que implementamos desde cero. Por tanto, su valor es el doble y se estabiliza en $\sigma^2 = 10^{-4}$ en vez de en $\sigma^2 / 2$.
+En lugar de escribir $(\hat{y} - y)^2 / 2$ a mano, delegamos el cálculo de `loss` en la función integrada del framework que calcula el error cuadrático medio (MSE). El error cuadrático medio estándar omite el factor $\frac{1}{2}$ de la pérdida que implementamos desde cero. Por tanto, su valor es el doble y se estabiliza en $\sigma^2 = 10^{-4}$ en vez de en $\sigma^2 / 2$.
 
 <!--en:0d66f2a1-->
 En MXNet, `gluon.loss.L2Loss` ya incluye el factor $\frac{1}{2}$, por lo que multiplicamos su resultado por $2$ para obtener el error cuadrático medio estándar.
@@ -50,7 +50,7 @@ De forma análoga, `configure_optimizers` devuelve el optimizador SGD con minilo
 Una vez definido `LinearRegression`, creamos instancias del módulo de datos y del modelo. Para el modelo elegimos una tasa de aprendizaje de $\eta = 0.015$, la mitad de la tasa $\eta = 0.03$ de la implementación desde cero. Así compensamos que el gradiente del MSE es el doble. Para entrenar el modelo, solo queda crear el entrenador con `d2l.Trainer(max_epochs=10)` y llamar a `trainer.fit(model, data)`:
 
 <!--en:0e49b824-->
-Como en la implementación desde cero, la pérdida de validación final queda a una distancia de la pérdida mínima debida al ruido (noise floor) de aproximadamente un $3\%$ o menos. En esta implementación, ese mínimo teórico es $\sigma^2 = 10^{-4}$. Añadamos el método auxiliar `get_w_b` para extraer de la capa del framework el tensor de pesos y el sesgo aprendidos y compararlos con $(\mathbf{w}^*, b^*)$:
+Como en la implementación desde cero, la pérdida de validación final queda a una distancia de la pérdida mínima debida al ruido de aproximadamente un $3\%$ o menos. En esta implementación, ese mínimo teórico es $\sigma^2 = 10^{-4}$. Añadamos el método auxiliar `get_w_b` para extraer de la capa del framework el tensor de pesos y el sesgo aprendidos y compararlos con $(\mathbf{w}^*, b^*)$:
 
 <!--en:89073002-->
 Una vez más, los errores en $\hat{\mathbf{w}}$ y $\hat{b}$ no superan aproximadamente una milésima, como en la ejecución de entrenamiento desde cero. El resultado coincide porque, independientemente de quién haya escrito la capa, predominan las mismas fuentes de error: el ruido en las etiquetas de los $1{,}000$ ejemplos y la distancia que aún queda por recorrer después de $10$ épocas.
@@ -112,10 +112,10 @@ Implementación concisa de la regresión lineal<br>
 [El paso a las redes profundas]{.kicker}
 
 <!--en:63979fb0-->
-- **Capas optimizadas para el hardware:** Sustituir la reserva manual de memoria para `w, b` y el cálculo `matmul(X, w) + b` por una sola capa densa del framework
+- **Capas optimizadas para el hardware:** Sustituir la reserva manual de memoria para `w, b` y el cálculo `matmul(X, w) + b` por una sola capa densa del framework.
 
 <!--en:58ce7236-->
-- **Funciones de pérdida y optimizadores probados:** Sustituir la implementación manual de `squared_loss` y los bucles que recorren los parámetros por el MSE y el optimizador `SGD` integrados en el framework
+- **Funciones de pérdida y optimizadores probados:** Sustituir la implementación manual de `squared_loss` y los bucles que recorren los parámetros por el MSE y el optimizador `SGD` integrados en el framework.
 
 <!--en:ec52a503-->
 - **Sin cambios en Trainer:** Se reutilizan `SyntheticRegressionData` y `d2l.Trainer` tal como se definieron en la sección sobre diseño orientado a objetos.
@@ -220,7 +220,7 @@ Al ajustar `LinearRegression(lr=0.015)` con `d2l.Trainer(max_epochs=10)`, se rep
 [Progresión didáctica del capítulo]{.kicker}
 
 <!--en:431354f0-->
-- **Funciones independientes:** Tensores `w, b`, funciones `linreg` y `squared_loss` escritas a mano, una pasada hacia atrás implementada a mano y un generador `minibatches` de una sola pasada
+- **Funciones independientes:** Tensores `w, b`, funciones `linreg` y `squared_loss` escritas a mano, una pasada hacia atrás implementada a mano y un generador `minibatches` de una sola pasada.
 
 <!--en:34d4069e-->
 - **Desde cero con objetos (`LinearRegressionScratch`):** El modelo encapsula los tensores y un optimizador `SGD(lr=0.03)` propio en `d2l.Module`. Se entrena con `SyntheticRegressionData` y `d2l.Trainer`.
@@ -235,7 +235,7 @@ Al ajustar `LinearRegression(lr=0.015)` con `d2l.Trainer(max_epochs=10)`, se rep
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:8a6cd163-->
-Responder estas tres preguntas para comprobar lo aprendido sobre las convenciones del framework para las capas y las funciones de pérdida.
+Responder a estas tres preguntas sobre las convenciones del framework para capas y funciones de pérdida:
 
 <!--en:8873dcbc-->
 1. **Por qué la pérdida se estabiliza en el doble:** Con el mismo generador de datos sintéticos, ¿por qué la pérdida se estabiliza cerca de $10^{-4}$ en la implementación concisa y cerca de $5 \times 10^{-5}$ en la implementación desde cero?

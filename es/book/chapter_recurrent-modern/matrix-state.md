@@ -185,7 +185,7 @@ Examinemos una secuencia corta con 4 pares y 1 clave a la que se asigna un nuevo
 Guardamos el sistema de entrenamiento `train_recall`, que entrena un modelo durante 2000 pasos con AdamW (tasa de aprendizaje máxima de $0.01$ con calentamiento cosenoidal). El número de pares varía cíclicamente entre los valores $n \in \{4, 8, 16, 32, 64\}$. Para cada número de pares, el sistema mide la exactitud de recuperación en 1024 secuencias nuevas.
 
 <!--en:d6b11775-->
-Variamos la capacidad del estado matricial *sin* cambiar el ancho del modelo y con un número de parámetros casi idéntico entre configuraciones. En `memory_model(num_heads)`, fijamos en $d = 32$ el ancho de un `SeqLM` de dos bloques y lo repartimos entre $h \in \{8, 4, 2\}$ cabezas de dimensión $e = d / h \in \{4, 8, 16\}$:
+Variamos la capacidad del estado matricial *sin* cambiar la anchura del modelo y con un número de parámetros casi idéntico entre configuraciones. En `memory_model(num_heads)`, fijamos en $d = 32$ la anchura de un `SeqLM` de dos bloques y lo repartimos entre $h \in \{8, 4, 2\}$ cabezas de dimensión $e = d / h \in \{4, 8, 16\}$:
 
 <!--en:385f4e66-->
 Como cada cabeza mantiene una matriz de estado de $e \times e$, el número total de elementos del estado por capa es $h \cdot e^2 = d \cdot e \in \{128, 256, 512\}$. El número total de parámetros es casi idéntico en las tres configuraciones (unos $37{,}000$). Entrenamos dos veces cada configuración de cabezas con `train_recall`:
@@ -316,7 +316,7 @@ Recurrencias con estado matricial y atención lineal con compuertas<br>**memoria
 - **Proyección 1D sobre un vector del diccionario de códigos:** En la dirección de cualquier vector candidato $\mathbf{c} \in \mathbb{R}^{d_v}$ distinto del valor correcto, la varianza se reduce a $(n - 1)/(d_k d_v)$.
 
 <!--en:41026ef0-->
-::: {.slide title="Error empírico y exactitud de recuperación con el diccionario de códigos según el número de pares n"}
+::: {.slide title="Error empírico y recuperación con diccionario según la carga n"}
 
 <!--en:fe59451a-->
 [Capacidad teórica frente a capacidad medida]{.kicker}
@@ -325,7 +325,7 @@ Recurrencias con estado matricial y atención lineal con compuertas<br>**memoria
 Error cuadrático medido y exactitud de recuperación por vecino más cercano (diccionario de códigos de 256 vectores), con la recta $(n - 1)/d_k$ como referencia para el error:
 
 <!--en:65db5244-->
-::: {.slide title="Por qué la capacidad de recuperación por vecino más cercano crece con el número de elementos del estado dk dv"}
+::: {.slide title="Por qué la recuperación por vecino más cercano crece con dk dv"}
 
 <!--en:7d5a514d-->
 [Proyección del error isotrópico]{.kicker}
@@ -452,7 +452,7 @@ Los tres algoritmos coinciden con un error relativo de $\sim 10^{-6}$. El cálcu
 ::: {.slide title="Diseño del benchmark de recuperación asociativa con múltiples consultas"}
 
 <!--en:00ffc4b0-->
-[Prueba de estrés sintética]{.kicker}
+[Prueba de estrés con datos sintéticos]{.kicker}
 
 <!--en:806ac4e2-->
 ¿Cumple una red neuronal entrenada la ley de capacidad $O(d_k d_v)$ deducida para claves unitarias aleatorias? Para comprobarlo, se evalúa la **recuperación asociativa con múltiples consultas** (Arora et al., 2024):
@@ -467,10 +467,10 @@ Los tres algoritmos coinciden con un error relativo de $\sim 10^{-6}$. El cálcu
 [Diseño experimental y resultados]{.kicker}
 
 <!--en:7809603f-->
-Se fija el ancho de un `SeqLM` de 2 bloques en $d = 32$ (unos $37{,}000$ parámetros) y se reparte entre $h \in \{8, 4, 2\}$ cabezas de dimensión $d_h = 32/h \in \{4, 8, 16\}$. Cada cabeza almacena una matriz de $d_h \times d_h$, de modo que el número total de elementos del estado por capa es $h \cdot d_h^2 \in \{128, 256, 512\}$ con un **número de parámetros casi idéntico**:
+Se fija la anchura de un `SeqLM` de 2 bloques en $d = 32$ (unos $37{,}000$ parámetros) y se reparte entre $h \in \{8, 4, 2\}$ cabezas de dimensión $d_h = 32/h \in \{4, 8, 16\}$. Cada cabeza almacena una matriz de $d_h \times d_h$, de modo que el número total de elementos del estado por capa es $h \cdot d_h^2 \in \{128, 256, 512\}$ con un **número de parámetros casi idéntico**:
 
 <!--en:da2dcc75-->
-::: {.slide title="La GLA entrenada cumple la ley de capacidad del estado matricial hasta la reasignación de claves"}
+::: {.slide title="La GLA entrenada cumple la ley de capacidad hasta reasignar claves"}
 
 <!--en:691c7277-->
 [Interpretación de la exactitud de recuperación y siguiente paso]{.kicker}

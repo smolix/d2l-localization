@@ -2,10 +2,10 @@
 # Múltiples canales de entrada y múltiples canales de salida
 
 <!--en:7ff92f27-->
-Hasta ahora, en cada convolución pasábamos de una sola cuadrícula 2D a otra. Con imágenes reales y representaciones ocultas, hay múltiples *canales* tanto en la entrada como en la salida. Una fotografía RGB es un tensor de $3 \times h \times w$. Para detectar la frontera entre una región roja y otra verde de igual luminancia, hay que comparar los canales. Por su parte, una capa oculta extrae en paralelo decenas o cientos de mapas de características (feature maps) distintos.
+Hasta ahora, en cada convolución pasábamos de una sola cuadrícula 2D a otra. Con imágenes reales y representaciones ocultas, hay múltiples *canales* tanto en la entrada como en la salida. Una fotografía RGB es un tensor de $3 \times h \times w$. Para detectar la frontera entre una región roja y otra verde de igual luminancia, hay que comparar los canales. Por su parte, una capa oculta extrae en paralelo decenas o cientos de mapas de características distintos.
 
 <!--en:117785bc-->
-Como dedujimos en la :numref:`sec_why-conv`, una capa con $c_\textrm{i}$ canales de entrada y $c_\textrm{o}$ canales de salida tiene un núcleo (kernel) de $c_\textrm{i} \times k_\textrm{h} \times k_\textrm{w}$ por cada canal de salida. Para obtener cada mapa de salida, calcula una correlación cruzada por canal de entrada y suma los resultados. En esta sección implementamos convoluciones multicanal y calculamos el número de parámetros, el número de operaciones de punto flotante (FLOP) y la memoria de activaciones. El producto $c_\textrm{i} c_\textrm{o}$ determina cómo crecen el número de pesos y el costo aritmético al añadir canales. También presentamos las convoluciones de $1 \times 1$ que forman cuellos de botella (bottlenecks).
+Como dedujimos en la :numref:`sec_why-conv`, una capa con $c_\textrm{i}$ canales de entrada y $c_\textrm{o}$ canales de salida tiene un núcleo de $c_\textrm{i} \times k_\textrm{h} \times k_\textrm{w}$ por cada canal de salida. Para obtener cada mapa de salida, calcula una correlación cruzada por canal de entrada y suma los resultados. En esta sección implementamos convoluciones multicanal y calculamos el número de parámetros, el número de operaciones de punto flotante (FLOP) y la memoria de activaciones. El producto $c_\textrm{i} c_\textrm{o}$ determina cómo crecen el número de pesos y el costo aritmético al añadir canales. También presentamos las convoluciones de $1 \times 1$ que forman cuellos de botella (bottlenecks).
 
 <!--en:c36b8301-->
 ## Múltiples canales de entrada
@@ -35,7 +35,7 @@ Comprobemos la implementación con los tensores de la :numref:`fig_conv_multi_in
 Por muchos canales de entrada que reciba, un núcleo produce un solo *mapa de características* bidimensional (:numref:`subsec_why-conv-channels`). Para extraer $c_\textrm{o}$ mapas de características distintos en paralelo, una capa convolucional necesita $c_\textrm{o}$ núcleos de este tipo, cada uno de forma $c_\textrm{i}\times k_\textrm{h}\times k_\textrm{w}$. Al apilarlos a lo largo de un eje nuevo, obtenemos un tensor de núcleos de cuarto orden con forma $c_\textrm{o}\times c_\textrm{i}\times k_\textrm{h}\times k_\textrm{w}$. El canal de salida $o$ se calcula mediante
 
 <!--en:2c0b4ddd-->
-Cada canal de salida se conecta a *cada* canal de entrada mediante una rebanada del núcleo específica para ese par, $\mathbf{K}_{o,c}$, de $k_\textrm{h}\times k_\textrm{w}$. Estas conexiones de todos con todos explican la mayor parte del costo computacional de la capa. Si añadimos un sesgo escalar (bias) $u_o$ por canal de salida, recuperamos la capa convolucional multicanal que dedujimos en la :numref:`sec_why-conv`. En las arquitecturas habituales de redes neuronales convolucionales (convolutional neural networks, CNN), el número de canales aumenta a medida que los strides o el pooling reducen la resolución espacial. Se pierde detalle espacial, pero en cada posición se obtiene una descripción más rica de las características que se aprenden en conjunto.
+Cada canal de salida se conecta a *cada* canal de entrada mediante una rebanada del núcleo específica para ese par, $\mathbf{K}_{o,c}$, de $k_\textrm{h}\times k_\textrm{w}$. Estas conexiones de todos con todos explican la mayor parte del costo computacional de la capa. Si añadimos un sesgo escalar $u_o$ por canal de salida, recuperamos la capa convolucional multicanal que dedujimos en la :numref:`sec_why-conv`. En las arquitecturas habituales de CNN, el número de canales aumenta a medida que los strides o el pooling reducen la resolución espacial. Se pierde detalle espacial, pero en cada posición se obtiene una descripción más rica de las características que se aprenden en conjunto.
 
 <!--en:7cadb75c-->
 Gluon almacena los núcleos con los ejes de canales antes de los ejes espaciales, en el orden $(c_\textrm{o}, c_\textrm{i}, k_\textrm{h}, k_\textrm{w})$.
@@ -340,7 +340,7 @@ Resolver estos tres cálculos:
 (3) (a) Parámetros: **$1\times$** (sin cambios). (b) Operaciones de multiplicación y suma: **$4\times$** (se cuadruplica el área $h_\textrm{o} w_\textrm{o}$). (c) Memoria de activaciones: **$4\times$**.
 
 <!--en:ba43a2dd-->
-::: {.slide title="Resumen y puntos clave"}
+::: {.slide title="Resumen e ideas clave"}
 
 <!--en:ce12e85f-->
 [Síntesis de la sección]{.kicker}

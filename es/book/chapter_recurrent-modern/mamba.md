@@ -14,7 +14,7 @@ Dos modelos de secciones anteriores aportan cada uno la mitad de la respuesta:
 - `S4D` (véase la :numref:`sec_ssm`) parte de semividas que van de $1$ a $\sim 700$ pasos entre los $N$ estados de cada canal, pero su dinámica es invariante en el tiempo.
 
 <!--en:c765368b-->
-Los modelos *selectivos* de espacio de estados que :citet:`Gu.Dao.2023` introdujeron con la arquitectura Mamba combinan ambas ideas. El tamaño de paso $\Delta_t$ del SSM discretizado, el vector de escritura $\mathbf{B}_t$ y el vector de lectura $\mathbf{C}_t$ pasan a depender de la entrada actual $\mathbf{x}_t$. Cuando $\Delta_t \to 0$, el estado se mantiene fijo y se ignora un token de relleno sin información. Con un valor grande de $\Delta_t$, se escribe un token relevante y se atenúa el contenido anterior del estado. Como la dinámica varía de un paso a otro, ya no se puede usar la convolución mediante la transformada rápida de Fourier (FFT). Aun así, el barrido asociativo paralelo de la :numref:`sec_linear-recurrence` permite entrenar la capa en $O(\log_2 T)$ rondas. A continuación comparamos `S4D` y `MinGRU` en la tarea de copia selectiva (selective copying). Demostramos que un SSM selectivo de un solo estado equivale matemáticamente a una puerta de `MinGRU`. Implementamos `SelectiveSSM` y `Mamba` con un barrido adjunto personalizado que ahorra memoria en la pasada hacia atrás (`adjoint_scan`). Por último, examinamos cómo una capa Mamba entrenada incorpora información al estado y la evaluamos en el modelado del lenguaje byte a byte en WikiText-103.
+Los modelos *selectivos* de espacio de estados que :citet:`Gu.Dao.2023` introdujeron con la arquitectura Mamba combinan ambas ideas. El tamaño de paso $\Delta_t$ del SSM discretizado, el vector de escritura $\mathbf{B}_t$ y el vector de lectura $\mathbf{C}_t$ pasan a depender de la entrada actual $\mathbf{x}_t$. Cuando $\Delta_t \to 0$, el estado se mantiene fijo y se ignora un token de relleno sin información. Con un valor grande de $\Delta_t$, se escribe un token relevante y se atenúa el contenido anterior del estado. Como la dinámica varía de un paso a otro, ya no se puede usar la convolución mediante la transformada rápida de Fourier (FFT). Aun así, el barrido asociativo paralelo de la :numref:`sec_linear-recurrence` permite entrenar la capa en $O(\log_2 T)$ rondas. A continuación comparamos `S4D` y `MinGRU` en la tarea de copia selectiva (selective copying). Demostramos que un SSM selectivo de 1 estado equivale matemáticamente a una puerta de `MinGRU`. Implementamos `SelectiveSSM` y `Mamba` con un barrido adjunto personalizado que ahorra memoria en la pasada hacia atrás (`adjoint_scan`). Por último, examinamos cómo una capa Mamba entrenada incorpora información al estado y la evaluamos en el modelado del lenguaje byte a byte en WikiText-103.
 
 <!--en:f8143667-->
 ## Copia selectiva
@@ -62,7 +62,7 @@ A continuación, cada canal $c \in \{1, \ldots, H\}$ actualiza sus $N$ estados y
 ![Un paso del SSM selectivo. A partir de la entrada $\mathbf{x}_t$ de $H$ canales, tres proyecciones calculan los tamaños de paso $\boldsymbol{\Delta}_t$ (uno por canal), el vector de escritura $\mathbf{B}_t$ y el vector de lectura $\mathbf{C}_t$ (ambos de longitud $N$). La fila $c$ del estado de $H \times N$ se multiplica por el factor de decaimiento $e^{\Delta_{t,c}\boldsymbol{\lambda}}$ y recibe la contribución $\Delta_{t,c}\, x_{t,c}\, \mathbf{B}_t$. Para obtener la salida $y_{t,c}$, se lee esa fila con $\mathbf{C}_t$ y se suma el término de conexión directa $D_c\, x_{t,c}$.](../img/mdl-modernrnn-selective-ssm.svg)
 
 <!--en:5947f02d-->
-La :numref:`fig_selective_ssm` muestra dónde actúan las tres proyecciones. El vector $\boldsymbol{\Delta}_t$ determina la escala de cada fila del estado, una por canal. Los vectores $\mathbf{B}_t$ y $\mathbf{C}_t$ actúan a lo largo de las columnas y son comunes a todos los canales. Siguiendo a :citet:`Gu.Dao.2023`, en la :eqref:`eq_selective_ssm` conservamos el factor de decaimiento exacto de la retención de orden cero, $e^{\Delta_{t,c}\boldsymbol{\lambda}}$. Aproximamos el peso de entrada de esa discretización, $(e^{\Delta\lambda} - 1)/\lambda$, mediante el peso de Euler de primer orden $\Delta_{t,c}$. La aproximación es precisa cuando $\Delta|\lambda| \ll 1$. Con valores grandes de $\Delta_{t,c}$, permite que el peso de escritura supere $1/|\lambda|$ (véase el ejercicio :exref:`ex_mamba-approximate-write`). La tabla resume las formas de todas las magnitudes de la :eqref:`eq_selective_ssm`:
+La :numref:`fig_selective_ssm` muestra dónde actúan las tres proyecciones. El vector $\boldsymbol{\Delta}_t$ determina la escala de cada fila del estado, una por canal. Los vectores $\mathbf{B}_t$ y $\mathbf{C}_t$ actúan a lo largo de las columnas y son comunes a todos los canales. Como en :citet:`Gu.Dao.2023`, en la :eqref:`eq_selective_ssm` conservamos el factor de decaimiento exacto de la retención de orden cero, $e^{\Delta_{t,c}\boldsymbol{\lambda}}$. Aproximamos el peso de entrada de esa discretización, $(e^{\Delta\lambda} - 1)/\lambda$, mediante el peso de Euler de primer orden $\Delta_{t,c}$. La aproximación es precisa cuando $\Delta|\lambda| \ll 1$. Con valores grandes de $\Delta_{t,c}$, permite que el peso de escritura supere $1/|\lambda|$ (véase el ejercicio :exref:`ex_mamba-approximate-write`). La tabla resume las formas de todas las magnitudes de la :eqref:`eq_selective_ssm`:
 
 <!--en:46679d73-->
 | Magnitud | Forma | Se calcula a partir de |
@@ -391,7 +391,7 @@ Cada tensor de `SelectiveSSM` cumple una función específica en los $H = 2d$ ca
 - **Reducción de la memoria (10×, `adjoint_scan`):** Solo se guardan $2$ tensores $(\mathbf{a}, \mathbf{h})$ frente a los $\sim 20$ tensores intermedios del barrido por duplicación.
 
 <!--en:2e4a6ea6-->
-::: {.slide title="Verificación del barrido adjunto con VJP personalizado mediante diferenciación automática"}
+::: {.slide title="Verificación del barrido adjunto con VJP frente a autograd"}
 
 <!--en:5a9f82c4-->
 [Verificación de los gradientes]{.kicker}
@@ -475,7 +475,7 @@ Responder las tres preguntas siguientes:
 1. En un SSM selectivo de 1 estado ($N = 1, \lambda = -1$), ¿qué preactivación $s_t$ del tamaño de paso da un factor de retención discreto $z_t = e^{-\textrm{softplus}(s_t)} = 0.999$ (semivida de $\approx 693$ pasos)?
 
 <!--en:5c336082-->
-2. Para una capa `Mamba` con un ancho del modelo de $d = 256$ ($H = 2d = 512$, $N = 16$, convolución causal de anchura 4), ¿cuántos valores se conservan en total por secuencia durante la generación autorregresiva? ¿A cuántos tokens de una caché KV de atención ($2d$ valores por token) equivale esa cantidad?
+2. Para una capa `Mamba` con una anchura del modelo de $d = 256$ ($H = 2d = 512$, $N = 16$, convolución causal de anchura 4), ¿cuántos valores se conservan en total por secuencia durante la generación autorregresiva? ¿A cuántos tokens de una caché KV de atención ($2d$ valores por token) equivale esa cantidad?
 
 <!--en:10174a7c-->
 3. ¿Por qué `adjoint_scan` reduce la memoria de activaciones del barrido de $O(B T H N \log_2 T)$ a $O(B T H N)$?

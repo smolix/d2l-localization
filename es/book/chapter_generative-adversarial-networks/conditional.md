@@ -29,7 +29,7 @@ Ilustramos estos conceptos entrenando y evaluando un generador condicionado por 
 Consideremos pares dato-condición $(x, c) \sim p(x, c)$ extraídos de la distribución conjunta de los datos, donde $c$ puede ser una etiqueta de clase discreta, un embedding de texto o una imagen. Para igualar la distribución marginal de la condición $p(c)$, muestreamos $c \sim p(c)$ a partir de los datos reales y generamos $x' = G(z, c) \sim q(\cdot \mid c)$, lo que induce la distribución conjunta generada $q(x, c) = p(c)\,q(x \mid c)$. El objetivo condicional de pérdida logarítmica aplica la formulación clásica de pérdida logarítmica binaria (:numref:`sec_basic_gan`) a los pares $(x, c)$:
 
 <!--en:20a56e03-->
-Como la optimización puntual sobre $D(x, c)$ es idéntica a la derivación incondicional en el espacio producto $\mathcal{X} \times \mathcal{C}$, el crítico condicional óptimo es el logaritmo de la razón de las densidades conjuntas, en el cual la distribución marginal compartida $p(c)$ se cancela:
+Como la optimización puntual sobre $D(x, c)$ es idéntica a la deducción incondicional en el espacio producto $\mathcal{X} \times \mathcal{C}$, el crítico condicional óptimo es el logaritmo de la razón de las densidades conjuntas, en el cual la distribución marginal compartida $p(c)$ se cancela:
 
 <!--en:f356be1b-->
 Así, para cada condición $c$, el crítico óptimo calcula el logaritmo de la razón de densidades entre las distribuciones condicionales $p(\cdot \mid c)$ y $q(\cdot \mid c)$. Al sustituir $D^\star(x, c)$ en la :eqref:`eq_gan_cond_V`, obtenemos la divergencia condicional de Jensen-Shannon esperada:
@@ -74,7 +74,7 @@ A continuación implementamos `Modulate` con tablas de embeddings de escala y de
 Antes de ejecutar la capa, podemos predecir dos cosas. En la inicialización, la salida debe ser igual a la entrada, sea cual sea la clase. Además, un paso de gradiente en un lote que solicite únicamente la clase 3 (gato, en el orden de CIFAR-10 que usamos más adelante) debe modificar la fila 3 de cada tabla y ninguna otra, porque una consulta en la tabla de embeddings solo transmite gradiente a las filas leídas. La comprobación da uno de estos pasos hacia el valor objetivo de prueba $2h + 1$.
 
 <!--en:d4edd026-->
-### Derivación del cabezal de proyección mediante la regla de Bayes
+### Deducción del cabezal de proyección mediante la regla de Bayes
 
 <!--en:d143b536-->
 Al aplicar la regla de Bayes $p(x \mid c) = p(c \mid x)p(x)/p(c)$ al numerador y al denominador de la :eqref:`eq_gan_cond_dstar` (con la distribución a priori compartida $p(c)$), el crítico condicional óptimo se descompone en dos términos:
@@ -330,7 +330,7 @@ Los generadores incondicionales extraen muestras aleatorias de la distribución 
 `Modulate` almacena tablas de embeddings de escala $a(c)$ y desplazamiento $b(c)$ por clase inicializadas como la transformación identidad $a(c) = \mathbf{1}, b(c) = \mathbf{0}$. Como una consulta de embeddings solo retropropaga gradientes a las filas leídas en el minilote, un paso sobre la clase $3$ actualiza únicamente la fila $3$:
 
 <!--en:d2f8e103-->
-::: {.slide title="Derivación del cabezal de proyección mediante la regla de Bayes"}
+::: {.slide title="Deducción del cabezal de proyección mediante la regla de Bayes"}
 
 <!--en:ce3837d9-->
 [Descomposición de Miyato y Koyama]{.kicker}
@@ -375,7 +375,7 @@ Comprobación de formas: el generador lleva vectores latentes de dimensión 100 
 [Protocolo de entrenamiento e invariancia ante desplazamientos]{.kicker}
 
 <!--en:bc23c4d9-->
-Se entrenan `CondGenerator` y `ProjectionCritic` con $50{,}000$ imágenes de CIFAR-10 ($32 \times 32$) durante $15{,}000$ pasos mediante `train_r3gan` (tamaño del lote $128$, $\gamma = 0.5$), emparejando cada imagen real con una imagen generada de la **misma clase $c$**:
+Se entrenan `CondGenerator` y `ProjectionCritic` con $50{,}000$ imágenes de CIFAR-10 ($32 \times 32$) durante $15{,}000$ pasos mediante `train_r3gan` (tamaño del lote $128$, $\gamma = 0.5$) y se empareja cada imagen real con una imagen generada de la **misma clase $c$**:
 
 <!--en:2d66ed17-->
 - **Pérdida por pares de la misma clase:** $-\mathbb{E}_{c}[\log \sigma(D(x, c) - D(x', c))]$ se estabiliza cerca de $0.52$ (por debajo de $\log 2 \approx 0.69$), mientras que la exactitud de ordenación de la misma clase fuera de muestra se sitúa en torno a $0.80$.
@@ -423,7 +423,7 @@ Se entrena el clasificador de CIFAR-10 de 3 bloques `FeatureCNN` (con volteos ho
 - Tanto en imágenes reales como generadas, *cat* ($0.51\text{--}0.58$) resulta la clase más difícil y *automobile/ship/truck* ($\ge 0.79$) las más fáciles.
 
 <!--en:c71b18e0-->
-::: {.slide title="Distancias marginales de características frente a la cota inferior real"}
+::: {.slide title="Distancias marginales de características frente al suelo real"}
 
 <!--en:c9b0e3eb-->
 [Eje 2: ajuste de la distribución marginal]{.kicker}
@@ -468,7 +468,7 @@ Para demostrar que una alta alineación del clasificador y una alta precisión p
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:3d0bf752-->
-Comprobar la comprensión de las arquitecturas y la evaluación de las GAN condicionales:
+Preguntas de repaso sobre las arquitecturas y la evaluación de las GAN condicionales:
 
 <!--en:31ef847f-->
 1. **Comparación de puntuaciones del crítico entre clases:** Tras entrenar una RpGAN con emparejamiento dentro de la misma clase en CIFAR-10, un crítico de proyección obtiene una puntuación media de $+4.2$ en gatos reales y de $-1.5$ en camiones reales. ¿Significa esto que el crítico considera los gatos más realistas que los camiones?
@@ -483,7 +483,7 @@ Comprobar la comprensión de las arquitecturas y la evaluación de las GAN condi
 1. **No.** Como el emparejamiento dentro de la misma clase solo evalúa diferencias $D(x, c) - D(x', c)$ dentro de la misma clase $c$, sumar un desplazamiento arbitrario por clase $\zeta_c$ deja la función objetivo inalterada. Las puntuaciones entre clases distintas no comparten escala.
 
 <!--en:60d05002-->
-2. Truncar $z$ atrae las muestras generadas hacia el centroide de alta densidad de cada clase, imitando la **referencia de prototipos más cercanos al centroide**: **la alineación de clase y la precisión aumentan**, mientras que **la exhaustividad por clase cae** y **la FD empeora (aumenta)**.
+2. Truncar $z$ atrae las muestras generadas hacia el centroide de alta densidad de cada clase e imita la **referencia de prototipos más cercanos al centroide**: **la alineación de clase y la precisión aumentan**, mientras que **la exhaustividad por clase cae** y **la FD empeora (aumenta)**.
 
 <!--en:11d1870d-->
 ::: {.slide title="Repaso de conceptos: críticos condicionales y métricas (cont.)"}
@@ -507,7 +507,7 @@ Comprobar la comprensión de las arquitecturas y la evaluación de las GAN condi
 [Ideas clave]{.kicker}
 
 <!--en:5f6d474b-->
-| Componente / Métrica | Forma matemática | Invariante clave o punto ciego | Función práctica en GAN condicionales |
+| Componente / métrica | Forma matemática | Invariante clave o punto ciego | Función práctica en GAN condicionales |
 
 <!--en:ee7b7bc0-->
 | **Juego condicional de pérdida logarítmica** | $\max_D V = \mathbb{E}_c[2\,\mathrm{JS}(p(\cdot \mid c), q(\cdot \mid c))] - 2\log 2$ | Crítico óptimo $D^\star(x, c) = \log \frac{p(x \mid c)}{q(x \mid c)}$ | Ajusta cada rebanada condicional $q(\cdot \mid c) = p(\cdot \mid c)$ |

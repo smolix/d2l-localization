@@ -8,7 +8,7 @@ En la :numref:`sec_generalization_basics`, un polinomio de grado 19 con $20$ par
 Entender por qué generalizan las redes muy sobreparametrizadas es uno de los principales problemas abiertos del aprendizaje automático actual. En esta sección combinamos experimentos controlados con resultados exactos para modelos que podemos analizar matemáticamente. Así identificamos cuatro aspectos fundamentales del problema:
 
 <!--en:252d352b-->
-1. **Memorización de etiquetas aleatorias:** Los MLP estándar alcanzan con facilidad una exactitud de entrenamiento del $100\%$ con etiquetas completamente aleatorias :cite:`zhang2021understanding`. Esto demuestra que las cotas clásicas de capacidad independientes de la distribución, como las basadas en la dimensión VC, no explican por qué estos modelos generalizan cuando se entrenan con las etiquetas verdaderas.
+1. **Memorización de etiquetas aleatorias:** Los MLP estándar alcanzan con facilidad una exactitud de entrenamiento del $100\%$ con etiquetas completamente aleatorias :cite:`zhang2021understanding`. Esto demuestra que las cotas clásicas de capacidad independientes de la distribución, como la dimensión VC, no explican su generalización con etiquetas reales.
 
 <!--en:2960a683-->
 2. **Doble descenso:** Al aumentar la anchura de la capa oculta hasta superar el umbral de interpolación $h = n$, observamos un pico en el error de prueba justo en $h = n$, donde la matriz de características es casi singular. Después se produce un *segundo descenso* porque los parámetros adicionales permiten elegir interpoladores de menor norma :cite:`Belkin.Hsu.Ma.ea.2019`.
@@ -53,7 +53,7 @@ Veamos qué muestran las dos ejecuciones de entrenamiento:
 Con etiquetas aleatorias, el MLP alcanza un error de entrenamiento nulo ($\epsilon_{\mathcal{S}}(f) = 0$), aunque el verdadero error poblacional es $\epsilon(f) = 0.90$. Consideremos *cualquier* cota independiente de la distribución de la forma $\epsilon(f) \leq \epsilon_{\mathcal{S}}(f) + B(\mathcal{F}, n, \delta)$. Si, para un tamaño de muestra y un nivel de confianza fijos, el término adicional solo depende de la clase de hipótesis $\mathcal{F}$, debe cumplirse $B(\mathcal{F}, n, \delta) \geq 0.90$. Por eso, la cota tampoco ofrece una garantía útil con las etiquetas verdaderas (ejercicio :exref:`ex_generalization-deep-complexity`).
 
 <!--en:f8ea95b9-->
-Según el *teorema de que no hay almuerzo gratis* (no free lunch theorem) :cite:`Wolpert.1996`, ningún algoritmo de aprendizaje puede generalizar en todas las distribuciones. La generalización depende de que su *sesgo inductivo* (inductive bias) concuerde con la estructura de los datos reales. Este sesgo determina qué función interpolante prefiere el algoritmo entre las infinitas posibles. Por ejemplo, el clasificador del vecino más cercano interpola el $100\%$ de los datos de entrenamiento y, aun así, generaliza bien siempre que las entradas cercanas compartan etiqueta :cite:`Cover.Hart.1967`.
+Según el *teorema de que no hay almuerzo gratis* (no free lunch theorem) :cite:`Wolpert.1996`, ningún algoritmo de aprendizaje puede generalizar en todas las distribuciones. La generalización depende de que su *sesgo inductivo* (inductive bias) —qué función interpolante prefiere entre las infinitas posibles— concuerde con la estructura de los datos reales, del mismo modo que un clasificador de 1 vecino más cercano interpola el $100\%$ de los datos de entrenamiento y, aun así, generaliza bien siempre que las entradas cercanas compartan etiqueta :cite:`Cover.Hart.1967`.
 
 <!--en:60598fcf-->
 ## Doble descenso
@@ -128,7 +128,7 @@ En la época 20, el MLP ya clasifica correctamente más del $80\%$ de las imáge
 Una excepción conocida a la parada temprana es el *grokking* :cite:`Power.Burda.Edwards.ea.2022` (véanse la :numref:`fig_grokking` y el ejercicio :exref:`ex_generalization-deep-grokking`). En tareas algorítmicas pequeñas, como la suma modular, las redes entrenadas con decaimiento de pesos memorizan rápidamente la tabla de entrenamiento. La exactitud de validación se mantiene cerca del nivel del azar durante un tiempo $100\times$ mayor y luego sube de golpe al $100\%$.
 
 <!--en:e316326b-->
-![Grokking (:citet:`Power.Burda.Edwards.ea.2022`). En aritmética modular, la exactitud de entrenamiento alcanza su máximo en $\sim 10^3$ pasos. Solo después de $\sim 10^5$ pasos se observa el salto en la exactitud de validación que indica que la red generaliza.](../img/mdl-mlp-grokking.svg)
+![Grokking (:citet:`Power.Burda.Edwards.ea.2022`): en aritmética modular, la exactitud de entrenamiento se satura en $\sim 10^3$ pasos, mientras que la exactitud de validación da el salto hacia la generalización solo después de $\sim 10^5$ pasos.](../img/mdl-mlp-grokking.svg)
 
 <!--en:30ac03ff-->
 ## Resumen
@@ -186,7 +186,7 @@ Las redes neuronales sobreparametrizadas pueden memorizar etiquetas completament
    :exlabel:`ex_generalization-deep-implicit-bias`
 
 <!--en:17eab2c6-->
-1. [extended] **Grokking.** ●● Reproduzca el experimento de :citet:`Power.Burda.Edwards.ea.2022`. Entrene una red pequeña (los autores usan un Transformer de dos capas, pero también funciona un MLP ancho con pares de vectores one-hot) para predecir $c = (a + b) \bmod 97$ a partir del par $(a, b)$. Elija al azar el 50 % de todos los pares y úselos para entrenar la red con decaimiento de pesos durante $10^5$ pasos o más. Represente la exactitud de entrenamiento y la de validación en función del logaritmo del número de pasos. Compare las curvas con la :numref:`fig_grokking`. ¿Cómo varía el tiempo que tarda la red en generalizar al cambiar la fracción de pares que se usa para el entrenamiento o la intensidad del decaimiento de pesos?
+1. [extended] **Grokking.** ●● Reproduzca el experimento de :citet:`Power.Burda.Edwards.ea.2022`. Entrene una red pequeña (los autores usan un Transformer de dos capas, pero también funciona un MLP ancho con pares de vectores one-hot) para predecir $c = (a + b) \bmod 97$ a partir del par $(a, b)$. Elija al azar el 50 % de todos los pares y úselos para entrenar la red con decaimiento de pesos durante $10^5$ pasos o más. Represente la exactitud de entrenamiento y la de validación en función del logaritmo del número de pasos. Compare las curvas con la :numref:`fig_grokking`. ¿Cómo varía el retraso previo a la generalización al cambiar la fracción de entrenamiento o la intensidad del decaimiento de pesos?
    :exlabel:`ex_generalization-deep-grokking`
 
 <!--en:d3ba6d68-->
@@ -223,7 +223,7 @@ Como en el experimento de Zhang et al. (2017), se entrena el MLP de 256 unidades
 - **Etiquetas verdaderas (`fraction = 0`):** La exactitud de entrenamiento alcanza el $100\%$ entre las épocas 60 y 90, mientras que la de prueba se estabiliza por encima del $80\%$.
 
 <!--en:d944e4ea-->
-- **Etiquetas aleatorias (`fraction = 1`):** Con la misma red y la misma tasa de aprendizaje del SGD, también se alcanza **el $100\%$ de exactitud de entrenamiento** (en $\sim 120$-$150$ épocas). La exactitud de prueba se mantiene en el $10\%$, el nivel del azar.
+- **Etiquetas aleatorias (`fraction = 1`):** Con idéntica red y tasa de aprendizaje del SGD, también se alcanza **el $100\%$ de exactitud de entrenamiento** (en $\sim 120$-$150$ épocas), mientras que la exactitud de prueba queda en el $10\%$ propio del azar.
 
 <!--en:3bc6fc35-->
 ::: {.slide title="Por qué las cotas de capacidad independientes de la distribución no aportan información"}
@@ -247,13 +247,13 @@ Como en el experimento de Zhang et al. (2017), se entrena el MLP de 256 unidades
 - **Teorema de que no hay almuerzo gratis (Wolpert, 1996):** Al promediar con igual peso todos los etiquetados posibles de las entradas no vistas, todos los algoritmos de aprendizaje tienen exactamente el mismo error de prueba esperado.
 
 <!--en:3fc66d3e-->
-- **Interpolación $\neq$ sobreajuste:** El clasificador del vecino más cercano alcanza el $100\%$ de exactitud de entrenamiento. A medida que crece la muestra, el vecino más cercano se aproxima a la entrada de prueba. Si las probabilidades de las clases varían de forma continua en su entorno, el error de prueba asintótico es $\le 2\epsilon^\star$.
+- **Interpolación $\neq$ sobreajuste:** El clasificador de 1 vecino más cercano alcanza el $100\%$ de exactitud de entrenamiento y, gracias a la suavidad local de las celdas de Voronoi, tiene un error de prueba asintótico $\le 2\epsilon^\star$.
 
 <!--en:0c91e187-->
 - **Sesgo inductivo del aprendizaje profundo:** En los MLP sobreparametrizados, el SGD ajusta la señal coherente antes que el ruido. En los modelos lineales estudiados, el sesgo implícito favorece la norma mínima o el margen máximo, según la pérdida.
 
 <!--en:7d6c645e-->
-::: {.slide title="Curva clásica en U del error de prueba por el compromiso entre sesgo y varianza frente a la sobreparametrización"}
+::: {.slide title="Curva clásica en U de sesgo y varianza frente a sobreparametrización"}
 
 <!--en:3103dfad-->
 [Del régimen clásico al moderno]{.kicker}
@@ -262,7 +262,7 @@ Como en el experimento de Zhang et al. (2017), se entrena el MLP de 256 unidades
 En el régimen clásico de subparametrización ($h < n$), al aumentar la capacidad disminuye el error de entrenamiento, mientras que el error de prueba describe una curva en U:
 
 <!--en:05bb43c4-->
-- **Subajuste (lado izquierdo de la U):** Muy pocas características para captar la señal verdadera
+- **Subajuste (lado izquierdo de la U):** Muy pocas características para captar la señal verdadera.
 
 <!--en:0424cf8d-->
 - **Sobreajuste al acercarse a $h = n$ (lado derecho de la U):** Con apenas los parámetros necesarios para interpolar los $n$ puntos con ruido, el modelo se ve obligado a oscilar con gran amplitud entre los ejemplos de entrenamiento.
@@ -325,7 +325,7 @@ Para $h \gg n$, el interpolador de norma mínima que eligió `lstsq` generalizó
 - **Invariancia del espacio fila:** Cada paso de gradiente es una combinación lineal de las filas de $\mathbf{H}$. Si se parte de $\mathbf{w}_0 = \mathbf{0}$, el vector $\mathbf{w}_t = \mathbf{H}^\top\mathbf{a}_t$ permanece ortogonal a $\mathrm{null}(\mathbf{H})$ en cada iteración.
 
 <!--en:f32160e9-->
-- **Optimalidad por el teorema de Pitágoras:** Al converger ($\mathbf{H}\mathbf{w}^\star = \mathbf{y}$), se obtiene $\mathbf{w}^\star = \mathbf{H}^\top(\mathbf{H}\mathbf{H}^\top)^{-1}\mathbf{y}$. Cualquier otro interpolador $\mathbf{w}^\star + \mathbf{v}$ ($\mathbf{H}\mathbf{v} = \mathbf{0}$) tiene una norma estrictamente mayor. Su norma al cuadrado es $\|\mathbf{w}^\star\|_2^2 + \|\mathbf{v}\|_2^2$.
+- **Optimalidad por el teorema de Pitágoras:** En la convergencia ($\mathbf{H}\mathbf{w}^\star = \mathbf{y}$), se cumple $\mathbf{w}^\star = \mathbf{H}^\top(\mathbf{H}\mathbf{H}^\top)^{-1}\mathbf{y}$. Cualquier otro interpolador $\mathbf{w}^\star + \mathbf{v}$ ($\mathbf{H}\mathbf{v} = \mathbf{0}$) tiene una norma al cuadrado estrictamente mayor: $\|\mathbf{w}^\star\|_2^2 + \|\mathbf{v}\|_2^2$.
 
 <!--en:fd37da4b-->
 ::: {.slide title="Verificación numérica del sesgo implícito hacia la solución de norma mínima"}
@@ -394,7 +394,7 @@ Con la *parada temprana*, se detiene el entrenamiento cuando deja de mejorar el 
 [Repaso]{.kicker}
 
 <!--en:aad3af10-->
-Comprobar la comprensión de los fenómenos de generalización en los modelos modernos
+Comprobar la comprensión de los fenómenos de generalización en los modelos modernos:
 
 <!--en:7244ade2-->
 1. **Cálculo con etiquetas alteradas:** Se reasigna el $20\%$ de un total de $1{,}000$ etiquetas eligiendo al azar y con igual probabilidad una de las $10$ clases. Si en la época 200 la red ha memorizado el $100\%$ del conjunto de entrenamiento alterado, ¿qué exactitud cabe esperar al evaluarla con las etiquetas de entrenamiento *verdaderas*, sin alterar?
@@ -418,7 +418,7 @@ Comprobar la comprensión de los fenómenos de generalización en los modelos mo
 3. **Atenuación del efecto de $s_{\min}$:** La regresión ridge sustituye el inverso de cada valor singular, $1/s_i$, por $s_i / (s_i^2 + n\lambda)$. Así se limita la amplificación del ruido en las direcciones con valores singulares muy pequeños ($s_{\min} \approx 0$) en el umbral $h = n$.
 
 <!--en:30c7ea67-->
-::: {.slide title="Resumen de la generalización en el aprendizaje profundo"}
+::: {.slide title="Resumen: generalización en el aprendizaje profundo"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}
@@ -430,4 +430,4 @@ Comprobar la comprensión de los fenómenos de generalización en los modelos mo
 - **Sesgo implícito espacial:** Al partir de $\mathbf{w}_0 = \mathbf{0}$, el descenso de gradiente con pérdida cuadrática encuentra el interpolador de norma $\ell_2$ mínima. Con pérdida logística, el vector de pesos gira hacia la dirección normal al separador de margen máximo de la SVM.
 
 <!--en:bfa7a552-->
-- **Sesgo implícito temporal:** El SGD ajusta las etiquetas correctas y coherentes en $\sim 20$ épocas antes de memorizar el ruido. En mínimos cuadrados lineales, la parada temprana tiene un efecto similar al de la regresión ridge con $\lambda \approx 1/(\eta t)$.
+- **Sesgo implícito temporal:** El SGD ajusta las etiquetas correctas y coherentes en $\sim 20$ épocas antes de memorizar el ruido, de modo que la parada temprana actúa como una regularización ridge con $\lambda \approx 1/(\eta t)$.

@@ -204,16 +204,16 @@ Colab y Kaggle prestan entornos de ejecución temporales y gratuitos para cuader
 
 <!--en:74ddeed9-->
 1. [code] **Intervalo entre checkpoints.** ●● Modele las interrupciones de una sesión alojada en la nube, como las desconexiones por inactividad y la recuperación de máquinas por el proveedor, como un proceso de Poisson con tiempo medio $M$ entre interrupciones. El entrenamiento escribe un checkpoint cada $\tau$ segundos de cómputo, y escribirlo tarda $\delta$ segundos. Tras una interrupción, reconectar y restaurar el checkpoint más reciente tarda $R$ segundos, y se pierde el cómputo realizado desde ese checkpoint. También pueden producirse interrupciones durante una restauración.
-    1. Suponga que $\delta \ll \tau \ll M$. Demuestre que, a primer orden, la fracción esperada del tiempo de reloj dedicado a checkpoints y cómputo perdido es mínima en
+    1. Suponga que $\delta \ll \tau \ll M$. Demuestre que, a primer orden, la fracción esperada del tiempo transcurrido dedicado a checkpoints y cómputo perdido es mínima en
 
        $$\tau^* = \sqrt{2 \delta M},$$
 
        el intervalo de :citet:`Young.1974`.
-    1. Demuestre que el tiempo de reloj esperado para completar un segmento, formado por $\tau$ segundos de cómputo seguidos de su checkpoint, es
+    1. Demuestre que el tiempo transcurrido esperado para completar un segmento, formado por $\tau$ segundos de cómputo seguidos de su checkpoint, es
 
        $$\mathbb{E}[T] = M e^{R/M} \left(e^{(\tau + \delta)/M} - 1\right).$$
 
-       Minimice $\mathbb{E}[T]/\tau$ numéricamente para $\delta/M \in \{0.01, 0.05, 0.1, 0.25, 0.5\}$. ¿En cuánto se desvía $\tau^*$ del óptimo exacto? ¿En cuánto supera al mínimo el tiempo de reloj esperado en $\tau^*$? Explique por qué ambas discrepancias difieren tanto en magnitud.
+       Minimice $\mathbb{E}[T]/\tau$ numéricamente para $\delta/M \in \{0.01, 0.05, 0.1, 0.25, 0.5\}$. ¿En cuánto se desvía $\tau^*$ del óptimo exacto? ¿En cuánto supera al mínimo el tiempo transcurrido esperado en $\tau^*$? Explique por qué ambas discrepancias difieren tanto en magnitud.
     1. Escriba una simulación de Monte Carlo del proceso y compruebe la fórmula de $\mathbb{E}[T]$ para una combinación de $\delta/M$ y $R/M$.
     1. Una sesión de Kaggle termina al alcanzar un límite fijo de 12 horas y no en un instante aleatorio. ¿Cómo debería cambiar la programación de checkpoints cuando el momento de la interrupción se conoce de antemano? ¿Qué parte del análisis sigue aplicándose cuando también se producen desconexiones aleatorias por inactividad?
    :exlabel:`ex_hosted-notebooks-checkpoint-interval`
@@ -225,7 +225,7 @@ Colab y Kaggle prestan entornos de ejecución temporales y gratuitos para cuader
 Colab y Kaggle: entornos de ejecución alojados efímeros, cuotas y configuración portátil<br>**VM efímeras · pipeline de lanzamiento en GitHub · unidades de cómputo de Colab · E/S versionada de Kaggle · configuración idempotente · ley de checkpoints de Young**
 
 <!--en:272dbfa2-->
-::: {.slide title="Máquinas prestadas y el problema del entorno de ejecución efímero"}
+::: {.slide title="Máquinas prestadas y entornos de ejecución efímeros"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -258,7 +258,7 @@ Un flujo de trabajo portátil en la nube separa el estado efímero de ejecución
 - **3. Guardar explícitamente:** Los checkpoints, las métricas y los cuadernos editados deben sincronizarse con almacenamiento persistente *antes* de que el proveedor recupere la VM por inactividad o interrupción.
 
 <!--en:3b51e3e8-->
-::: {.slide title="Cómo funciona el pipeline de lanzamiento «Run Notebook» de D2L"}
+::: {.slide title="Pipeline de lanzamiento «Run Notebook» de D2L"}
 
 <!--en:b90f7152-->
 [Infraestructura del libro]{.kicker}
@@ -344,7 +344,7 @@ Dado que el menú de un cuaderno muestra el acelerador *solicitado* y no el que 
 - **Ejecuciones por lotes inmutables (`Save & Run All`):** Vuelve a ejecutar el cuaderno completo de principio a fin en un contenedor nuevo en segundo plano y guarda una instantánea del código, los registros y las salidas de `/kaggle/working/`.
 
 <!--en:226fb1cd-->
-::: {.slide title="Cuotas de Kaggle y aritmética de preentrenamiento en el nivel gratuito"}
+::: {.slide title="Cuotas de Kaggle y preentrenamiento en el nivel gratuito"}
 
 <!--en:8a03f687-->
 [Cálculo de cuotas]{.kicker}
@@ -415,7 +415,7 @@ Cuando un cuaderno que funcionaba la semana pasada falla de repente en un entorn
 - **Ley de checkpoints de Young ($\tau^* = \sqrt{2\delta M}$):** Si guardar tarda $\delta = 30\text{ s}$ y las desconexiones ocurren cada $M = 3\text{ h}$, guardar un checkpoint cada $\tau^* \approx 13.4\text{ min}$.
 
 <!--en:3b6b8e04-->
-::: {.slide title="Repaso de conceptos: entornos de ejecución efímeros y portabilidad"}
+::: {.slide title="Repaso de conceptos: entornos efímeros y portabilidad"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
@@ -445,7 +445,7 @@ Poner a prueba la intuición en tres escenarios prácticos con cuadernos alojado
 3. Python almacena en caché los módulos importados en `sys.modules`; modificar archivos en `site-packages` en disco no recarga los objetos ya residentes en la RAM del kernel. Es necesario reiniciar el kernel tras cambiar paquetes.
 
 <!--en:673b7436-->
-::: {.slide title="Resumen: ingeniería de cuadernos portátiles alojados en la nube"}
+::: {.slide title="Resumen: ingeniería de cuadernos alojados portátiles"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

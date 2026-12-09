@@ -210,7 +210,7 @@ La identidad de la ELBO convierte el difícil problema de optimización en un **
 La primera desigualdad es la cota ELBO de la :eqref:`eq_mdl-elbo` evaluada en los nuevos parámetros; la segunda se cumple porque el paso M maximiza la cota respecto a $\boldsymbol{\theta}$, y la igualdad final corresponde al ajuste exacto que garantiza el paso E. $\blacksquare$
 
 <!--en:96bcb481-->
-En el modelo de mezclas gaussianas, ambos pasos admiten forma cerrada. El paso E calcula las **responsabilidades**, es decir, las probabilidades a posteriori de que el punto $i$ haya sido generado por el componente $k$, tal como hicimos a mano para $x = 0.5$:
+En el modelo de mezclas gaussianas, ambos pasos admiten forma cerrada. El paso E calcula las **responsabilidades**, es decir, las probabilidades a posteriori de que el punto $i$ provenga del componente $k$, tal como hicimos a mano para $x = 0.5$:
 
 <!--en:b89ce092-->
 A continuación, el paso M reajusta cada componente mediante recuentos y promedios ponderados por las responsabilidades. Si escribimos $n_k = \sum_i r_{ik}$ para el número efectivo de puntos asignados al componente $k$, obtenemos
@@ -504,7 +504,7 @@ Al aplicar el paso E y el paso M a un modelo de mezclas gaussianas de $K$ compon
 - **K-means como límite de varianza cero:** Cuando $\pi_k = 1/K$ y todos los componentes comparten una varianza fija $\sigma^2 \to 0$, las responsabilidades softmax $r_{ik} \propto \exp\bigl(-(x_i-\mu_k)^2/(2\sigma^2)\bigr)$ se endurecen en indicadores $0/1$ del centroide más cercano.
 
 <!--en:c412c457-->
-::: {.slide title="Implementación de EM para una mezcla de gaussianas 1D en NumPy"}
+::: {.slide title="EM para una mezcla de gaussianas 1D en NumPy"}
 
 <!--en:a4fbb6b9-->
 [Implementación en código]{.kicker}
@@ -513,7 +513,7 @@ Al aplicar el paso E y el paso M a un modelo de mezclas gaussianas de $K$ compon
 En NumPy vectorizado, todo el bucle de EM para $n = 500$ observaciones de $0.6\,\mathcal{N}(-2.0, 0.8^2) + 0.4\,\mathcal{N}(1.5, 0.6^2)$ ocupa una docena de líneas:
 
 <!--en:8ec3411d-->
-::: {.slide title="Implementación de EM para una mezcla de gaussianas 1D en NumPy (cont.)"}
+::: {.slide title="EM para una mezcla de gaussianas 1D en NumPy (cont.)"}
 
 <!--en:a4fbb6b9-2-->
 [Implementación en código]{.kicker}
@@ -537,7 +537,7 @@ Partiendo de dos componentes de varianza unitaria con fuerte solapamiento centra
 - **La información faltante gobierna la velocidad:** Cerca de un punto fijo, la tasa de convergencia lineal de EM es igual a $1 - I_{\mathrm{obs}}/I_{\mathrm{com}}$, la fracción de información de Fisher oculta por las etiquetas faltantes. Los clústeres bien separados ($I_{\mathrm{obs}} \approx I_{\mathrm{com}}$) convergen en unos pocos pasos.
 
 <!--en:6eea4939-->
-::: {.slide title="Problema 1: intercambio de etiquetas y trampas de simetría"}
+::: {.slide title="Escollo 1: intercambio de etiquetas y simetría"}
 
 <!--en:be1900bb-->
 [Falta de identificabilidad y puntos de silla]{.kicker}
@@ -552,7 +552,7 @@ Permutar los $K$ índices de los componentes produce $K!$ máximos globales idé
 - **Punto estacionario, no máximo:** EM queda atrapado en un punto de silla de una sola gaussiana, más de $100$ nats por debajo del ajuste de dos clústeres: exactamente la misma trampa de simetría que ocurre si las unidades ocultas de una capa de red neuronal se inicializan con pesos idénticos.
 
 <!--en:7f65d636-->
-::: {.slide title="Problema 2: verosimilitud no acotada y picos de varianza"}
+::: {.slide title="Escollo 2: verosimilitud no acotada y picos de varianza"}
 
 <!--en:31bbd596-->
 [Máximos globales degenerados]{.kicker}
@@ -633,7 +633,7 @@ La descomposición $\log \text{Evidence} = \mathrm{ELBO}(q) + D_{\mathrm{KL}}(q 
 [Ideas clave]{.kicker}
 
 <!--en:f932efc8-->
-| Concepto | Forma matemática | Papel en el aprendizaje estadístico y profundo |
+| Concepto | Forma matemática | Papel en estadística y aprendizaje profundo |
 
 <!--en:be05e650-->
 | **Log-verosimilitud marginal** | $\log p(x \mid \boldsymbol{\theta}) = \log \sum_z p(z \mid \boldsymbol{\theta})\,p(x \mid z, \boldsymbol{\theta})$ | La suma dentro de $\log$ acopla todos los parámetros e impide la MLE en forma cerrada |
@@ -651,4 +651,4 @@ La descomposición $\log \text{Evidence} = \mathrm{ELBO}(q) + D_{\mathrm{KL}}(q 
 | **Conteo blando en GMM** | $r_{ik} \propto \pi_k \mathcal{N}(x_i; \mu_k, \sigma_k^2)$; $\mu_k = \frac{1}{n_k}\sum_i r_{ik}x_i$ | Suaviza los estimadores del oráculo; se reduce a K-means cuando la varianza compartida $\sigma^2 \to 0$ |
 
 <!--en:c0ba73e2-->
-| **Problemas de EM** | Trampa de simetría ($\mu_1 = \mu_2$) y picos de varianza ($\sigma_k \to 0$) | Requiere reinicios aleatorios y cotas inferiores o distribuciones a priori sobre $\sigma_k^2$ |
+| **Escollos de EM** | Trampa de simetría ($\mu_1 = \mu_2$) y picos de varianza ($\sigma_k \to 0$) | Requiere reinicios aleatorios y cotas inferiores o distribuciones a priori sobre $\sigma_k^2$ |

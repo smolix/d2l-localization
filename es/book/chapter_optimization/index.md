@@ -2,7 +2,7 @@
 # Algoritmos de optimización
 
 <!--en:267e3a3d-->
-En los capítulos anteriores entrenamos todas las redes profundas con una receta estándar, como el SGD con minilotes (minibatch SGD) con momentum de $0.9$ o AdamW con calentamiento lineal (linear warmup) y decaimiento cosenoidal (véase la :numref:`sec_training_recipes`). Cuando una ejecución de entrenamiento diverge y da `nan`, reducimos la tasa de aprendizaje (learning rate). Cuando el avance se estanca, ajustamos la programación de la tasa de aprendizaje o el tamaño del lote (batch size). En este capítulo examinamos cómo funciona el optimizador para responder a tres preguntas prácticas. ¿Qué determina la tasa de aprendizaje máxima que mantiene la estabilidad y la velocidad de convergencia por debajo de ese límite? ¿Cómo modifica cada componente de una receta de entrenamiento moderna el paso de actualización? ¿Cómo deben variar esos hiperparámetros al aumentar el tamaño de los modelos y de los lotes?
+En los capítulos anteriores entrenamos todas las redes profundas con una receta estándar, como el SGD con minilotes con momentum de $0.9$ o AdamW con calentamiento lineal y decaimiento cosenoidal (véase la :numref:`sec_training_recipes`). Cuando una ejecución de entrenamiento diverge y da `nan`, reducimos la tasa de aprendizaje. Cuando el avance se estanca, ajustamos la programación de la tasa de aprendizaje o el tamaño del lote. En este capítulo examinamos cómo funciona el optimizador para responder a tres preguntas prácticas. ¿Qué determina la tasa de aprendizaje máxima que mantiene la estabilidad y la velocidad de convergencia por debajo de ese límite? ¿Cómo modifica cada componente de una receta de entrenamiento moderna el paso de actualización? ¿Cómo deben variar esos hiperparámetros al aumentar el tamaño de los modelos y de los lotes?
 
 <!--en:a1cfb999-->
 El descenso de gradiente es anterior a la computación moderna. Augustin-Louis Cauchy lo propuso en 1847 para calcular órbitas planetarias. En 1951, Herbert Robbins y Sutton Monro analizaron la búsqueda de raíces a partir de observaciones ruidosas con tamaños de paso decrecientes. Tanto en los problemas clásicos como en los modernos, dos obstáculos fundamentales limitan a todo optimizador basado en gradientes:
@@ -29,7 +29,7 @@ La :numref:`fig_opt_two_obstacles` muestra ambos obstáculos en un mismo valle b
 * **Tamaño del minilote y aumento de escala:** El tamaño crítico del lote (critical batch size) marca el umbral a partir del cual los minilotes más grandes dejan de reducir el número de pasos de optimización (véase la :numref:`sec_batch_size`). La parametrización de actualización máxima (maximal update parametrization, $\mu\text{P}$, véase la :numref:`sec_scaling`) permite transferir directamente a redes mucho más anchas las tasas de aprendizaje ajustadas en un modelo sustituto pequeño.
 
 <!--en:30161f0b-->
-Para desarrollar cada método, combinamos un modelo analítico (un valle cuadrático bidimensional con número de condición $\kappa = 20$) con mediciones empíricas sistemáticas en dos benchmarks con redes neuronales. En la :numref:`sec_test_models` presentamos los dos modelos, el clasificador convolucional `FashionCNN` y el modelo de lenguaje Transformer `TinyLM`, que opera con bytes. Por último, en la :numref:`sec_practice` combinamos el recorte de gradientes (gradient clipping), el promedio de pesos y el escalado de hiperparámetros en un protocolo de extremo a extremo para configurar ejecuciones de entrenamiento a gran escala y diagnosticar problemas.
+Para desarrollar cada método, combinamos un modelo analítico (un valle cuadrático bidimensional con número de condición $\kappa = 20$) con mediciones empíricas sistemáticas en dos benchmarks con redes neuronales. En la :numref:`sec_test_models` presentamos los dos modelos, el clasificador convolucional `FashionCNN` y el modelo de lenguaje Transformer `TinyLM`, que opera con bytes. Por último, en la :numref:`sec_practice` combinamos el recorte de gradientes, el promedio de pesos y el escalado de hiperparámetros en un protocolo de extremo a extremo para configurar ejecuciones de entrenamiento a gran escala y diagnosticar problemas.
 
 <!--en:4583ac54-->
 En este capítulo damos por conocidos los gradientes, los valores propios de las matrices simétricas y los fundamentos del SGD con minilotes (véase la :numref:`subsec_linear-regression-minibatch-sgd`). Presentamos deducciones breves cuando ayudan directamente a elegir los hiperparámetros y dejamos las demostraciones matemáticas más largas para el :numref:`chap_mdl-optimization`. La :numref:`sec_optimization-further-reading` reúne referencias comentadas a libros de texto, artículos de investigación y guías prácticas.
@@ -62,15 +62,15 @@ Algoritmos de optimización: geometría, estocasticidad y aumento de escala<br>*
 
 <!--en:80315afc-->
 - **1. Dirección del paso y precondicionamiento (§§{sec_momentum}–§{num:sec_muon}):**
-  - Sustituir $-\nabla f(\mathbf{x})$ por la velocidad del momentum ($\mathbf{v}_t$), una dirección normalizada por coordenada mediante RMS (AdamW) o una dirección obtenida por ortogonalización espectral ($\mathbf{U}\mathbf{V}^\top$, Muon)
+  - Sustituir $-\nabla f(\mathbf{x})$ por la velocidad del momentum ($\mathbf{v}_t$), una dirección normalizada por coordenada mediante RMS (AdamW) o una dirección obtenida por ortogonalización espectral ($\mathbf{U}\mathbf{V}^\top$, Muon).
 
 <!--en:d4d47dfd-->
 - **2. Programación del tamaño de paso $\eta_t$ (§{sec_scheduler}):**
-  - Aumentar $\eta_t$ durante el calentamiento para mantener la curvatura por debajo de $2/\eta_0$, mantener alto el presupuesto de recorrido $B_T = \sum_t \eta_t$ y reducir la tasa al final ($\eta_T \to 0$)
+  - Aumentar $\eta_t$ durante el calentamiento para mantener la curvatura por debajo de $2/\eta_0$, mantener alto el presupuesto de recorrido $B_T = \sum_t \eta_t$ y reducir la tasa al final ($\eta_T \to 0$).
 
 <!--en:347a23e7-->
 - **3. Tamaño del lote, escalado con la anchura y medidas de protección (§§{sec_batch_size}–§{num:sec_practice}):**
-  - Ajustar $b$ a $b_{\text{noise}}$, transferir tasas de aprendizaje entre redes de distinta anchura mediante $\mu\text{P}$ ($\eta/m$) y proteger el entrenamiento con el recorte de gradientes por norma global y la EMA de los pesos
+  - Ajustar $b$ a $b_{\text{noise}}$, transferir tasas de aprendizaje entre redes de distinta anchura mediante $\mu\text{P}$ ($\eta/m$) y proteger el entrenamiento con el recorte de gradientes por norma global y la EMA de los pesos.
 
 <!--en:af68ee7b-->
 ::: {.slide title="De los modelos analíticos exactos a los benchmarks con redes neuronales"}
@@ -80,7 +80,7 @@ Algoritmos de optimización: geometría, estocasticidad y aumento de escala<br>*
 
 <!--en:be94bbbe-->
 - **Análisis de funciones cuadráticas y datos lineales (§§{sec_gd}–§{num:sec_sgd}):**
-  - Calcular los límites exactos de estabilidad, la dependencia del amortiguamiento crítico respecto a $\sqrt{\kappa}$ y el exceso de pérdida $\frac{\eta\operatorname{tr}\boldsymbol{\Sigma}}{4b}$ en el valle con $\kappa=20$ y en el conjunto de datos de la NASA sobre perfiles aerodinámicos ($n=1{,}500, d=6$)
+  - Calcular los límites exactos de estabilidad, la dependencia del amortiguamiento crítico respecto a $\sqrt{\kappa}$ y el exceso de pérdida $\frac{\eta\operatorname{tr}\boldsymbol{\Sigma}}{4b}$ en el valle con $\kappa=20$ y en el conjunto de datos de la NASA sobre perfiles aerodinámicos ($n=1{,}500, d=6$).
 
 <!--en:8cabdac7-->
 - **Dos redes neuronales complementarias (§§{sec_test_models}–§{num:sec_practice}):**
@@ -95,15 +95,15 @@ Algoritmos de optimización: geometría, estocasticidad y aumento de escala<br>*
 
 <!--en:6dc634f1-->
 - **Fundamentos y benchmarks (§§{sec_gd}–§{num:sec_test_models}):**
-  - Condición de estabilidad $\eta < 2/\lambda_{\max}$, borde de estabilidad $\lambda_{\max} \approx 2/\eta$, varianza de la bola de ruido $\frac{\eta\sigma^2}{2\lambda b}$, recuentos de referencia y umbrales de significación de $3\times$ la dispersión entre semillas
+  - Condición de estabilidad $\eta < 2/\lambda_{\max}$, borde de estabilidad $\lambda_{\max} \approx 2/\eta$, varianza de la bola de ruido $\frac{\eta\sigma^2}{2\lambda b}$, recuentos de referencia y umbrales de significación de $3\times$ la dispersión entre semillas.
 
 <!--en:46a6adb8-->
 - **Direcciones precondicionadas (§§{sec_momentum}–§{num:sec_muon}):**
-  - Tamaño de paso efectivo con momentum $\eta_{\text{eff}} = \frac{\eta}{1-\beta}$ ($O(\sqrt{\kappa})$), escala temporal del decaimiento de pesos con AdamW $\tau = \frac{1}{\eta\lambda}$ y actualización de Muon tras 5 pasos de ortogonalización de Newton-Schulz ($-\eta\mathbf{U}\mathbf{V}^\top$)
+  - Tamaño de paso efectivo con momentum $\eta_{\text{eff}} = \frac{\eta}{1-\beta}$ ($O(\sqrt{\kappa})$), escala temporal del decaimiento de pesos con AdamW $\tau = \frac{1}{\eta\lambda}$ y actualización de Muon tras 5 pasos de ortogonalización de Newton-Schulz ($-\eta\mathbf{U}\mathbf{V}^\top$).
 
 <!--en:4f271e46-->
 - **Programación de la tasa de aprendizaje, aumento de escala y práctica del entrenamiento (§§{sec_scheduler}–§{num:sec_practice}):**
-  - Calentamiento y presupuesto de recorrido $B_T$ con un programa WSD o cosenoidal, tamaño crítico del lote $b_{\text{noise}} = \frac{\operatorname{tr}\boldsymbol{\Sigma}}{\|\nabla f\|^2}$, tasa de aprendizaje de las capas ocultas con $\mu\text{P}$ ($\eta/m$), recorte de gradientes ($\theta=1$) y EMA de los pesos
+  - Calentamiento y presupuesto de recorrido $B_T$ con un programa WSD o cosenoidal, tamaño crítico del lote $b_{\text{noise}} = \frac{\operatorname{tr}\boldsymbol{\Sigma}}{\|\nabla f\|^2}$, tasa de aprendizaje de las capas ocultas con $\mu\text{P}$ ($\eta/m$), recorte de gradientes ($\theta=1$) y EMA de los pesos.
 
 <!--en:223f6751-->
 ::: {.slide title="Guía de lectura del capítulo §{num:chap_optimization} y del apéndice matemático"}

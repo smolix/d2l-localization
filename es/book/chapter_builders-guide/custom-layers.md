@@ -5,10 +5,10 @@
 La biblioteca integrada de un framework de aprendizaje profundo ofrece las capas que ya son de uso común, como las proyecciones lineales, las funciones de activación y el dropout. Sin embargo, la investigación avanza más rápido que los ciclos de publicación de nuevas versiones. Una capa recién propuesta puede tardar años en aparecer en las bibliotecas oficiales. Un ejemplo es *RMSNorm*, una capa de normalización que ajusta la escala de cada vector de activaciones para que su media cuadrática (root mean square, RMS) sea aproximadamente uno. La propuesta se publicó en 2019 :cite:`Zhang.Sennrich.2019` y tardó años en llegar a las bibliotecas estándar de capas. Hasta entonces, cada proyecto que necesitaba RMSNorm tenía que implementarla a mano o importar una versión de terceros. Para que una capa personalizada funcione como una capa integrada, sus parámetros deben llegar al optimizador y su estado debe poder serializarse en checkpoints y transferirse a las GPU. Además, debe poder combinarse con las capas integradas en contenedores tanto secuenciales como personalizados.
 
 <!--en:9beb757b-->
-A veces, la dificultad está en la derivada de una operación de la pasada hacia adelante (forward pass). Para que un modelo de 8000 millones de parámetros (:numref:`sec_model_construction`) quepa en una memoria limitada, es habitual cuantizar los pesos como enteros de 4 bits. Así, los pesos ocupan solo 4 GB, la cuarta parte de lo que ocuparían en punto flotante de 16 bits. Cuantizar un modelo ya entrenado no requiere gradientes. *Entrenar* con pesos cuantizados en la pasada hacia adelante sí los requiere, y ahí el redondeo supone un obstáculo. Su derivada es cero en casi todas partes, por lo que todo peso que se cuantiza durante esa pasada recibe un gradiente nulo y deja de aprender.
+A veces, el obstáculo no está en absoluto en la operación de la pasada hacia adelante, sino en su derivada. Para que un modelo de 8000 millones de parámetros (:numref:`sec_model_construction`) quepa en una memoria limitada, es habitual cuantizar los pesos como enteros de 4 bits. Así, los pesos ocupan solo 4 GB, la cuarta parte de lo que ocuparían en punto flotante de 16 bits. Cuantizar un modelo ya entrenado no requiere gradientes. *Entrenar* con pesos cuantizados en la pasada hacia adelante sí los requiere, y ahí el redondeo supone un obstáculo. Su derivada es cero en casi todas partes, por lo que todo peso que se cuantiza durante esa pasada recibe un gradiente nulo y deja de aprender.
 
 <!--en:108a220e-->
-En esta sección construiremos ambos tipos de extensiones. Las operaciones del framework (optimización, guardado de checkpoints y traslado entre dispositivos) recorren el estado registrado en el árbol de módulos (:numref:`sec_model_construction`). Para que una capa personalizada participe automáticamente en estas operaciones, basta con crear una subclase del módulo base y registrar sus tensores. Veremos cuatro ejemplos. Empezaremos con una capa sin estado y luego implementaremos `RMSNorm` con un parámetro que se aprende durante el entrenamiento. El tercer ejemplo es una capa de características aleatorias (random features) con búferes fijos que no se entrenan. En el cuarto, personalizaremos la pasada hacia atrás (backward pass) con el *estimador de paso directo* (straight-through estimator) para propagar el gradiente a través del redondeo.
+En esta sección construiremos ambos tipos de extensiones. Las operaciones del framework (optimización, guardado de checkpoints y traslado entre dispositivos) recorren el estado registrado en el árbol de módulos (:numref:`sec_model_construction`). Para que una capa personalizada participe automáticamente en estas operaciones, basta con crear una subclase del módulo base y registrar sus tensores. Veremos cuatro ejemplos. Empezaremos con una capa sin estado y luego implementaremos `RMSNorm` con un parámetro que se aprende durante el entrenamiento. El tercer ejemplo es una capa de características aleatorias (random features) con búferes fijos que no se entrenan. En el cuarto, personalizaremos la pasada hacia atrás con el *estimador straight-through* para propagar el gradiente a través del redondeo.
 
 <!--en:fce2e222-->
 ## Capas sin parámetros
@@ -83,7 +83,7 @@ En efecto, el vector de ganancia cambia tras la actualización y la salida del c
 Superar las pruebas de integración demuestra que la capa se integra correctamente en el framework. Aún queda por comprobar que los cálculos sean correctos. Cuando la biblioteca ofrece una implementación nativa equivalente, podemos hacer de inmediato una comprobación numérica básica al comparar ambas implementaciones con pesos no triviales.
 
 <!--en:8e4bad43-->
-Gluon ofrece `nn.LayerNorm`, pero carece de una capa RMSNorm integrada. Por eso usamos nuestra implementación de `RMSNorm`.
+Gluon ofrece `nn.LayerNorm`, pero carece de una capa RMSNorm integrada. Por eso usamos la implementación de `RMSNorm` definida antes.
 
 <!--en:f68182cb-->
 Asignamos la misma ganancia no trivial (`linspace(0.5, 1.5, 8)`) a la capa personalizada `RMSNorm` y a la capa nativa `nn.RMSNorm` y comprobamos que sus salidas coinciden:
@@ -101,7 +101,7 @@ Si una capa integrada de la biblioteca cumple sus especificaciones, úsela de pr
 ## Capas con estado fijo
 
 <!--en:03ff3ec5-->
-Algunas capas dependen de arrays que no se aprenden por descenso de gradiente ni se vuelven a calcular desde cero en cada llamada. Se generan una sola vez al construir la capa y deben permanecer fijos durante toda la vida del modelo. Un ejemplo clásico es la capa de *características aleatorias* :cite:`Rahimi.Recht.2007`. Esta capa proyecta un minilote (minibatch) $\mathbf{X}$ mediante una matriz fija $\mathbf{W} \in \mathbb{R}^{d \times D}$ cuyos elementos se extraen de una distribución normal estándar. A continuación, suma las fases aleatorias $\mathbf{b} \in \mathbb{R}^D$, que se extraen de una distribución uniforme en $[0, 2\pi]$, y aplica el coseno elemento a elemento:
+Algunas capas dependen de arrays que no se aprenden por descenso de gradiente ni se vuelven a calcular desde cero en cada llamada. Se generan una sola vez al construir la capa y deben permanecer fijos durante toda la vida del modelo. Un ejemplo clásico es la capa de *características aleatorias* :cite:`Rahimi.Recht.2007`. Esta capa proyecta un minilote $\mathbf{X}$ mediante una matriz fija $\mathbf{W} \in \mathbb{R}^{d \times D}$ cuyos elementos se extraen de una distribución normal estándar. A continuación, suma las fases aleatorias $\mathbf{b} \in \mathbb{R}^D$, que se extraen de una distribución uniforme en $[0, 2\pi]$, y aplica el coseno elemento a elemento:
 
 <!--en:4a230b3d-->
 Cada fila de $\mathbf{Z}$ proporciona $D$ características no lineales fijas. Lo sorprendente es que, sin actualizar nunca $\mathbf{W}$ ni $\mathbf{b}$, una sola capa lineal entrenable que recibe estas características puede aproximar una gran variedad de funciones no lineales.
@@ -131,13 +131,13 @@ En capítulos posteriores usaremos este mismo mecanismo de búferes para almacen
 Hasta ahora hemos escrito las pasadas hacia adelante y hemos dejado la pasada hacia atrás en manos de la diferenciación automática. Este método calcula la derivada de cada operación, y a veces eso mismo dificulta el aprendizaje. Volvamos al ejemplo inicial de la cuantización a 4 bits. En la pasada hacia adelante, la función que redondea los pesos a enteros es constante por tramos. Su derivada exacta es cero en casi todas partes. Así, cada peso al que se aplica el redondeo recibe un gradiente nulo:
 
 <!--en:c7d93d64-->
-TensorFlow declara que el redondeo no es diferenciable. Por eso, si omitimos el argumento `unconnected_gradients`, la cinta de gradientes (gradient tape) devuelve `None`. Con ese argumento podemos pedir que devuelva ceros, que coinciden con la derivada en los puntos del ejemplo.
+TensorFlow declara que el redondeo no es diferenciable. Por eso, si omitimos el argumento `unconnected_gradients`, la cinta de gradientes devuelve `None`. Con ese argumento podemos pedir que devuelva ceros, que coinciden con la derivada en los puntos del ejemplo.
 
 <!--en:3dc0468a-->
-El gradiente nulo es matemáticamente exacto allí donde existe la derivada, pero detiene el aprendizaje. El *estimador de paso directo* (STE) :cite:`Bengio.Leonard.Courville.2013` evita este problema al desacoplar las dos pasadas. En la pasada hacia adelante se sigue redondeando a enteros. En la pasada hacia atrás se trata el redondeo como si fuera la función identidad (derivada 1) y se transmite el gradiente entrante sin modificarlo. Por diseño, esta derivada *no* es la derivada exacta del redondeo. Aun así, la aproximación funciona bien en la práctica porque la función escalonada $\textrm{round}(x)$ nunca se aparta de la identidad en más de $1/2$ (:numref:`fig_bg_ste`). Como la diferenciación automática calcula la derivada de la función que se evalúa en la pasada hacia adelante, definimos explícitamente la regla que usará la derivada sustituta en la pasada hacia atrás.
+El gradiente nulo es matemáticamente exacto allí donde existe la derivada, pero detiene el aprendizaje. El *estimador straight-through* (STE) :cite:`Bengio.Leonard.Courville.2013` evita este problema al desacoplar las dos pasadas. En la pasada hacia adelante se redondea a enteros. En la pasada hacia atrás se trata el redondeo como si fuera la función identidad (derivada 1) y se transmite el gradiente entrante sin modificarlo. Por diseño, esta derivada *no* es la derivada exacta del redondeo. Aun así, la aproximación funciona bien en la práctica porque la función escalonada $\textrm{round}(x)$ nunca se aparta de la identidad en más de $1/2$ (:numref:`fig_bg_ste`). Como la diferenciación automática calcula la derivada de la función que se evalúa en la pasada hacia adelante, definimos explícitamente la regla que usará la derivada sustituta en la pasada hacia atrás.
 
 <!--en:e5146107-->
-![El estimador de paso directo. En la pasada hacia adelante, la función escalonada round(x) se mantiene cerca de la identidad (línea discontinua). La derivada exacta del redondeo es cero en casi todas partes. En la pasada hacia atrás, el estimador usa la derivada de la identidad, que vale 1.](../img/bg-ste.svg)
+![El estimador straight-through. En la pasada hacia adelante, la función escalonada round(x) se mantiene cerca de la identidad (línea discontinua). La derivada exacta del redondeo es cero en casi todas partes. En la pasada hacia atrás, el estimador usa la derivada de la identidad, que vale 1.](../img/bg-ste.svg)
 
 <!--en:2ee77b5e-->
 En Gluon usamos una subclase de `autograd.Function` y definimos un método para cada pasada:
@@ -149,7 +149,7 @@ En PyTorch usamos una subclase de `torch.autograd.Function` y definimos un méto
 En TensorFlow usamos el decorador `@tf.custom_gradient`. La función decorada devuelve la salida junto con la regla para la pasada hacia atrás:
 
 <!--en:454a60d8-->
-En JAX usamos `jax.custom_vjp` para asociar a una función ordinaria una regla para la pasada hacia atrás. En esa regla implementamos a mano el producto vector-jacobiana (vector-Jacobian product, VJP):
+En JAX usamos `jax.custom_vjp` para asociar a una función ordinaria una regla para la pasada hacia atrás. En esa regla implementamos a mano el producto vector-jacobiana (VJP):
 
 <!--en:2b660eb1-->
 Cree una instancia nueva con `RoundSTE()` en cada llamada, ya que cada instancia de `Function` solo se puede usar una vez. Si `backward` necesita tensores de la pasada hacia adelante, guárdelos con `self.save_for_backward`.
@@ -158,25 +158,25 @@ Cree una instancia nueva con `RoundSTE()` en cada llamada, ya que cada instancia
 Llame siempre a `RoundSTE.apply(X)`. Si llama directamente a `forward`, la operación no queda registrada para la diferenciación automática. Si `backward` necesita tensores de la pasada hacia adelante, guárdelos con `ctx.save_for_backward`.
 
 <!--en:2b442889-->
-Al usar `@tf.custom_gradient`, el cuerpo de la función que escribimos devuelve `(output, grad_fn)`. El cierre (closure) `grad(upstream)` puede capturar cualquier tensor de la pasada hacia adelante que esté en el ámbito de la función que lo contiene.
+Al usar `@tf.custom_gradient`, el cuerpo de la función que escribimos devuelve `(output, grad_fn)`. La función de cierre `grad(upstream)` puede capturar cualquier tensor de la pasada hacia adelante que esté en el ámbito de la función que lo contiene.
 
 <!--en:68796c57-->
 `round_ste_fwd` devuelve `(output, residuals)` (con `None` como segundo elemento si no se necesitan valores de la pasada hacia adelante). Por su parte, `round_ste_bwd(residuals, grad_output)` devuelve una tupla de un solo elemento `(grad_output,)`, ya que la función tiene un solo argumento de entrada.
 
 <!--en:03a6e364-->
-Para comprobar la regla personalizada de la pasada hacia atrás, multiplicamos los pesos redondeados por $(1, 2, 3)$ y sumamos los productos. El estimador de paso directo debería devolver directamente $(1, 2, 3)$ como gradiente respecto a $\mathbf{w}$:
+Para comprobar la regla personalizada de la pasada hacia atrás, multiplicamos los pesos redondeados por $(1, 2, 3)$ y sumamos los productos. El estimador straight-through debería devolver directamente $(1, 2, 3)$ como gradiente respecto a $\mathbf{w}$:
 
 <!--en:0f66e764-->
-El gradiente se propaga directamente hasta $\mathbf{w}$ como si el redondeo fuera la identidad, mientras que la pasada hacia adelante sigue usando los pesos redondeados a enteros. ¿Podemos aprender los pesos por descenso de gradiente con esta derivada sustituta? Ajustamos un modelo lineal de ocho pesos que se redondean a enteros en la pasada hacia adelante. Para generar los datos sintéticos, extraemos los pesos verdaderos de una distribución uniforme en $[-7, 7]$ (la parte simétrica del intervalo de los enteros de 4 bits con signo, $[-8, 7]$). Partimos de $\mathbf{w} = \mathbf{0}$ y comparamos el redondeo ordinario con el estimador de paso directo. Mostramos también la pérdida inicial y, como referencia, la pérdida que se obtiene al redondear los pesos verdaderos (redondear cada peso por separado no garantiza el mejor ajuste con pesos enteros):
+El gradiente se propaga directamente hasta $\mathbf{w}$ como si el redondeo fuera la identidad, mientras que la pasada hacia adelante evalúa con los pesos redondeados a enteros. ¿Podemos aprender los pesos por descenso de gradiente con esta derivada sustituta? Ajustamos un modelo lineal de ocho pesos que se redondean a enteros en la pasada hacia adelante. Para generar los datos sintéticos, extraemos los pesos verdaderos de una distribución uniforme en $[-7, 7]$ (la parte simétrica del intervalo de los enteros de 4 bits con signo, $[-8, 7]$). Partimos de $\mathbf{w} = \mathbf{0}$ y comparamos el redondeo ordinario con el estimador straight-through. Mostramos también la pérdida inicial y, como referencia, la pérdida que se obtiene al redondear los pesos verdaderos (redondear cada peso por separado no garantiza el mejor ajuste con pesos enteros):
 
 <!--en:14b58c45-->
-Con el redondeo ordinario, todos los gradientes son cero y la pérdida se mantiene en su valor inicial. Con el estimador de paso directo, la pérdida cae de decenas o cientos a 1 o 2. Este valor difiere solo por un pequeño factor multiplicativo de la pérdida obtenida con los pesos verdaderos redondeados. Así, un gradiente sustituto que elegimos deliberadamente como aproximación permite entrenar un modelo cuantizado.
+Con el redondeo ordinario, todos los gradientes son cero y la pérdida se mantiene en su valor inicial. Con el estimador straight-through, la pérdida cae de decenas o cientos a 1 o 2. Este valor difiere solo por un pequeño factor multiplicativo de la pérdida obtenida con los pesos verdaderos redondeados. Así, un gradiente sustituto que elegimos deliberadamente como aproximación permite entrenar un modelo cuantizado.
 
 <!--en:61fd37c6-->
 La identidad es solo una de las funciones sustitutas posibles. Un cuantizador completo de 4 bits también aplica un recorte a sus entradas para mantenerlas en $[-8, 7]$. Por eso, en la práctica, muchas implementaciones solo dejan pasar los gradientes dentro del intervalo representable y los anulan fuera de él, en la zona de saturación (véanse los ejercicios). La elección de la función sustituta es una decisión de modelado que depende de la operación que se quiere aproximar.
 
 <!--en:c96fb68c-->
-Cuando la función sustituta *es* la identidad, basta una línea de código para evitar escribir una función personalizada de diferenciación automática. Esta es la solución más frecuente en el código de producción. El operador de *detención del gradiente* (stop-gradient) actúa como la identidad en la pasada hacia adelante y tiene derivada cero en la pasada hacia atrás. Con este operador, la expresión $X + \textrm{stop}(\textrm{round}(X) - X)$ da $\textrm{round}(X)$ en la pasada hacia adelante. En la pasada hacia atrás, el gradiente solo se propaga a través del primer término $X$. Si la función sustituta difiere de la identidad, como ocurre cuando se anula el gradiente fuera del intervalo de recorte, esta línea ya no implementa la regla deseada y podemos definir la pasada hacia atrás completa. Para el redondeo ordinario con el estimador de paso directo, ambas definiciones producen exactamente los mismos valores y gradientes:
+Cuando la función sustituta *es* la identidad, basta una línea de código para evitar escribir una función personalizada de diferenciación automática. Esta es la solución más frecuente en el código de producción. El operador de *detención del gradiente* (stop-gradient) actúa como la identidad en la pasada hacia adelante y tiene derivada cero en la pasada hacia atrás. Con este operador, la expresión $X + \textrm{stop}(\textrm{round}(X) - X)$ da $\textrm{round}(X)$ en la pasada hacia adelante. En la pasada hacia atrás, el gradiente solo se propaga a través del primer término $X$. Si la función sustituta difiere de la identidad, como ocurre cuando se anula el gradiente fuera del intervalo de recorte, esta línea ya no implementa la regla deseada y podemos definir la pasada hacia atrás completa. Para el redondeo ordinario con el estimador straight-through, ambas definiciones producen exactamente los mismos valores y gradientes:
 
 <!--en:ce7c8011-->
 En MXNet, la operación de detención del gradiente es `npx.stop_gradient`.
@@ -191,10 +191,10 @@ En TensorFlow, la operación de detención del gradiente es `tf.stop_gradient`.
 En JAX, la operación de detención del gradiente es `jax.lax.stop_gradient`.
 
 <!--en:78a559be-->
-Si escribimos a mano una regla para la pasada hacia atrás, la regla puede contener un error que la pasada hacia adelante nunca revelará. La prueba habitual es la *comprobación del gradiente* (gradient check). Perturbamos ligeramente cada entrada, medimos cuánto cambia la salida y comparamos la pendiente que obtenemos por diferencias finitas con el gradiente que devuelve la regla. A continuación aplicamos esta prueba a una función suave integrada y a nuestra regla de paso directo:
+Si escribimos a mano una regla para la pasada hacia atrás, la regla puede contener un error que la pasada hacia adelante nunca revelará. La prueba habitual es la *comprobación de gradientes* (gradient check). Perturbamos ligeramente cada entrada, medimos cuánto cambia la salida y comparamos la pendiente que obtenemos por diferencias finitas con el gradiente que devuelve la regla. A continuación aplicamos esta prueba a una función suave integrada y a el estimador straight-through:
 
 <!--en:c9a34505-->
-La función integrada supera la comprobación del gradiente. El estimador de paso directo falla, tal como se espera por su diseño. En la pasada hacia adelante, el redondeo es una función escalonada con pendiente cero en el interior de cada escalón. En cambio, la regla de la pasada hacia atrás devuelve una pendiente de uno. Por tanto, la comprobación del gradiente evalúa si la regla reproduce la derivada de la pasada hacia adelante. Una regla puede ser útil aunque falle esta comprobación. Aplíquela a toda regla que deba ser exacta, como la del recorte en los ejercicios.
+La función integrada supera la comprobación de gradientes. El estimador straight-through falla, tal como se espera por su diseño. En la pasada hacia adelante, el redondeo es una función escalonada con pendiente cero en el interior de cada escalón. En cambio, la regla de la pasada hacia atrás devuelve una pendiente de uno. Por tanto, la comprobación de gradientes evalúa si la regla reproduce la derivada de la pasada hacia adelante. Una regla puede ser útil aunque falle esta comprobación. Aplíquela a toda regla que deba ser exacta, como la del recorte en los ejercicios.
 
 <!--en:f0969e75-->
 Un gradiente personalizado sustituye la derivada de una expresión construida con las operaciones primitivas que ya existen para los tensores. Escribir desde cero kernels personalizados para GPU es una especialidad de la ingeniería de sistemas que queda fuera del alcance de este libro. En el :numref:`chap_performance` veremos cómo alcanzar la máxima velocidad con las operaciones primitivas que ya ofrecen los frameworks.
@@ -206,7 +206,7 @@ Sobre capas como `RMSNorm` queda una pregunta fundamental: ¿son seguros sus cá
 ## Resumen
 
 <!--en:732f25fb-->
-Una capa personalizada es una subclase del módulo base del framework que implementa una pasada hacia adelante. Gracias al registro de los tensores de la capa, el framework gestiona automáticamente la optimización, la integración en contenedores, el guardado de checkpoints y la asignación de dispositivos. Los pesos aprendidos, como la ganancia de `RMSNorm`, se registran como parámetros. Los tensores fijos no entrenables, como las proyecciones aleatorias de `RandomFeatures`, se registran como búferes para que los checkpoints los conserven y el optimizador no tenga acceso a ellos. Cuando la derivada exacta de una operación aporta poca información, como ocurre con el redondeo, una regla personalizada para la pasada hacia atrás permite continuar el entrenamiento. Un ejemplo es el estimador de paso directo, que también se puede implementar con el atajo de detención del gradiente. Si una capa integrada de la biblioteca cumple sus requisitos, elíjala por la facilidad de mantenimiento y la velocidad de los kernels fusionados.
+Una capa personalizada es una subclase del módulo base del framework que implementa una pasada hacia adelante. Gracias al registro de los tensores de la capa, el framework gestiona automáticamente la optimización, la integración en contenedores, el guardado de checkpoints y la asignación de dispositivos. Los pesos aprendidos, como la ganancia de `RMSNorm`, se registran como parámetros. Los tensores fijos no entrenables, como las proyecciones aleatorias de `RandomFeatures`, se registran como búferes para que los checkpoints los conserven y el optimizador no tenga acceso a ellos. Cuando la derivada exacta de una operación aporta poca información, como ocurre con el redondeo, una regla personalizada para la pasada hacia atrás permite continuar el entrenamiento. Un ejemplo es el estimador straight-through, que también se puede implementar con el atajo de detención del gradiente. Si una capa integrada de la biblioteca cumple sus requisitos, elíjala por la facilidad de mantenimiento y la velocidad de los kernels fusionados.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -262,7 +262,7 @@ Una capa personalizada es una subclase del módulo base del framework que implem
 [Discusiones](https://d2l.discourse.group/t/36755)
 
 <!--en:fe4d8bc5-->
-Capas y funciones personalizadas<br>**módulos sin estado · RMSNorm · RandomFeatures con búferes fijos · pasada hacia atrás personalizada y estimador de paso directo**
+Capas y funciones personalizadas<br>**módulos sin estado · RMSNorm · RandomFeatures con búferes fijos · pasada hacia atrás personalizada y estimador straight-through**
 
 <!--en:ee5a19f5-->
 ::: {.slide title="Por qué es necesario ampliar la biblioteca en la práctica"}
@@ -322,7 +322,7 @@ Capas y funciones personalizadas<br>**módulos sin estado · RMSNorm · RandomFe
 ::: {.slide title="Implementación de RMSNorm mediante el registro del parámetro de ganancia"}
 
 <!--en:8bdb981e-->
-[RMSNorm en código]{.kicker}
+[RMSNorm en el código]{.kicker}
 
 <!--en:5c1ba3cc-->
 ::: {.slide title="El registro garantiza la composición de extremo a extremo"}
@@ -340,7 +340,7 @@ Capas y funciones personalizadas<br>**módulos sin estado · RMSNorm · RandomFe
 [Comprobación numérica básica]{.kicker}
 
 <!--en:e44bd121-->
-- Comparar las salidas de las capas personalizadas con las de la versión nativa del framework usando pesos no triviales (`linspace(0.5, 1.5, 8)`):
+- Comparar las salidas de las capas personalizadas con las de la versión nativa del framework con pesos no triviales (`linspace(0.5, 1.5, 8)`):
 
 <!--en:6e946c52-->
 ::: {.slide title="Pruebas de capas personalizadas sin equivalente nativo" only="mxnet"}
@@ -351,7 +351,7 @@ Capas y funciones personalizadas<br>**módulos sin estado · RMSNorm · RandomFe
 <!--en:c8f365f4-->
 - **Tres comprobaciones para cualquier capa nueva:**
   1. **Cálculo analítico a mano:** Comprobar la invariancia de escala con ganancia unitaria. La salida para $(3, 4)$ debe coincidir a tres decimales con la del ejemplo $(300, 400) \mapsto (0.849, 1.131)$.
-  2. **Flujo del gradiente:** Confirmar que, tras un solo paso del optimizador, cada parámetro registrado difiere de su valor inicial.
+  2. **Flujo del gradiente:** Confirmar que 1 paso del optimizador modifica cada parámetro registrado respecto a su inicialización.
   3. **Guardado y carga:** Guardar el estado, cargarlo en un clon nuevo y comprobar que las salidas coinciden exactamente.
 
 <!--en:f534a3d6-->
@@ -370,7 +370,7 @@ Capas y funciones personalizadas<br>**módulos sin estado · RMSNorm · RandomFe
 ::: {.slide title="Implementación de RandomFeatures con búferes registrados"}
 
 <!--en:02fa69c4-->
-[Búferes en código]{.kicker}
+[Búferes en el código]{.kicker}
 
 <!--en:47021609-->
 Se registran `W` y `b` como búferes no entrenables:
@@ -403,13 +403,13 @@ Al apilar una sola capa lineal entrenable (`500 -> 1`) sobre `RandomFeatures(1, 
 - Como $\text{round}(w)$ es una función escalonada, su derivada exacta es cero salvo en los semienteros. Por eso, los pesos a los que se aplica el redondeo no se actualizan:
 
 <!--en:d1a5765a-->
-::: {.slide title="El estimador de paso directo (STE)"}
+::: {.slide title="El estimador straight-through (STE)"}
 
 <!--en:d4f8e439-->
 [Pasadas hacia atrás con derivadas sustitutas]{.kicker}
 
 <!--en:12e71b1b-->
-El **estimador de paso directo** (Bengio et al., 2013) desacopla la pasada hacia adelante de la pasada hacia atrás:
+El **estimador straight-through** (Bengio et al., 2013) desacopla la pasada hacia adelante de la pasada hacia atrás:
 
 <!--en:1634f248-->
 - **Pasada hacia adelante (discreta):** Evalúa la función escalonada exacta de cuantización $y = \text{round}(x)$.
@@ -446,7 +446,7 @@ Se ajusta un modelo lineal de 8 pesos que se redondean a enteros en cada pasada 
 [Implementación del STE en una línea]{.kicker}
 
 <!--en:0976dd65-->
-- Comprobar que `X + stop_gradient(round(X) - X)` y la función personalizada `RoundSTE` producen las mismas salidas en la pasada hacia adelante y los mismos gradientes en la pasada hacia atrás:
+- Se comprueba que `X + stop_gradient(round(X) - X)` y la función personalizada `RoundSTE` producen las mismas salidas en la pasada hacia adelante y los mismos gradientes en la pasada hacia atrás:
 
 <!--en:a257c5e5-->
 ::: {.slide title="Repaso de conceptos: capas personalizadas y gradientes sustitutos"}
@@ -464,7 +464,7 @@ Responder a estas tres preguntas de diseño:
 2. Si la matriz aleatoria `W` se guarda como atributo ordinario de `RandomFeatures` en vez de registrarse como búfer, ¿qué dos problemas surgen al guardar un checkpoint y al trasladar el modelo a una GPU?
 
 <!--en:1165786c-->
-3. Si se usa el redondeo con estimador de paso directo `round_ste`, ¿cuál es el gradiente de $L(\mathbf{w}) = \sum_i (\text{round\_ste}(w_i))^2$ en $\mathbf{w} = (0.9, 1.4, 2.6)$?
+3. Si se usa el redondeo con estimador straight-through `round_ste`, ¿cuál es el gradiente de $L(\mathbf{w}) = \sum_i (\text{round\_ste}(w_i))^2$ en $\mathbf{w} = (0.9, 1.4, 2.6)$?
 
 <!--en:557b98b6-->
 **Respuestas:**

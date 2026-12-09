@@ -2,7 +2,7 @@
 # Cálculo de puntuaciones y enmascaramiento en la atención
 
 <!--en:79bcc1ee-->
-En la :numref:`sec_attention-pooling`, un núcleo gaussiano fijo (gaussian kernel) determinaba los pesos de atención a partir de la distancia euclidiana en el espacio de entrada. En un modelo de secuencias, en cambio, la similitud debe aprenderse. Para identificar el sujeto de un verbo, el modelo debe encontrar la palabra que cumple esa función sintáctica, aunque otra tenga el embedding original más cercano. Al convertir la búsqueda suave (soft lookup) en una capa entrenable de la red, surgen dos preguntas. ¿Qué función de puntuación $a(\mathbf{q}, \mathbf{k})$ debe calcular la capa? ¿Qué pares consulta-clave (query–key pairs) deben excluirse de la búsqueda?
+En la :numref:`sec_attention-pooling`, un núcleo gaussiano fijo (Gaussian kernel) determinaba los pesos de atención a partir de la distancia euclidiana en el espacio de entrada. En un modelo de secuencias, en cambio, la similitud debe aprenderse. Para identificar el sujeto de un verbo, el modelo debe encontrar la palabra que cumple esa función sintáctica, aunque otra tenga el embedding original más cercano. Al convertir la búsqueda suave (soft lookup) en una capa entrenable de la red, surgen dos preguntas. ¿Qué función de puntuación $a(\mathbf{q}, \mathbf{k})$ debe calcular la capa? ¿Qué pares consulta-clave (query–key pairs) deben excluirse de la búsqueda?
 
 <!--en:765f696d-->
 Una cabeza de atención que lee $n = 1{,}024$ tokens evalúa $n^2 = 1{,}048{,}576$ pares consulta-clave por secuencia. Por eso, el cálculo de las puntuaciones debe ser poco costoso y aprovechar directamente el hardware de multiplicación de matrices. Además, enmascaramos los pares no válidos antes de la normalización para que reciban peso cero. Es el caso de los pares que incluyen tokens de relleno (padding) en un minilote (minibatch) de secuencias de distinta longitud o tokens futuros en un modelo de lenguaje autorregresivo.
@@ -99,7 +99,7 @@ Con este factor de escala, la concentración de los pesos es independiente de la
 Dos condiciones habituales excluyen determinados pares de consulta y clave del cálculo de la atención:
 
 <!--en:41702b19-->
-1. **Relleno:** Cuando rellenamos secuencias de distinta longitud con tokens `<blank>` para formar un minilote, ninguna consulta debe atender a las posiciones de relleno (padding).
+1. **Relleno:** Cuando rellenamos secuencias de distinta longitud con tokens `<blank>` para formar un minilote, ninguna consulta debe atender a las posiciones de relleno.
 
 <!--en:1ba4e8fa-->
 2. **Causalidad:** En el modelado autorregresivo del lenguaje, la consulta en la posición $t$ solo puede atender a las claves en posiciones $j \le t$.
@@ -212,7 +212,7 @@ Comparamos un modelo sin entrenar con los modelos de tres ejecuciones de entrena
 Representamos la matriz de pesos de atención de la primera secuencia de prueba antes y después del entrenamiento. En `ToyAligner`, la distribución inicial carece de estructura. Tras el entrenamiento, la posición del peso máximo de cada fila coincide con la que indica la matriz de permutación de $\pi$ (con el intercambio fuera de la diagonal en las posiciones $3$ y $4$):
 
 <!--en:4372bdd8-->
-Tras el entrenamiento, la posición del peso máximo de cada fila del mapa de calor de los pesos de atención reproduce el patrón de la matriz de permutación de $\pi$. Esto ocurre incluso si se repiten tokens en la secuencia de origen, porque las claves codifican tanto la posición como la identidad del token. En el modelado de secuencias en general, las consultas deben derivarse de la propia secuencia. Una sola posición puede necesitar recuperar varios valores distintos a la vez (véase la :numref:`sec_multihead-attention`). Las codificaciones posicionales también deben generalizar a secuencias de distintas longitudes (véase la :numref:`sec_positional-information`).
+Tras el entrenamiento, la posición del peso máximo de cada fila del mapa de calor de los pesos de atención reproduce el patrón de la matriz de permutación de $\pi$. Esto ocurre incluso si se repiten tokens en la secuencia de origen, porque las claves codifican tanto la posición como la identidad del token. En el modelado de secuencias en general, las consultas deben obtenerse a partir de la propia secuencia. Una sola posición puede necesitar recuperar varios valores distintos a la vez (véase la :numref:`sec_multihead-attention`). Las codificaciones posicionales también deben generalizar a secuencias de distintas longitudes (véase la :numref:`sec_positional-information`).
 
 <!--en:30ac03ff-->
 ## Resumen
@@ -372,7 +372,7 @@ Funciones de puntuación de la atención, producto escalar escalado y enmascaram
 ::: {.slide title="Medición de la caída de la entropía según la anchura de la cabeza de atención"}
 
 <!--en:63718f6d-->
-[Comprobación empírica]{.kicker}
+[Verificación empírica]{.kicker}
 
 <!--en:06c69923-->
 - **Diseño del experimento:** Se generan $2{,}048$ consultas, cada una de las cuales atiende a $m = 64$ claves, para cada anchura $d \in \{4, \ldots, 512\}$. Las coordenadas de las consultas y las claves siguen una distribución normal estándar.
@@ -530,7 +530,7 @@ Antes del entrenamiento a gran escala, comprobar siempre los módulos propios de
 - **Consulta sin coincidencia (`e`):** Los pesos deben sumar $1$, por lo que la masa de probabilidad se reparte entre claves con puntuaciones aleatorias. Esto ayuda a explicar los **sumideros de atención** en los LLM.
 
 <!--en:0c81e89e-->
-::: {.slide title="Aprendizaje de alineaciones entre secuencias mediante entrenamiento de extremo a extremo"}
+::: {.slide title="Aprendizaje de alineaciones entre secuencias de extremo a extremo"}
 
 <!--en:70791179-->
 [Alineación aprendida]{.kicker}
@@ -548,7 +548,7 @@ Antes del entrenamiento a gran escala, comprobar siempre los módulos propios de
 - **Valores:** Son los vectores one-hot de los tokens de origen, por lo que la salida de la atención da directamente la distribución predicha sobre los tokens.
 
 <!--en:4dc63da9-->
-::: {.slide title="Aprendizaje de alineaciones entre secuencias mediante entrenamiento de extremo a extremo (cont.)"}
+::: {.slide title="Aprendizaje de alineaciones entre secuencias de extremo a extremo (cont.)"}
 
 <!--en:70791179-2-->
 [Alineación aprendida]{.kicker}

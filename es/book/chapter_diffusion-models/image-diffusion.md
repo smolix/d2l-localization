@@ -96,7 +96,7 @@ El entrenamiento es la parte más barata de esta sección. Hace pasar
 $15{,}000 \times 128 \approx 1.9$ millones de imágenes hacia adelante y hacia
 atrás por la red. Las muestras que generamos a continuación, algunas con mil
 pasos cada una, requieren unos 20 millones de evaluaciones: tres veces y media
-el cómputo aritmético del entrenamiento, contando cada pasada hacia atrás como
+el cómputo aritmético del entrenamiento si contamos cada pasada hacia atrás como
 dos hacia adelante. Generar muestras con un modelo de difusión puede costar más
 que enseñarle a generarlas, y gran parte del resto de este capítulo trata sobre
 cómo reducir ese costo. En una RTX 4090 la sección se ejecuta en menos de una
@@ -296,7 +296,7 @@ número de imágenes y la misma red de características. Se consideran iguales
 dos FD de 5000 imágenes que difieran en menos de unos 0.05, la dispersión de
 los cinco conjuntos reales; con 1000 imágenes esa dispersión es de 0.15 a 0.2.
 Las secciones siguientes muestran el valor de referencia junto a sus
-puntuaciones como el *suelo* (floor), la puntuación que
+puntuaciones como el *suelo*, la puntuación que
 alcanzaría en promedio un generador perfecto.
 
 <!--en:3fba772a-->
@@ -546,14 +546,14 @@ Una U-Net de eliminación de ruido combina capas de cuello de botella de baja re
 
 <!--en:09f1c585-->
 1. **Reglas de guiado equivalentes.** Suponga que las dos velocidades de la red
-   son exactas, de modo que, por el diccionario de la
-   :numref:`sec_diffusion-gaussian-paths`, son funciones afines de los
+   son exactas, de modo que, por el diccionario
+   de la :numref:`sec_diffusion-gaussian-paths`, son funciones afines de los
    scores $\nabla \log p_t(\mathbf{x} \mid c)$ y
    $\nabla \log p_t(\mathbf{x})$, y que el clasificador es la distribución a
    posteriori exacta de la clase $p_t(c \mid \mathbf{x})$ de las imágenes con
    ruido.
-    1. Demuestre que el guiado por clasificador de la
-       :eqref:`eq_diffusion-classifier-guidance` con escala $\gamma$ y el
+    1. Demuestre que el guiado por clasificador
+       de la :eqref:`eq_diffusion-classifier-guidance` con escala $\gamma$ y el
        guiado sin clasificador de la :eqref:`eq_diffusion-cfg` con el mismo
        $\gamma$ producen la misma velocidad guiada.
     1. Cada valor objetivo del diccionario (el ruido, la imagen limpia, el
@@ -608,12 +608,12 @@ Una U-Net de eliminación de ruido combina capas de cuello de botella de baja re
        $\gamma = 1$.
     1. ¿Qué intervalo explica la mayor parte de la mejora en concordancia y
        cuál la mayor parte del aumento de la FD? Relacione la respuesta con el
-       instante en que una muestra define su clase, el ejercicio
-       :exref:`ex_gaussian-paths-commitment-time` de la
-       :numref:`sec_diffusion-integration`, y con la tercera fila de la tira de
-       predicciones de esta sección. El ejercicio
-       :exref:`ex_mdl-score-matching-diffusion-flow-guidance-levels` de la
-       :numref:`sec_mdl-score-matching-diffusion-flow` plantea la misma pregunta
+       instante en que una muestra define su clase, según
+       el ejercicio :exref:`ex_gaussian-paths-commitment-time`
+       de la :numref:`sec_diffusion-integration`, y con la tercera fila de la tira de
+       predicciones de esta sección. Asimismo,
+       el ejercicio :exref:`ex_mdl-score-matching-diffusion-flow-guidance-levels`
+       de la :numref:`sec_mdl-score-matching-diffusion-flow` plantea la misma pregunta
        para dos clases en una dimensión.
    :exlabel:`ex_image-diffusion-guidance-interval`
 
@@ -678,9 +678,9 @@ Una U-Net de eliminación de ruido combina capas de cuello de botella de baja re
        $\gamma = 4$ (media 1.23, desviación estándar 0.02). Compare cada punto
        final con la gaussiana inclinada en $t = 0$ y explique la diferencia con
        la cota del texto.
-    1. El truco de truncamiento del ejercicio
-       :exref:`ex_conditional-biggan-s-truncation-trick` de la
-       :numref:`sec_gan_conditional`, aplicado al generador
+    1. El truco de truncamiento
+       del ejercicio :exref:`ex_conditional-biggan-s-truncation-trick`
+       de la :numref:`sec_gan_conditional`, aplicado al generador
        $\boldsymbol{\mu}_c + s \mathbf{z}$, y el muestreo de
        $p(\mathbf{x} \mid c)^{1/T}$ con una temperatura $T < 1$ también
        estrechan la clase. ¿Cuál de los tres métodos desplaza también la media
@@ -727,7 +727,7 @@ Una pila de convoluciones de $3 \times 3$ a resolución completa necesitaría $1
 - **Condicionamiento por bloque (`UNetBlock`):** GroupNorm (8 grupos, que evita mezclar lotes con distintos niveles de ruido) + SiLU + convolución de $3 \times 3$, con la suma de una proyección lineal del embedding de tiempo y etiqueta como sesgo por canal.
 
 <!--en:98d1d8d2-->
-::: {.slide title="Dónde residen los parámetros frente a dónde se gastan los FLOP" layout="tight"}
+::: {.slide title="Dónde están los parámetros y dónde se gastan los FLOP" layout="tight"}
 
 <!--en:4c8ebbdd-->
 [Perfil de sistemas de la U-Net]{.kicker}
@@ -739,7 +739,7 @@ Una pila de convoluciones de $3 \times 3$ a resolución completa necesitaría $1
 - **La resolución completa domina la aritmética:** Los bloques de $28 \times 28$ contienen el $18\%$ de los pesos, pero consumen el **$57\%$ de las $266\text{M}$ operaciones MAC** (aproximadamente $15\times$ más cómputo por peso que en $7 \times 7$).
 
 <!--en:5df76a3a-->
-::: {.slide title="Dónde residen los parámetros frente a dónde se gastan los FLOP (código)" layout="tight"}
+::: {.slide title="Dónde están los parámetros y dónde se gastan los FLOP (código)" layout="tight"}
 
 <!--en:4c8ebbdd-2-->
 [Perfil de sistemas de la U-Net]{.kicker}
@@ -757,7 +757,7 @@ Una pila de convoluciones de $3 \times 3$ a resolución completa necesitaría $1
 - **Representación compartida:** Una sola U-Net aprende tanto la velocidad condicional por clase $\mathbf{u}_{\boldsymbol\theta}(\mathbf{x}_t, t, c)$ ($90\%$) como la velocidad no condicional $\mathbf{u}_{\boldsymbol\theta}(\mathbf{x}_t, t, \varnothing)$ ($10\%$) sin costo adicional en parámetros.
 
 <!--en:6b50668d-->
-::: {.slide title="Costo de entrenamiento frente a costo de muestreo en difusión de imágenes"}
+::: {.slide title="Costo de entrenamiento frente a muestreo en difusión de imágenes"}
 
 <!--en:7d5862c2-->
 [Dinámica de entrenamiento y presupuesto de cómputo]{.kicker}
@@ -866,7 +866,7 @@ En tres realizaciones compartidas de $5{,}000$ tensores de ruido: 50 pasos de Eu
   $$\tilde{\mathbf{s}}(\mathbf{x}, t, c) = \nabla_{\mathbf{x}} \log p_t(\mathbf{x}) + \gamma\,\nabla_{\mathbf{x}} \log p_{\boldsymbol\phi}(c \mid \mathbf{x}, t)$$
 
 <!--en:63c46422-->
-- **Inconveniente del guiado por clasificador externo:** Requiere entrenar por separado un clasificador condicionado al ruido $p_{\boldsymbol\phi}(c \mid \mathbf{x}_t, t)$ para todo $t \in [0, 1]$, y ascender según $\nabla_{\mathbf{x}} \log p_{\boldsymbol\phi}$ puede explotar direcciones adversarias del clasificador.
+- **Inconveniente del guiado por clasificador externo:** Requiere entrenar por separado un clasificador condicionado al ruido $p_{\boldsymbol\phi}(c \mid \mathbf{x}_t, t)$ para todo $t \in [0, 1]$, y ascender según $\nabla_{\mathbf{x}} \log p_{\boldsymbol\phi}$ puede explotar direcciones adversariales del clasificador.
 
 <!--en:4d6090d8-->
 ::: {.slide title="Guiado sin clasificador (CFG): orientación implícita"}
@@ -935,7 +935,7 @@ Los mismos $40$ ruidos iniciales con $\gamma = 0$ (izquierda) y $\gamma = 4$ (de
 - **La causa principal (más de cinco sextas partes de la brecha):** Entrenado solo con el $10\%$ de los minilotes sin indicación de clase, $\mathbf{u}_{\boldsymbol\theta}(\mathbf{x}_t, t, \varnothing)$ produce más prendas ambiguas y mezcladas, y sus errores entran en cada paso guiado con peso $(1 - \gamma)$.
 
 <!--en:e7b6226a-->
-::: {.slide title="Teoría: por qué las trayectorias de la ODE guiada sobrepasan la inclinación"}
+::: {.slide title="Teoría: por qué la ODE guiada sobrepasa la distribución inclinada"}
 
 <!--en:5394b5a0-->
 [Análisis exacto en clases gaussianas]{.kicker}
@@ -961,13 +961,13 @@ Los mismos $40$ ruidos iniciales con $\gamma = 0$ (izquierda) y $\gamma = 4$ (de
 - **Soluciones actuales:** Aplicar $\gamma > 1$ solo en un **intervalo de guiado** intermedio (Kynkäänniemi et al., 2024) o usar **autoguiado** frente a un modelo condicional más débil (Karras et al., 2024).
 
 <!--en:7ce32aa6-->
-::: {.slide title="Repaso de conceptos: campos receptivos, suelos de referencia de la FD y CFG"}
+::: {.slide title="Repaso de conceptos: campos receptivos, suelos de la FD y CFG"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:31f6717f-->
-Comprobación sobre diseño de la U-Net, calibración de la distancia de Fréchet y guiado sin clasificador:
+Preguntas de repaso sobre el diseño de la U-Net, la calibración de la distancia de Fréchet y el guiado sin clasificador:
 
 <!--en:4574e17f-->
 1. **Submuestreo en U-Net frente a campo receptivo:** Cada convolución de $3 \times 3$ amplía el campo receptivo de un píxel en $2$ píxeles ($1 + 2k$ tras $k$ capas). ¿Cuántas capas $k$ se necesitan para abarcar $28$ píxeles a resolución completa frente al cuello de botella de $7 \times 7$?
@@ -997,7 +997,7 @@ Comprobación sobre diseño de la U-Net, calibración de la distancia de Fréche
 [Ideas clave]{.kicker}
 
 <!--en:70902993-->
-| Componente | Mecanismo / Fórmula | Resultado cuantitativo en Fashion-MNIST | Recomendación práctica |
+| Componente | Mecanismo / fórmula | Resultado cuantitativo en Fashion-MNIST | Recomendación práctica |
 
 <!--en:335f1564-->
 | **U-Net de eliminación de ruido** | Codificador-decodificador $28 \to 14 \to 7$ + conexiones de salto | $80\%$ de parámetros en baja res.; $57\%$ de MAC en $28 \times 28$ | Concentrar la capacidad de canales en baja resolución; usar GroupNorm |

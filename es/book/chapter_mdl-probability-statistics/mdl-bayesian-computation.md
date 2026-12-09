@@ -20,7 +20,7 @@ que promedia las predicciones de cada vector de parámetros, ponderadas por su d
 ## La distribución a posteriori de la regresión logística bayesiana
 
 <!--en:3c881b17-->
-Para comparar los métodos de aproximación de manera justa, necesitamos una distribución a posteriori que no tenga forma cerrada pero que pueda comprobarse frente a la respuesta exacta. Recordemos que una distribución a priori es *conjugada* respecto a una verosimilitud cuando la distribución a posteriori permanece en la misma familia que la distribución a priori, igual que una distribución a priori Beta sobre una moneda sigue siendo Beta tras cualquier número de lanzamientos (:numref:`sec_mdl-exponential-family`). Una distribución a priori gaussiana no es conjugada respecto a la verosimilitud logística: podemos evaluar la distribución a posteriori no normalizada en cualquier vector de parámetros, pero no podemos integrarla analíticamente. Sin embargo, como nuestro ejemplo de esta sección tiene solo dos parámetros, una cuadrícula bidimensional fina sigue proporcionando una referencia exacta con la que evaluar cada aproximación.
+Para comparar los métodos de aproximación de manera justa, necesitamos una distribución a posteriori que no tenga forma cerrada pero que pueda comprobarse frente a la respuesta exacta. Recordemos que una distribución a priori es *conjugada* respecto a una verosimilitud cuando la distribución a posteriori permanece en la misma familia que la distribución a priori, igual que una distribución a priori beta sobre una moneda sigue siendo beta tras cualquier número de lanzamientos (:numref:`sec_mdl-exponential-family`). Una distribución a priori gaussiana no es conjugada respecto a la verosimilitud logística: podemos evaluar la distribución a posteriori no normalizada en cualquier vector de parámetros, pero no podemos integrarla analíticamente. Sin embargo, como nuestro ejemplo de esta sección tiene solo dos parámetros, una cuadrícula bidimensional fina sigue proporcionando una referencia exacta con la que evaluar cada aproximación.
 
 <!--en:f4e69488-->
 ### El modelo y su distribución a posteriori no normalizada
@@ -721,7 +721,7 @@ Entrenar un modelo hasta obtener un único vector de parámetros trata esa estim
    factor de Cholesky de `laplace_cov` por una escala, fijada en $1.1$ en el
    texto.
     1. Haga un barrido de valores de la escala en
-       $\{0.05,0.2,0.5,1.1,1.7,2.4,3,10\}$, manteniendo los 12 000 pasos por
+       $\{0.05,0.2,0.5,1.1,1.7,2.4,3,10\}$ sin modificar los 12 000 pasos por
        cadena y el periodo de calentamiento. Para cada valor, registre la tasa
        de aceptación, el $\widehat R$ dividido y el menor ESS de `chain_ess`
        dividido entre las $48{,}000$ evaluaciones de la log-conjunta de las
@@ -766,8 +766,8 @@ Entrenar un modelo hasta obtener un único vector de parámetros trata esa estim
    :exlabel:`ex_mdl-bayesian-computation-laplace-parameterization`
 
 <!--en:66c19aae-->
-1. [code] **Predicciones moderadas.** ● Bajo la aproximación de Laplace de la
-   :eqref:`eq_mdl-bayes-laplace`, el logit
+1. [code] **Predicciones moderadas.** ● Bajo la aproximación de Laplace
+   de la :eqref:`eq_mdl-bayes-laplace`, el logit
    $a=\mathbf z_\star^\top\boldsymbol\theta$ en una entrada de prueba con
    $\mathbf z_\star=(1,x_\star)^\top$ sigue una distribución gaussiana con
    media $\mu_a=\mathbf z_\star^\top\boldsymbol\theta_{\mathrm{MAP}}$ y
@@ -814,7 +814,7 @@ Entrenar un modelo hasta obtener un único vector de parámetros trata esa estim
        y que el cociente es infinito para $s_q^2\le s_p^2/2$. ¿Qué valor de $r$
        minimiza el cociente cuando $\mu=\nu$?
     1. Aproxime la distribución a posteriori mediante gaussianas independientes
-       con las medias y desviaciones estándar de la cuadrícula, ignorando la
+       con las medias y desviaciones estándar de la cuadrícula sin tener en cuenta la
        correlación, de modo que el cociente se factorice por coordenadas.
        Prediga el ESS de las 20 000 muestras con la distribución a priori como
        propuesta y compárelo con el valor impreso. Repita el cálculo para las
@@ -982,7 +982,7 @@ Entrenar un modelo hasta obtener un único vector de parámetros trata esa estim
 Computación bayesiana: Laplace, muestreo por importancia, MCMC y VI<br>**predictiva a posteriori · aproximación de Laplace · muestreo por importancia y ESS · Metropolis-Hastings · diagnósticos de mezcla · inferencia variacional**
 
 <!--en:97f05614-->
-::: {.slide title="Por qué fallan las estimaciones puntuales lejos de los datos de entrenamiento"}
+::: {.slide title="Por qué fallan las estimaciones puntuales lejos de los datos"}
 
 <!--en:25d9aa8a-->
 [Motivación y problema central]{.kicker}
@@ -1073,7 +1073,7 @@ Con $d = 2$ parámetros, evaluar $\widetilde{p}(\boldsymbol{\theta})$ en una ret
 - **Maldición de la dimensionalidad:** Una retícula con $m$ puntos por eje requiere $m^d$ evaluaciones ($241^2 \approx 5.8 \times 10^4$ en $2\text{D}$, pero $241^{100} \approx 10^{238}$ en $100\text{D}$), por lo que la integración en cuadrícula sirve únicamente como referencia en baja dimensión.
 
 <!--en:74ceb86c-->
-::: {.slide title="Extrapolación: predicción por sustitución frente a predictiva a posteriori"}
+::: {.slide title="Extrapolación por sustitución frente a predictiva a posteriori"}
 
 <!--en:e35d94ad-->
 [Moderación predictiva]{.kicker}
@@ -1140,7 +1140,7 @@ donde $\bar{w}_s = \frac{w_s}{\sum_{r=1}^N w_r}$ son los pesos autonormalizados 
 - **El riesgo de la masa no visitada:** El ESS empírico mide la desigualdad de los pesos entre las muestras observadas, no si $q$ cubrió todas las modas de $p$.
 
 <!--en:a37cafea-->
-::: {.slide title="Problema: colas ligeras y varianza infinita de los pesos"}
+::: {.slide title="Escollo: colas ligeras y varianza infinita de los pesos"}
 
 <!--en:c609fb25-->
 [Colas de la propuesta en regresión logística]{.kicker}
@@ -1230,7 +1230,7 @@ Como los estados de una cadena de Markov presentan correlación serial y parten 
 - **3. Error estándar de Monte Carlo (MCSE):** Por el teorema del límite central para cadenas de Markov, el error estándar de la media de la cadena es $\mathrm{MCSE} = \frac{\hat{\sigma}_{\mathrm{post}}}{\sqrt{N_{\mathrm{eff}}}}$.
 
 <!--en:c9233858-->
-::: {.slide title="Verificación de la convergencia de MCMC en la distribución a posteriori logística"}
+::: {.slide title="Convergencia de MCMC en la distribución a posteriori logística"}
 
 <!--en:961ad551-->
 [Diagnósticos y gráficos de traza en acción]{.kicker}

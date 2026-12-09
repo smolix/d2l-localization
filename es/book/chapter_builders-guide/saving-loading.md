@@ -35,7 +35,7 @@ Este diccionario de estado (state dictionary) solo registra nombres, formas y va
 ## Pickle y safetensors
 
 <!--en:bc7c95d4-->
-Si los archivos de checkpoint nunca salen de nuestro disco, basta con casi cualquier formato de serialización. Sin embargo, en cuanto descargamos pesos preentrenados de un repositorio público o aceptamos un checkpoint de otra persona, surge una cuestión de seguridad. ¿Puede ejecutarse código arbitrario en nuestra computadora al cargar ese archivo? Por desgracia, con el formato de serialización predeterminado de Python, la respuesta es sí.
+Si los archivos de checkpoint nunca salen del propio disco, basta con casi cualquier formato de serialización. Sin embargo, en cuanto descargamos pesos preentrenados de un repositorio público o aceptamos un checkpoint de otra persona, surge una cuestión de seguridad. ¿Puede ejecutarse código arbitrario en la computadora al cargar ese archivo? Por desgracia, con el formato de serialización predeterminado de Python, la respuesta es sí.
 
 <!--en:9eba8659-->
 ### Ejecución de código durante la carga
@@ -207,20 +207,20 @@ Al guardar un modelo, conservamos su *estado* en un diccionario que asocia las r
 
 <!--en:9e06d3d0-->
 2. [code] **Carga parcial.** Defina `MLP2` como una copia de `MLP` con dos cambios. Inserte una segunda capa oculta `hidden2` de anchura 256 antes de la capa de salida y cambie el nombre del atributo `output` a `head`.
-    1. Cargue `mlp.safetensors` en `MLP2` combinando los estados según sus conjuntos de claves, como al cargar el estado dañado de ResNet-50. Indique los conjuntos de claves ausentes e inesperadas y explique por qué aparece cada clave en su conjunto.
+    1. Cargue `mlp.safetensors` en `MLP2` mediante una fusión por conjuntos de claves, como al cargar el estado dañado de ResNet-50. Indique los conjuntos de claves ausentes e inesperadas y explique por qué aparece cada clave en su conjunto.
     1. Antes de combinar los estados, cambie los nombres de las claves del archivo por los que usa `MLP2`. Confirme que solo `hidden2` conserva los valores de su inicialización. Haga que la operación lance una excepción si encuentra alguna clave inesperada o si falta alguna clave fuera de `hidden2`.
 
     *Adaptado de Matthew Inkawhich, [Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), «Warmstarting Model Using Parameters from a Different Model».*
 
 <!--en:d67c819b-->
 3. [code] **Guardado y carga con cambio de tipo de datos.** ● Un número `float16` almacena 5 bits de exponente y 10 bits de mantisa, frente a 8 y 23, respectivamente, en `float32` (:numref:`sec_numerics`). Convierta los parámetros de un `MLP` a `float16`, guárdelos y vuelva a cargarlos en un modelo de tipo `float32` con la misma arquitectura `MLP`.
-    1. A partir del número de bits de la mantisa, prediga el mayor error relativo que puede presentar un parámetro restaurado. Mida la diferencia absoluta máxima entre los valores restaurados y los originales. Para los parámetros cuyo valor original sea distinto de cero, mida también la diferencia relativa máxima. Si algún parámetro presenta un error relativo mayor que el previsto, explique por qué.
+    1. A partir del número de bits de la mantisa, prediga el mayor error relativo que puede presentar un parámetro restaurado. Mida la diferencia absoluta máxima entre los valores restaurados y los originales. Para los parámetros cuyo valor original sea distinto de cero, mida también la diferencia relativa máxima. Explique el caso de cualquier parámetro cuyo error relativo supere esa predicción.
     1. Compare las salidas que producen el modelo original y el `MLP` restaurado para la entrada `X`. Decida si el guardado y la carga con este cambio de tipo son aceptables para la inferencia.
     1. Adam mantiene una media móvil de los cuadrados de los gradientes. Calcule qué valor almacena `float16` para el cuadrado de un elemento del gradiente cuyo valor es $10^{-4}$. Explique por qué un checkpoint que permite reanudar el entrenamiento conserva el estado del optimizador en `float32`.
 
 <!--en:3b585cd8-->
 4. [extended] **Manifiesto resistente a fallos.** ●
-    1. Cree una herramienta que escriba el estado del modelo, el estado del optimizador y los metadatos en tres archivos, el último en formato JSON. Use para los tres nombres un prefijo nuevo que incluya el número de paso. Registre el nombre, el tamaño y la suma de comprobación de cada archivo en un único manifiesto. Después, publique los tres archivos dando al manifiesto su nombre definitivo.
+    1. Cree una herramienta que escriba el estado del modelo, el estado del optimizador y los metadatos en tres archivos, el último en formato JSON. Use para los tres nombres un prefijo nuevo que incluya el número de paso. Registre el nombre, el tamaño y la suma de comprobación de cada archivo en un único manifiesto. Después, publique los tres archivos al cambiar el nombre del manifiesto por el definitivo.
     1. Simule dos fallos. En el primero, el proceso se interrumpe después de escribir los tres archivos y antes de cambiar el nombre del manifiesto. En el segundo, se trunca uno de los archivos de un checkpoint ya publicado. Demuestre que, en el primer caso, la carga permite reanudar el entrenamiento desde el último checkpoint completo y que, en el segundo, se rechaza el checkpoint dañado.
     1. El cambio de nombre es atómico, por lo que quien lea el manifiesto encontrará la versión anterior o la nueva. POSIX no exige que los datos de los archivos renombrados lleguen al disco antes de que se registre allí el cambio de nombre. La función `os.fsync` fuerza la escritura en disco de los datos de un archivo o de las entradas de un directorio que aún estén en el búfer. Indique en qué puntos debe llamar la herramienta a `os.fsync` para que, tras un corte de alimentación, quede intacto el checkpoint anterior o el nuevo. Explique el motivo de cada llamada.
 
@@ -372,7 +372,7 @@ Un archivo `safetensors` almacena los metadatos pasivos y los bytes en bruto de 
 - Al restaurar los cinco componentes, se reproducen los pasos 201-205 hasta el último bit (diferencia de `0.0`). Si se omite el estado del generador de números aleatorios, se repiten los primeros minilotes:
 
 <!--en:06532e50-->
-::: {.slide title="Desestabilización de modelos próximos a la convergencia al descartar el estado del optimizador"}
+::: {.slide title="Descartar el estado del optimizador arruina modelos próximos a converger"}
 
 <!--en:0e67dda9-->
 [Aumento brusco de la pérdida al reinicializar Adam]{.kicker}
@@ -396,7 +396,7 @@ Para adaptar una ResNet-50 preentrenada en ImageNet ($\sim 25\text{M}$ parámetr
 [Detección de discrepancias que pasan inadvertidas al cargar un checkpoint]{.kicker}
 
 <!--en:988b4ab8-->
-- Al cargar pesos externos en una arquitectura modificada sin exigir una coincidencia exacta, revisar siempre las claves ausentes e inesperadas
+- Al cargar pesos externos en una arquitectura modificada sin exigir una coincidencia exacta, revisar siempre las claves ausentes e inesperadas.
 
 <!--en:1b2fa6cd-->
 ::: {.slide title="Interpretación del informe de claves de una carga parcial"}

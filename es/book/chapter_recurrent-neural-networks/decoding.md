@@ -5,7 +5,7 @@
 En las secciones anteriores del capítulo, evaluamos los modelos de lenguaje solo por la calidad de las probabilidades que asignan al siguiente token. Sin embargo, para *generar* texto, el modelo también debe elegir un token concreto en cada paso a partir de la distribución que predice. La elección importa mucho más de lo que cabría esperar, pues un mismo modelo produce textos muy distintos según la regla de selección. En la :numref:`sec_rnn-scratch` vimos la limitación de la regla más sencilla. Si el generador elige siempre el token más probable, pronto queda atrapado en bucles de repetición. ¿Cómo obtenemos entonces un texto fluido a partir de esas distribuciones?
 
 <!--en:783cf422-->
-Llamamos *decodificación* al algoritmo que convierte una secuencia de distribuciones del siguiente token en tokens de salida :cite:`Graves.2013,Holtzman.Buys.Du.ea.2020`. Las estrategias de decodificación se agrupan en dos grandes familias. Los algoritmos de *maximización* buscan una secuencia de salida con alta probabilidad conjunta según el modelo. En cambio, los algoritmos de *muestreo* (sampling) extraen cada token al azar tras modificar o recortar la cola poco fiable de la distribución. A continuación desarrollamos los algoritmos de cada familia y los comparamos. Todas las reglas de decodificación acceden al modelo de lenguaje exclusivamente a través de la distribución del siguiente token. Por eso, los algoritmos que construimos aquí se aplican sin cambios a cualquier modelo de lenguaje autorregresivo, ya sea una RNN, un modelo de espacio de estados o un Transformer.
+Llamamos *decodificación* al algoritmo que convierte una secuencia de distribuciones del siguiente token en tokens de salida :cite:`Graves.2013,Holtzman.Buys.Du.ea.2020`. Las estrategias de decodificación se agrupan en dos grandes familias. Los algoritmos de *maximización* buscan una secuencia de salida con alta probabilidad conjunta según el modelo. En cambio, los algoritmos de *muestreo* extraen cada token al azar tras modificar o recortar la cola poco fiable de la distribución. A continuación desarrollamos los algoritmos de cada familia y los comparamos. Todas las reglas de decodificación acceden al modelo de lenguaje exclusivamente a través de la distribución del siguiente token. Por eso, los algoritmos que construimos aquí se aplican sin cambios a cualquier modelo de lenguaje autorregresivo, ya sea una RNN, un modelo de espacio de estados o un Transformer.
 
 <!--en:bb75ee22-->
 ## El problema de la decodificación
@@ -35,13 +35,13 @@ Para los experimentos usamos la implementación concisa del modelo de lenguaje c
 A continuación construimos la celda recurrente `d2l.RNN` y el modelo de lenguaje `d2l.RNNLM` en sus versiones concisas, con $d = 512$, $h = 128$, dropout y una tasa de aprendizaje `lr=4`.
 
 <!--en:411f46c6-->
-Si entrenamos `model` durante 10 épocas y fijamos el umbral del recorte de gradientes (gradient clipping) con `gradient_clip_val=1`, volvemos a obtener una perplejidad de validación cercana a 60 en *The Time Machine*.
+Si entrenamos `model` durante 10 épocas y fijamos el umbral del recorte de gradientes con `gradient_clip_val=1`, volvemos a obtener una perplejidad de validación cercana a 60 en *The Time Machine*.
 
 <!--en:366c915e-->
-Todos los algoritmos de decodificación de esta sección acceden al modelo de lenguaje mediante una única interfaz independiente del modelo. La función `step_fn(ids)` recibe los identificadores de los tokens que forman el prefijo hasta ese paso y devuelve un vector de NumPy de una dimensión con los logits del siguiente token. Como la función devuelve directamente arrays de NumPy, podemos escribir cada decodificador una sola vez para los cuatro frameworks. Omitimos a propósito el estado oculto explícito porque cualquier modelo autorregresivo, ya sea recurrente o un Transformer, admite esa misma firma.
+Todos los algoritmos de decodificación de esta sección acceden al modelo de lenguaje mediante una única interfaz independiente del modelo. La función `step_fn(ids)` recibe los identificadores de los tokens que forman el prefijo hasta ese paso y devuelve un vector 1D de NumPy con los logits del siguiente token. Como la función devuelve directamente arrays de NumPy, podemos escribir cada decodificador una sola vez para los cuatro frameworks. Omitimos a propósito el estado oculto explícito porque cualquier modelo autorregresivo, ya sea recurrente o un Transformer, admite esa misma firma.
 
 <!--en:24cee4d5-->
-`tf.function` con `jit_compile=True` compila la pasada hacia adelante con XLA una vez por cada forma de entrada. Por eso, añadimos ceros al final de cada prefijo hasta que su longitud sea un múltiplo de 32 tokens. Así solo compilamos unas pocas formas. La red lee la secuencia de izquierda a derecha, por lo que el relleno (padding) no modifica los logits de la última posición real, que es donde los leemos.
+`tf.function` con `jit_compile=True` compila la pasada hacia adelante con XLA una vez por cada forma de entrada. Por eso, añadimos ceros al final de cada prefijo hasta que su longitud sea un múltiplo de 32 tokens. Así solo compilamos unas pocas formas. La red lee la secuencia de izquierda a derecha, por lo que el relleno no modifica los logits de la última posición real, que es donde los leemos.
 
 <!--en:780a38f6-->
 `nnx.jit` compila la pasada hacia adelante una vez por cada forma de entrada. Por eso, añadimos ceros al final de cada prefijo hasta que su longitud sea un múltiplo de 32 tokens. Así solo compilamos unas pocas formas. La red lee la secuencia de izquierda a derecha, por lo que el relleno no modifica los logits de la última posición real, que es donde los leemos.
@@ -171,7 +171,7 @@ Aun así, los diagnósticos automáticos permiten detectar fallos concretos. Par
 Las dos métricas varían claramente en sentidos opuestos. Ambas estrategias de maximización alcanzan una log-probabilidad por token mucho mayor que cualquiera de los muestreadores. La búsqueda en haz suele superar por poco a la decodificación voraz. Sin embargo, ambas obtienen puntuaciones muy bajas en distinct-3 porque repiten la mayoría de sus 3-gramas. Los cuatro muestreadores alcanzan valores de distinct-3 cercanos a 1. Así se reproduce a pequeña escala el mismo compromiso entre verosimilitud y diversidad que documentaron :citet:`Holtzman.Buys.Du.ea.2020`.
 
 <!--en:7dceee42-->
-Con las cuatro reglas de muestreo, la diversidad se acerca al máximo, mientras que la log-probabilidad por token permite distinguirlas con claridad. El muestreo ancestral puro ($\tau = 1$) da la log-probabilidad media más baja (unos $-4$ nats por token). Los tres métodos de muestreo truncado elevan considerablemente esa media sin reducir el valor de distinct-3. Como cabía esperar por los recuentos anteriores de tokens conservados, top-$p$ ($0.9$) es la regla que más se acerca al muestreo puro, pues conserva el soporte más amplio de los tres métodos de truncamiento. Las reglas top-$k$ ($20$) y min-$p$ ($0.05$) descartan más tokens y elevan la log-probabilidad por token en aproximadamente un nat. Así comprobamos que truncar la cola produce el efecto buscado.
+Con las cuatro reglas de muestreo, la diversidad se acerca al máximo, mientras que la log-probabilidad por token permite distinguirlas con claridad. El muestreo ancestral puro ($\tau = 1$) da la log-probabilidad media más baja (unos $-4$ nats por token). Los tres métodos de muestreo truncado elevan considerablemente la verosimilitud sin reducir el valor de distinct-3. Como cabía esperar por los recuentos anteriores de tokens conservados, top-$p$ ($0.9$) es la regla que más se acerca al muestreo puro, pues conserva el soporte más amplio de los tres métodos de truncamiento. Las reglas top-$k$ ($20$) y min-$p$ ($0.05$) descartan más tokens y elevan la log-probabilidad por token en aproximadamente un nat. Así comprobamos que truncar la cola produce el efecto buscado.
 
 <!--en:b390c2f2-->
 Las métricas automáticas como distinct-3 ayudan a detectar fallos concretos, pero no miden la coherencia, la veracidad ni el estilo. En última instancia, la calidad del texto en la generación abierta se juzga mediante lectores o evaluadores calibrados para aproximar el juicio humano. En tareas restringidas como la traducción, podemos comparar las salidas generadas con salidas de referencia. En suma, la perplejidad orienta la elección del *modelo*, mientras que las preferencias humanas o los benchmarks específicos de la tarea orientan la elección del *decodificador*.
@@ -183,7 +183,7 @@ Las métricas automáticas como distinct-3 ayudan a detectar fallos concretos, p
 Diseñamos `step_fn` como una función sin estado para poder usarla con cualquier modelo autorregresivo. Por eso, cada vez que generamos un token, volvemos a ejecutar la RNN sobre *todo* el prefijo. Generar una continuación de $T$ tokens cuesta así $O(T^2)$ actualizaciones de la celda. La generación autorregresiva es, además, *secuencial* por naturaleza. En el entrenamiento con teacher forcing se conocen de antemano los tokens de todas las posiciones. Durante la generación, en cambio, solo podemos puntuar el token $t + 1$ una vez elegido el token $t$. Esta dependencia secuencial es inevitable, pero una RNN puede prescindir por completo del recálculo cuadrático. Como el estado oculto ya resume el prefijo, basta con pasarlo de un paso al siguiente, como hacía `predict` en la :numref:`sec_rnn-scratch`. Así el costo se reduce a una sola actualización de la celda por token, sea cual sea la longitud de la secuencia. Los modelos sin estado recurrente evitan ese mismo recálculo al almacenar en caché lo que calcularon para cada token anterior. En ese caso, el costo en memoria crece con la longitud del prefijo (:numref:`chap_attention`).
 
 <!--en:6b36e163-->
-La principal ventaja de los modelos de lenguaje recurrentes en cuanto a eficiencia es que tanto el cálculo como la memoria necesarios por token generado se mantienen constantes. Ese mismo estado de tamaño fijo es también el cuello de botella (bottleneck) del modelo. Toda la información que conserva del prefijo debe caber en solo 128 números de punto flotante (:numref:`subsec_rnn-constant-memory`). Ninguna técnica de decodificación puede recuperar matices si las distribuciones del siguiente token no captan la estructura de largo alcance. Aun así, como los decodificadores tratan el modelo como una caja negra, todos los algoritmos que desarrollamos aquí se aplican sin cambios a modelos mucho más potentes.
+La principal ventaja de los modelos de lenguaje recurrentes en cuanto a eficiencia es que tanto el cálculo como la memoria necesarios por token generado se mantienen constantes. Ese mismo estado de tamaño fijo es también el cuello de botella del modelo. Toda la información que conserva del prefijo debe caber en solo 128 números de punto flotante (:numref:`subsec_rnn-constant-memory`). Ninguna técnica de decodificación puede recuperar matices si las distribuciones del siguiente token no captan la estructura de largo alcance. Aun así, como los decodificadores tratan el modelo como una caja negra, todos los algoritmos que desarrollamos aquí se aplican sin cambios a modelos mucho más potentes.
 
 <!--en:b8e3a8a0-->
 Con esto concluye la parte *Fundamentos*, en el punto donde se bifurcan las arquitecturas. La RNN predice el texto con un costo constante por token, pero en la práctica solo aprovecha los dos o tres últimos tokens del historial (:numref:`sec_rnn-scratch`). Como los gradientes se desvanecen en unos pocos pasos (:numref:`sec_bptt`), es poco probable que aprenda a aprovechar muchos más tokens. A partir de aquí se abren dos caminos. El primero conserva un estado de tamaño fijo y rediseña la recurrencia para que los gradientes se propaguen a lo largo de muchos pasos (:numref:`chap_modern_rnn`). El segundo prescinde de la compresión a un tamaño fijo. Conserva una representación de cada token anterior y aplica directamente a esas representaciones el mecanismo de *atención* (:numref:`chap_attention`), con un costo que crece con la longitud de la secuencia. Este mecanismo ocupa un lugar central en los modelos de lenguaje de gran tamaño modernos. Los tokenizadores de subpalabras, la evaluación en bits por byte y los algoritmos de decodificación de este capítulo se aplican directamente a cualquiera de estas arquitecturas.
@@ -315,7 +315,7 @@ La **búsqueda en haz** mitiga la miopía de la búsqueda voraz. En cada paso, e
 - **Por qué la log-verosimilitud sin normalizar ($\beta = 0$) favorece las secuencias cortas:** Cada término cumple $\log P \le 0$. Por tanto, al añadir tokens, la log-probabilidad acumulada nunca aumenta, lo que favorece la emisión prematura de `<eos>`.
 
 <!--en:9943224d-->
-- **Exponente de interpolación $\beta \in [0, 1]$ (Wu et al., 2016):** Con $\beta \approx 0.75$ se logra un equilibrio entre la log-probabilidad acumulada y la log-probabilidad media por token ($\beta = 1$).
+- **Exponente de interpolación $\beta \in [0, 1]$ (Wu et al., 2016):** Con $\beta \approx 0.75$ se logra un equilibrio entre la verosimilitud acumulada y la media por token ($\beta = 1$).
 
 <!--en:2645036f-->
 ::: {.slide title="Implementación de la búsqueda en haz con normalización por longitud"}
@@ -333,7 +333,7 @@ De cada prefijo activo pueden quedar como máximo $w$ extensiones en el haz, por
 [Implementación desde cero y evaluación]{.kicker}
 
 <!--en:68b42c71-->
-- **Mayor probabilidad según el modelo y repetición persistente:** Al ampliar el haz ($w = 1 \to 4$), se obtienen continuaciones con puntuaciones menos negativas al normalizar la log-probabilidad por longitud. Aun así, en la generación abierta el texto acaba repitiendo las mismas frases.
+- **Mayor verosimilitud según el modelo y repetición persistente:** Al ampliar el haz ($w = 1 \to 4$), se obtienen continuaciones con puntuaciones menos negativas al normalizar la log-probabilidad por longitud. Aun así, en la generación abierta el texto acaba repitiendo las mismas frases.
 
 <!--en:3fdbf6ef-->
 ::: {.slide title="Muestreo ancestral y el problema de la cola poco fiable"}
@@ -342,7 +342,7 @@ De cada prefijo activo pueden quedar como máximo $w$ extensiones en el haz, por
 [Métodos de muestreo: motivación]{.kicker}
 
 <!--en:27761e91-->
-- **Por qué el muestreo puro puede desviar la generación (Holtzman et al., 2020):** La función softmax asigna probabilidad positiva a los $|\mathcal{V}| = 1{,}027$ tokens. Tras `'The Time Traveller'`, los 140-174 tokens más probables reúnen el $90\%$ de la masa. Los $\sim 850$-890 tokens poco plausibles de la cola se reparten **hasta el $10\%$ en cada paso**.
+- **Por qué el muestreo puro puede desviar la generación (Holtzman et al., 2020):** La función softmax asigna probabilidad positiva a los $|\mathcal{V}| = 1{,}027$ tokens. Tras `'The Time Traveller'`, los 140 a 174 tokens más probables reúnen el $90\%$ de la masa. Los $\sim 850$ a 890 tokens poco plausibles de la cola se reparten **hasta el $10\%$ en cada paso**.
 
 <!--en:9d242715-->
 - **Riesgo acumulado en 50 pasos:** Con una probabilidad del $10\%$ de extraer un token de la cola en cada paso, solo una fracción de $(1 - 0.1)^{50} \approx 0.005$ de las continuaciones de 50 tokens evita introducir un token de la cola que desvíe el contexto posterior.
@@ -360,7 +360,7 @@ El **escalado por temperatura** divide el vector de logits $\mathbf{o} \in \math
 - **Tres regímenes:** Cuando $\tau \to 0^+$, el muestreo converge a la elección voraz y determinista del token más probable. Con $\tau = 1$ se recupera el muestreo ancestral sin cambios. Con $\tau > 1$ la distribución se aplana y se acerca a la uniforme (con $\tau = 2.0$, los bytes de la cola producen texto que deja de ser reconocible como inglés e incluso secuencias no válidas en UTF-8).
 
 <!--en:bfc1116f-->
-- **Por qué la temperatura por sí sola es poco selectiva:** Reducir $\tau$ (p. ej., a $\tau = 0.5$) suprime la cola poco fiable solo a costa de reducir drásticamente la diversidad entre los 3-5 tokens plausibles más probables.
+- **Por qué la temperatura por sí sola es poco selectiva:** Reducir $\tau$ (p. ej., a $\tau = 0.5$) suprime la cola poco fiable solo a costa de reducir drásticamente la diversidad entre los 3 a 5 tokens plausibles más probables.
 
 <!--en:01ad918e-->
 ::: {.slide title="Tres reglas de truncamiento de la cola: top-k, top-p y min-p"}
@@ -429,7 +429,7 @@ Tras el prefijo `'The Time Traveller'`, el siguiente token es incierto. Tras `'T
 - **Cuando el modelo predice con confianza (`'The Time'`, $P_{\max}$ alta):** Top-$k = 20$ admite sin necesidad 19 tokens poco probables. Tanto top-$p$ como min-$p$ reducen drásticamente la selección a unos pocos candidatos.
 
 <!--en:ade848a3-->
-- **Cuando la predicción es incierta (`'The Time Traveller'`, probabilidades similares entre los tokens más probables):** Para acumular el $90\%$ de la masa de probabilidad, **top-$p = 0.9$ debe adentrarse en la cola y conservar unos 140-175 tokens**. En cambio, **min-$p = 0.05$ solo conserva los tokens cuya probabilidad es como máximo $20\times$ menor que la máxima** (entre unas 10 y 30 opciones plausibles).
+- **Cuando la predicción es incierta (`'The Time Traveller'`, probabilidades similares entre los tokens más probables):** Para acumular el $90\%$ de la masa de probabilidad, **top-$p = 0.9$ debe adentrarse en la cola y conservar entre 140 y 175 tokens**. En cambio, **min-$p = 0.05$ solo conserva los tokens cuya probabilidad es como máximo $20\times$ menor que la máxima** (entre unas 10 y 30 opciones plausibles).
 
 <!--en:5bd961bb-->
 ::: {.slide title="Comparación del texto generado con distintas estrategias de decodificación" layout="tall-output"}
@@ -456,7 +456,7 @@ Para cuantificar el compromiso entre la **verosimilitud según el modelo** (log-
 - **Pérdida de diversidad al maximizar:** La decodificación voraz y la búsqueda en haz ($w = 4$) alcanzan las mayores log-probabilidades por token (de $\approx -1.5$ a $-2.2$ nats, con ventaja para la búsqueda en haz). Sin embargo, sus puntuaciones `distinct-3` caen a $\approx 0.15\text{--}0.30$ porque más del $70\%$ de las ocurrencias de 3-gramas son repeticiones.
 
 <!--en:81167cad-->
-- **Equilibrio con el muestreo truncado:** El muestreo puro ($\tau = 1$) alcanza un valor de `distinct-3` de $\approx 0.99$, pero la log-probabilidad es baja ($\approx -4.0$ nats por token). Con `top-k=20` y `min-p=0.05` se conserva casi la misma diversidad (`distinct-3` $\approx 0.97\text{--}0.99$) y la log-probabilidad por token aumenta en un nat, hasta $\approx -2.9$ nats.
+- **Equilibrio con el muestreo truncado:** El muestreo puro ($\tau = 1$) alcanza un valor de `distinct-3` de $\approx 0.99$, pero con baja verosimilitud ($\approx -4.0$ nats por token). Con `top-k=20` y `min-p=0.05` se conserva casi la misma diversidad (`distinct-3` $\approx 0.97\text{--}0.99$) y la log-probabilidad por token aumenta en un nat, hasta $\approx -2.9$ nats.
 
 <!--en:632b4a2f-->
 ::: {.slide title="Por qué la perplejidad evalúa los modelos y no los decodificadores"}

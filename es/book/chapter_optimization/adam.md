@@ -2,7 +2,7 @@
 # Adam y AdamW
 
 <!--en:ef5fe0e6-->
-En la :numref:`sec_test_models` vimos que, en `TinyLM`, el SGD con minilotes (minibatch SGD) y sin momentum necesitó una tasa de aprendizaje (learning rate) de $\eta = 0.5$ para alcanzar una pérdida de unos $2.1$ nats por byte. Con $\eta = 3 \times 10^{-3}$, una tasa de aprendizaje más de cien veces menor, Adam alcanza una pérdida de $1.59$ nats por byte en los mismos $2{,}000$ pasos, como comprobaremos más adelante. ¿Por qué se entrena el modelo más rápido con un optimizador cuya tasa de aprendizaje nominal es cien veces menor? ¿Por qué es Adam la opción predeterminada universal para los Transformers?
+En la :numref:`sec_test_models` vimos que, en `TinyLM`, el SGD con minilotes sin momentum necesitó una tasa de aprendizaje de $\eta = 0.5$ para alcanzar una pérdida de unos $2.1$ nats por byte. Con $\eta = 3 \times 10^{-3}$, una tasa de aprendizaje más de cien veces menor, Adam alcanza una pérdida de $1.59$ nats por byte en los mismos $2{,}000$ pasos, como comprobaremos más adelante. ¿Por qué se entrena el modelo más rápido con un optimizador cuya tasa de aprendizaje nominal es cien veces menor? ¿Por qué es Adam la opción predeterminada universal para los Transformers?
 
 <!--en:894e3ede-->
 En la :numref:`sec_momentum` vimos que el momentum promedia los gradientes a lo largo del tiempo, pero sigue aplicando un único tamaño de paso escalar a todos los parámetros. En las redes profundas, sobre todo en los Transformers, las magnitudes de los gradientes difieren en varios órdenes de magnitud entre los embeddings, las proyecciones de atención, las capas de los MLP y los parámetros de normalización. **Adam** (*Adaptive Moment Estimation*, :citet:`Kingma.Ba.2014`) combina el momentum con un precondicionador que utiliza la media cuadrática (root mean square, RMS) del gradiente de cada coordenada. El precondicionamiento por coordenada evolucionó con **AdaGrad** :cite:`Duchi.Hazan.Singer.2011` y **RMSProp** :cite:`Tieleman.Hinton.2012`. Al dividir la actualización de cada coordenada por la escala histórica de su gradiente, la tasa de aprendizaje $\eta$ pasa a determinar directamente la longitud del paso en el espacio de parámetros, en vez de multiplicar los gradientes sin normalizar.
@@ -32,10 +32,10 @@ Como $\mathbf{s}_t$ acumula los cuadrados de los gradientes de forma monótona y
 Observemos dos propiedades de la :eqref:`eq_rmsprop`:
 
 <!--en:246c077e-->
-1. **Amplificación del paso inicial sin corrección de sesgo:** Como $\mathbf{v}_0 = \mathbf{0}$, en el primer paso tenemos $\mathbf{v}_1 = (1 - \beta_2)\mathbf{g}_1^2$. Si el término de estabilización del denominador es despreciable, esto produce un salto inicial excesivo de magnitud $\eta/\sqrt{1-\beta_2} \approx 3.16\,\eta$ con $\beta_2 = 0.9$ (y de $31.6\,\eta$ con $\beta_2 = 0.999$).
+1. **Amplificación del paso inicial sin corrección de sesgo:** Como $\mathbf{v}_0 = \mathbf{0}$, en el primer paso tenemos $\mathbf{v}_1 = (1 - \beta_2)\mathbf{g}_1^2$, lo que produce un salto inicial excesivo de magnitud $\eta/\sqrt{1-\beta_2} \approx 3.16\,\eta$ con $\beta_2 = 0.9$ (y de $31.6\,\eta$ con $\beta_2 = 0.999$).
 
 <!--en:a4103cec-->
-2. **Longitud del paso normalizada:** Cuando la magnitud del gradiente de una coordenada se mantiene casi constante, $\sqrt{v_t} \approx |g_t|$. Mientras el término de estabilización sea despreciable frente a esa magnitud, la actualización mide $\approx \eta$ incluso para valores pequeños de $|g_t|$. En ese régimen, un método adaptativo con tasa de aprendizaje constante oscila en un entorno de tamaño $O(\eta)$ alrededor del mínimo hasta que se reduce $\eta$ según el programa de la tasa de aprendizaje (:numref:`sec_scheduler`).
+2. **Longitud del paso normalizada:** Cuando la magnitud del gradiente de una coordenada se mantiene casi constante, $\sqrt{v_t} \approx |g_t|$ y la actualización tiene magnitud $\approx \eta$ por pequeño que sea $|g_t|$. Cerca de un mínimo, un método adaptativo con tasa de aprendizaje constante oscila en un entorno de tamaño $O(\eta)$ alrededor del mínimo hasta que se reduce $\eta$ según el programa de la tasa de aprendizaje (:numref:`sec_scheduler`).
 
 <!--en:7d762b3b-->
 ### Adam y la corrección de sesgo
@@ -44,10 +44,10 @@ Observemos dos propiedades de la :eqref:`eq_rmsprop`:
 **Adam** :cite:`Kingma.Ba.2014` combina una EMA del primer momento (el momentum, $\mathbf{m}_t$) con una EMA del segundo momento no centrado ($\mathbf{v}_t$). Aplica a ambos estimadores una **corrección de sesgo** (bias correction) que compensa exactamente el efecto de la inicialización en cero. Al desarrollar la recurrencia obtenemos $\mathbf{v}_t = (1-\beta_2)\sum_{s=1}^t \beta_2^{t-s}\mathbf{g}_s^2$ a partir de $\mathbf{v}_0 = \mathbf{0}$. Vemos así que los pesos suman $1 - \beta_2^t$ en lugar de $1$. Al dividir las dos medias por $1 - \beta_1^t$ y $1 - \beta_2^t$, respectivamente, obtenemos los estimadores de los momentos $\hat{\mathbf{m}}_t$ y $\hat{\mathbf{v}}_t$, que son insesgados si los momentos se mantienen constantes:
 
 <!--en:7a1252af-->
-Para actualizar los parámetros, dividimos el primer momento con corrección de sesgo por la suma de la escala RMS de cada coordenada, $\sqrt{\hat{\mathbf{v}}_t}$, y el término de estabilización:
+Para actualizar los parámetros, dividimos el primer momento con corrección de sesgo por la escala RMS de cada coordenada $\sqrt{\hat{\mathbf{v}}_t}$:
 
 <!--en:5c2b5f66-->
-Los valores predeterminados habituales son $\beta_1 = 0.9$, $\beta_2 = 0.999$ (o $\beta_2 = 0.95$ al entrenar modelos de lenguaje de gran tamaño :cite:`brown2020language`) y $\epsilon = 10^{-8}$. En el paso $t = 1$ se cumple que $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ y $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$. Por tanto, si se desprecia el término del denominador que evita la división por cero, el paso inicial es $-\eta\,\operatorname{sign}(\mathbf{g}_1)$.
+Los valores predeterminados habituales son $\beta_1 = 0.9$, $\beta_2 = 0.999$ (o $\beta_2 = 0.95$ al entrenar modelos de lenguaje de gran tamaño :cite:`brown2020language`) y $\epsilon = 10^{-8}$. En el paso $t = 1$ se cumple que $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ y $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$, de modo que el paso inicial es exactamente $-\eta\,\operatorname{sign}(\mathbf{g}_1)$.
 
 <!--en:e2a17231-->
 En general, si cambiamos la escala del gradiente de la función objetivo en cualquier coordenada por un factor positivo $c > 0$, tanto $\hat{m}_{t,i}$ como $\sqrt{\hat{v}_{t,i}}$ se multiplican por $c$. Su cociente permanece invariante cuando $\epsilon \to 0$. Por tanto, **en Adam, $\eta$ determina directamente la longitud del paso por coordenada en el espacio de parámetros**. Si el gradiente mantiene el mismo signo, la coordenada se desplaza $\approx \eta$ por paso. Si predomina el ruido de media cero, la magnitud cuadrática media del desplazamiento por paso es $\approx \eta\sqrt{(1-\beta_1)/(1+\beta_1)} \approx 0.23\,\eta$.
@@ -71,10 +71,10 @@ A continuación, definimos `gradients(model, data)` para calcular la media cuadr
 Agrupamos los tensores en los $8$ tipos de parámetros según su función mediante `rms_by_kind`. Para cada grupo, comparamos la magnitud RMS de los gradientes en el paso $0$ y en el paso $500$ junto con la longitud normalizada del paso de Adam $\|\Delta\mathbf{x}\|_{\text{RMS}} / \eta$:
 
 <!--en:4bbed372-->
-En la inicialización, el cociente entre la mayor y la menor de las magnitudes de los gradientes sin normalizar es **de $40\times$** (desde $\sim 2 \times 10^{-4}$ en los embeddings de tokens hasta $\sim 7 \times 10^{-3}$ en los sesgos). En el paso $500$, ese cociente es **de $15\times$**. Con una única tasa de aprendizaje escalar, el SGD modifica los grupos con los mayores gradientes (los sesgos, los parámetros de LayerNorm y el cabezal de salida) $15\text{--}40\times$ más rápido que los embeddings. Con Adam, los tamaños de paso de los ocho grupos de parámetros se concentran en un intervalo estrecho, con un cociente de aproximadamente $2\times$ entre los extremos ($0.1\eta\text{--}0.3\eta$ antes de dividir por la tasa de aprendizaje, cerca de lo que predice el cociente para ruido puro, $\sqrt{(1-\beta_1)/(1+\beta_1)} \approx 0.23$).
+En la inicialización, el cociente entre la mayor y la menor de las magnitudes de los gradientes sin normalizar es **de $40\times$** (desde $\sim 2 \times 10^{-4}$ en los embeddings de tokens hasta $\sim 7 \times 10^{-3}$ en los sesgos). En el paso $500$, ese cociente es **de $15\times$**. Con una única tasa de aprendizaje escalar, el SGD modifica los grupos con los mayores gradientes (los sesgos, los parámetros de LayerNorm y el cabezal de salida) $15\text{--}40\times$ más rápido que los embeddings. Con Adam, los tamaños de paso de los ocho grupos de parámetros se concentran en un intervalo estrecho, con un cociente de aproximadamente $2\times$ entre los extremos ($0.1\eta\text{--}0.3\eta$, cerca de lo que predice el cociente para ruido puro, $\sqrt{(1-\beta_1)/(1+\beta_1)} \approx 0.23$).
 
 <!--en:9fc21fb7-->
-En `TinyLM`, las escalas de los gradientes se sitúan aproximadamente en el intervalo $10^{-4}\text{--}10^{-2}$ y la media móvil exponencial de Adam incluye el factor $(1-\beta_1) = 0.1$. Por eso, con $\eta \sim 3 \times 10^{-3}$, Adam actualiza los parámetros con pasos de magnitud comparable a los del SGD con momentum de $0.9$ y $\eta \sim 0.3$. Para comparar los dos optimizadores con las mismas $3$ semillas (seed), primero definimos las clausuras (closure) `make_lm`, `make_sgd` y `make_adam`, que crean el modelo y los optimizadores:
+En `TinyLM`, las escalas de los gradientes se sitúan aproximadamente en el intervalo $10^{-4}\text{--}10^{-2}$ y la media móvil exponencial de Adam incluye el factor $(1-\beta_1) = 0.1$. Por eso, con $\eta \sim 3 \times 10^{-3}$, Adam actualiza los parámetros con pasos de magnitud comparable a los del SGD con momentum de $0.9$ y $\eta \sim 0.3$. Para comparar los dos optimizadores con las mismas $3$ semillas, primero definimos las clausuras `make_lm`, `make_sgd` y `make_adam`, que crean el modelo y los optimizadores:
 
 <!--en:b105798f-->
 Para cada semilla, partimos de los mismos pesos iniciales en todos los ensayos. En el barrido de tasas de aprendizaje, probamos el SGD con momentum para $\eta \in \{0.1, 0.3, 0.5, 1.0\}$ y Adam para $\eta \in \{3 \times 10^{-4}, 10^{-3}, 3 \times 10^{-3}, 10^{-2}, 3 \times 10^{-2}\}$:
@@ -233,7 +233,7 @@ Métodos con tasa de aprendizaje adaptativa: AdaGrad, RMSProp, Adam y AdamW<br>*
 ::: {.slide title="AdaGrad: precondicionamiento mediante la suma acumulada de los cuadrados de los gradientes"}
 
 <!--en:a292733c-->
-[Cambio de escala por coordenada]{.kicker}
+[Escalado por coordenadas]{.kicker}
 
 <!--en:b6dc4e9f-->
 **AdaGrad** (Duchi et al., 2011) acumula los cuadrados de los gradientes elemento a elemento según $\mathbf{s}_t = \mathbf{s}_{t-1} + \mathbf{g}_t^2$, a partir de $\mathbf{s}_0 = \mathbf{0}$. Divide el paso de cada coordenada por el elemento correspondiente de $\sqrt{\mathbf{s}_t + \epsilon}$:
@@ -267,10 +267,10 @@ Métodos con tasa de aprendizaje adaptativa: AdaGrad, RMSProp, Adam y AdamW<br>*
 [Saltos iniciales y oscilación en la fase final]{.kicker}
 
 <!--en:88ac056d-->
-- **1. Amplificación del paso por la inicialización en cero:** Se parte de $\mathbf{v}_0 = \mathbf{0}$. En el paso 1 se obtiene $\mathbf{v}_1 = (1-\beta_2)\mathbf{g}_1^2$. Si se desprecia el término de estabilización, el salto excesivo tiene magnitud $|\Delta x_{1,i}| = \frac{\eta}{\sqrt{1-\beta_2}}$ ($3.16\,\eta$ con $\beta_2=0.9$ y **$31.6\,\eta$** con $\beta_2=0.999$).
+- **1. Amplificación del paso por la inicialización en cero:** Desde $\mathbf{v}_0 = \mathbf{0}$, el paso 1 calcula $\mathbf{v}_1 = (1-\beta_2)\mathbf{g}_1^2$ y produce un salto excesivo $|\Delta x_{1,i}| = \frac{\eta}{\sqrt{1-\beta_2}}$ ($3.16\,\eta$ con $\beta_2=0.9$ y **$31.6\,\eta$** con $\beta_2=0.999$).
 
 <!--en:cca5b714-->
-- **2. Pasos que no se acortan cerca del mínimo:** Si $|g_t|$ se mantiene casi constante cerca de un mínimo, $\sqrt{v_t} \approx |g_t|$. Si se desprecia el término de estabilización, la actualización se aproxima a $-\eta\,\operatorname{sign}(g_t)$, de longitud fija $\eta$. En la oscilación simétrica, la coordenada se mueve dentro de un margen de $\pm\eta/2$ hasta que $\eta_t \to 0$ (§{sec_scheduler}).
+- **2. Pasos que no se acortan cerca del mínimo:** Cerca de un mínimo donde $|g_t|$ varía poco, $\sqrt{v_t} \approx |g_t|$ y el paso es $-\eta\,\operatorname{sign}(g_t)$, de longitud fija $\eta$, por lo que oscila dentro de $\pm\eta/2$ hasta que $\eta_t \to 0$ (§{sec_scheduler}).
 
 <!--en:24d3e5ec-->
 ::: {.slide title="Adam: primer y segundo momento con corrección de sesgo"}
@@ -296,12 +296,12 @@ Métodos con tasa de aprendizaje adaptativa: AdaGrad, RMSProp, Adam y AdamW<br>*
 [Geometría de Adam]{.kicker}
 
 <!--en:5d1ad436-->
-- **Magnitud del paso 1 cuando se desprecia épsilon:** En $t = 1$ se cumple que $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ y $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$. Si $\sqrt{\hat{v}_{1,i}} \gg \epsilon$, se puede despreciar épsilon y se obtiene
+- **Magnitud exacta en el paso 1:** En $t = 1$, $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ y $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$, por lo que para $\sqrt{\hat{v}_{1,i}} \gg \epsilon$:
   $$\Delta x_{1,i} = -\eta\,\frac{g_{1,i}}{|g_{1,i}|} = -\eta\,\operatorname{sign}(g_{1,i})$$
   Cada coordenada se desplaza **$\pm\eta$** en el paso 1 (una diagonal de $45^\circ$ en el valle).
 
 <!--en:e58d319f-->
-- **Invariancia ante un cambio de escala diagonal:** Al multiplicar la pérdida o la componente del gradiente de la coordenada $i$ por $c > 0$, se obtiene $g_{t,i} \to c\,g_{t,i}$, $\hat{m}_{t,i} \to c\,\hat{m}_{t,i}$ y $\sqrt{\hat{v}_{t,i}} \to c\sqrt{\hat{v}_{t,i}}$. Si el término de estabilización es despreciable, el factor $c$ se cancela en el cociente que determina el paso.
+- **Invariancia ante un cambio de escala diagonal:** Al multiplicar la pérdida o la componente del gradiente de la coordenada $i$ por $c > 0$, se obtiene $g_{t,i} \to c\,g_{t,i}$, $\hat{m}_{t,i} \to c\,\hat{m}_{t,i}$ y $\sqrt{\hat{v}_{t,i}} \to c\sqrt{\hat{v}_{t,i}}$. El factor $c$ se cancela en el cociente.
 
 <!--en:1dadfca4-->
 - **Longitudes características del paso:** Si el gradiente mantiene el signo y una magnitud aproximadamente constante, la longitud del paso es $\approx \eta$. En el modelo de ruido de media cero, la media cuadrática de la longitud del paso es $\approx \eta\sqrt{\frac{1-\beta_1}{1+\beta_1}} \approx 0.23\,\eta$.
@@ -327,7 +327,7 @@ Para cada tensor de parámetros entrenables se mantienen un contador de pasos $t
   - **En el paso 500:** La media cuadrática del gradiente aún varía por un **factor de $15\times$**.
 
 <!--en:7d8bb88a-->
-- **Cómo reduce Adam las diferencias:** Al dividir por $\sqrt{\hat{\mathbf{v}}_t}$, el paso normalizado $\|\Delta\mathbf{x}\|_{\text{RMS}}/\eta$ varía entre los $8$ grupos por un **factor de apenas $2\times$ ($0.12\text{--}0.28\,\eta$ antes de dividir por la tasa de aprendizaje)**.
+- **Cómo reduce Adam las diferencias:** Al dividir por $\sqrt{\hat{\mathbf{v}}_t}$, el paso normalizado $\|\Delta\mathbf{x}\|_{\text{RMS}}/\eta$ varía entre los $8$ grupos por un **factor de apenas $2\times$ ($0.12\text{--}0.28\,\eta$)**.
 
 <!--en:500c43fe-->
 ::: {.slide title="Barrido de valores de la tasa de aprendizaje: Adam frente a SGD con momentum" layout="tall-output"}
@@ -359,10 +359,10 @@ Para cada tensor de parámetros entrenables se mantienen un contador de pasos $t
 [Funcionamiento y casos límite]{.kicker}
 
 <!--en:2bef4448-->
-- **Descenso por el signo del gradiente con suavizado:** Con $\beta_1 = \beta_2 = 0, \epsilon = 0$, el paso en las coordenadas con gradiente distinto de cero viene dado por $\mathbf{x}_{t+1} = \mathbf{x}_t - \eta\,\operatorname{sign}(\mathbf{g}_t)$. Al añadir momentum, el descenso por el signo del gradiente reproduce la ventaja de Adam sobre el SGD en los Transformers (Kunstner et al., 2023).
+- **Descenso por el signo del gradiente con suavizado:** Con $\beta_1 = \beta_2 = 0, \epsilon = 0$, se obtiene $\mathbf{x}_{t+1} = \mathbf{x}_t - \eta\,\operatorname{sign}(\mathbf{g}_t)$. Al añadir momentum, el descenso por el signo del gradiente reproduce la ventaja de Adam sobre el SGD en los Transformers (Kunstner et al., 2023).
 
 <!--en:2a04100f-->
-- **Límite superior de la tasa de aprendizaje impuesto por $\epsilon$:** Se cumple $\frac{\eta}{\sqrt{\hat{v}_{t,i}} + \epsilon} \le \frac{\eta}{\epsilon}$. Si $\epsilon \gg \sqrt{\hat{v}_{t,i}}$ y la corrección de sesgo del primer momento es despreciable, Adam se reduce al SGD con momentum y tasa de aprendizaje $(1-\beta_1)\eta/\epsilon$.
+- **Límite superior de la tasa de aprendizaje impuesto por $\epsilon$:** Se cumple $\frac{\eta}{\sqrt{\hat{v}_{t,i}} + \epsilon} \le \frac{\eta}{\epsilon}$. Para $\epsilon \gg \sqrt{\hat{v}_{t,i}}$, Adam se reduce al SGD con momentum y tasa de aprendizaje $(1-\beta_1)\eta/\epsilon$.
 
 <!--en:99be6189-->
 - **Por qué $\beta_2$ no debe ser demasiado pequeño (Reddi et al., 2018):** Si $\beta_2$ es demasiado pequeño, el estimador tiene poca memoria. Cada gradiente grande y poco frecuente eleva $\sqrt{v_t}$ y limita su propio paso. Los gradientes pequeños de signo opuesto pueden dar pasos más largos. En la práctica, mantener $\beta_2 \in [0.95, 0.999]$ ayuda a evitar este problema.
@@ -374,11 +374,11 @@ Para cada tensor de parámetros entrenables se mantienen un contador de pasos $t
 [Decaimiento de pesos acoplado frente a desacoplado]{.kicker}
 
 <!--en:c893ee44-->
-- **Penalización $\ell_2$ acoplada en Adam ($\mathbf{g}_t \leftarrow \mathbf{g}_t + \lambda\mathbf{x}_t$):** Si se fija el precondicionador y se omite el efecto del momentum, la contribución de la penalización al paso por coordenada es
+- **Penalización $\ell_2$ acoplada en Adam ($\mathbf{g}_t \leftarrow \mathbf{g}_t + \lambda\mathbf{x}_t$):** Divide la penalización por el precondicionador de cada coordenada:
   $$\Delta x_{t,i}^{\text{decay}} = -\frac{\eta\,\lambda}{\sqrt{\hat{v}_{t,i}} + \epsilon}\; x_{t,i}$$
 
 <!--en:fa580a0d-->
-- **Comportamiento patológico:** Si el gradiente de la pérdida es pequeño, la tasa de decaimiento del peso puede llegar a ser $10^3\times$ la de los pesos activos. Cuando domina la penalización, su propia magnitud puede dominar también la escala del denominador. El peso se acerca entonces a cero ($x_{t,i} \to 0$) a razón de aproximadamente $\eta$ por paso.
+- **Comportamiento patológico:** Los pesos con gradientes pequeños decaen hasta $10^3\times$ más rápido que los pesos activos, o normalizan la penalización por sí misma y colapsan $x_{t,i} \to 0$ a razón de $\eta$ por paso.
 
 <!--en:6271520a-->
 ::: {.slide title="AdamW: desacoplamiento del decaimiento de pesos respecto al precondicionador"}
@@ -463,13 +463,13 @@ Comprobar lo aprendido con tres cálculos concretos:
 2. **Invariancia de la escala temporal y del paso relativo:** En una ejecución de AdamW se usan $\eta = 3 \times 10^{-3}$ y $\lambda = 0.5$. Si se reduce la tasa de aprendizaje a la mitad, hasta $\eta = 1.5 \times 10^{-3}$, y se duplica el coeficiente de decaimiento de pesos, hasta $\lambda = 1.0$, ¿cómo cambian la escala temporal del decaimiento de pesos $\tau$, la media cuadrática de los pesos en equilibrio y el paso angular relativo $\eta / \text{RMS}$?
 
 <!--en:14df45e0-->
-3. **Cálculo del uso de VRAM:** Se entrena con AdamW un Transformer de $7$ mil millones de parámetros. Los pesos maestros, los gradientes y $(\mathbf{m}, \mathbf{v})$ se mantienen en `float32`. ¿Cuántos gigabytes ocupan estos búferes estáticos antes de almacenar las activaciones?
+3. **Cálculo del uso de VRAM:** Se entrena con AdamW un Transformer de $7$ mil millones de parámetros. Los pesos principales, los gradientes y $(\mathbf{m}, \mathbf{v})$ se mantienen en `float32`. ¿Cuántos gigabytes ocupan estos búferes estáticos antes de almacenar las activaciones?
 
 <!--en:557b98b6-->
 **Respuestas:**
 
 <!--en:977d5435-->
-1. Si se desprecia épsilon, sin corrección de sesgo se obtiene $|\Delta x_{1,i}| = \eta\frac{1 - \beta_1}{\sqrt{1 - \beta_2}} = \eta\frac{0.1}{\sqrt{0.001}} \approx$ **$3.16\,\eta = 3.16 \times 10^{-3}$** ($3.16\times$ la longitud del paso de Adam con corrección de sesgo, que en ese caso es $\eta = 10^{-3}$).
+1. Sin corrección de sesgo, $|\Delta x_{1,i}| = \eta\frac{1 - \beta_1}{\sqrt{1 - \beta_2}} = \eta\frac{0.1}{\sqrt{0.001}} \approx$ **$3.16\,\eta = 3.16 \times 10^{-3}$** ($3.16\times$ la longitud del paso de Adam con corrección de sesgo, que es exactamente $\eta = 10^{-3}$).
 
 <!--en:692bef24-->
 2. Como el producto $\eta\lambda = 1.5 \times 10^{-3}$ se mantiene constante, tanto la **escala temporal del decaimiento de pesos $\tau = \frac{1}{\eta\lambda} \approx 667$ pasos** como el **paso angular relativo $\sqrt{2\eta\lambda} \approx 0.055$** permanecen **sin cambios**. La norma de equilibrio $\sqrt{\eta/(2\lambda)}$ **se reduce a la mitad**, un cambio que no afecta a las subcapas con LayerNorm invariantes a la escala.

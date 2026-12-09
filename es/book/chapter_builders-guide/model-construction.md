@@ -20,7 +20,7 @@ Esta sección es práctica. Si ya ha construido módulos personalizados, puede r
 ### Contenedores secuenciales y registro
 
 <!--en:66d0b2e9-->
-Todos los modelos que escribimos desde la :numref:`sec_oo-design` son módulos, porque `d2l.Module` hereda de la clase base de módulos de cada framework. La forma más rápida de montar un pipeline de capas es usar un *contenedor secuencial*, que encadena sus módulos hijos. A continuación construimos un MLP con una capa oculta de 256 unidades ReLU y 10 salidas, igual que en la :numref:`sec_mlp-implementation`. Le pasamos un minilote (minibatch) de dos ejemplos con 20 características cada uno.
+Todos los modelos que escribimos desde la :numref:`sec_oo-design` son módulos, porque `d2l.Module` hereda de la clase base de módulos de cada framework. La forma más rápida de montar un pipeline de capas es usar un *contenedor secuencial*, que encadena sus módulos hijos. A continuación construimos un MLP con una capa oculta de 256 unidades ReLU y 10 salidas, igual que en la :numref:`sec_mlp-implementation`. Le pasamos un minilote de dos ejemplos con 20 características cada uno.
 
 <!--en:47fb3413-->
 En Gluon, la clase base es `nn.Block`. El contenedor `nn.Sequential` añade capas mediante `add`, y `initialize()` prepara los parámetros antes de la primera llamada (:numref:`sec_lazy_init`).
@@ -74,7 +74,7 @@ En Flax NNX, el método de pasada hacia adelante es `__call__`.
 Veamos de nuevo el mismo MLP:
 
 <!--en:1edf8555-->
-Creamos una instancia de `MLP` y llamamos a `net(X)`. Así se ejecuta el método de pasada hacia adelante que definimos. El método transforma el lote (batch) de entrada `X`, de forma $2 \times 20$, en un tensor de salida de forma `(2, 10)`:
+Creamos una instancia de `MLP` y llamamos a `net(X)`. Así se ejecuta el método de pasada hacia adelante que definimos. El método transforma el lote de entrada `X`, de forma $2 \times 20$, en un tensor de salida de forma `(2, 10)`:
 
 <!--en:c1205484-->
 En MXNet, `net.initialize()` crea primero los parámetros.
@@ -131,10 +131,10 @@ El siguiente bloque guarda sus capas en una lista común. Cuando `net.initialize
 En Keras, lo habitual es guardar una pila de capas en una lista común porque, al examinar los atributos, Keras también inspecciona el contenido de las listas:
 
 <!--en:6b853614-->
-La pasada hacia adelante se completa, pero `collect_params()` devuelve un diccionario vacío. Si el diccionario de parámetros está completamente vacío, `Trainer` falla de inmediato. En este ejemplo, el modelo está *parcialmente* registrado porque las capas externas son atributos y las internas están en una lista común. En ese caso, el fallo pasa inadvertido durante el entrenamiento. Damos un paso de descenso de gradiente estocástico (stochastic gradient descent, SGD) con ese modelo y comprobamos qué pesos cambian:
+La pasada hacia adelante se completa, pero `collect_params()` devuelve un diccionario vacío. Si el diccionario de parámetros está completamente vacío, `Trainer` falla de inmediato. En este ejemplo, el modelo está *parcialmente* registrado porque las capas externas son atributos y las internas están en una lista común. En ese caso, el fallo pasa inadvertido durante el entrenamiento. Damos un paso de descenso de gradiente estocástico (SGD) con ese modelo y comprobamos qué pesos cambian:
 
 <!--en:07dcffb0-->
-La pasada hacia adelante se completa, pero `net.parameters()` no devuelve ningún parámetro porque `__setattr__` trata una `list` común de Python como un atributo ordinario y no la reconoce como contenedor de módulos. Si el modelo no tiene ningún parámetro registrado, `torch.optim.SGD` lo rechaza. El caso de un modelo *parcialmente* registrado es más problemático. Aquí las capas externas son atributos y las internas están en una lista común. Damos un paso de descenso de gradiente estocástico (stochastic gradient descent, SGD) y comprobamos qué pesos cambian:
+La pasada hacia adelante se completa, pero `net.parameters()` no devuelve ningún parámetro porque `__setattr__` trata una `list` común de Python como un atributo ordinario y no la reconoce como contenedor de módulos. Si el modelo no tiene ningún parámetro registrado, `torch.optim.SGD` lo rechaza. El caso de un modelo *parcialmente* registrado es más problemático. Aquí las capas externas son atributos y las internas están en una lista común. Damos un paso de descenso de gradiente estocástico (SGD) y comprobamos qué pesos cambian:
 
 <!--en:67d15464-->
 Como Keras examina el contenido de las listas de Python que se asignan a atributos, registra automáticamente los 7946 parámetros ($20 \cdot 256 + 256 + 256 \cdot 10 + 10$). El error estructural que Keras sí impide es añadir una capa *después* de construir el modelo:
@@ -185,7 +185,7 @@ Siempre que $f(\mathbf{x}) = \mathbf{0}$, el bloque se reduce a la aplicación i
 La :numref:`fig_bg_residual-block` muestra estas conexiones. Para sumar $\mathbf{x}$ y $f(\mathbf{x})$, sus formas deben coincidir. Por eso basta con especificar una sola anchura, `num_hiddens`, para las capas ocultas del bloque residual.
 
 <!--en:5a3453b6-->
-Keras determina automáticamente la anchura de entrada al construir la capa. Quien invoca la capa debe proporcionar una entrada con `num_hiddens` columnas para que la suma pueda efectuarse.
+Keras determina automáticamente la anchura de entrada al construir la capa. Quien invoca la capa debe proporcionar una entrada con `num_hiddens` columnas para que pueda calcularse la suma.
 
 <!--en:b3997517-->
 Un método de pasada hacia adelante también puede depender de valores que no son entradas ni parámetros entrenables. Podemos guardar una constante escalar como atributo ordinario de Python. En cambio, un tensor que mantiene estadísticas móviles de las entradas se actualiza a partir de los datos. Hay que guardarlo en los checkpoints y transferirlo junto con el modelo al cambiar de dispositivo. El optimizador no debe actualizarlo. En la :numref:`subsec_params_buffers` veremos cómo registrar estos *búferes* (buffers) no entrenables.
@@ -197,13 +197,13 @@ Un método de pasada hacia adelante también puede depender de valores que no so
 Hasta ahora, las pasadas hacia adelante se han ejecutado como cualquier otro código de Python, una operación a la vez. Sin embargo, para eliminar el costo adicional de Python y fusionar operaciones, los frameworks pueden registrar un cálculo una sola vez y ejecutar el grafo compilado en las llamadas posteriores. Esta ganancia de velocidad tiene una contrapartida. Durante la pasada hacia adelante, la ejecución compilada restringe el uso de estructuras de flujo de control de Python que dependen de los datos.
 
 <!--en:0f653f04-->
-Tanto `Block` de Gluon como `nn.Module` de PyTorch usan por defecto la *ejecución inmediata* (eager execution). Las instrucciones de Python se ejecutan una a una, de modo que el flujo de control que depende de los datos funciona igual que en NumPy (veremos la compilación de grafos en el :numref:`chap_performance`).
+Tanto `Block` de Gluon como `nn.Module` de PyTorch usan por defecto la *ejecución inmediata*. Las instrucciones de Python se ejecutan una a una, de modo que el flujo de control que depende de los datos funciona igual que en NumPy (veremos la compilación de grafos en el :numref:`chap_performance`).
 
 <!--en:fecd9d53-->
 Las llamadas directas usan la ejecución inmediata, pero `d2l.Trainer` compila los pasos de entrenamiento con `tf.function`. Para ello, registra una sola vez las operaciones de `call` con tensores simbólicos sin valores concretos. Como Keras no aplica AutoGraph dentro de `Layer.call`, un bucle `while` de Python cuya condición depende de los valores de los tensores falla al registrar las operaciones:
 
 <!--en:dd8fde7b-->
-Las llamadas directas usan la ejecución inmediata, pero `d2l.Trainer` compila los pasos de entrenamiento con `nnx.jit`. Para ello, registra una sola vez las operaciones de `__call__` con *trazadores* abstractos (tracers) que representan formas y tipos de datos, pero carecen de valores concretos. Si la condición de un bucle `while` de Python depende de un trazador, se produce un error:
+Las llamadas directas usan la ejecución inmediata, pero `d2l.Trainer` compila los pasos de entrenamiento con `nnx.jit`. Para ello, registra una sola vez las operaciones de `__call__` con *trazadores* abstractos que representan formas y tipos de datos, pero carecen de valores concretos. Si la condición de un bucle `while` de Python depende de un trazador, se produce un error:
 
 <!--en:0c994920-->
 La ejecución inmediata admite el bucle que depende de los datos. En cambio, al registrar las operaciones no se puede convertir un tensor simbólico o un trazador en un `bool` de Python, por lo que se necesita `tf.while_loop` o `jax.lax.while_loop`. Los bucles que recorren la estructura estática del modelo, como el que recorre `self.modules`, se desenrollan sin dificultad durante el registro.
@@ -284,7 +284,7 @@ A partir de la configuración también podemos calcular en papel el número exac
 parámetros en total, la mayoría en los bloques residuales. Ahora basta con cambiar dos campos de la configuración para ampliar el modelo sin modificar su código. Para comprobar el cálculo, recorremos el árbol de parámetros:
 
 <!--en:00a3ae7f-->
-Al duplicar la anchura de la capa oculta, el número de parámetros de cada bloque casi se cuadruplica. Si además duplicamos el número de bloques, se duplica el total correspondiente a esos bloques. Así, el modelo de mayor tamaño tiene más de seis veces el número de parámetros del original. Los modelos fundacionales que se usan en la práctica siguen exactamente el mismo patrón. Especificamos nuestro modelo de lenguaje de 8000 millones de parámetros mediante una configuración breve (por ejemplo, 32 bloques con una anchura de la capa oculta de 4096) y el código de construcción que crea el árbol de módulos.
+Al duplicar la anchura de la capa oculta, el número de parámetros de cada bloque casi se cuadruplica. Si además duplicamos el número de bloques, se duplica el total correspondiente a esos bloques. Así, el modelo de mayor tamaño tiene más de seis veces el número de parámetros del original. Los modelos fundacionales que se usan en la práctica siguen exactamente el mismo patrón. Especificamos el modelo de lenguaje de 8000 millones de parámetros mediante una configuración breve (por ejemplo, 32 bloques con una anchura de la capa oculta de 4096) y el código de construcción que crea el árbol de módulos.
 
 <!--en:f818133d-->
 La configuración guarda los hiperparámetros. El código de implementación se conserva por separado. Para restaurar un modelo a partir de un checkpoint necesitamos los pesos, la configuración y el código correspondiente, que incluye la función `build` y las definiciones de los bloques. En la :numref:`sec_read_write` guardaremos los pesos junto con la configuración y usaremos el sistema de control de versiones para conservar el código.
@@ -362,7 +362,7 @@ Módulos y construcción de modelos<br>**árboles de módulos · registro de mó
 - **Todos los tensores en cada etapa:** El optimizador debe encontrar cada tensor. Cada uno debe serializarse en los checkpoints, inicializarse y transferirse a la memoria de la GPU.
 
 <!--en:62645375-->
-- **Riesgo de fallo silencioso:** Si se omite un array de pesos en el registro de módulos, la pasada hacia adelante en la CPU no produce ningún error. Esos pesos conservan sus valores iniciales.
+- **Riesgo de fallo silencioso:** Si se omite un array de pesos en el registro de módulos, la pasada hacia adelante en la CPU no produce ningún error. Esos pesos permanecen fijos en los valores de su inicialización.
 
 <!--en:4a2b54c0-->
 ::: {.slide title="Un modelo es un árbol de módulos que se identifican por su ruta"}
@@ -422,7 +422,7 @@ Cuando las capas forman una cadena lineal, el contenedor secuencial registra cad
 [Construcción de un contenedor]{.kicker}
 
 <!--en:e0090283-->
-- Un contenedor secuencial se limita a registrar los módulos hijos en `add` y a recorrerlos con un bucle en `forward`
+- Un contenedor secuencial se limita a registrar los módulos hijos en `add` y a recorrerlos con un bucle en `forward`.
 
 <!--en:4ad2f89a-->
 ::: {.slide title="Código de un contenedor secuencial" only="mxnet"}
@@ -560,7 +560,7 @@ Para implementar una conexión de salto no hace falta ninguna primitiva especial
 - **Registro del grafo para su compilación:** Los bucles estáticos que recorren módulos registrados (`for block in self.blocks:`) se desenrollan sin problemas. Las bifurcaciones que dependen de los datos requieren un flujo de control simbólico.
 
 <!--en:bbf5b9e4-->
-::: {.slide title="Las capas de inicialización diferida determinan la forma de la entrada a partir del primer lote" except="jax"}
+::: {.slide title="Inicialización diferida: formas de entrada a partir del primer lote" except="jax"}
 
 <!--en:b33592e8-->
 [Inferencia diferida de la forma]{.kicker}
@@ -593,7 +593,7 @@ Para implementar una conexión de salto no hace falta ninguna primitiva especial
 [Configuraciones con clases de datos]{.kicker}
 
 <!--en:f23684f3-->
-- El código de producción agrupa los hiperparámetros en una clase de datos serializable definida con `@dataclass` y usa una función `build` para construir el modelo
+- El código de producción agrupa los hiperparámetros en una clase de datos serializable definida con `@dataclass` y usa una función `build` para construir el modelo.
 
 <!--en:fdacb501-->
 ::: {.slide title="Construcción de un modelo a partir de una configuración"}

@@ -584,8 +584,8 @@ que llamamos *pérdida poblacional*. Ningún modelo puede situar esta pérdida
 poblacional por debajo de la entropía media de la etiqueta dada la entrada.
 
 <!--en:ab014162-->
-**Proposición (la pérdida de clasificación irreducible).** *La pérdida
-poblacional de entropía cruzada de cualquier modelo satisface*
+**Proposición (la pérdida de clasificación irreducible).** *La pérdida de
+entropía cruzada poblacional de cualquier modelo satisface*
 
 <!--en:5c9a8584-->
 *con igualdad si y solo si $q(\cdot \mid \mathbf{x}) = p(\cdot \mid
@@ -629,7 +629,7 @@ una curva de pérdida. Tres casos ilustran sus consecuencias:
   Para $\rho = 0.1$ y $k = 10$, esta pérdida mínima debida al ruido es
   $0.325 + 0.220 = 0.545$ nats. Mientras $1 - \rho > \rho/(k-1)$, predecir la
   clase limpia sigue siendo óptimo, por lo que la máxima exactitud alcanzable es
-  $1 - \rho$ (aquí $90\%$).
+  $1 - \rho$ (aquí el $90\%$).
 
 <!--en:5e6488a0-->
 Antes de ejecutar la celda siguiente, deténgase un momento a estimar la pérdida
@@ -798,7 +798,7 @@ Como ocurre con cualquier distribución objetivo fija, la pérdida se minimiza
 cuando el estudiante reproduce el propio valor objetivo, por lo que la
 descomposición de la :eqref:`eq_mdl-ce_decomp` no añade nada nuevo aquí. Lo que
 sí requiere explicación es la escala de la pérdida, que incluye un factor en
-apariencia arbitrario a primera vista.
+apariencia arbitrario.
 
 <!--en:c08a9951-->
 Como las salidas softmax de un maestro bien entrenado son casi one-hot, las
@@ -1091,7 +1091,8 @@ datos no son gaussianos (ejercicio
 :exref:`ex_mdl-information-theory-gaussian-excess`).
 
 <!--en:fdf340d7-->
-Las distribuciones uniforme y gaussiana son dos casos de un mismo principio.
+La distribución uniforme y la distribución gaussiana son dos casos de un mismo
+principio.
 Siempre que la sorpresa de una densidad candidata promedie a la misma constante
 bajo toda distribución que satisfaga las restricciones, esa candidata maximiza
 la entropía entre todas ellas. La :numref:`subsec_mdl-max-entropy-derivation`
@@ -1155,7 +1156,7 @@ KL como el minimizador de la entropía cruzada permanecen invariantes.
 1. **Unicidad de la autoinformación.** ● Demuestre que la autoinformación es
    única salvo un factor de escala: si una función estrictamente decreciente
    $I(p)$ en $(0, 1]$ cumple $I(1) = 0$ e $I(p_1 p_2) = I(p_1) + I(p_2)$ para
-   todos $p_1, p_2 \in (0, 1]$, entonces $I(p) = -c \log p$ para alguna
+   cualesquiera $p_1, p_2 \in (0, 1]$, entonces $I(p) = -c \log p$ para alguna
    constante $c > 0$. Trabaje con la función $g(t) = I(e^{-t})$ para
    $t \geq 0$.
    :exlabel:`ex_mdl-information-theory-show-that-self-information`
@@ -1725,7 +1726,7 @@ Resolver estos tres cálculos de diagnóstico:
 1. **Nivel de referencia sin entrenar:** ¿Qué pérdida de entropía cruzada arroja un clasificador uniforme recién inicializado con $3$ clases en nats, y con $10$ clases en bits?
 
 <!--en:5bbf3a9e-->
-2. **Pérdida de validación sospechosa:** En un conjunto de datos de 10 clases donde cada partición tiene $20\%$ de ruido simétrico en las etiquetas, ¿cuál es la pérdida mínima irreducible en la población? ¿Qué cabe concluir si un colega informa de una pérdida de validación de $0.40$ nats?
+2. **Pérdida de validación sospechosa:** En un conjunto de datos de 10 clases donde cada partición tiene un $20\%$ de ruido simétrico en las etiquetas, ¿cuál es la pérdida mínima irreducible en la población? ¿Qué cabe concluir si un colega informa de una pérdida de validación de $0.40$ nats?
 
 <!--en:47905f59-->
 3. **Cambio de escala de valores objetivo continuos:** La estatura adulta es aproximadamente gaussiana con desviación estándar $\sigma = 0.07\text{ m}$. ¿Qué ocurre con su entropía diferencial $h(X)$ y con $D_{\textrm{KL}}(P \| Q)$ al convertir las estaturas a centímetros?

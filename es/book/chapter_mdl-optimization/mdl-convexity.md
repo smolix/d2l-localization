@@ -111,7 +111,7 @@ y la homogeneidad,
 $\|\theta\mathbf{x} + (1-\theta)\mathbf{y}\| \le \theta\|\mathbf{x}\| + (1-\theta)\|\mathbf{y}\| \le r$.
 Esta única comprobación cubre tanto las bolas $\ell_2$ del decaimiento de pesos
 y del recorte de gradientes como las bolas $\ell_1$ de la regularización que
-induce dispersión. En tercer lugar está el símplex de probabilidad
+induce dispersidad. En tercer lugar está el símplex de probabilidad
 $\Delta = \{\mathbf{p} \in \mathbb{R}^d : \mathbf{p} \succeq 0,\ \mathbf{1}^\top\mathbf{p} = 1\}$,
 donde $\mathbf{p} \succeq 0$ significa que todos sus elementos son no negativos.
 Los pesos de atención, las probabilidades de clase y los pesos de mezcla
@@ -644,7 +644,7 @@ Los promedios de Monte Carlo se sitúan en torno a $1.65$ frente a $1.00$; extra
 ### Mínimos locales y globales
 
 <!--en:ef4ab970-->
-Ya demostramos que todo mínimo local de una función convexa es global (:numref:`subsec_mdl-local-global`). Tres propiedades complementarias se deducen con la misma facilidad, cada una en una sola línea. Primero, el conjunto de todos los minimizadores globales es convexo: si tanto $\mathbf{x}$ como $\mathbf{y}$ alcanzan el valor mínimo $f^\star$, la desigualdad de la cuerda obliga a que todo punto entre ambos tenga un valor menor o igual que $f^\star$. Segundo, para una función convexa diferenciable $f$ en un conjunto abierto, $\nabla f(\mathbf{x}) = \mathbf{0}$ implica de inmediato que $f(\mathbf{x}) = f^\star$, pues la condición de primer orden con gradiente nulo establece $f(\mathbf{y}) \ge f(\mathbf{x})$ para todo $\mathbf{y}$. Tercero, un gradiente pequeño garantiza una brecha de suboptimalidad pequeña: al evaluar la condición de primer orden en un minimizador $\mathbf{x}^\star$ se obtiene $f(\mathbf{x}) - f^\star \le \nabla f(\mathbf{x})^\top(\mathbf{x} - \mathbf{x}^\star) \le \|\nabla f(\mathbf{x})\|\,\|\mathbf{x} - \mathbf{x}^\star\|$. Así, el resultado de estacionariedad de la :numref:`subsec_mdl-gd-smoothness` (que el descenso de gradiente con $\eta = 1/L$ lleva a cero la menor norma del gradiente) se convierte, para objetivos convexos, en una garantía sobre el propio *valor de la pérdida*, siempre que los iterados permanezcan a una distancia acotada de $\mathbf{x}^\star$. En la :numref:`subsec_mdl-convergence-rates` demostraremos que así ocurre y determinaremos la tasa exacta.
+Ya demostramos que todo mínimo local de una función convexa es global (:numref:`subsec_mdl-local-global`). Tres propiedades complementarias se deducen con la misma facilidad, cada una en una sola línea. Primero, el conjunto de todos los minimizadores globales es convexo: si tanto $\mathbf{x}$ como $\mathbf{y}$ alcanzan el valor mínimo $f^\star$, la desigualdad de la cuerda obliga a que todo punto entre ambos tenga un valor menor o igual que $f^\star$. Segundo, para una función convexa diferenciable $f$ en un conjunto abierto, $\nabla f(\mathbf{x}) = \mathbf{0}$ implica de inmediato que $f(\mathbf{x}) = f^\star$, pues la condición de primer orden con gradiente nulo establece $f(\mathbf{y}) \ge f(\mathbf{x})$ para todo $\mathbf{y}$. Tercero, un gradiente pequeño garantiza una brecha de suboptimidad pequeña: al evaluar la condición de primer orden en un minimizador $\mathbf{x}^\star$ se obtiene $f(\mathbf{x}) - f^\star \le \nabla f(\mathbf{x})^\top(\mathbf{x} - \mathbf{x}^\star) \le \|\nabla f(\mathbf{x})\|\,\|\mathbf{x} - \mathbf{x}^\star\|$. Así, el resultado de estacionariedad de la :numref:`subsec_mdl-gd-smoothness` (que el descenso de gradiente con $\eta = 1/L$ lleva a cero la menor norma del gradiente) se convierte, para objetivos convexos, en una garantía sobre el propio *valor de la pérdida*, siempre que los iterados permanezcan a una distancia acotada de $\mathbf{x}^\star$. En la :numref:`subsec_mdl-convergence-rates` demostraremos que así ocurre y determinaremos la tasa exacta.
 
 <!--en:d8e6b35a-->
 Conviene tener presentes dos aspectos que la convexidad simple *no* garantiza: el minimizador no tiene por qué ser único (una función convexa puede ser plana a lo largo de todo un segmento) y ni siquiera tiene por qué existir ($e^x$ tiende a $0$ cuando $x \to -\infty$ sin alcanzarlo nunca). La convexidad estricta descarta los minimizadores múltiples, y la convexidad fuerte garantiza tanto la existencia como la unicidad.
@@ -671,7 +671,7 @@ El contraste es llamativo. En $x^2$, cada paso multiplica el iterado por un fact
 Las dos proposiciones siguientes dan a este contraste un alcance completamente general: toda función suave y fuertemente convexa converge geométricamente como $x^2$, mientras que sin $\mu > 0$ solo podemos garantizar un decrecimiento $O(1/k)$. Ambas demostraciones parten del **lema de descenso** de la :numref:`subsec_mdl-gd-smoothness`: para una función $L$-suave $f$ y el paso de gradiente $\mathbf{x}_{k+1} = \mathbf{x}_k - \tfrac1L\nabla f(\mathbf{x}_k)$,
 
 <!--en:cd59d500-->
-Cada paso reduce el objetivo al menos en $\|\nabla f(\mathbf{x}_k)\|^2/(2L)$. En una función no convexa general, eso solo demuestra que el gradiente tiende a cero. La convexidad aporta el vínculo que faltaba entre el gradiente y la brecha de suboptimalidad: siempre que $f(\mathbf{x}_k) - f^\star$ siga siendo grande, el gradiente debe ser lo bastante grande para seguir avanzando, de modo que los iterados no pueden estancarse lejos del óptimo.
+Cada paso reduce el objetivo al menos en $\|\nabla f(\mathbf{x}_k)\|^2/(2L)$. En una función no convexa general, eso solo demuestra que el gradiente tiende a cero. La convexidad aporta el vínculo que faltaba entre el gradiente y la brecha de suboptimidad: siempre que $f(\mathbf{x}_k) - f^\star$ siga siendo grande, el gradiente debe ser lo bastante grande para seguir avanzando, de modo que los iterados no pueden estancarse lejos del óptimo.
 
 <!--en:acabd28d-->
 **Proposición (descenso de gradiente en funciones convexas suaves).** *Sea $f$ convexa y $L$-suave con un minimizador $\mathbf{x}^\star$. El descenso de gradiente con $\eta = 1/L$ satisface, para todo $k \ge 1$,*
@@ -704,7 +704,7 @@ Añadir convexidad fuerte transforma este decrecimiento $1/k$ en una tasa geomé
 En palabras, cada iteración recorta al menos una fracción $\mu/L = 1/\kappa$ de la brecha de pérdida restante.
 
 <!--en:3e2f2a65-->
-**Demostración.** La demostración se divide en dos pasos breves. Primero, la convexidad fuerte acota inferiormente la norma del gradiente al cuadrado en función de la brecha de suboptimalidad. Minimicemos ambos lados de la :eqref:`eq_mdl-opt-strong-convexity` respecto a $\mathbf{y}$: el lado izquierdo alcanza su mínimo $f(\mathbf{x}^\star)$, mientras que el lado derecho es una cuadrática sencilla en $\mathbf{y}$ cuyo mínimo se alcanza en $\mathbf{y} = \mathbf{x} - \tfrac{1}{\mu}\nabla f(\mathbf{x})$, donde vale $f(\mathbf{x}) - \tfrac{1}{2\mu}\|\nabla f(\mathbf{x})\|^2$. Al reordenar se obtiene
+**Demostración.** La demostración se divide en dos pasos breves. Primero, la convexidad fuerte acota inferiormente la norma del gradiente al cuadrado en función de la brecha de suboptimidad. Minimicemos ambos lados de la :eqref:`eq_mdl-opt-strong-convexity` respecto a $\mathbf{y}$: el lado izquierdo alcanza su mínimo $f(\mathbf{x}^\star)$, mientras que el lado derecho es una cuadrática sencilla en $\mathbf{y}$ cuyo mínimo se alcanza en $\mathbf{y} = \mathbf{x} - \tfrac{1}{\mu}\nabla f(\mathbf{x})$, donde vale $f(\mathbf{x}) - \tfrac{1}{2\mu}\|\nabla f(\mathbf{x})\|^2$. Al reordenar se obtiene
 
 <!--en:98fe0429-->
 Segundo, sustituyamos la :eqref:`eq_mdl-opt-pl` directamente en el lema de descenso:
@@ -713,7 +713,7 @@ Segundo, sustituyamos la :eqref:`eq_mdl-opt-pl` directamente en el lema de desce
 Al aplicar esta contracción $k$ veces queda completada la demostración. $\blacksquare$
 
 <!--en:d5ce0f53-->
-Observemos con atención la segunda mitad de esa demostración: en ningún momento invoca la convexidad, sino únicamente la desigualdad (:eqref:`eq_mdl-opt-pl`). Volveremos sobre este hecho sorprendente en la :numref:`subsec_mdl-beyond-convexity`. Destaca también la enorme aceleración respecto al caso sin convexidad fuerte: alcanzar una precisión relativa $\epsilon$ requiere ahora aproximadamente $\kappa \log(1/\epsilon)$ pasos en lugar de $O(1/\epsilon)$. En nuestra cuadrática de referencia con $\kappa = 10^3$, ganar seis dígitos de precisión, $(1 - 10^{-3})^k \le 10^{-6}$, lleva alrededor de $13{,}800$ pasos según esta cota.
+Observemos con atención la segunda mitad de esa demostración: en ningún momento invoca la convexidad, sino únicamente la desigualdad (:eqref:`eq_mdl-opt-pl`). Volveremos sobre este hecho sorprendente en la :numref:`subsec_mdl-beyond-convexity`. Destaca también la enorme aceleración respecto al caso sin convexidad fuerte: alcanzar una exactitud relativa $\epsilon$ requiere ahora aproximadamente $\kappa \log(1/\epsilon)$ pasos en lugar de $O(1/\epsilon)$. En nuestra cuadrática de referencia con $\kappa = 10^3$, ganar seis dígitos de exactitud, $(1 - 10^{-3})^k \le 10^{-6}$, requiere alrededor de $13{,}800$ pasos según esta cota.
 
 <!--en:b382bfd5-->
 ¿Hasta qué punto es ajustada la :eqref:`eq_mdl-opt-rate-strong` en la práctica? Midámosla en un problema de mínimos cuadrados cuya hessiana $\mathbf{X}^\top\mathbf{X}$ tiene valores propios $1$ y $10$ por construcción ($\mu = 1$, $L = 10$, $\kappa = 10$). Ejecutamos el descenso de gradiente con $\eta = 1/L$ y registramos la razón real por paso entre brechas de pérdida sucesivas, $(f(\mathbf{w}_{k+1}) - f^\star)/(f(\mathbf{w}_k) - f^\star)$.
@@ -722,7 +722,7 @@ Observemos con atención la segunda mitad de esa demostración: en ningún momen
 Nuestra cota promete un factor de contracción de $0.9$ por paso, pero a partir del segundo paso la razón medida es $0.81$, es decir, $(1 - \mu/L)^2$. (La primera razón depende de la dirección inicial aleatoria y varía de una ejecución a otra.) Observar la actualización en las coordenadas de los vectores propios de $\mathbf{X}^\top\mathbf{X}$ explica lo ocurrido. Con $\eta = 1/L$, el primer paso multiplica la componente propia rígida de $\mathbf{w} - \mathbf{w}^\star$ por $1 - L/L = 0$ y la elimina por completo. En dos dimensiones solo queda la componente lenta; su distancia a $\mathbf{w}^\star$ se contrae en un factor $1 - \mu/L$ en cada paso, de modo que la brecha de pérdida (que es cuadrática en esa distancia) se contrae en $(1 - \mu/L)^2$. En dimensiones superiores, la razón asciende hacia $(1 - \mu/L)^2$ a medida que decaen las componentes propias más rápidas.
 
 <!--en:98c55b1d-->
-Nuestra breve demostración cedió un cuadrado en el factor de contracción. Un análisis más fino muestra que el descenso de gradiente con $\eta = 1/L$ contrae en realidad $f - f^\star$ en un factor $(1 - \mu/L)^2$ por paso en *toda* función $L$-suave y $\mu$-fuertemente convexa :cite:`Taylor.Hendrickx.Glineur.2018`, y las cuadráticas alcanzan la igualdad; el ejercicio :exref:`ex_mdl-convexity-distance-contraction` demuestra la cota estrechamente relacionada $\kappa(1 - \mu/L)^{2k}$. Si volvemos a nuestra cuadrática de referencia con $\kappa = 10^3$, lograr seis dígitos de precisión en la brecha de pérdida (tres dígitos en la distancia al minimizador) cuesta aproximadamente $13{,}800$ pasos según nuestra cota sencilla, unos $6{,}900$ pasos a la tasa real $(1 - \mu/L)^2$ y la mitad, $3{,}454$ pasos, con el tamaño de paso fijo óptimo $\eta = 2/(\mu + L)$. Esto es la mitad de los $6{,}908$ pasos que se contaron en la :numref:`sec_mdl-gradient-based-optimization` con ese mismo paso para seis dígitos en la distancia. Un factor de dos proviene de la holgura de nuestra demostración, y el segundo, de duplicar el tamaño de paso.
+Nuestra breve demostración cedió un cuadrado en el factor de contracción. Un análisis más fino muestra que el descenso de gradiente con $\eta = 1/L$ contrae en realidad $f - f^\star$ en un factor $(1 - \mu/L)^2$ por paso en *toda* función $L$-suave y $\mu$-fuertemente convexa :cite:`Taylor.Hendrickx.Glineur.2018`, y las cuadráticas alcanzan la igualdad; el ejercicio :exref:`ex_mdl-convexity-distance-contraction` demuestra la cota estrechamente relacionada $\kappa(1 - \mu/L)^{2k}$. Si volvemos a nuestra cuadrática de referencia con $\kappa = 10^3$, lograr seis dígitos de exactitud en la brecha de pérdida (tres dígitos en la distancia al minimizador) cuesta aproximadamente $13{,}800$ pasos según nuestra cota sencilla, unos $6{,}900$ pasos a la tasa real $(1 - \mu/L)^2$ y la mitad, $3{,}454$ pasos, con el tamaño de paso fijo óptimo $\eta = 2/(\mu + L)$. Esto es la mitad de los $6{,}908$ pasos que se contaron en la :numref:`sec_mdl-gradient-based-optimization` con ese mismo paso para seis dígitos en la distancia. Un factor de dos proviene de la holgura de nuestra demostración, y el segundo, de duplicar el tamaño de paso.
 
 <!--en:f4bde6c4-->
 ## Reconocimiento de la convexidad
@@ -755,8 +755,8 @@ Cuatro operaciones elementales preservan la convexidad, y casi todas las pérdid
 
 <!--en:d752cea1-->
 3. **Máximo y supremo puntuales.** Si cada $f_i$ es convexa, también lo es
-   $\max_i f_i$. La demostración más rápida utiliza los epígrafes: el epígrafe
-   de un máximo puntual es la intersección de los epígrafes individuales, y las
+   $\max_i f_i$. La demostración más rápida utiliza los epígrafos: el epígrafo
+   de un máximo puntual es la intersección de los epígrafos individuales, y las
    intersecciones de conjuntos convexos son convexas. Por consiguiente, la
    envolvente superior de cualquier colección de funciones afines es convexa,
    sin importar cuán grande sea la colección.
@@ -962,7 +962,7 @@ rango fila completo. Todo gradiente
 $\mathbf{X}^\top(\mathbf{X}\mathbf{w} - \mathbf{y})$ pertenece al espacio fila
 de $\mathbf{X}$, por lo que los iterados iniciados en
 $\mathbf{w}_0 = \mathbf{0}$ nunca salen de él. El límite es, por tanto, el único
-interpolante contenido en el espacio fila, el interpolante *de norma mínima*
+interpolador contenido en el espacio fila, el interpolador *de norma mínima*
 que calcula la pseudoinversa (ejercicio
 :exref:`ex_mdl-svd-low-rank-ridgeless-gradient-descent` de la
 :numref:`sec_mdl-svd-low-rank`). En la regresión logística con datos separables
@@ -972,7 +972,7 @@ de soporte de margen duro :cite:`Soudry.Hoffer.Nacson.ea.2018` (ejercicio
 :exref:`ex_mdl-convexity-max-margin-bias`). Qué minimizador se selecciona
 depende del modelo, la pérdida, el punto de partida y la regla de
 actualización. Un precondicionador diagonal fijo $\mathbf{D}$, por ejemplo,
-conduce al interpolante que minimiza $\mathbf{w}^\top\mathbf{D}^{-1}\mathbf{w}$
+conduce al interpolador que minimiza $\mathbf{w}^\top\mathbf{D}^{-1}\mathbf{w}$
 en lugar de $\|\mathbf{w}\|^2$ (ejercicio
 :exref:`ex_mdl-convexity-implicit-bias-verified`), por lo que los pasos por
 coordenada de Adam (:numref:`sec_adam`) no tienen por qué elegir la misma
@@ -990,7 +990,7 @@ multiplicadores de la :numref:`sec_mdl-constrained-optimization-duality`.
 ## Resumen
 
 <!--en:3b1d6e3c-->
-Una función convexa queda por debajo de sus cuerdas. Para funciones diferenciables esto equivale a quedar por encima de toda tangente, y para funciones dos veces diferenciables, a tener una hessiana semidefinida positiva; en un punto anguloso, un subgradiente ocupa el lugar del gradiente. Como un solo gradiente acota la función en todo el dominio, todo punto estacionario es un minimizador global y el lema de descenso se traduce en tasas globales para el descenso de gradiente: $L\|\mathbf{x}_0 - \mathbf{x}^\star\|^2/(2k)$ para una función $f$ convexa y suave, y un factor $1 - \mu/L$ por paso con convexidad fuerte, es decir, unos $\kappa\log(1/\epsilon)$ pasos. La desigualdad de Jensen es la desigualdad de la cuerda para esperanzas y da $D_{\textrm{KL}} \ge 0$. Cuatro reglas de clausura certifican las pérdidas de bisagra, $\ell_1$ y logística; log-sum-exp, y con ella la entropía cruzada con softmax, es convexa porque su hessiana es una covarianza. Las pérdidas de las redes son genéricamente no convexas. Donde se cumple una desigualdad PL, la tasa lineal sobrevive sin convexidad, y entre muchos minimizadores, la dinámica del optimizador elige uno.
+Una función convexa queda por debajo de sus cuerdas. Para funciones diferenciables esto equivale a quedar por encima de toda tangente, y para funciones dos veces diferenciables, a tener una hessiana semidefinida positiva; en un punto anguloso, un subgradiente ocupa el lugar del gradiente. Como un solo gradiente acota la función en todo el dominio, todo punto estacionario es un minimizador global y el lema de descenso se traduce en tasas globales para el descenso de gradiente: $L\|\mathbf{x}_0 - \mathbf{x}^\star\|^2/(2k)$ para una función $f$ convexa y suave, y un factor $1 - \mu/L$ por paso con convexidad fuerte, es decir, unos $\kappa\log(1/\epsilon)$ pasos. La desigualdad de Jensen es la desigualdad de la cuerda para esperanzas y da $D_{\textrm{KL}} \ge 0$. Cuatro reglas de clausura certifican la pérdida de bisagra, la pérdida $\ell_1$ y la pérdida logística; log-sum-exp, y con ella la entropía cruzada con softmax, es convexa porque su hessiana es una covarianza. Las pérdidas de las redes son genéricamente no convexas. Donde se cumple una desigualdad PL, la tasa lineal sobrevive sin convexidad, y entre muchos minimizadores, la dinámica del optimizador elige uno.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -1029,9 +1029,9 @@ Una función convexa queda por debajo de sus cuerdas. Para funciones diferenciab
    $\sum_i \theta_i = 1$ para una combinación convexa de $N$ puntos.
     1. Demuestre por inducción sobre $N$ que un conjunto convexo $C$ contiene
        toda combinación convexa de puntos de $C$. Esta es la inclusión que
-       completa la descripción de la envolvente convexa en la
-       :numref:`subsec_mdl-convex-sets`.
-    1. Aplique (a) al epígrafe de una función convexa $f$ para deducir la forma
+       completa la descripción de la envolvente
+       convexa en la :numref:`subsec_mdl-convex-sets`.
+    1. Aplique (a) al epígrafo de una función convexa $f$ para deducir la forma
        finita de la desigualdad de Jensen (:eqref:`eq_mdl-opt-jensen-finite`).
     1. Sea $f$ dos veces diferenciable con $\alpha \le f'' \le \beta$ en un
        intervalo que contiene los valores de una variable aleatoria $Z$ con
@@ -1104,15 +1104,15 @@ Una función convexa queda por debajo de sus cuerdas. Para funciones diferenciab
 
        $$\|\mathbf{x}_{k+1} - \mathbf{x}^\star\| \le \max\bigl(|1 - \eta\mu|,\, |1 - \eta L|\bigr)\, \|\mathbf{x}_k - \mathbf{x}^\star\|.$$
 
-    1. Tome $\eta = 1/L$ y $\kappa = L/\mu$. Combine (a) con la cota inferior
-       (:eqref:`eq_mdl-opt-strong-convexity`) y el techo cuadrático, ambos
+    1. Tome $\eta = 1/L$ y $\kappa = L/\mu$. Combine (a) con la
+       cota inferior (:eqref:`eq_mdl-opt-strong-convexity`) y el techo cuadrático, ambos
        evaluados en $\mathbf{x}^\star$, para demostrar que
        $f(\mathbf{x}_k) - f^\star \le \kappa\,(1 - \mu/L)^{2k}\,(f(\mathbf{x}_0) - f^\star)$.
        ¿A partir de qué $k$ es esta cota más fuerte que la
        :eqref:`eq_mdl-opt-rate-strong`?
     1. Prediga la contracción por paso de $f - f^\star$ en el diseño con
        $\kappa = 10$ de la celda de comprobación de la tasa para
-       $\eta^\star = 2/11$ (pista: ambas componentes propias se multiplican por
+       $\eta^\star = 2/11$ (indicación: ambas componentes propias se multiplican por
        números de valor absoluto $9/11$). Verifique la predicción cambiando el
        paso en esa celda y explique por qué, a diferencia de lo que ocurre con
        $\eta = 1/L$, la primera razón deja de ser especial.
@@ -1143,7 +1143,7 @@ Una función convexa queda por debajo de sus cuerdas. Para funciones diferenciab
        $$F(\mathbf{w}_k) - \min F \le \tau \log m + \frac{\|\mathbf{A}\|_2^2 R^2}{4\tau k}.$$
 
        Elija $\tau$ para minimizar esta cota e indique el número de pasos que
-       garantiza una precisión $\epsilon$. ¿Cómo cambia este recuento cuando un
+       garantiza una exactitud $\epsilon$. ¿Cómo cambia este recuento cuando un
        método acelerado con error $O(LR^2/k^2)$ sustituye al descenso de
        gradiente?
    :exlabel:`ex_mdl-convexity-smoothing-maximum`
@@ -1155,7 +1155,7 @@ Una función convexa queda por debajo de sus cuerdas. Para funciones diferenciab
    gradiente sobre $\tfrac12\|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2$, para
    $\mathbf{X} \in \mathbb{R}^{n \times d}$ con $n < d$ y rango fila completo,
    iniciado en $\mathbf{w}_0 = \mathbf{0}$, permanece en el espacio fila de
-   $\mathbf{X}$ y converge al interpolante de norma mínima
+   $\mathbf{X}$ y converge al interpolador de norma mínima
    $\mathbf{X}^+\mathbf{y}$. Aquí el punto inicial sigue siendo
    $\mathbf{w}_0 = \mathbf{0}$ y lo que cambia es el algoritmo. Tome un sistema
    aleatorio de $4 \times 10$ y compare el límite de cada método y su norma con
@@ -1175,16 +1175,16 @@ Una función convexa queda por debajo de sus cuerdas. Para funciones diferenciab
        $\eta = 1/\lambda_{\max}(\mathbf{D}^{1/2} \mathbf{X}^\top \mathbf{X} \mathbf{D}^{1/2})$.
        Use el cambio de variable $\mathbf{u} = \mathbf{D}^{-1/2}\mathbf{w}$ para
        hallar el límite en forma cerrada y verifíquelo numéricamente. ¿Sigue
-       siendo el límite el interpolante de norma mínima? ¿Qué sugiere esto sobre
-       el sesgo implícito de métodos adaptativos como Adam
-       (:numref:`sec_adam`), cuyos tamaños de paso por coordenada actúan como
+       siendo el límite el interpolador de norma mínima? ¿Qué sugiere esto sobre
+       el sesgo implícito de métodos adaptativos como
+       Adam (:numref:`sec_adam`), cuyos tamaños de paso por coordenada actúan como
        $\mathbf{D}$?
     1. Ejecute el descenso por coordenadas cíclico exacto durante 1000 barridos,
        con $\mathbf{A} = \mathbf{X}^\top \mathbf{X}$,
        $\mathbf{b} = \mathbf{X}^\top \mathbf{y}$ y la actualización
        $w_j \leftarrow (b_j - \sum_{i \ne j} A_{ji} w_i)/A_{jj}$ para
        $j = 1, \ldots, d$ por turnos. Compruebe que el límite interpola los
-       datos. ¿Es el interpolante de norma mínima? ¿Qué paso del argumento del
+       datos. ¿Es el interpolador de norma mínima? ¿Qué paso del argumento del
        espacio fila falla? Repita la ejecución tres veces eligiendo las
        coordenadas uniformemente al azar. ¿Depende el límite de la realización
        aleatoria?
@@ -1286,7 +1286,7 @@ Convexidad<br>**conjuntos convexos · cuerdas, tangentes y hessianas · subgradi
 El descenso de gradiente con $\eta = 1/L$ alcanza de forma fiable un punto donde $\nabla f(\mathbf{x}) \approx \mathbf{0}$, y el método de Newton llega aún más rápido. Sin embargo, la estacionariedad local por sí sola no indica si existe un valle mucho más profundo en otro lugar:
 
 <!--en:b07e8d6b-->
-- **Experimento ($500$ inicios aleatorios en $[-1.5, 1.5]$):** Ejecutar el mismo descenso de gradiente ($600$ pasos, $\eta = 0.05$) sobre dos funciones 1D:
+- **Experimento ($500$ inicios aleatorios en $[-1.5, 1.5]$):** Ejecutar el mismo descenso de gradiente ($600$ pasos, $\eta = 0.05$) sobre dos funciones unidimensionales:
   - **Cuenco cuadrático** $f(x) = (x - \tfrac12)^2$: todas las ejecuciones convergen al único mínimo global $x^\star = 0.5$.
   - **Doble pozo inclinado** $\phi(x) = (x^2 - 1)^2 + \tfrac12 x$: aproximadamente el $46\%$ de las ejecuciones quedan atrapadas en $x \approx 0.93$ ($\phi \approx 0.48$), casi una unidad completa peor que el mínimo global en $x \approx -1.06$ ($\phi \approx -0.52$).
 
@@ -1398,7 +1398,7 @@ Cuando $f$ es diferenciable en un conjunto convexo $C$, la convexidad equivale a
 Cuando $f$ es dos veces diferenciable en un conjunto convexo *abierto* $C$, $f$ es convexa si y solo si su matriz hessiana es semidefinida positiva en todo punto:
 
 <!--en:0f766e7c-->
-- **Interpretación geométrica:** Todo corte 1D $g(t) = f(\mathbf{x} + t\mathbf{v})$ tiene segunda derivada no negativa $g''(0) = \mathbf{v}^\top \nabla^2 f(\mathbf{x})\mathbf{v} \ge 0$, de modo que la superficie se curva hacia arriba en toda dirección.
+- **Interpretación geométrica:** Todo corte unidimensional $g(t) = f(\mathbf{x} + t\mathbf{v})$ tiene segunda derivada no negativa $g''(0) = \mathbf{v}^\top \nabla^2 f(\mathbf{x})\mathbf{v} \ge 0$, de modo que la superficie se curva hacia arriba en toda dirección.
 
 <!--en:01ffc71f-->
 - **Ejemplos fundamentales certificados en una línea:**
@@ -1422,7 +1422,7 @@ Los tres criterios definen exactamente la misma clase de funciones suaves:
 - **Primer orden $\Rightarrow$ orden 0:** Aplicar la cota tangente en $\mathbf{z} = \theta\mathbf{x} + (1-\theta)\mathbf{y}$ hacia $\mathbf{x}$ y $\mathbf{y}$, y luego formar su suma ponderada.
 
 <!--en:c5b90c0c-->
-- **Primer orden $\iff$ segundo orden:** Mediante el desarrollo de Taylor 1D a lo largo de $\mathbf{x} + t(\mathbf{y}-\mathbf{x})$, la brecha por encima de la tangente es $\tfrac12(\mathbf{y}-\mathbf{x})^\top\nabla^2 f(\mathbf{z}_\tau)(\mathbf{y}-\mathbf{x}) \ge 0$.
+- **Primer orden $\iff$ segundo orden:** Mediante el desarrollo de Taylor unidimensional a lo largo de $\mathbf{x} + t(\mathbf{y}-\mathbf{x})$, la brecha por encima de la tangente es $\tfrac12(\mathbf{y}-\mathbf{x})^\top\nabla^2 f(\mathbf{z}_\tau)(\mathbf{y}-\mathbf{x}) \ge 0$.
 
 <!--en:559519a0-->
 ::: {.slide title="Comprobación de cuerdas, tangentes y hessianas en código"}
@@ -1581,7 +1581,7 @@ Para toda función convexa y $L$-suave $f$ con minimizador $\mathbf{x}^\star$, e
 Añadir $\mu$-convexidad fuerte eleva la tasa sublineal $O(1/k)$ a una convergencia geométrica (lineal):
 
 <!--en:ea749ebe-->
-- **Paso 1: Acotar inferiormente la norma del gradiente por la brecha de suboptimalidad:** Minimizar ambos lados de la cota inferior cuadrática $f(\mathbf{y}) \ge f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x}) + \tfrac{\mu}{2}\|\mathbf{y}-\mathbf{x}\|^2$ respecto a $\mathbf{y}$ (el lado derecho se minimiza en $\mathbf{y} = \mathbf{x} - \tfrac{1}{\mu}\nabla f(\mathbf{x})$):
+- **Paso 1: Acotar inferiormente la norma del gradiente por la brecha de suboptimidad:** Minimizar ambos lados de la cota inferior cuadrática $f(\mathbf{y}) \ge f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x}) + \tfrac{\mu}{2}\|\mathbf{y}-\mathbf{x}\|^2$ respecto a $\mathbf{y}$ (el lado derecho se minimiza en $\mathbf{y} = \mathbf{x} - \tfrac{1}{\mu}\nabla f(\mathbf{x})$):
   $$f^\star \ge f(\mathbf{x}) - \frac{1}{2\mu}\|\nabla f(\mathbf{x})\|^2 \implies \frac12\|\nabla f(\mathbf{x})\|^2 \ge \mu\big(f(\mathbf{x}) - f^\star\big)$$
 
 <!--en:2526f1eb-->
@@ -1589,7 +1589,7 @@ Añadir $\mu$-convexidad fuerte eleva la tasa sublineal $O(1/k)$ a una convergen
   $$f(\mathbf{x}_{k+1}) - f^\star \le \big(f(\mathbf{x}_k) - f^\star\big) - \frac{1}{2L}\|\nabla f(\mathbf{x}_k)\|^2 \le \left(1 - \frac{\mu}{L}\right)\big(f(\mathbf{x}_k) - f^\star\big)$$
 
 <!--en:582851f3-->
-- **Contracción geométrica:** Al iterar $k$ pasos se obtiene $f(\mathbf{x}_k) - f^\star \le (1 - 1/\kappa)^k(f(\mathbf{x}_0) - f^\star)$, lo que alcanza una precisión relativa $\epsilon$ en $O(\kappa \log(1/\epsilon))$ iteraciones.
+- **Contracción geométrica:** Al iterar $k$ pasos se obtiene $f(\mathbf{x}_k) - f^\star \le (1 - 1/\kappa)^k(f(\mathbf{x}_0) - f^\star)$, lo que alcanza una exactitud relativa $\epsilon$ en $O(\kappa \log(1/\epsilon))$ iteraciones.
 
 <!--en:4d93f125-->
 ::: {.slide title="Medición del factor de contracción real en cuadráticas"}

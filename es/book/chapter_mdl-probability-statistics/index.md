@@ -31,7 +31,7 @@ propio (:numref:`sec_mdl-distributions`) y su unificación en la familia
 exponencial (:numref:`sec_mdl-exponential-family`). Esta unificación explica por
 qué la regresión lineal, la logística y la regresión softmax comparten el
 gradiente «predicción menos observación». A continuación, la
-:numref:`sec_mdl-statistics` desarrolla las barras de error, las pruebas de
+:numref:`sec_mdl-statistics` desarrolla las barras de error, los contrastes de
 hipótesis, los intervalos de confianza y el bootstrap, mientras que la
 :numref:`sec_mdl-maximum_likelihood` deduce las pérdidas de entrenamiento a
 partir de la máxima verosimilitud y vincula la varianza de los parámetros con la
@@ -41,7 +41,7 @@ seguidas de las aproximaciones de Laplace, de Monte Carlo, de Monte Carlo por
 cadenas de Markov y variacionales cuando las distribuciones a posteriori carecen
 de forma cerrada (:numref:`sec_mdl-bayesian-computation`). Por último, la
 :numref:`sec_mdl-concentration-generalization` demuestra cotas de cola para
-muestras finitas y la concentración en capas esféricas en alta dimensión, la
+muestras finitas y la concentración en un cascarón delgado en alta dimensión, la
 :numref:`sec_mdl-generalization-bounds` las extiende a la convergencia uniforme
 tras la selección de modelos (:numref:`chap_classification_generalization`) y
 la :numref:`sec_mdl-naive_bayes` aplica las distribuciones, el suavizado y la
@@ -78,7 +78,7 @@ Probabilidad y aprendizaje estadístico: fundamentos de la inferencia bajo incer
 ::: {.slide title="Cuatro pilares del aprendizaje probabilístico"}
 
 <!--en:00be04d1-->
-[Arquitectura del capítulo]{.kicker}
+[Estructura del capítulo]{.kicker}
 
 <!--en:499c9244-->
 - **1. Distribuciones y forma unificada (§{sec_mdl-random_variables}-§{num:sec_mdl-exponential-family}):** Densidades, jacobianos, distribuciones con nombre propio y la familia exponencial $h(\mathbf{x})e^{\boldsymbol{\eta}^\top T(\mathbf{x}) - A(\boldsymbol{\eta})}$.
@@ -90,10 +90,10 @@ Probabilidad y aprendizaje estadístico: fundamentos de la inferencia bajo incer
 - **3. Modelos latentes y distribuciones a posteriori (§{sec_mdl-latent-em-elbo}-§{num:sec_mdl-bayesian-computation}):** Verosimilitud marginal $\log p(\mathbf{x})$, desigualdad de Jensen, ELBO, EM, aproximación de Laplace, VI y MCMC.
 
 <!--en:374da574-->
-- **4. Concentración y generalización (§{sec_mdl-concentration-generalization}-§{num:sec_mdl-naive_bayes}):** Cotas de Chernoff y Hoeffding, geometría de capas esféricas en dimensión $d$ alta, complejidad de Rademacher y Bayes ingenuo.
+- **4. Concentración y generalización (§{sec_mdl-concentration-generalization}-§{num:sec_mdl-naive_bayes}):** Cotas de Chernoff y Hoeffding, geometría del cascarón delgado en dimensión $d$ alta, complejidad de Rademacher y Bayes ingenuo.
 
 <!--en:4311b0a9-->
-::: {.slide title="Hoja de ruta: de las distribuciones a la distribución a posteriori (§{sec_mdl-random_variables}-§{num:sec_mdl-bayesian-computation})"}
+::: {.slide title="Recorrido: de las distribuciones a las a posteriori (§{sec_mdl-random_variables}-§{num:sec_mdl-bayesian-computation})"}
 
 <!--en:d623abd2-->
 [Guía de secciones (parte I)]{.kicker}
@@ -108,19 +108,19 @@ Probabilidad y aprendizaje estadístico: fundamentos de la inferencia bajo incer
 - **§{sec_mdl-statistics}-§{num:sec_mdl-bayesian-computation} (Inferencia y variables latentes):** $\mathrm{MSE} = \mathrm{Bias}^2 + \mathrm{Var}$, pruebas pareadas, bootstrap, curvatura de Fisher $nI(\theta)$, EM mediante la ELBO y distribuciones a posteriori con MCMC/VI.
 
 <!--en:a3fcca6b-->
-::: {.slide title="Hoja de ruta: garantías y síntesis (§{sec_mdl-concentration-generalization}-§{num:sec_mdl-naive_bayes})"}
+::: {.slide title="Recorrido: garantías y síntesis (§{sec_mdl-concentration-generalization}-§{num:sec_mdl-naive_bayes})"}
 
 <!--en:1bfcc6b1-->
 [Guía de secciones (parte II)]{.kicker}
 
 <!--en:f75f0a61-->
-- **§{sec_mdl-concentration-generalization} Desigualdades de concentración:** Mejora la cota de Chebyshev $1/(n\varepsilon^2)$ a un decaimiento exponencial $\exp(-2n\varepsilon^2)$ mediante Chernoff/Hoeffding y demuestra por qué las gaussianas en dimensión $d$ alta se concentran en una capa esférica delgada de radio $\sqrt{d}$.
+- **§{sec_mdl-concentration-generalization} Desigualdades de concentración:** Mejora la cota de Chebyshev $1/(n\varepsilon^2)$ a un decaimiento exponencial $\exp(-2n\varepsilon^2)$ mediante Chernoff/Hoeffding y demuestra por qué las gaussianas en dimensión $d$ alta se concentran en un cascarón delgado de radio $\sqrt{d}$.
 
 <!--en:0a4c09c1-->
 - **§{sec_mdl-generalization-bounds} Cotas de generalización:** Acota el error de generalización en el peor caso $\sup_{h \in \mathcal{H}} |R(h) - \hat{R}_n(h)|$ durante la búsqueda de modelos mediante cotas de la unión, complejidad de Rademacher y sobreajuste benigno.
 
 <!--en:72e02ec4-->
-- **§{sec_mdl-naive_bayes} Clasificador Bayes ingenuo:** Combina verosimilitudes categóricas y de Bernoulli con el suavizado de Laplace (sumar uno) en un clasificador de imágenes generativo de extremo a extremo.
+- **§{sec_mdl-naive_bayes} Clasificador Bayes ingenuo:** Combina verosimilitudes categóricas y de Bernoulli con el suavizado de Laplace de suma uno en un clasificador de imágenes generativo de extremo a extremo.
 
 <!--en:c8eafc5f-->
 ::: {.slide title="Cómo recorrer el capítulo §{num:chap_mdl-probability-statistics}"}

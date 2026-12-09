@@ -9,7 +9,7 @@ parámetros (un peso por cada píxel y clase, más diez términos constantes),
 alcanzó aproximadamente un 83 % de exactitud y superó la comprobación de
 calibración de la :numref:`sec_classification`. Sin embargo, el descenso de
 gradiente no es la única forma de construir un clasificador. En su lugar,
-podemos describir cómo genera cada clase sus imágenes, capturando el aspecto
+podemos describir cómo genera cada clase sus imágenes, de modo que refleje el aspecto
 típico de un abrigo o una sandalia, y dejar que el teorema de Bayes invierta
 esa descripción para obtener una predicción. ¿Qué tal funciona esta
 alternativa y a qué renunciamos al elegirla?
@@ -775,8 +775,8 @@ clasificador se utilicen en la práctica.
        logaritmo del cociente de probabilidades a posteriori en cada modelo? En
        textos reales, una palabra que aparece una vez en un documento tiende a
        repetirse :cite:`Church.Gale.1995`, un resultado que reproduce el
-       ejercicio :exref:`ex_mdl-distributions-word-burstiness` de la
-       :numref:`sec_mdl-distributions`. ¿Qué supuesto del modelo multinomial
+       ejercicio :exref:`ex_mdl-distributions-word-burstiness`
+       de la :numref:`sec_mdl-distributions`. ¿Qué supuesto del modelo multinomial
        infringe este fenómeno?
    :exlabel:`ex_mdl-naive-bayes-two-event-models`
 
@@ -823,8 +823,8 @@ clasificador se utilicen en la práctica.
    :exlabel:`ex_mdl-naive-bayes-duplicated-features`
 
 <!--en:40c7328a-->
-1. [code] **Cambio de etiquetas.** Bajo cambio de etiquetas
-   (:numref:`sec_environment-and-distribution-shift`), la distribución a priori
+1. [code] **Cambio de etiquetas.** Bajo el cambio de
+   etiquetas (:numref:`sec_environment-and-distribution-shift`), la distribución a priori
    de destino $p_T(y)$ difiere de la distribución a priori de origen $p_S(y)$,
    mientras que $p(\mathbf x\mid y)$ permanece igual.
     1. Demuestre que la distribución a posteriori bajo la distribución a priori
@@ -908,9 +908,8 @@ clasificador se utilicen en la práctica.
    caso también es al menos lineal en $d$. En muchos de sus $15$ conjuntos de
    datos, Bayes ingenuo logra el menor error de prueba en conjuntos de
    entrenamiento pequeños, y la regresión logística en conjuntos grandes.
-    1. Suponga que cada clase tiene al menos $m$ ejemplos de entrenamiento. Use
-       la desigualdad de Hoeffding
-       (:numref:`sec_mdl-concentration-generalization`) y la cota de la unión
+    1. Suponga que cada clase tiene al menos $m$ ejemplos de entrenamiento. Use la desigualdad
+       de Hoeffding (:numref:`sec_mdl-concentration-generalization`) y la cota de la unión
        para demostrar que las $2d$ estimaciones sin suavizar $\hat\theta_{iy}$
        de un modelo de dos clases se encuentran a una distancia máxima de
        $\varepsilon$ de sus valores poblacionales con probabilidad al menos
@@ -1028,7 +1027,7 @@ En capítulos anteriores se entrenó la regresión softmax en Fashion-MNIST apli
 ::: {.slide title="Recuento por máxima verosimilitud y vetos por recuento cero"}
 
 <!--en:39c3e00f-->
-[Suavizado de Laplace (sumar uno)]{.kicker}
+[Suavizado de Laplace de suma uno]{.kicker}
 
 <!--en:353bfa84-->
 Bajo independencia condicional, la log-verosimilitud del conjunto de entrenamiento se desacopla en una log-verosimilitud independiente de lanzamiento de moneda para cada clase $y$ y característica $i$ (donde $n_y$ es el recuento de la clase y $n_{iy}$ es el recuento de la característica activa en la clase $y$):
@@ -1042,7 +1041,7 @@ Bajo independencia condicional, la log-verosimilitud del conjunto de entrenamien
   Con suavizado, un correo que contiene tanto `"free"` como `"meeting"` recibe una probabilidad de spam de $0.32$ en lugar de $0$.
 
 <!--en:134262d9-->
-::: {.slide title="Prevención del subdesbordamiento de punto flotante en espacio logarítmico"}
+::: {.slide title="Cómo evitar el subdesbordamiento en espacio logarítmico"}
 
 <!--en:1d7f3c62-->
 [Puntuaciones aditivas por clase]{.kicker}
@@ -1072,7 +1071,7 @@ Para características binarias $x_i \in \{0, 1\}$, se puede escribir $\log p(x_i
 - **Fronteras de Bayes ingenuo gaussiano:** Para variables continuas $x_i \mid y \sim \mathcal{N}(\mu_{iy}, \sigma_{iy}^2)$, las varianzas compartidas ($\sigma_{iy}^2 = \sigma_i^2$) cancelan los términos cuadráticos $x_i^2$ y producen una frontera **lineal**, mientras que las varianzas específicas de cada clase generan una frontera **cuadrática diagonal** sin términos cruzados $x_i x_j$.
 
 <!--en:9784bba2-->
-::: {.slide title="Geometría de los hiperplanos generativos frente a los discriminativos"}
+::: {.slide title="Geometría de hiperplanos generativos y discriminativos"}
 
 <!--en:d8f3bd2f-->
 [Por qué las características correlacionadas inclinan la frontera]{.kicker}
@@ -1099,7 +1098,7 @@ Tras binarizar Fashion-MNIST ($x_i = 1$ donde la intensidad en escala de grises 
 - **Por qué el suavizado de Laplace es imprescindible:** Las zapatillas nunca tienen tinta en $57$ píxeles cerca de la parte superior del recuadro durante el entrenamiento, y $5$ imágenes de prueba tienen tinta en un píxel que nunca apareció con tinta en su clase verdadera en $6{,}000$ ejemplos de entrenamiento; sin los pseudorrecuentos $+1 / +2$, las $5$ recibirían una puntuación de $-\infty$ para su clase verdadera.
 
 <!--en:b093df2d-->
-::: {.slide title="Plantillas de clase aprendidas frente a muestras de píxeles generadas"}
+::: {.slide title="Plantillas de clase frente a muestras de píxeles generadas"}
 
 <!--en:47027d6d-->
 [Qué recuerda y qué olvida el modelo generativo]{.kicker}
@@ -1183,7 +1182,7 @@ Extraer los seis elementos fuera de la diagonal más grandes de la matriz de con
 - **Las decisiones se toman en los costados rojos:** Los píxeles externos de las mangas y los hombros impulsan la separación real en las prendas con tinta.
 
 <!--en:11ee39e9-->
-::: {.slide title="Auditoría de calibración: 99.2 % de confianza frente a 70.6 % de exactitud"}
+::: {.slide title="Calibración: 99.2 % de confianza frente a 70.6 % de exactitud"}
 
 <!--en:149cbf91-->
 [Error de calibración esperado (ECE)]{.kicker}
@@ -1195,7 +1194,7 @@ Al exponenciar y normalizar las puntuaciones de clase se recuperan las probabili
 **El 92 % de las imágenes de prueba declaran una confianza $\ge 99.9\%$ (`1.000`):** En el conjunto de prueba, la brecha mediana entre las dos puntuaciones de clase más altas es de **$60$ nats** ($e^{-60} \approx 10^{-26}$), lo que produce un error de calibración esperado de $\mathrm{ECE} = 0.29$ (frente a $< 0.03$ para la regresión softmax).
 
 <!--en:052d1692-->
-::: {.slide title="Por qué las características correlacionadas causan exceso de confianza extremo"}
+::: {.slide title="Por qué la correlación produce exceso de confianza extremo"}
 
 <!--en:b4b10ceb-->
 [Teorema de la evidencia duplicada]{.kicker}
@@ -1207,7 +1206,7 @@ Al exponenciar y normalizar las puntuaciones de clase se recuperan las probabili
 - **Corrección:** El escalado por temperatura $s_y(\mathbf{x})/T$ con $T = k$ restaura el logaritmo del cociente de probabilidades calibrado sin alterar la ordenación de las clases bajo probabilidades a priori iguales.
 
 <!--en:95e73be7-->
-::: {.slide title="Corrección a posteriori: escalado por temperatura y cambio de etiquetas"}
+::: {.slide title="Ajuste post hoc: escalado por temperatura y cambio de etiquetas"}
 
 <!--en:bed13cdf-->
 [Ajuste de probabilidades sin reentrenamiento]{.kicker}
@@ -1224,7 +1223,7 @@ Dos ajustes operativos corrigen las probabilidades de Bayes ingenuo en el moment
   (El escalado por temperatura debe aplicarse *antes* de sumar el desplazamiento de la probabilidad a priori para que la suma de características de $60$ nats no opaque un desplazamiento de $2.2$ nats).
 
 <!--en:aa24b3d7-->
-::: {.slide title="Dónde ganan los clasificadores generativos: características faltantes"}
+::: {.slide title="Dónde gana el modelo generativo: características faltantes"}
 
 <!--en:327674dd-->
 [Marginalización analítica exacta]{.kicker}
@@ -1233,7 +1232,7 @@ Dos ajustes operativos corrigen las probabilidades de Bayes ingenuo en el moment
 - **Marginalización exacta:** Sumar sobre los píxeles ocultos $j \in \mathcal{U}$ elimina sus factores de la puntuación $s_y(\mathbf{x}_{\mathcal{V}}) = \log p(y) + \sum_{i \in \mathcal{V}} \log p(x_i \mid y)$.
 
 <!--en:38fb3677-->
-- **Trampa de la imputación con ceros:** Fijar $x_j = 0$ en $\mathbf{w}_y^\top\mathbf{x} + b_y$ trata los píxeles ocultos como fondo en blanco observado mediante $b_y = \log p(y) + \sum_j \log(1-\theta_{jy})$.
+- **Escollo de la imputación con ceros:** Fijar $x_j = 0$ en $\mathbf{w}_y^\top\mathbf{x} + b_y$ trata los píxeles ocultos como fondo en blanco observado mediante $b_y = \log p(y) + \sum_j \log(1-\theta_{jy})$.
 
 <!--en:9ffe30cf-->
 ::: {.slide title="El cruce de complejidad muestral de Ng y Jordan (2002)"}
@@ -1245,7 +1244,7 @@ Dos ajustes operativos corrigen las probabilidades de Bayes ingenuo en el moment
 - **$n$ pequeño (Bayes ingenuo puede ganar):** Como las frecuencias de píxel en $1\text{D}$ están desacopladas, una cota de la unión sobre $2d$ parámetros necesita solo $n = O(\log d)$ muestras para alcanzar su error asintótico mínimo (baja varianza, mayor sesgo).
 
 <!--en:df3f03f7-->
-- **$n$ grande (gana el modelo discriminativo):** La regresión logística o softmax ajusta $d$ pesos acoplados y puede necesitar $n = O(d)$ muestras, pero alcanza un error asintótico menor. En todo el conjunto de entrenamiento de Fashion-MNIST: aproximadamente $83\%$ frente a $71\%$ de exactitud.
+- **$n$ grande (gana el modelo discriminativo):** La regresión logística o regresión softmax ajusta $d$ pesos acoplados y puede necesitar $n = O(d)$ muestras, pero alcanza un error asintótico menor. En todo el conjunto de entrenamiento de Fashion-MNIST: aproximadamente $83\%$ frente a $71\%$ de exactitud.
 
 <!--en:bb42bee3-->
 - **Las curvas ilustran de forma esquemática el teorema.** Comprobar si se cruzan en Fashion-MNIST y dónde ocurre queda como ejercicio.
@@ -1257,7 +1256,7 @@ Dos ajustes operativos corrigen las probabilidades de Bayes ingenuo en el moment
 [Síntesis comparativa]{.kicker}
 
 <!--en:1e4a6c96-->
-| Dimensión | Bayes ingenuo de Bernoulli (generativo) | Regresión logística / softmax (discriminativo) |
+| Dimensión | Bayes ingenuo de Bernoulli (generativo) | Regresión logística / regresión softmax (discriminativa) |
 
 <!--en:adcf4423-->
 | **Objetivo probabilístico** | Verosimilitud conjunta $\prod_i p(\mathbf{x}_i \mid y_i)\,p(y_i)$ | Verosimilitud condicional $\prod_i p(y_i \mid \mathbf{x}_i)$ |

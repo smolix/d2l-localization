@@ -156,10 +156,10 @@ Matemáticas para el aprendizaje profundo: optimización<br>**suavidad · númer
 Cada teorema se pone a prueba con $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ ($\mu = 1, L = 1000, \kappa = 1000$):
 
 <!--en:278d6061-->
-- **Escalado de primer orden:** El GD con paso fijo tarda $6{,}908$ pasos ($O(\kappa)$), mientras que el momentum de bola pesada y el de Nesterov tardan $315$-$508$ pasos ($O(\sqrt{\kappa})$).
+- **Escalado de primer orden:** El GD con paso fijo requiere $6{,}908$ pasos ($O(\kappa)$), mientras que el momentum de bola pesada y el de Nesterov requieren $315$-$508$ pasos ($O(\sqrt{\kappa})$).
 
 <!--en:c7a78c17-->
-- **Precondicionamiento frente a rotación:** El método de Newton exacto termina en $1$ paso. Adam alineado alcanza $f < 10^{-8}$ en $22$-$48$ pasos, una prueba que a GD le cuesta $6{,}160$ pasos, pero una rotación de $45^\circ$ rompe el escalado diagonal.
+- **Precondicionamiento frente a rotación:** El método de Newton exacto termina en $1$ paso. Adam alineado alcanza $f < 10^{-8}$ en $22$-$48$ pasos, una prueba en la que GD requiere $6{,}160$ pasos, pero una rotación de $45^\circ$ rompe el escalado diagonal.
 
 <!--en:09955639-->
 - **Pérdida mínima debida al ruido estocástico:** El SGD con paso constante ($\eta = 10^{-3}, \sigma^2 = 1$) se estanca en una pérdida de $7.5 \times 10^{-4}$.

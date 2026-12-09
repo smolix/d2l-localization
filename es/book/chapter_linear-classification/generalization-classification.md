@@ -114,7 +114,7 @@ Este teorema responde a la pregunta inicial. Como los clasificadores lineales en
 ## Resumen
 
 <!--en:21da077a-->
-En un conjunto de prueba de $n$ ejemplos que se ha mantenido al margen del entrenamiento y de la selección del modelo, el error empírico $\epsilon_{\mathcal{D}}(f)$ de un clasificador fijo tiene un error estándar de $\sqrt{\epsilon(1-\epsilon)/n} \leq 0.5/\sqrt{n}$. Por tanto, para estimar la exactitud con un margen de un punto porcentual y un nivel de confianza del $95\%$, se necesitan unos $10{,}000$ ejemplos de prueba según la aproximación normal o unos $18{,}500$ según la cota de Hoeffding para muestras finitas. Si reutilizamos el mismo conjunto de prueba para elegir entre $k$ modelos fijos, la incertidumbre aumenta lentamente, según $\sqrt{\log(2k/\delta)/(2n)}$. En cambio, si usamos las puntuaciones de prueba anteriores para diseñar cada modelo, pueden bastar muchas menos consultas para que el modelo se sobreajuste al conjunto de prueba. Para acotar el error poblacional a partir del error de entrenamiento por sí solo, la teoría del aprendizaje estadístico mide la capacidad de una clase de hipótesis mediante la dimensión VC $v$. Esta es el tamaño del mayor conjunto de puntos que la clase puede fragmentar ($v = d + 1$ para los semiespacios lineales en $\mathbb{R}^d$). Así se obtiene una cota uniforme de orden $O(\sqrt{v/n})$. La dimensión VC explica por qué, si un conjunto de datos tiene más puntos que esa dimensión, los modelos lineales no pueden reproducir todos sus etiquetados posibles. Para las redes profundas sobreparametrizadas, la cota no aporta información.
+En un conjunto de prueba de $n$ ejemplos que se ha mantenido al margen del entrenamiento y de la selección del modelo, el error empírico $\epsilon_{\mathcal{D}}(f)$ de un clasificador fijo tiene un error estándar de $\sqrt{\epsilon(1-\epsilon)/n} \leq 0.5/\sqrt{n}$. Por tanto, para estimar la exactitud con un margen de un punto porcentual y un nivel de confianza del $95\%$, se necesitan unos $10{,}000$ ejemplos de prueba según la aproximación normal o unos $18{,}500$ según la cota de Hoeffding para muestras finitas. Si reutilizamos el mismo conjunto de prueba para elegir entre $k$ modelos fijos, la incertidumbre aumenta lentamente, según $\sqrt{\log(2k/\delta)/(2n)}$. En cambio, si usamos las puntuaciones de prueba anteriores para diseñar cada modelo de forma adaptativa, pueden bastar muchas menos consultas para sobreajustarse al conjunto de prueba. Para acotar la generalización a partir del error de entrenamiento por sí solo, la teoría del aprendizaje estadístico mide la capacidad de una clase de hipótesis mediante la dimensión VC $v$. Esta es el tamaño del mayor conjunto de puntos que la clase puede fragmentar ($v = d + 1$ para los semiespacios lineales en $\mathbb{R}^d$). Así se obtiene una cota uniforme de orden $O(\sqrt{v/n})$ que explica por qué los modelos lineales no pueden memorizar conjuntos de datos grandes, aunque no aporta información para las redes profundas sobreparametrizadas.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -201,7 +201,7 @@ Fijar un único clasificador $f$ **antes** de extraer un conjunto de prueba $\ma
 Por el teorema del límite central, $\epsilon_{\mathcal{D}}(f)$ dista como máximo $1.96$ errores estándar de $\epsilon(f)$ con probabilidad $\approx 0.95$:
 
 <!--en:a729746a-->
-- **Radio para Fashion-MNIST ($\epsilon = 0.17, n = 10\text{k}$):** $r_{\text{normal}} = 1.96 \times 0.0038 \approx \pm 0.7\%$
+- **Radio para Fashion-MNIST ($\epsilon = 0.17, n = 10\text{k}$):** $r_{\text{normal}} = 1.96 \times 0.0038 \approx \pm 0.7\%$.
 
 <!--en:952fbd7f-->
 - **Interpretación de $n = 10{,}000$:** En el peor caso ($\epsilon = 1/2$), un radio $\le \pm 1\%$ requiere $n \ge (1.96 \times 0.5 / 0.01)^2 = 9{,}604$ imágenes de prueba. Por tanto, los conjuntos de prueba de $10{,}000$ imágenes de MNIST, Fashion-MNIST y CIFAR-10 permiten estimar la exactitud con un margen de alrededor de un punto porcentual.
@@ -256,7 +256,7 @@ Al igualar el lado derecho a $\delta$, se obtiene el radio de confianza simultá
 - **Crecimiento lento según $\sqrt{\log k}$:** Con $n = 10{,}000, \delta = 0.05$, el radio pasa del $1.36\%$ ($k = 1$) al $2.30\%$ ($k = 10^3$) y al $2.96\%$ ($k = 10^6$).
 
 <!--en:22651b46-->
-::: {.slide title="Cómo el sesgo de selección infla la mejor puntuación de k clasificadores que predicen al azar"}
+::: {.slide title="Cómo el sesgo de selección infla el mejor de k predictores aleatorios"}
 
 <!--en:ad84eaa1-->
 [Selección del modelo con más suerte]{.kicker}

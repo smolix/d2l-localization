@@ -164,10 +164,10 @@ Atención a gran escala: ancho de banda de memoria, función softmax en línea y
 - **Efecto multiplicador en el entrenamiento:** Guardar los pesos de las $144$ cabezas de GPT-2 small con $n = 8{,}192$ requiere $36\text{ GiB}$ por secuencia.
 
 <!--en:f28faad3-->
-- **El avance:** La función softmax en línea (Milakov y Gimelshein en 2018 y Rabe y Staats en 2021) y **FlashAttention** (Dao et al., 2022) calculan la atención *exacta* con **memoria $O(n)$**.
+- **El avance:** La función softmax en línea (Milakov y Gimelshein, 2018; Rabe y Staats, 2021) y **FlashAttention** (Dao et al., 2022) calculan la atención *exacta* con **memoria $O(n)$**.
 
 <!--en:b965d9fe-->
-::: {.slide title="Recuento de operaciones de punto flotante: cuándo el cálculo de puntuaciones y la combinación de valores superan a las proyecciones"}
+::: {.slide title="Recuento de FLOP: cuándo las puntuaciones superan a las proyecciones"}
 
 <!--en:a6091560-->
 [Crecimiento del costo aritmético]{.kicker}
@@ -348,7 +348,7 @@ Al enmascarar con `finfo(dtype).min` en lugar de $-\infty$, se evita la operaci�
 - **Recálculo con memoria $O(n)$ en la pasada hacia atrás:** Solo se guarda $\ell_i = m_i + \log s_i$ ($1$ número de punto flotante por consulta) y se vuelve a calcular $\alpha_{ij} = \exp(a_{ij} - \ell_i)$ en el chip durante la retropropagación.
 
 <!--en:e59d5454-->
-::: {.slide title="Rendimiento del kernel fusionado de FlashAttention frente a la atención directa" except="jax"}
+::: {.slide title="Rendimiento de FlashAttention frente a la atención directa" except="jax"}
 
 <!--en:9e2a9d20-->
 [Código y reducción del tiempo de ejecución]{.kicker}
@@ -357,7 +357,7 @@ Al enmascarar con `finfo(dtype).min` en lugar de $-\infty$, se evita la operaci�
 Se compara el rendimiento de `causal_attention` con el del kernel fusionado de FlashAttention que ofrece el framework, con $B = 2$ secuencias, $H = 8$ cabezas, $d_h = 64$ y $n = 8{,}192$ en `float16`:
 
 <!--en:28347c77-->
-::: {.slide title="Rendimiento del kernel fusionado de FlashAttention frente a la atención directa" only="jax"}
+::: {.slide title="Rendimiento de FlashAttention frente a la atención directa" only="jax"}
 
 <!--en:9e2a9d20-2-->
 [Código y reducción del tiempo de ejecución]{.kicker}
@@ -366,7 +366,7 @@ Se compara el rendimiento de `causal_attention` con el del kernel fusionado de F
 Se compara el rendimiento de `causal_attention` con el del kernel fusionado de FlashAttention que ofrece el framework. El kernel fusionado de cuDNN espera los ejes en el orden (lote, longitud, cabezas, anchura), por lo que la función envolvente intercambia los ejes tanto a la entrada como a la salida:
 
 <!--en:d293a506-->
-::: {.slide title="Rendimiento del kernel fusionado de FlashAttention frente a la atención directa (cont.)" only="jax"}
+::: {.slide title="Rendimiento de FlashAttention frente a la atención directa (cont.)" only="jax"}
 
 <!--en:9e2a9d20-3-->
 [Código y reducción del tiempo de ejecución]{.kicker}

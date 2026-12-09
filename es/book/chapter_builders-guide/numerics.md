@@ -8,7 +8,7 @@ Hasta ahora hemos usado punto flotante de 32 bits (fp32) en todos los tensores d
 No basta con cambiar de formato. En los formatos de 16 bits, la separación entre números representables es mayor que en fp32. Esto puede provocar dos fallos que pasan inadvertidos durante la ejecución. En fp16, $300^2$ ya se desborda y da `inf`. A partir de ahí, los valores `inf` y NaN se propagan durante el entrenamiento. En bf16, si sumamos $0.001$ a un peso de $1$, el resultado se redondea de nuevo a $1$. La actualización se pierde por redondeo y el aprendizaje se estanca, aunque los gradientes parezcan normales.
 
 <!--en:facb2fdc-->
-En esta sección veremos cómo evitar ambos fallos para entrenar de forma fiable en 16 bits. Cada tensor tiene un *tipo de datos* (dtype) que indica su formato numérico. Cada formato establece un compromiso entre el *rango dinámico* (desde qué magnitud mínima hasta qué magnitud máxima puede representar valores) y la *precisión* (la separación entre valores representables consecutivos). En el *entrenamiento con precisión mixta* (mixed-precision training) conservamos una copia maestra de los pesos en fp32 para acumular incluso las actualizaciones más pequeñas. Ejecutamos las multiplicaciones de matrices, que son costosas, y almacenamos las activaciones en 16 bits. Con fp16 usamos además el *escalado de la pérdida* (loss scaling) para evitar que los gradientes pequeños se redondeen a cero por subdesbordamiento. En la :numref:`sec_parameters` contamos los bytes por parámetro. Aquí controlamos los bytes por número. La segunda subsección, sobre la promoción de tipos y la conversión de modelos, sirve de referencia práctica y admite una lectura rápida. Todos los ejemplos se ejecutan en CPU o GPU. Para acelerar los cálculos en 16 bits se necesitan las unidades de cálculo matricial de la GPU. En la :numref:`sec_use_gpu` mediremos esa aceleración.
+En esta sección veremos cómo evitar ambos fallos para entrenar de forma fiable en 16 bits. Cada tensor tiene un *tipo de datos* (dtype) que indica su formato numérico. Cada formato establece un compromiso entre el *rango dinámico* (desde qué magnitud mínima hasta qué magnitud máxima puede representar valores) y la *precisión* (la separación entre valores representables consecutivos). En el *entrenamiento con precisión mixta* (mixed-precision training) conservamos una copia principal de los pesos en fp32 para acumular incluso las actualizaciones más pequeñas. Ejecutamos las multiplicaciones de matrices, que son costosas, y almacenamos las activaciones en 16 bits. Con fp16 usamos además el *escalado de la pérdida* (loss scaling) para evitar que los gradientes pequeños se redondeen a cero por subdesbordamiento. En la :numref:`sec_parameters` contamos los bytes por parámetro. Aquí controlamos los bytes por número. La segunda subsección, sobre la promoción de tipos y la conversión de modelos, sirve de referencia práctica y admite una lectura rápida. Todos los ejemplos se ejecutan en CPU o GPU. Para acelerar los cálculos en 16 bits se necesitan las unidades de cálculo matricial de la GPU. En la :numref:`sec_use_gpu` mediremos esa aceleración.
 
 <!--en:a88f1a64-->
 ## Formatos de punto flotante
@@ -71,7 +71,7 @@ La mayor separación entre valores de bf16 *sí* causa problemas al actualizar l
 En bf16, que la celda omite, ambas sumas dan `1.0000000`.
 
 <!--en:cfd77475-->
-En fp32, ambos incrementos se reflejan en el resultado. En bf16, la separación entre valores justo por encima de 1 es $2^{-7} \approx 0.0078$. Con cualquiera de los dos incrementos, la suma se redondea de nuevo a 1 y el peso queda fijo. En fp16 (separación de $2^{-10} \approx 0.00098$), el paso de $10^{-3}$ se conserva, redondeado a un paso de la rejilla, mientras que el de $10^{-4}$ se pierde. La :numref:`fig_bg_update-swamping` muestra ambas rejillas a la misma escala. Para que cambie el peso inicial de 1, la actualización debe superar la mitad de la distancia al punto vecino en la dirección del cambio. Por tanto, almacenar los pesos directamente en 16 bits puede detener la optimización incluso cuando todos los gradientes son exactos. Por eso, durante el entrenamiento se conservan los pesos maestros (master weights) en fp32.
+En fp32, ambos incrementos se reflejan en el resultado. En bf16, la separación entre valores justo por encima de 1 es $2^{-7} \approx 0.0078$. Con cualquiera de los dos incrementos, la suma se redondea de nuevo a 1 y el peso queda fijo. En fp16 (separación de $2^{-10} \approx 0.00098$), el paso de $10^{-3}$ se conserva, redondeado a un paso de la rejilla, mientras que el de $10^{-4}$ se pierde. La :numref:`fig_bg_update-swamping` muestra ambas rejillas a la misma escala. Para que cambie el peso inicial de 1, la actualización debe superar la mitad de la distancia al punto vecino en la dirección del cambio. Por tanto, almacenar los pesos directamente en 16 bits puede detener la optimización incluso cuando todos los gradientes son exactos. Por eso, durante el entrenamiento se conservan los pesos principales (master weights) en fp32.
 
 <!--en:4b821142-->
 ![Rejillas de bf16 (arriba) y fp16 (abajo) en torno a un peso de 1, a la misma escala. El intervalo sombreado contiene los valores que se redondean de nuevo a 1. A cada lado, el intervalo se extiende hasta la mitad de la distancia al punto vecino. La separación por debajo de 1 es la mitad de la que hay por encima. En bf16, la suma $1 + 10^{-3}$ cae dentro del intervalo y la actualización se pierde por redondeo. En fp16, la suma cae fuera del intervalo y se redondea al siguiente punto de la rejilla, $1 + 2^{-10}$.](../img/bg-update-swamping.svg)
@@ -119,16 +119,16 @@ Para la *inferencia*, convertir un modelo entrenado a 16 bits reduce de inmediat
 ## Entrenamiento con precisión mixta
 
 <!--en:edcc5a6f-->
-### Pesos maestros y cálculo en 16 bits
+### Pesos principales y cálculo en 16 bits
 
 <!--en:b73cffcb-->
-Para actualizar los pesos de forma fiable necesitamos almacenarlos en 32 bits, pero la aritmética de 16 bits permite aprovechar la aceleración del hardware. El *entrenamiento con precisión mixta* :cite:`Micikevicius.Narang.Alben.ea.2018` resuelve este dilema al separar la precisión de almacenamiento de la de cálculo. Conservamos los *pesos maestros* en fp32 para acumular las actualizaciones pequeñas que se perderían por redondeo en 16 bits. Para las operaciones más costosas de las pasadas hacia adelante y hacia atrás, como las multiplicaciones de matrices y el cálculo de las activaciones, convertimos los pesos a 16 bits. Mantenemos en fp32 las reducciones sensibles a la precisión, como el cálculo de la pérdida. La :numref:`fig_bg_amp-loop` resume un paso de entrenamiento.
+Para actualizar los pesos de forma fiable necesitamos almacenarlos en 32 bits, pero la aritmética de 16 bits permite aprovechar la aceleración del hardware. El *entrenamiento con precisión mixta* :cite:`Micikevicius.Narang.Alben.ea.2018` resuelve este dilema al separar la precisión de almacenamiento de la de cálculo. Conservamos los *pesos principales* en fp32 para acumular las actualizaciones pequeñas que se perderían por redondeo en 16 bits. Para las operaciones más costosas de las pasadas hacia adelante y hacia atrás, como las multiplicaciones de matrices y el cálculo de las activaciones, convertimos los pesos a 16 bits. Mantenemos en fp32 las reducciones sensibles a la precisión, como el cálculo de la pérdida. La :numref:`fig_bg_amp-loop` resume un paso de entrenamiento.
 
 <!--en:5dd1d066-->
-![Un paso de entrenamiento con precisión mixta. Los pesos maestros en fp32 se convierten a bf16 para la pasada hacia adelante, que produce activaciones en bf16. La pérdida se calcula en fp32. La pasada hacia atrás produce los gradientes y el optimizador los aplica a los pesos maestros en fp32. Con fp16, además, se multiplica la pérdida por un factor de escala antes de la pasada hacia atrás y se dividen los gradientes por ese mismo factor antes de la actualización.](../img/bg-amp-loop.svg)
+![Un paso de entrenamiento con precisión mixta. Los pesos principales en fp32 se convierten a bf16 para la pasada hacia adelante, que produce activaciones en bf16. La pérdida se calcula en fp32. La pasada hacia atrás produce los gradientes y el optimizador los aplica a los pesos principales en fp32. Con fp16, además, se multiplica la pérdida por un factor de escala antes de la pasada hacia atrás y se dividen los gradientes por ese mismo factor antes de la actualización.](../img/bg-amp-loop.svg)
 
 <!--en:b02a9f42-->
-Convertimos la red a fp16 (`net.cast('float16')`) y pasamos `multi_precision=True` al optimizador para que conserve internamente los pesos maestros en fp32.
+Convertimos la red a fp16 (`net.cast('float16')`) y pasamos `multi_precision=True` al optimizador para que conserve internamente los pesos principales en fp32.
 
 <!--en:d7722fe6-->
 `torch.autocast` conserva los parámetros en fp32 y convierte automáticamente a 16 bits las operaciones que admiten esa conversión (multiplicaciones de matrices y convoluciones). Las reducciones y las pérdidas se siguen calculando en fp32.
@@ -137,19 +137,19 @@ Convertimos la red a fp16 (`net.cast('float16')`) y pasamos `multi_precision=Tru
 Si construimos un modelo con la política de precisión global `'mixed_bfloat16'`, en cada capa `variable_dtype` toma el valor fp32 y `compute_dtype` toma el valor bf16.
 
 <!--en:36fb72b5-->
-Si construimos las capas de NNX con `dtype=jnp.bfloat16` y dejamos `param_dtype` en su valor predeterminado, fp32, los pesos maestros se almacenan en fp32 y las pasadas hacia adelante se calculan en bf16.
+Si construimos las capas de NNX con `dtype=jnp.bfloat16` y dejamos `param_dtype` en su valor predeterminado, fp32, los pesos principales se almacenan en fp32 y las pasadas hacia adelante se calculan en bf16.
 
 <!--en:14102884-->
 ### Entrenamiento en fp32 y en 16 bits
 
 <!--en:2e2724c9-->
-¿Cuánto afecta la aritmética de 16 bits a la optimización? ¿Qué falla si prescindimos de la copia maestra en fp32? Entrenamos el MLP tres veces con SGD básico y minilotes de 256 imágenes de Fashion-MNIST. En la primera ejecución usamos fp32 en todo el entrenamiento, en la segunda mantenemos los pesos solo en bf16 (sin copia maestra en fp32) y en la tercera usamos precisión mixta. Las tres ejecuciones parten de los mismos pesos aleatorios y procesan exactamente los mismos minilotes en el mismo orden.
+¿Cuánto afecta la aritmética de 16 bits a la optimización? ¿Qué falla si prescindimos de la copia principal en fp32? Entrenamos el MLP tres veces con SGD básico y minilotes de 256 imágenes de Fashion-MNIST. En la primera ejecución usamos fp32 en todo el entrenamiento, en la segunda mantenemos los pesos solo en bf16 (sin copia principal en fp32) y en la tercera usamos precisión mixta. Las tres ejecuciones parten de los mismos pesos aleatorios y procesan exactamente los mismos minilotes en el mismo orden.
 
 <!--en:0f6313cc-->
 Fijamos la tasa de aprendizaje en $\eta = 0.01$ (la décima parte de la que usamos en la :numref:`sec_mlp-implementation`) y entrenamos durante 1000 pasos (unas cuatro épocas). El análisis del redondeo explica por qué influye tanto $\eta$. Al sumar una actualización $\eta g$ a un peso en bf16, la actualización se pierde por redondeo si su magnitud es menor que la mitad de la separación local entre puntos de la rejilla. Por tanto, con una tasa de aprendizaje menor se pierden más actualizaciones. Una tasa pequeña también se da en la práctica. Toda ejecución de entrenamiento llega a una cuando decae la tasa de aprendizaje. Justo antes de entrenar mediremos cuánto se pierde con cada una de las dos tasas.
 
 <!--en:15c4aa5e-->
-Con los minilotes de entrenamiento y un subconjunto de 1024 imágenes de validación ya en memoria, `train` ejecuta $1{,}000$ pasos de SGD con $\eta = 0.01$ y devuelve la pérdida de cada paso y la exactitud final en validación.
+Con los minilotes de entrenamiento y una rebanada de 1024 imágenes de validación ya cargada en memoria, `train` ejecuta $1{,}000$ pasos de SGD con $\eta = 0.01$ y devuelve la pérdida de cada paso junto con la exactitud final en validación:
 
 <!--en:630d971c-->
 En `train` aplicamos una buena práctica de programación que sirve con cualquier precisión. Durante el bucle conservamos en el dispositivo los tensores de pérdida de cada paso y al final los convertimos todos de una vez en números de punto flotante de Python. Así evitamos la espera que supondría sincronizar la CPU y la GPU en cada paso (:numref:`sec_use_gpu`).
@@ -164,10 +164,10 @@ Antes de entrenar, comprobamos con el primer minilote lo que predice el análisi
 Con $\eta = 0.01$, unas nueve de cada diez actualizaciones se pierden por redondeo. En conjunto representan unas cuatro quintas partes de la magnitud total de las actualizaciones (la «masa», que en la salida del código aparece como «mass»). Así, la mayor parte del paso de gradiente nunca llega a los pesos. Con $\eta = 0.1$ todavía se pierde cerca de la mitad de las actualizaciones, pero son las pequeñas y solo representan alrededor del 15 % de la magnitud total. En ese caso, la mayor parte del paso sí se refleja en los pesos y el problema pasa inadvertido hasta que decae la tasa de aprendizaje. Ahora entrenamos las tres variantes con $\eta = 0.01$.
 
 <!--en:a0e135f0-->
-Las curvas de pérdida en fp32 y en precisión mixta prácticamente se superponen. La diferencia de exactitud en validación es de alrededor de un punto porcentual como máximo. El modelo con pesos solo en bf16 ya se queda atrás en los primeros cien pasos. Después de 1000 pasos, su pérdida apenas ha bajado a 1.15 frente a 0.85, y su exactitud en validación ronda el 64 % frente al 68 %. Como predijo el experimento con un escalar, al almacenar los pesos directamente en bf16 se pierde por redondeo la mayoría de las actualizaciones de la primera capa. Con precisión mixta, esas actualizaciones se aplican sin esa pérdida a los pesos maestros en fp32. Ninguna de las tres ejecuciones llega hasta la convergencia. Lo que importa aquí es comparar las tres en igualdad de condiciones, con los mismos datos y el mismo número de pasos.
+Las curvas de pérdida en fp32 y en precisión mixta prácticamente se superponen. La diferencia de exactitud en validación es de alrededor de un punto porcentual como máximo. El modelo con pesos solo en bf16 ya se queda atrás en los primeros cien pasos. Después de 1000 pasos, su pérdida apenas ha bajado a 1.15 frente a 0.85, y su exactitud en validación ronda el 64 % frente al 68 %. Como predijo el experimento con un escalar, al almacenar los pesos directamente en bf16 se pierde por redondeo la mayoría de las actualizaciones de la primera capa. Con precisión mixta, esas actualizaciones se aplican sin esa pérdida a los pesos principales en fp32. Ninguna de las tres ejecuciones llega hasta la convergencia. Lo que importa aquí es comparar las tres en igualdad de condiciones, con los mismos datos y el mismo número de pasos.
 
 <!--en:24829a89-->
-La precisión mixta tiene dos limitaciones importantes. En primer lugar, al entrenar un MLP tan pequeño en la CPU, no observamos una reducción del tiempo transcurrido. La aceleración en 16 bits se obtiene cuando los Tensor Core de la GPU multiplican matrices grandes. En la :numref:`subsec_async_dispatch` mediremos el rendimiento de estas operaciones. En segundo lugar, la precisión mixta *no* reduce el mínimo de memoria estática por parámetro que calculamos en la :numref:`sec_parameters`, porque los pesos maestros y los momentos del optimizador se conservan en fp32. Los 16 GB mencionados al principio corresponden a la memoria que ocupan los pesos de un modelo de 8000 millones de parámetros tras convertirlos a 16 bits para la *inferencia*. Durante el *entrenamiento*, cada activación que se almacena en 16 bits ocupa la mitad de memoria que en fp32. También se reduce el tiempo de las multiplicaciones de matrices.
+La precisión mixta tiene dos limitaciones importantes. En primer lugar, al entrenar un MLP tan pequeño en la CPU, no observamos una reducción del tiempo transcurrido. La aceleración en 16 bits se obtiene cuando los Tensor Core de la GPU multiplican matrices grandes. En la :numref:`subsec_async_dispatch` mediremos el rendimiento de estas operaciones. En segundo lugar, la precisión mixta *no* reduce el mínimo de memoria estática por parámetro que calculamos en la :numref:`sec_parameters`, porque los pesos principales y los momentos del optimizador se conservan en fp32. Los 16 GB mencionados al principio corresponden a la memoria que ocupan los pesos de un modelo de 8000 millones de parámetros tras convertirlos a 16 bits para la *inferencia*. Durante el *entrenamiento*, cada activación que se almacena en 16 bits ocupa la mitad de memoria que en fp32. También se reduce el tiempo de las multiplicaciones de matrices.
 
 <!--en:734dcac4-->
 En la ejecución anterior con precisión mixta en MXNet, hicimos los cálculos en fp16 en lugar de bf16 y entrenamos sin escalado de la pérdida. En la siguiente subsección mediremos cómo afecta fp16 a los gradientes de esta red y explicaremos cuándo hace falta escalar la pérdida.
@@ -176,7 +176,7 @@ En la ejecución anterior con precisión mixta en MXNet, hicimos los cálculos e
 ### Escalado de la pérdida para fp16
 
 <!--en:d25bafc9-->
-Con bf16 basta con conservar los pesos maestros. En fp16, en cambio, el estrecho intervalo de exponentes plantea un segundo riesgo en el extremo inferior: los gradientes pequeños sufren *subdesbordamiento*. Las magnitudes inferiores a $2^{-14} \approx 6.1 \times 10^{-5}$ entran en la zona de los subnormales y pierden bits significativos. Cualquier magnitud inferior a la mitad del menor subnormal positivo ($\approx 3 \times 10^{-8}$) se redondea a cero. Un gradiente de $10^{-8}$ se pierde en fp16, pero al multiplicarlo por $2^{16}$ obtenemos un valor que queda dentro del intervalo normal:
+Con bf16 basta con conservar los pesos principales. En fp16, en cambio, el estrecho intervalo de exponentes plantea un segundo riesgo en el extremo inferior: los gradientes pequeños sufren *subdesbordamiento*. Las magnitudes inferiores a $2^{-14} \approx 6.1 \times 10^{-5}$ entran en la zona de los subnormales y pierden bits significativos. Cualquier magnitud inferior a la mitad del menor subnormal positivo ($\approx 3 \times 10^{-8}$) se redondea a cero. Un gradiente de $10^{-8}$ se pierde en fp16, pero al multiplicarlo por $2^{16}$ obtenemos un valor que queda dentro del intervalo normal:
 
 <!--en:ca471153-->
 ¿Con qué frecuencia aparecen gradientes tan pequeños en la práctica? Con el primer minilote calculamos en fp32 los gradientes de la primera capa del MLP. Medimos qué fracción de los elementos no nulos queda en la zona subnormal y qué fracción se redondea a cero en fp16, tanto sin escalado como tras multiplicarlos por $2^{16}$:
@@ -272,7 +272,7 @@ Los tres fallos tienen un origen común. Una cantidad intermedia queda fuera del
 ## Resumen
 
 <!--en:1306b986-->
-En los formatos de punto flotante, el reparto de bits entre el exponente y la mantisa determina el compromiso entre rango dinámico y precisión. En fp16, la separación entre valores adyacentes es menor que en bf16, pero el rango dinámico es más estrecho. Las magnitudes superiores a 65 504 exceden el máximo finito y los gradientes muy pequeños pueden sufrir subdesbordamiento. En cambio, bf16 conserva los 8 bits del exponente de fp32, con solo dos o tres cifras decimales de precisión. Si almacenamos los pesos directamente en 16 bits, una actualización pequeña se pierde por redondeo al sumarla al peso y el entrenamiento puede estancarse. Por eso, en el entrenamiento con precisión mixta conservamos los pesos maestros en fp32, calculamos las multiplicaciones de matrices en 16 bits y almacenamos las activaciones en 16 bits. En el MLP para Fashion-MNIST, la precisión mixta iguala la exactitud de fp32, mientras que con pesos solo en bf16 la exactitud es menor. Con fp16, el escalado dinámico de la pérdida aumenta la magnitud de los gradientes durante la retropropagación para que no queden en la zona subnormal ni se redondeen a cero. Con bf16, este paso es innecesario. Para evitar que las exponenciales se desborden y den lugar a un NaN más adelante, use log-sum-exp con desplazamiento. En las reducciones largas y las normalizaciones, use acumuladores en fp32 para que los sumandos pequeños sigan contribuyendo al total.
+En los formatos de punto flotante, el reparto de bits entre el exponente y la mantisa determina el compromiso entre rango dinámico y precisión. En fp16, la separación entre valores adyacentes es menor que en bf16, pero el rango dinámico es más estrecho. Las magnitudes superiores a 65 504 exceden el máximo finito y los gradientes muy pequeños pueden sufrir subdesbordamiento. En cambio, bf16 conserva los 8 bits del exponente de fp32, con solo dos o tres cifras decimales de precisión. Si almacenamos los pesos directamente en 16 bits, una actualización pequeña se pierde por redondeo al sumarla al peso y el entrenamiento puede estancarse. Por eso, en el entrenamiento con precisión mixta conservamos los pesos principales en fp32, calculamos las multiplicaciones de matrices en 16 bits y almacenamos las activaciones en 16 bits. En el MLP para Fashion-MNIST, la precisión mixta iguala la exactitud de fp32, mientras que con pesos solo en bf16 la exactitud es menor. Con fp16, el escalado dinámico de la pérdida aumenta la magnitud de los gradientes durante la retropropagación para que no queden en la zona subnormal ni se redondeen a cero. Con bf16, este paso es innecesario. Para evitar que las exponenciales se desborden y den lugar a un NaN más adelante, use log-sum-exp con desplazamiento. En las reducciones largas y las normalizaciones, use acumuladores en fp32 para que los sumandos pequeños sigan contribuyendo al total.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -313,10 +313,10 @@ En los formatos de punto flotante, el reparto de bits entre el exponente y la ma
 [Discusiones](https://d2l.discourse.group/t/36756)
 
 <!--en:f531cb1a-->
-Precisión numérica y entrenamiento con precisión mixta<br>**fp32 frente a bf16 y fp16 · redondeo de actualizaciones · pesos maestros en fp32 · escalado dinámico de la pérdida · riesgos numéricos**
+Precisión numérica y entrenamiento con precisión mixta<br>**fp32 frente a bf16 y fp16 · redondeo de actualizaciones · pesos principales en fp32 · escalado dinámico de la pérdida · riesgos numéricos**
 
 <!--en:0fac2724-->
-::: {.slide title="Formatos de 16 bits: la mitad de memoria por valor que en fp32 y dos riesgos numéricos"}
+::: {.slide title="Formatos de 16 bits: mitad de memoria y dos riesgos numéricos"}
 
 <!--en:41974952-->
 [Ventajas y riesgos de la baja precisión]{.kicker}
@@ -364,13 +364,13 @@ Se pueden consultar directamente en el código `max` (mayor valor finito), `tiny
 - **Por qué importa más el rango dinámico que la precisión en el aprendizaje profundo:** Las activaciones y los gradientes abarcan muchos órdenes de magnitud a lo largo de las capas. Fuera del rango representable, los valores pasan a `inf` o a $0$, mientras que una mantisa con menos bits solo introduce un ligero ruido de cuantización.
 
 <!--en:da9caba3-->
-::: {.slide title="Por qué se estanca el entrenamiento con pesos de 16 bits: redondeo de actualizaciones pequeñas"}
+::: {.slide title="Estancamiento con pesos en 16 bits: redondeo de actualizaciones pequeñas"}
 
 <!--en:1500c236-->
 [Absorción de las actualizaciones de parámetros]{.kicker}
 
 <!--en:8ed7d580-->
-- **Regla de los pesos maestros:** Para un peso $w = 1.0$, la distancia al siguiente valor mayor en `bf16` es $2^{-7} \approx 0.0078$. La distancia al vecino inferior es la mitad. Los umbrales de redondeo son aproximadamente $0.0039$ al sumar y $0.0020$ al restar. Si la magnitud del cambio queda por debajo del umbral correspondiente, la suma se redondea de nuevo a $1.0$ y la actualización se pierde, salvo que se acumule en `fp32`.
+- **Regla de los pesos principales:** Para un peso $w = 1.0$, la distancia al siguiente valor mayor en `bf16` es $2^{-7} \approx 0.0078$. La distancia al vecino inferior es la mitad. Los umbrales de redondeo son aproximadamente $0.0039$ al sumar y $0.0020$ al restar. Si la magnitud del cambio queda por debajo del umbral correspondiente, la suma se redondea de nuevo a $1.0$ y la actualización se pierde, salvo que se acumule en `fp32`.
 
 <!--en:1f640abd-->
 ::: {.slide title="Reglas de promoción de tipos para operandos de distinto tipo" except="tensorflow"}
@@ -406,7 +406,7 @@ Se pueden consultar directamente en el código `max` (mayor valor finito), `tiny
 [Conversión del tipo de datos de todo el modelo]{.kicker}
 
 <!--en:a0480104-->
-::: {.slide title="Precisión mixta: pesos maestros en fp32 y cálculo en 16 bits"}
+::: {.slide title="Precisión mixta: pesos principales en fp32 y cálculo en 16 bits"}
 
 <!--en:5effde73-->
 [Bucle de entrenamiento con precisión mixta automática (AMP)]{.kicker}
@@ -415,13 +415,13 @@ Se pueden consultar directamente en el código `max` (mayor valor finito), `tiny
 El **entrenamiento con precisión mixta** (Micikevicius et al., 2018) separa la precisión de cálculo de la de almacenamiento:
 
 <!--en:3d0aa97c-->
-1. **Conversión para el cálculo:** Convertir los pesos maestros de `fp32` a `bf16` (o `fp16`). Usar ese formato para las multiplicaciones de matrices en las pasadas hacia adelante y hacia atrás y para almacenar las activaciones.
+1. **Conversión para el cálculo:** Convertir los pesos principales de `fp32` a `bf16` (o `fp16`). Usar ese formato para las multiplicaciones de matrices en las pasadas hacia adelante y hacia atrás y para almacenar las activaciones.
 
 <!--en:825ea479-->
 2. **Reducción en `fp32`:** Calcular las funciones de pérdida, las funciones softmax y las normalizaciones por capas en `fp32`.
 
 <!--en:aa571651-->
-3. **Actualización en `fp32`:** Aplicar los gradientes (y los momentos de Adam en `fp32`, $\mathbf{m}, \mathbf{v}$) directamente a los pesos maestros en `fp32`.
+3. **Actualización en `fp32`:** Aplicar los gradientes (y los momentos de Adam en `fp32`, $\mathbf{m}, \mathbf{v}$) directamente a los pesos principales en `fp32`.
 
 <!--en:4a26b7c3-->
 ::: {.slide title="Activación de la precisión mixta en cuatro líneas de código"}
@@ -433,25 +433,25 @@ El **entrenamiento con precisión mixta** (Micikevicius et al., 2018) separa la 
 Con una política de precisión o un gestor de contexto, los pesos se mantienen en `fp32` y las activaciones se producen en 16 bits:
 
 <!--en:cc2647a3-->
-::: {.slide title="El entrenamiento se estanca con pesos solo en bf16 y alcanza los resultados de fp32 con precisión mixta"}
+::: {.slide title="Estancamiento con pesos puros en bf16 y paridad con fp32 en precisión mixta"}
 
 <!--en:80ef6c1b-->
 [Comparación del entrenamiento en Fashion-MNIST]{.kicker}
 
 <!--en:a56529a7-->
-Se entrenan MLP idénticos en Fashion-MNIST durante $1{,}000$ pasos de SGD con $\eta = 0.01$. La comparación de tres modos de precisión muestra por qué son imprescindibles los pesos maestros en `fp32`:
+Se entrenan MLP idénticos en Fashion-MNIST durante $1{,}000$ pasos de SGD con $\eta = 0.01$. La comparación de tres modos de precisión muestra por qué son imprescindibles los pesos principales en `fp32`:
 
 <!--en:491c1167-->
 - **El 90 % de las actualizaciones se pierde por redondeo con pesos en `bf16`:** En el primer minilote, con pesos solo en `bf16`, cerca del $90\%$ de las actualizaciones no nulas de la primera capa tienen una magnitud inferior a la mitad de la separación local entre valores representables en `bf16`. La pérdida queda en $\sim 1.15$ tras $1{,}000$ pasos. Con precisión mixta, la curva de pérdida casi coincide con la de `fp32` ($\sim 0.85$).
 
 <!--en:aa5d80c8-->
-::: {.slide title="Por qué un modelo de 8000 millones de parámetros sigue necesitando 128 GB de memoria estática para entrenarse con precisión mixta"}
+::: {.slide title="Por qué la precisión mixta mantiene el mínimo estático de 128 GB"}
 
 <!--en:a8221560-->
 [Uso de memoria en el entrenamiento y en la inferencia]{.kicker}
 
 <!--en:d5d18fe7-->
-- **La memoria estática mínima de entrenamiento sigue siendo de `128 GB`:** La precisión mixta requiere conservar los pesos maestros en `fp32` (`32 GB`), los gradientes en `fp32` (`32 GB`) y los momentos de Adam en `fp32`, $\mathbf{m}, \mathbf{v}$ (`64 GB`). Para la pasada hacia adelante, los pesos maestros se convierten a 16 bits.
+- **La memoria estática mínima de entrenamiento se mantiene en `128 GB`:** La precisión mixta requiere conservar los pesos principales en `fp32` (`32 GB`), los gradientes en `fp32` (`32 GB`) y los momentos de Adam en `fp32`, $\mathbf{m}, \mathbf{v}$ (`64 GB`). Para la pasada hacia adelante, los pesos principales se convierten a 16 bits.
 
 <!--en:9ee3131d-->
 - **Ventajas de la precisión mixta:** Reduce a la mitad la **memoria de activaciones de la pasada hacia adelante**, que es dinámica, y duplica el throughput de la multiplicación de matrices en los Tensor Core.
@@ -490,7 +490,7 @@ Se entrenan MLP idénticos en Fashion-MNIST durante $1{,}000$ pasos de SGD con $
 [Guía para elegir la precisión según el hardware]{.kicker}
 
 <!--en:cd9709ea-->
-- **Precisión mixta con `bfloat16` (opción predeterminada en Ampere, Hopper y TPU):** Los pesos maestros se conservan en `fp32` y los cálculos se hacen en `bf16`, **sin necesidad de escalar la pérdida**.
+- **Precisión mixta con `bfloat16` (opción predeterminada en Ampere, Hopper y TPU):** Los pesos principales se conservan en `fp32` y los cálculos se hacen en `bf16`, **sin necesidad de escalar la pérdida**.
 
 <!--en:6061c698-->
 - **Precisión mixta con `float16` y `GradScaler` (GPU Volta y Turing):** Evita el subdesbordamiento de los gradientes debido al exponente de 5 bits.
@@ -553,10 +553,10 @@ Resolver a mano estas tres preguntas sobre precisión numérica:
 [Ideas clave]{.kicker}
 
 <!--en:a2e07a05-->
-- **Ventajas y limitaciones de cada formato:** En `fp32` ($1+8+23$) se almacenan los pesos maestros y los momentos de Adam. También se usa este formato para acumular las reducciones. El formato `bf16` ($1+8+7$) ofrece un rango dinámico comparable al de `fp32` y permite entrenar sin escalar la pérdida. El formato `fp16` ($1+5+10$) requiere el escalado dinámico de la pérdida $S \cdot L$.
+- **Ventajas y limitaciones de cada formato:** En `fp32` ($1+8+23$) se almacenan los pesos principales y los momentos de Adam. También se usa este formato para acumular las reducciones. El formato `bf16` ($1+8+7$) ofrece un rango dinámico comparable al de `fp32` y permite entrenar sin escalar la pérdida. El formato `fp16` ($1+5+10$) requiere el escalado dinámico de la pérdida $S \cdot L$.
 
 <!--en:bcd05c66-->
-- **Precisión mixta automática (AMP):** Los pesos maestros en `fp32` se convierten a 16 bits para las multiplicaciones de matrices y las activaciones. Así se iguala la convergencia de `fp32` y se reduce a la mitad la memoria de activaciones.
+- **Precisión mixta automática (AMP):** Los pesos principales en `fp32` se convierten a 16 bits para las multiplicaciones de matrices y las activaciones. Así se iguala la convergencia de `fp32` y se reduce a la mitad la memoria de activaciones.
 
 <!--en:d0162d32-->
 - **Reducciones estables:** Usar `logsumexp` con desplazamiento para evitar el desbordamiento y acumuladores en `fp32` para evitar que la suma parcial deje de crecer.

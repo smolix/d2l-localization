@@ -456,7 +456,7 @@ En los esquemas evaluados, el enmascaramiento causal y el cálculo de la señal 
 - **NoPE se queda en la perplejidad del modelo de referencia de bigramas de bytes ($11.6$):** Sin un código posicional explícito, un modelo de dos bloques que solo usa atención basa sus predicciones casi por completo en el byte actual del flujo residual.
 
 <!--en:7b6c3b50-->
-::: {.slide title="Error de interpretación: ¿una perplejidad constante indica que se aprovecha el contexto lejano?"}
+::: {.slide title="Riesgo: ¿una perplejidad constante implica uso del contexto lejano?"}
 
 <!--en:866a7db4-->
 [Evaluación de ALiBi más allá de la ventana de entrenamiento]{.kicker}

@@ -538,7 +538,7 @@ Los tres paneles siguientes muestran cómo se complementan el LQR local, la opti
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:b28f9f39-->
-Poner a prueba la intuición sobre las actualizaciones de Riccati, la saturación del par motor y el control con horizonte móvil:
+Preguntas sobre actualizaciones de Riccati, saturación del par motor y horizonte móvil:
 
 <!--en:799e1572-->
 1. **Dimensionalidad y matriz de Riccati:** Para un robot humanoide con un estado de $d = 36$ dimensiones, ¿cuántas celdas requeriría una cuadrícula de baja resolución con $10$ intervalos por eje? ¿Cuántos elementos independientes requeriría la matriz simétrica de Riccati $\mathbf{P}_t$?

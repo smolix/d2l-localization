@@ -74,7 +74,7 @@ En cada paso, FSDP ejecuta dos operaciones all-gather (una en la pasada hacia ad
 ## Memoria y comunicación
 
 <!--en:4706d640-->
-Estimemos el pico de memoria y la duración de un paso del GPT de 36 bloques con FSDP en $k = 2$ GPU. Usamos 2 secuencias de 1024 tokens por GPU y aplicamos el guardado selectivo de activaciones (activation checkpointing) por bloque (véase la :numref:`subsec_mp-checkpointing`).
+Estimemos el pico de memoria y la duración de un paso del GPT de 36 bloques con FSDP en $k = 2$ GPU. Usamos 2 secuencias de 1024 tokens por GPU y aplicamos el *guardado selectivo de activaciones* (activation checkpointing) por bloque (véase la :numref:`subsec_mp-checkpointing`).
 
 <!--en:3b593ca0-->
 * **Memoria:** El estado de entrenamiento particionado ocupa $16N/2 = 14.3$ GiB por GPU. Las activaciones guardadas ocupan aproximadamente 1 MiB/token (unos 2 GiB para 2048 tokens). A eso se suman los pesos reunidos de uno o dos bloques a la vez (unos 0.2 GB por bloque). El pico de memoria por GPU no supera **unos 17 GiB**, por debajo de los 24 GiB disponibles.
@@ -93,10 +93,10 @@ Estimemos el pico de memoria y la duración de un paso del GPT de 36 bloques con
 Primero medimos $\beta_\textrm{link}$ para una operación all-gather de 256 MiB entre $k = 2$ GPU:
 
 <!--en:e71ed503-->
-Con el valor medido de $\beta_\textrm{link}$ y el rendimiento máximo de la RTX 4090 en tf32 (82.6 TFLOP/s, `peak_flops`), podemos calcular las estimaciones teóricas de la memoria del estado por GPU ($16N/k$), el tiempo de comunicación ($3(k-1)S\beta_\textrm{link}/k$) y el tiempo de cálculo con guardado selectivo de activaciones ($8NbT/P$):
+Con el valor medido de $\beta_\textrm{link}$ y el rendimiento máximo de la RTX 4090 en tf32 (82.6 TFLOP/s, `peak_flops`), podemos calcular las predicciones teóricas de la memoria del estado por GPU ($16N/k$), el tiempo de comunicación ($3(k-1)S\beta_\textrm{link}/k$) y el tiempo de cálculo con guardado selectivo de activaciones ($8NbT/P$):
 
 <!--en:d8e4559b-->
-Con un ancho de banda del bus de unos 2.2 GB/s, transferir $1.5S = 11.5$ GB por paso a través de la memoria del sistema lleva unos 5 s. En cambio, los cálculos para los 2048 tokens solo llevan unos 0.4 s. Como 0.4 s de cálculo no bastan para ocultar 5 s de comunicación, el paso debería durar unos 5 s.
+Con un ancho de banda del bus de unos 2.2 GB/s, transferir $1.5S = 11.5$ GB por paso a través de la memoria del anfitrión lleva unos 5 s. En cambio, los cálculos para los 2048 tokens solo llevan unos 0.4 s. Como 0.4 s de cálculo no bastan para ocultar 5 s de comunicación, el paso debería durar unos 5 s.
 
 <!--en:ccdcccea-->
 ## Entrenamiento con estado particionado en dos GPU
@@ -132,10 +132,10 @@ Ahora ejecutamos `train_step` como calentamiento, cronometramos tres repeticione
 Por último, mostramos el pico de memoria medido por GPU, la mediana de las duraciones de los pasos y el tiempo que la GPU 0 dedica a los kernels de comunicación de NCCL:
 
 <!--en:a083b8f3-->
-El modelo de 36 bloques cabe entre las dos GPU, con un pico de unos 16 GiB por GPU, por debajo de la cota de 17 GiB. Cada paso dura unos 5.5 s y la GPU 0 dedica más del 90 % de ese tiempo a los kernels de comunicación de NCCL. La diferencia respecto a la estimación teórica de 5 s no supera una sexta parte de ese valor. Con NVLink 5 (900 GB/s en cada sentido), transferir los mismos 11.5 GB mediante operaciones colectivas tarda solo unos 13 ms, menos de una trigésima parte de los 0.4 s de cálculo.
+El modelo de 36 bloques cabe entre las dos GPU, con un pico de unos 16 GiB por GPU, por debajo de la cota de 17 GiB. Cada paso dura unos 5.5 s y la GPU 0 dedica más del 90 % de ese tiempo a los kernels de comunicación de NCCL. La diferencia respecto a la predicción teórica de 5 s no supera una sexta parte de ese valor. Con NVLink 5 (900 GB/s en cada sentido), transferir los mismos 11.5 GB mediante operaciones colectivas tarda solo unos 13 ms, menos de una trigésima parte de los 0.4 s de cálculo.
 
 <!--en:57aba994-->
-Esta comparación también muestra *cuándo* conviene repartir el estado de entrenamiento. Si el estado cabe en una sola GPU junto con un microlote (micro-batch) de tamaño razonable, como ocurre con el GPT de 18 bloques, el modelo se entrena mucho más rápido con paralelismo de datos y acumulación de gradientes que con FSDP sobre PCIe. En el primer caso, las GPU se comunican una sola vez por paso global. Con FSDP vuelven a reunir los pesos dos veces por microlote.
+Esta comparación también muestra *cuándo* conviene repartir el estado de entrenamiento. Si el estado cabe en una sola GPU junto con un microlote de tamaño razonable, como ocurre con el GPT de 18 bloques, el modelo se entrena mucho más rápido con paralelismo de datos y acumulación de gradientes que con FSDP sobre PCIe. En el primer caso, las GPU se comunican una sola vez por paso global. Con FSDP vuelven a reunir los pesos dos veces por microlote.
 
 <!--en:30ac03ff-->
 ## Resumen
@@ -185,10 +185,10 @@ El paralelismo de datos replica en cada GPU los $16N$ bytes del estado de entren
 [Discusiones](https://d2l.discourse.group/t/36886)
 
 <!--en:214c5972-->
-ZeRO y paralelismo de datos con fragmentación completa (FSDP)<br>**Cuello de botella del estado de 16N bytes · etapas 1-3 de ZeRO · all-gather y reduce-scatter · ciclo de vida de los pesos en FSDP · comunicación frente a memoria**
+ZeRO y paralelismo de datos con fragmentación completa (FSDP)<br>**cuello de botella del estado de 16N bytes · etapas 1-3 de ZeRO · all-gather y reduce-scatter · ciclo de vida de los pesos en FSDP · comunicación frente a memoria**
 
 <!--en:39dbafcc-->
-::: {.slide title="Cuando los 16N bytes del estado de entrenamiento superan por sí solos la memoria de la GPU"}
+::: {.slide title="Cuando el estado de 16N bytes supera por sí solo la memoria de la GPU"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -230,7 +230,7 @@ Al duplicar de $18$ a $36$ el número de bloques del GPT de 1000 millones de par
 - **ZeRO-3 / FSDP ($16/k\text{ B/param}$):** Reparte los pesos, los gradientes y los momentos ($14.3\text{ GiB}$ por GPU con $k=2$, con lo que quedan $\sim 10\text{ GiB}$ para las activaciones).
 
 <!--en:40665bcf-->
-::: {.slide title="Primitivas de comunicación colectiva para el entrenamiento con estado particionado"}
+::: {.slide title="Primitivas colectivas del entrenamiento con estado particionado"}
 
 <!--en:67dff45d-->
 [Operaciones colectivas]{.kicker}
@@ -245,7 +245,7 @@ Al duplicar de $18$ a $36$ el número de bloques del GPT de 1000 millones de par
 - **All-gather ($\text{Shard } S/k \to \text{Full } S$):** Reúne todos los pesos en cada GPU justo antes de ejecutar una capa o después de que el optimizador actualice los pesos por fragmentos.
 
 <!--en:218963e7-->
-::: {.slide title="Etapa 1 de ZeRO: reparto de los momentos del optimizador sin comunicación adicional"}
+::: {.slide title="Etapa 1 de ZeRO: reparto de momentos sin comunicación adicional"}
 
 <!--en:f2456114-->
 [Etapa 1 de ZeRO]{.kicker}
@@ -257,7 +257,7 @@ Al duplicar de $18$ a $36$ el número de bloques del GPT de 1000 millones de par
 - **Sin tráfico adicional:** Cada GPU envía $\frac{2(k-1)}{k}S$ bytes en total, igual que con DDP estándar. La memoria que ocupa el estado de Adam por GPU se reduce $k\times$.
 
 <!--en:f2093eb9-->
-::: {.slide title="Etapa 2 de ZeRO: reduce-scatter de los gradientes a medida que se calculan"}
+::: {.slide title="Etapa 2 de ZeRO: reduce-scatter continuo de los gradientes"}
 
 <!--en:8d7acada-->
 [Etapa 2 de ZeRO]{.kicker}
@@ -287,7 +287,7 @@ Al duplicar de $18$ a $36$ el número de bloques del GPT de 1000 millones de par
 - **Ciclo de vida de los pesos de cada bloque:** Antes de ejecutar el bloque $\ell$ en la **pasada hacia adelante**, una operación **all-gather** reúne todos sus pesos en un búfer temporal. El búfer se libera en cuanto termina el bloque $\ell$. En la **pasada hacia atrás**, una segunda operación **all-gather** vuelve a reunir los pesos del bloque $\ell$. A continuación se aplica una operación **reduce-scatter** a los gradientes del bloque $\ell$ y se liberan de inmediato los pesos reunidos.
 
 <!--en:f3069360-->
-::: {.slide title="Costo de comunicación de FSDP: 1.5× el volumen de datos que se transfiere con el paralelismo de datos"}
+::: {.slide title="Comunicación en FSDP: 1.5× el volumen del paralelismo de datos"}
 
 <!--en:cd44412f-->
 [Modelo de comunicación]{.kicker}
@@ -299,7 +299,7 @@ Al duplicar de $18$ a $36$ el número de bloques del GPT de 1000 millones de par
 - **Ley de escalado al aumentar $k$:** En régimen estacionario, la memoria que ocupa el estado por GPU es inversamente proporcional al número de GPU ($16N/k \downarrow$). El volumen de comunicación por GPU crece desde $1.5\,S$ ($k=2$) y se aproxima a $3S$ ($k \to \infty$).
 
 <!--en:d3dd03aa-->
-::: {.slide title="Medición del ancho de banda de una operación all-gather entre dos RTX 4090"}
+::: {.slide title="Medición del ancho de banda de all-gather entre dos RTX 4090"}
 
 <!--en:37794ebb-->
 [Calibración del enlace]{.kicker}
@@ -308,10 +308,10 @@ Al duplicar de $18$ a $36$ el número de bloques del GPT de 1000 millones de par
 Antes de ejecutar el GPT de 36 bloques en $k = 2$ GPU, se calibra $\beta_{\textrm{link}}$ para una operación all-gather de $256\text{ MiB}$ entre dos RTX 4090:
 
 <!--en:af7e39d8-->
-- **Ancho de banda a través de la memoria del sistema:** Cada GPU envía una fracción $(k-1)/k = 1/2$ de los $256\text{ MiB}$ de salida ($128\text{ MiB}$). El ancho de banda del bus es de $\sim 2.2\text{--}2.3\text{ GB/s}$ ($\beta_{\textrm{link}} \approx 0.43\text{--}0.45\text{ ns/B}$), en consonancia con la medición del allreduce aislado (§{sec_multi_gpu_concise}).
+- **Ancho de banda a través de la memoria del anfitrión:** Cada GPU envía una fracción $(k-1)/k = 1/2$ de los $256\text{ MiB}$ de salida ($128\text{ MiB}$). El ancho de banda del bus es de $\sim 2.2\text{--}2.3\text{ GB/s}$ ($\beta_{\textrm{link}} \approx 0.43\text{--}0.45\text{ ns/B}$), en consonancia con la medición del allreduce aislado (§{sec_multi_gpu_concise}).
 
 <!--en:378ce7de-->
-::: {.slide title="Estimación del pico de memoria y los tiempos de comunicación y cálculo del GPT de 1900 millones de parámetros"}
+::: {.slide title="Predicción de memoria, comunicación y cómputo para el GPT de 1.9B"}
 
 <!--en:649eb15a-->
 [Predicción por paso]{.kicker}
@@ -320,7 +320,7 @@ Antes de ejecutar el GPT de 36 bloques en $k = 2$ GPU, se calibra $\beta_{\textr
 Se predicen el pico de memoria y los tiempos de comunicación y cálculo para un paso de FSDP con el GPT de 36 bloques y $1.92\text{B}$ parámetros ($S = 4N = 7.7\text{ GB}$). Se usan $k = 2$ GPU con $b = 2$ secuencias de $T = 1{,}024$ tokens por GPU y guardado selectivo de activaciones por bloque:
 
 <!--en:ffae7134-->
-- **Estimación del pico de memoria ($\le 17\text{ GiB} < 24\text{ GiB}$):** Estado particionado ($16N/2 = 14.3\text{ GiB}$) + activaciones guardadas ($\sim 1\text{ MiB/token} \times 2{,}048 \approx 2\text{ GiB}$) + pesos reunidos de 1-2 bloques en memoria ($\sim 0.4\text{ GiB}$) $\approx 16.7\text{ GiB}$.
+- **Predicción de memoria ($\le 17\text{ GiB} < 24\text{ GiB}$):** Estado particionado ($16N/2 = 14.3\text{ GiB}$) + activaciones guardadas ($\sim 1\text{ MiB/token} \times 2{,}048 \approx 2\text{ GiB}$) + pesos reunidos de 1-2 bloques en memoria ($\sim 0.4\text{ GiB}$) $\approx 16.7\text{ GiB}$.
 
 <!--en:061ae86e-->
 - **Predicción de tiempo ($\sim 5\text{ s}$ de comunicación frente a $0.4\text{ s}$ de cálculo):** Con $k = 2$, cada GPU transmite $1.5\,S = 11.5\text{ GB}$ por el enlace PCIe de $2.2\text{ GB/s}$. La transferencia tarda $\sim 5.0\text{ s}$, mucho más que los $0.4\text{ s}$ de cálculo en `tf32` ($8N$ operaciones de punto flotante por token con guardado selectivo de activaciones).
@@ -338,7 +338,7 @@ Para evitar reservar en una sola GPU los $28.6\text{ GiB}$ del estado completo d
 - **Por qué se aplica `fully_shard` a cada bloque por separado:** Así, all-gather reúne los pesos bloque a bloque. Cada operación reúne un solo bloque de $50\text{M}$ parámetros ($\sim 200\text{ MB}$) y evita reunir el modelo completo de $1.92\text{B}$ parámetros.
 
 <!--en:a01b2fe4-->
-::: {.slide title="Prevención de errores por falta de memoria en el anfitrión al iniciar FSDP con varios procesos" only="pytorch"}
+::: {.slide title="Cómo evitar agotar la RAM del anfitrión al iniciar FSDP" only="pytorch"}
 
 <!--en:081c51a0-->
 [Buenas prácticas de inicialización]{.kicker}
@@ -383,7 +383,7 @@ Al consultar `compiled.memory_analysis()` antes de ejecutar el primer paso, se c
 - **Donación de búferes (`donate_argnums=(0, 1)`):** Los búferes que contienen los fragmentos de los pesos y de los momentos de Adam anteriores a la actualización ($10.7\text{ GiB} = 12N/2$) se marcan como reutilizables. Así se escribe el estado actualizado en esos mismos búferes. Sin la donación, conservar a la vez el estado anterior y el nuevo durante el paso del optimizador requeriría $2 \times 10.7 = 21.4\text{ GiB}$ y provocaría un error por falta de memoria.
 
 <!--en:f7c44630-->
-::: {.slide title="Medición de un paso de FSDP: pico de 16 GiB por GPU y 90 % del tiempo del paso en comunicación en la GPU 0"}
+::: {.slide title="Paso de FSDP medido: pico de 16 GiB y 90 % de comunicación"}
 
 <!--en:dbb2c465-->
 [Verificación experimental]{.kicker}
@@ -398,13 +398,13 @@ Al ejecutar un paso del GPT de 36 bloques y $1.92\text{B}$ parámetros en dos RT
 - **Con PCIe predomina la comunicación:** Cada paso dura **$\sim 5.5\text{ s}$**. La GPU 0 dedica más del **$90\%$ del paso ($\sim 5.0\text{ s}$) a los kernels de comunicación de NCCL** y solo $\sim 0.4\text{ s}$ al cálculo.
 
 <!--en:b31c925b-->
-::: {.slide title="FSDP con PCIe a través de la memoria del sistema frente a redes NVLink 5"}
+::: {.slide title="FSDP por PCIe a través del anfitrión frente a redes NVLink 5"}
 
 <!--en:1c7e2089-->
 [Sensibilidad al tipo de interconexión]{.kicker}
 
 <!--en:92c65c19-->
-- **PCIe 4.0 a través de la memoria del sistema ($\sim 2.2\text{ GB/s}$):** Transferir $1.5\,S = 11.5\text{ GB}$ requiere $\sim 5.0\text{ s}$ frente a $0.40\text{ s}$ de cálculo. El enlace determina casi toda la duración del paso. El cálculo ocupa solo el $\sim 7\%$ del tiempo.
+- **PCIe 4.0 a través de la memoria del anfitrión ($\sim 2.2\text{ GB/s}$):** Transferir $1.5\,S = 11.5\text{ GB}$ requiere $\sim 5.0\text{ s}$ frente a $0.40\text{ s}$ de cálculo. El enlace determina casi toda la duración del paso. El cálculo ocupa solo el $\sim 7\%$ del tiempo.
 
 <!--en:580b942d-->
 - **NVLink 4/5 ($450\text{--}900\text{ GB/s}$):** Los mismos $11.5\text{ GB}$ se transfieren en $13\text{--}26\text{ ms}$, menos de lo que tarda el cálculo del paso completo en las GPU correspondientes ($14\text{--}32\text{ ms}$ al rendimiento máximo de las B200/H100 en `bf16`).
@@ -413,7 +413,7 @@ Al ejecutar un paso del GPT de 36 bloques y $1.92\text{B}$ parámetros en dos RT
 - **Precarga de bloques:** Solapar la operación all-gather del bloque $\ell+1$ con el cálculo del bloque $\ell$ oculta por completo el tiempo de esa transferencia cuando $g \le c$.
 
 <!--en:bd7a3f83-->
-::: {.slide title="Cuándo repartir el estado y cuándo replicarlo con acumulación de gradientes"}
+::: {.slide title="Cuándo repartir el estado frente a replicarlo con acumulación"}
 
 <!--en:69e9d074-->
 [Criterios de elección]{.kicker}
@@ -458,7 +458,7 @@ Resolver tres casos de partición del estado de entrenamiento. En cada caso, $S 
 3. **La memoria del estado por GPU se reduce $32\times$** ($16N/2 \to 16N/64$), mientras que **el volumen de comunicación por GPU y por paso aumenta casi $2\times$** (de $3(1/2)S = 1.5\,S$ con $k=2$ a $3(63/64)S \approx 2.95\,S$ con $k=64$).
 
 <!--en:9a53155d-->
-::: {.slide title="Resumen: etapas 1-3 de ZeRO y compromiso entre memoria y comunicación en FSDP"}
+::: {.slide title="Resumen: etapas 1-3 de ZeRO y compromisos de FSDP"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

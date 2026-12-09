@@ -364,7 +364,7 @@ Antes de elegir entre trayectorias, desarrollamos un caso hasta el final. Para
 el conjunto de datos de dos puntos del comienzo, todos los objetos vistos
 hasta aquí admiten una forma cerrada, y esa forma cerrada muestra el fallo que
 la :numref:`sec_mdl-rectified-flow` corrige. Los datos son $x_0 = \pm a$ con
-probabilidad $\tfrac12$ cada uno, con $a = 2$: los dos modos de la mezcla
+probabilidad $\tfrac12$ cada uno, con $a = 2$: las dos modas de la mezcla
 recurrente del capítulo una vez eliminada su anchura. El ruido es
 $\epsilon \sim \mathcal{N}(0, 1)$, extraído de forma independiente de $x_0$.
 Tomamos la trayectoria gaussiana con $\alpha_t = 1 - t$ y $\sigma_t = t$, que
@@ -417,8 +417,8 @@ velocidad es $-2.86$; en $(0.7, -1)$ es $0.97$. De la
   $+0.56$ en $t = 0.9$, se anula en $t^* = 2\sqrt{2} - 2 \approx 0.83$ (la raíz
   de $(1 - t)\, a^2 = t^2$), vale $-0.31$ en $t = 0.8$ y $-14$ en $t = 0.5$.
   Las partículas cercanas a $0$ derivan hacia $0$ hasta que $t$ desciende a
-  $t^*$ y solo parten hacia un modo más adelante, por lo que el flujo elige el
-  modo tarde. Lejos del origen, la función $\tanh$ se satura y
+  $t^*$ y solo parten hacia una moda más adelante, por lo que el flujo elige la
+  moda tarde. Lejos del origen, la función $\tanh$ se satura y
   $u_t \approx (x \mp a)/t$, es decir, la propia velocidad condicional.
 
 <!--en:a517602b-->
@@ -435,7 +435,7 @@ velocidad es $-2.86$; en $(0.7, -1)$ es $0.97$. De la
   cota (ejercicio :exref:`ex_mdl-flow-matching-transport-late-decisions`).
 
 <!--en:36cab35f-->
-![Dos puntos de datos en $\pm 2$ y ruido gaussiano estándar con emparejamiento independiente; el muestreo discurre desde el ruido en $t=1$ (derecha) hasta los datos en $t=0$ (izquierda). (a) Trayectorias del flujo marginal exacto sobre las bandas de una desviación estándar de los dos cúmulos condicionales: hasta que $t$ desciende a $t^*=0.83$ todas las trayectorias se mueven hacia $0$, y las que parten cerca de $0$ se dirigen hacia un modo solo por debajo de $t\approx 0.6$. (b) La velocidad $u_t(x)$ es $x$ en $t=1$, su pendiente en el origen se vuelve negativa y pronunciada conforme disminuye $t$, y lejos del origen tiende a $(x\mp 2)/t$.](../img/mdl-dyn-two-point-flow.svg)
+![Dos puntos de datos en $\pm 2$ y ruido gaussiano estándar con emparejamiento independiente; el muestreo discurre desde el ruido en $t=1$ (derecha) hasta los datos en $t=0$ (izquierda). (a) Trayectorias del flujo marginal exacto sobre las bandas de una desviación estándar de los dos cúmulos condicionales: hasta que $t$ desciende a $t^*=0.83$ todas las trayectorias se mueven hacia $0$, y las que parten cerca de $0$ se dirigen hacia una moda solo por debajo de $t\approx 0.6$. (b) La velocidad $u_t(x)$ es $x$ en $t=1$, su pendiente en el origen se vuelve negativa y pronunciada conforme disminuye $t$, y lejos del origen tiende a $(x\mp 2)/t$.](../img/mdl-dyn-two-point-flow.svg)
 
 <!--en:5ca1050f-->
 La celda calcula la pendiente en el origen mediante una diferencia finita en
@@ -806,7 +806,7 @@ desplazar la masa más lejos de lo necesario.
 ### Acoplamientos y distancia de Wasserstein
 
 <!--en:edf38578-->
-Reflow redujo el costo de transporte. ¿Hasta dónde puede bajar? ¿Es recto el
+El reflow redujo el costo de transporte. ¿Hasta dónde puede bajar? ¿Es recto el
 flujo del emparejamiento más económico? Retomamos el vocabulario de la
 :numref:`sec_mdl-optimal-transport`. Un **acoplamiento** (coupling)
 $\pi$ de $p_0$ y $p_1$ es una ley conjunta de pares con esas marginales, es
@@ -1005,7 +1005,7 @@ solo alcanza $W_2^2$ si su emparejamiento también es óptimo (ejercicio
 
 <!--en:4566db42-->
 El objetivo es, pues, un acoplamiento óptimo, y en la práctica existen dos
-aproximaciones. Reflow reempareja mediante el modelo. Un emparejamiento por
+aproximaciones. El reflow reempareja mediante el modelo. Un emparejamiento por
 *transporte óptimo en minilotes*
 :cite:`Tong.Fatras.Malkin.ea.2023,Pooladian.BenHamu.DomingoEnrich.ea.2023` no
 necesita ningún modelo entrenado: antes de cada paso de entrenamiento reempareja
@@ -1015,7 +1015,7 @@ distancia cuadrática total. El ejercicio
 este emparejamiento y mide su efecto en la meseta de la pérdida, en la
 puntuación en un paso y en la longitud de los pares. Ninguno de los dos métodos
 encuentra el acoplamiento óptimo de las dos leyes. Un plan por lotes depende del
-lote. Reflow se detiene en cualquier emparejamiento sin cruces, sea óptimo o no,
+lote. El reflow se detiene en cualquier emparejamiento sin cruces, sea óptimo o no,
 como mostró el cuarto de vuelta, y además hereda los errores del primer modelo.
 
 <!--en:eba4c8e0-->
@@ -1123,7 +1123,7 @@ malla.
 
 <!--en:b822572d-->
 Quedan dos cuestiones abiertas. Nadie sabe cómo hallar el emparejamiento óptimo
-a bajo costo en alta dimensión; reflow y el reemparejamiento por lotes solo se
+a bajo costo en alta dimensión; el reflow y el reemparejamiento por lotes solo se
 aproximan a él. Y la pregunta con la que comenzó el capítulo —cuán pocos pasos
 puede dar un modelo— sigue respondiéndose por tanteo para cada nuevo campo: el
 número de pasos y su ubicación se ajustan, no se deducen. El
@@ -1143,7 +1143,7 @@ forma cerrada y muestrean con un solucionador. En una trayectoria gaussiana, el
 score, el ruido y la velocidad son funciones afines de una misma media a
 posteriori, de modo que una sola red puede interpretarse como cualquiera de
 ellos. Las trayectorias condicionales rectas producen un flujo curvo allí donde
-se cruzan los segmentos; reflow reempareja el ruido con los propios puntos
+se cruzan los segmentos; el reflow reempareja el ruido con los propios puntos
 finales del flujo, no aumenta el costo de transporte y, en las dos lunas,
 permite que un solo paso de Euler iguale a treinta y dos. El costo no puede
 bajar de la distancia de Wasserstein al cuadrado, que es la menor energía
@@ -1271,7 +1271,7 @@ malla concentrada hacia los datos.
     1. Indique la meseta de la pérdida, la distancia de energía al cuadrado con
        $1$, $2$, $8$ y $32$ pasos, y la longitud cuadrática media de los pares
        antes y después del reemparejamiento. Compare los resultados con el
-       emparejamiento independiente y con reflow.
+       emparejamiento independiente y con el reflow.
     1. Demuestre que un punto de ruido reemparejado sigue siendo una realización
        aleatoria gaussiana estándar y que un punto de datos reemparejado sigue
        siendo una realización aleatoria de los datos, de modo que el campo
@@ -1320,8 +1320,8 @@ malla concentrada hacia los datos.
    :exlabel:`ex_mdl-flow-matching-transport-target-conditioning`
 
 <!--en:9d04625d-->
-1. **Reflow conserva las marginales y puede estancarse.**
-    1. Demuestre en detalle el apartado (i) de la proposición sobre reflow para
+1. **El reflow conserva las marginales y puede estancarse.**
+    1. Demuestre en detalle el apartado (i) de la proposición sobre el reflow para
        la trayectoria recta, cuyas leyes condicionales son masas puntuales. Para
        una función de prueba suave $\varphi$ de soporte compacto, demuestre que
        $\frac{d}{dt}\mathbb{E}\,\varphi(\mathbf{X}_t) = \mathbb{E}\big[\nabla\varphi(\mathbf{X}_t) \cdot \mathbf{u}_t(\mathbf{X}_t)\big]$,
@@ -1338,7 +1338,7 @@ malla concentrada hacia los datos.
        de vuelta. Demuestre que los segmentos
        $\big((1 - t)\mathbf{I} + t\mathbf{R}\big)\mathbf{x}_0$ nunca se cruzan
        (la matriz es invertible para todo $t$, porque sus valores propios son
-       $(1 - t) \pm \mathrm{i}\, t$), de modo que $C = 0$ y reflow no cambia
+       $(1 - t) \pm \mathrm{i}\, t$), de modo que $C = 0$ y el reflow no cambia
        nada, mientras que el costo es
        $\mathbb{E}\|\mathbf{R}\mathbf{x}_0 - \mathbf{x}_0\|^2 = 4$ frente a
        $W_2^2 = 0$. ¿Para qué matrices $\mathbf{A}$ es la transformación lineal
@@ -1367,7 +1367,7 @@ malla concentrada hacia los datos.
        singular en $t = 0$, e indique la distancia de energía al cuadrado de
        cada ejecución. ¿Qué valor de $g$ necesita menos pasos para una calidad
        dada? ¿Ayuda el ruido en $K = 8$?
-    1. Repita el experimento con el campo obtenido tras reflow. Explique, a
+    1. Repita el experimento con el campo obtenido tras el reflow. Explique, a
        partir de la rectitud de sus trayectorias, por qué ninguna muestra
        estocástica en un paso puede igualar a su muestra determinista en un
        paso.
@@ -1410,7 +1410,7 @@ Para comparar la difusión basada en el score (§{sec_mdl-score-matching-diffusi
 - **Traducción de los artículos de flow matching:** La convención bibliográfica con ruido en $t = 0$ y datos en $t = 1$ se obtiene sustituyendo $t \mapsto 1 - t$, intercambiando $(\mathbf{x}_0, \mathbf{x}_1)$ y cambiando el signo de la velocidad $\mathbf{u} \mapsto -\mathbf{u}$.
 
 <!--en:46f0cd6c-->
-::: {.slide title="Trayectorias de distribuciones de probabilidad y campo de velocidades marginal"}
+::: {.slide title="Trayectorias de probabilidad y campo de velocidad marginal"}
 
 <!--en:49a0efea-->
 [Formulación del flow matching]{.kicker}
@@ -1466,7 +1466,7 @@ Se consideran dos puntos de datos $x_0 \in \{-a, +a\}$ ($a = 2$, probabilidad $\
   $$u_t(x) = \frac{x - a\tanh\!\big(\frac{(1-t)ax}{t^2}\big)}{t}$$
 
 <!--en:7442a4e5-->
-- **Decisión tardía de modo ($t^* = 2\sqrt{2} - 2 \approx 0.83$):** La pendiente en el origen es $\partial_x u_t(0) = \frac{1}{t}\big(1 - \frac{(1-t)a^2}{t^2}\big)$. Desde $t = 1$ hasta $t^* = 0.83$, $\partial_x u_t(0) > 0$ atrae las partículas *hacia* $x = 0$; solo por debajo de $t^* = 0.83$ el origen las repele hacia $\pm 2$.
+- **Decisión tardía de moda ($t^* = 2\sqrt{2} - 2 \approx 0.83$):** La pendiente en el origen es $\partial_x u_t(0) = \frac{1}{t}\big(1 - \frac{(1-t)a^2}{t^2}\big)$. Desde $t = 1$ hasta $t^* = 0.83$, $\partial_x u_t(0) > 0$ atrae las partículas *hacia* $x = 0$; solo por debajo de $t^* = 0.83$ el origen las repele hacia $\pm 2$.
 
 <!--en:974f7053-->
 ::: {.slide title="Por qué un paso de Euler colapsa pares independientes a 0"}
@@ -1556,13 +1556,13 @@ Representar las nubes de puntos generadas según el número de pasos separa el e
 Aumentar el número de pasos de $K = 1$ a $K = 8$ despliega la nube centrada en la media en dos medias lunas, y $K = 32$ elimina la mayoría de los puntos dispersos entre ellas (suprimiendo el error de truncamiento de Euler). Las medias lunas ligeramente más gruesas y los pocos puntos sueltos que quedan con $K = 32$ no desaparecen al añadir pasos: provienen del exceso de pérdida de regresión de $\approx 0.03$ por encima del suelo $C$.
 
 <!--en:bae04127-->
-::: {.slide title="Reflow: enderezamiento de flujos por reemparejamiento del modelo"}
+::: {.slide title="Reflow: enderezamiento por reemparejamiento del modelo"}
 
 <!--en:8bda1188-->
 [Reemparejamiento en rectified flow]{.kicker}
 
 <!--en:1788e907-->
-**Reflow** integra la ODE entrenada desde el ruido $\mathbf{Z}_1 = \mathbf{X}_1 \sim p_1$ hasta $t = 0$ para obtener pares deterministas $(\mathbf{Z}_0, \mathbf{Z}_1)$ y reentrena sobre sus cuerdas rectas:
+El **reflow** integra la ODE entrenada desde el ruido $\mathbf{Z}_1 = \mathbf{X}_1 \sim p_1$ hasta $t = 0$ para obtener pares deterministas $(\mathbf{Z}_0, \mathbf{Z}_1)$ y reentrena sobre sus cuerdas rectas:
 
 <!--en:8763b38d-->
 - **Conservación de marginales y reducción de costo:** Aplicar la desigualdad de Jensen sobre el tiempo y sobre la distribución a posteriori $\mathbb{E}[\mathbf{X}_1 - \mathbf{X}_0 \mid \mathbf{X}_t]$ garantiza un menor costo de transporte convexo y elimina los cruces de segmentos ($C \to 0$).
@@ -1592,7 +1592,7 @@ Comparación entre la red original y la obtenida con reflow en $K \in \{1, 2, 32
 - **Aceleración de 32× en evaluación:** Un **solo paso de Euler** de la red obtenida con reflow alcanza la misma distancia de energía al cuadrado ($\le 0.002$, la resolución de la métrica) que $32$ pasos del modelo original, mientras que la longitud cuadrática media de los pares cae aproximadamente $13\times$ ($\approx 4.0 \to \approx 0.3$, muy por debajo de la cota teórica $4.00 - 2.75 = 1.25$).
 
 <!--en:d7a8fb2c-->
-::: {.slide title="Medición de la rectitud de trayectorias mediante desviación respecto a la cuerda"}
+::: {.slide title="Medición de rectitud mediante desviación respecto a la cuerda"}
 
 <!--en:3db9fce9-->
 [Enderezamiento geométrico]{.kicker}
@@ -1633,7 +1633,7 @@ $$W_2^2(p_0, p_1) = \min_{(p_t, \mathbf{u}_t)} \int_0^1 \int_{\mathbb{R}^d} \|\m
 y se alcanza al mover cada par $(\mathbf{x}_0, \mathbf{x}_1)$ del acoplamiento óptimo de Brenier $\pi^\star$ en línea recta a velocidad constante ($C = 0$, exacto en $1$ paso de Euler).
 
 <!--en:687e3afa-->
-::: {.slide title="Orden del solucionador frente a ubicación de la malla temporal a igual presupuesto"}
+::: {.slide title="Orden del solucionador frente a malla temporal a igual costo"}
 
 <!--en:f1752f58-->
 [Euler frente a Heun en la ODE de flujo de probabilidad]{.kicker}
@@ -1645,7 +1645,7 @@ Al muestrear de una ODE de flujo de probabilidad curva con un presupuesto ajusta
 - **Sensibilidad a la malla:** En una **malla uniforme**, Euler supera a Heun con 10 y 20 NFE. En una **malla cuadrática** $t_k = (1 - k/K)^2$ concentrada cerca del extremo de los datos $t = 0$, Heun gana con todos los presupuestos y reduce el error con 10 NFE a aproximadamente $0.034$.
 
 <!--en:773d83c4-->
-::: {.slide title="Por qué Euler lidera en mallas uniformes: cancelación de errores" layout="tall-output"}
+::: {.slide title="Por qué Euler lidera en mallas uniformes: cancelación" layout="tall-output"}
 
 <!--en:d30a4c4f-->
 [Diagnóstico de los errores de paso]{.kicker}
@@ -1660,7 +1660,7 @@ Descomponer el error terminal en contribuciones de paso con signo $c_k$ propagad
 - **Cancelación accidental de signos:** Los errores absolutos de paso de Euler $\sum_k |c_k|$ son al menos aproximadamente $2\times$ los de Heun en ambas mallas, pero los signos opuestos cancelan el $88\%$ en la malla uniforme (fracción sobreviviente de $0.12$). Concentrar los pasos cerca de $t = 0$ permite que domine la exactitud $O(h^2)$ de Heun.
 
 <!--en:774f5804-->
-::: {.slide title="Repaso de conceptos: flow matching, reflow y transporte"}
+::: {.slide title="Repaso de conceptos: flow matching y transporte"}
 
 <!--en:26a317d8-->
 [Repaso de conceptos]{.kicker}
@@ -1675,10 +1675,10 @@ Comprobar la comprensión de flow matching condicional, reflow y transporte ópt
 2. **Optimalidad del reflow en 1D:** Con datos 1D $p_0$ y ruido gaussiano $p_1$, ¿por qué **una** ronda de reflow exacto alcanza siempre el acoplamiento de transporte óptimo exacto en $W_2$ con suelo de la pérdida $C = 0$?
 
 <!--en:57f423aa-->
-3. **Puntos fijos del reflow en 2D:** Dar un ejemplo de un acoplamiento en 2D entre $p_0 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ y $p_1 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ cuyos segmentos rectos nunca se crucen ($C = 0$, por lo que reflow no lo modifica) aunque su costo de transporte sea estrictamente mayor que $W_2^2(p_0, p_1) = 0$.
+3. **Puntos fijos del reflow en 2D:** Dar un ejemplo de un acoplamiento en 2D entre $p_0 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ y $p_1 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ cuyos segmentos rectos nunca se crucen ($C = 0$, por lo que el reflow no lo modifica) aunque su costo de transporte sea estrictamente mayor que $W_2^2(p_0, p_1) = 0$.
 
 <!--en:fa6dac62-->
-::: {.slide title="Repaso de conceptos: flow matching, reflow y transporte (cont.)"}
+::: {.slide title="Repaso de conceptos: flow matching y transporte (cont.)"}
 
 <!--en:26a317d8-2-->
 [Repaso de conceptos]{.kicker}

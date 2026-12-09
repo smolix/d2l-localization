@@ -154,7 +154,7 @@ Observemos dos detalles. (1) El modelo de control de un bloque *también* aprend
 ### Ablación de cabezas
 
 <!--en:44e946a9-->
-Para comprobar qué cabezas son necesarias para la recuperación, `ablate` pone a cero la rebanada $\mathbf{W}_o^m$ de la proyección de salida que corresponde a cada cabeza seleccionada en un bloque. Comparamos tres intervenciones. En el bloque 1, eliminamos las cabezas del token anterior (puntuación $> 0.2$) o bien todas las demás. En el bloque 2, eliminamos de forma acumulativa las cabezas de inducción, de mayor a menor puntuación:
+Para comprobar qué cabezas son necesarias para la recuperación, `ablate` pone a cero la rebanada $\mathbf{W}_o^m$ de la proyección de salida que corresponde a cada cabeza seleccionada en un bloque. Comparamos tres intervenciones. Comparamos eliminar las cabezas del token anterior del bloque 1 (puntuación $> 0.2$) con eliminar todas las demás cabezas del bloque 1. En el bloque 2, eliminamos de forma acumulativa las cabezas de inducción, de mayor a menor puntuación:
 
 <!--en:2f113c13-->
 Aplicamos `ablate` a los tres modelos entrenados de dos bloques. En las copias posteriores, medimos cuánto aumenta la entropía cruzada y cuánto disminuye la exactitud de la copia. Así comparamos el efecto de eliminar las cabezas del token anterior del bloque 1 con el de eliminar las cabezas de inducción de mayor puntuación del bloque 2:
@@ -229,7 +229,7 @@ La :numref:`tab_induction-evidence` resume la jerarquía de pruebas que usamos p
 ## Resumen
 
 <!--en:063b2e90-->
-Cada cabeza de atención actúa sobre el flujo residual mediante dos matrices de rango a lo sumo $d_h$. El **circuito consulta-clave** $\mathbf{W}_q^\top \mathbf{W}_k$ determina a qué posiciones atiende la cabeza. El **circuito valor-salida** $\mathbf{W}_o \mathbf{W}_v$ determina qué vector escribe en la posición de destino. Una sola capa de atención puede representar bigramas y trigramas con saltos, incluida la copia de un solo token. Completar patrones nuevos en contexto, como $[\mathrm{A}][\mathrm{B}] \ldots [\mathrm{A}] \to [\mathrm{B}]$, requiere al menos dos capas. Así, una **cabeza del token anterior** y una **cabeza de inducción** que busca coincidencias y copia pueden componerse a través del flujo residual. Al entrenar un modelo de dos bloques con patrones aleatorios que se repiten con un periodo variable, se observa una transición de fase abrupta tras la cual la exactitud en contexto supera el $90\%$. Con un periodo fijo, un modelo de un bloque puede aprovechar un atajo posicional frágil. Para determinar qué calcula una cabeza en la práctica, se combinan pruebas de los patrones de atención, la inspección de los pesos del circuito valor-salida y la ablación de cabezas para medir su efecto causal.
+Cada cabeza de atención actúa sobre el flujo residual mediante dos matrices de rango a lo sumo $d_h$. El **circuito consulta-clave** $\mathbf{W}_q^\top \mathbf{W}_k$ determina a qué posiciones atiende la cabeza. El **circuito valor-salida** $\mathbf{W}_o \mathbf{W}_v$ determina qué vector escribe en la posición de destino. Una sola capa de atención puede representar bigramas y trigramas con saltos, incluida la copia de un solo token. Completar patrones nuevos en contexto, como $[\mathrm{A}][\mathrm{B}] \ldots [\mathrm{A}] \to [\mathrm{B}]$, requiere al menos dos capas. Así, una **cabeza del token anterior** y una **cabeza de inducción** que busca coincidencias y copia pueden componerse a través del flujo residual. Al entrenar un modelo de dos bloques con patrones aleatorios que se repiten con un período variable, se observa una transición de fase abrupta tras la cual la exactitud en contexto supera el $90\%$. Con un período fijo, un modelo de un bloque puede aprovechar un atajo posicional frágil. Para determinar qué calcula una cabeza en la práctica, se combinan pruebas de los patrones de atención, la inspección de los pesos del circuito valor-salida y la ablación de cabezas para medir su efecto causal.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -256,7 +256,7 @@ Cada cabeza de atención actúa sobre el flujo residual mediante dos matrices de
 1. [code] **El atajo sin sesgos.** Las proyecciones del modelo de desplazamiento fijo de la :numref:`subsec_fixed-offset-shortcut` tienen sesgos.
     1. Suponga que, antes de la rotación, la consulta y la clave de una cabeza son, respectivamente, los vectores $\mathbf{q}$ y $\mathbf{k}$, constantes en todas las posiciones. Use la igualdad $\mathbf{R}_i^\top \mathbf{R}_j = \mathbf{R}_{j-i}$ para demostrar que la puntuación depende solo del desplazamiento $j - i$. Explique cómo elegir $\mathbf{q}$ y $\mathbf{k}$ para que la puntuación sea máxima en el desplazamiento $-31$.
     1. Sin sesgos, todas las consultas y claves son funciones lineales del flujo residual. ¿Qué deben contener los embeddings de los tokens para que una cabeza produzca consultas y claves casi constantes?
-    1. Entrene tres veces el modelo de un bloque del texto con `bias=False`. Indique la exactitud en la segunda copia y el peso de atención que cada cabeza asigna a la posición situada 31 pasos atrás. ¿Con qué regularidad se forma el atajo sin sesgos? ¿Sigue funcionando en la prueba con periodo 24?
+    1. Entrene tres veces el modelo de un bloque del texto con `bias=False`. Indique la exactitud en la segunda copia y el peso de atención que cada cabeza asigna a la posición situada 31 pasos atrás. ¿Con qué regularidad se forma el atajo sin sesgos? ¿Sigue funcionando en la prueba con período 24?
    :exlabel:`ex_what-attention-computes-shortcut-bias`
 
 <!--en:3fe27ab2-->
@@ -319,7 +319,7 @@ Cada cabeza de atención actúa sobre el flujo residual mediante dos matrices de
 Circuitos de atención: flujo residual, descomposición en circuitos QK y OV y cabezas de inducción<br>**flujo residual · circuitos consulta-clave y valor-salida · trigramas con saltos · cabezas de inducción en circuitos de dos capas · ablación causal de cabezas · aprendizaje en contexto**
 
 <!--en:1bfbdb4d-->
-::: {.slide title="Por qué los mapas de calor de los pesos de atención no bastan para explicar qué calcula una cabeza"}
+::: {.slide title="Por qué los mapas de calor no bastan para explicar una cabeza"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -422,7 +422,7 @@ Circuitos de atención: flujo residual, descomposición en circuitos QK y OV y c
 - **Primera copia impredecible ($t \le L$):** Cada patrón es nuevo. Por eso, en el primer período, la predicción se mantiene al nivel del azar (entropía cruzada de $\log 64 \approx 4.16\text{ nats}$ y exactitud de $1/64 \approx 1.6\%$). Lo mismo ocurre con el token que reinicia el patrón en $t = L$, pues el patrón aún no se ha repetido en el contexto.
 
 <!--en:2fcd1fab-->
-- **Copias posteriores predecibles ($t > L$):** Una vez que el patrón se repite, se puede predecir cada token buscando en el contexto la aparición anterior del token actual y copiando su sucesor.
+- **Copias posteriores predecibles ($t > L$):** Una vez que el patrón se repite, se puede predecir cada token al buscar en el contexto la aparición anterior del token actual y copiar su sucesor.
 
 <!--en:8bda1cd7-->
 ::: {.slide title="El riesgo del atajo posicional de desplazamiento fijo"}
@@ -479,7 +479,7 @@ Al elegir el período de cada secuencia de manera uniforme entre los valores $L 
 - **Bloque 2 (fila inferior):** En la segunda copia, cuando $i \ge 24$, las cuatro cabezas forman una franja paralela a la diagonal en $j = i + 1 - L = i - 23$ (**cabezas de inducción**).
 
 <!--en:4e7cc7bd-->
-::: {.slide title="Cálculo de las puntuaciones de las cabezas del token anterior y de inducción" layout="tall-output"}
+::: {.slide title="Puntuaciones de las cabezas del token anterior y de inducción" layout="tall-output"}
 
 <!--en:d8f4914a-->
 [Métricas de atención agregadas]{.kicker}
@@ -504,7 +504,7 @@ Al elegir el período de cada secuencia de manera uniforme entre los valores $L 
 - **Cómo reconocer la copia:** Si el circuito valor-salida copia la identidad del token, el mayor elemento de la fila $a$ está en la diagonal ($b = a$). Esto ocurre en casi el $100\%$ de los $64$ tokens (frente a una proporción de $1/64 \approx 0.02$ con inicialización aleatoria).
 
 <!--en:586f71ce-->
-::: {.slide title="Resultados de la matriz de copia del circuito valor-salida y dos matices clave" layout="tight"}
+::: {.slide title="Resultados de la matriz de copia OV y dos matices clave" layout="tight"}
 
 <!--en:d10a7fc2-->
 [Resultados de la inspección de los pesos]{.kicker}
@@ -528,7 +528,7 @@ Las correlaciones en los mapas o en los pesos de atención no demuestran causali
 - **Eliminación exacta de una contribución aditiva:** El bloque $\ell$ suma $\sum_{m=1}^H \mathbf{W}_o^m \mathbf{u}_m$ al flujo residual. Por tanto, poner a cero $\mathbf{W}_o^m$ elimina la contribución de la cabeza $m$ y conserva intactas las de las demás cabezas.
 
 <!--en:1bf71c52-->
-- **Diseño experimental:** En el bloque 1 se compara el efecto de eliminar las cabezas del token anterior (puntuación $> 0.2$) con el de eliminar todas las *demás* cabezas del bloque. En el bloque 2 se eliminan de forma acumulativa las $k \in \{1, 2, 3, 4\}$ cabezas de inducción con mayor puntuación.
+- **Diseño experimental:** En el bloque 1 se compara el efecto de eliminar las cabezas del token anterior (puntuación $> 0.2$) con el de eliminar todas las *demás* cabezas del bloque 1. En el bloque 2 se eliminan de forma acumulativa las $k \in \{1, 2, 3, 4\}$ cabezas de inducción con mayor puntuación.
 
 <!--en:dbf62909-->
 ::: {.slide title="Resultados de la ablación: necesidad, redundancia y efectos inesperados" layout="tall-output"}
@@ -570,7 +570,7 @@ Las correlaciones en los mapas o en los pesos de atención no demuestran causali
 ¿Por qué, tras el reinicio, la exactitud se estanca unos puntos por debajo del $100\%$? Si un token aparece $K > 1$ veces en el patrón de $L$ tokens y tiene distintos sucesores, buscar coincidencias solo con el token actual resulta ambiguo:
 
 <!--en:a5c9ca9c-->
-En los tokens que aparecen una sola vez en el patrón ($K = 1$, el $70\%$ de las posiciones), `model_two` alcanza **una exactitud del $0.97$-$1.00$**. En los tokens repetidos ($K > 1$, el $30\%$ de las posiciones), alcanza aproximadamente **$0.7$-$0.9$**. Supera el nivel de referencia de $0.47$ que se obtiene al elegir con igual probabilidad entre las coincidencias con un solo token. Para ello combina información de varios tokens del prefijo con una preferencia por ciertos desplazamientos de RoPE.
+En los tokens que aparecen una sola vez en el patrón ($K = 1$, el $70\%$ de las posiciones), `model_two` alcanza **una exactitud de $0.97$-$1.00$**. En los tokens repetidos ($K > 1$, el $30\%$ de las posiciones), alcanza aproximadamente **$0.7$-$0.9$**. Supera el nivel de referencia de $0.47$ que se obtiene al elegir con igual probabilidad entre las coincidencias con un solo token. Para ello combina información de varios tokens del prefijo con una preferencia por ciertos desplazamientos de RoPE.
 
 <!--en:798a8699-->
 ::: {.slide title="Descenso de gradiente en contexto mediante atención lineal"}

@@ -50,7 +50,7 @@ El Transformer original de 2017 :cite:`Vaswani.Shazeer.Parmar.ea.2017` y BERT :c
 ### Propagación de la señal y colapso de los tokens en la inicialización
 
 <!--en:11e790d5-->
-Hagamos pasar un lote (batch) de vectores aleatorios de tokens con varianza unitaria $\mathbf{X}^{(0)} \in \mathbb{R}^{B \times n \times d}$ por $L = 32$ bloques recién inicializados. La función `signal_stats` que aparece a continuación genera de nuevo cada matriz de pesos de la pila. Usa la inicialización de Xavier, como en el Transformer de 2017, o extrae los elementos de $\mathcal{N}(0, \textrm{std}^2)$ si se especifica `std`. En cada bloque $\ell \in \{1, \dots, L\}$, medimos tres magnitudes:
+Hagamos pasar un lote de vectores aleatorios de tokens con varianza unitaria $\mathbf{X}^{(0)} \in \mathbb{R}^{B \times n \times d}$ por $L = 32$ bloques recién inicializados. La función `signal_stats` que aparece a continuación genera de nuevo cada matriz de pesos de la pila. Usa la inicialización de Xavier, como en el Transformer de 2017, o extrae los elementos de $\mathcal{N}(0, \textrm{std}^2)$ si se especifica `std`. En cada bloque $\ell \in \{1, \dots, L\}$, medimos tres magnitudes:
 
 <!--en:bdc8c7f7-->
 1. La **media cuadrática del flujo**, calculada sobre todos los elementos de $\mathbf{X}^{(\ell)}$.
@@ -92,7 +92,7 @@ El colapso de los tokens se produce en la pasada hacia adelante, pero también d
 En `post-norm`, la norma del gradiente respecto a la proyección de consultas alcanza su máximo en el bloque 1, con un valor cercano a $10^{-2}$, y cae a unos $10^{-9}$ en el bloque 32. Con el desvanecimiento del gradiente en un MLP profundo ocurre lo contrario, pues las capas más alejadas de la pérdida reciben los gradientes más pequeños. Aquí la causa está en la pasada hacia adelante. Cuando los tokens que entran en un bloque casi coinciden, todas las claves reciben prácticamente la misma puntuación y todos los valores son prácticamente iguales. Por eso, modificar una consulta apenas altera la salida. El gradiente respecto a la proyección de consultas disminuye en proporción al cuadrado de la dispersión de los tokens. Un factor de dispersión aparece porque las puntuaciones solo difieren debido a las desviaciones $\boldsymbol{\delta}_i$. El segundo aparece porque lo mismo ocurre con los valores. El gradiente respecto a la proyección de claves también disminuye. En el bloque 32, los gradientes de `W_v` y `W_o` tienen el mismo orden de magnitud en `post-norm` y `pre-norm`, como muestra la última línea de resultados de cada configuración.
 
 <!--en:8351bfcd-->
-En `pre-norm`, el término identidad $I$ de $\partial \mathbf{X}^{(L)} / \partial \mathbf{X}^{(\ell)} = I + \cdots$ transmite el gradiente desde la pérdida hasta cada bloque. El gradiente respecto a la proyección de consultas tampoco es uniforme. A medida que la dispersión de los tokens disminuye lentamente, la norma de este gradiente se reduce en un factor de aproximadamente 30 a lo largo de la pila. Aun así, se mantiene por encima de $10^{-3}$, mientras que con normalización posterior cae más de seis órdenes de magnitud. :citet:`xiong2020layer` analizan otro desequilibrio que aparece en la inicialización de los Transformers con normalización posterior. Los gradientes de los parámetros cercanos a la salida son grandes. Los autores muestran que por eso el entrenamiento con normalización posterior depende de una fase de calentamiento de la tasa de aprendizaje, mientras que con normalización previa se puede entrenar sin ella.
+En `pre-norm`, el término identidad $I$ de $\partial \mathbf{X}^{(L)} / \partial \mathbf{X}^{(\ell)} = I + \cdots$ transmite el gradiente desde la pérdida hasta cada bloque. El gradiente respecto a la proyección de consultas tampoco es uniforme. A medida que la dispersión de los tokens disminuye lentamente, la norma de este gradiente se reduce en un factor de aproximadamente 30 a lo largo de la pila. Aun así, se mantiene por encima de $10^{-3}$, mientras que con normalización posterior cae más de seis órdenes de magnitud. :citet:`xiong2020layer` analizan otro desequilibrio que aparece en la inicialización de los Transformers con normalización posterior. Los gradientes de los parámetros cercanos a la salida son grandes. Los autores muestran que por eso el entrenamiento con normalización posterior depende del calentamiento de la tasa de aprendizaje, mientras que con normalización previa se puede entrenar sin ella.
 
 <!--en:bb93ce31-->
 ### RMSNorm
@@ -113,7 +113,7 @@ Con la normalización previa, se normaliza la entrada $\mathbf{X}$ de la subcapa
 **QK-Norm** aplica en cada cabeza una `RMSNorm` de anchura $d_h$ a $\mathbf{Q}$ y $\mathbf{K}$ justo antes de calcular las puntuaciones de atención. Por la desigualdad de Cauchy-Schwarz, el valor absoluto del producto escalar de dos vectores con media cuadrática unitaria es como máximo $d_h$. Por tanto, el valor absoluto del logit escalado $\mathbf{q}_i^\top \mathbf{k}_j / \sqrt{d_h}$ es como máximo $\sqrt{d_h}$ (y el logit tiene varianza unitaria si las direcciones se eligen de forma uniforme e independiente), por mucho que crezcan $\|\mathbf{W}_q\|$ y $\|\mathbf{W}_k\|$:
 
 <!--en:3cc4f5fd-->
-Si se cambia la escala de $Q$ y $K$ con $\lambda = 4\times$ y $\lambda = 16\times$ sin QK-Norm, la desviación estándar de los logits se multiplica por el cuadrado del factor ($\approx 16$ y $\approx 256$, respectivamente). La entropía de la distribución de atención cae casi a cero. Al aplicar `rms_norm` a $Q$ y $K$, la dispersión de los logits y la entropía de la atención se mantienen constantes a la precisión que muestran los resultados.
+Si se cambia la escala de $Q$ y $K$ con $\lambda = 4\times$ y $\lambda = 16\times$ sin QK-Norm, la desviación estándar de los logits se multiplica por el cuadrado del factor ($\approx 16$ y $\approx 256$, respectivamente). La entropía de la distribución softmax cae casi a cero. Al aplicar `rms_norm` a $Q$ y $K$, la dispersión de los logits y la entropía de la atención se mantienen constantes a la precisión que muestran los resultados.
 
 <!--en:ca6d3eb0-->
 ## La red prealimentada: de GELU a SwiGLU
@@ -191,7 +191,7 @@ El bloque Transformer: normalización previa, SwiGLU y propagación de la señal
 - **Ausencia de no linealidad por token:** Sin una FFN por posición entre las capas de atención, las proyecciones lineales se reducen a una sola aplicación de rango bajo sobre los canales de cada token.
 
 <!--en:e7849f3e-->
-- **Colapso de los tokens y gradientes casi nulos:** Al apilar $L = 32$ bloques con normalización posterior e inicialización de Xavier, la dispersión de los tokens cae a $\sim 10^{-4}$ y la norma del gradiente de la proyección de consultas del bloque 32, $\|\partial \mathcal{L} / \partial \mathbf{W}_q^{(32)}\|_F$, cae a $\sim 10^{-9}$.
+- **Colapso de los tokens y gradientes casi nulos:** Al apilar $L = 32$ bloques con normalización posterior e inicialización de Xavier, la dispersión de los tokens cae a $\sim 10^{-4}$ y la norma del gradiente para la proyección de consultas en el bloque 32, $\|\partial \mathcal{L} / \partial \mathbf{W}_q^{(32)}\|_F$, cae a $\sim 10^{-9}$.
 
 <!--en:fd196e07-->
 ::: {.slide title="Mezcla de tokens frente a mezcla de canales en el flujo residual"}
@@ -235,7 +235,7 @@ El bloque de diagnóstico `MiniBlock` usa la misma parametrización en ambas con
 Una pila de $L$ bloques sin entrenar define una función aleatoria que, una vez fijados los pesos, es determinista. Por eso se puede medir cómo se propagan la varianza de la señal, la diversidad entre tokens y los gradientes en ambas configuraciones en el momento de la inicialización ($t = 0$).
 
 <!--en:8041dbf5-->
-::: {.slide title="Por qué la normalización posterior hace que los tokens se parezcan cada vez más"}
+::: {.slide title="Por qué la normalización posterior acerca los tokens con la profundidad"}
 
 <!--en:7b76940e-->
 [Mecanismo del colapso de los tokens]{.kicker}
@@ -278,7 +278,7 @@ Una pila de $L$ bloques sin entrenar define una función aleatoria que, una vez 
 - **Normalización previa + Xavier (`C1`):** Incluso con pesos grandes en la inicialización de Xavier ($g = 1$), la normalización previa conserva una diversidad considerable entre los tokens ($s_{32} \approx 0.37$), sin colapso exponencial.
 
 <!--en:0c156638-->
-::: {.slide title="Con una escala fija de 0.02, la ganancia de varianza crece con la anchura del modelo"}
+::: {.slide title="Escala fija de 0.02: la ganancia de varianza crece con la anchura"}
 
 <!--en:af5b852a-->
 [Riesgo al aumentar la anchura]{.kicker}
@@ -291,7 +291,7 @@ Una pila de $L$ bloques sin entrenar define una función aleatoria que, una vez 
 - Una desviación estándar fija de $\sigma = 0.02$ solo da una ganancia de varianza pequeña si $d \ll 2{,}500$. Con la anchura de un modelo de vanguardia ($d = 4{,}096$), la ganancia $g^2 = 1.64 > 1$ acelera el colapso de los tokens en una pila con normalización posterior respecto a la inicialización de Xavier.
 
 <!--en:ab1747ed-->
-::: {.slide title="El colapso de los tokens debilita los gradientes de las proyecciones de consultas y claves"}
+::: {.slide title="El colapso de los tokens anula los gradientes de consultas y claves"}
 
 <!--en:f410a91e-->
 [Propagación de la señal hacia atrás]{.kicker}

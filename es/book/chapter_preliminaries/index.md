@@ -53,7 +53,7 @@ Fundamentos matemáticos y pilares de software del aprendizaje profundo<br>**ten
 ::: {.slide title="Ejemplos concretos que guían cada sección"}
 
 <!--en:05adf916-->
-[Hilo conductor]{.kicker}
+[Hilo pedagógico]{.kicker}
 
 <!--en:a48d1fdf-->
 - **Tensores y álgebra lineal (lote `images`):** Aplanar cada imagen de un minilote de Fashion-MNIST de forma `(256, 1, 28, 28)` para obtener $\mathbf{X} \in \mathbb{R}^{256 \times 784}$ y multiplicar esta matriz por $\mathbf{W} \in \mathbb{R}^{784 \times 10}$.
@@ -74,7 +74,7 @@ Fundamentos matemáticos y pilares de software del aprendizaje profundo<br>**ten
 [Guía de estudio]{.kicker}
 
 <!--en:9b3735d4-->
-- **Enfoque práctico de sistemas:** Cada concepto se ilustra con código ejecutable del framework para trabajar con formas, tipos de datos, referencias a la misma memoria y gradientes.
+- **Enfoque práctico de sistemas:** Cada concepto se ilustra con código ejecutable del framework para trabajar con formas, tipos de datos, aliasing de memoria y gradientes.
 
 <!--en:094e4495-->
 - **Secciones de lectura imprescindible:** Incluso con conocimientos de NumPy y cálculo, estudiar **la sección sobre diferenciación automática** para entender cómo funciona el grafo dirigido acíclico (DAG), qué efecto tiene `detach` y qué riesgos implica actualizar los valores en la misma zona de memoria. Estudiar **la sección sobre probabilidad** para comprender los errores estándar en muestras finitas.

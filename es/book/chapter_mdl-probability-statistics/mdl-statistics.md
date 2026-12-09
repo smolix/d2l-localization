@@ -61,7 +61,7 @@ la sección veremos con qué facilidad se rompen esas garantías cuando no es as
 
 <!--en:43ee10e4-->
 Antes de decidir cuánto confiar en esa exactitud del 91.2 %, necesitamos un
-nombre preciso para la regla que la produjo y un modelo probabilístico sencillo
+nombre preciso para la regla que la produjo y un modelo de probabilidad sencillo
 de cómo se obtuvieron las preguntas de prueba.
 
 <!--en:14eb52b4-->
@@ -488,7 +488,7 @@ una media muestral de la ley de los grandes números, con $g(X_i)$ en el papel
 de $x_i$ (:numref:`sec_mdl-joint-distributions`). Lo notable es la
 consecuencia. La raíz del error cuadrático medio disminuye como
 $\sigma/\sqrt n$. A primera vista es lento: ganar una cifra decimal adicional
-de precisión requiere 100 veces más muestras. Sin embargo, la dimensión de $x$
+de exactitud requiere 100 veces más muestras. Sin embargo, la dimensión de $x$
 nunca aparece en el exponente, y esa independencia respecto a la dimensión es
 precisamente la razón por la que el muestreo funciona en altas dimensiones. El
 único requisito esencial es que la varianza sea finita; como vimos en la
@@ -676,7 +676,7 @@ En este ejemplo, el emparejamiento reduce cada conjunto de prueba en más de un 
 ### Pruebas múltiples
 
 <!--en:e3c7ede7-->
-Todas las garantías de significación vistas hasta ahora, $P(\textrm{reject}\mid H_0)=\alpha$, suponen que ejecutamos una *sola* prueba elegida de antemano. Sin embargo, en aprendizaje automático los barridos de hiperparámetros suelen ejecutar decenas de comparaciones a la vez. Supongamos que comparamos 20 configuraciones nuevas con un modelo de referencia cuando ninguna es realmente mejor, evaluando cada una con $\alpha=0.05$. Si las pruebas son independientes, la probabilidad de que al menos una configuración parezca falsamente significativa es $1-0.95^{20}\approx0.64$. Seleccionar solo las ganadoras o ajustar repetidamente un análisis hasta lograr $p\le\alpha$ (*$p$-hacking*) convierte con fiabilidad el puro ruido en mejoras con aspecto publicable.
+Todas las garantías de significación vistas hasta ahora, $P(\textrm{reject}\mid H_0)=\alpha$, suponen que ejecutamos una *sola* prueba elegida de antemano. Sin embargo, en aprendizaje automático los barridos de hiperparámetros suelen ejecutar decenas de comparaciones a la vez. Supongamos que comparamos 20 configuraciones nuevas con un modelo de referencia cuando ninguna es realmente mejor y evaluamos cada una con $\alpha=0.05$. Si las pruebas son independientes, la probabilidad de que al menos una configuración parezca falsamente significativa es $1-0.95^{20}\approx0.64$. Seleccionar solo las ganadoras o ajustar repetidamente un análisis hasta lograr $p\le\alpha$ (*$p$-hacking*) convierte con fiabilidad el puro ruido en mejoras con aspecto publicable.
 
 <!--en:4a4db39f-->
 La salvaguarda más sencilla es la *corrección de Bonferroni* :cite:`Bonferroni.1936`: al ejecutar $m$ pruebas, se reduce cada umbral individual a $\alpha/m$. Si denotamos por $A_j$ el suceso de que la prueba $j$ rechace falsamente una hipótesis nula verdadera, la cota de la unión da
@@ -742,19 +742,19 @@ Como la cobertura es una frecuencia a lo largo de experimentos repetidos, podemo
 El primer intervalo cubre $0$ en aproximadamente el 95 % de las ejecuciones, y el recuento total de aciertos se centra alrededor de 947 (por lo general dentro de $\pm14$) en lugar de 950. Ese déficit de tres aciertos no es ruido aleatorio. Para $n=100$, el cuantil $t$ exacto es $t_{99,0.975}=1.984$ en vez de $1.96$, de modo que la cobertura verdadera del intervalo con 1.96 es $P(|t_{99}|\le1.96)=0.947$. La dispersión de $\pm14$ alrededor de 947 corresponde a dos desviaciones estándar binomiales, $2\sqrt{1000\cdot0.947\cdot0.053}\approx14$. Esta misma receta proporciona la barra de error para una exactitud media a lo largo de $k$ semillas de entrenamiento: basta con dividir la desviación estándar entre semillas por $\sqrt k$ y multiplicar por el cuantil adecuado.
 
 <!--en:fb282910-->
-### Pruebas e intervalos
+### Contrastes e intervalos
 
 <!--en:8b92aac1-->
-Tal vez haya observado que el número $1.96$ acaba de aparecer dos veces: primero como umbral de rechazo de la prueba $z$ y luego como factor multiplicativo en el intervalo de confianza gaussiano. No es casualidad; las pruebas de hipótesis y los intervalos de confianza son las dos caras de la misma moneda.
+Tal vez haya observado que el número $1.96$ acaba de aparecer dos veces: primero como umbral de rechazo de la prueba $z$ y luego como factor multiplicativo en el intervalo de confianza gaussiano. No es casualidad; los contrastes de hipótesis y los intervalos de confianza son las dos caras de la misma moneda.
 
 <!--en:398dd4a9-->
-Consideremos datos gaussianos con $\sigma$ conocida. Una prueba $z$ bilateral de $H_0\!:\mu=\mu_0$ no rechaza $H_0$ precisamente cuando $|T|\le z_{1-\alpha/2}$, donde $T=\sqrt n(\bar x-\mu_0)/\sigma$. Al reordenar esa desigualdad obtenemos $|\bar x-\mu_0|\le h$ con $h=z_{1-\alpha/2}\,\sigma/\sqrt n$, lo cual equivale a $\mu_0\in[\bar x-h,\,\bar x+h]$. En resumen, *un intervalo de confianza del 95 % es el conjunto de valores nulos que conserva una prueba de hipótesis al 5 %*. Su garantía de cobertura se deduce de inmediato de la tasa de error de tipo I de la prueba: para todo $\mu$, $P_\mu(\mu\in[\bar x-h,\bar x+h])=1-P_\mu(\textrm{the test of }H_0\!:\mu\textrm{ rejects})=1-\alpha$.
+Consideremos datos gaussianos con $\sigma$ conocida. Una prueba $z$ bilateral de $H_0\!:\mu=\mu_0$ no rechaza $H_0$ precisamente cuando $|T|\le z_{1-\alpha/2}$, donde $T=\sqrt n(\bar x-\mu_0)/\sigma$. Al reordenar esa desigualdad obtenemos $|\bar x-\mu_0|\le h$ con $h=z_{1-\alpha/2}\,\sigma/\sqrt n$, lo cual equivale a $\mu_0\in[\bar x-h,\,\bar x+h]$. En resumen, *un intervalo de confianza del 95 % es el conjunto de valores nulos que conserva un contraste de hipótesis al 5 %*. Su garantía de cobertura se deduce de inmediato de la tasa de error de tipo I de la prueba: para todo $\mu$, $P_\mu(\mu\in[\bar x-h,\bar x+h])=1-P_\mu(\textrm{the test of }H_0\!:\mu\textrm{ rejects})=1-\alpha$.
 
 <!--en:5b739877-->
-Lo que hace tan útil esta dualidad es que funciona para *cualquier* familia de pruebas de hipótesis. Si para cada candidato $\theta_0$ disponemos de una prueba de nivel $\alpha$ para $H_0\!:\theta=\theta_0$, entonces reunir todos los valores $\theta_0$ que la prueba no rechaza forma automáticamente un conjunto de confianza de nivel $1-\alpha$ por el mismo argumento de una línea. Siempre que una fórmula explícita falle o se comporte mal, podemos invertir una prueba en su lugar. Por ejemplo, si un modelo responde correctamente a 29 de 30 preguntas, el intervalo de Wald se extiende de forma absurda más allá de una exactitud de $1$, mientras que invertir una prueba binomial exacta produce un intervalo válido dentro de $[0,1]$ (ejercicio :exref:`ex_mdl-statistics-delta-boundary`).
+Lo que hace tan útil esta dualidad es que funciona para *cualquier* familia de contrastes de hipótesis. Si para cada candidato $\theta_0$ disponemos de una prueba de nivel $\alpha$ para $H_0\!:\theta=\theta_0$, entonces reunir todos los valores $\theta_0$ que la prueba no rechaza forma automáticamente un conjunto de confianza de nivel $1-\alpha$ por el mismo argumento de una línea. Siempre que una fórmula explícita falle o se comporte mal, podemos invertir una prueba en su lugar. Por ejemplo, si un modelo responde correctamente a 29 de 30 preguntas, el intervalo de Wald se extiende de forma absurda más allá de una exactitud de $1$, mientras que invertir una prueba binomial exacta produce un intervalo válido dentro de $[0,1]$ (ejercicio :exref:`ex_mdl-statistics-delta-boundary`).
 
 <!--en:5f7258e1-->
-Esta dualidad sugiere también una mejor práctica al comparar dos modelos: informar un intervalo de confianza para la diferencia, como $\bar x_B-\bar x_A\pm1.96\,\sigma\sqrt{2/k}$ a lo largo de $k$ semillas. Este intervalo excluye $0$ si y solo si la prueba de hipótesis rechaza la hipótesis nula, y muestra además cuán grande podría ser en realidad la mejora.
+Esta dualidad sugiere también una mejor práctica al comparar dos modelos: informar un intervalo de confianza para la diferencia, como $\bar x_B-\bar x_A\pm1.96\,\sigma\sqrt{2/k}$ a lo largo de $k$ semillas. Este intervalo excluye $0$ si y solo si el contraste de hipótesis rechaza la hipótesis nula, y muestra además cuán grande podría ser en realidad la mejora.
 
 <!--en:f0ab668e-->
 ### El método delta
@@ -911,7 +911,7 @@ no nos hemos preguntado cómo *construir* un buen estimador desde el principio
 ni con qué precisión puede un estimador acotar un parámetro; la
 :numref:`sec_mdl-maximum_likelihood` responde a ambas preguntas mediante la
 función de verosimilitud y su curvatura. En segundo lugar, todas las garantías
-de esta sección suponían un único estimador o una única prueba de hipótesis
+de esta sección suponían un único estimador o un único contraste de hipótesis
 fijados *antes* de ver los datos. Un modelo elegido por haber obtenido la
 puntuación más alta en un conjunto de validación no cumple ese supuesto:
 seleccionar al ganador entre muchos candidatos no es más que una forma
@@ -931,14 +931,14 @@ estimador sesgado como la media contraída puede superar a la media muestral
 insesgada. Interpretar una integral como una esperanza convierte la media
 muestral en estimación de Monte Carlo, cuya tasa de error de $\sigma/\sqrt n$
 nunca se degrada con la dimensión, a diferencia de las cuadrículas
-deterministas. Una prueba de hipótesis rechaza la hipótesis nula cuando una
+deterministas. Un contraste de hipótesis rechaza la hipótesis nula cuando una
 diferencia observada sería muy poco probable por puro azar; como un valor $p$
 es uniforme bajo la hipótesis nula, rechazar cuando $p\le\alpha$ controla la
 tasa de falsos positivos en $\alpha$, mientras que la potencia estadística crece
 con el efecto estandarizado multiplicado por $\sqrt n$ y aumenta de forma
 notable cuando los modelos rivales se evalúan de forma pareada en las mismas
 preguntas. Un intervalo de confianza es el conjunto de valores del parámetro
-que una prueba de hipótesis no rechaza. Por último, cuando no existe una
+que un contraste de hipótesis no rechaza. Por último, cuando no existe una
 fórmula analítica para el error estándar, el bootstrap simula la distribución
 muestral mediante remuestreo de los datos: funciona bien para estadísticos
 suaves de observaciones independientes, pero falla con extremos como el máximo
@@ -968,7 +968,7 @@ y con conjuntos de prueba agrupados en clústeres.
        muestra que en tres o más dimensiones una sustitución similar vence para
        todo $\theta$.
 
-   *Pista para (c):* en $\theta=0$ el factor obtenido por sustitución también
+   *Sugerencia para (c):* en $\theta=0$ el factor obtenido por sustitución también
    presenta ruido; observe su distribución.
    :exlabel:`ex_mdl-statistics-shrinking-mean`
 
@@ -1025,8 +1025,8 @@ y con conjuntos de prueba agrupados en clústeres.
    :exlabel:`ex_mdl-statistics-coverage-small-n`
 
 <!--en:9c3b232b-->
-1. [code] **Método delta cerca de una frontera.** Según la
-   :eqref:`eq_mdl-delta-method`, una exactitud $\hat\theta=0.90$ medida en
+1. [code] **Método delta cerca de una frontera.** Según
+   la :eqref:`eq_mdl-delta-method`, una exactitud $\hat\theta=0.90$ medida en
    $n=1{,}000$ ejemplos de prueba tiene un logaritmo del cociente de
    probabilidades $\log\frac{\hat\theta}{1-\hat\theta}$ con un error estándar
    de aproximadamente $0.105$.
@@ -1097,8 +1097,8 @@ y con conjuntos de prueba agrupados en clústeres.
        $P(\hat m\le m+t)\approx\Phi\bigl(2\sqrt n\,f(m)\,t\bigr)$ para $t$
        pequeño, y concluya que
        $\textrm{se}(\hat m)\approx 1/\bigl(2f(m)\sqrt n\bigr)$. Relacione el
-       factor $1/f(m)$ con la pendiente $g'$ de la
-       :eqref:`eq_mdl-delta-method`.
+       factor $1/f(m)$ con la pendiente $g'$
+       de la :eqref:`eq_mdl-delta-method`.
     1. Evalúe la aproximación para la distribución exponencial de media $1$ con
        $n=200$, y compárela con el error estándar por bootstrap que imprime su
        ejecución del bootstrap de la mediana del texto. Vuelva a ejecutar la
@@ -1110,7 +1110,7 @@ y con conjuntos de prueba agrupados en clústeres.
        grande en datos gaussianos y en datos de Laplace. ¿Qué estimador de
        localización elegiría para datos de colas pesadas?
 
-   *Pista para (b):* la mediana de una remuestra es uno de los pocos valores
+   *Sugerencia para (b):* la mediana de una remuestra es uno de los pocos valores
    observados cercanos a $\hat m$, y la separación entre esos valores es
    aleatoria.
    :exlabel:`ex_mdl-statistics-median-se`
@@ -1136,8 +1136,8 @@ y con conjuntos de prueba agrupados en clústeres.
     1. Ambos errores pueden predecirse. La suma del punto medio de $f$ es un
        producto de sumas del punto medio unidimensionales. La raíz del error
        cuadrático medio de Monte Carlo es
-       $\mathrm{sd}\bigl(f(\mathbf U)\bigr)/\sqrt N$ según la
-       :eqref:`eq_mdl-mc-variance`, para $\mathbf U$ uniforme en $[0,1]^d$, y
+       $\mathrm{sd}\bigl(f(\mathbf U)\bigr)/\sqrt N$
+       según la :eqref:`eq_mdl-mc-variance`, para $\mathbf U$ uniforme en $[0,1]^d$, y
        la regla del producto factoriza $\mathbb{E}\bigl[f(\mathbf U)^2\bigr]$
        en integrales unidimensionales. Calcule ambos errores relativos
        predichos para $d\in\{4,5,6\}$ en $N\approx 10^5$ y compárelos con sus
@@ -1340,7 +1340,7 @@ Un **estimador** $\hat{\theta}_n = T(x_1, \dots, x_n)$ es cualquier regla que as
 - **Hipotenusa pitagórica:** $\sqrt{\mathrm{MSE}} = \sqrt{\mathrm{Bias}^2 + \mathrm{se}^2}$ ($0.65\bar{x}$ tiene hipotenusa $0.59 < 0.73$).
 
 <!--en:bc59e313-->
-::: {.slide title="Clasificación empírica: la contracción sesgada supera a los insesgados"}
+::: {.slide title="Ordenación empírica: la contracción sesgada supera a la media"}
 
 <!--en:ae909843-->
 [Insesgado no equivale a exacto]{.kicker}
@@ -1399,10 +1399,10 @@ Un estimador $\hat{\theta}_n$ es **consistente** ($\hat{\theta}_n \xrightarrow{P
 - **Monte Carlo independiente de la dimensión:** Promediar $N$ extracciones i.i.d. converge a ritmo $\sigma N^{-1/2}$ en *cualquier* dimensión $d$: empata con las cuadrículas del punto medio en $d = 4$ y gana para todo $d > 4$.
 
 <!--en:1372cfdd-->
-::: {.slide title="Convergencia de Monte Carlo: una ejecución frente a la raíz del error cuadrático medio"}
+::: {.slide title="Convergencia de Monte Carlo: una ejecución frente a RMSE"}
 
 <!--en:45fe54f7-->
-[Comprobación empírica de σ / √n]{.kicker}
+[Verificación empírica de σ / √n]{.kicker}
 
 <!--en:4fdeeb8a-->
 - Estimación de $\int_0^1 e^{-x^2}\,dx = \mathbb{E}[e^{-U^2}] = \frac{\sqrt{\pi}}{2}\mathrm{erf}(1) \approx 0.746824$ con $U \sim \mathrm{Unif}(0, 1)$ ($\sigma = \mathrm{sd}(e^{-U^2}) \approx 0.201$):
@@ -1540,7 +1540,7 @@ Evaluar el clasificador A ($912/1000$) y el clasificador B ($921/1000$) sobre la
 - **Benjamini-Hochberg (FDR $\le \alpha$):** Ordenar $p_{(1)} \le \dots \le p_{(m)}$ y buscar el mayor $k$ con $p_{(k)} \le \frac{k}{m}\alpha$ preserva la potencia en barridos grandes ($m \gg 100$).
 
 <!--en:33745637-->
-::: {.slide title="Intervalos de confianza: tasa de acierto del procedimiento frente a la verdad"}
+::: {.slide title="Intervalos de confianza: cobertura frente a valor real"}
 
 <!--en:77603ac8-->
 [Garantía frecuentista de cobertura]{.kicker}
@@ -1564,7 +1564,7 @@ Evaluar el clasificador A ($912/1000$) y el clasificador B ($921/1000$) sobre la
 [Inversión de la distribución muestral]{.kicker}
 
 <!--en:d4036fae-->
-Invertir la desigualdad probabilística $|\bar{x} - \mu| \le h \iff \mu \in [\bar{x} - h, \bar{x} + h]$ produce el intervalo de confianza:
+Invertir el enunciado de probabilidad $|\bar{x} - \mu| \le h \iff \mu \in [\bar{x} - h, \bar{x} + h]$ produce el intervalo de confianza:
 
 <!--en:23a83e45-->
 - **$\sigma$ conocida frente a $s$ estimada:** Con $\sigma$ conocida, $h = z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}$ ($1.96\frac{\sigma}{\sqrt{n}}$ al $95\%$). Sustituir $\sigma$ por la desviación estándar muestral $s$ introduce ruido adicional en el denominador, por lo que $(\bar{x} - \mu)/(s/\sqrt{n}) \sim t_{n-1}$ requiere el **cuantil $t$ de Student** de colas más pesadas $t_{n-1, 0.975}$ ($12.71$ en $n=2$; $2.776$ en $n=5$; $1.984$ en $n=100 \to 1.96$).
@@ -1573,13 +1573,13 @@ Invertir la desigualdad probabilística $|\bar{x} - \mu| \le h \iff \mu \in [\ba
 - **Intervalo de Wald para la exactitud ($\hat{\theta} \pm 1.96\sqrt{\hat{\theta}(1-\hat{\theta})/n}$)** y cobertura empírica en $1{,}000$ ensayos con $n = 100$:
 
 <!--en:86b8f981-->
-::: {.slide title="Dualidad entre pruebas e intervalos y método delta"}
+::: {.slide title="Dualidad entre contrastes e intervalos y método delta"}
 
 <!--en:a42d5c2f-->
-[Inversión de pruebas y propagación de barras de error a través de funciones]{.kicker}
+[Inversión de contrastes y propagación de barras de error]{.kicker}
 
 <!--en:ae8faeec-->
-**1. Dualidad entre pruebas y conjuntos de confianza**
+**1. Dualidad entre contrastes y conjuntos de confianza**
 
 <!--en:61bf988c-->
 - Una prueba bilateral de nivel $\alpha$ para $H_0 : \mu = \mu_0$ no rechaza $H_0$ si y solo si $|\bar{x} - \mu_0| \le 1.96\frac{\sigma}{\sqrt{n}} \iff \mu_0 \in [\bar{x} - h, \bar{x} + h]$.
@@ -1671,7 +1671,7 @@ Tres problemas prácticos de diseño estadístico para poner a prueba lo aprendi
 3. Cada una de las $n$ extracciones omite $x_i$ con probabilidad $1 - 1/n$, de modo que las $n$ extracciones omiten $x_i$ con probabilidad **$(1 - 1/n)^n \to e^{-1} \approx 36.8\%$** (es decir, cada remuestra incluye $\approx 63.2\%$ de los puntos originales distintos).
 
 <!--en:b2b06a82-->
-::: {.slide title="Resumen: estimación y pruebas estadísticas"}
+::: {.slide title="Resumen: estimación y contrastes estadísticos"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

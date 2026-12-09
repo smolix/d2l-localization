@@ -17,7 +17,7 @@ Los precios, los nombres de productos, las cuotas y las versiones de las bibliot
 Los documentos generados de utilidades y de la API `d2l` siguen disponibles como páginas HTML de referencia en las que se puede buscar. No forman parte de la secuencia didáctica ni de la edición en PDF.
 
 <!--en:5dd576ec-->
-## Recursos y lecturas adicionales {.unnumbered}
+## Recursos y lecturas complementarias {.unnumbered}
 
 <!--en:71077584-->
 Los recursos siguientes acompañan las secciones de este capítulo, desde el trabajo en una sola máquina hasta el entrenamiento y la atención de solicitudes de inferencia a gran escala. Todos son de acceso gratuito en línea.
@@ -74,7 +74,7 @@ Los recursos siguientes acompañan las secciones de este capítulo, desde el tra
 Herramientas para el aprendizaje profundo: de cuadernos locales a clústeres distribuidos y atención de solicitudes de inferencia<br>**kernels reproducibles · entornos alojados · economía en la nube · modelos roofline de hardware · artefactos de pesos abiertos · entrenamiento distribuido · motores de inferencia**
 
 <!--en:c169e67c-->
-::: {.slide title="Cuatro preguntas de sistemas tras cada elección de herramientas"}
+::: {.slide title="Cuatro preguntas de sistemas al elegir herramientas"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -86,10 +86,10 @@ Herramientas para el aprendizaje profundo: de cuadernos locales a clústeres dis
 - **2. ¿Qué limita el throughput?** El entrenamiento y el prefill del prompt están limitados por cómputo, mientras que la decodificación autorregresiva con lote de tamaño 1 está limitada por el ancho de banda de memoria.
 
 <!--en:63b97272-->
-- **3. Costo y reproducibilidad:** Optimizar el costo total por resultado completo (incluidos la configuración, la salida de datos y la recuperación de instancias spot) y fijar entornos y hashes SHA desde la primera celda.
+- **3. Costo y reproducibilidad:** Optimizar el costo total por resultado completo (incluidos la configuración, el egreso de datos y la recuperación de instancias spot) y fijar entornos y hashes SHA desde la primera celda.
 
 <!--en:517c847d-->
-::: {.slide title="Tres ecuaciones desde primeros principios para dimensionar sistemas"}
+::: {.slide title="Tres ecuaciones fundamentales para dimensionar sistemas"}
 
 <!--en:b2d9898b-->
 [Reglas cuantitativas]{.kicker}
@@ -101,7 +101,7 @@ Herramientas para el aprendizaje profundo: de cuadernos locales a clústeres dis
 - **Decodificación e intervalos de checkpoint (§{sec_hosted_notebooks}-§{num:sec_model_serving}):** La decodificación con lote de tamaño 1 transfiere $B_w + B_{\text{kv}}$ al ancho de banda $\beta$, y la ley de Young fija un checkpoint cada $\tau^* = \sqrt{2\delta M}$.
 
 <!--en:d694597f-->
-::: {.slide title="Recorrido del capítulo §{num:chap_appendix_tools}: de la computadora portátil a producción"}
+::: {.slide title="Recorrido del capítulo §{num:chap_appendix_tools}: del equipo portátil a producción"}
 
 <!--en:00be04d1-->
 [Estructura del capítulo]{.kicker}

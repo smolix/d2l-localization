@@ -17,7 +17,7 @@ continuo el determinante se convierte en una traza, y esta se puede estimar
 con una sola pasada hacia atrás.
 
 <!--en:e28a9e26-->
-Una *ecuación diferencial ordinaria neuronal* (Neural ODE)
+Una *ecuación diferencial ordinaria neuronal* (neural ODE)
 :cite:`Chen.Rubanova.Bettencourt.ea.2018` toma la ecuación misma como modelo:
 una ecuación diferencial
 $\dot{\mathbf{x}}=\mathbf{f}_{\boldsymbol\theta}(\mathbf{x},t)$ cuyo campo es
@@ -89,7 +89,7 @@ parámetros $\boldsymbol\theta$ para todos los instantes y dejamos que los
 pasos se reduzcan. En el lenguaje de las capas, la red se vuelve más profunda
 mientras cada capa corrige menos. (El campo puede seguir dependiendo de $t$:
 la red recibe $t$ como entrada, y así un solo vector de parámetros sirve para
-bloques distintos.) Con $N$ pasos de tamaño $h=T/N$ en los instantes $t_n=nh$,
+bloques distintos). Con $N$ pasos de tamaño $h=T/N$ en los instantes $t_n=nh$,
 
 <!--en:8f3c7b5b-->
 La convergencia sigue la cota de error de Euler de la
@@ -398,7 +398,7 @@ integrando del gradiente respecto a los parámetros, sin importar cuántos
 parámetros haya. (Un campo ReLU es solo $C^1$ a trozos, por lo que la
 proposición no lo cubre, aunque la diferenciación automática sigue derivando
 tramo a tramo el solucionador desenrollado. Las activaciones suaves como tanh o
-GELU sí satisfacen la hipótesis.)
+GELU sí satisfacen la hipótesis).
 
 <!--en:5556e8f7-->
 ### La retropropagación como adjunto discreto
@@ -616,7 +616,7 @@ La traza sí varía: la primera línea muestra el intervalo que recorre a lo lar
 La fórmula anterior para $\operatorname{tr}\mathbf J$ aprovechaba la estructura de un campo de una sola capa. En una red general, la traza requiere los $d$ elementos diagonales de $\mathbf J$, lo que cuesta $d$ pasadas en modo inverso, una por coordenada. La traza ya ha sustituido un determinante de $O(d^3)$ por $d$ pasadas. Una proyección aleatoria sustituye esas $d$ pasadas por una sola y devuelve una estimación insesgada pero ruidosa :cite:`Hutchinson.1989`.
 
 <!--en:a6b9d35a-->
-**Proposición (estimador de Hutchinson).** *Para toda matriz $\mathbf M\in\mathbb{R}^{d\times d}$ y todo vector aleatorio $\boldsymbol\epsilon\in\mathbb{R}^d$ con $\mathbb{E}[\boldsymbol\epsilon\boldsymbol\epsilon^\top]=\mathbf{I}$, como un vector gaussiano estándar o un vector de Rademacher con elementos independientes $\pm1$ equiprobables,*
+**Proposición (estimador de Hutchinson).** *Para toda matriz $\mathbf M\in\mathbb{R}^{d\times d}$ y todo vector aleatorio $\boldsymbol\epsilon\in\mathbb{R}^d$ con $\mathbb{E}[\boldsymbol\epsilon\boldsymbol\epsilon^\top]=\mathbf{I}$, como un vector gaussiano estándar o un vector de Rademacher con elementos independientes $\pm1$ de igual probabilidad,*
 
 <!--en:3074738e-->
 **Demostración.** $\mathbb{E}[\boldsymbol\epsilon^\top \mathbf M\boldsymbol\epsilon] =\mathbb{E}[\operatorname{tr}(\mathbf M\boldsymbol\epsilon\boldsymbol\epsilon^\top)] =\operatorname{tr}(\mathbf M\,\mathbb{E}[\boldsymbol\epsilon\boldsymbol\epsilon^\top]) =\operatorname{tr}(\mathbf M)$, por la propiedad cíclica de la traza y su linealidad, que le permite conmutar con la esperanza. $\blacksquare$
@@ -689,8 +689,7 @@ aislada no.
 1. [code] **Lo que un flujo no puede representar.** ● Dos trayectorias de un
    campo con constante de Lipschitz $L$ satisfacen
    $e^{-Lt}\|\mathbf{x}-\mathbf{y}\|\le\|\Phi_t(\mathbf{x})-\Phi_t(\mathbf{y})\|\le e^{Lt}\|\mathbf{x}-\mathbf{y}\|$
-   (ejercicio :exref:`ex_mdl-odes-solvers-trajectory-separation` de la
-   :numref:`sec_mdl-odes-solvers`), y en la :numref:`subsec_mdl-flow-order` se
+   (ejercicio :exref:`ex_mdl-odes-solvers-trajectory-separation` de la :numref:`sec_mdl-odes-solvers`), y en la :numref:`subsec_mdl-flow-order` se
    demostró que ningún flujo en $\mathbb{R}$ invierte el orden
    :cite:`Dupont.Doucet.Teh.2019`.
     1. Sea $d=1$. Use la cota inferior para dar una segunda demostración de que
@@ -774,8 +773,7 @@ aislada no.
     1. Repita el experimento con la propia $\mathrm{diag}(-50,-1)$. A partir de
        $T=0.5$, reconstruye el inicio con mucha mayor exactitud que
        $\mathbf C$. ¿Por qué?
-    1. El guardado selectivo de activaciones
-       (:numref:`subsec_activation_checkpointing`) almacena el estado al inicio
+    1. El guardado selectivo de activaciones (:numref:`subsec_activation_checkpointing`) almacena el estado al inicio
        de cada segmento de la trayectoria. Un esquema híbrido reconstruye los
        estados dentro de un segmento integrando hacia atrás desde el checkpoint
        situado al final. Para la matriz $\mathbf C$ del apartado (a), ¿cuál es
@@ -917,11 +915,9 @@ aislada no.
        $\log|\det D\Phi_T(\mathbf{x}_0)|=\int_0^T\operatorname{tr}\mathbf J(\mathbf{x}(t),t)\,dt$
        y deduzca la :eqref:`eq_mdl-ode-cnf-likelihood` a partir del cambio de
        variables discreto de la :eqref:`eq_mdl-ode-discrete-cov` aplicado a la
-       biyección $\Phi_T$. Para un campo lineal, el resultado es la
-       :eqref:`eq_mdl-ode-jacobi`.
+       biyección $\Phi_T$. Para un campo lineal, el resultado es la :eqref:`eq_mdl-ode-jacobi`.
     1. Integre $\dot{\mathbf M}=\mathbf J\mathbf M$ con RK4 junto con el campo
-       tanh de $8$ unidades de la
-       :numref:`sec_mdl-continuous-normalizing-flows`, en la celda que
+       tanh de $8$ unidades de la :numref:`sec_mdl-continuous-normalizing-flows`, en la celda que
        comprueba la integral de la traza (antes de que el experimento de
        Hutchinson reutilice los nombres de sus pesos), y compare
        $\log|\det \mathbf M(1)|$ con la integral de la traza y con el
@@ -935,7 +931,7 @@ aislada no.
 ODE neuronales, sensibilidad adjunta y flujos continuos<br>**ResNet de profundidad continua · ODE adjunta de Pontryagin · regla de la traza de Liouville · FFJORD de Hutchinson**
 
 <!--en:7b8ccb28-->
-::: {.slide title="Por qué los flujos normalizantes discretos topan con un muro O(d³)"}
+::: {.slide title="Por qué los flujos discretos topan con un muro O(d³)"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -970,7 +966,7 @@ Colocar un bloque residual junto a un paso de Euler hacia adelante de una ODE re
 - **Brecha cualitativa entre pasos y flujos:** En $\dot{x} = -x$, el flujo exacto $\Phi_t(x) = e^{-t}x$ es una biyección suave para todo $t \in \mathbb{R}$, mientras que un solo paso de Euler con $h = 1$ aplica $x \mapsto x - x = 0$ y colapsa todo $\mathbb{R}$ sobre el origen.
 
 <!--en:a6b72098-->
-::: {.slide title="El límite de las ODE neuronales: cuatro ventajas y cuatro contrapartidas"}
+::: {.slide title="Límite de las ODE neuronales: ventajas y contrapartidas"}
 
 <!--en:e87e59a5-->
 [El modelo continuo]{.kicker}
@@ -991,7 +987,7 @@ Tomar el límite continuo $\mathbf{x}(T) = \mathbf{x}_0 + \int_0^T \mathbf{f}_{\
 - **4. Verosimilitud por traza $-\operatorname{tr}(\mathbf{J})$** $\leftrightarrow$ las sondas de Hutchinson añaden varianza de Monte Carlo.
 
 <!--en:1109e72b-->
-::: {.slide title="Contrapartida 1: los flujos continuos en la recta conservan el orden"}
+::: {.slide title="Contrapartida 1: los flujos en la recta conservan el orden"}
 
 <!--en:00351b3f-->
 [Capacidad expresiva topológica]{.kicker}
@@ -1009,7 +1005,7 @@ Como las trayectorias de una ODE lipschitziana no pueden cruzarse en el espacio-
 - **Solución mediante aumento en 2D:** Incrustar $x \mapsto (x, 0) \in \mathbb{R}^2$ y rotar con $\dot{\mathbf{x}} = \pi\mathbf{K}\mathbf{x}$ produce $\Phi_1 = e^{\pi\mathbf{K}} = -\mathbf{I}$, que lleva $(x, 0) \to (-x, 0)$ a lo largo de semicircunferencias sin cruces.
 
 <!--en:4505c23d-->
-::: {.slide title="Discretizar y luego optimizar: entrenamiento a través de un solucionador"}
+::: {.slide title="Discretizar y optimizar: entrenar a través del solucionador"}
 
 <!--en:aec61804-->
 [Configuración del entrenamiento]{.kicker}
@@ -1119,7 +1115,7 @@ Para $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ y la p�
 3. **Integrar de $0$ a $T$:** Con $\delta\mathbf{x}(0) = \mathbf{0}$ y $\mathbf{a}(T)^\top\delta\mathbf{x}(T) = \delta\mathcal{L}$ se obtiene $\delta\mathcal{L} = \left(\int_0^T \mathbf{a}(t)^\top\frac{\partial\mathbf{f}}{\partial\boldsymbol{\theta}}\,dt\right)\delta\boldsymbol{\theta}$.
 
 <!--en:dd12bc7a-->
-::: {.slide title="Discretizar y luego optimizar frente a optimizar y luego discretizar"}
+::: {.slide title="Discretizar y optimizar frente a optimizar y discretizar"}
 
 <!--en:e06cfaa8-->
 [Adjunto discreto frente a continuo]{.kicker}
@@ -1140,7 +1136,7 @@ Para $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ y la p�
 En la espiral plana $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ con pérdida $\mathcal{L} = \frac{1}{2}\|\mathbf{x}(T)\|^2$ en $T = 2$, la integral del adjunto continuo es $\frac{\partial\mathcal{L}}{\partial\mathbf{A}} = \int_0^T \mathbf{a}(t)\mathbf{x}(t)^\top\,dt$:
 
 <!--en:d7204d29-->
-::: {.slide title="Contrapartida 3: la integración hacia atrás amplifica la deriva en e^(λT)"}
+::: {.slide title="Contrapartida 3: integrar hacia atrás amplifica en e^(λT)"}
 
 <!--en:0b618086-->
 [Memoria frente a deriva numérica]{.kicker}
@@ -1172,7 +1168,7 @@ En un paso corto $h$, la matriz jacobiana del flujo $\mathbf{I} + h\mathbf{J} + 
 - **Sin determinantes $O(d^3)$:** Se integra la log-densidad a lo largo de la trayectoria usando solo la traza de primer orden.
 
 <!--en:e530ae49-->
-::: {.slide title="La divergencia como contracción de volumen y cambio de densidad"}
+::: {.slide title="Divergencia como contracción de volumen y cambio de densidad"}
 
 <!--en:9914b045-->
 [Intuición geométrica]{.kicker}
@@ -1205,7 +1201,7 @@ Para toda sonda isótropa $\boldsymbol{\epsilon}$ con $\mathbb{E}[\boldsymbol{\e
 - **Rademacher ($\epsilon_i \in \{\pm 1\}$) supera a la gaussiana:** Como $\epsilon_i^2 \equiv 1$ de forma determinista, las sondas de Rademacher tienen **varianza diagonal nula** ($2\sum_{i \neq j} S_{ij}^2$ frente a $2\sum_{i,j} S_{ij}^2$ en las gaussianas).
 
 <!--en:e45d9dfc-->
-::: {.slide title="Comparación de sondas de Rademacher frente a gaussianas en d = 50"}
+::: {.slide title="Sondas de Rademacher frente a gaussianas en d = 50"}
 
 <!--en:6326b828-->
 [Varianza del estimador]{.kicker}
@@ -1214,7 +1210,7 @@ Para toda sonda isótropa $\boldsymbol{\epsilon}$ con $\mathbb{E}[\boldsymbol{\e
 En $\mathbf{f}(\mathbf{x}) = \mathbf{W}_2\tanh(\mathbf{W}_1\mathbf{x} + \mathbf{b}_1) - \mathbf{x}$ en $d = 50$ dimensiones, la atracción $-\mathbf{x}$ aporta $-1$ a cada elemento diagonal $J_{ii}$ ($\operatorname{tr}\mathbf{J} \approx -50$). Como $\boldsymbol{\epsilon}^\top\boldsymbol{\epsilon} = d = 50$ de forma determinista para las sondas de Rademacher, estas evitan la penalización de varianza diagonal $2\sum_i J_{ii}^2 \approx 100$ de las sondas gaussianas:
 
 <!--en:ff1dd51c-->
-::: {.slide title="Contrapartida 4: sonda fija frente a sondas nuevas en una trayectoria"}
+::: {.slide title="Contrapartida 4: sonda fija frente a sondas nuevas"}
 
 <!--en:49ab8b88-->
 [Compromiso de diseño en FFJORD]{.kicker}
@@ -1248,7 +1244,7 @@ Al integrar $\int_0^T \boldsymbol{\epsilon}^\top\mathbf{J}(\mathbf{x}(t))\boldsy
 - **Por qué ganan los flujos continuos:** Una ResNet invertible discreta debe restringir $\|\mathbf{J}_{\mathbf{g}}\|_2 < 1$ y pagar $K$ VJP secuenciales por capa para truncar la serie de potencias, mientras que un flujo normalizante continuo solo necesita **el término lineal de traza $k = 1$** $h\operatorname{tr}(\mathbf{J})$, sin límite de Lipschitz.
 
 <!--en:a0363035-->
-::: {.slide title="Adjuntos con costo acumulado y regularización de energía cinética"}
+::: {.slide title="Adjuntos con costo acumulado y energía cinética"}
 
 <!--en:9ec76c86-->
 [Extensión de la ODE adjunta]{.kicker}
@@ -1264,7 +1260,7 @@ En la práctica, los flujos normalizantes continuos suelen ampliar la pérdida f
 - **Regularización de energía cinética y norma de Frobenius de la matriz jacobiana (RNODE):** Penalizar $\ell(\mathbf{x}, \boldsymbol{\theta}, t) = \|\mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)\|^2 + \lambda\|\mathbf{J}(\mathbf{x}, t)\|_F^2$ evita trayectorias curvas y rígidas y reduce en órdenes de magnitud las evaluaciones del solucionador adaptativo.
 
 <!--en:2bf2e644-->
-::: {.slide title="Repaso de conceptos: capacidad expresiva, adjuntos y densidades"}
+::: {.slide title="Repaso de conceptos: expresividad, adjuntos y densidades"}
 
 <!--en:26a317d8-->
 [Repaso de conceptos]{.kicker}
@@ -1294,7 +1290,7 @@ Comprobar la comprensión de las ecuaciones diferenciales ordinarias neuronales 
 3. **Cero.** Para una matriz diagonal, $S_{ij} = 0$ para todo $i \ne j$, y $\sum_i \epsilon_i^2 c_i = \sum_i (\pm 1)^2 c_i = \sum_i c_i = \operatorname{tr}(\mathbf{J})$ es exacto con una sola sonda de Rademacher.
 
 <!--en:e58b2a6d-->
-::: {.slide title="Resumen: ecuaciones diferenciales ordinarias neuronales, adjuntos y flujos continuos"}
+::: {.slide title="Resumen: ODE neuronales, adjuntos y flujos continuos"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

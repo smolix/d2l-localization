@@ -80,7 +80,7 @@ Hacen falta tres pasadas. Cada pasada vuelve a calcular el mismo valor $2.371539
 ### Tangentes vectoriales y columnas de la matriz jacobiana
 
 <!--en:7c11e887-->
-Consideremos ahora una aplicación con valores vectoriales $\mathbf f:\mathbb R^n\to\mathbb R^m$ con matriz jacobiana $\mathbf J$ de $m\times n$. ¿Qué calcula una sola pasada hacia adelante? Supongamos que inicializamos las semillas de las entradas con una dirección arbitraria $\mathbf v$, asignando $x_j+v_j\varepsilon$ a la entrada $j$. Al aplicar nuestra proposición al corte unidimensional $t\mapsto f_i(\mathbf x+t\mathbf v)$ se ve que la salida $i$ resulta ser $f_i(\mathbf x)+(\nabla f_i\cdot\mathbf v)\,\varepsilon$. Por tanto, reunir las partes en $\varepsilon$ de las $m$ salidas produce el vector $\mathbf J\mathbf v$, conocido como *producto jacobiana-vector* (Jacobian-vector product, JVP). Cuando $\mathbf v$ es el $j$-ésimo vector de la base canónica $\mathbf e_j$, el JVP extrae la columna $j$ de $\mathbf J$. Una pasada hacia adelante transporta una dirección de entrada a través de toda la aplicación.
+Consideremos ahora una aplicación con valores vectoriales $\mathbf f:\mathbb R^n\to\mathbb R^m$ con matriz jacobiana $\mathbf J$ de $m\times n$. ¿Qué calcula una sola pasada hacia adelante? Supongamos que inicializamos las entradas con una dirección semilla arbitraria $\mathbf v$ al asignar $x_j+v_j\varepsilon$ a la entrada $j$. Al aplicar nuestra proposición al corte unidimensional $t\mapsto f_i(\mathbf x+t\mathbf v)$ se ve que la salida $i$ resulta ser $f_i(\mathbf x)+(\nabla f_i\cdot\mathbf v)\,\varepsilon$. Por tanto, reunir las partes en $\varepsilon$ de las $m$ salidas produce el vector $\mathbf J\mathbf v$, conocido como *producto jacobiana-vector* (Jacobian-vector product, JVP). Cuando $\mathbf v$ es el $j$-ésimo vector de la base canónica $\mathbf e_j$, el JVP extrae la columna $j$ de $\mathbf J$. Una pasada hacia adelante transporta una dirección de entrada a través de toda la aplicación.
 
 <!--en:cc2575ea-->
 Comprobémoslo en la aplicación del plano $\mathbf f(x,y)=(x+\sin y,\ y+x^2/2)$ en $(0.5,0.5)$. Su matriz jacobiana, cuya fila $i$ contiene las derivadas parciales de la salida $i$, es
@@ -244,7 +244,7 @@ prácticos, ninguno de los cuales altera el algoritmo subyacente. En primer luga
 tensores completos en lugar de escalares, de modo que cada clausura hacia atrás implementa el VJP
 de una operación tensorial completa, como $\bar{\mathbf X}=\bar{\mathbf Y}\mathbf W^\top$ y $\bar{\mathbf W}=\mathbf X^\top\bar{\mathbf Y}$ (:numref:`subsec_mdl-layer-vjp`) para la multiplicación
 de matrices. En segundo lugar, su biblioteca de primitivas es mucho mayor, y cada una viene acompañada
-de una regla VJP optimizada a mano. En tercer lugar, los frameworks construyen el grafo de cálculo de
+de una regla VJP optimizada a mano. En tercer lugar, los frameworks construyen el grafo computacional de
 una de dos maneras. Una *cinta inmediata* (eager tape) registra las operaciones dinámicamente a medida que se ejecuta el programa,
 tal como hace `Var`. Un *trazador* (tracer), en cambio, ejecuta el programa una vez sobre
 entradas abstractas (marcadores de posición) para capturar su secuencia de operaciones, construye la
@@ -376,11 +376,11 @@ profundidad.
 
 <!--en:0ef3f644-->
 El remedio más sencillo divide la cinta en segmentos de $s$ pasos. Durante la
-pasada hacia adelante, guardamos solo uno de cada $s$ valores, los $T/s$ *checkpoints*, y
+pasada hacia adelante, guardamos solo uno de cada $s$ valores, los $T/s$ *puntos de control* (checkpoints), y
 descartamos todo lo intermedio. Cuando el barrido hacia atrás llega a un segmento,
-recalcula los $s$ pasos de ese segmento a partir de su checkpoint guardado sobre una cinta
+recalcula los $s$ pasos de ese segmento a partir de su punto de control guardado sobre una cinta
 temporal, recorre hacia atrás esa cinta corta y la libera de inmediato. En cualquier instante,
-la memoria solo almacena los $T/s$ checkpoints más un segmento activo de longitud $s$.
+la memoria solo almacena los $T/s$ puntos de control más un segmento activo de longitud $s$.
 Elegir $s$ para equilibrar estos dos términos minimiza el pico de memoria:
 
 <!--en:00293899-->
@@ -395,14 +395,14 @@ los segmentos de longitud $s=100$ almacenan solo $200$ valores en lugar de $10{,
 este esquema.
 
 <!--en:52736240-->
-![Guardado selectivo de activaciones en una cinta de $T$ pasos. El modo inverso ordinario (arriba) conserva los $T$ valores hasta que el barrido hacia atrás los utiliza. El guardado selectivo (abajo) conserva uno de cada $s$ valores; cuando el barrido hacia atrás alcanza un segmento, este se recalcula a partir de su checkpoint y luego se recorre hacia atrás. La memoria es $T/s+s$, que vale $2\sqrt T$ en $s=\sqrt T$, a cambio de una pasada hacia adelante adicional.](../img/mdl-cal-checkpointing.svg)
+![Guardado selectivo de activaciones en una cinta de $T$ pasos. El modo inverso ordinario (arriba) conserva los $T$ valores hasta que el barrido hacia atrás los utiliza. El guardado selectivo (abajo) conserva uno de cada $s$ valores; cuando el barrido hacia atrás alcanza un segmento, este se recalcula a partir de su punto de control y luego se recorre hacia atrás. La memoria es $T/s+s$, que vale $2\sqrt T$ en $s=\sqrt T$, a cambio de una pasada hacia adelante adicional.](../img/mdl-cal-checkpointing.svg)
 
 <!--en:e8451f9d-->
 Un aspecto clave es que el guardado selectivo de activaciones altera el tiempo y la memoria sin modificar en absoluto el gradiente,
 siempre que el recálculo sea determinista: los valores intermedios recalculados
 son entonces idénticos, por lo que las derivadas resultantes coinciden bit a bit con las del modo
 inverso ordinario. Los frameworks de aprendizaje profundo ofrecen este compromiso por
-bloques de la red: guardan solo la entrada de cada bloque con checkpoint y vuelven a ejecutar
+bloques de la red: guardan solo la entrada de cada bloque con punto de control y vuelven a ejecutar
 el bloque durante la retropropagación. Allí la condición requiere cuidado. Un bloque que se vuelve a ejecutar
 genera una nueva máscara de dropout a menos que se restaure el estado del generador de números aleatorios,
 la normalización por lotes actualiza sus estadísticas acumuladas por segunda vez y
@@ -652,7 +652,7 @@ cálculo, y el guardado selectivo de activaciones reduce el pico de memoria a
 $2\sqrt T$ a cambio de una pasada hacia adelante adicional. Por último, componer
 el modo directo sobre el modo inverso calcula productos hessiana-vector con un
 pequeño múltiplo constante de una evaluación del gradiente, y el teorema de la
-función implícita deriva la salida de un solucionador resolviendo un único
+función implícita diferencia la salida de un solucionador mediante un único
 sistema lineal en la solución convergida.
 
 <!--en:2294243a-->
@@ -717,8 +717,8 @@ sistema lineal en la solución convergida.
 
 <!--en:00f5d7af-->
 1. [code] **Producto hessiana-vector.** ● La función
-   $f(\mathbf x)=\bigl(\sum_j x_j^2\bigr)^2$ de la
-   :numref:`subsec_mdl-cost-asymmetry`, evaluada en las entradas `xs0` con
+   $f(\mathbf x)=\bigl(\sum_j x_j^2\bigr)^2$
+   de la :numref:`subsec_mdl-cost-asymmetry`, evaluada en las entradas `xs0` con
    $n=200$, se construye únicamente con sumas y multiplicaciones, de modo que
    tanto `Dual` como `Var` pueden evaluarla.
     1. Deduzca $\nabla f$ y la hessiana $\mathbf H$ de $f$, y escriba
@@ -742,7 +742,7 @@ sistema lineal en la solución convergida.
    :exlabel:`ex_mdl-matrix-calculus-autodiff-hessian-vector-product`
 
 <!--en:f3e2a5f3-->
-1. [code] **Guardado de checkpoints en la cinta.** ● Sea
+1. [code] **Puntos de control en la cinta.** ● Sea
    $x_k=x_{k-1}-0.01\,x_{k-1}^2$ para $k=1,\ldots,T$ con $T=400$ y $x_0=1$, y
    derive $x_T$ respecto a $x_0$. Como `Var` no tiene resta, registre cada paso
    como `x + (-0.01) * x * x`.
@@ -760,11 +760,11 @@ sistema lineal en la solución convergida.
        pasada hacia atrás que vuelva a registrar un segmento cada vez, del
        último al primero, y aplique (b). Compruebe que el resultado coincide con
        el gradiente de (a).
-    1. Para $s\in\{1,5,10,20,100,400\}$, indique el número de checkpoints
+    1. Para $s\in\{1,5,10,20,100,400\}$, indique el número de puntos de control
        almacenados, el tamaño máximo de la cinta en pasos y el número de
        evaluaciones del paso $x\mapsto x-0.01x^2$, incluida la primera pasada
-       hacia adelante. Confirme la memoria $T/s+s$ de la
-       :eqref:`eq_mdl-ad-checkpoint-memory`, es decir, $401,85,50,40,104,401$, y
+       hacia adelante. Confirme la memoria $T/s+s$
+       de la :eqref:`eq_mdl-ad-checkpoint-memory`, es decir, $401,85,50,40,104,401$, y
        su minimizador $s=\sqrt T=20$. Repita el barrido de valores para $T=100$
        y $T=1600$ sobre los divisores $s\le800$ de $T$ (un único segmento de
        $1600$ pasos supera el límite de recursión predeterminado de Python en
@@ -846,7 +846,7 @@ sistema lineal en la solución convergida.
 [Discusiones](https://d2l.discourse.group/t/36827)
 
 <!--en:7cb316d6-->
-Diferenciación automática<br>**números duales y modo directo · modo inverso y la cinta · gradientes de parámetros · guardado de checkpoints · HVP · diferenciación implícita**
+Diferenciación automática<br>**números duales y modo directo · modo inverso y la cinta · gradientes de parámetros · guardado selectivo de activaciones · HVP · diferenciación implícita**
 
 <!--en:bbc05a5a-->
 ::: {.slide title="12 días frente a 30 milisegundos: la brecha de 10⁸ parámetros"}
@@ -1027,7 +1027,7 @@ Tanto la cinta `Var` de 40 líneas como la diferenciación automática de un fra
 - **Por qué el modo inverso está limitado por memoria:** Un cálculo de $T$ pasos almacena las $T$ activaciones intermedias en la cinta hasta que el barrido hacia atrás las consume.
 
 <!--en:dd199fef-->
-- **Guardado selectivo cada $s$ pasos (Chen et al., 2016):** Guardar solo $T/s$ checkpoints durante la pasada hacia adelante; durante el barrido hacia atrás, recalcular cada segmento de longitud $s$ a partir de su checkpoint sobre una cinta local de tamaño $s$.
+- **Guardado selectivo cada $s$ pasos (Chen et al., 2016):** Guardar solo $T/s$ puntos de control durante la pasada hacia adelante; durante el barrido hacia atrás, recalcular cada segmento de longitud $s$ a partir de su punto de control sobre una cinta local de tamaño $s$.
 
 <!--en:ce0e78af-->
 - **Longitud óptima de segmento $s^\star = \sqrt{T}$:** El pico de memoria es
@@ -1173,7 +1173,7 @@ Comprobar el dominio del modo directo frente al inverso, el guardado selectivo d
 1. Aquí $n = 3 \ll m = 1000$: **el modo directo solo necesita $3$ barridos de JVP** (uno por columna de entrada $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$, sin memoria de cinta), mientras que el modo inverso requeriría $1000$ barridos de VJP.
 
 <!--en:25ded5b3-->
-2. El modo inverso estándar almacena los $10{,}000$ estados; guardar un checkpoint cada $s^\star = \sqrt{10{,}000} = 100$ pasos mantiene como máximo $T/s + s = 100 + 100 = 200$ estados en memoria (una **reducción de memoria de $50\times$** a cambio de una pasada hacia adelante adicional).
+2. El modo inverso estándar almacena los $10{,}000$ estados; guardar un punto de control cada $s^\star = \sqrt{10{,}000} = 100$ pasos mantiene como máximo $T/s + s = 100 + 100 = 200$ estados en memoria (una **reducción de memoria de $50\times$** a cambio de una pasada hacia adelante adicional).
 
 <!--en:0bf63e8e-->
 3. **Solo $1$ sistema lineal:** Resolver $(\partial\mathbf{g}/\partial\mathbf{w})^\top \mathbf{a} = \nabla_{\mathbf{w}} V$ una sola vez para el vector adjunto $\mathbf{a} \in \mathbb{R}^{5000}$ proporciona las $5000$ derivadas respecto a los hiperparámetros mediante $-\mathbf{a}^\top(\partial\mathbf{g}/\partial\boldsymbol{\lambda})$.

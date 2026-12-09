@@ -14,7 +14,7 @@ Dos estrategias principales de diseño reducen el costo computacional de la aten
 2. La **atención lineal** :cite:`Katharopoulos.Vyas.Pappas.ea.2020` sustituye la función núcleo (kernel) de la atención softmax $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ por una función núcleo factorizada $\phi(\mathbf{q})^\top \phi(\mathbf{k})$. Así se pueden acumular las claves y los valores en una matriz de estado recurrente de dimensiones fijas $d_h \times d_v$.
 
 <!--en:535cd64b-->
-Ambos métodos calculan una función distinta de la atención softmax densa. En esta sección analizamos cómo las ventanas deslizantes limitan el alcance en un solo salto y permiten omitir bloques enteros gracias a la dispersidad por bloques (tile sparsity). Deducimos las formas paralela, recurrente y por bloques de la atención lineal. También mostramos por qué, con los mapas de características de la factorización, el cambio de temperatura no permite concentrar los pesos como en la función softmax.
+Ambos métodos calculan una función distinta de la atención softmax densa. En esta sección analizamos cómo las ventanas deslizantes limitan el alcance en un solo salto y permiten omitir bloques enteros gracias a la dispersidad por bloques (tile sparsity). Deducimos las formas paralela, recurrente y por segmentos de la atención lineal. También mostramos por qué, con los mapas de características de la factorización, el cambio de temperatura no permite concentrar los pesos como en la función softmax.
 
 <!--en:bb9568e1-->
 ## Atención con ventana deslizante
@@ -50,7 +50,7 @@ del tamaño que tendría con una pila de capas exclusivamente globales ($\approx
 ### Bloques de cálculo en un kernel fusionado
 
 <!--en:6f238f9d-->
-Aunque apliquemos `window_mask` en una multiplicación densa de matrices de $n \times n$, seguimos calculando las $n^2$ puntuaciones. Para que tanto el tiempo como la memoria sean $O(nw)$, la implementación debe evaluar solo la banda activa. Por ejemplo, podemos agrupar las consultas en bloques de tamaño $w$ y hacer que cada bloque atienda solo al bloque de claves correspondiente y al inmediatamente anterior ($2nw$ puntuaciones en total):
+Aunque apliquemos `window_mask` en una multiplicación de matrices densa de $n \times n$, seguimos calculando las $n^2$ puntuaciones. Para que tanto el tiempo como la memoria sean $O(nw)$, la implementación debe evaluar solo la banda activa. Por ejemplo, podemos agrupar las consultas en bloques de tamaño $w$ y hacer que cada bloque atienda solo al bloque de claves correspondiente y al inmediatamente anterior ($2nw$ puntuaciones en total):
 
 <!--en:5d535bd9-->
 En un kernel de GPU que trabaja por bloques, como FlashAttention o FlexAttention :cite:`Dong.Feng.Guessous.ea.2025`, el cálculo se organiza en bloques de $b \times b$ ($b = 128$ de forma predeterminada en FlexAttention). El kernel omite un bloque solo si la máscara excluye *todos* sus $b^2$ elementos. Con $n = 2{,}048$ y $b = w = 128$, el kernel con máscara causal visita $T(T+1)/2$ de los $T^2$ bloques (el $53.1\%$ para $T = n/b = 16$). Con la ventana deslizante, solo visita el bloque diagonal y, cuando existe, su vecino inmediato a la izquierda ($2T - 1 = 31$ bloques, el $12.1\%$), como muestra la :numref:`fig_window-tiles`:
@@ -106,14 +106,14 @@ Como en el trabajo de :citet:`Katharopoulos.Vyas.Pappas.ea.2020`, elegimos $\phi
 que convierte la atención causal en una red neuronal recurrente (recurrent neural network, RNN). Su estado oculto incluye una matriz de memoria asociativa de $d_h \times d_v$ que se actualiza mediante productos exteriores (outer products). Se trata de un *programador de pesos rápidos* (fast weight programmer) :cite:`Schlag.Irie.Schmidhuber.2021`. Podemos evaluar la :eqref:`eq_linear-attn` en paralelo mediante sumas acumuladas (`cumsum`) o de forma recurrente, paso a paso, en cuyo caso se usa $O(d_h d_v)$ de memoria:
 
 <!--en:5dbd7fcc-->
-### Cálculo por bloques
+### Cálculo por segmentos
 
 <!--en:077f177e-->
 Durante el entrenamiento en GPU, materializar las $n$ matrices intermedias $\mathbf{S}_t \in \mathbb{R}^{d_h \times d_v}$ en `linear_attention_parallel` requiere $O(n d_h d_v)$ de memoria (256 MiB por cabeza para $n = 16{,}384, d_h = d_v
-= 64$). Por su parte, `linear_attention_recurrent` ejecuta $n$ pasos vectoriales secuenciales que aprovechan poco los núcleos matriciales de la GPU. Combinamos ambos métodos al dividir la secuencia en bloques de longitud $c$ :cite:`Yang.Wang.Shen.ea.2024`. Para un bloque que comienza en $t_0$ con el estado previo $(\mathbf{S}, \mathbf{z})$, obtenemos
+= 64$). Por su parte, `linear_attention_recurrent` ejecuta $n$ pasos vectoriales secuenciales que aprovechan poco los núcleos matriciales de la GPU. Combinamos ambos métodos al dividir la secuencia en segmentos de longitud $c$ :cite:`Yang.Wang.Shen.ea.2024`. Para un segmento que comienza en $t_0$ con el estado previo $(\mathbf{S}, \mathbf{z})$, obtenemos
 
 <!--en:1ffb2719-->
-de modo que tanto la atención dentro de cada bloque ($c \times c$) como la propagación del estado entre bloques se calculan mediante multiplicaciones de matrices densas. En total se necesitan $O(nc(d_h + d_v) + n d_h d_v)$ operaciones de punto flotante y solo se almacenan $n/c$ estados, uno por bloque:
+de modo que tanto la atención dentro de cada segmento ($c \times c$) como la propagación del estado entre segmentos se calculan mediante multiplicaciones de matrices densas. En total se necesitan $O(nc(d_h + d_v) + n d_h d_v)$ operaciones de punto flotante y solo se almacenan $n/c$ estados, uno por segmento:
 
 <!--en:b56ce3a6-->
 Las tres formas producen exactamente las mismas salidas, salvo por los errores de redondeo en float32. El estado recurrente ocupa unos 16 KiB por cabeza ($64 \times 64 + 64$ números de punto flotante), sea cual sea la longitud de la secuencia:
@@ -161,7 +161,7 @@ El estado de productos exteriores da resultados mucho mejores y muestra con clar
 ## Resumen
 
 <!--en:1bd57f3e-->
-La atención con ventana deslizante limita cada consulta a las $w$ claves más recientes. Así reduce el número de operaciones aritméticas a $O(nw)$ y la memoria de la caché a $O(w)$. El campo receptivo teórico alcanza $1 + L(w - 1)$ tokens al apilar $L$ capas. Los modelos modernos de contexto largo intercalan capas de atención global a intervalos regulares entre estas capas locales para conservar la recuperación en un solo salto. En las GPU, los kernels que procesan la matriz de puntuaciones por bloques logran esta aceleración al omitir los bloques de $b \times b$ que la máscara excluye por completo. El enmascaramiento parcial en los límites de la banda supone un costo adicional. La atención lineal sigue un enfoque algebraico. Sustituye la puntuación exponencial por una función núcleo de similitud factorizada $\phi(\mathbf{q})^\top \phi(\mathbf{k})$. Así expresa la atención causal como una recurrencia de costo $O(n)$ con una matriz de estado de tamaño fijo $d_h \times d_v$. Esta forma permite entrenar la atención lineal por bloques en paralelo. Con un estado de tamaño fijo y características no negativas, cambiar la escala de las consultas no permite concentrar los pesos. Tampoco se pueden almacenar más de $O(d_h)$ claves ortogonales sin interferencia. Por eso, las arquitecturas de atención lineal que se usan en la práctica incorporan puertas de decaimiento dependientes de los datos e intercalan capas con la función softmax.
+La atención con ventana deslizante limita cada consulta a las $w$ claves más recientes. Así reduce el número de operaciones aritméticas a $O(nw)$ y la memoria de la caché a $O(w)$. El campo receptivo teórico alcanza $1 + L(w - 1)$ tokens al apilar $L$ capas. Los modelos modernos de contexto largo intercalan capas de atención global a intervalos regulares entre estas capas locales para conservar la recuperación en un solo salto. En las GPU, los kernels que procesan la matriz de puntuaciones por bloques logran esta aceleración al omitir los bloques de $b \times b$ que la máscara excluye por completo. El enmascaramiento parcial en los límites de la banda supone un costo adicional. La atención lineal sigue un enfoque algebraico. Sustituye la puntuación exponencial por una función núcleo de similitud factorizada $\phi(\mathbf{q})^\top \phi(\mathbf{k})$. Así expresa la atención causal como una recurrencia de costo $O(n)$ con una matriz de estado de tamaño fijo $d_h \times d_v$. Esta forma permite entrenar la atención lineal por segmentos en paralelo. Con un estado de tamaño fijo y características no negativas, cambiar la escala de las consultas no permite concentrar los pesos. Tampoco se pueden almacenar más de $O(d_h)$ claves ortogonales sin interferencia. Por eso, las arquitecturas de atención lineal que se usan en la práctica incorporan puertas de decaimiento dependientes de los datos e intercalan capas con la función softmax.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -195,7 +195,7 @@ La atención con ventana deslizante limita cada consulta a las $w$ claves más r
     1. Demuestre que la forma paralela pondera ahora la contribución de la posición $s$ a la salida en $t$ con el factor $\gamma^{t-s}$. Implemente esta forma mediante un cambio de escala de las sumas acumuladas de `linear_attention_parallel` con potencias de $\gamma$.
     1. Añada el decaimiento a `linear_attention_recurrent` y compruebe que las dos formas dan el mismo resultado para $n = 512$ y $\gamma = 0.99$.
     1. El cambio de escala multiplica el término de la posición $s$ por $\gamma^{-s}$ antes de calcular la suma acumulada. ¿A partir de qué longitud $n$ se produce un desbordamiento en precisión simple para $\gamma = 0.9$ y para $\gamma = 0.5$?
-    1. Añada el decaimiento a `linear_attention_chunked`. Cambie la escala del término de cada posición respecto al inicio de su bloque. Propague el estado de un bloque al siguiente con la recurrencia que incorpora el decaimiento. Demuestre que no aparece ningún factor mayor que $\gamma^{-c}$. Ejecute la implementación con $\gamma = 0.5$, $n = 512$ y $c = 64$, y compare el resultado con el de la forma recurrente.
+    1. Añada el decaimiento a `linear_attention_chunked`. Cambie la escala del término de cada posición respecto al inicio de su segmento. Propague el estado de un segmento al siguiente con la recurrencia que incorpora el decaimiento. Demuestre que no aparece ningún factor mayor que $\gamma^{-c}$. Ejecute la implementación con $\gamma = 0.5$, $n = 512$ y $c = 64$, y compare el resultado con el de la forma recurrente.
     1. Calcule a partir de qué distancia entre posiciones el peso $\gamma^{t-s}$ cae por debajo de $0.01$ para $\gamma = 0.99$. Una tarea exige recuperar un token situado $2000$ posiciones atrás. Los tokens intermedios son irrelevantes para la tarea. Explique por qué ningún valor fijo de $\gamma$ permite conservar ese token y descartar a la vez los tokens intermedios. ¿Qué se podría lograr si el factor de decaimiento se calculara a partir de la entrada de cada token?
    :exlabel:`ex_attention-at-scale-decaying-state`
 
@@ -203,7 +203,7 @@ La atención con ventana deslizante limita cada consulta a las $w$ claves más r
 [Discusiones](https://d2l.discourse.group/t/36882)
 
 <!--en:5c10d5ce-->
-Atención con ventana, dispersa y lineal<br>**máscaras de ventana deslizante · campos receptivos de varios saltos · dispersidad por bloques · atención lineal con funciones núcleo · formas recurrente y por bloques**
+Atención con ventana, dispersa y lineal<br>**máscaras de ventana deslizante · campos receptivos de varios saltos · dispersidad por bloques · atención lineal con funciones núcleo · formas recurrente y por segmentos**
 
 <!--en:d039d0df-->
 ::: {.slide title="Por qué la atención exacta con un kernel fusionado sigue requiriendo tiempo O(n²)"}
@@ -268,7 +268,7 @@ Una ventana deslizante causal de anchura $w$ permite que la consulta $i$ atienda
   $$\frac{\textrm{Hybrid Cache}}{\textrm{All-Global Cache}} = \frac{r \min(n, w) + n}{(r + 1)\,n} \;\xrightarrow{\;n \gg w\;}\; \frac{1}{r + 1}$$
 
 <!--en:5f253d61-->
-- **Gemma 3 ($r = 5, w = 1{,}024$):** Reduce la caché KV al **$17.3\%$** de la que usarían solo capas globales para $n = 128\text{K}$ y garantiza un camino de atención global de un solo salto cada seis capas.
+- **Gemma 3 ($r = 5, w = 1{,}024$):** Reduce la caché KV al **$17.3\%$** de la que usarían solo capas globales para $n = 128\text{K}$ y garantiza un camino de atención global en 1 salto cada seis capas.
 
 <!--en:8bb505fb-->
 ::: {.slide title="Evaluación de la banda por bloques con costo O(nw)"}
@@ -353,23 +353,23 @@ Como el estado recurrente $\mathbf{S}_t = \sum_{s \le t} \phi(\mathbf{k}_s)\math
 La forma recurrente para la generación mantiene un estado de forma $(d_h, d_v)$ y lo actualiza token a token:
 
 <!--en:47f458fd-->
-::: {.slide title="Atención lineal por bloques: entrenamiento que aprovecha el hardware"}
+::: {.slide title="Atención lineal por segmentos: entrenamiento eficiente en hardware"}
 
 <!--en:2be2e366-->
-[Forma paralela por bloques]{.kicker}
+[Forma paralela por segmentos]{.kicker}
 
 <!--en:dc37a9db-->
-- **Descomposición por bloques (Yang et al., 2024):** Dividir la secuencia en $n/c$ bloques de longitud $c$ ($c = 64$). Para un bloque que empieza en $t_0$ con estado previo $(\mathbf{S}, \mathbf{z})$, la salida es
+- **Descomposición por segmentos (Yang et al., 2024):** Dividir la secuencia en $n/c$ segmentos de longitud $c$ ($c = 64$). Para un segmento que empieza en $t_0$ con estado previo $(\mathbf{S}, \mathbf{z})$, la salida es
   $$\mathbf{o}_t^\top = \frac{\phi(\mathbf{q}_t)^\top \mathbf{S} + \sum_{t_0 \le s \le t} \big(\phi(\mathbf{q}_t)^\top\phi(\mathbf{k}_s)\big)\,\mathbf{v}_s^\top}{\phi(\mathbf{q}_t)^\top \mathbf{z} + \sum_{t_0 \le s \le t} \phi(\mathbf{q}_t)^\top\phi(\mathbf{k}_s) + \epsilon}$$
 
 <!--en:11ae8593-->
-- Los términos entre bloques ($\mathbf{Q}_p \mathbf{S}$) y dentro de cada bloque ($\mathrm{tril}(\mathbf{Q}_p \mathbf{K}_p^\top)\mathbf{V}_c$) se calculan mediante multiplicaciones de matrices densas (GEMM) en los Tensor Core. Solo se almacenan $n/c$ estados, uno por bloque.
+- Los términos entre segmentos ($\mathbf{Q}_p \mathbf{S}$) y dentro de cada segmento ($\mathrm{tril}(\mathbf{Q}_p \mathbf{K}_p^\top)\mathbf{V}_c$) se calculan mediante multiplicaciones de matrices densas (GEMM) en los Tensor Core. Solo se almacenan $n/c$ estados, uno por segmento.
 
 <!--en:78c1bba5-->
-::: {.slide title="Implementación y verificación de la atención lineal por bloques"}
+::: {.slide title="Implementación y verificación de la atención lineal por segmentos"}
 
 <!--en:7c74fdb6-->
-[Código por bloques y equivalencia]{.kicker}
+[Código por segmentos y equivalencia]{.kicker}
 
 <!--en:0cab97ec-->
 `linear_attention_chunked` da los mismos resultados que las otras dos formas, salvo por el redondeo en `float32` ($\sim 10^{-7}$):
@@ -387,7 +387,7 @@ La forma recurrente para la generación mantiene un estado de forma $(d_h, d_v)$
 - **Bucle recurrente:** El estado ocupa unos $16\text{ KiB}$ independientemente de la longitud de la secuencia ($O(1)$ por paso). Es ideal para generar token por token.
 
 <!--en:ad504271-->
-- **Forma por bloques ($c = 64$):** Usa operaciones GEMM en los Tensor Core y reduce la memoria para los estados en un factor de $64\times$. Así acelera el entrenamiento paralelo y el prefill.
+- **Forma por segmentos ($c = 64$):** Usa operaciones GEMM en los Tensor Core y reduce la memoria para los estados en un factor de $64\times$. Así acelera el entrenamiento paralelo y el prefill.
 
 <!--en:c822fc80-->
 ::: {.slide title="Límites de la atención lineal: capacidad y concentración de los pesos"}
@@ -411,13 +411,13 @@ Comprimir un historial ilimitado de pares clave-valor en una matriz de dimension
 [Guía para elegir la arquitectura]{.kicker}
 
 <!--en:611485e1-->
-- **Contextos cortos o medianos ($n \le 32\text{K}$):** FlashAttention calcula la atención exacta con un kernel fusionado (tiempo $\Theta(n^2 d)$, recuperación completa en un solo salto).
+- **Contextos cortos o medianos ($n \le 32\text{K}$):** FlashAttention calcula la atención exacta con un kernel fusionado (tiempo $\Theta(n^2 d)$, recuperación completa en 1 salto).
 
 <!--en:9aa817bd-->
 - **Contextos largos ($n = 128\text{K}\text{--}1\text{M}$):** Se intercala una capa global cada cierto número de capas de ventana deslizante (p. ej., la proporción $5{:}1$ de Gemma 3 reduce la caché KV al $17\%$ de la que requieren las capas exclusivamente globales).
 
 <!--en:10dee32b-->
-- **Procesamiento en flujo con estado de tamaño constante:** Atención lineal con puertas o RNN modernas, con puertas de decaimiento $\gamma_t$ dependientes de la entrada, combinadas con capas de atención softmax en una arquitectura híbrida.
+- **Procesamiento en flujo con estado de tamaño constante:** Atención lineal con compuertas o RNN modernas, con puertas de decaimiento $\gamma_t$ dependientes de la entrada, combinadas con capas de atención softmax en una arquitectura híbrida.
 
 <!--en:0ace03ab-->
 ::: {.slide title="Repaso de conceptos: bloques, cachés y funciones núcleo lineales"}
@@ -465,7 +465,7 @@ Comprimir un historial ilimitado de pares clave-valor en una matriz de dimension
 | **Ventana deslizante causal** | $j \le i$ e $i - j < w$ | $\Theta(nwd)$ operaciones de punto flotante y $O(wd)$ de memoria caché | Con $L$ capas se alcanzan $1 + L(w-1)$ tokens mediante saltos sucesivos entre capas |
 
 <!--en:bd018e26-->
-| **Atención híbrida con ventanas y capas globales** | $r$ capas con ventana por cada $1$ capa global | Fracción de la caché $\to \dfrac{1}{r+1}$ para $n \gg w$ | Conserva la recuperación a larga distancia en un solo salto con una fracción de la caché KV |
+| **Atención híbrida con ventanas y capas globales** | $r$ capas con ventana por cada $1$ capa global | Fracción de la caché $\to \dfrac{1}{r+1}$ para $n \gg w$ | Conserva la recuperación a larga distancia en 1 salto con una fracción de la caché KV |
 
 <!--en:2a9e9fbf-->
 | **Dispersidad por bloques** | Se omite un bloque de $b \times b$ si y solo si sus $b^2$ elementos valen `False` | La ventana de anchura $w=b$ visita $2T-1$ bloques frente a $T(T+1)/2$ con la máscara causal densa | Aceleración de $> 30\times$ para $n=32\text{K}$. Elegir $w$ como múltiplo del tamaño de bloque y alinear los límites de los documentos empaquetados con los de los bloques de lado $b$ |
@@ -474,7 +474,7 @@ Comprimir un historial ilimitado de pares clave-valor en una matriz de dimension
 | **Atención lineal** | $\mathbf{o}_t^\top = \dfrac{\phi(\mathbf{q}_t)^\top \mathbf{S}_t}{\phi(\mathbf{q}_t)^\top \mathbf{z}_t + \epsilon}$ | $\Theta(n d_h d_v)$ operaciones de punto flotante y **estado de tamaño $O(d_h d_v)$** | La asociatividad $(\phi(\mathbf{Q})\phi(\mathbf{K})^\top)\mathbf{V} = \phi(\mathbf{Q})(\phi(\mathbf{K})^\top\mathbf{V})$ elimina el factor $n^2$ |
 
 <!--en:1ed986e8-->
-| **Forma lineal por bloques** | Atención de $c \times c$ dentro de cada bloque y producto $\mathbf{Q}_p\mathbf{S}$ entre bloques | $\Theta(nc d_h + n d_h d_v)$ operaciones de punto flotante | Se ejecuta en los Tensor Core de la GPU sin almacenar las $n$ matrices de estado completas |
+| **Forma lineal por segmentos** | Atención de $c \times c$ dentro de cada segmento y producto $\mathbf{Q}_p\mathbf{S}$ entre segmentos | $\Theta(nc d_h + n d_h d_v)$ operaciones de punto flotante | Se ejecuta en los Tensor Core de la GPU sin almacenar las $n$ matrices de estado completas |
 
 <!--en:42af3a35-->
 | **Capacidad y concentración de los pesos** | $\operatorname{rank}(\mathbf{S}_t) \le d_h$. El factor $\beta$ se cancela con $\mathrm{elu}+1$ | Almacena como máximo $d_h$ claves ortogonales | Requiere puertas de decaimiento $\gamma_t$ dependientes de los datos y capas de atención softmax en la arquitectura híbrida |

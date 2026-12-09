@@ -5,7 +5,7 @@
 En las redes que hemos entrenado hasta ahora, los productos de matrices concentran la mayor parte de las operaciones aritméticas. Hasta aquí dimos por supuesto que una GPU calcula esos productos casi al ritmo máximo del hardware. Ese supuesto falla a menudo. En la RTX 4090 que usamos para ejecutar los cuadernos de Jupyter de este libro, el producto de dos matrices de $8192 \times 8192$ en bf16 queda a pocos puntos porcentuales del máximo de 165 TFLOP/s. En cambio, un producto de matrices de $256 \times 256$ alcanza menos del dos por ciento de ese máximo. En ambos casos medimos correctamente el tiempo de la misma operación en el mismo chip. Un paso de entrenamiento consta de muchas operaciones, algunas pequeñas. Si la mayoría se ejecuta a una fracción del rendimiento máximo, una GPU más rápida o una segunda tarjeta apenas ayudan porque la espera ocupa la mayor parte del tiempo.
 
 <!--en:9e3c7216-->
-En una GPU, cada operación queda limitada por uno de tres factores. Puede limitarla la capacidad de las unidades aritméticas, el ancho de banda de memoria que las abastece o el costo fijo de enviar la operación desde Python en el sistema anfitrión (host). Para distinguir entre los dos primeros basta con contar cuántas operaciones de punto flotante (floating-point operations, FLOP) se ejecutan y cuántos bytes se transfieren. Si añadimos una constante medida, el tiempo $h$ que tarda el anfitrión en enviar una operación, también podemos predecir cuándo predomina el tercer factor. A lo largo del capítulo contaremos FLOP y bytes, predeciremos el tiempo, lo mediremos y explicaremos la diferencia.
+En una GPU, cada operación queda limitada por uno de tres factores. Puede limitarla la capacidad de las unidades aritméticas, el ancho de banda de memoria que las abastece o el costo fijo de enviar la operación desde Python en el *sistema anfitrión* (host). Para distinguir entre los dos primeros basta con contar cuántas *operaciones de punto flotante* (floating-point operations, FLOP) se ejecutan y cuántos bytes se transfieren. Si añadimos una constante medida, el tiempo $h$ que tarda el anfitrión en enviar una operación, también podemos predecir cuándo predomina el tercer factor. A lo largo del capítulo contaremos FLOP y bytes, predeciremos el tiempo, lo mediremos y explicaremos la diferencia.
 
 <!--en:cf8ca2bf-->
 En PyTorch también fijamos en `'high'` la precisión de la multiplicación de matrices en float32 para que los productos de matrices en fp32 usen los Tensor Core en modo tf32:
@@ -32,7 +32,7 @@ La GPU tiene un límite para el cálculo y otro para la transferencia de datos. 
 Para saber qué límite se alcanza primero, tomamos el cociente entre el número de operaciones de punto flotante y el de bytes transferidos. Este cociente es la *intensidad aritmética*
 
 <!--en:538f18c6-->
-Consideremos el producto de matrices $\mathbf{X}\mathbf{W}$, con $\mathbf{X} \in \mathbb{R}^{B \times D}$ y $\mathbf{W} \in \mathbb{R}^{D \times F}$. Corresponde a aplicar una capa lineal a un lote (batch) de $B$ filas. El producto requiere $2BDF$ FLOP (una multiplicación y una suma por cada término del producto interno). En el mejor de los casos, se leen $\mathbf{X}$ y $\mathbf{W}$ una sola vez y se escribe la salida una sola vez ($BD + DF + BF$ números en total). Con $b$ bytes por número, la intensidad es
+Consideremos el producto de matrices $\mathbf{X}\mathbf{W}$, con $\mathbf{X} \in \mathbb{R}^{B \times D}$ y $\mathbf{W} \in \mathbb{R}^{D \times F}$. Corresponde a aplicar una capa lineal a un lote de $B$ filas. El producto requiere $2BDF$ FLOP (una multiplicación y una suma por cada término del producto interno). En el mejor de los casos, se leen $\mathbf{X}$ y $\mathbf{W}$ una sola vez y se escribe la salida una sola vez ($BD + DF + BF$ números en total). Con $b$ bytes por número, la intensidad es
 
 <!--en:cd9c9bfe-->
 La expresión intermedia muestra que la menor de las tres dimensiones $(B, D, F)$ determina la intensidad. Cuando el tamaño del lote $B$ es mucho menor que las dimensiones de la capa, la intensidad crece linealmente con $B$ porque cada peso que se lee de la memoria se reutiliza en las $B$ filas.
@@ -95,7 +95,7 @@ Por tanto, conviene acumular las métricas en el dispositivo durante el bucle de
 A partir de aquí medimos el tiempo de las operaciones con `d2l.Benchmark`. Esta herramienta ejecuta llamadas de calentamiento para que el costo adicional de compilar y cargar los kernels quede fuera de la medición. Luego cronometra `repeats` llamadas entre dos barreras de dispositivo. Como primera comprobación, consideremos un producto de matrices de $4096 \times 4096$ en bf16. Su intensidad es $I \approx 1365$ FLOP/byte, muy por encima del punto de transición, por lo que el modelo roofline predice un tiempo de $2 \cdot 4096^3 / P \approx 0.83$ ms.
 
 <!--en:2ac18b01-->
-El tiempo medido queda dentro de un margen de aproximadamente el 10 % respecto de los 0.83 ms previstos.
+El tiempo medido queda dentro de un margen de aproximadamente el 10 % respecto a la predicción de 0.83 ms.
 
 <!--en:6423eb8e-->
 ## Tres regímenes
@@ -122,7 +122,7 @@ A continuación, nos mantenemos muy por debajo del punto de transición y variam
 Las cuatro operaciones tardan unos 0.6 ms y alcanzan un ancho de banda de memoria efectivo de unos 0.9 TB/s. Como el tráfico de memoria determina el tiempo de ejecución, las operaciones trascendentes (`sin`, `sigmoid`) no tardan más que `x + 1`.
 
 <!--en:50f8c537-->
-En la ejecución inmediata (eager execution), el tráfico de memoria de las operaciones elemento a elemento se acumula al encadenarlas. La siguiente aproximación de GELU mediante la tangente hiperbólica (`gelu_ish`) encadena 8 operaciones elemento a elemento. Cada una de las seis operaciones unarias lee un tensor y escribe otro (12 transferencias de tensores). Cada una de las dos operaciones binarias (`x + 0.04 * x**3` y la multiplicación final por `0.5 * x`) lee dos tensores y escribe uno (6 transferencias). En total se transfieren 18 tensores de 256 MiB, lo que equivale a $9\times$ la cantidad de bytes que se transfieren en una sola suma.
+En la *ejecución inmediata* (eager execution), el tráfico de memoria de las operaciones elemento a elemento se acumula al encadenarlas. La siguiente aproximación de GELU mediante la tangente hiperbólica (`gelu_ish`) encadena 8 operaciones elemento a elemento. Cada una de las seis operaciones unarias lee un tensor y escribe otro (12 transferencias de tensores). Cada una de las dos operaciones binarias (`x + 0.04 * x**3` y la multiplicación final por `0.5 * x`) lee dos tensores y escribe uno (6 transferencias). En total se transfieren 18 tensores de 256 MiB, lo que equivale a $9\times$ la cantidad de bytes que se transfieren en una sola suma.
 
 <!--en:a6250733-->
 Como preveíamos, la cadena sin fusionar tarda entre $8\times$ y $9\times$ lo que tarda `x + 1`. La *fusión de kernels* (véase la :numref:`sec_compilation`) combina las operaciones de la cadena en un solo kernel que lee `x` una vez y escribe la salida una vez.
@@ -188,7 +188,7 @@ En un paso de entrenamiento completo se combinan los tres regímenes. El que ocu
 ## Análisis del rendimiento de un paso de entrenamiento
 
 <!--en:f0375286-->
-Un *perfilador* (profiler) registra la duración de cada kernel de la GPU. Así podemos comparar el tiempo de actividad del dispositivo con el tiempo transcurrido y desglosar el tiempo de actividad por tipo de kernel. Antes de medirlo, predigamos cuánto tarda un paso de SGD en un MLP ($4096 \to 4096 \to 4096 \to 10$) con un minilote de 1024 ejemplos en fp32 y productos de matrices en tf32 ($P = 82.6$ TFLOP/s).
+Un *perfilador* registra la duración de cada kernel de la GPU. Así podemos comparar el tiempo de actividad del dispositivo con el tiempo transcurrido y desglosar el tiempo de actividad por tipo de kernel. Antes de medirlo, predigamos cuánto tarda un paso de SGD en un MLP ($4096 \to 4096 \to 4096 \to 10$) con un minilote de 1024 ejemplos en fp32 y productos de matrices en tf32 ($P = 82.6$ TFLOP/s).
 
 <!--en:c6a296af-->
 ### Predicción del tiempo por paso
@@ -286,7 +286,7 @@ La cota inferior del tiempo de ejecución de una operación en la GPU se expresa
 El modelo roofline y los regímenes limitados por cómputo, por ancho de banda o por el costo adicional de envío<br>**intensidad aritmética · cota del modelo roofline · punto de transición · medición del tiempo en ejecución asíncrona · análisis del rendimiento de los kernels**
 
 <!--en:a0f57dd4-->
-::: {.slide title="¿Por qué los productos de matrices alcanzan el 2 % o el 100 % del rendimiento máximo?"}
+::: {.slide title="¿Por qué los productos matriciales rinden al 2 % o al 100 % del máximo?"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -313,7 +313,7 @@ El modelo roofline y los regímenes limitados por cómputo, por ancho de banda o
 - **Benchmark elemento a elemento ($y_i = x_i + 1$):** Por cada elemento se ejecuta $1\text{ FLOP}$, se leen $2\text{ B}$ y se escriben $2\text{ B}$ en `bf16`. La intensidad es $I = 0.25\text{ FLOP/B}$ para cualquier tamaño.
 
 <!--en:20fbc4d8-->
-::: {.slide title="Intensidad aritmética de la multiplicación de matrices en una capa lineal"}
+::: {.slide title="Intensidad aritmética del producto matricial en una capa lineal"}
 
 <!--en:d03bbf68-->
 [Multiplicación de matrices]{.kicker}
@@ -386,7 +386,7 @@ El **punto de transición** $I^* = P/\beta$ es la intensidad aritmética mínima
 - **Por qué falla el cronometraje sin sincronización:** Si se usa `time.perf_counter()` antes y después de llamar a un kernel sin sincronizar, solo se mide el tiempo $h$ que tarda la CPU en poner el trabajo en cola ($\sim 10\,\mu\text{s}$). El tiempo de ejecución en la GPU $t_{\textrm{dev}}$ queda sin medir.
 
 <!--en:fd25c35b-->
-::: {.slide title="Las barreras ocultas entre el anfitrión y el dispositivo serializan la ejecución"}
+::: {.slide title="Las barreras ocultas anfitrión-dispositivo serializan la ejecución"}
 
 <!--en:c3c23369-->
 [Riesgos de la sincronización]{.kicker}
@@ -413,7 +413,7 @@ Cuando Python solicita un valor de un tensor que reside en la GPU, el anfitrión
 - **Verificación (multiplicación de matrices de $4096 \times 4096$ en `bf16`):** La intensidad es $I = 4096/3 \approx 1365 \gg 164$, por lo que el modelo roofline predice un tiempo de $2 \cdot 4096^3 / P \approx 0.83\text{ ms}$. El tiempo medido queda dentro de un margen de $\sim 10\%$ respecto de la predicción.
 
 <!--en:a49884c2-->
-::: {.slide title="Punto de transición entre los dos techos al variar el número de filas de activaciones con una misma matriz de pesos"}
+::: {.slide title="Cruce del punto de transición: una matriz alcanza ambos techos"}
 
 <!--en:d1125891-->
 [Techo de ancho de banda frente a techo de cómputo]{.kicker}
@@ -437,7 +437,7 @@ En una matriz de $8192 \times 8192$ en `float32` ($256\text{ MiB}$), cada operac
 - **El cálculo adicional no aumenta el tiempo si se alcanza el techo de ancho de banda:** Como $I \le 1 \ll 82\text{ FLOP/byte}$, las operaciones trascendentes (`sin`, `sigmoid`) tardan lo mismo que una suma simple, $\sim 0.6\text{ ms}$ ($\sim 0.9\text{ TB/s}$).
 
 <!--en:752373a8-->
-::: {.slide title="Las cadenas de operaciones elemento a elemento multiplican el tráfico de memoria en ejecución inmediata"}
+::: {.slide title="Las cadenas sin fusionar multiplican el tráfico de memoria"}
 
 <!--en:fbe7a6e9-->
 [Cadenas sin fusionar]{.kicker}
@@ -449,7 +449,7 @@ En ejecución inmediata, cada una de las 8 operaciones de `gelu_ish`, la aproxim
 Seis operaciones unarias transfieren $6 \times 2 = 12$ tensores y dos binarias transfieren $2 \times 3 = 6$ tensores ($18$ transferencias de arrays frente a $2$ para `x + 1`). Por eso, la cadena en ejecución inmediata **tarda $8\text{--}9\times$ lo que tarda la suma** hasta que un compilador la fusiona en un solo kernel (§{sec_compilation}).
 
 <!--en:e07742ae-->
-::: {.slide title="Los productos de matrices pequeñas quedan muy por debajo de la cota del modelo roofline"}
+::: {.slide title="Los productos de matrices pequeñas quedan muy por debajo del roofline"}
 
 <!--en:a570da7c-->
 [Barrido de tamaños]{.kicker}
@@ -464,7 +464,7 @@ Seis operaciones unarias transfieren $6 \times 2 = 12$ tensores y dos binarias t
 - Sin embargo, para valores pequeños de $n$, el throughput queda muy por debajo de la cota del modelo roofline y crece con una **pendiente de $3$ en una gráfica con ambos ejes logarítmicos**. Esto indica que el tiempo por llamada es constante mientras el número de operaciones de punto flotante crece como $2n^3$.
 
 <!--en:baeee84b-->
-::: {.slide title="La latencia de envío desde el anfitrión domina el tiempo de las operaciones pequeñas"}
+::: {.slide title="La latencia de envío del anfitrión domina las operaciones pequeñas"}
 
 <!--en:64caa0c3-->
 [Régimen limitado por el costo adicional de envío]{.kicker}
@@ -476,7 +476,7 @@ Al comparar el tiempo transcurrido por llamada (`d2l.Benchmark`) con el tiempo d
 La GPU tarda $1\text{--}4\,\mu\text{s}$ en ejecutar cualquiera de las dos operaciones. Los $10\text{--}100\,\mu\text{s}$ restantes corresponden a la **latencia de envío desde el anfitrión $h$** (intérprete de Python, mecanismo de envío del framework y lanzamiento del kernel por el controlador de CUDA). En un producto de matrices de $256 \times 256$, la parte que más tiempo consume es la línea de Python que solicita el producto.
 
 <!--en:bb99d80f-->
-::: {.slide title="Tres cotas inferiores del tiempo de ejecución y tamaño de matriz en el umbral entre envío y cómputo" only="pytorch"}
+::: {.slide title="Tres cotas inferiores del tiempo y umbral entre envío y cómputo" only="pytorch"}
 
 <!--en:2fc8e397-->
 [Modelo unificado del tiempo de ejecución]{.kicker}
@@ -491,7 +491,7 @@ La GPU tarda $1\text{--}4\,\mu\text{s}$ en ejecutar cualquiera de las dos operac
 - **Las GPU más rápidas necesitan matrices cuadradas de mayor tamaño:** Una GPU con $14\times$ la capacidad de cálculo eleva el umbral $n^*$ en un factor de $14^{1/3} \approx 2.4\times$.
 
 <!--en:c08eec94-->
-::: {.slide title="Tres cotas inferiores del tiempo de ejecución y tamaño de matriz en el umbral entre envío y cómputo" only="jax"}
+::: {.slide title="Tres cotas inferiores del tiempo y umbral entre envío y cómputo" only="jax"}
 
 <!--en:2fc8e397-2-->
 [Modelo unificado del tiempo de ejecución]{.kicker}
@@ -524,7 +524,7 @@ La GPU tarda $1\text{--}4\,\mu\text{s}$ en ejecutar cualquiera de las dos operac
 | **Limitado por el costo adicional de envío** | GPU inactiva entre kernels, tiempo por llamada $\approx h$ independiente del tamaño | Compilación del paso completo, reejecución de grafos CUDA, lotes más grandes |
 
 <!--en:62f83cfc-->
-::: {.slide title="Predicción y análisis del tiempo de un paso completo de entrenamiento de un MLP"}
+::: {.slide title="Predicción y perfil de un paso completo de entrenamiento de un MLP"}
 
 <!--en:3f240642-->
 [Desglose del tiempo por paso]{.kicker}
@@ -539,7 +539,7 @@ Se analiza un paso de SGD de un MLP de 3 capas ($4096 \to 4096 \to 4096 \to 10$)
 El tiempo medido difiere de la predicción teórica de $2.5\text{ ms}$ en un $10\%$ como máximo. La GPU está ocupada durante casi el $100\%$ del paso y los kernels `gemm` consumen $> 75\%$ del tiempo de actividad del dispositivo.
 
 <!--en:d40a784f-->
-::: {.slide title="Repaso de conceptos: cotas del modelo roofline y umbrales entre envío y cómputo"}
+::: {.slide title="Repaso de conceptos: cotas roofline y umbrales de costo de envío"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}

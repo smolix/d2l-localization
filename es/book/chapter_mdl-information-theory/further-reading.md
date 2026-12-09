@@ -1,5 +1,5 @@
 <!--en:7902ddfd-->
-# Lecturas recomendadas
+# Lecturas complementarias
 
 <!--en:cb8b64be-->
 Las secciones principales de este capítulo se centran en resultados que podemos demostrar con claridad y comprobar en ejemplos pequeños. Cada una de las notas breves siguientes retoma una sección donde la dejamos y aborda ideas afines que quedaron fuera del recorrido central. Si dispone de poco tiempo, comience por los tres temas que surgen más directamente en la práctica diaria: la calibración de modelos, la constante de pérdida irreducible en las leyes de escalado y el compromiso entre sesgo y varianza de los estimadores de información mutua. También vale mucho la pena leer sobre la codificación bits-back, solo por lo ingenioso del truco. La capacidad del canal y la geometría de la información pueden esperar sin problema, y nada de lo que viene más adelante en el libro depende de esta página.

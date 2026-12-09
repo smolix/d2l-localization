@@ -62,7 +62,7 @@ La :numref:`fig_ndarray_shapes` muestra tensores de órdenes del $0$ al $3$. Un 
 ### Tipos de datos
 
 <!--en:38c45ac0-->
-Cada tensor tiene un *tipo de datos* (`dtype`) que especifica la representación binaria de cada elemento. Los modelos de aprendizaje profundo efectúan la mayoría de sus operaciones aritméticas en punto flotante de 32 bits (`float32`, con $4$ bytes por elemento y $\approx 7$ dígitos decimales de precisión) o en formatos de 16 bits (`float16` / `bfloat16`, con $2$ bytes por elemento, véase la :numref:`sec_numerics`). Los píxeles de una imagen sin procesar suelen almacenarse como enteros sin signo de 8 bits (`uint8`, con $1$ byte por píxel para los valores de $\{0, \ldots, 255\}$). Por tanto, el minilote de $200{,}704$ píxeles ocupa $0.2\textrm{ MB}$ en `uint8` y $0.8\textrm{ MB}$ en `float32`.
+Cada tensor tiene un *tipo de datos* (`dtype`) que especifica la representación binaria de cada elemento. Los modelos de aprendizaje profundo ejecutan la mayoría de sus operaciones aritméticas en punto flotante de 32 bits (`float32`, con $4$ bytes por elemento y $\approx 7$ dígitos decimales de precisión) o en formatos de 16 bits (`float16` / `bfloat16`, con $2$ bytes por elemento, véase la :numref:`sec_numerics`). Los píxeles de una imagen sin procesar suelen almacenarse como enteros sin signo de 8 bits (`uint8`, con $1$ byte por píxel para los valores de $\{0, \ldots, 255\}$). Por tanto, el minilote de $200{,}704$ píxeles ocupa $0.2\textrm{ MB}$ en `uint8` y $0.8\textrm{ MB}$ en `float32`.
 
 <!--en:73e23848-->
 MXNet usa `float32` por defecto. Para convertir el tensor a otro tipo, usamos `x.astype('int32')`.
@@ -95,7 +95,7 @@ MXNet reinicia su generador global con `mnp.random.seed`.
 PyTorch reinicia su generador global con `torch.manual_seed`.
 
 <!--en:019626e5-->
-TensorFlow restablece la semilla global con `tf.random.set_seed`.
+TensorFlow reinicia su generador global con `tf.random.set_seed`.
 
 <!--en:847f739a-->
 JAX es puramente funcional y no mantiene un estado aleatorio global. Cada función aleatoria recibe una *clave* explícita del generador de números seudoaleatorios (pseudorandom number generator, PRNG). La función `jax.random.split` genera nuevas subclaves independientes de forma determinista. En el ejemplo siguiente, `c` reutiliza `key_a` y, por tanto, reproduce los valores de `a`.
@@ -158,7 +158,7 @@ Observemos la diferencia de forma (:numref:`fig_ndarray_index`). Un índice ente
 ![Indexación de una matriz de $3 \times 4$. El índice entero `X[-1]` selecciona la última fila y elimina el eje 0. La forma resultante es $(4,)$. La rebanada `X[1:3]` selecciona las filas 1 y 2 y conserva el eje 0. La forma resultante es $(2, 4)$.](../img/ndarray-index-read.svg)
 
 <!--en:2d211507-->
-En el minilote de imágenes de forma $(256, 1, 28, 28)$, `images[0]` extrae la primera imagen, de forma $(1, 28, 28)$. Con `images[:32]` seleccionamos las primeras $32$ imágenes y obtenemos un tensor de forma $(32, 1, 28, 28)$. Con `images[:, 0, 14, 14]` extraemos el píxel central de cada una de las $256$ imágenes y obtenemos un vector de forma $(256,)$:
+En el minilote de imágenes de forma $(256, 1, 28, 28)$, `images[0]` extrae la primera imagen, de forma $(1, 28, 28)$. Con la rebanada `images[:32]` seleccionamos las primeras $32$ imágenes y obtenemos un tensor de forma $(32, 1, 28, 28)$. Con `images[:, 0, 14, 14]` extraemos el píxel central de cada una de las $256$ imágenes y obtenemos un vector de forma $(256,)$:
 
 <!--en:ed556481-->
 También podemos indexar un tensor con *tensores de índices enteros*. Esta operación se llama *selección por índices* (gather). Al pasar los dos tensores 1D de enteros `rows = (0, 1, 2)` y `cols = (3, 0, 2)`, seleccionamos los elementos `(0, 3)`, `(1, 0)` y `(2, 2)`:
@@ -360,12 +360,12 @@ Los tensores almacenan entradas, parámetros, activaciones y gradientes como arr
 <!--en:f62268d4-->
 2. [code] **Formas y errores silenciosos de broadcasting.** El broadcasting alinea por la derecha las tuplas que describen las formas de dos tensores.
     1. Construya dos tensores de orden $3^\textrm{rd}$, `a` y `b`, compatibles con el broadcasting. La longitud de cada eje debe diferir entre los dos tensores. Prediga a mano la forma de `a + b` y ejecute el código para comprobar su predicción.
-    1. Un modelo de regresión produce una columna de predicciones `y_hat` de forma $(5, 1)$ para cinco ejemplos. El vector 1D `y`, de forma $(5,)$, contiene los valores objetivo que constituyen la verdad de referencia. Prediga la forma del residuo `y_hat - y`. A continuación, asigne a `y` los valores `[0.0, 1.0, 2.0, 3.0, 4.0]` y ejecute `y_hat = y.reshape(5, 1)` para que cada predicción coincida exactamente con su etiqueta. Calcule la media de los cuadrados de los elementos de `y_hat - y`. Explique por qué este «error cuadrático medio» es distinto de cero aunque las predicciones sean perfectas. Muestre cómo cambiar la forma de `y` (o de `y_hat`) para que cada predicción se compare solo con su propia etiqueta.
+    1. Un modelo de regresión produce una columna de predicciones `y_hat` de forma $(5, 1)$ para cinco ejemplos. El vector 1D `y`, de forma $(5,)$, contiene los valores objetivo verdaderos. Prediga la forma del residuo `y_hat - y`. A continuación, asigne a `y` los valores `[0.0, 1.0, 2.0, 3.0, 4.0]` y ejecute `y_hat = y.reshape(5, 1)` para que cada predicción coincida exactamente con su etiqueta. Calcule la media de los cuadrados de los elementos de `y_hat - y`. Explique por qué este «error cuadrático medio» es distinto de cero aunque las predicciones sean perfectas. Muestre cómo cambiar la forma de `y` (o de `y_hat`) para que cada predicción se compare solo con su propia etiqueta.
 
 <!--en:dee00484-->
 2. [code] **Formas y errores silenciosos de broadcasting.** El broadcasting alinea por la derecha las tuplas que describen las formas de dos tensores.
     1. Construya dos tensores de orden $3^\textrm{rd}$, `a` y `b`, compatibles con el broadcasting. La longitud de cada eje debe diferir entre los dos tensores. Prediga a mano la forma de `a + b` y ejecute el código para comprobar su predicción.
-    1. Un modelo de regresión produce una columna de predicciones `y_hat` de forma $(5, 1)$ para cinco ejemplos. El vector 1D `y`, de forma $(5,)$, contiene los valores objetivo que constituyen la verdad de referencia. Prediga la forma del residuo `y_hat - y`. A continuación, asigne a `y` los valores `[0.0, 1.0, 2.0, 3.0, 4.0]` y ejecute `y_hat = tf.reshape(y, (5, 1))` para que cada predicción coincida exactamente con su etiqueta. Calcule la media de los cuadrados de los elementos de `y_hat - y`. Explique por qué este «error cuadrático medio» es distinto de cero aunque las predicciones sean perfectas. Muestre cómo cambiar la forma de `y` (o de `y_hat`) para que cada predicción se compare solo con su propia etiqueta.
+    1. Un modelo de regresión produce una columna de predicciones `y_hat` de forma $(5, 1)$ para cinco ejemplos. El vector 1D `y`, de forma $(5,)$, contiene los valores objetivo verdaderos. Prediga la forma del residuo `y_hat - y`. A continuación, asigne a `y` los valores `[0.0, 1.0, 2.0, 3.0, 4.0]` y ejecute `y_hat = tf.reshape(y, (5, 1))` para que cada predicción coincida exactamente con su etiqueta. Calcule la media de los cuadrados de los elementos de `y_hat - y`. Explique por qué este «error cuadrático medio» es distinto de cero aunque las predicciones sean perfectas. Muestre cómo cambiar la forma de `y` (o de `y_hat`) para que cada predicción se compare solo con su propia etiqueta.
 
 <!--en:7d1c39d7-->
 3. [code] **Límites aritméticos de los tipos de datos.** Los valores originales de los píxeles de `images` se almacenan como enteros sin signo de 8 bits (`uint8`), mientras que las capas de una red neuronal operan en punto flotante (`float32`).
@@ -723,7 +723,7 @@ Cuando dos formas difieren, el **broadcasting** las alinea y expande virtualment
 - **`stack` crea un *nuevo* eje** (orden $+1$). Al apilar dos matrices de forma $(3, 4)$, se obtiene la forma $(2, 3, 4)$ con `axis=0` o $(3, 4, 2)$ con `axis=2`.
 
 <!--en:64e7e7df-->
-::: {.slide title="Control de la reserva de memoria mediante reasignación de nombres o actualización en la misma memoria" except="jax,tensorflow"}
+::: {.slide title="Control de la reserva de memoria: reasignación frente a actualización en la misma memoria" except="jax,tensorflow"}
 
 <!--en:19590d36-->
 [Uso eficiente de la memoria]{.kicker}
@@ -795,7 +795,7 @@ Cuando dos formas difieren, el **broadcasting** las alinea y expande virtualment
 - **Extracción de escalares (`.item()`, `float()`, `int()`):** Se convierte un array de 1 elemento en un número de Python y se sincroniza el sistema anfitrión con el dispositivo.
 
 <!--en:a3bc587f-->
-::: {.slide title="Resumen de vistas creadas a partir de metadatos y operaciones que reservan memoria"}
+::: {.slide title="Resumen: vistas mediante metadatos frente a reservas de memoria"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

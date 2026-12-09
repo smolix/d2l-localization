@@ -14,7 +14,7 @@ Para entrenar y poner a prueba la regresión softmax, necesitamos un benchmark d
 Fashion-MNIST contiene $6{,}000$ imágenes de entrenamiento y $1{,}000$ de prueba por cada una de sus $10$ categorías de artículos de vestir ($60{,}000$ y $10{,}000$ en total, respectivamente). Los valores de los píxeles se almacenan como enteros de 8 bits sin signo en el intervalo $[0, 255]$ ($0$ corresponde al fondo oscuro). De acuerdo con el diseño orientado a objetos de la :numref:`sec_oo-design`, `FashionMNIST` hereda de `d2l.DataModule` y acepta `batch_size` y una tupla opcional `resize` que especifica las dimensiones espaciales (por defecto, $(28, 28)$):
 
 <!--en:87d23308-->
-`torchvision.datasets.FashionMNIST` descarga el conjunto de datos y conserva todas las imágenes de una partición en un único tensor de tipo `uint8`. El cargador de datos (data loader) que definimos más adelante lee este tensor y convierte un minilote (minibatch) completo a la vez. El pipeline `transforms.Compose` cambia el tamaño de una imagen y reescala las intensidades de sus píxeles para obtener un tensor de tipo float32 con valores en $[0, 1]$. Este pipeline se aplica cada vez que accedemos directamente al conjunto de datos por índice, como en `data.train[i]`, o pasamos `data.train` a un cargador propio.
+`torchvision.datasets.FashionMNIST` descarga el conjunto de datos y conserva todas las imágenes de una partición en un único tensor de tipo `uint8`. El cargador de datos que definimos más adelante lee este tensor y convierte un minilote completo a la vez. El pipeline `transforms.Compose` cambia el tamaño de una imagen y reescala las intensidades de sus píxeles para obtener un tensor de tipo float32 con valores en $[0, 1]$. Este pipeline se aplica cada vez que accedemos directamente al conjunto de datos por índice, como en `data.train[i]`, o pasamos `data.train` a un cargador propio.
 
 <!--en:ec960caa-->
 La herramienta integrada de Gluon para Fashion-MNIST usa una partición de entrenamiento y otra de prueba que difieren de las oficiales. Por eso, `FashionMNIST.read` descarga y lee directamente los archivos binarios IDX oficiales comprimidos con gzip. Al leerlos, omite la cabecera de 16 bytes de las imágenes y la de 8 bytes de las etiquetas. A continuación, `to_dataset` reescala los valores de los píxeles al intervalo $[0, 1]$ y los expresa en float32.
@@ -124,7 +124,7 @@ Fashion-MNIST contiene $60{,}000$ imágenes de entrenamiento y $10{,}000$ de pru
 [Discusiones](https://d2l.discourse.group/t/17980)
 
 <!--en:654df33f-->
-El conjunto de datos para clasificación de imágenes: Fashion-MNIST y los pipelines de datos<br>**Benchmark Fashion-MNIST · API de `DataModule` · disposición de los ejes del tensor · cargadores de minilotes · throughput del pipeline · depuración visual**
+El conjunto de datos para clasificación de imágenes: Fashion-MNIST y los pipelines de datos<br>**benchmark Fashion-MNIST · API de `DataModule` · disposición de los ejes del tensor · cargadores de minilotes · throughput del pipeline · depuración visual**
 
 <!--en:242af7f7-->
 ::: {.slide title="Por qué se usa Fashion-MNIST como benchmark de visión en varios capítulos"}
@@ -154,7 +154,7 @@ Un buen benchmark para el desarrollo debe distinguir los modelos débiles de las
 Fashion-MNIST contiene $6{,}000$ imágenes de entrenamiento y $1{,}000$ de prueba por cada una de sus $q = 10$ categorías de prendas y accesorios. Los índices empiezan en $0$ y toman los valores $0, \ldots, 9$:
 
 <!--en:28263c77-->
-- **Grupos por silueta:** $4$ prendas de torso con contorno rectangular (`0, 2, 4, 6`), $3$ tipos de calzado (`5, 7, 9`) y $3$ siluetas distintas (`1` pantalón, `3` vestido, `8` bolso)
+- **Grupos por silueta:** $4$ prendas de torso con contorno rectangular (`0, 2, 4, 6`), $3$ tipos de calzado (`5, 7, 9`) y $3$ siluetas distintas (`1` pantalón, `3` vestido, `8` bolso).
 
 <!--en:eebb18ff-->
 ::: {.slide title="Encapsulación de Fashion-MNIST en un DataModule"}
@@ -178,7 +178,7 @@ Fashion-MNIST contiene $6{,}000$ imágenes de entrenamiento y $1{,}000$ de prueb
 - **Un solo punto de modificación:** Como el cambio de escala se define en el `DataModule`, todos los modelos que cargan Fashion-MNIST reciben las mismas entradas en $[0, 1]$.
 
 <!--en:5d22d1a4-->
-::: {.slide title="Verificación de las particiones oficiales de entrenamiento y de prueba usada para validación"}
+::: {.slide title="Verificación de las particiones oficiales de entrenamiento y validación"}
 
 <!--en:7b706305-->
 [Particiones del conjunto de datos y errores frecuentes]{.kicker}
@@ -268,7 +268,7 @@ Una imagen en escala de grises ($c = 1$, $h = 28$, $w = 28$) se almacena como un
 Al apilar $n = 64$ imágenes, se añade un eje de lote al principio de `X`. El vector 1D de enteros `y` contiene las etiquetas correspondientes:
 
 <!--en:ec5ae56b-->
-- **Huella de memoria del minilote:** $64 \times 1 \times 28 \times 28 \times 4\text{ B} \approx 200\text{ KB}$ ($\approx 803\text{ KB}$ con $n = 256$)
+- **Huella de memoria del minilote:** $64 \times 1 \times 28 \times 28 \times 4\text{ B} \approx 200\text{ KB}$ ($\approx 803\text{ KB}$ con $n = 256$).
 
 <!--en:76a108cb-->
 - **Aplanamiento para modelos lineales:** Al cambiar la forma de `X` a `(-1, 784)`, se obtiene $\mathbf{X} \in \mathbb{R}^{n \times 784}$ tanto con `NCHW` como con `NHWC`.
@@ -346,7 +346,7 @@ Tres preguntas prácticas para comprobar si se entiende cómo funciona el pipeli
 **Respuestas:** **(1)** Como $60{,}000 = 234 \times 256 + 96$, se obtienen $235$ minilotes por época, con $96$ imágenes en el último lote (en validación, $39 \times 256 + 16 \to 40$ lotes). **(2)** Los errores *(a)* y *(b)* se ven a simple vista (títulos incorrectos y prendas de lado). El error *(c)* pasa inadvertido porque `imshow` determina automáticamente los límites `[vmin, vmax]` a partir de las intensidades de la imagen. Para detectar *(d)* hay que comprobar `len(dataloader)`. **(3)** No. Toda puntuación lineal $\mathbf{w}'^\top(\mathbf{A}\mathbf{x}) + b = (\mathbf{A}^\top\mathbf{w}')^\top\mathbf{x} + b$ ya es una puntuación lineal de los $784$ píxeles originales.
 
 <!--en:604fe64c-->
-::: {.slide title="Resumen del pipeline de datos de Fashion-MNIST"}
+::: {.slide title="Resumen: pipeline de datos de Fashion-MNIST"}
 
 <!--en:27de615d-->
 [Resumen de la sección]{.kicker}

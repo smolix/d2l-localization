@@ -15,7 +15,7 @@ los explica.
 <!--en:0639cfe4-->
 Un paseo aleatorio (random walk) entre dos páginas web es la versión
 más pequeña de esta cuestión. Supongamos que un navegante que está en la
-página 1 permanece en ella o hace clic hacia la página 2 con probabilidad $1/2$
+página 1 permanece en la página 1 o hace clic hacia la página 2 con probabilidad $1/2$
 en cada caso; desde la página 2 permanece allí con probabilidad $3/4$ y regresa a
 la página 1 con probabilidad $1/4$. Sea $\mathbf p_k$ el vector con las
 probabilidades de estar en cada página tras $k$ clics. Cada clic multiplica este
@@ -656,7 +656,7 @@ trabajo de fondo está en la parte (iii).
 <!--en:2231843f-->
 **Demostración, parte (i): los valores propios son reales.** Supongamos que
 $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ con $\mathbf{v}\neq\mathbf 0$,
-admitiendo por el momento elementos complejos. Como $\mathbf{A}$ es real y
+y admitamos por el momento elementos complejos. Como $\mathbf{A}$ es real y
 simétrica, $\mathbf A^*=\mathbf A^\top=\mathbf A$, y por tanto
 
 <!--en:55fb82c3-->
@@ -797,8 +797,8 @@ profundo:
   dos veces continuamente diferenciable con $\nabla f(\mathbf x^*)=\mathbf 0$, y
   que su hessiana $\nabla^2 f(\mathbf x^*)$ (la matriz simétrica de segundas
   derivadas parciales) es PD. Para cualquier paso pequeño $\boldsymbol\delta$,
-  el desarrollo de Taylor de segundo orden
-  (:numref:`subsec_mdl-second-order-taylor`) da
+  el desarrollo de Taylor de segundo orden (:numref:`subsec_mdl-second-order-taylor`)
+  da
   $f(\mathbf x^*+\boldsymbol\delta)=f(\mathbf x^*)+\tfrac12\boldsymbol\delta^\top\nabla^2 f(\mathbf x^*)\boldsymbol\delta+o(\|\boldsymbol\delta\|^2)$.
   Por la :eqref:`eq_mdl-quadform`, el término cuadrático es al menos
   $\tfrac12\lambda_{\min}\|\boldsymbol\delta\|^2>0$, así que $\mathbf x^*$ es un
@@ -865,7 +865,7 @@ propios $\lambda_1\ge\cdots\ge\lambda_n$,*
 
 <!--en:0b420877-->
 **Demostración.** Un cambio de escala en $\mathbf{x}$ deja $R(\mathbf{x})$
-invariante, de modo que podemos limitarnos a vectores unitarios. Al tomar
+invariante, de modo que podemos limitar la atención a vectores unitarios. Al tomar
 $\mathbf{y}=\mathbf{V}^\top\mathbf{x}$ se conserva la norma
 ($\|\mathbf y\|=\|\mathbf x\|=1$) y la :eqref:`eq_mdl-quadform` pasa a ser
 $R(\mathbf x)=\sum_i\lambda_i y_i^2$. Se trata de un promedio ponderado de los
@@ -1042,8 +1042,7 @@ estructura real.
        $\sigma_i=\sqrt{\lambda_i(\mathbf{A}^\top\mathbf{A})}$, las raíces
        cuadradas de los valores propios de la matriz semidefinida positiva
        $\mathbf A^\top\mathbf A$. Halle los valores singulares de $\mathbf{N}$
-       y del bloque de Jordan $\mathbf{J}_m(0)$ de la
-       :numref:`subsec_mdl-jordan`. Compare el número de valores singulares no
+       y del bloque de Jordan $\mathbf{J}_m(0)$ presentado en la :numref:`subsec_mdl-jordan`. Compare el número de valores singulares no
        nulos con el rango y con el número de valores propios no nulos.
    :exlabel:`ex_mdl-eigendecomposition-rank-zero-eigenvalues`
 
@@ -1066,8 +1065,7 @@ estructura real.
        $\mathbf{C}\succeq0$ y $\operatorname{rank}\mathbf{C}\le n-1$. ¿Cuántos
        valores propios nulos tiene como mínimo la covarianza muestral de
        embeddings de dimensión $512$ calculada a partir de un minilote de
-       $256$ ejemplos? Este es el caso $c=d/n>1$ de la
-       :numref:`subsec_mdl-sample-covariance-mp`. ¿Qué operaciones sobre
+       $256$ ejemplos? Este caso corresponde a $c=d/n>1$ en la :numref:`subsec_mdl-sample-covariance-mp`. ¿Qué operaciones sobre
        $\mathbf{C}$ descarta esta situación?
 
    *Adaptado de Gilbert Strang,
@@ -1212,7 +1210,7 @@ Descomposiciones en valores propios<br>**vectores propios · diagonalización y 
 - **Cálculo de los espacios propios:** Sustituir $\lambda_1 = 1$ en $(\mathbf{P} - \mathbf{I})\mathbf{v} = \mathbf{0}$ da $-\tfrac{1}{2}v_1 + \tfrac{1}{4}v_2 = 0 \implies \mathbf{v}_1 = (1, 2)$; sustituir $\lambda_2 = 1/4$ da $\tfrac{1}{4}v_1 + \tfrac{1}{4}v_2 = 0 \implies \mathbf{v}_2 = (1, -1)$.
 
 <!--en:5c8470bc-->
-::: {.slide title="Cómo calculan las bibliotecas los valores propios en la práctica"}
+::: {.slide title="Cálculo práctico de valores propios en bibliotecas"}
 
 <!--en:6b28b2b8-->
 [Métodos numéricos de valores propios]{.kicker}
@@ -1227,7 +1225,7 @@ Descomposiciones en valores propios<br>**vectores propios · diagonalización y 
 - **Lectura triangular:** Una vez en forma triangular superior, $\det(\mathbf{U} - \lambda\mathbf{I}) = \prod_i (u_{ii} - \lambda)$ muestra todos los valores propios en la diagonal.
 
 <!--en:91f67ff8-->
-::: {.slide title="La diagonalización convierte potencias de matrices en escalares"}
+::: {.slide title="Diagonalización: potencias de matrices como escalares"}
 
 <!--en:68039e91-->
 [Diagonalización]{.kicker}
@@ -1299,7 +1297,7 @@ Cincuenta multiplicaciones de matrices $\mathbf{P}^{50}\mathbf{p}_0$ y la fórmu
 - **Deriva lineal bajo potencias:** Como $g(1) < a(1)$, $\mathbf{T}$ es *defectuosa*; sus potencias $\mathbf{T}^k = \left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$ crecen linealmente en $k$ aunque $\lambda = 1$.
 
 <!--en:227feb56-->
-::: {.slide title="Los bloques de Jordan multiplican λᵏ por un polinomio en k"}
+::: {.slide title="Bloques de Jordan: λᵏ por un polinomio en k"}
 
 <!--en:0f2d91f9-->
 [Forma normal de Jordan]{.kicker}
@@ -1311,7 +1309,7 @@ Cincuenta multiplicaciones de matrices $\mathbf{P}^{50}\mathbf{p}_0$ y la fórmu
 - **Amplificación transitoria:** Con $\lambda = 0.99$, $k(0.99)^{k-1}$ sube hasta $37.0$ en $k = 100$ antes de decaer.
 
 <!--en:123cc1fe-->
-::: {.slide title="Los bloques de Jordan multiplican λᵏ por un polinomio en k (cont.)"}
+::: {.slide title="Bloques de Jordan: λᵏ por un polinomio en k (cont.)"}
 
 <!--en:0f2d91f9-2-->
 [Forma normal de Jordan]{.kicker}
@@ -1350,7 +1348,7 @@ Extraer las partes real e imaginaria del vector propio complejo transforma $\mat
 **Por qué los cocientes por paso oscilan entre $1.4$ y $3.5$:** La rotación con escalado solo es uniforme en la base no ortogonal $(\mathbf{v}, \mathbf{u})$; en coordenadas estándar, las iteraciones trazan una espiral sobre elipses inclinadas cuya media geométrica de crecimiento se estabiliza en $\sqrt{5} \approx 2.236$.
 
 <!--en:ae095b18-->
-::: {.slide title="Tres comportamientos elementales de las matrices cuadradas reales"}
+::: {.slide title="Tres comportamientos elementales en matrices reales"}
 
 <!--en:52fed4ce-->
 [Síntesis de la forma de Jordan real]{.kicker}
@@ -1417,7 +1415,7 @@ Extraer las partes real e imaginaria del vector propio complejo transforma $\mat
 ::: {.slide title="Matrices de Gram, hessianas y prueba de Cholesky"}
 
 <!--en:1e9896d3-->
-[Matrices definidas positivas en ML]{.kicker}
+[Matrices definidas positivas en aprendizaje automático]{.kicker}
 
 <!--en:1337be84-->
 - **Dónde aparecen las matrices PD y PSD en el aprendizaje profundo:**
@@ -1453,7 +1451,7 @@ Extraer las partes real e imaginaria del vector propio complejo transforma $\mat
 - **Detección de señal:** Solo los valores propios que superan $(1 + \sqrt{c})^2$ reflejan estructura real en los datos.
 
 <!--en:ccc614e8-->
-::: {.slide title="Repaso de conceptos: valores propios, potencias y carácter definido"}
+::: {.slide title="Repaso de conceptos: valores propios y carácter definido"}
 
 <!--en:26a317d8-->
 [Repaso de conceptos]{.kicker}

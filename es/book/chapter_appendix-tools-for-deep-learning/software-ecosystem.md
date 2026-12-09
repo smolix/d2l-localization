@@ -291,7 +291,7 @@ prefiera safetensors, revise el código remoto y registre su licencia y su artef
 Ecosistema: modelos preentrenados, conjuntos de datos, tablas de clasificación y seguridad de la cadena de suministro<br>**repositorios de modelos · FineWeb y DataComp · contaminación de benchmarks · Elo de Arena · fijación de commits · safetensors frente a pickle · licencias**
 
 <!--en:5722cf67-->
-::: {.slide title="Los artefactos externos son dependencias de la cadena de suministro"}
+::: {.slide title="Artefactos externos como dependencias de suministro"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -321,7 +321,7 @@ Ecosistema: modelos preentrenados, conjuntos de datos, tablas de clasificación 
 - **Colecciones especializadas:** `timm` estandariza las redes troncales de visión en PyTorch y Civitai aloja adaptadores de difusión.
 
 <!--en:5011ce52-->
-::: {.slide title="Conjuntos de datos abiertos y linaje del preentrenamiento a escala web"}
+::: {.slide title="Datos abiertos y linaje del preentrenamiento a escala web"}
 
 <!--en:0cfcd846-->
 [Repositorios de datos]{.kicker}
@@ -345,7 +345,7 @@ Ecosistema: modelos preentrenados, conjuntos de datos, tablas de clasificación 
 - **Lección de Papers with Code (cerrado en julio de 2025):** Los índices centrales de benchmarks pueden cerrar; nunca hacer que el pipeline de compilación o evaluación dependa de que un único sitio externo siga en línea.
 
 <!--en:e37abf3d-->
-::: {.slide title="Por qué envejecen y se saturan las tablas de clasificación estáticas"}
+::: {.slide title="Por qué envejecen y se saturan las tablas estáticas"}
 
 <!--en:594ccb1e-->
 [Degradación de benchmarks]{.kicker}
@@ -354,7 +354,7 @@ Ecosistema: modelos preentrenados, conjuntos de datos, tablas de clasificación 
 - **Tres mecanismos de degradación (ley de Goodhart):** Contaminación del conjunto de prueba en rastreos web, sobreajuste por selección entre miles de fusiones de checkpoints y saturación del techo en pruebas unitarias defectuosas.
 
 <!--en:c6e0f98e-->
-- **Retiradas emblemáticas:** El estático **Open LLM Leaderboard** se retiró en 2025 tras la saturación de tareas, y **SWE-bench Verified** fue sustituido por **SWE-bench Pro**, resistente a la contaminación (feb. 2026).
+- **Retiradas emblemáticas:** El estático **Open LLM Leaderboard** se retiró en 2025 tras la saturación de tareas, y **SWE-bench Pro**, resistente a la contaminación, sustituyó a **SWE-bench Verified** (feb. 2026).
 
 <!--en:25e20a8e-->
 ::: {.slide title="Cinco tipos complementarios de pruebas sobre modelos"}
@@ -420,7 +420,7 @@ Un «modelo» nunca es solo un archivo de tensores de pesos: reproducir sus pred
 - **5. Revisión inmutable (SHA de Git de 40 caracteres):** Fija los cuatro componentes en un único momento.
 
 <!--en:08d7f53a-->
-::: {.slide title="Fijación de revisiones inmutables y registro de un manifiesto" layout="tight"}
+::: {.slide title="Revisiones inmutables y registro de manifiesto" layout="tight"}
 
 <!--en:f61edcd4-->
 [Bloqueo de dependencias]{.kicker}
@@ -435,13 +435,13 @@ Los repositorios del Hub son repositorios Git: el propietario del repositorio pu
 - **Registrar el linaje con `parent`:** Un adaptador LoRA o una exportación cuantizada GGUF/AWQ quedan incompletos si no se registra el SHA de commit `parent` exacto del modelo base del que proceden.
 
 <!--en:9c7befea-->
-::: {.slide title="Fijación de revisiones inmutables y registro de un manifiesto (código)" layout="tight"}
+::: {.slide title="Revisiones inmutables y registro de manifiesto (código)" layout="tight"}
 
 <!--en:f61edcd4-2-->
 [Bloqueo de dependencias]{.kicker}
 
 <!--en:f80d8a47-->
-::: {.slide title="Seguridad de checkpoints: ataques con pickle frente a safetensors"}
+::: {.slide title="Seguridad de checkpoints: pickle frente a safetensors"}
 
 <!--en:ad78bed4-->
 [Deserialización segura]{.kicker}
@@ -453,7 +453,7 @@ Los repositorios del Hub son repositorios Git: el propietario del repositorio pu
 - **Por qué `safetensors` es seguro por diseño:** Almacena un tamaño de cabecera de 8 bytes, una cabecera JSON pura en UTF-8 (`dtype`, `shape`, desplazamientos `[begin, end)`) y bytes planos de tensores: cero códigos de operación ejecutables y `mmap` instantáneo sin copias.
 
 <!--en:d67db5d6-->
-::: {.slide title="Auditoría de código remoto, licencias y crecimiento de la caché local"}
+::: {.slide title="Auditoría de código remoto, licencias y caché local"}
 
 <!--en:16511db8-->
 [Operaciones de la cadena de suministro]{.kicker}
@@ -490,7 +490,7 @@ Con cientos de prepublicaciones y modelos nuevos cada día, sustituir el consumo
 - **Regla de citación:** Usar los anuncios para descubrir novedades, pero verificar y citar siempre el artículo original, la ficha de datos o la ficha del modelo.
 
 <!--en:c041d63c-->
-::: {.slide title="Repaso de conceptos: tablas de clasificación, fijación y seguridad"}
+::: {.slide title="Repaso de conceptos: clasificaciones, fijación y seguridad"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}

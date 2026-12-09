@@ -464,7 +464,7 @@ En la práctica, el generador da un paso de gradiente frente a un crítico fijo 
 - **Gradiente restaurador local nulo:** En el modo cubierto, $D^\star(x) = \log(p/2p) = -\log 2$ es constante en $\operatorname{supp}(q)$, por lo que $\nabla_x D^\star(G(z)) = \mathbf{0}$ no ejerce atracción hacia el modo ausente.
 
 <!--en:7144e1dc-->
-::: {.slide title="Implementación de los pasos alternados del crítico y el generador" layout="tight"}
+::: {.slide title="Pasos alternados del crítico y del generador en código" layout="tight"}
 
 <!--en:873e9ee9-->
 [Implementación en el framework]{.kicker}
@@ -473,7 +473,7 @@ En la práctica, el generador da un paso de gradiente frente a un crítico fijo 
 `update_D` desvincula las muestras generadas para que no fluya gradiente hacia `net_G`, mientras que `update_G` vuelve a calcular las puntuaciones del crítico tras el semipaso de `net_D` y minimiza la entropía cruzada no saturante con etiqueta objetivo $1$:
 
 <!--en:5b36c026-->
-::: {.slide title="Implementación de los pasos alternados del crítico y el generador (cont.)" layout="tight"}
+::: {.slide title="Pasos alternados del crítico y del generador en código (cont.)" layout="tight"}
 
 <!--en:873e9ee9-2-->
 [Implementación en el framework]{.kicker}
@@ -587,7 +587,7 @@ Desplazar el término constante inicial del generador en $(-6, 6)$ sitúa $q$ a 
 Con $60{,}000$ imágenes de Fashion-MNIST ($28 \times 28 = 784$ píxeles escalados a $[-1, 1]$), se entrenan MLP con ReLU con fuga ($G$: $100 \to 256 \to 512 \to 784$ con $\tanh$; $D$: $784 \to 512 \to 256 \to 1$) durante $20$ épocas (Adam $\text{lr} = 2 \times 10^{-4}, \beta_1 = 0.5$, tamaño del lote $64$):
 
 <!--en:8f3d8f35-->
-- **Calidad visual:** El generador MLP captura siluetas reconocibles de prendas (pantalones, camisas, zapatos, bolsos), aunque con texturas granulares porque las capas densas ignoran la localidad espacial 2D.
+- **Calidad visual:** El generador MLP captura siluetas reconocibles de prendas (pantalones, camisas, zapatos, bolsos), aunque con texturas de píxeles granulosas porque las capas densas ignoran la localidad espacial 2D.
 
 <!--en:9c52226f-->
 - **Brecha persistente respecto al equilibrio:** Tras $20$ épocas, la pérdida del crítico ($\sim 1.05$) sigue por debajo de $2\log 2 \approx 1.39$ y la del generador ($\sim 1.4$) por encima de $\log 2 \approx 0.69$.
@@ -602,7 +602,7 @@ Con $60{,}000$ imágenes de Fashion-MNIST ($28 \times 28 = 784$ píxeles escalad
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:c0662d79-->
-Comprobación de la comprensión del análisis minimax clásico de las GAN:
+Preguntas de repaso sobre el análisis minimax clásico de las GAN:
 
 <!--en:5b39da61-->
 1. **Razón de pesos del gradiente:** Una muestra generada recibe un logit del discriminador $D(x') = -5$. ¿Por qué factor es mayor su peso de gradiente por muestra bajo la pérdida no saturante que bajo la pérdida minimax saturante?
@@ -632,7 +632,7 @@ Comprobación de la comprensión del análisis minimax clásico de las GAN:
 [Ideas clave]{.kicker}
 
 <!--en:b2deb230-->
-| Concepto / Componente | Expresión matemática | Equilibrio / Intervalo | Papel práctico y riesgos |
+| Concepto / componente | Expresión matemática | Equilibrio / intervalo | Papel práctico y riesgos |
 
 <!--en:a5240a60-->
 | **Función de valor minimax** | $V(D) = \mathbb{E}_p[\log\sigma(D(x))] + \mathbb{E}_q[\log\sigma(-D(x'))]$ | $V(D^\star) = -2\log 2 \approx -1.386$ | Entropía cruzada binaria sobre muestras reales y falsas equilibradas |

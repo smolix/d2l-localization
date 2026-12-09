@@ -284,7 +284,7 @@ La probabilidad parte de un modelo para calcular la probabilidad de los distinto
 [Discusiones](https://d2l.discourse.group/t/17971)
 
 <!--en:f5de5028-->
-Probabilidad y estadística. Razonamiento bajo incertidumbre en el aprendizaje automático<br>**incertidumbre aleatoria frente a epistémica · distribuciones y condicionamiento · teorema de Bayes · esperanza y covarianza · barras de error de $\sigma/\sqrt{n}$**
+Probabilidad y estadística: razonamiento bajo incertidumbre en el aprendizaje automático<br>**incertidumbre aleatoria frente a epistémica · distribuciones y condicionamiento · teorema de Bayes · esperanza y covarianza · barras de error de $\sigma/\sqrt{n}$**
 
 <!--en:27d2cbe9-->
 ::: {.slide title="Por qué la probabilidad y la estadística son el lenguaje del aprendizaje automático"}
@@ -293,7 +293,7 @@ Probabilidad y estadística. Razonamiento bajo incertidumbre en el aprendizaje a
 [Motivación]{.kicker}
 
 <!--en:92c3aaaf-->
-- **Predicciones calibradas y pérdidas:** Las salidas $P(Y \mid \mathbf{x})$ de la función softmax cuantifican el riesgo predictivo. La entropía cruzada y el error cuadrático medio (MSE) se derivan directamente de maximizar la verosimilitud $P(\mathcal{D} \mid \mathbf{w})$.
+- **Predicciones calibradas y pérdidas:** Las salidas $P(Y \mid \mathbf{x})$ de la función softmax cuantifican el riesgo predictivo. La entropía cruzada y el error cuadrático medio (MSE) se deducen directamente de maximizar la verosimilitud $P(\mathcal{D} \mid \mathbf{w})$.
 
 <!--en:25686f2a-->
 - **Entrenamiento y evaluación con Monte Carlo:** El SGD con minilotes estima $\nabla \mathbb{E}[\ell]$ a partir de $B = 256$ ejemplos. Los errores estándar $\sigma/\sqrt{n}$ permiten distinguir las mejoras reales del ruido del conjunto de prueba.
@@ -483,7 +483,7 @@ El **muestreo** consiste en extraer realizaciones de una distribución $P$. En $
   $$\mathrm{Var}(X) = \mathbb{E}\!\left[(X - \mu)^2\right] = \mathbb{E}[X^2] - (\mathbb{E}[X])^2$$
 
 <!--en:f5e046ac-->
-- **Invariancia a traslaciones y escalamiento cuadrático:** $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X)$
+- **Invariancia a traslaciones y escalamiento cuadrático:** $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X)$.
 
 <!--en:cda4da9c-->
 - *Rendimiento de la inversión:* $\mathbb{E}[X^2] = 0.5(0) + 0.4(4) + 0.1(100) = 11.6$, por lo que $\mathrm{Var}(X) = 11.6 - 1.8^2 = 8.36$ ($\sigma \approx 2.9$).
@@ -521,7 +521,7 @@ El **muestreo** consiste en extraer realizaciones de una distribución $P$. En $
   - **$5{,}600/10{,}000$ lanzamientos con cara ($\mathrm{SE} = 0.005$):** La desviación de $0.06$ equivale a **$12\,\mathrm{SE}$** ($p\text{-value} \approx 0$, un indicio concluyente de que la moneda está sesgada).
 
 <!--en:7b048ff4-->
-- **Desigualdad de Chebyshev (cualquier distribución con varianza finita y positiva):** Para k positivo, $P(|X - \mu| \ge k\sigma) \le 1/k^2$ (para $k=2$, probabilidad total en las dos colas $\le 25\%$)
+- **Desigualdad de Chebyshev (cualquier distribución con varianza finita y positiva):** Para k positivo, $P(|X - \mu| \ge k\sigma) \le 1/k^2$ (para $k=2$, probabilidad total en las dos colas $\le 25\%$).
 
 <!--en:a8c62a3f-->
 - **Teorema del límite central (colas gaussianas para las medias):** Para muestras grandes, la media muestral $\bar{X}_n$ cae dentro de los márgenes $\pm 1\sigma / \pm 2\sigma / \pm 3\sigma$ en torno a la media poblacional con probabilidades aproximadas del **$68\% / 95\% / 99.7\%$**, respectivamente. Aquí los márgenes se expresan en unidades del error estándar de la media (intervalo de confianza aproximado del $95\%$: $\hat{p} \pm 1.96\,\mathrm{SE}$).
@@ -601,7 +601,7 @@ Poner a prueba la intuición con tres problemas prácticos de diseño en aprendi
 3. $P(H = 1 \mid D_1 = 1) = \frac{1.00 \times 0.01}{1.00(0.01) + 0.01(0.99)} = \frac{0.01}{0.0199} \approx \mathbf{50.3\%}$ (la proporción entre verdaderos positivos y falsos positivos es ahora de aproximadamente $1{:}1$).
 
 <!--en:97369ca1-->
-::: {.slide title="Resumen de las herramientas probabilísticas y sus usos en el aprendizaje profundo"}
+::: {.slide title="Resumen: herramientas probabilísticas y su papel en el aprendizaje profundo"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

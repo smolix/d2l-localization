@@ -2,7 +2,7 @@
 # Leyes de escalado
 
 <!--en:c4c0d6c2-->
-Al preentrenar un modelo de lenguaje Transformer (véase la :numref:`sec_gpt`), dos magnitudes globales determinan el costo de cómputo. La primera es el **número $N$ de parámetros sin contar los embeddings** en los $L$ bloques Transformer. La segunda es el **número $D$ de tokens de entrenamiento** que el optimizador procesa sucesivamente. Cada token requiere un número predecible de operaciones de punto flotante (floating-point operations, FLOPs) por parámetro. Por eso, si fijamos el presupuesto de cómputo de entrenamiento $C$ (en FLOPs), aumentar el tamaño del modelo $N$ obliga a reducir el presupuesto de datos $D$, y viceversa. ¿Conviene entrenar un modelo más grande durante menos pasos o uno más pequeño con más tokens?
+En el preentrenamiento de un modelo de lenguaje Transformer (véase la :numref:`sec_gpt`), dos magnitudes globales determinan el costo de cómputo. La primera es el **número $N$ de parámetros sin contar los embeddings** en los $L$ bloques Transformer. La segunda es el **número $D$ de tokens de entrenamiento** que el optimizador procesa sucesivamente. Cada token requiere un número predecible de operaciones de punto flotante (floating-point operations, FLOPs) por parámetro. Por eso, si fijamos el presupuesto de cómputo de entrenamiento $C$ (en FLOP), aumentar el tamaño del modelo $N$ obliga a reducir el presupuesto de datos $D$, y viceversa. ¿Conviene entrenar un modelo más grande durante menos pasos o uno más pequeño con más tokens?
 
 <!--en:71ccda42-->
 Las **leyes de escalado de las redes neuronales** (neural scaling laws) :cite:`kaplan2020scaling` mostraron que, a lo largo de varios órdenes de magnitud de $N$ y $D$, la pérdida de entropía cruzada en validación sigue una superficie suave $\mathcal{L}(N, D)$ descrita por una ley de potencias. Más tarde, :citet:`hoffmann2022training` mostraron que minimizar la pérdida para un cómputo de preentrenamiento fijo $C \approx 6 N D$ exige aumentar el número de parámetros del modelo $N^*(C)$ y el de tokens de entrenamiento $D^*(C)$ en **la misma proporción** ($N^* \propto C^{1/2}, D^* \propto C^{1/2}$, con aproximadamente $D^* / N^* \approx 20$ tokens por parámetro, véase la :numref:`fig_mdl-transformers-chinchilla`). En esta sección deducimos la fórmula para el recuento de parámetros $N \approx 12 L d^2$ y la regla de los FLOP $C \approx 6 N D$. Comprobamos ambas con los recuentos exactos de operaciones de cada operador. Después entrenamos 15 modelos en WikiText-103 en una cuadrícula que combina 5 tamaños y 3 presupuestos de tokens. Por último, explicamos por qué, al tener en cuenta el **costo de inferencia**, los modelos actuales de pesos abiertos tienden a ser más pequeños y a entrenarse con muchos más tokens por parámetro de los que indica la proporción de Chinchilla.
@@ -39,16 +39,16 @@ Tanto en nuestro `GPT` de 6 bloques, que modela el lenguaje byte a byte, como en
 ¿Por qué procesar un token de entrenamiento requiere aproximadamente $6 N$ FLOP para los $N = 12 L d^2$ parámetros de las proyecciones lineales?
 
 <!--en:b42a6bac-->
-1. **Pasada hacia adelante ($2 N$ FLOPs por token):** Al multiplicar el vector de un token $\mathbf{x} \in \mathbb{R}^{d_{\textrm{in}}}$ por una matriz de pesos $\mathbf{W} \in \mathbb{R}^{d_{\textrm{in}} \times d_{\textrm{out}}}$, efectuamos $d_{\textrm{in}} d_{\textrm{out}}$ operaciones de multiplicación y suma ($= 2 P$ FLOPs, donde $P = d_{\textrm{in}} d_{\textrm{out}}$ es el número de parámetros de la matriz). Al sumar las contribuciones de los $N$ parámetros matriciales para los $D$ tokens, obtenemos $2 N D$ FLOP en la pasada hacia adelante.
+1. **Pasada hacia adelante ($2 N$ FLOP por token):** Al multiplicar el vector de un token $\mathbf{x} \in \mathbb{R}^{d_{\textrm{in}}}$ por una matriz de pesos $\mathbf{W} \in \mathbb{R}^{d_{\textrm{in}} \times d_{\textrm{out}}}$, calculamos $d_{\textrm{in}} d_{\textrm{out}}$ productos y sumas ($= 2 P$ FLOP, donde $P = d_{\textrm{in}} d_{\textrm{out}}$ es el número de parámetros de la matriz). Al sumar las contribuciones de los $N$ parámetros matriciales para los $D$ tokens, obtenemos $2 N D$ FLOP en la pasada hacia adelante.
 
 <!--en:3811d602-->
-2. **Pasada hacia atrás ($4 N$ FLOPs por token):** La retropropagación a través de $\mathbf{Y} = \mathbf{X}\mathbf{W}$ requiere *dos* multiplicaciones de matrices por token para una proyección con $P$ parámetros. La primera calcula $\nabla_{\mathbf{X}}\mathcal{L} = (\nabla_{\mathbf{Y}}\mathcal{L})\mathbf{W}^\top$ ($2P$ FLOPs) y la segunda calcula $\nabla_{\mathbf{W}}\mathcal{L} = \mathbf{X}^\top(\nabla_{\mathbf{Y}}\mathcal{L})$ ($2P$ FLOPs). En total, la pasada hacia atrás requiere $4 N D$ FLOP.
+2. **Pasada hacia atrás ($4 N$ FLOP por token):** La retropropagación a través de $\mathbf{Y} = \mathbf{X}\mathbf{W}$ requiere *dos* multiplicaciones de matrices por token para una proyección con $P$ parámetros. La primera calcula $\nabla_{\mathbf{X}}\mathcal{L} = (\nabla_{\mathbf{Y}}\mathcal{L})\mathbf{W}^\top$ ($2P$ FLOP) y la segunda calcula $\nabla_{\mathbf{W}}\mathcal{L} = \mathbf{X}^\top(\nabla_{\mathbf{Y}}\mathcal{L})$ ($2P$ FLOP). En total, la pasada hacia atrás requiere $4 N D$ FLOP.
 
 <!--en:6753554b-->
 Al sumar los FLOP de las pasadas hacia adelante y hacia atrás, obtenemos la aproximación fundamental del cómputo de entrenamiento :cite:`kaplan2020scaling`:
 
 <!--en:c4d8ba6a-->
-(Si incluimos los productos $Q K^\top$ y $A V$ en una ventana de contexto de longitud $T$, se añaden $12 L T d D$ FLOPs. El primero calcula las puntuaciones de atención y el segundo combina los valores según los pesos de atención. El costo adicional equivale a multiplicar $6 N D$ por $1 + \frac{T}{6d}$, un factor cercano a $1$ siempre que $T \ll 6d$. Si la implementación omite la mitad enmascarada de la matriz de atención causal, la corrección se reduce a la mitad).
+(Si incluimos los productos escalares $Q K^\top$ y $A V$ en una ventana de contexto de longitud $T$, se añaden $12 L T d D$ FLOP. El primero calcula las puntuaciones de atención y el segundo combina los valores según los pesos de atención. El costo adicional equivale a multiplicar $6 N D$ por $1 + \frac{T}{6d}$, un factor cercano a $1$ siempre que $T \ll 6d$. Si la implementación omite la mitad enmascarada de la matriz de atención causal, la corrección se reduce a la mitad).
 
 <!--en:e35a756b-->
 ### Comprobación de los cálculos con recuentos de operaciones
@@ -123,7 +123,7 @@ Como $\alpha \approx \beta \approx 0.34\text{--}0.37$, los exponentes satisfacen
 Esta no fue la primera respuesta a la pregunta. Dos años antes, :citet:`kaplan2020scaling` habían ajustado leyes de potencias del mismo tipo. Concluyeron que convenía dedicar al tamaño del modelo la mayor parte de cualquier aumento del presupuesto de cómputo, según la relación $N^* \propto C^{0.73}$. Para los datos, esto dejaba un crecimiento de solo $D^* \propto C^{0.27}$ (véase la :numref:`fig_mdl-transformers-kaplan-chinchilla`). La discrepancia entre los dos estudios se debe principalmente a la programación de la tasa de aprendizaje. Kaplan et al. usaron la misma programación en todos los entrenamientos. Para los presupuestos de tokens más pequeños, tomaron la pérdida de checkpoints intermedios, cuando la tasa de aprendizaje aún no había completado su decaimiento. Así se sobreestima la pérdida al entrenar con menos tokens y se subestima la mejora que aportan los datos adicionales. Además, sus modelos eran pequeños, con un máximo de $1.5\textrm{B}$ parámetros. Hoffmann et al. entrenaron modelos de hasta $16\textrm{B}$ parámetros y adaptaron la programación cosenoidal de la tasa de aprendizaje a la duración de cada entrenamiento. Hicimos lo mismo en la cuadrícula anterior. Por eso, cada uno de los 15 entrenamientos tiene su propio horizonte del decaimiento cosenoidal. En el ejercicio :exref:`ex_scaling-laws-frozen-learning-rate` se mide qué ocurre si se usa un horizonte común.
 
 <!--en:6bd3bd5e-->
-![Tamaño óptimo del modelo en función del presupuesto de cómputo de entrenamiento según los dos exponentes publicados, $0.73$ (Kaplan et al.) y $0.5$ (Hoffmann et al.). Ambas rectas pasan por el mismo modelo en $10^{18}$ FLOPs. Solo sus pendientes proceden de los estudios. Si el presupuesto aumenta por un factor de $100\times$, el tamaño óptimo del modelo aumenta por un factor de $29\times$ con el primer exponente y de $10\times$ con el segundo. El cuadrado indica la posición de Chinchilla.](../img/mdl-transformers-kaplan-chinchilla.svg)
+![Tamaño óptimo del modelo en función del presupuesto de cómputo de entrenamiento según los dos exponentes publicados, $0.73$ (Kaplan et al.) y $0.5$ (Hoffmann et al.). Ambas rectas pasan por el mismo modelo en $10^{18}$ FLOP. Solo sus pendientes proceden de los estudios. Si el presupuesto aumenta por un factor de $100\times$, el tamaño óptimo del modelo aumenta por un factor de $29\times$ con el primer exponente y de $10\times$ con el segundo. El cuadrado indica la posición de Chinchilla.](../img/mdl-transformers-kaplan-chinchilla.svg)
 
 <!--en:d1633d65-->
 La función `optimum` que aparece a continuación evalúa la :eqref:`eq_chinchilla_optimum` para el presupuesto de entrenamiento de Chinchilla, $C = 5.76 \times 10^{23}$ FLOP. Primero usa las constantes que publicaron Hoffmann et al. y luego las del nuevo ajuste de Besiroglu et al.:
@@ -148,7 +148,7 @@ Un Transformer denso de $L$ capas y anchura $d$ con SwiGLU ($d_{\textrm{ff}} \ap
 
 <!--en:517384ad-->
 1. **Corrección del recuento de FLOP por las puntuaciones de atención ($1 + T / (6d)$).** La :eqref:`eq_six_nd` omite los productos que calculan las puntuaciones de atención y combinan los valores, $\mathbf{Q}\mathbf{K}^\top$ y $\mathbf{A}\mathbf{V}$, así como el producto del cabezal de salida $\mathbf{H}^{(L)}\mathbf{E}^\top$.
-   1. Demuestre que, en un modelo de $L$ bloques, anchura $d$ y longitud de ventana $T$, los productos escalares de la atención requieren $4 L T^2 d$ FLOP por ventana en la pasada hacia adelante ($4 L T d$ FLOPs por token). Demuestre que, al sumar las pasadas hacia adelante y hacia atrás, estos productos requieren $12 L T d$ FLOP por token (o $6 L T d$ cuando FlashAttention aprovecha la estructura triangular de la máscara causal).
+   1. Demuestre que, en un modelo de $L$ bloques, anchura $d$ y longitud de ventana $T$, los productos escalares de la atención requieren $4 L T^2 d$ FLOP por ventana en la pasada hacia adelante ($4 L T d$ FLOP por token). Demuestre que, al sumar las pasadas hacia adelante y hacia atrás, estos productos requieren $12 L T d$ FLOP por token (o $6 L T d$ cuando FlashAttention aprovecha la estructura triangular de la máscara causal).
    2. Calcule el cociente entre $6 L T d$ y $6 N = 72 L d^2$ para demostrar que la atención causal añade al recuento de FLOP de las proyecciones lineales una fracción de $T / (12 d)$ (o de $T / (6 d)$ si se calculan también los bloques de la matriz de atención que están por completo enmascarados). ¿Para qué longitud del contexto $T^*$ requiere la atención tantos FLOP como las proyecciones lineales de Llama 3 8B ($d = 4096$)?
 
 <!--en:f84661f4-->
@@ -173,16 +173,16 @@ Un Transformer denso de $L$ capas y anchura $d$ con SwiGLU ($d_{\textrm{ff}} \ap
    :exlabel:`ex_scaling-laws-training-for-inference`
 
 <!--en:ad025382-->
-6. **Guardado selectivo de activaciones y regla de $8 N D$.** Cuando el guardado selectivo de activaciones se aplica a bloques completos, solo se guarda la entrada $\mathbf{X}^{(\ell-1)}$ de cada bloque durante la pasada hacia adelante ($2 N D$ FLOPs). Durante la retropropagación se repite una vez la pasada hacia adelante de cada bloque antes de calcular los productos matriciales de la pasada hacia atrás ($4 N D$ FLOPs). Demuestre que el guardado selectivo de activaciones cambia la fórmula del cómputo de preentrenamiento de $C \approx 6 N D$ a $C \approx 8 N D$. Al sustituir $6$ por $8$ en la :eqref:`eq_chinchilla_optimum`, determine por qué factores se multiplican $N^*(C)$ y $D^*(C)$ con un presupuesto fijo de $C$ FLOP.
+6. **Guardado selectivo de activaciones y regla de $8 N D$.** Cuando el guardado selectivo de activaciones se aplica a bloques completos, solo se guarda la entrada $\mathbf{X}^{(\ell-1)}$ de cada bloque durante la pasada hacia adelante ($2 N D$ FLOP). Durante la retropropagación se repite una vez la pasada hacia adelante de cada bloque antes de calcular los productos matriciales de la pasada hacia atrás ($4 N D$ FLOP). Demuestre que el guardado selectivo de activaciones cambia la fórmula del cómputo de preentrenamiento de $C \approx 6 N D$ a $C \approx 8 N D$. Al sustituir $6$ por $8$ en la :eqref:`eq_chinchilla_optimum`, determine por qué factores se multiplican $N^*(C)$ y $D^*(C)$ con un presupuesto fijo de $C$ FLOP.
 
 <!--en:128c43b6-->
 [Discusiones](https://d2l.discourse.group/t/36780)
 
 <!--en:e771fb7a-->
-Leyes de escalado de las redes neuronales y entrenamiento óptimo para el presupuesto de cómputo (Chinchilla)<br>**N ≈ 12Ld² y C ≈ 6ND · cuadrícula de escalado con 15 modelos · curvas de igual cómputo · óptimo de Chinchilla · entrenamiento más allá del óptimo para la inferencia**
+Leyes de escalado de las redes neuronales y entrenamiento óptimo para el presupuesto de cómputo (Chinchilla)<br>**N ≈ 12Ld² y C ≈ 6ND · cuadrícula de escalado con 15 modelos · curvas IsoFLOP · óptimo de Chinchilla · entrenamiento más allá del óptimo para la inferencia**
 
 <!--en:01b31777-->
-::: {.slide title="Por qué es imprescindible planificar un entrenamiento de 10²⁵ FLOP antes de iniciarlo"}
+::: {.slide title="Por qué hay que planificar de antemano un entrenamiento de 10²⁵ FLOP"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -225,10 +225,10 @@ En un Transformer denso de $L$ bloques y anchura $d$ con $H_{\text{kv}} = H$ y `
   $$C \approx \underbrace{2 N D}_{\text{forward}} + \underbrace{4 N D}_{\text{backward}} = 6 N D$$
 
 <!--en:3f5f8bbe-->
-- **Pasada hacia adelante ($2P$ FLOPs por token):** $\mathbf{Y} = \mathbf{X}\mathbf{W}$
+- **Pasada hacia adelante ($2P$ FLOP por token):** $\mathbf{Y} = \mathbf{X}\mathbf{W}$.
 
 <!--en:d3bf5a09-->
-- **Pasada hacia atrás ($4P$ FLOPs por token):** Gradiente respecto a las activaciones $\nabla_{\mathbf{X}}\mathcal{L} = (\nabla_{\mathbf{Y}}\mathcal{L})\mathbf{W}^\top$ ($2P$) + gradiente respecto a los pesos $\nabla_{\mathbf{W}}\mathcal{L} = \mathbf{X}^\top(\nabla_{\mathbf{Y}}\mathcal{L})$ ($2P$)
+- **Pasada hacia atrás ($4P$ FLOP por token):** Gradiente respecto a las activaciones $\nabla_{\mathbf{X}}\mathcal{L} = (\nabla_{\mathbf{Y}}\mathcal{L})\mathbf{W}^\top$ ($2P$) + gradiente respecto a los pesos $\nabla_{\mathbf{W}}\mathcal{L} = \mathbf{X}^\top(\nabla_{\mathbf{Y}}\mathcal{L})$ ($2P$).
 
 <!--en:80ec9019-->
 ::: {.slide title="Costo de los productos escalares de la atención"}
@@ -237,7 +237,7 @@ En un Transformer denso de $L$ bloques y anchura $d$ con $H_{\text{kv}} = H$ y `
 [Contribución de la atención al recuento de FLOP]{.kicker}
 
 <!--en:b0e8eced-->
-- En cada bloque, la atención también calcula $\mathbf{Q}\mathbf{K}^\top$ y $\mathbf{A}\mathbf{V}$ ($4Td$ FLOPs por token en la pasada hacia adelante frente a $24d^2$ FLOPs por token para las proyecciones lineales). La corrección relativa es $T / (6d)$ (o $T / (12d)$ si se omiten los bloques enmascarados de la matriz de atención causal).
+- En cada bloque, la atención también calcula $\mathbf{Q}\mathbf{K}^\top$ y $\mathbf{A}\mathbf{V}$ ($4Td$ FLOP por token en la pasada hacia adelante frente a $24d^2$ FLOP por token para las proyecciones lineales). La corrección relativa es $T / (6d)$ (o $T / (12d)$ si se omiten los bloques enmascarados de la matriz de atención causal).
 
 <!--en:8416a8ec-->
 - **Contexto corto ($T \ll 6d$):** La corrección es de apenas $\approx +8\%$ en el GPT entrenado byte a byte ($T = 128, d = 256$).
@@ -318,7 +318,7 @@ Para observar directamente las leyes de escalado de las redes neuronales, se ent
 - **Aumento de $D$ con un tamaño de modelo fijo $N$:** Al cuadruplicar el número de tokens ($4.1\text{M} \to 16.4\text{M}$), la pérdida de validación disminuye en **$0.20\text{--}0.27\text{ nats}$** en todos los tamaños de modelo.
 
 <!--en:dc0bfcc0-->
-::: {.slide title="A igual cómputo, los modelos más pequeños entrenados con más tokens alcanzan menor pérdida"}
+::: {.slide title="Compromiso IsoFLOP: ganan los modelos pequeños entrenados con más tokens"}
 
 <!--en:cc89a756-->
 [Frontera de Pareto del cómputo]{.kicker}
@@ -330,7 +330,7 @@ Para observar directamente las leyes de escalado de las redes neuronales, se ent
 - **Comparación con presupuestos de cómputo similares:**
   - $N = 14.16\text{M}$ con $D = 4.1\text{M}$ ($C = 3.5 \times 10^{14}$): **$1.42\text{ nats}$**
   - $N = 4.72\text{M}$ con $D = 8.2\text{M}$ ($C = 2.3 \times 10^{14}$): **$1.34\text{ nats}$**
-  - $N = 1.77\text{M}$ con $D = 16.4\text{M}$ ($C = 1.7 \times 10^{14}$): **$1.29\text{ nats}$** (la menor pérdida con la *mitad* de los FLOPs del modelo más grande).
+  - $N = 1.77\text{M}$ con $D = 16.4\text{M}$ ($C = 1.7 \times 10^{14}$): **$1.29\text{ nats}$** (la menor pérdida con la *mitad* de los FLOP del modelo más grande).
 
 <!--en:aa7ee6b2-->
 ::: {.slide title="Ley de escalado paramétrica de Chinchilla"}
@@ -343,10 +343,10 @@ Para observar directamente las leyes de escalado de las redes neuronales, se ent
   $$\mathcal{L}(N, D) = L_\infty + \frac{A}{N^\alpha} + \frac{B}{D^\beta}$$
 
 <!--en:d00ebf57-->
-- **Límite inferior de entropía ($L_\infty \approx 1.7\text{--}1.8$):** Entropía irreducible del lenguaje natural
+- **Límite inferior de entropía ($L_\infty \approx 1.7\text{--}1.8$):** Entropía irreducible del lenguaje natural.
 
 <!--en:c0b133b6-->
-- **Capacidad del modelo ($A / N^\alpha$) y tamaño de la muestra de datos ($B / D^\beta$):** Penalizaciones que siguen leyes de potencias con $\alpha \approx 0.35, \beta \approx 0.37$
+- **Capacidad del modelo ($A / N^\alpha$) y tamaño de la muestra de datos ($B / D^\beta$):** Penalizaciones que siguen leyes de potencias con $\alpha \approx 0.35, \beta \approx 0.37$.
 
 <!--en:65d4d0d7-->
 ::: {.slide title="Deducción del reparto óptimo para el presupuesto de cómputo: N*(C) y D*(C)"}
@@ -366,7 +366,7 @@ Para minimizar $\mathcal{L}(N, D)$ con un presupuesto de cómputo fijo $C = 6 N 
 - **Escalado en igual proporción ($a \approx b \approx 0.5$):** Como $\alpha \approx \beta$, al aumentar el cómputo $C$ por un factor de $100\times$, **tanto $N^*$ como $D^*$ aumentan por un factor de $\sim 10\times$**.
 
 <!--en:837229fa-->
-::: {.slide title="Curvas de igual cómputo y trayectoria óptima para el presupuesto de cómputo"}
+::: {.slide title="Curvas IsoFLOP y trayectoria óptima de cómputo"}
 
 <!--en:9914b045-->
 [Intuición geométrica]{.kicker}
@@ -381,7 +381,7 @@ Para minimizar $\mathcal{L}(N, D)$ con un presupuesto de cómputo fijo $C = 6 N 
 - **Regla de los 20 tokens por parámetro:** A lo largo de la trayectoria naranja se cumple $D^* / N^* \approx 20$ tokens por parámetro (`Chinchilla`, con 70 000 millones de parámetros, se entrenó con $1.4\text{T}$ tokens).
 
 <!--en:bc13df1d-->
-::: {.slide title="Curvas de igual cómputo y trayectoria óptima para el presupuesto de cómputo (cont.)"}
+::: {.slide title="Curvas IsoFLOP y trayectoria óptima de cómputo (cont.)"}
 
 <!--en:9914b045-2-->
 [Intuición geométrica]{.kicker}
@@ -402,7 +402,7 @@ Evaluar la expresión en forma cerrada del óptimo $N^*(C), D^*(C)$ para dos aju
 - **Chinchilla (2022) y estudios de replicación:** Al ajustar el horizonte del decaimiento cosenoidal a cada presupuesto de $s$ pasos y contar todos los parámetros y FLOP, se obtiene $N^* \propto C^{0.50}, D^* \propto C^{0.50}$ ($D^* / N^* \approx 20$).
 
 <!--en:d0c703e0-->
-::: {.slide title="Por qué los modelos desplegados se entrenan con muchos más tokens por parámetro de los que indica Chinchilla"}
+::: {.slide title="Por qué los modelos desplegados se entrenan más allá de Chinchilla"}
 
 <!--en:acef1204-->
 [Escalado que tiene en cuenta la inferencia]{.kicker}
@@ -417,7 +417,7 @@ Comparar los modelos recientes de pesos abiertos con el óptimo de preentrenamie
 - **La pérdida varía poco cerca del óptimo:** Al entrenar `Llama 3 8B` con $15\text{T}$ tokens ($1{,}875\text{ tokens/param}$, con un tamaño de $0.10\times$ el óptimo de Chinchilla para ese presupuesto), la pérdida solo aumenta en $+0.054\text{ nats}$ respecto a la del modelo óptimo según Chinchilla, de $\sim 80\text{B}$ parámetros. A cambio, **el costo de generar cada token de inferencia se reduce por un factor de $\sim 10\times$**.
 
 <!--en:8f110e0c-->
-::: {.slide title="Cómputo durante la vida útil del modelo: equilibrio entre preentrenamiento y atención de solicitudes de inferencia"}
+::: {.slide title="Cómputo en la vida útil: equilibrio entre preentrenamiento e inferencia"}
 
 <!--en:ffcf5006-->
 [Costo total de propiedad]{.kicker}

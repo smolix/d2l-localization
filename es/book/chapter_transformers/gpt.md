@@ -29,7 +29,7 @@ Según el esquema de inicialización de GPT-2 :cite:`Radford.Wu.Child.ea.2019` y
 ## Entrenamiento de un GPT byte a byte con WikiText-103
 
 <!--en:9cc86c11-->
-Para que los experimentos de entrenamiento desde cero sean autónomos y evitar que el tokenizador condicione los resultados, entrenamos el modelo directamente con los bytes UTF-8 sin procesar ($V = 256$) de **WikiText-103** :cite:`Merity.Xiong.Bradbury.ea.2016`. Usamos minilotes (mini-batches) de $B = 64$ ventanas de $T = 128$ bytes cada una ($8{,}192$ tokens por paso):
+Para que los experimentos de entrenamiento desde cero sean autónomos y evitar que el tokenizador condicione los resultados, entrenamos el modelo directamente con los bytes UTF-8 sin procesar ($V = 256$) de **WikiText-103** :cite:`Merity.Xiong.Bradbury.ea.2016`. Usamos minilotes de $B = 64$ ventanas de $T = 128$ bytes cada una ($8{,}192$ tokens por paso):
 
 <!--en:814b7e8f-->
 También definimos un constructor auxiliar `gpt(...)` que crea un `GPT` recién inicializado y listo para el entrenamiento:
@@ -56,7 +56,7 @@ Al evaluar el `GPT` de 6 bloques recién inicializado ($\approx 4.79\textrm{M}$ 
 ### Receta de entrenamiento (`LMOptimizer`)
 
 <!--en:e2373fd9-->
-En el preentrenamiento moderno de modelos de lenguaje de gran tamaño (large language models, LLM) se usa **AdamW** (véase la :numref:`sec_adam`) con los parámetros de momentum habituales $\beta_1 = 0.9, \beta_2 = 0.999$ de forma predeterminada, o con $\beta_2 = 0.95$ en entrenamientos con lotes grandes. Se aplica un **decaimiento selectivo de pesos** (selective weight decay) con $\lambda = 0.1$ solo a las matrices 2D de proyección lineal. Quedan exentos los embeddings, los sesgos y los factores de escala 1D de la normalización. Completan la receta el **calentamiento lineal seguido de un decaimiento cosenoidal de la tasa de aprendizaje** (véase la :numref:`sec_scheduler`) y el **recorte de gradientes por norma global** ($\|\nabla \mathcal{L}\|_2 \le 1.0$):
+En el preentrenamiento moderno de modelos de lenguaje de gran tamaño (large language models, LLM) se usa **AdamW** (véase la :numref:`sec_adam`) con los parámetros de momentum habituales $\beta_1 = 0.9, \beta_2 = 0.999$ de forma predeterminada, o con $\beta_2 = 0.95$ en entrenamientos con lotes grandes. Se aplica un **decaimiento de pesos selectivo** (selective weight decay) con $\lambda = 0.1$ solo a las matrices 2D de proyección lineal. Quedan exentos los embeddings, los sesgos y los factores de escala 1D de la normalización. Completan la receta el **calentamiento lineal seguido de un decaimiento cosenoidal de la tasa de aprendizaje** (véase la :numref:`sec_scheduler`) y el **recorte de gradientes por norma global** ($\|\nabla \mathcal{L}\|_2 \le 1.0$):
 
 <!--en:eaaa29d2-->
 Al entrenar el `GPT` byte a byte de 6 bloques ($d = 256, H = 8, L = 6$, $\approx 4.8\textrm{M}$ parámetros) durante 1000 pasos ($\approx 8.2\textrm{M}$ bytes), la entropía cruzada de validación cae muy por debajo de la entropía empírica de unigramas ($3.17$ nats por byte) y de la de bigramas ($2.45$ nats por byte) del texto de Wikipedia en inglés:
@@ -89,7 +89,7 @@ Con 500 pasos de calentamiento, la magnitud de las salidas de las subcapas se ma
 ### Comparación con un modelo recurrente de referencia con un número similar de parámetros
 
 <!--en:b3e05a88-->
-¿Cómo se compara el `GPT` de 6 bloques con el modelo de lenguaje recurrente (`d2l.RNNLM`, véase la :numref:`sec_rnn-scratch`) si ambos tienen **un número similar de parámetros** ($d_{\textrm{rnn}} = 1920$, $\approx 4.7\textrm{M}$ parámetros) y se entrenan durante el mismo número de pasos? Hacemos un barrido de valores de la tasa de aprendizaje de la RNN en $\{10^{-3}, 2\times 10^{-3}, 4\times 10^{-3}\}$ y comparamos la pérdida de validación en función de la posición dentro de la ventana $t \in \{0, \dots, 127\}$ (`loss_by_position`):
+¿Cómo se compara el `GPT` de 6 bloques con el modelo de lenguaje recurrente (`d2l.RNNLM`, véase la :numref:`sec_rnn-scratch`) si ambos tienen **un número similar de parámetros** ($d_{\textrm{rnn}} = 1920$, $\approx 4.7\textrm{M}$ parámetros) y se entrenan durante el mismo número de pasos? Barremos la tasa de aprendizaje de la RNN en $\{10^{-3}, 2\times 10^{-3}, 4\times 10^{-3}\}$ y comparamos la pérdida de validación en función de la posición dentro de la ventana $t \in \{0, \dots, 127\}$ (`loss_by_position`):
 
 <!--en:ce65c29b-->
 Ahora entrenamos `RNNLM` con dos semillas por cada tasa de aprendizaje máxima candidata del conjunto $\{10^{-3}, 2\times 10^{-3}, 4\times 10^{-3}\}$. Comparamos la mejor ejecución del modelo recurrente con `GPT` en las posiciones $t \in \{0, 1, 4, 16, 64, 127\}$ de la ventana:
@@ -101,7 +101,7 @@ En la posición $t = 0$, con un solo byte de contexto, `GPT` y `RNNLM` tienen ca
 ## Muestreo a partir del modelo
 
 <!--en:0adf0f45-->
-La generación autorregresiva (`GPT.generate`) añade un token en cada paso. El modelo procesa el prefijo actual y divide los logits $\mathbf{z}_t$ de la última posición por una **temperatura de softmax** $\tau > 0$. Si se aplica el filtro, conserva solo los **$k$ logits más altos** y fija los demás en $-\infty$ :cite:`Fan.Lewis.Dauphin.2018`. A continuación, extrae el siguiente token de la distribución $\textrm{softmax}(\mathbf{z}_t / \tau)$ (la decodificación voraz —greedy decoding— corresponde al límite $\tau \to 0$ y se obtiene con `top_k=1`):
+La generación autorregresiva (`GPT.generate`) añade un token en cada paso. El modelo procesa el prefijo actual y divide los logits $\mathbf{z}_t$ de la última posición por una **temperatura de softmax** $\tau > 0$. Si se aplica el filtro, conserva solo los **$k$ logits más altos** y fija los demás en $-\infty$ :cite:`Fan.Lewis.Dauphin.2018`. A continuación, extrae el siguiente token de la distribución $\textrm{softmax}(\mathbf{z}_t / \tau)$. La decodificación voraz (greedy decoding) corresponde al límite $\tau \to 0$ y se obtiene con `top_k=1`:
 
 <!--en:1411ac05-->
 Generamos por muestreo continuaciones de 120 bytes a partir de `'The history of the '` con tres configuraciones de `(temperature, top_k)`. Así vemos que reducir la temperatura y conservar solo los $k$ candidatos más probables mejora la coherencia local a costa de la diversidad:
@@ -170,7 +170,7 @@ Al comparar la configuración de 2019 que usa `load_gpt2()` con la configuració
 3. **Red prealimentada:** Se usa una red con compuerta **`SwiGLU`** (o `GeGLU`) y sin sesgos en lugar de un MLP de dos capas con `GELU`.
 
 <!--en:13a78e81-->
-4. **Caché de inferencia y aumento de la capacidad:** Para reducir la caché KV se recurre a la **atención de consultas agrupadas (GQA)**, la **atención con ventana deslizante** o la **compresión latente de bajo rango (MLA)** (véase la :numref:`sec_kv-cache`). Las capas de **mezcla de expertos (MoE)** (véase la :numref:`sec_moe`) permiten aumentar el número total de parámetros sin aumentar el número de operaciones de punto flotante por token.
+4. **Caché de inferencia y aumento de la capacidad:** Para reducir la caché KV se recurre a la **atención de consultas agrupadas (GQA)**, la **atención con ventana deslizante** o la **compresión latente de rango bajo (MLA)** (véase la :numref:`sec_kv-cache`). Las capas de **mezcla de expertos (MoE)** (véase la :numref:`sec_moe`) permiten aumentar el número total de parámetros sin aumentar el número de operaciones de punto flotante por token.
 
 <!--en:6e007488-->
 :Arquitecturas de siete familias de modelos de pesos abiertos según sus informes técnicos de 2023 a 2025. Atención y caché (véase la :numref:`sec_kv-cache-reduction`). Normalización (véase la :numref:`sec_transformer-block`). Posiciones (véase la :numref:`sec_positional-information`). Mezcla de expertos (véase la :numref:`sec_moe`).
@@ -209,7 +209,7 @@ En un **GPT de solo decodificador**, las $L$ capas causales `TransformerBlock` r
 ## Ejercicios
 
 <!--en:57d0fb9f-->
-1. **Ablación de la receta de entrenamiento (`LMOptimizer`).** `LMOptimizer` combina cuatro componentes: decaimiento selectivo de pesos ($\lambda = 0.1$ solo en las matrices de pesos 2D), calentamiento lineal (100 pasos), decaimiento cosenoidal y recorte de gradientes por norma global ($\|\nabla \mathcal{L}\|_2 \le 1.0$). Entrene el `GPT` byte a byte de 6 bloques durante 1000 pasos con un solo cambio en cada ejecución: (a) aplique el decaimiento de pesos a *todos* los parámetros, incluidos los embeddings y las ganancias de RMSNorm, (b) elimine el calentamiento (`warmup=0`), (c) mantenga constante la tasa de aprendizaje (`lr=2e-3` durante todo el entrenamiento) y (d) elimine el recorte de gradientes. ¿Cuál de estos cambios aumenta más la pérdida de validación?
+1. **Ablación de la receta de entrenamiento (`LMOptimizer`).** `LMOptimizer` combina cuatro componentes: decaimiento de pesos selectivo ($\lambda = 0.1$ solo en las matrices de pesos 2D), calentamiento lineal (100 pasos), decaimiento cosenoidal y recorte de gradientes por norma global ($\|\nabla \mathcal{L}\|_2 \le 1.0$). Entrene el `GPT` byte a byte de 6 bloques durante 1000 pasos con un solo cambio en cada ejecución: (a) aplique el decaimiento de pesos a *todos* los parámetros, incluidos los embeddings y las ganancias de RMSNorm, (b) elimine el calentamiento (`warmup=0`), (c) mantenga constante la tasa de aprendizaje (`lr=2e-3` durante todo el entrenamiento) y (d) elimine el recorte de gradientes. ¿Cuál de estos cambios aumenta más la pérdida de validación?
    :exlabel:`ex_gpt-recipe`
 
 <!--en:15ac0867-->
@@ -254,13 +254,13 @@ Modelos de lenguaje de solo decodificador (GPT)<br>**pila de bloques causales y 
 - **Teacher forcing en paralelo:** En lugar de ejecutar $T$ pasadas hacia adelante por separado para los prefijos de longitudes $1, \dots, T$, un **GPT de solo decodificador** evalúa las $T$ predicciones correspondientes en **una sola pasada hacia adelante en paralelo** con una máscara causal.
 
 <!--en:74e8b455-->
-::: {.slide title="Arquitectura de GPT: embeddings, pila de bloques causales y cabezal con pesos compartidos"}
+::: {.slide title="Arquitectura de GPT: embeddings, pila causal y cabezal compartido"}
 
 <!--en:c12b0ef7-->
 [Vista general de la arquitectura]{.kicker}
 
 <!--en:aa875cfc-->
-- **Embedding de entrada ($\mathbf{E} \in \mathbb{R}^{V \times d}$):** Transforma los identificadores discretos de los tokens $x_1, \dots, x_T$ en un tensor inicial del flujo residual en $\mathbb{R}^{B \times T \times d}$.
+- **Embedding de entrada ($\mathbf{E} \in \mathbb{R}^{V \times d}$):** Transforma los identificadores discretos de los tokens $x_1, \dots, x_T$ en vectores iniciales del flujo residual en $\mathbb{R}^{B \times T \times d}$.
 
 <!--en:2505e568-->
 - **Pila de bloques Transformer causales ($L$ bloques):** Cada `TransformerBlock` aplica al flujo residual autoatención causal y una FFN por posición.
@@ -360,7 +360,7 @@ Se entrena un `GPT` byte a byte de 6 bloques ($V = 256, d = 256, H = 8, L = 6, T
   $$\eta_t = \eta_{\max} \cdot \frac{1}{2}\Bigl(1 + \cos\bigl(\pi \tfrac{t - t_w}{S - t_w}\bigr)\Bigr)$$
 
 <!--en:f55885ee-->
-- **Decaimiento selectivo de pesos ($\lambda = 0.1$ solo en matrices 2D):** Se excluyen los embeddings (`*emb*`), los vectores de ganancia 1D de `RMSNorm` y los sesgos.
+- **Decaimiento de pesos selectivo ($\lambda = 0.1$ solo en matrices 2D):** Se excluyen los embeddings (`*emb*`), los vectores de ganancia 1D de `RMSNorm` y los sesgos.
 
 <!--en:f9117ee3-->
 ::: {.slide title="Curva de entrenamiento y entropías empíricas de referencia"}
@@ -417,7 +417,7 @@ Se entrena un `d2l.RNNLM` con un número similar de parámetros ($d_{\text{rnn}}
 **Por qué aumenta la diferencia al avanzar la posición $t$ en la ventana:** En $t = 0$ (1 byte de contexto), la pérdida de ambos modelos ronda los $2.5\text{ nats}$ (la referencia empírica de bigramas es $2.45$). En las posiciones $t = 16 \dots 127$, la pérdida de la RNN se estabiliza en unos $1.4\text{ nats}$ porque la red debe comprimir el contexto previo a lo largo de $t$ pasos sucesivos con $\tanh$. En cambio, `GPT` atiende directamente a cualquier byte anterior en $O(1)$ saltos y alcanza una pérdida de unos $1.3\text{ nats}$.
 
 <!--en:690e79ce-->
-::: {.slide title="Decodificación autorregresiva: temperatura y selección de los k candidatos más probables"}
+::: {.slide title="Decodificación autorregresiva: temperatura y muestreo top-k"}
 
 <!--en:80006646-->
 [Procedimiento de muestreo]{.kicker}
@@ -427,7 +427,7 @@ Se entrena un `d2l.RNNLM` con un número similar de parámetros ($d_{\text{rnn}}
   $$p_v = \frac{\exp(z_{t,v} / \tau)}{\sum_{u \in \mathcal{V}_k} \exp(z_{t,u} / \tau)}$$
 
 <!--en:c56ebfd4-->
-::: {.slide title="Decodificación autorregresiva: temperatura y selección de los k candidatos más probables (cont.)"}
+::: {.slide title="Decodificación autorregresiva: temperatura y muestreo top-k (cont.)"}
 
 <!--en:80006646-2-->
 [Procedimiento de muestreo]{.kicker}
@@ -494,8 +494,8 @@ Al evaluar el modelo cargado `gpt2` de `124.4M` parámetros en *The Time Machine
 
 <!--en:2320b78c-->
 - **Dos diferencias entre los modelos de vanguardia:**
-  1. **Compresión de la caché KV (§{sec_kv-cache}):** GQA ($32{:}8$ o $64{:}8$), capas de atención local y global en proporción $5{:}1$ (Gemma 3) o MLA con compresión latente de bajo rango (DeepSeek-V3).
-  2. **Dispersidad de la FFN (§{sec_moe}):** Red prealimentada densa con `SwiGLU` frente a una mezcla de expertos de grano fino (MoE, $128$-$256$ expertos).
+  1. **Compresión de la caché KV (§{sec_kv-cache}):** GQA ($32{:}8$ o $64{:}8$), capas de atención local y global en proporción $5{:}1$ (Gemma 3) o MLA con compresión latente de rango bajo (DeepSeek-V3).
+  2. **FFN densa frente a dispersa (§{sec_moe}):** Red prealimentada densa con `SwiGLU` frente a una mezcla de expertos de grano fino (MoE, $128$-$256$ expertos).
 
 <!--en:fa3aece6-->
 ::: {.slide title="Repaso de conceptos: parámetros, perplejidad y simetría"}

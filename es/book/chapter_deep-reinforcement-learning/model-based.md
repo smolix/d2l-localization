@@ -197,7 +197,7 @@ Estas ejecuciones no muestran por qué se queda corto, pero hay tres causas posi
 ### Transiciones imaginadas como datos
 
 <!--en:8fc44cdd-->
-Un modelo también puede alimentar a un algoritmo de aprendizaje sin planificador. Dyna :cite:`Sutton.1990` intercala pasos reales con actualizaciones sobre transiciones muestreadas del modelo, y la optimización de políticas basada en modelos (model-based policy optimization, MBPO) :cite:`Janner.Fu.Zhang.ea.2019` aplica esta idea al actor-crítico suave: cada pocos cientos de pasos reajusta el modelo, despliega el actor actual dentro del modelo durante unos pocos pasos desde estados del búfer de repetición y llena la mayor parte de cada lote de entrenamiento con estas transiciones imaginadas (:numref:`fig_rl_branched_rollouts`). Los datos imaginados son tan abundantes como permita el cómputo. Sin embargo, los errores del modelo se introducen en los valores objetivo del crítico, y MBPO limita el error acumulado medido antes mediante despliegues cortos.
+Un modelo también puede alimentar a un algoritmo de aprendizaje sin planificador. Dyna :cite:`Sutton.1990` intercala pasos reales con actualizaciones sobre transiciones muestreadas del modelo, y la optimización de políticas basada en modelos (model-based policy optimization, MBPO) :cite:`Janner.Fu.Zhang.ea.2019` aplica esta idea al actor-crítico suave: cada pocos cientos de pasos reajusta el modelo, despliega el actor actual dentro del modelo durante unos pocos pasos desde estados del búfer de repetición y llena la mayor parte de cada lote de entrenamiento con estas transiciones imaginadas (:numref:`fig_rl_branched_rollouts`). Los datos imaginados son tan abundantes como permita el cómputo. Sin embargo, los errores del modelo se introducen en los valores objetivo del crítico, y MBPO limita la acumulación del error medida antes mediante despliegues cortos.
 
 <!--en:433be11a-->
 ![Representación esquemática de despliegues ramificados. Los despliegues imaginados cortos (naranja, línea discontinua), aquí de tres pasos del modelo cada uno, parten de estados reales del búfer de repetición (azul), de modo que el error del modelo (la banda sombreada) solo se acumula durante unos pocos pasos. Un despliegue imaginado largo desde el primer estado (gris, línea punteada) se desvía de los datos.](../img/mdl-rl-branched-rollouts.svg)
@@ -332,7 +332,7 @@ Una transición registra cómo evoluciona el entorno, y una red ajustada a las t
    paso.
     1. En CartPole, ajuste un `DynamicsModel` con un estado de cuatro
        dimensiones a 5000 transiciones de acciones aleatorias; deje que el
-       ángulo del poste y la posición del carro decidan la terminación según la
+       ángulo de la barra y la posición del carro decidan la terminación según la
        regla conocida de CartPole.
     1. Entrene la DQN de la :numref:`sec_dqn` durante 10 000 pasos y actúe de
        forma voraz de dos maneras: mediante $\operatorname{argmax}_a Q(s, a)$ y
@@ -347,7 +347,7 @@ Una transición registra cómo evoluciona el entorno, y una red ajustada a las t
 [Discusiones](https://d2l.discourse.group/t/36872)
 
 <!--en:b5ae5fe4-->
-RL profundo basado en modelos: modelos del mundo aprendidos y planificación<br>**regresión de la dinámica · acumulación de error en despliegues · MPC por disparo aleatorio · arranques en caliente · destilación de políticas · Dyna y MBPO**
+RL profundo basado en modelos: modelos del mundo aprendidos y planificación<br>**regresión de la dinámica · acumulación del error en despliegues · MPC por disparo aleatorio · arranques en caliente · destilación de políticas · Dyna y MBPO**
 
 <!--en:8c9c520e-->
 ::: {.slide title="Por qué cada transición enseña más que un valor escalar"}
@@ -596,7 +596,7 @@ Partiendo de 1 episodio aleatorio (200 pasos), `mpc_run` alterna entre reajustar
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:d319f8f5-->
-Razonar estas tres preguntas de diseño basado en modelos:
+Tres preguntas de diseño basado en modelos:
 
 <!--en:5310b0cb-->
 1. **Compromiso del horizonte de planificación:** En Pendulum ($\Delta t = 0.05\text{ s}$), ¿qué falla si se acorta el horizonte del disparo aleatorio de $n = 25$ a $n = 5$, y qué falla si se alarga a $n = 100$?
@@ -611,7 +611,7 @@ Razonar estas tres preguntas de diseño basado en modelos:
 **Respuestas:**
 
 <!--en:8e1a8e21-->
-1. Con **$n = 5$ ($0.25\text{ s}$)**, el planificador es demasiado miope para ver que bombear energía abajo rinde frutos $20$ pasos después cerca de la vertical; con **$n = 100$ ($5.0\text{ s}$)**, los errores acumulados en lazo abierto convierten las recompensas predichas tardías en puro ruido.
+1. Con **$n = 5$ ($0.25\text{ s}$)**, el planificador es demasiado miope para ver que bombear energía abajo rinde frutos $20$ pasos después cerca de la vertical; con **$n = 100$ ($5.0\text{ s}$)**, la acumulación del error en lazo abierto convierte las recompensas predichas tardías en puro ruido.
 
 <!--en:d84aa0c0-->
 2. Cuando $\Delta t = 0.05\text{ s}$, $s' \approx s$, por lo que la predicción directa dedica la mayor parte de su capacidad a aprender la aplicación identidad $s' = s$, y el MSE sin estandarizar queda dominado por la recompensa $r \in [-16, 0]$ ($\text{var} \sim 20$) frente a $\Delta\cos\vartheta$ ($\text{var} \sim 0.01$).
@@ -620,7 +620,7 @@ Razonar estas tres preguntas de diseño basado en modelos:
 3. Las 5 redes coinciden estrechamente en el semicírculo inferior (donde se encuentran los datos de entrenamiento) y **discrepan con fuerza en el semicírculo superior no visitado**, lo que convierte la varianza del ensamble en una señal eficaz de incertidumbre epistémica (PETS; Chua et al., 2018).
 
 <!--en:96b6f310-->
-::: {.slide title="Resumen: aprendizaje por refuerzo profundo basado en modelos"}
+::: {.slide title="Resumen: aprendizaje profundo por refuerzo basado en modelos"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}
@@ -629,7 +629,7 @@ Razonar estas tres preguntas de diseño basado en modelos:
 | Método / Componente | Mecanismo matemático | Ventaja principal | Limitación principal |
 
 <!--en:17cd8704-->
-| **MLP de deltas de estado ($\hat{f}_\phi$)** | $\hat{s}' = s + \sigma_{\Delta s} f_\phi((s,a-\mu_x)/\sigma_x) + \mu_{\Delta s}$ | Aprende la física global a partir de $200$ pasos | Error acumulado en despliegues de $k$ pasos |
+| **MLP de deltas de estado ($\hat{f}_\phi$)** | $\hat{s}' = s + \sigma_{\Delta s} f_\phi((s,a-\mu_x)/\sigma_x) + \mu_{\Delta s}$ | Aprende la física global a partir de $200$ pasos | Acumulación del error en despliegues de $k$ pasos |
 
 <!--en:cd69d0f4-->
 | **MPC por disparo aleatorio** | $\operatorname{argmax}_{A^{(j)}} \sum_{t=0}^{n-1} \hat{r}_t^{(j)}$, ejecutar solo $a_0^\star$ | La replanificación evita la acumulación de errores | Alto cómputo en tiempo de prueba ($J \times n$ llamadas al modelo) |

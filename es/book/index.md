@@ -80,7 +80,7 @@ pagetitle: "Dive into Deep Learning"
       <p>Use esta parte como obra de consulta rápida o estudie los seis capítulos: álgebra lineal, cálculo, optimización, probabilidad y aprendizaje estadístico, teoría de la información y dinámica.</p>
 
 <!--en:15891f85-->
-      <p class="after">Al terminar, podrá seguir todas las derivaciones del texto principal y leer artículos de investigación que dan estos conocimientos por supuestos.</p>
+      <p class="after">Al terminar, podrá seguir todas las deducciones del texto principal y leer artículos de investigación que dan estos conocimientos por supuestos.</p>
 
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">Leer en línea</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">Descargar el PDF</a></p>
@@ -119,7 +119,7 @@ pagetitle: "Dive into Deep Learning"
       <h3>Ponga en práctica lo aprendido</h3>
 
 <!--en:3528f79c-->
-      <p>Cada sección termina con ejercicios que van desde comprobar derivaciones matemáticas hasta ampliar el código para experimentar con él. <a href="chapter_linear-classification/softmax-regression-scratch.html#exercises">Pruebe los ejercicios de la sección de regresión softmax que acaba de ver</a>.</p>
+      <p>Cada sección termina con ejercicios que van desde comprobar deducciones matemáticas hasta ampliar el código para experimentar con él. <a href="chapter_linear-classification/softmax-regression-scratch.html#exercises">Pruebe los ejercicios de la sección de regresión softmax que acaba de ver</a>.</p>
 
 <!--en:4d24a497-->
       <h3>Pregunte en el foro</h3>
@@ -131,7 +131,7 @@ pagetitle: "Dive into Deep Learning"
       <h3>Consulte los fundamentos matemáticos</h3>
 
 <!--en:c4e8d717-->
-      <p>Cuando el texto principal remite a una demostración o a una derivación más detallada, encontrará el desarrollo completo en los seis capítulos de <a href="chapter_mathematics-for-deep-learning/index.html">Matemáticas para el aprendizaje profundo</a>.</p>
+      <p>Cuando el texto principal remite a una demostración o a una deducción más detallada, encontrará el desarrollo completo en los seis capítulos de <a href="chapter_mathematics-for-deep-learning/index.html">Matemáticas para el aprendizaje profundo</a>.</p>
 
 <!--en:f5094600-->
       <h3>Elija su framework</h3>

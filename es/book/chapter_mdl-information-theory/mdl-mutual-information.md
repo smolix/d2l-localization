@@ -64,7 +64,7 @@ probabilidades de $2 \times 2$, que reaparecerá como ejemplo a lo largo de la
 sección.
 
 <!--en:5c4e12c1-->
-### Entropía conjunta y entropía condicional
+### Entropía conjunta y condicional
 
 <!--en:eeb1e15c-->
 Sea $X$ un bit equiprobable y sea $Y$ una copia de $X$ que se invierte con
@@ -208,8 +208,7 @@ variables en aprendizaje profundo (activaciones, gradientes y embeddings) son
 continuas. Hay un caso continuo que se puede calcular por completo a mano: la
 gaussiana bivariada. Servirá como nuestro segundo ejemplo a lo largo de la
 sección y constituirá la base tanto de la curva de tasa-distorsión como del
-cuello de botella de información (information bottleneck) más
-adelante. Para densidades continuas, las entropías discretas se sustituyen por
+cuello de botella de información más adelante. Para densidades continuas, las entropías discretas se sustituyen por
 las entropías diferenciales $h$ de la :numref:`subsec_mdl-differential-entropy`,
 que pueden ser negativas y dependen de las unidades de medida. La definición KL
 de la información mutua no sufre ninguno de estos dos inconvenientes. Como el
@@ -418,7 +417,7 @@ sistema de coordenadas, no si se alinean sobre una recta.
 <!--en:c38ba4fc-->
 Establecemos ahora los tres resultados prometidos en la introducción. Los dos
 primeros son límites fundamentales: procesar datos no puede crear información,
-y predecir con exactitud requiere una cantidad mínima de esta. Ambos se deducen
+y una predicción exacta requiere una cantidad mínima de esta. Ambos se deducen
 de una sola identidad: la regla de la cadena para la información mutua. El
 tercer resultado convierte la pérdida de entropía cruzada de cualquier modelo
 probabilístico en una cota inferior directa sobre la información que contiene
@@ -613,7 +612,7 @@ capa inyecta ruido o produce una salida discreta.
 ### La desigualdad de Fano
 
 <!--en:91fffbba-->
-Predecir con exactitud exige información mutua. Un clasificador que alcanza un
+Una predicción exacta exige información mutua. Un clasificador que alcanza un
 $5\%$ de error en $1{,}000$ clases debe recibir una entrada que contenga la
 mayor parte de la entropía de la etiqueta, y la desigualdad de Fano indica
 exactamente cuánta.
@@ -1126,7 +1125,7 @@ convierte en el conocido regularizador KL de un autocodificador variacional.
 <!--en:d6f095fe-->
 1. **Sinergia y el diagrama de Venn.** Sean $X$ y $Y$ bits equiprobables
    independientes y $Z = X \oplus Y$ su disyunción exclusiva, para los cuales
-   en esta sección calculamos $I(X;Y) = 0$ e $I(X;Y \mid Z) = \ln 2$.
+   en la sección se calculó $I(X;Y) = 0$ e $I(X;Y \mid Z) = \ln 2$.
     1. ¿Cuáles de las cadenas de Markov $X \to Z \to Y$, $X \to Y \to Z$ y
        $Y \to X \to Z$ se cumplen? Por tanto, ¿qué dice la desigualdad de
        procesamiento de datos sobre esta terna?
@@ -1194,9 +1193,9 @@ convierte en el conocido regularizador KL de un autocodificador variacional.
 1. **El certificado de pérdida y Fano.** Un clasificador de $k=10$ clases
    equilibradas tiene un error de prueba $P_e=0.08$ y una pérdida de prueba
    $L=0.30$ nats.
-    1. ¿Cuántos nats de $I(X;Y)$ certifica la desigualdad de Fano
-       (:eqref:`eq_mdl-fano`), y cuántos el certificado de pérdida
-       (:eqref:`eq_mdl-info-certificate`)?
+    1. ¿Cuántos nats de $I(X;Y)$ certifica la desigualdad de
+       Fano (:eqref:`eq_mdl-fano`), y cuántos certifica el certificado de
+       pérdida (:eqref:`eq_mdl-info-certificate`)?
     1. Para cualquier estimación $\hat Y=g(X)$ con probabilidad de error $P_e$,
        considere el modelo $q(y\mid x)$ que asigna probabilidad $1-P_e$ a
        $y=g(x)$ y reparte $P_e$ de manera uniforme entre las otras $k-1$
@@ -1254,8 +1253,8 @@ convierte en el conocido regularizador KL de un autocodificador variacional.
 
 <!--en:5157012c-->
 1. **La cota de tasa de un autocodificador variacional.** Sea
-   $X\sim\mathcal N(0,1)$, sea el codificador $Z=X+\sigma\epsilon$ como en la
-   :numref:`subsec_mdl-gaussian-bottleneck`, de modo que
+   $X\sim\mathcal N(0,1)$, sea el codificador $Z=X+\sigma\epsilon$ como en
+   la :numref:`subsec_mdl-gaussian-bottleneck`, de modo que
    $p(z\mid x)=\mathcal N(z;x,\sigma^2)$, y sea la distribución a priori
    $r=\mathcal N(0,1)$. Utilice
    $D_{\textrm{KL}}\big(\mathcal N(\mu,s^2)\,\|\,\mathcal N(0,1)\big)=\tfrac12(\mu^2+s^2-1-\log s^2)$.
@@ -1304,7 +1303,7 @@ Sea $X \in \{0, 1\}$ un bit equiprobable ($H(X) = \ln 2 \approx 0.693\text{ nats
 ::: {.slide title="Información mutua: divergencia KL respecto a la independencia"}
 
 <!--en:55623f5d-->
-[Definición central]{.kicker}
+[Definición fundamental]{.kicker}
 
 <!--en:3c47a1ee-->
 Si $X$ y $Y$ fueran independientes, su distribución conjunta sería el producto de sus marginales $P_X \otimes P_Y$. La **información mutua** es la divergencia KL desde la distribución conjunta real hasta el producto independiente:
@@ -1637,7 +1636,7 @@ Resolver estos tres problemas:
 [Ideas clave]{.kicker}
 
 <!--en:aa4f0aae-->
-| Concepto / Teorema | Fórmula matemática | Invariancia / Cota clave | Papel en el aprendizaje profundo |
+| Concepto / teorema | Fórmula matemática | Invariancia / cota clave | Papel en el aprendizaje profundo |
 
 <!--en:ee62a718-->
 | **Información mutua** | $I(X; Y) = D_{\textrm{KL}}(P_{X,Y} \| P_X \otimes P_Y)$ | $I(\phi(X); \psi(Y)) = I(X; Y)$ para biyecciones | Mide dependencias no lineales arbitrarias en nats |

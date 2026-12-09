@@ -1,5 +1,5 @@
 <!--en:7902ddfd-->
-# Lecturas adicionales
+# Lecturas complementarias
 
 <!--en:0f8c5028-->
 La lista al final de esta sección reúne libros y cursos que acompañan lo que
@@ -106,7 +106,7 @@ principal limitación de modelado.
 ## Estimación y pruebas
 
 <!--en:e1cc6019-->
-Los intervalos de confianza y las pruebas de hipótesis de la
+Los intervalos de confianza y los contrastes de hipótesis de la
 :numref:`sec_mdl-statistics` se apoyaban en tres comodidades: una aproximación
 gaussiana, un modelo conocido para los errores o un tamaño de muestra fijado
 antes de observar los datos. Cada uno de los tres temas siguientes muestra qué
@@ -383,7 +383,7 @@ perjudicar cuando el modelo generativo se ajusta mal a los datos.
 - [Mathematics for Machine Learning — Deisenroth, Faisal & Ong](https://mml-book.github.io/): el capítulo 6 ofrece un repaso autocontenido de probabilidad y distribuciones, incluida la familia exponencial de la :numref:`sec_mdl-exponential-family`.
 
 <!--en:17001375-->
-- [All of Statistics — Wasserman](https://www.stat.cmu.edu/~larry/all-of-statistics/): un tratamiento conciso y pensado para informáticos de la estimación, las pruebas de hipótesis, los intervalos de confianza y el bootstrap, que abarca la :numref:`sec_mdl-statistics` y la :numref:`sec_mdl-maximum_likelihood`; la página complementaria incluye fe de erratas, código y conjuntos de datos.
+- [All of Statistics — Wasserman](https://www.stat.cmu.edu/~larry/all-of-statistics/): un tratamiento conciso y pensado para informáticos de la estimación, los contrastes de hipótesis, los intervalos de confianza y el bootstrap, que abarca la :numref:`sec_mdl-statistics` y la :numref:`sec_mdl-maximum_likelihood`; la página complementaria incluye fe de erratas, código y conjuntos de datos.
 
 <!--en:44e50319-->
 - [Computer Age Statistical Inference — Efron & Hastie](https://hastie.su.domains/CASI/): explora el bootstrap, las pruebas a gran escala y la relación entre la inferencia frecuentista y la inferencia bayesiana, como complemento de la :numref:`sec_mdl-statistics`.

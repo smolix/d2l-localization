@@ -77,7 +77,7 @@ Esta es la *inicialización de He* (o *inicialización de Kaiming*, :cite:`He.Zh
 Comparemos primero las inicializaciones $\mathcal{N}(0, 0.01^2)$, de Xavier ($\tau^2 = 1/256$) y de He ($\tau^2 = 2/256$) con el experimento sintético `moments(*relu, ...)`, que recorre las 10 capas de una red ReLU:
 
 <!--en:17810156-->
-Con $\mathcal{N}(0, 0.01^2)$, la media de los cuadrados de las activaciones cae hasta $\sim 10^{-19}$ en la capa 10. Con Xavier, se reduce a la mitad en cada capa ReLU ($\sim 2^{-10} \approx 10^{-3}$ en la capa 10). Con la inicialización de He, tanto la media de los cuadrados de las activaciones como la de los gradientes se mantienen en la escala $O(1)$. Para ver cómo influye la propagación de las señales en el entrenamiento, definimos `DeepMLP`, un clasificador con 10 capas ocultas ReLU. La función `std(n_in, n_out)` fija la desviación estándar de los pesos iniciales de cada capa:
+Con $\mathcal{N}(0, 0.01^2)$, la media de los cuadrados de las activaciones cae hasta $\sim 10^{-19}$ en la capa 10. Con Xavier, se reduce a la mitad en cada capa ReLU ($\sim 2^{-10} \approx 10^{-3}$ en la capa 10). Con la inicialización de He, tanto la media de los cuadrados de las activaciones como la de los gradientes se mantienen en la escala $O(1)$. Para ver cómo influye esta propagación de la varianza en el entrenamiento real, definimos `DeepMLP`, un clasificador con 10 capas ocultas ReLU parametrizado por una regla `std(n_in, n_out)` que fija la desviación estándar inicial de cada capa:
 
 <!--en:679f4878-->
 En los tres experimentos usamos exactamente la misma arquitectura y los mismos hiperparámetros. Solo cambia `std(n_in, n_out)`. Comparemos las curvas de entrenamiento y la exactitud final de validación de cada experimento.
@@ -101,7 +101,7 @@ Sin embargo, la inicialización por sí sola no resuelve todos los problemas de 
 ## Simetría entre unidades ocultas
 
 <!--en:44ae8e55-->
-¿Por qué deben ser *aleatorios* los pesos iniciales? ¿Qué ocurre si asignamos a cada elemento de $\mathbf{W}^{(1)}$ la constante determinista $c = \sqrt{2 / n_{\textrm{in}}}$? La razón es la simetría de permutación entre las unidades ocultas de una capa. Supongamos que al inicio todas las columnas de $\mathbf{W}^{(1)}$ son idénticas entre sí y que también lo son todas las filas de $\mathbf{W}^{(2)}$. Entonces, cada unidad oculta calcula la misma activación en la pasada hacia adelante y recibe el mismo gradiente en la pasada hacia atrás. El SGD actualiza todas las unidades de la misma manera en cada paso, de modo que una capa de 256 unidades actúa como una sola neurona. Comprobemos qué ocurre en una capa de 16 unidades con pesos a la escala de He. Con pesos constantes, las columnas del gradiente son idénticas (la diferencia entre unidades es `0.00`). Con pesos aleatorios a esa misma escala, el gradiente de cada unidad tiene una dirección distinta.
+¿Por qué deben ser *aleatorios* los pesos iniciales en lugar de asignar a cada elemento de $\mathbf{W}^{(1)}$ la constante determinista $c = \sqrt{2 / n_{\textrm{in}}}$? Por la simetría de permutación entre las unidades ocultas de una capa: si todas las columnas de $\mathbf{W}^{(1)}$ empiezan idénticas (y también todas las filas de $\mathbf{W}^{(2)}$), cada unidad oculta calcula idéntica activación en la pasada hacia adelante, recibe el mismo gradiente en la pasada hacia atrás y experimenta igual actualización del SGD en cada paso, con lo que una capa de 256 unidades se reduce a una sola neurona efectiva. Comprobemos en una capa de 16 unidades que unos pesos constantes a la escala de He producen columnas de gradiente idénticas (diferencia de `0.00` entre unidades), mientras que unos pesos aleatorios a la escala de He dan a cada unidad una dirección de gradiente distinta:
 
 <!--en:30ac03ff-->
 ## Resumen
@@ -197,7 +197,7 @@ Estabilidad numérica e inicialización que preserva la varianza<br>**desvanecim
 - **Sigmoide ($\mathbb{E}[\sigma'(z)^2] \le 1/16$):** Incluso con $h\tau^2 = 1$, la varianza se reduce al menos $16\times$ por capa (factor acumulado $\le 1.5 \times 10^{-11}$ tras $9$ saltos).
 
 <!--en:c5fffff4-->
-::: {.slide title="Comprobación empírica a lo largo de 10 capas"}
+::: {.slide title="Verificación empírica a lo largo de 10 capas"}
 
 <!--en:94c7300a-->
 [Medición del desvanecimiento y la explosión del gradiente]{.kicker}
@@ -275,7 +275,7 @@ Estabilidad numérica e inicialización que preserva la varianza<br>**desvanecim
 [Construcción de una red profunda]{.kicker}
 
 <!--en:396523d9-->
-Para comprobar cómo la escala inicial de los pesos determina si la red se puede entrenar, `DeepMLP(std, lr, depth=10, width=256)` apila $10$ capas ocultas ReLU ($784 \to 256 \times 10 \to 10$) e inicializa los pesos de cada capa con la desviación estándar `std(n_in, n_out)`.
+Para comprobar cómo la escala inicial de los pesos determina si la red se puede entrenar, `DeepMLP(std, lr, depth=10, width=256)` apila $10$ capas ocultas ReLU ($784 \to 256 \times 10 \to 10$) e inicializa los pesos de cada capa con la desviación estándar `std(n_in, n_out)`:
 
 <!--en:0c33c1bf-->
 ::: {.slide title="Entrenamiento de un MLP de 10 capas con Fashion-MNIST"}
@@ -380,7 +380,7 @@ Las capas lineales estándar de los frameworks *no* usan por defecto la iniciali
 - **Invariancia ante permutaciones:** La salida de un MLP se mantiene si se permutan de la misma manera las columnas de $\mathbf{W}^{(1)}$ y las filas correspondientes de $\mathbf{W}^{(2)}$.
 
 <!--en:cdd4e784-->
-- **El SGD conserva la simetría:** Si todas las columnas de $\mathbf{W}^{(1)}$ tienen inicialmente el mismo valor en cada elemento ($c$) y lo mismo ocurre con las filas de $\mathbf{W}^{(2)}$ ($c_{\textrm{out}}$), todas las unidades ocultas reciben el mismo gradiente (diferencia de `0.00` en el ejemplo anterior). Siguen siendo idénticas durante todo el entrenamiento, de modo que una capa de anchura $h$ equivale a $1$ unidad.
+- **Punto fijo determinista del SGD:** Si todas las columnas de $\mathbf{W}^{(1)}$ empiezan idénticas ($c$) y todas las filas de $\mathbf{W}^{(2)}$ también ($c_{\textrm{out}}$), cada unidad oculta recibe igual gradiente (diferencia de `0.00` en el ejemplo anterior) y permanece idéntica a las demás durante todo el entrenamiento, reduciendo la anchura $h$ a $1$ unidad efectiva.
 
 <!--en:e0e6ac62-->
 ::: {.slide title="Problemas del entrenamiento que la inicialización por sí sola no resuelve"}
@@ -428,7 +428,7 @@ Comprobar la comprensión de la propagación de la varianza y la ruptura de sime
 3. **Pesos nulos:** Si $\mathbf{W}^{(2)} = \mathbf{0}$, entonces $\partial L / \partial \mathbf{H} = (\partial L / \partial \mathbf{O})\mathbf{W}^{(2)\top} = \mathbf{0}$. Por tanto, $\partial L / \partial \mathbf{W}^{(1)} = \mathbf{0}$ para *todas* las unidades ocultas en el paso 1, sea cual sea $\mathbf{b}^{(1)}$. Con pesos de salida nulos, los sesgos aleatorios por sí solos no diferencian los gradientes de los pesos de entrada en ese paso.
 
 <!--en:236a66ff-->
-::: {.slide title="Resumen de la estabilidad numérica y la inicialización"}
+::: {.slide title="Resumen: estabilidad numérica e inicialización"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

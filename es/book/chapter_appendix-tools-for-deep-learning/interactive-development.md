@@ -29,7 +29,7 @@ Un cuaderno consta de dos partes. El *documento* almacena las celdas y las salid
 ![El documento ordena las celdas de arriba abajo; el kernel acumula el estado según el orden de ejecución. Reiniciar y ejecutar todo reproduce el orden del documento (el único que puede reproducir quien lee) y pone de manifiesto la discrepancia.](../img/tools-kernel-state.svg)
 
 <!--en:33eb86c8-->
-La :numref:`fig_tools_kernel_state` muestra el fallo clásico. Durante una sesión de edición, se ejecutó primero una celda de carga de datos y luego se escribió *encima* una celda de definición del modelo; todo funcionó porque el kernel ya tenía `data` en memoria. Ahora el documento cuenta una historia que nunca ocurrió. Quien ejecute las celdas en el orden mostrado, o usted mismo mañana tras un reinicio, se encontrará con un `NameError`.
+La :numref:`fig_tools_kernel_state` muestra el fallo clásico. Durante una sesión de edición, se ejecutó primero una celda de carga de datos y luego se escribió *encima* una celda de definición del modelo; todo funcionó porque el kernel ya tenía `data` en memoria. Ahora el documento cuenta una historia que nunca ocurrió. Quien ejecute las celdas en el orden mostrado —o quien las retome mañana tras un reinicio— se encontrará con un `NameError`.
 
 <!--en:2810c168-->
 Los contadores de ejecución (`In [3]`, `In [1]`, …) numeran las ejecuciones de celdas desde que arrancó el kernel; son pistas históricas, no un grafo de dependencias. El siguiente par de celdas muestra un estado benigno que respeta el orden del documento: la segunda celda funciona solo porque la primera ya se ejecutó.
@@ -211,8 +211,8 @@ Los cuadernos intercalan texto, código y resultados mientras mantienen en memor
    ejecutar el cuaderno. Una comprobación estática lee el documento sin
    ejecutarlo.
     1. Escriba una función que lea un archivo `.ipynb` e informe de todo nombre
-       que una celda de código lea, que no vincule ninguna celda anterior ni
-       sea un nombre integrado, pero que sí vincule una celda posterior.
+       que una celda de código lea, que no asigne ninguna celda anterior ni
+       sea un nombre integrado, pero que sí asigne una celda posterior.
        Convierta comandos mágicos como `%timeit` a Python con
        `IPython.core.inputtransformer2.TransformerManager` antes de analizar
        una celda con `ast`. Pruebe la función en el cuaderno del ejercicio
@@ -221,11 +221,11 @@ Los cuadernos intercalan texto, código y resultados mientras mantienen en memor
        define. Construya un cuaderno en el que el detector lance una falsa
        alarma por este motivo y otro en el que pase por alto un fallo real.
        Corrija la falsa alarma.
-    1. Añada dos advertencias: un nombre que una celda vuelve a vincular
+    1. Añada dos advertencias: un nombre que una celda reasigna
        después de que una celda anterior lo haya leído, y una celda que lee y
-       vuelve a vincular el mismo nombre (como `pixels = pixels / 255`). ¿A qué
+       reasigna el mismo nombre (como `pixels = pixels / 255`). ¿A qué
        fallo del ejercicio :exref:`ex_interactive-development-out-of-order`a y
-       de la ejecución repetida de una celda en el mismo lugar apunta cada
+       de la ejecución repetida de una celda que modifica la misma variable apunta cada
        advertencia? ¿Puede alguna de las dos advertencias distinguir un caso
        inofensivo de uno perjudicial?
    :exlabel:`ex_interactive-development-use-before-define`
@@ -257,8 +257,7 @@ Los cuadernos intercalan texto, código y resultados mientras mantienen en memor
 1. [code] **Medición de tiempo asíncrona en aceleradores.** ● Considere el
    producto de dos matrices de $8192 \times 8192$ en un formato de 16 bits en
    una GPU: bf16 cuando la GPU lo admita, y fp16 en las T4 y P100 de los planes
-   gratuitos de Colab y Kaggle (como configuraremos en la
-   :numref:`sec_hosted_notebooks`), que no tienen unidades bf16. Use una de
+   gratuitos de Colab y Kaggle (como configuraremos en la :numref:`sec_hosted_notebooks`), que no tienen unidades bf16. Use una de
    estas GPU gratuitas si su máquina no dispone de ninguna.
     1. Calcule el tiempo que necesita el producto con el throughput denso que
        indica la ficha técnica de su GPU para este formato o, para una RTX 4090,
@@ -373,7 +372,7 @@ El estado entre celdas es benigno cuando las dependencias fluyen estrictamente h
 - **3. Celdas eliminadas o editadas tras ejecutarse:** Dejan variables obsoletas en RAM (`NameError` al reejecutar) o código visible que ya no coincide con su salida guardada.
 
 <!--en:7845cd24-->
-::: {.slide title="La regla de oro: reiniciar el kernel y ejecutar todas las celdas"}
+::: {.slide title="Regla de oro: reiniciar el kernel y ejecutar todo"}
 
 <!--en:7433f6af-->
 [Verificación]{.kicker}
@@ -505,7 +504,7 @@ Antes de ejecutar experimentos o depurar errores de importación, ejecutar una c
 - **Evitar bloques `try / except` genéricos:** Capturar la excepción e imprimir `"failed"` destruye el marco de ejecución que necesita `%debug`.
 
 <!--en:5223c18c-->
-::: {.slide title="Medición de tiempos con %timeit y trampas de asincronía en GPU"}
+::: {.slide title="Medición con %timeit y trampas de asincronía en GPU"}
 
 <!--en:dd8ecd62-->
 [Medición del rendimiento]{.kicker}

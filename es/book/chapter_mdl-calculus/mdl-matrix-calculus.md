@@ -65,7 +65,7 @@ El cociente desciende de $0.09$ a $0.009$, $0.0009$ y $0.00009$. Tiende a cero, 
 ### Gradientes, hessianas y forma de una derivada
 
 <!--en:99eab6cd-->
-Tanto el gradiente como la hessiana de la :numref:`sec_mdl-multivariable_calculus` son casos particulares de la matriz jacobiana. Verlos así resuelve una duda sobre la forma que surge en toda derivación a mano: si una derivada es una fila o una columna, y cómo debe disponerse la derivada respecto a una matriz.
+Tanto el gradiente como la hessiana de la :numref:`sec_mdl-multivariable_calculus` son casos particulares de la matriz jacobiana. Verlos así resuelve una duda sobre la forma que surge en toda deducción a mano: si una derivada es una fila o una columna, y cómo debe disponerse la derivada respecto a una matriz.
 
 <!--en:3c0fda6b-->
 Para una función escalar $f:\mathbb R^n\to\mathbb R$ ($m=1$), la matriz jacobiana es una sola fila, $\partial f/\partial\mathbf x=[\partial f/\partial x_1,\ldots,\partial f/\partial x_n]$, y la :eqref:`eq_mdl-jacobian-linearization` se convierte en el desarrollo de primer orden $f(\mathbf x+\boldsymbol\delta)\approx f(\mathbf x)+(\partial f/\partial\mathbf x)\,\boldsymbol\delta$. En la :numref:`sec_mdl-multivariable_calculus` escribimos el gradiente como un vector columna. Ambos son la transpuesta uno del otro,
@@ -152,7 +152,7 @@ Un rápido recuento de operaciones concreta esta diferencia. Consideremos $\math
 Estos dos órdenes corresponden a dos sentidos de recorrido a través de la red. Multiplicar desde la izquierda propaga la sensibilidad de la salida hacia atrás a través de las capas, con un costo de un producto matriz-vector por capa. Multiplicar desde la derecha es el orden económico cuando hay un vector columna $\mathbf v$ en el extremo derecho de la cadena: propaga hacia adelante una única dirección de entrada y produce $\mathbf J\mathbf v$. Los algoritmos que automatizan estos dos órdenes se denominan diferenciación automática en modo inverso y en modo directo (:numref:`sec_mdl-matrix-calculus-autodiff`).
 
 <!--en:38e2c0b9-->
-El recuento anterior suponía capas de igual anchura. Cuando los factores tienen formas distintas, ninguno de los dos órdenes de extremo a extremo tiene por qué ser óptimo. En una cadena, la parentización más económica se puede hallar mediante programación dinámica (ejercicio :exref:`ex_mdl-matrix-calculus-chain-order`); en un grafo de cálculo general, el problema es NP-completo :cite:`Naumann.2008`.
+El recuento anterior suponía capas de igual anchura. Cuando los factores tienen formas distintas, ninguno de los dos órdenes de extremo a extremo tiene por qué ser óptimo. En una cadena, la parentización más económica se puede hallar mediante programación dinámica (ejercicio :exref:`ex_mdl-matrix-calculus-chain-order`); en un grafo computacional general, el problema es NP-completo :cite:`Naumann.2008`.
 
 <!--en:0029658b-->
 ## Derivadas respecto a vectores y matrices
@@ -200,7 +200,7 @@ un producto exterior de rango uno entre el residuo y la entrada, automáticament
 ### Reglas hacia atrás de una capa
 
 <!--en:fa1d68a4-->
-Dentro de una red, una capa $\mathbf Y=\mathbf F(\mathbf X)$ es un paso en un cálculo largo que termina en una pérdida escalar $\ell$. Formar su matriz jacobiana completa queda fuera de toda cuestión: una matriz de pesos de $1000\times1000$ aplicada a un minilote de $1000$ ejemplos produce $10^6$ salidas a partir de $10^6$ pesos, de modo que la matriz jacobiana de las salidas respecto a los pesos tendría $10^{12}$ elementos. Por fortuna, la retropropagación necesita mucho menos. Todo lo que debe hacer una capa es transformar el gradiente de la pérdida respecto a su salida en los gradientes respecto a sus entradas y pesos. Siguiendo la :numref:`subsec_mdl-backpropagation`, escribimos $\bar{\mathbf Y}=\nabla_{\mathbf Y}\ell$ para el adjunto de $\mathbf Y$, que ahora es una matriz de la misma forma que $\mathbf Y$ y contiene la derivada total de la pérdida respecto a cada elemento de $\mathbf Y$.
+Dentro de una red, una capa $\mathbf Y=\mathbf F(\mathbf X)$ es un paso en un cálculo largo que termina en una pérdida escalar $\ell$. Formar su matriz jacobiana completa resulta inviable: una matriz de pesos de $1000\times1000$ aplicada a un minilote de $1000$ ejemplos produce $10^6$ salidas a partir de $10^6$ pesos, de modo que la matriz jacobiana de las salidas respecto a los pesos tendría $10^{12}$ elementos. Por fortuna, la retropropagación necesita mucho menos. Todo lo que debe hacer una capa es transformar el gradiente de la pérdida respecto a su salida en los gradientes respecto a sus entradas y pesos. Siguiendo la :numref:`subsec_mdl-backpropagation`, escribimos $\bar{\mathbf Y}=\nabla_{\mathbf Y}\ell$ para el adjunto de $\mathbf Y$, que ahora es una matriz de la misma forma que $\mathbf Y$ y contiene la derivada total de la pérdida respecto a cada elemento de $\mathbf Y$.
 
 <!--en:04dfef0b-->
 **Proposición (regla hacia atrás de una capa).** *Sea $\mathbf Y=\mathbf F(\mathbf X)$ diferenciable en $\mathbf X$ y sea $\ell$ una función escalar diferenciable de $\mathbf Y$. Entonces el adjunto $\bar{\mathbf X}$ de la composición $\ell(\mathbf F(\mathbf X))$ es la única matriz que satisface*
@@ -212,7 +212,7 @@ Dentro de una red, una capa $\mathbf Y=\mathbf F(\mathbf X)$ es un paso en un c�
 **Demostración.** Por la regla de la cadena (:eqref:`eq_mdl-jacobian-chain`), considerando las matrices como vectores aplanados, la parte lineal de la composición es la parte lineal de $\ell$ aplicada a la parte lineal de $\mathbf F$: $d\ell=\langle\bar{\mathbf Y},d\mathbf Y\rangle$. Como $d\mathbf Y$ es lineal en $d\mathbf X$, también lo es $d\ell$, lo que significa que puede escribirse como $\langle\mathbf M,d\mathbf X\rangle$ para una única matriz $\mathbf M$. Por la :eqref:`eq_mdl-differential-rule`, $\mathbf M=\bar{\mathbf X}$. $\blacksquare$
 
 <!--en:cafb61c0-->
-En la práctica, aplicar esta proposición equivale a aplicar la regla de traslado. Para una capa vectorial con $d\mathbf y=\mathbf J\,d\mathbf x$, se obtiene $\langle\bar{\mathbf y},\mathbf J\,d\mathbf x\rangle=\langle\mathbf J^\top\bar{\mathbf y},d\mathbf x\rangle$, de modo que $\bar{\mathbf x}=\mathbf J^\top\bar{\mathbf y}$: la regla hacia atrás de una capa es la transpuesta de su linealización. La transpuesta de una transformación lineal también se denomina su adjunto, de donde procede el nombre. Escrito como $\bar{\mathbf x}^\top=\bar{\mathbf y}^\top\mathbf J$, esto corresponde a un solo paso del orden de izquierda a derecha en la :eqref:`eq_mdl-jacobian-product`. El producto de un vector fila por una matriz jacobiana recibe el nombre de *producto vector-jacobiana* (vector–Jacobian product, VJP). La proposición permite calcularlo para variables matriciales sin llegar a formar la matriz jacobiana.
+En la práctica, aplicar esta proposición equivale a aplicar la regla de traslado. Para una capa vectorial con $d\mathbf y=\mathbf J\,d\mathbf x$, se obtiene $\langle\bar{\mathbf y},\mathbf J\,d\mathbf x\rangle=\langle\mathbf J^\top\bar{\mathbf y},d\mathbf x\rangle$, de modo que $\bar{\mathbf x}=\mathbf J^\top\bar{\mathbf y}$: la regla hacia atrás de una capa es la transpuesta de su linealización. La transpuesta de una transformación lineal también se denomina su adjunto, de donde procede el nombre. Escrito como $\bar{\mathbf x}^\top=\bar{\mathbf y}^\top\mathbf J$, esto corresponde a un solo paso del orden de izquierda a derecha en la :eqref:`eq_mdl-jacobian-product`. El producto de un vector fila por una matriz jacobiana recibe el nombre de *producto vector-jacobiana* (vector-Jacobian product, VJP). La proposición permite calcularlo para variables matriciales sin llegar a formar la matriz jacobiana.
 
 <!--en:0eaf380a-->
 La derivada más frecuente en aprendizaje profundo es la de un producto matricial. Según procesemos un minilote o un solo vector, los pesos se sitúan a la derecha o a la izquierda de los datos, así que deduzcamos ambas disposiciones a la vez. Un minilote $\mathbf X\in\mathbb R^{n\times d}$ con un ejemplo por fila (la convención seguida en todo el texto principal) multiplica la matriz de pesos $\mathbf W\in\mathbb R^{d\times q}$ para producir $\mathbf Y=\mathbf X\mathbf W$. La regla del producto da $d\mathbf Y=d\mathbf X\,\mathbf W+\mathbf X\,d\mathbf W$, y la regla de traslado separa el producto interno en un término por variable: $\langle\bar{\mathbf Y},d\mathbf X\,\mathbf W\rangle+\langle\bar{\mathbf Y},\mathbf X\,d\mathbf W\rangle =\langle\bar{\mathbf Y}\mathbf W^\top,d\mathbf X\rangle+\langle\mathbf X^\top\bar{\mathbf Y},d\mathbf W\rangle$. Al leer ambos coeficientes obtenemos
@@ -281,7 +281,7 @@ En la práctica, las bibliotecas fusionan softmax y la entropía cruzada en una 
 Los valores propios son $0$, $0.079$ y $0.378$: un cero, correspondiente a la dirección $\mathbf 1$, y dos valores positivos. Para el valor objetivo one-hot, el gradiente de la pérdida fusionada es $\mathbf p-\mathbf y=(0.2537,-0.9434,0.6897)$, lo que coincide con nuestro cálculo a mano. Para el valor objetivo two-hot, sin embargo, devuelve $(-0.4926,-0.8868,1.3793)$, que es $2\mathbf p-\mathbf y$ en lugar del $\mathbf p-\mathbf y$ impreso a su lado. «Predicción menos valor objetivo» es una propiedad de los valores objetivo que suman uno, no de la pérdida por sí sola.
 
 <!--en:2673f521-->
-Aquí multiplicamos $\mathbf J_K\cdots\mathbf J_1$ a mano para una cadena sencilla de tres capas. En la práctica, un programa debe manejar grafos de cálculo arbitrarios que se ramifican y convergen, conservar los valores de la pasada hacia adelante que necesita cada regla hacia atrás y calcular todos los gradientes con un costo que se mantenga como un pequeño múltiplo constante del costo de evaluar la red, sin importar cuántos parámetros tenga. Ese programa es la diferenciación automática, el tema de la :numref:`sec_mdl-matrix-calculus-autodiff`.
+Aquí multiplicamos $\mathbf J_K\cdots\mathbf J_1$ a mano para una cadena sencilla de tres capas. En la práctica, un programa debe manejar grafos computacionales arbitrarios que se ramifican y convergen, conservar los valores de la pasada hacia adelante que necesita cada regla hacia atrás y calcular todos los gradientes con un costo que se mantenga como un pequeño múltiplo constante del costo de evaluar la red, sin importar cuántos parámetros tenga. Ese programa es la diferenciación automática, el tema de la :numref:`sec_mdl-matrix-calculus-autodiff`.
 
 <!--en:30ac03ff-->
 ## Resumen
@@ -314,8 +314,8 @@ ambas y exige una prueba numérica con una matriz no simétrica.
    con $\mathbf W_1\in\mathbb R^{h\times n}$, $\mathbf b\in\mathbb R^h$,
    $\mathbf W_2\in\mathbb R^{m\times h}$ y la activación ReLU elemento a elemento
    $\boldsymbol\varphi$. Suponga que ningún elemento de la preactivación
-   $\mathbf W_1\mathbf x+\mathbf b$ es cero. Por la
-   :eqref:`eq_mdl-jacobian-chain`,
+   $\mathbf W_1\mathbf x+\mathbf b$ es cero.
+   Por la :eqref:`eq_mdl-jacobian-chain`,
    $\mathbf J_{\mathbf g}(\mathbf x)=\mathbf W_2\mathbf M(\mathbf x)\mathbf W_1$,
    donde la matriz diagonal $\mathbf M(\mathbf x)$ tiene el elemento $1$ para
    cada unidad oculta activa y $0$ para cada unidad inactiva.
@@ -339,8 +339,8 @@ ambas y exige una prueba numérica con una matriz no simétrica.
    :exlabel:`ex_mdl-matrix-calculus-relu-jacobian`
 
 <!--en:2d87440b-->
-1. [code] **Orden más económico de la cadena.** ● Por la
-   :eqref:`eq_mdl-jacobian-product`, la matriz jacobiana de una cadena de $K$
+1. [code] **Orden más económico de la cadena.** ●
+   Por la :eqref:`eq_mdl-jacobian-product`, la matriz jacobiana de una cadena de $K$
    aplicaciones es $\mathbf J_K\cdots\mathbf J_1$, con
    $\mathbf J_k\in\mathbb R^{d_k\times d_{k-1}}$. Multiplicar una matriz de
    $p\times q$ por una matriz de $q\times r$ cuesta $pqr$ multiplicaciones.
@@ -772,7 +772,7 @@ Para una red de $K$ capas, $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf
 [Verificación numérica]{.kicker}
 
 <!--en:53ac6452-->
-Se pueden probar directamente las reglas hacia atrás del producto matricial diferenciando la sonda escalar $s = \langle \bar{\mathbf{Y}}, \mathbf{X}\mathbf{W}\rangle$ en matrices aleatorias **cuadradas no simétricas** de $3 \times 3$, junto con errores de transposición plausibles de la misma forma:
+Se pueden probar directamente las reglas hacia atrás del producto matricial diferenciando la sonda escalar $s = \langle \bar{\mathbf{Y}}, \mathbf{X}\mathbf{W}\rangle$ en matrices aleatorias **cuadradas no simétricas** de $3 \times 3$, junto con errores plausibles en la transpuesta de la misma forma:
 
 <!--en:16ad2ee2-->
 Cada regla deducida imprime `True`, mientras que cada conjetura errónea plausible (`2 A x`, `Ybar W` y `(X^T Ybar)^T`) imprime `False`. Probar siempre las reglas hacia atrás personalizadas en matrices no simétricas.

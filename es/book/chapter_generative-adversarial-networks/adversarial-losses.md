@@ -131,7 +131,7 @@ La :numref:`tab_gan_games` sintetiza las seis formulaciones adversariales estudi
 | pérdida logarítmica / $f$-GAN (:numref:`sec_basic_gan`, :numref:`sec_gan_objectives`) | $\log(p/q)$ o $f'(p/q)$ | clasificación de una sola muestra | sin restricciones | se satura |
 
 <!--en:46b71a03-->
-| pérdida bisagra (:numref:`sec_gan_objectives`) | $\operatorname{sign}\log(p/q)$ | clasificación por margen | sin restricciones (o norma espectral) | se satura (lineal hasta $2/\kappa$ con un crítico $\kappa$-Lipschitz) |
+| pérdida de bisagra (:numref:`sec_gan_objectives`) | $\operatorname{sign}\log(p/q)$ | clasificación por margen | sin restricciones (o norma espectral) | se satura (lineal hasta $2/\kappa$ con un crítico $\kappa$-Lipschitz) |
 
 <!--en:77c406fa-->
 | MMD (:numref:`sec_gan_objectives`) | $p - q$ suavizada con núcleo (testigo) | diferencia de medias | bola unitaria del RKHS | gradiente no nulo dentro del ancho de banda $s$ del núcleo |
@@ -152,7 +152,7 @@ En comparación con los modelos iterativos de difusión y de flujo (:numref:`cha
 ## Resumen
 
 <!--en:1481ad4d-->
-Minimizar el error cuadrático $\mathbb{E}[\|x - g(c)\|^2]$ lleva al predictor hacia la media condicional $\mu(c) = \mathbb{E}[x \mid c]$ (:eqref:`eq_beyond_condmean`), que promedia distintos modos siempre que el valor objetivo $x$ sea ambiguo dado $c$. Combinar el predictor con un discriminador condicional $D(x, c)$ que estima $\log(p(x, c)/q(x, c))$ penaliza las predicciones en corredores de baja densidad entre modos y obliga a las salidas a situarse sobre la variedad de los datos, aceptando un aumento de hasta el doble en el MSE ($3\text{ dB}$ en PSNR) a cambio de realismo perceptual :cite:`Blau.Michaeli.2017`. Dado que un modelo de eliminación de ruido de difusión calcula asimismo la media a posteriori $\mathbb{E}[x_0 \mid x_\tau]$, destilar un generador de un solo paso mediante regresión directa sobre dicho modelo a niveles altos de ruido contrae las predicciones hacia el promedio borroso, salvo que se incluya un crítico adversarial. Por la misma razón, los discriminadores adversariales siguen siendo componentes esenciales de los autocodificadores latentes de imágenes, los vocoders neuronales de voz y los generadores de difusión destilados en un solo paso.
+Minimizar el error cuadrático $\mathbb{E}[\|x - g(c)\|^2]$ lleva al predictor hacia la media condicional $\mu(c) = \mathbb{E}[x \mid c]$ (:eqref:`eq_beyond_condmean`), que promedia distintos modos siempre que el valor objetivo $x$ sea ambiguo dado $c$. Combinar el predictor con un discriminador condicional $D(x, c)$ que estima $\log(p(x, c)/q(x, c))$ penaliza las predicciones en corredores de baja densidad entre modos y obliga a las salidas a situarse sobre la variedad de los datos, lo que supone hasta el doble de MSE ($3\text{ dB}$ en PSNR) a cambio de realismo perceptual :cite:`Blau.Michaeli.2017`. Dado que un modelo de eliminación de ruido de difusión calcula asimismo la media a posteriori $\mathbb{E}[x_0 \mid x_\tau]$, destilar un generador de un solo paso mediante regresión directa sobre dicho modelo a niveles altos de ruido contrae las predicciones hacia el promedio borroso, salvo que se incluya un crítico adversarial. Por la misma razón, los discriminadores adversariales siguen siendo componentes esenciales de los autocodificadores latentes de imágenes, los vocoders neuronales de voz y los generadores de difusión destilados en un solo paso.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -236,7 +236,7 @@ Pérdidas adversariales más allá de las GAN independientes<br>**desenfoque por
 - **Crítico adversarial $D(x, c)$:** Penaliza el corredor vacío ($D^\star = \log(p/q) \ll 0$) y empuja las predicciones hacia una banda válida.
 
 <!--en:4d33cce4-->
-::: {.slide title="Entrenamiento de predictores: error cuadrático frente a adversarial" only="pytorch"}
+::: {.slide title="Predictores de error cuadrático frente a adversariales" only="pytorch"}
 
 <!--en:ab269957-->
 [Comparación controlada en código]{.kicker}
@@ -245,7 +245,7 @@ Pérdidas adversariales más allá de las GAN independientes<br>**desenfoque por
 Se entrenan dos MLP idénticos con 2 capas ocultas y activación $\tanh$ (`g_mse` y `g_adv`, $1 \to 32 \to 32 \to 1$) desde los mismos pesos iniciales. `g_adv` añade el ruido de observación de los datos $0.05\,\xi'$ y se entrena frente a un crítico $D(x, c)$ con activación ReLU con fuga mediante `gan_loss_D` y `gan_loss_G`:
 
 <!--en:54069185-->
-::: {.slide title="Entrenamiento de predictores: error cuadrático frente a adversarial" only="jax"}
+::: {.slide title="Predictores de error cuadrático frente a adversariales" only="jax"}
 
 <!--en:ab269957-2-->
 [Comparación controlada en código]{.kicker}
@@ -254,7 +254,7 @@ Se entrenan dos MLP idénticos con 2 capas ocultas y activación $\tanh$ (`g_mse
 Se entrenan dos MLP idénticos con 2 capas ocultas y activación $\tanh$ (`g_mse` y `g_adv`, $1 \to 32 \to 32 \to 1$) desde los mismos pesos iniciales. `g_adv` añade el ruido de observación de los datos $0.05\,\xi'$ y se entrena frente a un crítico $D(x, c)$ con activación ReLU con fuga mediante `gan_loss_D` y `gan_loss_G`:
 
 <!--en:dd8e650d-->
-::: {.slide title="Entrenamiento de predictores: error cuadrático frente a adversarial (cont.)" only="jax"}
+::: {.slide title="Predictores de error cuadrático frente a adversariales (cont.)" only="jax"}
 
 <!--en:ab269957-3-->
 [Comparación controlada en código]{.kicker}
@@ -452,7 +452,7 @@ La evaluación de las tres configuraciones de estudiante en $201$ entradas $c$ y
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:2456dca4-->
-Preguntas sobre el desenfoque por media condicional y las pérdidas adversariales en los pipelines generativos modernos:
+Preguntas de repaso sobre el desenfoque por media condicional y las pérdidas adversariales en los pipelines generativos modernos:
 
 <!--en:bb6e08c1-->
 1. **Costo en PSNR del muestreo exacto:** Con la identidad de Blau y Michaeli $\mathbb{E}[\|x - \hat{x}\|^2] = 2\,\mathbb{E}[\|x - \mu(c)\|^2]$ para un muestreador ideal $\hat{x} \sim p(x \mid c)$, ¿cuántos decibelios de relación señal-ruido de pico ($\mathrm{PSNR} = 10\log_{10}(x_{\max}^2 / \mathrm{MSE})$) pierde un generador perfectamente realista respecto a la media condicional borrosa $\mu(c)$?
@@ -476,7 +476,7 @@ Preguntas sobre el desenfoque por media condicional y las pérdidas adversariale
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:ac121b30-->
-3. **Elección del paradigma de entrenamiento adecuado:** Entre (a) preentrenar desde cero un modelo fundacional general de texto a imagen, (b) destilar un modelo de difusión de 50 pasos en un generador de 1 paso y (c) entrenar el decodificador de un tokenizador de imágenes para difusión latente, ¿qué tareas utilizan hoy un crítico adversarial?
+3. **Elección del paradigma de entrenamiento adecuado:** Entre (a) el preentrenamiento desde cero de un modelo fundacional general de texto a imagen, (b) la destilación de un modelo de difusión de 50 pasos en un generador de 1 paso y (c) el entrenamiento del decodificador de un tokenizador de imágenes para difusión latente, ¿qué tareas utilizan hoy un crítico adversarial?
 
 <!--en:23db34b8-->
 **Respuesta:**

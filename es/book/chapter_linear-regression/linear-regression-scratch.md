@@ -2,7 +2,7 @@
 # Implementación de la regresión lineal desde cero
 
 <!--en:6c096796-->
-Ya conocemos la teoría de la regresión lineal (:numref:`sec_linear_regression`) y disponemos de un conjunto de datos sintéticos con parámetros verdaderos conocidos (:numref:`sec_synthetic-regression-data`). Ahora podemos aplicar esa teoría a los datos mediante código. En esta sección construimos desde cero cada componente del pipeline de entrenamiento: la inicialización de los parámetros, la pasada hacia adelante del modelo lineal, la pérdida cuadrática, el cálculo de los gradientes por diferenciación automática, el iterador de minilotes (minibatches) y el bucle de actualización del descenso de gradiente estocástico (stochastic gradient descent, SGD). Para ello solo usamos operaciones aritméticas básicas con tensores y diferenciación automática. Al escribir cada paso a mano, vemos cómo se propagan los gradientes y cómo influyen en la convergencia hiperparámetros como la tasa de aprendizaje. Una vez que entendamos cómo funciona cada componente, en la :numref:`sec_oo-design` los organizaremos en clases reutilizables (`Module`, `DataModule` y `Trainer`). En la :numref:`sec_linear_concise` expresaremos el mismo modelo en unas pocas líneas con capas del framework, funciones de pérdida integradas y optimizadores.
+Ya conocemos la teoría de la regresión lineal (:numref:`sec_linear_regression`) y disponemos de un conjunto de datos sintéticos con parámetros verdaderos conocidos (:numref:`sec_synthetic-regression-data`). Ahora podemos aplicar esa teoría a los datos mediante código. En esta sección construimos desde cero cada componente del pipeline de entrenamiento: la inicialización de los parámetros, la pasada hacia adelante del modelo lineal, la pérdida cuadrática, el cálculo de los gradientes por diferenciación automática, el iterador de minilotes y el bucle de actualización del descenso de gradiente estocástico (SGD). Para ello solo usamos operaciones aritméticas básicas con tensores y diferenciación automática. Al escribir cada paso a mano, vemos cómo se propagan los gradientes y cómo influyen en la convergencia hiperparámetros como la tasa de aprendizaje. Una vez que entendamos cómo funciona cada componente, en la :numref:`sec_oo-design` los organizaremos en clases reutilizables (`Module`, `DataModule` y `Trainer`). En la :numref:`sec_linear_concise` expresaremos el mismo modelo en unas pocas líneas con capas del framework, funciones de pérdida integradas y optimizadores.
 
 <!--en:1396cf9a-->
 ## Modelo, pérdida y gradiente
@@ -47,7 +47,7 @@ A continuación implementamos la mitad del error cuadrático medio (mean squared
 Antes de confiar el cálculo a la diferenciación automática, comprobemos en un solo minilote de 32 ejemplos que produce los mismos gradientes que las fórmulas que dedujimos a mano en la :numref:`subsec_linear-regression-minibatch-sgd`:
 
 <!--en:a0c1cb57-->
-Extraigamos los primeros 32 ejemplos de entrenamiento `(Xb, yb)` y comparemos los gradientes analíticos con los que obtenemos por diferenciación automática:
+Extraigamos mediante una rebanada los primeros 32 ejemplos de entrenamiento `(Xb, yb)` y comparemos los gradientes analíticos con los que obtenemos por diferenciación automática:
 
 <!--en:be03f928-->
 Al comparar los gradientes elemento a elemento, la mayor diferencia es cero o, a lo sumo, $\sim 10^{-7}$ debido al redondeo en `float32`. Esto confirma que la diferenciación automática calcula el gradiente de minilote que esperábamos. A partir de aquí, dejamos que el framework diferencie automáticamente la pasada hacia adelante y la función de pérdida.
@@ -68,7 +68,7 @@ En cada paso actualizamos los parámetros en sentido opuesto a sus gradientes, $
 Para recorrer el conjunto de datos en minilotes aleatorios de tamaño $|\mathcal{B}|$, el generador `minibatches` elige una nueva permutación aleatoria de los índices $0, \ldots, n - 1$ al inicio de cada época. Luego usa rebanadas sucesivas de esos índices, de tamaño `batch_size`, para entregar los minilotes (ejercicio :exref:`ex_linear-regression-scratch-why-reshuffle`):
 
 <!--en:d3378927-->
-Con $1{,}000$ ejemplos de entrenamiento y `batch_size=32`, en una época obtenemos $\lceil 1000 / 32 \rceil = 32$ minilotes. Hay $31$ lotes completos (batches) de $32$ ejemplos cada uno y un último lote con los $8$ restantes. Examinemos una pasada por el generador y veamos qué ocurre si por descuido recorremos el *mismo* generador por segunda vez.
+Con $1{,}000$ ejemplos de entrenamiento y `batch_size=32`, en una época obtenemos $\lceil 1000 / 32 \rceil = 32$ minilotes. Hay $31$ lotes completos de $32$ ejemplos cada uno y un último lote con los $8$ restantes. Examinemos una pasada por el generador y veamos qué ocurre si por descuido recorremos el *mismo* generador por segunda vez.
 
 <!--en:99101c97-->
 En cada par `(Xb, yb)` que entrega el generador, las formas son `(32, 2)` y `(32, 1)`, respectivamente, salvo en el último minilote, que contiene menos ejemplos. En la primera pasada (una *época*) obtenemos los $32$ minilotes previstos. En la segunda no obtenemos ninguno. Un generador de Python es de un solo uso y se agota sin aviso. Por eso el bucle de entrenamiento vuelve a llamar a `minibatches(...)` al inicio de cada época.
@@ -146,7 +146,7 @@ En la :numref:`sec_oo-design` organizaremos los componentes de entrenamiento que
 ## Resumen
 
 <!--en:b48c5d36-->
-Un bucle de entrenamiento completo solo requiere cuatro operaciones básicas: una pasada hacia adelante parametrizada $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$, el cálculo de una pérdida escalar $\frac{1}{2|\mathcal{B}|}\|\hat{\mathbf{y}} - \mathbf{y}\|_2^2$, la diferenciación automática en modo inverso y una actualización de SGD con minilotes que se ejecuta con el registro de gradientes desactivado. Que la curva de pérdida descienda no basta para demostrar que el código esté libre de errores. Incluso si las formas de los tensores no coinciden y el error pasa inadvertido, la pérdida puede disminuir hasta acercarse a la mitad de la varianza de las etiquetas. Por eso comprobamos la implementación de forma cuantitativa con datos sintéticos. La pérdida de validación desciende de forma exponencial. En cada época, el exceso de pérdida se multiplica aproximadamente por el factor previsto $(1 - \eta)^{64}$ hasta que la pérdida se estabiliza cerca de la pérdida mínima debida al ruido, $\frac{1}{2}\sigma^2 = 5 \times 10^{-5}$. Los parámetros aprendidos se aproximan a los parámetros verdaderos $(\mathbf{w}^*, b^*)$ con un error de $O(\sigma/\sqrt{n})$. Con tamaños de paso pequeños, el entrenamiento avanza despacio. Con tamaños de paso moderados, la pérdida alcanza pronto ese mínimo. Con tamaños de paso superiores a $2/\mu_{\max}$, los parámetros sobrepasan el mínimo de la función cuadrática y divergen.
+Un bucle de entrenamiento completo solo requiere cuatro operaciones básicas: una pasada hacia adelante parametrizada $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$, el cálculo de una pérdida escalar $\frac{1}{2|\mathcal{B}|}\|\hat{\mathbf{y}} - \mathbf{y}\|_2^2$, la diferenciación automática en modo inverso y una actualización de SGD con minilotes que se ejecuta con el registro de gradientes desactivado. Que la curva de pérdida descienda no basta para demostrar que el código esté libre de errores. Incluso si las formas de los tensores no coinciden y el error pasa inadvertido, la pérdida puede disminuir hasta acercarse a la mitad de la varianza de las etiquetas. Por eso comprobamos la implementación de forma cuantitativa con datos sintéticos. La pérdida de validación desciende de forma exponencial. En cada época, el exceso de pérdida se multiplica aproximadamente por el factor previsto $(1 - \eta)^{64}$ hasta que la pérdida se estabiliza cerca de la pérdida mínima debida al ruido, $\frac{1}{2}\sigma^2 = 5 \times 10^{-5}$. Los parámetros aprendidos se aproximan a los parámetros verdaderos $(\mathbf{w}^*, b^*)$ con un error de $O(\sigma/\sqrt{n})$. Al comparar distintas tasas de aprendizaje, con tamaños de paso pequeños el entrenamiento avanza despacio; con tamaños de paso moderados la pérdida alcanza pronto ese mínimo; y con tamaños de paso superiores a $2/\mu_{\max}$ los parámetros sobrepasan el mínimo de la función cuadrática y divergen.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -293,7 +293,7 @@ Implementación de la regresión lineal desde cero<br>
 ::: {.slide title="Ejecución de entrenamiento con descenso exponencial hasta la pérdida mínima debida al ruido"}
 
 <!--en:63718f6d-->
-[Comprobación empírica]{.kicker}
+[Verificación empírica]{.kicker}
 
 <!--en:b6bfb9ed-->
 Al ejecutar `train(lr=0.03)` durante 10 épocas, se observa que al principio la pérdida disminuye exponencialmente por un factor de $7\times$ por época y después se estabiliza cerca de la pérdida mínima debida al ruido que predice la teoría:

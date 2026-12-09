@@ -2,7 +2,7 @@
 # Fundamentos del entrenamiento con varias GPU
 
 <!--en:05736597-->
-Hasta ahora, cada ejecución de entrenamiento ha usado una sola GPU, aunque la estación de trabajo donde compilamos el libro tiene cuatro. La forma más sencilla de usar las $k$ GPU es el *paralelismo de datos*. Cada GPU recibe una réplica completa del modelo y una fracción $1/k$ de cada minilote (minibatch). Sumamos los gradientes de todas las GPU mediante una operación *allreduce* y aplicamos la misma actualización de parámetros en cada tarjeta.
+Hasta ahora, cada ejecución de entrenamiento ha usado una sola GPU, aunque la estación de trabajo donde compilamos el libro tiene cuatro. La forma más sencilla de usar las $k$ GPU es el *paralelismo de datos*. Cada GPU recibe una réplica completa del modelo y una fracción $1/k$ de cada minilote. Sumamos los gradientes de todas las GPU mediante una operación *allreduce* y aplicamos la misma actualización de parámetros en cada tarjeta.
 
 <!--en:a71dde4f-->
 En nuestra estación de trabajo, las GPU se comunican por PCIe 4.0 a través de la DRAM del sistema anfitrión (véase la :numref:`subsec_hw-interconnects`). Esto limita cada enlace a un ancho de banda nominal de 32 GB/s. La memoria de la propia tarjeta ofrece cerca de $30\times$ ese ancho de banda, con 1 TB/s. Una segunda GPU puede acortar un paso solo si el tiempo de cálculo que ahorra supera el tiempo adicional que requieren el intercambio de gradientes y el envío de operaciones desde el anfitrión. En esta sección implementamos a mano el paralelismo de datos y deducimos el algoritmo de *allreduce en anillo* que usan las bibliotecas de comunicación colectiva. También construimos un modelo de costo que predice la duración de un paso con varias GPU a partir de constantes que medimos por separado. Ponemos a prueba el modelo al entrenar LeNet en Fashion-MNIST. Los pasos son tan breves que dejan ver con claridad los costos fijos de envío desde el anfitrión y de comunicación.
@@ -134,7 +134,7 @@ donde $c = 0$ cuando $k = 1$. Un segundo dispositivo acorta el paso solo si $t_{
 Medimos $\alpha$ con un allreduce de un solo número de punto flotante y $\beta_{\textrm{link}}$ con un allreduce de $2^{26}$ números de punto flotante (268 MB). En ambos casos usamos dos GPU:
 
 <!--en:c49eb477-->
-Para comprobar si la :eqref:`eq_dp_cost` predice el ahorro de tiempo que aporta la fusión de gradientes (gradient fusion), aplicamos allreduce a los 10 tensores de gradientes de LeNet ($S = 247$ KB en total) de dos formas. Primero aplicamos un allreduce a cada tensor por separado ($c = 10$). Luego concatenamos los tensores en un único vector plano y aplicamos un solo allreduce ($c = 1$). La diferencia de tiempo debería ser de $9\alpha$:
+Para comprobar si la :eqref:`eq_dp_cost` predice el ahorro de tiempo que aporta la *fusión de gradientes* (gradient fusion), aplicamos allreduce a los 10 tensores de gradientes de LeNet ($S = 247$ KB en total) de dos formas. Primero aplicamos un allreduce a cada tensor por separado ($c = 10$). Luego concatenamos los tensores en un único vector plano y aplicamos un solo allreduce ($c = 1$). La diferencia de tiempo debería ser de $9\alpha$:
 
 <!--en:5ebeb0fe-->
 Para un gradiente de 247 KB, iniciar nueve mensajes adicionales ($9\alpha$) lleva más tiempo que transferir todos los bytes del gradiente. Por eso las bibliotecas de paralelismo de datos que se usan en producción reúnen los gradientes pequeños en grupos grandes antes de comunicarlos (véase la :numref:`sec_multi_gpu_concise`).
@@ -146,7 +146,7 @@ Para un gradiente de 247 KB, iniciar nueve mensajes adicionales ($9\alpha$) llev
 Antes de ejecutar LeNet en dos GPU, obtengamos el perfil de rendimiento del cálculo local en una sola GPU con un minilote de 256 ejemplos:
 
 <!--en:e997b6f6-->
-La GPU permanece inactiva durante la mayor parte del paso. Con lotes de 256 ejemplos, el costo adicional de envío limita el rendimiento de LeNet. El tiempo por paso viene dado por el tiempo de envío desde el anfitrión, $h_{\textrm{step}}$. Por eso, reducir el lote a la mitad, de 256 a 128 ejemplos, apenas cambia el tiempo por paso en una GPU. Enviar trabajo a dos GPU desde un solo hilo del anfitrión lleva aproximadamente $2 h_{\textrm{step}}$ (:numref:`fig_one_launcher`):
+La GPU permanece inactiva durante la mayor parte del paso. Con un tamaño del lote de 256 ejemplos, el costo adicional de envío limita el rendimiento de LeNet. El tiempo por paso viene dado por el tiempo de envío desde el anfitrión, $h_{\textrm{step}}$. Por eso, reducir el lote a la mitad, de 256 a 128 ejemplos, apenas cambia el tiempo por paso en una GPU. Enviar trabajo a dos GPU desde un solo hilo del anfitrión lleva aproximadamente $2 h_{\textrm{step}}$ (:numref:`fig_one_launcher`):
 
 <!--en:c32b8cd2-->
 El envío desde un solo hilo del anfitrión impone una cota inferior de $k\,h_{\textrm{step}}$ al tiempo de ejecución del paso. Al incorporar esta cota junto con el tiempo de cálculo del dispositivo $t_{\textrm{dev}}(B/k)$, obtenemos una versión más precisa de la :eqref:`eq_dp_cost`:
@@ -188,7 +188,7 @@ En el paralelismo de datos, se replica el modelo en $k$ dispositivos. Cada dispo
 ## Ejercicios
 
 <!--en:3664279c-->
-1. **Paralelismo de datos frente a paralelismo de pipeline.** Considere una red que apila $L$ capas lineales sin sesgo, de anchura $d$. La red se entrena en fp32 con dos GPU y lotes de tamaño $B$. El paralelismo de datos suma todos los gradientes de los pesos mediante allreduce. El pipeline de dos etapas (véase la :numref:`fig_splitting`) coloca $L/2$ capas en cada GPU. Entre las dos etapas se envían $B \times d$ activaciones hacia adelante y sus gradientes hacia atrás.
+1. **Paralelismo de datos frente a paralelismo de pipeline.** Considere una red que apila $L$ capas lineales sin sesgo, de anchura $d$. La red se entrena en fp32 con dos GPU y un tamaño del lote $B$. El paralelismo de datos suma todos los gradientes de los pesos mediante allreduce. El pipeline de dos etapas (véase la :numref:`fig_splitting`) coloca $L/2$ capas en cada GPU. Entre las dos etapas se envían $B \times d$ activaciones hacia adelante y sus gradientes hacia atrás.
     1. Cuente los bytes que se transfieren por paso en cada esquema, evalúe ambos recuentos para $L = 32, d = 4096, B = 256$ y determine qué condición debe cumplir $(B, L, d)$ para que el paralelismo de datos transfiera menos bytes.
     1. Si el lote se divide en $m$ microlotes para el pipeline :cite:`Huang.Cheng.Bapna.ea.2019`, deduzca la fracción de burbuja de cada GPU en un pipeline de dos etapas, es decir, la fracción del tiempo que cada GPU permanece inactiva. Evalúe esa fracción para $m = 1$ y $m = 8$.
    :exlabel:`ex_mg-pipeline`
@@ -337,7 +337,7 @@ Las actualizaciones de parámetros con una y con dos GPU coinciden salvo por el 
   2. **All-gather ($k-1$ saltos):** Los bloques ya sumados, de tamaño $S/k$, circulan por el anillo sin más sumas hasta que cada GPU contiene los $k$ bloques.
 
 <!--en:4b347960-->
-::: {.slide title="Comprobación del tráfico por GPU (< 2S) y del número de saltos secuenciales del anillo"}
+::: {.slide title="Verificación del tráfico (< 2S) y de los saltos del anillo"}
 
 <!--en:e400b837-->
 [Simulación del anillo]{.kicker}
@@ -349,7 +349,7 @@ En cada uno de los $2(k-1)$ pasos del anillo, cada GPU envía un bloque de $S/k$
 - **Compromiso entre ancho de banda y latencia:** El allreduce en anillo aprovecha de forma óptima el ancho de banda para tensores grandes ($S$ es independiente de $k$ a medida que $k$ crece), pero requiere $2(k-1)$ saltos secuenciales, cada uno con una latencia de inicio $\alpha_{\textrm{hop}}$. Para mensajes pequeños en muchas GPU, NCCL pasa a usar árboles de $2\log_2 k$ saltos.
 
 <!--en:327b9a1f-->
-::: {.slide title="Modelo de costo de un paso paralelo según la latencia y el ancho de banda"}
+::: {.slide title="Modelo de costo de latencia y ancho de banda para un paso paralelo"}
 
 <!--en:d5c9f8ce-->
 [Modelo de costo por paso]{.kicker}
@@ -370,7 +370,7 @@ En el modelo de latencia y ancho de banda de Hockney, cada llamada a allreduce t
 - **Cuándo $k = 2$ supera a $k = 1$:** Una segunda GPU acorta el paso solo si $t_{\textrm{compute}}(B) - t_{\textrm{compute}}(B/2) > c\alpha + S\beta_{\textrm{link}}$.
 
 <!--en:e786ebde-->
-::: {.slide title="Medición de la latencia α y del tiempo de transferencia por byte β_link en allreduce"}
+::: {.slide title="Medición de la latencia colectiva α y del costo por byte β_link"}
 
 <!--en:37794ebb-->
 [Calibración del enlace]{.kicker}
@@ -394,7 +394,7 @@ LeNet tiene $10$ tensores de parámetros (5 de pesos y 5 de sesgos) que suman $6
 **Costo de iniciar los mensajes adicionales ($9\alpha$):** Para un gradiente de $247\text{ KB}$, el tiempo de transferencia es $S\beta_{\textrm{link}} \lesssim 100\,\mu\text{s}$. La latencia acumulada de las $9$ llamadas adicionales a allreduce supera el tiempo que lleva transferir todos los bytes del gradiente. Fusionar o agrupar siempre los gradientes pequeños antes de comunicarlos.
 
 <!--en:17ac7de7-->
-::: {.slide title="Perfil de LeNet en una GPU: un paso limitado por el costo adicional de envío"}
+::: {.slide title="Perfil de LeNet: paso en una GPU limitado por el costo de envío"}
 
 <!--en:fa4587d3-->
 [Perfil del paso local]{.kicker}
@@ -406,10 +406,10 @@ Antes de medir el tiempo de ejecución de LeNet en dos GPU con el tamaño del lo
 - **Predomina el envío desde el anfitrión:** La GPU solo trabaja durante una pequeña fracción del paso. Con $B = 256$, LeNet está **limitada por el costo adicional de envío**. En una GPU, el tiempo por paso viene dado por el tiempo de envío desde el anfitrión ($h_{\textrm{step}}$).
 
 <!--en:803b901b-->
-::: {.slide title="Cuello de botella con un solo hilo de envío: se duplica el trabajo del anfitrión"}
+::: {.slide title="Cuello de botella de un solo hilo: se duplica el trabajo del anfitrión"}
 
 <!--en:b30a8bf2-->
-[Límite del rendimiento por el tiempo de envío desde el anfitrión]{.kicker}
+[Techo del envío desde el anfitrión]{.kicker}
 
 <!--en:c3e0796f-->
 - **Reducir el lote a la mitad apenas ahorra tiempo cuando domina el costo de envío:** En $1$ GPU, con $b = 128$ el paso tarda prácticamente lo mismo ($h_{\textrm{step}}$) que con $b = 256$.
@@ -418,7 +418,7 @@ Antes de medir el tiempo de ejecución de LeNet en dos GPU con el tamaño del lo
 - **Un solo hilo del anfitrión para $k$ GPU:** Si un único bucle de Python envía los kernels primero a la GPU 0 y después a la GPU 1, el tiempo de envío desde el anfitrión crece como $k \cdot h_{\textrm{step}}$.
 
 <!--en:c67dc654-->
-::: {.slide title="Predicción y medición de cuánto se alarga el paso de LeNet al pasar de una a dos GPU"}
+::: {.slide title="Predicción y medición de la ralentización de LeNet en dos GPU"}
 
 <!--en:a1c34195-->
 [Modelo de la ralentización]{.kicker}
@@ -439,7 +439,7 @@ Con $B = 256$ ejemplos en el lote global, un paso con dos GPU tarda **casi $2\ti
 - **Escalado fuerte (lote global $B$ fijo, $b = B/k$):** Conserva exactamente las estadísticas del gradiente y busca reducir el tiempo transcurrido por paso en un factor de $k\times$. Sin embargo, al aumentar $k$, disminuye el trabajo de cálculo por GPU en relación con la comunicación.
 
 <!--en:4b5af0f2-->
-- **Escalado débil (lote $b$ fijo por GPU, $B = kb$):** Mantiene constante el trabajo de cálculo por GPU para alcanzar $k\times$ el throughput de referencia ($\text{examples/s}$), con la limitación que impone el tamaño crítico del lote $b_{\textrm{noise}}$.
+- **Escalado débil (tamaño del lote $b$ fijo por GPU, $B = kb$):** Mantiene constante el trabajo de cálculo por GPU para alcanzar $k\times$ el throughput de referencia ($\text{examples/s}$), con la limitación que impone el tamaño crítico del lote $b_{\textrm{noise}}$.
 
 <!--en:4d0e9f05-->
 ::: {.slide title="Minilotes más grandes para superar el umbral de aceleración"}

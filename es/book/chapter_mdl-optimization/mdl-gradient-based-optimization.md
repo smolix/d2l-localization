@@ -27,7 +27,7 @@ La culpable es la curvatura. Un paso lo bastante corto para resultar seguro a lo
 largo del eje $y$, muy empinado, avanza con extrema lentitud a lo largo del eje
 $x$, mucho más plano. Incluso la mejor tasa de aprendizaje fija necesita $69$
 iteraciones para reducir el error en un factor de $10^6$ (seis dígitos de
-precisión). Si ampliamos la razón de curvaturas a $1000$ (nuestro ejemplo a lo
+exactitud). Si ampliamos la razón de curvaturas a $1000$ (nuestro ejemplo a lo
 largo del capítulo, $\tfrac12(x_1^2 + 1000\,x_2^2)$), el descenso de gradiente
 necesita $6{,}908$ pasos. Añadir momentum rebaja ese recuento a $315$.
 Trabajaremos a mano con el cuenco más suave, cuya hessiana $\mathrm{diag}(1, 10)$
@@ -295,7 +295,7 @@ no se plantea: todo punto estacionario es automáticamente un mínimo global
 Usar $\eta = 1/L$ presupone que conocemos $L$. En la práctica rara vez lo
 conocemos e incluso cuando existe un $L$ global, la curvatura local varía a lo
 largo del paisaje de la función de pérdida, lo que vuelve demasiado conservadora
-una única constante global. Una **búsqueda lineal** (line search)
+una única constante global. Una **búsqueda lineal**
 adapta el tamaño de paso durante la ejecución. Dado un paso candidato $\eta$,
 solo lo acepta si la disminución real alcanza al menos una fracción fija
 $c \in (0, 1)$ de la disminución predicha por el modelo de primer orden: la
@@ -936,8 +936,8 @@ qué cambia cuando los gradientes son ruidosos
        $\|\nabla^2 f(\mathbf{x})\,\mathbf{v}\| \le L\,\|\mathbf{v}\|$ para
        todo $\mathbf{x}$ y $\mathbf{v}$, y concluya que todo valor propio de
        la hessiana pertenece a $[-L, L]$. Esto establece la implicación
-       recíproca de la equivalencia enunciada después de la
-       :eqref:`eq_mdl-opt-smoothness`.
+       recíproca de la equivalencia enunciada
+       después de la :eqref:`eq_mdl-opt-smoothness`.
     1. Considere
 
        $$
@@ -1015,8 +1015,8 @@ qué cambia cuando los gradientes son ruidosos
    $f(u) = \tfrac{\lambda}{2} u^2$.
     1. Escriba una iteración como una transformación lineal sobre el estado
        $(u_k, u_{k-1})$ y demuestre que el polinomio característico de su
-       matriz de $2 \times 2$ viene dado por la
-       :eqref:`eq_mdl-opt-hb-char-poly`.
+       matriz de $2 \times 2$ viene
+       dado por la :eqref:`eq_mdl-opt-hb-char-poly`.
     1. Con el ajuste de la :eqref:`eq_mdl-opt-hb-tuning`, los dos modos
        extremos tienen valores propios dobles $\sqrt{\beta^\star}$ y
        $-\sqrt{\beta^\star}$. Demuestre que en ese caso la matriz tiene un
@@ -1109,7 +1109,7 @@ qué cambia cuando los gradientes son ruidosos
        descenso de gradiente con $\eta = 1/L$ y de la actualización de Nesterov
        de la :eqref:`eq_mdl-opt-nesterov` con $\eta = 1/L$ y
        $\beta_j = (j-1)/(j+2)$ en el paso $j = 1, 2, \ldots$ sobre $f_{2k+1}$
-       con $d = 2k + 1$, y divida cada brecha de suboptimalidad por la cota
+       con $d = 2k + 1$, y divida cada brecha de suboptimidad por la cota
        inferior. ¿Qué cociente permanece acotado a medida que crece $k$?
    :exlabel:`ex_mdl-gradient-based-optimization-first-order-lower-bound`
 
@@ -1258,7 +1258,7 @@ Entre los primeros $K$ iterados, al menos uno tiene norma del gradiente $\|\nabl
 ::: {.slide title="Por qué la estacionariedad no garantiza un mínimo"}
 
 <!--en:4585c242-->
-[Trampas no convexas]{.kicker}
+[Dificultades no convexas]{.kicker}
 
 <!--en:877ea37d-->
 Sin convexidad, $\nabla f(\mathbf{x}) = \mathbf{0}$ no distingue un mínimo de un punto de silla:

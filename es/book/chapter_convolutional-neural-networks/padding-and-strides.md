@@ -2,7 +2,7 @@
 # Relleno, stride y dilatación
 
 <!--en:2a517bb8-->
-Una convolución de $k \times k$ sin relleno (padding) reduce la entrada en $k - 1$ píxeles por eje (:numref:`sec_conv_layer`). Al pasar por diez capas de $5 \times 5$, una imagen de $240 \times 240$ se reduce a $200 \times 200$ y pierde cerca del 30 % de su área en los márgenes. Sin embargo, mantener la resolución completa en todas las capas con stride 1 plantea el problema opuesto. Cada capa de $3 \times 3$ amplía el campo receptivo de una unidad en solo dos píxeles, por lo que hacen falta más de cien capas para abarcar una imagen de $224 \times 224$. En tareas de predicción densa como la segmentación semántica, queremos *tanto* un campo de visión amplio como la resolución espacial completa, sin el costo cuadrático de usar un núcleo (kernel) de gran tamaño.
+Una convolución de $k \times k$ sin relleno (padding) reduce la entrada en $k - 1$ píxeles por eje (:numref:`sec_conv_layer`). Al pasar por diez capas de $5 \times 5$, una imagen de $240 \times 240$ se reduce a $200 \times 200$ y pierde cerca del 30 % de su área en los márgenes. Sin embargo, mantener la resolución completa en todas las capas con stride 1 plantea el problema opuesto. Cada capa de $3 \times 3$ amplía el campo receptivo de una unidad en solo dos píxeles, por lo que hacen falta más de cien capas para abarcar una imagen de $224 \times 224$. En tareas de predicción densa como la segmentación semántica, queremos *tanto* un campo de visión amplio como la resolución espacial completa, sin el costo cuadrático de usar un núcleo de gran tamaño.
 
 <!--en:d0e92128-->
 Tres parámetros geométricos permiten equilibrar estos objetivos. El *relleno* añade un marco alrededor de la entrada para que los núcleos puedan centrarse en los píxeles del margen y se conserven las dimensiones espaciales. Con un *stride* mayor que uno, la ventana avanza más de un píxel por paso, lo que permite submuestrear los mapas de características y acelerar el crecimiento del campo receptivo. La *dilatación* separa los pesos del núcleo para que un núcleo pequeño abarque una región más amplia a resolución completa.
@@ -38,7 +38,7 @@ Cada fila de relleno que añadimos arriba o abajo agrega una fila a la salida, y
 La división de $k-1$ entre dos explica por qué las CNN casi siempre usan núcleos de tamaño impar, como 1, 3, 5 o 7, con rellenos de 0, 1, 2 o 3 píxeles, respectivamente. Un núcleo de tamaño impar tiene un píxel central bien definido. Con relleno simétrico, la ventana que calcula la salida `Y[i, j]` queda centrada en el píxel de entrada `X[i, j]`, de modo que las cuadrículas de entrada y salida quedan alineadas. Si el tamaño del núcleo es par, $k_\textrm{h}-1$ es impar. En ese caso, conservar las dimensiones espaciales exige un relleno asimétrico (una fila más en un lado que en el otro) y desplaza la cuadrícula de salida medio píxel respecto a la de entrada.
 
 <!--en:e1dd1834-->
-Para comprobar en el código estas fórmulas de la forma de salida, definimos primero una función auxiliar. Las capas convolucionales integradas esperan entradas de cuatro dimensiones, con un eje de lote (batch) y otro de canal. Por eso, `comp_conv2d` añade dos dimensiones de tamaño uno a la entrada 2D, aplica la capa y elimina del resultado las dimensiones añadidas.
+Para comprobar en el código estas fórmulas de la forma de salida, definimos primero una función auxiliar. Las capas convolucionales integradas esperan entradas de cuatro dimensiones, con un eje de lote y otro de canal. Por eso, `comp_conv2d` añade dos dimensiones de tamaño uno a la entrada 2D, aplica la capa y elimina del resultado las dimensiones añadidas.
 
 <!--en:d7eff6ba-->
 Con un núcleo de $3\times 3$, el relleno necesario para conservar la forma es $p = (3-1)/2 = 1$ (`padding=1` en el código). Al aplicar esta capa a una entrada de $8\times 8$, la forma espacial debería seguir siendo de $8\times 8$.
@@ -74,7 +74,7 @@ Hasta ahora, la ventana deslizante avanzaba de píxel en píxel hacia la derecha
 ![Correlación cruzada con strides de 3 y 2 en la altura y la anchura, respectivamente. Cada elemento sombreado de la salida tiene el color de la ventana que lo produce.](../img/conv-stride.svg)
 
 <!--en:fa2e28db-->
-Para determinar la altura de salida en el caso general, observemos que la ventana parte de la fila 0 de la entrada con relleno y debe caber por completo dentro de sus $n_\textrm{h}+2p_\textrm{h}$ filas. Las filas iniciales válidas son $0, s_\textrm{h}, 2s_\textrm{h}, \ldots$ y no pueden superar el índice $n_\textrm{h}+2p_\textrm{h}-k_\textrm{h}$. Si aplicamos el mismo razonamiento a la anchura, obtenemos la siguiente forma de salida
+Para determinar la altura de salida en el caso general, observemos que la ventana parte de la fila 0 de la entrada con relleno y debe caber por completo dentro de sus $n_\textrm{h}+2p_\textrm{h}$ filas. Las filas iniciales válidas son $0, s_\textrm{h}, 2s_\textrm{h}, \ldots$ y no pueden superar el índice $n_\textrm{h}+2p_\textrm{h}-k_\textrm{h}$. Si aplicamos el mismo razonamiento a la anchura, la salida tiene la forma
 
 <!--en:e7574d4d-->
 El término redondeado hacia abajo cuenta cuántos pasos completos puede dar la ventana desde su posición inicial, y el $+1$ cuenta esa posición. En la :numref:`img_conv_stride` obtenemos $\lfloor 3/3\rfloor+1=2$ filas y $\lfloor 3/2\rfloor+1=2$ columnas. Si fijamos $s_\textrm{h}=s_\textrm{w}=1$, recuperamos la fórmula anterior para el relleno. Cuando combinamos el stride con el relleno que conserva la forma ($2p_\textrm{h}=k_\textrm{h}-1$), la altura de salida se simplifica a $\lfloor (n_\textrm{h}-1)/s_\textrm{h}\rfloor+1=\lceil n_\textrm{h}/s_\textrm{h}\rceil$. Con un stride de $s$, dividimos la resolución espacial de ese eje por $s$ y redondeamos el resultado hacia arriba.
@@ -409,7 +409,7 @@ Comprobar el dominio de la fórmula unificada de la forma de salida y de la ecua
 (3) El tamaño efectivo del núcleo es $k' = 4(3-1)+1 = 9$, por lo que conservar la forma requiere un relleno de $p = (k'-1)/2 = 4$ píxeles por lado.
 
 <!--en:ba43a2dd-->
-::: {.slide title="Resumen y puntos clave"}
+::: {.slide title="Resumen e ideas clave"}
 
 <!--en:ce12e85f-->
 [Síntesis de la sección]{.kicker}
@@ -427,7 +427,7 @@ Comprobar el dominio de la fórmula unificada de la forma de salida y de la ecua
 | **Dilatación ($d$)** | Amplía el tamaño efectivo del núcleo ($k \to k' = d(k-1)+1$) | Suma $d(k-1) \prod_{j<i} s_j$ a $r$ | Al duplicar la dilatación en cada capa, el campo receptivo crece exponencialmente a resolución completa ($0$ parámetros adicionales) |
 
 <!--en:5c6bc7dd-->
-| **Fórmula general** | $\lfloor (n + 2p - d(k-1) - 1)/s \rfloor + 1$ | $1 + \sum_{i=1}^L d_i(k_i - 1)\prod_{j<i} s_j$ | Se aplica por eje a todas las capas convolucionales y de pooling en 1D, 2D y 3D |
+| **Fórmula general** | $\lfloor (n + 2p - d(k-1) - 1)/s \rfloor + 1$ | $1 + \sum_{i=1}^L d_i(k_i - 1)\prod_{j<i} s_j$ | Se aplica por eje a todas las capas convolucionales y las capas de pooling en 1D, 2D y 3D |
 
 <!--en:5ec9d0bc-->
-**A continuación (§{sec_channels}):** Pasar de cuadrículas 2D de un solo canal a tensores 3D con múltiples canales tanto en la entrada como en la salida, calcular cómo influye el factor $c_\textrm{i} c_\textrm{o}$ en el costo de cálculo y en la memoria que ocupan los pesos, y construir capas de cuello de botella de $1 \times 1$.
+**A continuación (§{sec_channels}):** Extensión de las convoluciones de cuadrículas 2D de un solo canal a pilas 3D de canales de entrada y de salida, análisis del factor $c_\textrm{i} c_\textrm{o}$ en el costo de cálculo y de memoria, y construcción de capas de cuello de botella de $1 \times 1$.

@@ -38,7 +38,7 @@ Geométricamente, el cociente incremental es la pendiente de la *recta secante* 
 ![El cociente incremental $(f(x+h)-f(x))/h$ es la pendiente de la secante que pasa por $P$ y $Q$. Cuando $h \to 0$, el punto $Q$ se acerca a $P$ y la secante tiende a la tangente en $P$, cuya pendiente es $f'(x)$.](../img/calculus-secant-tangent.svg)
 
 <!--en:440f161e-->
-Algunas funciones tienen puntos en los que no son derivables. Por ejemplo, la gráfica de $|x|$ tiene un punto anguloso en $x = 0$ (pendiente $-1$ por la izquierda y $+1$ por la derecha). En clasificación, el problema es aún mayor. La exactitud (accuracy) es una medida discreta y su gráfica es plana ($f'(x) = 0$) casi en todas partes. Solo presenta saltos donde cambia la clase predicha, por lo que el gradiente no ofrece ninguna orientación. Por eso, para entrenar los clasificadores minimizamos pérdidas sustitutas suaves (smooth surrogate losses), como la entropía cruzada (:numref:`fig_calc_surrogate`).
+Algunas funciones tienen puntos en los que no son derivables. Por ejemplo, la gráfica de $|x|$ tiene un punto anguloso en $x = 0$ (pendiente $-1$ por la izquierda y $+1$ por la derecha). En clasificación, el problema es aún mayor. La exactitud (accuracy) es una medida discreta y su gráfica es plana ($f'(x) = 0$) casi en todas partes. Solo presenta saltos donde cambia la predicción de clase, por lo que el gradiente no ofrece ninguna orientación. Por eso, para entrenar los clasificadores minimizamos pérdidas sustitutas suaves (smooth surrogate losses), como la entropía cruzada (:numref:`fig_calc_surrogate`).
 
 <!--en:0c1ae89c-->
 ![El error 0-1 ($1$ para una predicción incorrecta y $0$ para una correcta) y una pérdida sustituta suave en función de una puntuación $z$ que es positiva cuando el clasificador acierta. El error 0-1 es constante en cada uno de los dos tramos, por lo que su pendiente no aporta información. La pérdida sustituta tiene pendiente negativa en todos los puntos e indica en qué dirección ajustar los parámetros.](../img/calculus-surrogate-loss.svg)
@@ -125,7 +125,7 @@ Consideremos un paso $\mathbf{h} = t\mathbf{d}$ de longitud $t > 0$ en la direcc
 ![Conjuntos de nivel de la pérdida $L(w_1, w_2)$ del modelo de la recta. Cada gradiente (en rojo) es perpendicular al conjunto de nivel que pasa por su punto de origen y apunta en el sentido en que aumenta la pérdida. Desde $\mathbf{w} = (1, 0)$ (punto negro), el descenso de gradiente con $\eta = 0.1$ (en naranja) da el primer paso en la dirección de $-\nabla L$, que no apunta al mínimo, y luego avanza en zigzag hacia él.](../img/calculus-gradient-field.svg)
 
 <!--en:5b0e695d-->
-De aquí surge el *descenso de gradiente* (gradient descent), cuya regla de actualización es $\mathbf{w} \leftarrow \mathbf{w} - \eta \nabla L(\mathbf{w})$. Si partimos de $\mathbf{w} = (1, 0)$ con una tasa de aprendizaje (learning rate) $\eta = 0.1$, en un paso llegamos a $(1, 0) - 0.1(2, 4) = (0.8, -0.4)$ y la pérdida baja de $1.0$ a $0.4$. ¿Por qué el método de máximo descenso recorre en zigzag el valle de la :numref:`fig_calc_gradient_field` en lugar de avanzar directamente hacia el mínimo global $\mathbf{w}^* = (7/6, -1/2)$? Porque la dirección de «máximo descenso» es aquella en la que más disminuye la función por unidad de longitud euclidiana del paso $\|\mathbf{h}\|_2$, y esa longitud depende de las unidades de cada coordenada. Al estirar el eje de una característica (feature), las curvas de nivel se aplanan y la dirección de $-\nabla L$ se desvía de la que apunta al mínimo. Por eso son tan importantes en la práctica la estandarización de las características (:numref:`sec_pandas`) y el precondicionamiento de la curvatura (:numref:`chap_optimization`).
+De aquí surge el *descenso de gradiente* (gradient descent), cuya regla de actualización es $\mathbf{w} \leftarrow \mathbf{w} - \eta \nabla L(\mathbf{w})$. Si partimos de $\mathbf{w} = (1, 0)$ con una tasa de aprendizaje (learning rate) $\eta = 0.1$, en un paso llegamos a $(1, 0) - 0.1(2, 4) = (0.8, -0.4)$ y la pérdida baja de $1.0$ a $0.4$. ¿Por qué el método de máximo descenso recorre en zigzag el valle de la :numref:`fig_calc_gradient_field` en lugar de avanzar directamente hacia el mínimo global $\mathbf{w}^* = (7/6, -1/2)$? Porque la dirección de «máximo descenso» es aquella en la que más disminuye la función por unidad de longitud euclidiana del paso $\|\mathbf{h}\|_2$, y esa longitud depende de las unidades de cada coordenada. Al estirar el eje de una característica, las curvas de nivel se aplanan y la dirección de $-\nabla L$ se desvía de la que apunta al mínimo. Por eso son tan importantes en la práctica la estandarización de las características (:numref:`sec_pandas`) y el precondicionamiento de la curvatura (:numref:`chap_optimization`).
 
 <!--en:dba3e234-->
 ### Identidades del cálculo matricial
@@ -161,7 +161,7 @@ Resolvamos a mano un ejemplo sencillo. Sea $z = u^2 + v$, con $u = x_1 x_2$ y $v
 Descompongamos el cálculo de la pérdida del modelo de la recta $L(\mathbf{w}) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2$ en dos etapas. (1) La función interna calcula los residuos $\mathbf{r} = \mathbf{X}\mathbf{w} - \mathbf{y}$ y tiene matriz jacobiana $\mathbf{J} = \mathbf{X}$. (2) La función externa calcula la norma al cuadrado $L = \|\mathbf{r}\|^2$ y tiene gradiente $\nabla_{\mathbf{r}} L = 2\mathbf{r}$. Con la regla de la cadena en varias variables volvemos a obtener $\nabla_{\mathbf{w}} L = \mathbf{X}^\top(2\mathbf{r})$ en dos pasadas:
 
 <!--en:6936402f-->
-En la *pasada hacia adelante* (forward pass) calculamos $\mathbf{r} = \mathbf{X}\mathbf{w} - \mathbf{y}$ y $L = \mathbf{r}^\top\mathbf{r}$. La *pasada hacia atrás* (backward pass) aplica la *retropropagación* (backpropagation). En este ejemplo, multiplicamos $2\mathbf{r}$ por la izquierda por $\mathbf{X}^\top$. Así obtenemos el gradiente exacto respecto a todos los parámetros a un costo cercano al de una pasada hacia adelante. En la :numref:`sec_autograd` veremos cómo el motor de diferenciación automática del framework se encarga de esta pasada hacia atrás.
+En la *pasada hacia adelante* calculamos $\mathbf{r} = \mathbf{X}\mathbf{w} - \mathbf{y}$ y $L = \mathbf{r}^\top\mathbf{r}$. La *pasada hacia atrás* aplica la *retropropagación* (backpropagation): multiplicamos $2\mathbf{r}$ por la izquierda por $\mathbf{X}^\top$ y obtenemos el gradiente exacto respecto a todos los parámetros a un costo cercano al de una pasada hacia adelante. En la :numref:`sec_autograd` veremos cómo el motor de diferenciación automática del framework se encarga de esta pasada hacia atrás.
 
 <!--en:30ac03ff-->
 ## Resumen
@@ -263,7 +263,7 @@ Cálculo diferencial: derivadas, gradientes, matrices jacobianas y regla de la c
   $$L\big(w - \eta L'(w)\big) \approx L(w) - \eta \big[L'(w)\big]^2 < L(w)$$
 
 <!--en:c87398d1-->
-- Un paso desde $w = 1$ con $\eta = 0.1$ lleva a $w = 1 - 0.1(2) = 0.8$ y reduce $L$ de $1.0$ a $0.72$ (la tangente predice $0.60$). Al resolver $L'(w^*) = 6w^* - 4 = 0$ se obtiene el mínimo global $w^* = 2/3$.
+- Un paso desde $w = 1$ con $\eta = 0.1$ lleva a $w = 1 - 0.1(2) = 0.8$ y reduce $L$ de $1.0$ a $0.72$ (predicción de la tangente: $0.60$). Al resolver $L'(w^*) = 6w^* - 4 = 0$ se obtiene el mínimo global $w^* = 2/3$.
 
 <!--en:d422adfc-->
 ::: {.slide title="Reglas elementales de derivación y regla del producto"}
@@ -433,7 +433,7 @@ La aproximación $f'(x) \approx \frac{f(x+h) - f(x)}{h}$ tiene **dos limitacione
 2. **Aumento del costo de cálculo de orden $O(d)$:** Perturbar $d = 10^9$ pesos requiere **$10^9 + 1$ pasadas hacia adelante** por paso. La diferenciación automática en modo inverso (§{sec_autograd}) requiere **una sola pasada hacia atrás**.
 
 <!--en:8e717126-->
-::: {.slide title="Repaso de conceptos sobre gradientes, curvas de nivel y regla de la cadena"}
+::: {.slide title="Repaso de conceptos: gradientes, curvas de nivel y regla de la cadena"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
@@ -460,7 +460,7 @@ La aproximación $f'(x) \approx \frac{f(x+h) - f(x)}{h}$ tiene **dos limitacione
 3. Las diferencias centrales requieren **$2d = 2 \times 10^8$ pasadas hacia adelante**. La retropropagación requiere **1 pasada hacia adelante + 1 pasada hacia atrás** ($\approx 2\text{--}3\times$ el costo de una pasada hacia adelante).
 
 <!--en:0ce49791-->
-::: {.slide title="Resumen de los objetos del cálculo, sus formas, su geometría y su papel en la optimización"}
+::: {.slide title="Resumen: objetos del cálculo, formas, geometría y optimización"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

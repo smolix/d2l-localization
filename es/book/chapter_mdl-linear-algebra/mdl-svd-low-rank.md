@@ -59,7 +59,7 @@ En $n$ dimensiones, las mismas tres etapas deforman la esfera unitaria en un eli
 **Formas compacta y reducida.** Sea $r$ el número de valores singulares positivos (en la :numref:`subsec_mdl-svd-subspaces` comprobaremos que $r$ es precisamente el rango de $\mathbf{A}$). Todas las filas y columnas de $\boldsymbol{\Sigma}$ más allá de las $r$ primeras son nulas, por lo que los vectores singulares asociados a ellas no aportan nada al producto. Al eliminar esos elementos nulos se obtiene la *SVD compacta*, $\mathbf{A}=\mathbf{U}_r\boldsymbol{\Sigma}_r\mathbf{V}_r^\top$, donde $\mathbf{U}_r\in\mathbb{R}^{m\times r}$ y $\mathbf{V}_r\in\mathbb{R}^{n\times r}$ contienen los $r$ primeros vectores singulares y $\boldsymbol{\Sigma}_r=\operatorname{diag}(\sigma_1,\ldots,\sigma_r)$. Entre la forma completa y la compacta se sitúa la *SVD reducida* (thin SVD), la forma que las bibliotecas numéricas devuelven por defecto cuando se solicita, que conserva $\min(m,n)$ columnas en $\mathbf{U}$ y $\mathbf{V}$ y sigue registrando los valores singulares nulos cuando $r<\min(m,n)$. Para una matriz de $3\times2$ con rango 2, los factores completos tienen formas $3\times3$, $3\times2$ y $2\times2$, mientras que los factores de la SVD reducida tienen formas $3\times2$, $2\times2$ y $2\times2$ (que aquí coinciden con la SVD compacta porque la matriz tiene rango columna completo). Las formas completa y reducida difieren siempre que la matriz no sea cuadrada, y la reducida y la compacta siempre que sea de rango deficiente. La :numref:`fig_mdl-la-svd-forms` representa una matriz de $6\times4$ con rango 3, para la cual las tres formas difieren.
 
 <!--en:3e459e71-->
-![Formas de los factores de la SVD de una matriz de $m\times n$ con rango $r$, dibujadas a escala para $m=6$, $n=4$ y $r=3$: (a) completa, (b) reducida, (c) compacta y (d) la suma diádica de $r$ términos de rango uno. Los cuadrados rellenos en la diagonal de $\boldsymbol{\Sigma}$ son valores singulares positivos y el cuadrado discontinuo es un valor singular nulo. Las partes discontinuas de $\mathbf{U}$ y $\mathbf{V}^\top$ solo multiplican ceros de $\boldsymbol{\Sigma}$, por lo que cada forma más pequeña descarta algunas de ellas sin alterar el producto.](../img/mdl-la-svd-forms.svg)
+![Formas de los factores en la SVD de una matriz de $m\times n$ con rango $r$, dibujadas a escala para $m=6$, $n=4$ y $r=3$: (a) completa, (b) reducida, (c) compacta y (d) la suma diádica de $r$ términos de rango uno. Los cuadrados rellenos en la diagonal de $\boldsymbol{\Sigma}$ son valores singulares positivos y el cuadrado discontinuo es un valor singular nulo. Las partes discontinuas de $\mathbf{U}$ y $\mathbf{V}^\top$ solo multiplican ceros de $\boldsymbol{\Sigma}$, por lo que cada forma más pequeña descarta algunas de ellas sin alterar el producto.](../img/mdl-la-svd-forms.svg)
 
 <!--en:d0680536-->
 **La suma diádica.** Al desarrollar el producto de la SVD compacta columna por fila, $\mathbf{A}$ se expresa como una suma ponderada de matrices de rango uno, llamadas a menudo *díadas*:
@@ -128,7 +128,7 @@ Esta libertad explica por qué dos bibliotecas numéricas, o incluso la misma bi
 Más allá de factorizar $\mathbf{A}$, el mayor valor singular tiene un significado geométrico directo: es el mayor factor por el cual $\mathbf{A}$ puede estirar cualquier vector unitario,
 
 <!--en:544416cb-->
-Esto se deduce de inmediato de la proposición de Rayleigh de la :numref:`subsec_mdl-rayleigh`, según la cual, sobre los vectores unitarios $\mathbf{x}$, la forma cuadrática $\mathbf{x}^\top\mathbf{S}\mathbf{x}$ de una matriz simétrica $\mathbf{S}$ alcanza su máximo en su vector propio principal, con un valor igual a su mayor valor propio. Al tomar $\mathbf{S}=\mathbf{A}^\top\mathbf{A}$, vemos que $\|\mathbf{A}\mathbf{x}\|^2=\mathbf{x}^\top\mathbf{A}^\top\mathbf{A}\mathbf{x}$ se maximiza en $\mathbf{x}=\mathbf{v}_1$ con valor $\lambda_1=\sigma_1^2$. Así, $\sigma_1$ es precisamente la norma espectral $\|\mathbf{A}\|_2$ de la :numref:`sec_linear-algebra`: para el cizallamiento, ningún vector unitario se estira más de $\varphi=1.618$, y $\mathbf{v}_1$ alcanza ese estiramiento. Los demás valores singulares resuelven el mismo problema de maximización una vez descartados los vectores singulares derechos anteriores, un procedimiento llamado *deflación*: $\sigma_k=\max\{\|\mathbf{A}\mathbf{x}\| : \|\mathbf{x}\|=1,\ \mathbf{x}\perp\mathbf{v}_1,\ldots,\mathbf{v}_{k-1}\}$. De hecho, el ejercicio :exref:`ex_mdl-svd-low-rank-norms-singular-values`a invierte esta lógica y construye toda la SVD únicamente a partir del estiramiento máximo, sin invocar el teorema espectral.
+Esto se sigue al instante de la proposición de Rayleigh en la :numref:`subsec_mdl-rayleigh`, según la cual, sobre los vectores unitarios $\mathbf{x}$, la forma cuadrática $\mathbf{x}^\top\mathbf{S}\mathbf{x}$ de una matriz simétrica $\mathbf{S}$ alcanza su máximo en su vector propio principal, con un valor igual a su mayor valor propio. Al tomar $\mathbf{S}=\mathbf{A}^\top\mathbf{A}$, vemos que $\|\mathbf{A}\mathbf{x}\|^2=\mathbf{x}^\top\mathbf{A}^\top\mathbf{A}\mathbf{x}$ se maximiza en $\mathbf{x}=\mathbf{v}_1$ con valor $\lambda_1=\sigma_1^2$. Así, $\sigma_1$ es precisamente la norma espectral $\|\mathbf{A}\|_2$ de la :numref:`sec_linear-algebra`: para el cizallamiento, ningún vector unitario se estira más de $\varphi=1.618$, y $\mathbf{v}_1$ alcanza ese estiramiento. Los demás valores singulares resuelven el mismo problema de maximización una vez descartados los vectores singulares derechos anteriores, un procedimiento llamado *deflación*: $\sigma_k=\max\{\|\mathbf{A}\mathbf{x}\| : \|\mathbf{x}\|=1,\ \mathbf{x}\perp\mathbf{v}_1,\ldots,\mathbf{v}_{k-1}\}$. De hecho, el ejercicio :exref:`ex_mdl-svd-low-rank-norms-singular-values`a invierte esta lógica y construye toda la SVD únicamente a partir del estiramiento máximo, sin invocar el teorema espectral.
 
 <!--en:f6f86406-->
 ### Valores singulares y valores propios
@@ -140,7 +140,7 @@ Esto se deduce de inmediato de la proposición de Rayleigh de la :numref:`subsec
 Ambas expresiones son descomposiciones en valores propios de matrices simétricas: los vectores singulares derechos son los vectores propios de $\mathbf{A}^\top\mathbf{A}$, los vectores singulares izquierdos son los vectores propios de $\mathbf{A}\mathbf{A}^\top$ y los cuadrados $\sigma_i^2$ son los valores propios no nulos que comparten ambas matrices de Gram. Cuando $\mathbf{A}$ es simétrica y semidefinida positiva, su SVD y su descomposición en valores propios coinciden, con $\mathbf{U}=\mathbf{V}$.
 
 <!--en:e2f37a27-->
-Para cualquier otra matriz, sin embargo, ambas descomposiciones difieren, y es un error frecuente suponer que los valores singulares coinciden con los módulos de los valores propios. Consideremos la matriz que usamos como ejemplo a lo largo del capítulo, $\mathbf{A}=\left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$, cuyos valores propios son $2\pm i$, ambos de módulo $\sqrt5\approx2.236$ (:numref:`sec_mdl-eigendecompositions`). Su matriz de Gram $\mathbf{A}^\top\mathbf{A}=\left(\begin{smallmatrix}2&-1\\-1&13\end{smallmatrix}\right)$ tiene traza 15 y determinante 25, de donde se obtiene $\sigma_{1,2}^2=(15\pm5\sqrt5)/2$ y, por tanto, $\sigma_{1,2}=(5\pm\sqrt5)/2\approx3.618,\,1.382$, lejos de $2.236$. Aun así, una identidad limpia vincula ambas listas para toda matriz cuadrada:
+Para cualquier otra matriz, sin embargo, ambas descomposiciones difieren, y es un error frecuente suponer que los valores singulares coinciden con los módulos de los valores propios. Consideremos la matriz de ejemplo del capítulo, $\mathbf{A}=\left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$, cuyos valores propios son $2\pm i$, ambos de módulo $\sqrt5\approx2.236$ (:numref:`sec_mdl-eigendecompositions`). Su matriz de Gram $\mathbf{A}^\top\mathbf{A}=\left(\begin{smallmatrix}2&-1\\-1&13\end{smallmatrix}\right)$ tiene traza 15 y determinante 25, de donde se obtiene $\sigma_{1,2}^2=(15\pm5\sqrt5)/2$ y, por tanto, $\sigma_{1,2}=(5\pm\sqrt5)/2\approx3.618,\,1.382$, lejos de $2.236$. Aun así, una identidad limpia vincula ambas listas para toda matriz cuadrada:
 
 <!--en:ed9397d1-->
 La primera igualdad se cumple porque las matrices ortogonales tienen determinante $\pm1$, y la segunda porque el determinante es el producto de todos los valores propios. Para una matriz de $2\times2$ con un par conjugado de valores propios de módulo común $|\lambda|$, esto obliga a que $|\lambda|=\sqrt{\sigma_1\sigma_2}$; aquí, en efecto, $\sqrt{3.618\cdot1.382}=\sqrt5$. Esta identidad también recupera la interpretación geométrica de volumen del determinante vista en la :numref:`sec_mdl-linear-maps`: las rotaciones conservan el área, de modo que el estiramiento diagonal $\boldsymbol{\Sigma}$ explica todo el cambio de área, y nuestra matriz de ejemplo transforma el cuadrado unitario en un paralelogramo de área $3.618\cdot1.382=5$.
@@ -508,8 +508,8 @@ identidad,
 <!--en:e55917e2-->
 Proyectar sobre las $k$ primeras direcciones principales es, por tanto, idéntico
 a tomar la SVD truncada de rango $k$ de los datos centrados. Por Eckart-Young en
-norma de Frobenius, ninguna otra proyección —ni de hecho ninguna otra matriz de
-rango $k$— puede reconstruir los puntos centrados con un error cuadrático menor.
+norma de Frobenius, ninguna otra proyección, ni de hecho ninguna otra matriz de
+rango $k$, puede reconstruir los puntos centrados con un error cuadrático menor.
 La varianza descartada $\sum_{i>k}\sigma_i^2/n$ coincide con el error cuadrático
 medio de reconstrucción, y la proporción de varianza explicada es la proporción
 de energía de la :eqref:`eq_mdl-energy-ratio` aplicada a $\tilde{\mathbf{X}}$.
@@ -1139,9 +1139,9 @@ espectral.
        explicada de los datos centrados. ¿Refleja esta coincidencia los datos o
        el desplazamiento elegido?
     1. Cargue las imágenes de prueba de camisetas y pantalones de Fashion-MNIST
-       mediante `d2l.FashionMNIST`, como en la
-       :numref:`sec_mdl-geometry-linear-algebraic-ops`, aplánelas en vectores
-       de longitud 784, céntrelos y calcule los dos primeros vectores
+       mediante `d2l.FashionMNIST`,
+       como en la :numref:`sec_mdl-geometry-linear-algebraic-ops`, aplane cada
+       imagen en un vector de longitud 784, centre los vectores y calcule los dos primeros vectores
        singulares derechos. Represente las dos clases en el plano de las dos
        primeras componentes principales. ¿Qué fracción de la varianza concentran
        estas dos direcciones? Calcule el ángulo entre $\mathbf{v}_1$ y la
@@ -1184,8 +1184,8 @@ espectral.
    de la :numref:`subsec_mdl-orthogonalized-updates` parte de
    $\mathbf{X} = \mathbf{M}/\|\mathbf{M}\|_F$.
     1. Sea $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ una SVD
-       reducida. Demuestre directamente, sin usar la
-       :eqref:`eq_mdl-odd-polynomial`, que un paso produce
+       reducida. Demuestre directamente,
+       sin usar la :eqref:`eq_mdl-odd-polynomial`, que un paso produce
        $\mathbf{U}\,p(\boldsymbol{\Sigma})\,\mathbf{V}^\top$ con
        $p(\sigma) = \tfrac12(3\sigma-\sigma^3)$ aplicado a cada elemento de la
        diagonal.
@@ -1209,8 +1209,8 @@ espectral.
    :exlabel:`ex_mdl-svd-low-rank-newton-schulz-basin`
 
 <!--en:62944835-->
-1. [code] **Factor polar y Procrustes.** ● La descomposición polar
-   (:eqref:`eq_mdl-polar`) escribe una matriz cuadrada como
+1. [code] **Factor polar y Procrustes.** ● La descomposición polar (:eqref:`eq_mdl-polar`)
+   escribe una matriz cuadrada como
    $\mathbf{A} = \mathbf{Q}\mathbf{P}$, con $\mathbf{Q}$ ortogonal y
    $\mathbf{P}$ simétrica semidefinida positiva.
     1. Demuestre que $\mathbf{P} = (\mathbf{A}^\top\mathbf{A})^{1/2}$ queda
@@ -1385,7 +1385,7 @@ Descomposición en valores singulares y aproximación de bajo rango<br>**dos bas
 [SVD a mano y numérica]{.kicker}
 
 <!--en:5f55c37e-->
-::: {.slide title="Construcción en código de una SVD rectangular a partir de AᵀA"}
+::: {.slide title="SVD rectangular a partir de AᵀA en código"}
 
 <!--en:3edeee5b-3-->
 [SVD a mano y numérica]{.kicker}
@@ -1397,7 +1397,7 @@ Aplicar la receta de la demostración a una matriz de $3 \times 2$ ($\mathbf{A}^
 **Por qué las bibliotecas usan la bidiagonalización de Golub-Kahan:** Aunque $\mathbf{A}^\top\mathbf{A}$ demuestra la existencia, formar $\mathbf{A}^\top\mathbf{A}$ en punto flotante eleva al cuadrado el número de condición $\kappa(\mathbf{A})^2$ y borra los valores singulares pequeños. Los métodos de SVD en producción aplican transformaciones ortogonales directamente a $\mathbf{A}$.
 
 <!--en:6786d638-->
-::: {.slide title="Estiramiento máximo, normas y relación con los valores propios"}
+::: {.slide title="Estiramiento máximo, normas y valores propios"}
 
 <!--en:1d0451bf-->
 [Valores singulares frente a valores propios]{.kicker}
@@ -1458,7 +1458,7 @@ Aplicar la receta de la demostración a una matriz de $3 \times 2$ ($\mathbf{A}^
 - **Unicidad:** Es única en norma de Frobenius siempre que $\sigma_k > \sigma_{k+1}$.
 
 <!--en:08e958b3-->
-::: {.slide title="Demostración de Eckart-Young por intersección de subespacios"}
+::: {.slide title="Demostración de Eckart-Young por subespacios"}
 
 <!--en:446a2f57-->
 [Demostración de Eckart-Young]{.kicker}
@@ -1498,7 +1498,7 @@ Aplicar la receta de la demostración a una matriz de $3 \times 2$ ($\mathbf{A}^
 - **Decaimiento según una ley de potencias ($\sigma_i \propto i^{-1.1}$):** Como las imágenes naturales tienen valores singulares que decaen rápidamente, $k = 20$ díadas capturan el $99.4\%$ de la energía de Frobenius ($8\%$ de error relativo) con solo el $9\%$ de los parámetros, y superan casi en $4\times$ a la proyección sobre las 20 columnas mayores de la imagen ($31\%$ de error).
 
 <!--en:ee83e44a-->
-::: {.slide title="Proporción de energía, centrado y eliminación de ruido con SVD"}
+::: {.slide title="Energía, centrado y eliminación de ruido con SVD"}
 
 <!--en:ac2363f5-->
 [Elección del rango k]{.kicker}
@@ -1511,7 +1511,7 @@ Aplicar la receta de la demostración a una matriz de $3 \times 2$ ($\mathbf{A}^
 - **Dominio de la media y eliminación de ruido de Gavish-Donoho:** En la fotografía sin centrar, $\sigma_1^2$ concentra el $89\%$ de la energía solo por el brillo medio; bajo ruido aditivo $\mathbf{A} = \mathbf{B} + \mathbf{N}$ ($\sigma_{\text{noise}}$), la umbralización dura óptima descarta los valores singulares menores que $\tfrac{4}{\sqrt{3}}\sqrt{n}\,\sigma_{\text{noise}} \approx 2.309\sqrt{n}\,\sigma_{\text{noise}}$.
 
 <!--en:e8285937-->
-::: {.slide title="Proporción de energía, centrado y eliminación de ruido con SVD (cont.)"}
+::: {.slide title="Energía, centrado y eliminación de ruido con SVD (cont.)"}
 
 <!--en:ac2363f5-2-->
 [Elección del rango k]{.kicker}
@@ -1618,7 +1618,7 @@ En una nube de 300 puntos rotada $36^\circ$ con desviaciones estándar poblacion
 - **Qué establece Eckart-Young:** Cualquier actualización completa $\Delta\mathbf{W}_{\text{full}}$ puede aproximarse con un error máximo de $\sigma_{k+1}(\Delta\mathbf{W}_{\text{full}})$ mediante un adaptador de rango $k$; LoRA funciona cuando *alguna* actualización de bajo rango alcanza una pérdida baja, un hallazgo empírico más que una consecuencia de Eckart-Young.
 
 <!--en:bb7116ae-->
-::: {.slide title="Descomposición polar y el bucle de Newton-Schulz de Muon"}
+::: {.slide title="Descomposición polar y Newton-Schulz en Muon"}
 
 <!--en:3404bb3f-->
 [Actualizaciones matriciales ortogonalizadas]{.kicker}
@@ -1630,7 +1630,7 @@ En una nube de 300 puntos rotada $36^\circ$ con desviaciones estándar poblacion
 - **Bucle de Newton-Schulz con productos matriciales:** Iterar $\mathbf{X}_{t+1} = \tfrac{1}{2}(3\mathbf{X}_t - \mathbf{X}_t\mathbf{X}_t^\top\mathbf{X}_t)$ a partir de $\mathbf{M}/\|\mathbf{M}\|_F$ aplica $p(\sigma) = \tfrac{1}{2}(3\sigma - \sigma^3) \to 1$.
 
 <!--en:01874494-->
-::: {.slide title="Descomposición polar y el bucle de Newton-Schulz de Muon (cont.)"}
+::: {.slide title="Descomposición polar y Newton-Schulz en Muon (cont.)"}
 
 <!--en:3404bb3f-2-->
 [Actualizaciones matriciales ortogonalizadas]{.kicker}

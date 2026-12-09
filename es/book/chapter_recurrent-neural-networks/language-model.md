@@ -2,7 +2,7 @@
 # Modelos de lenguaje
 
 <!--en:ea0d00aa-->
-El teclado de un teléfono inteligente que sugiere la siguiente palabra y un sistema de reconocimiento del habla que decide si alguien dijo «to recognize speech» (reconocer el habla) o «to wreck a nice beach» (destrozar una playa bonita) necesitan la misma capacidad. En ambos casos hay que asignar una puntuación numérica que refleje hasta qué punto es plausible un pasaje de texto. Como las dos frases suenan casi idénticas, la acústica por sí sola no basta para distinguirlas. La ambigüedad se resuelve al reconocer que la primera expresión resulta natural en inglés y la segunda, extravagante. Un *modelo de lenguaje* (language model) permite emitir ese juicio. Dada una secuencia de tokens $x_1, \ldots, x_T$ de un vocabulario $\mathcal{V}$, como los tokens BPE que construimos en la :numref:`sec_text-sequence`, el modelo estima la probabilidad conjunta $P(x_1, \ldots, x_T)$.
+El teclado de un teléfono inteligente que sugiere la siguiente palabra y un sistema de reconocimiento del habla que decide si alguien dijo «to recognize speech» (reconocer el habla) o «to wreck a nice beach» (destrozar una playa bonita) necesitan la misma capacidad. En ambos casos hay que asignar una puntuación numérica que refleje hasta qué punto es plausible un pasaje de texto. Como las dos frases suenan casi idénticas, la acústica por sí sola no basta para distinguirlas. La ambigüedad se resuelve al reconocer que la primera expresión resulta natural en inglés y la segunda, extravagante. Un *modelo de lenguaje* permite emitir ese juicio. Dada una secuencia de tokens $x_1, \ldots, x_T$ de un vocabulario $\mathcal{V}$, como los tokens BPE que construimos en la :numref:`sec_text-sequence`, el modelo estima la probabilidad conjunta $P(x_1, \ldots, x_T)$.
 
 <!--en:cf629f3b-->
 A primera vista, asignar una probabilidad a cada secuencia posible parece una tarea imposible. Incluso con nuestro modesto vocabulario de 1024 tokens, ya hay $1024^{10} \approx 10^{30}$ secuencias de longitud diez. Por fortuna, la regla de la cadena de la probabilidad (véase la :numref:`sec_sequence`) expresa esta distribución conjunta intratable, sin aproximación alguna, como un producto de probabilidades condicionales. Cada factor es la probabilidad del siguiente token dado el prefijo $x_{<t} = x_1, \ldots, x_{t-1}$:
@@ -11,7 +11,7 @@ A primera vista, asignar una probabilidad a cada secuencia posible parece una ta
 Por tanto, la tarea fundamental de un modelo de lenguaje es predecir el siguiente token. Con las mismas distribuciones condicionales podemos *puntuar* una secuencia existente. Para ello, multiplicamos las probabilidades o sumamos sus logaritmos. También podemos *generar* texto nuevo. Para ello, muestreamos $x_1$, luego muestreamos $x_2$ dado $x_1$ y continuamos paso a paso. Muchas tareas se pueden plantear como la continuación de un texto. Por ejemplo, al completar el prompt «La novela corta The Time Machine es obra de», respondemos a una pregunta sobre su autoría. Este es el principio en que se basan los modelos de lenguaje de gran tamaño actuales (véase la :numref:`sec_gpt`).
 
 <!--en:1bba1592-->
-Empezamos por el estimador más sencillo de estas probabilidades condicionales. Contamos las apariciones en un corpus y estudiamos por qué falla este método. Para evaluar las mejoras de forma objetiva, introducimos la perplejidad y comparamos dos métodos clásicos de suavizado (smoothing). Después definimos los bits por byte para comparar modelos con distintos tokenizadores en igualdad de condiciones. Por último, construimos el cargador de datos (data loader). Este suministra secuencias tokenizadas en minilotes (minibatch) a los modelos de lenguaje neuronales de las próximas secciones.
+Empezamos por el estimador más sencillo de estas probabilidades condicionales. Contamos las apariciones en un corpus y estudiamos por qué falla este método. Para evaluar las mejoras de forma objetiva, introducimos la perplejidad y comparamos dos métodos clásicos de suavizado (smoothing). Después definimos los bits por byte para comparar modelos con distintos tokenizadores en igualdad de condiciones. Por último, construimos el cargador de datos, que suministra secuencias tokenizadas en minilotes a los modelos de lenguaje neuronales de las próximas secciones.
 
 <!--en:39db4a36-->
 ## Modelos de lenguaje de $n$-gramas
@@ -131,7 +131,7 @@ Añadamos primero el método `prob` a `NGramLM` para aplicar el suavizado de Lap
 Con `prob` ya definido, `eval_nll` suma las contribuciones de cada token de la secuencia a la log-verosimilitud negativa (negative log-likelihood). Así podemos calcular la perplejidad en el texto de validación `words_val` para cada orden de los modelos de $n$-gramas.
 
 <!--en:b397eda4-->
-Con el suavizado de Laplace, el modelo de trigramas, que generaba las muestras más convincentes, obtiene con diferencia la *peor* perplejidad de validación. El modelo de bigramas apenas mejora la perplejidad del de unigramas. La dispersidad de los recuentos explica ambos resultados. Como el 87 % de los trigramas de validación no aparecieron en el entrenamiento, el modelo de trigramas suele producir estimaciones casi uniformes. Tampoco basta con ajustar $\alpha$. Incluso con el valor óptimo de $\alpha$ del ejercicio :exref:`ex_language-model-smoothing-constant`, la perplejidad del modelo de trigramas sigue por encima de 2400. La fluidez de las muestras resultó ser un indicador engañoso de la capacidad de generalización.
+Con el suavizado de Laplace, el modelo de trigramas, que generaba las muestras más convincentes, obtiene con diferencia la *peor* perplejidad de validación. El modelo de bigramas apenas mejora la perplejidad del de unigramas. La dispersidad de los recuentos explica ambos resultados. Como el 87 % de los trigramas de validación no aparecieron en el entrenamiento, la gran mayoría de las predicciones del modelo de trigramas se reducen a estimaciones suavizadas casi uniformes. Tampoco basta con ajustar $\alpha$. Incluso con el valor óptimo de $\alpha$ del ejercicio :exref:`ex_language-model-smoothing-constant`, la perplejidad del modelo de trigramas sigue por encima de 2400. La fluidez de las muestras resultó ser un indicador engañoso de la capacidad de generalización.
 
 <!--en:a909f686-->
 Estos resultados revelan los dos defectos principales del suavizado de Laplace. Primero, para un mismo contexto reparte la masa de probabilidad por igual entre todos los sucesores no observados, sin tener en cuenta lo plausible que es cada palabra en general. Segundo, no recurre a contextos más cortos. Así, para ese contexto la estimación de un trigrama no observado es la misma tanto si sus dos últimas palabras forman un bigrama frecuente como si forman un par poco plausible.
@@ -197,10 +197,10 @@ Por tanto, los bits por byte son la métrica estándar para comparar modelos de 
 ## Partición de secuencias
 
 <!--en:ee371335-->
-Los modelos neuronales de lenguaje de las próximas secciones reciben minilotes (minibatches) de subsecuencias de tokens BPE de longitud fija. El tokenizador de la :numref:`sec_text-sequence` produce esos tokens. Construyamos ahora el pipeline de datos.
+Los modelos neuronales de lenguaje de las próximas secciones reciben minilotes de subsecuencias de tokens BPE de longitud fija. El tokenizador de la :numref:`sec_text-sequence` produce esos tokens. Construyamos ahora el pipeline de datos.
 
 <!--en:004ac7b6-->
-Imaginemos el corpus tokenizado como una sola secuencia continua de identificadores de token $x_1, x_2, x_3, \ldots$. Una ventana de entrada de longitud $T$ que comienza en el índice $t$ contiene $x_t, \ldots, x_{t+T-1}$. La ventana de valores objetivo tiene la misma longitud y empieza un token más a la derecha ($x_{t+1}, \ldots, x_{t+T}$). Al recorrer la ventana de entrada, el modelo predice el siguiente token en cada posición. Así, cada ventana aporta $T$ valores objetivo para la predicción supervisada del siguiente token. Cualquier posición del corpus, salvo las de los últimos $T$ tokens, sirve de inicio para una ventana válida. Dos ventanas consecutivas comparten todas las posiciones menos una (:numref:`fig_lang_model_data`). Durante el entrenamiento, formamos minilotes con ventanas elegidas al azar para conseguir el barajado que requiere el descenso de gradiente estocástico (stochastic gradient descent, SGD).
+Imaginemos el corpus tokenizado como una sola secuencia continua de identificadores de token $x_1, x_2, x_3, \ldots$. Una ventana de entrada de longitud $T$ que comienza en el índice $t$ contiene $x_t, \ldots, x_{t+T-1}$. La ventana de valores objetivo tiene la misma longitud y empieza un token más a la derecha ($x_{t+1}, \ldots, x_{t+T}$). Al recorrer la ventana de entrada, el modelo predice el siguiente token en cada posición. Así, cada ventana aporta $T$ valores objetivo para la predicción supervisada del siguiente token. Cualquier posición del corpus, salvo las de los últimos $T$ tokens, sirve de inicio para una ventana válida. Dos ventanas consecutivas comparten todas las posiciones menos una (:numref:`fig_lang_model_data`). Durante el entrenamiento, formamos minilotes con ventanas elegidas al azar para conseguir el barajado que requiere el descenso de gradiente estocástico.
 
 <!--en:ba53549f-->
 ![Las dos primeras ventanas de entrada de longitud $T = 5$ al comienzo de la secuencia de tokens BPE de *The Time Machine* (␣ indica un espacio inicial). Cada ventana de valores objetivo empieza un token después que la ventana de entrada correspondiente. Dos ventanas consecutivas comparten todas las posiciones menos una. Cada minilote reúne ventanas elegidas al azar.](../img/mdl-rnn-partitioning.svg)
@@ -218,7 +218,7 @@ Reservamos las primeras `num_train` ventanas para el entrenamiento y `num_val` v
 Cada minilote consta de dos tensores de enteros de forma (`batch_size`, `num_steps`). Al decodificar una fila de ejemplo, comprobamos que `X` contiene la prosa de Wells y que la fila correspondiente de `Y` empieza exactamente un token más adelante en el texto.
 
 <!--en:11e057a8-->
-Una ventana de tokens BPE aporta mucho más contexto del que puede aprovechar una tabla de recuentos. Con las tablas de recuentos de palabras, los datos ya resultaban insuficientes con solo dos palabras de contexto. En la próxima sección, dedicada a las redes neuronales recurrentes, sustituiremos las tablas de consulta por una red neuronal que aprende a comprimir un prefijo de longitud arbitraria en un estado oculto (hidden state).
+Una ventana de tokens BPE aporta mucho más contexto del que puede aprovechar una tabla de recuentos. Con las tablas de recuentos de palabras, los datos ya resultaban insuficientes con solo dos palabras de contexto. En la próxima sección, dedicada a las redes neuronales recurrentes, sustituiremos las tablas de consulta por una red neuronal que aprende a comprimir un prefijo de longitud arbitraria en un estado oculto.
 
 <!--en:30ac03ff-->
 ## Resumen
@@ -301,7 +301,7 @@ Modelos de lenguaje, perplejidad y bits por byte<br>**factorización mediante la
 Como el prefijo completo $x_{<t}$ crece sin límite, un **modelo de lenguaje de $n$-gramas** aplica una aproximación de Markov de orden $(n - 1)^\textrm{th}$ y estima cada probabilidad condicional mediante el cociente empírico de los recuentos $N(\cdot)$ del corpus de entrenamiento:
 
 <!--en:f991a26f-->
-- **Órdenes $n = 1, 2, 3$:** Unigrama ($n = 1$, sin contexto), bigrama ($n = 2$, 1 token anterior) y trigrama ($n = 3$, 2 tokens anteriores)
+- **Órdenes $n = 1, 2, 3$:** Unigrama ($n = 1$, sin contexto), bigrama ($n = 2$, 1 token anterior) y trigrama ($n = 3$, 2 tokens anteriores).
 
 <!--en:083c66bf-->
 - **Expresiones locales y continuaciones deterministas:** Tras `"the time"` ($N = 87$), el modelo de trigramas de palabras asigna una probabilidad de $0.54$ a `"traveller"` y de $0.31$ a `"machine"`. Sin embargo, **el $84\%$ de los pares de palabras observados en el entrenamiento tiene una única continuación posible según la tabla de recuentos**.
@@ -469,7 +469,7 @@ Para comparar en la misma escala los modelos de trigramas con tokenización por 
 - **De una razón de perplejidades de $400\times$ a una diferencia de $0.2$ bpb:** Con el suavizado de Laplace, las perplejidades van de $6.4$ a $2{,}481.4$, pero los bits por byte se sitúan en el intervalo $2.58\text{--}2.81$ bpb.
 
 <!--en:7515a26d-->
-- **Por qué BPE-1024 logra la mejor compresión ($1.90$ bpb con Kneser–Ney):** Dos tokens BPE abarcan $\sim 6$ caracteres de contexto (frente a 2 caracteres en el modelo de trigramas de caracteres), **sin costo por deletrear palabras representadas por `<unk>`**. En el modelo de trigramas de palabras, ese costo es de $\approx 0.6$ bpb.
+- **Por qué BPE-1024 logra la mejor compresión ($1.90$ bpb con Kneser-Ney):** Dos tokens BPE abarcan $\sim 6$ caracteres de contexto (frente a 2 caracteres en el modelo de trigramas de caracteres), **sin costo por deletrear palabras representadas por `<unk>`**. En el modelo de trigramas de palabras, ese costo es de $\approx 0.6$ bpb.
 
 <!--en:3b75e339-->
 ::: {.slide title="Ventanas deslizantes de entrada y de valores objetivo para entrenar redes neuronales"}

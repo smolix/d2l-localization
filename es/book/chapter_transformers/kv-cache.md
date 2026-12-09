@@ -2,13 +2,13 @@
 # La caché KV y la reducción de su tamaño
 
 <!--en:a53c9ef7-->
-Veamos en detalle qué hace `GPT.generate` (véase la :numref:`subsec_gpt-sampling`) en el paso de decodificación $t$. Para muestrear el token $t+1$, ejecuta una pasada hacia adelante (forward pass) completa sobre todo el prefijo $x_{1:t}$ de longitud $t$. Lee solo el último vector de logits $\mathbf{z}_t \in \mathbb{R}^V$ y añade $x_{t+1}$ al prefijo. En el paso $t+1$, vuelve a pasar $x_{1:t+1}$ por los $L$ bloques. Como la matriz de atención causal es triangular inferior, en cada capa la representación de la posición $s \le t$ depende solo de los tokens $1, \dots, s$. Por tanto, al volver a calcular las claves y los valores de las posiciones $1, \dots, t-1$ en el paso $t$, obtenemos exactamente los mismos tensores que en el paso $t-1$. Al generar $T$ tokens, este cálculo redundante hace pasar $O(T^2)$ tokens por las matrices de pesos cuando bastaría con $T$.
+Veamos en detalle qué hace `GPT.generate` (véase la :numref:`subsec_gpt-sampling`) en el paso de decodificación $t$. Para muestrear el token $t+1$, ejecuta una pasada hacia adelante completa sobre todo el prefijo $x_{1:t}$ de longitud $t$. Lee solo el último vector de logits $\mathbf{z}_t \in \mathbb{R}^V$ y añade $x_{t+1}$ al prefijo. En el paso $t+1$, vuelve a pasar $x_{1:t+1}$ por los $L$ bloques. Como la matriz de atención causal es triangular inferior, en cada capa la representación de la posición $s \le t$ depende solo de los tokens $1, \dots, s$. Por tanto, al volver a calcular las claves y los valores de las posiciones $1, \dots, t-1$ en el paso $t$, obtenemos exactamente los mismos tensores que en el paso $t-1$. Al generar $T$ tokens, este cálculo redundante hace pasar $O(T^2)$ tokens por las matrices de pesos cuando bastaría con $T$.
 
 <!--en:c3194b5d-->
 Al guardar las claves y los valores de los tokens anteriores en una **caché KV** (key-value cache), eliminamos esta redundancia (véase la :numref:`fig_kv-cache`). En el paso $t$, cada capa proyecta solo el nuevo token $x_t$ para obtener $(\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t)$. Después escribe $(\mathbf{k}_t, \mathbf{v}_t)$ en la casilla $t$ de un búfer reservado de antemano y calcula la atención de la consulta $\mathbf{q}_t$ sobre el prefijo almacenado en caché $(\mathbf{K}_{1:t}, \mathbf{V}_{1:t})$.
 
 <!--en:1062e509-->
-Sin embargo, al eliminar las operaciones de punto flotante redundantes (floating-point operations, FLOPs), quedan al descubierto las dos limitaciones del hardware que forman el cuello de botella, **la capacidad de memoria y el ancho de banda de memoria**. Durante la decodificación de un token por paso, generar cada token exige leer de la memoria de alto ancho de banda (HBM) de la GPU tanto los pesos del modelo como toda la caché KV para calcular unos pocos productos matriz-vector. Con contextos largos o lotes (batches) grandes, la caché KV llega a ocupar decenas de gigabytes y limita el throughput de la decodificación. En la primera mitad de esta sección implementamos la pasada hacia adelante con caché y usamos el modelo roofline del hardware para analizar el **prefill**, la **decodificación** y el **procesamiento por lotes** (batching). En la segunda mitad (véase la :numref:`sec_kv-cache-reduction`) comprimimos la caché KV en sus tres dimensiones. Reducimos el número de cabezas con **GQA/MQA**, la anchura de los canales con **proyecciones de rango bajo de claves y valores** y la longitud de secuencia con **ventanas deslizantes con sumideros de atención** (attention sinks).
+Sin embargo, al eliminar las operaciones de punto flotante redundantes (floating-point operations, FLOPs), quedan al descubierto las dos limitaciones del hardware que forman el cuello de botella, **la capacidad de memoria y el ancho de banda de memoria**. Durante la decodificación de un token por paso, generar cada token exige leer de la memoria de alto ancho de banda (HBM) de la GPU tanto los pesos del modelo como toda la caché KV para calcular unos pocos productos matriz-vector. Con contextos largos o lotes grandes, la caché KV llega a ocupar decenas de gigabytes y limita el throughput de la decodificación. En la primera mitad de esta sección implementamos la pasada hacia adelante con caché y usamos el modelo roofline del hardware para analizar el **prefill**, la **decodificación** y el **procesamiento por lotes** (batching). En la segunda mitad (véase la :numref:`sec_kv-cache-reduction`) comprimimos la caché KV en sus tres dimensiones. Reducimos el número de cabezas con **GQA/MQA**, la anchura de los canales con **proyecciones de rango bajo de claves y valores** y la longitud de secuencia con **ventanas deslizantes con sumideros de atención** (attention sinks).
 
 <!--en:f6154d1c-->
 ## Del cálculo repetido al almacenamiento en caché
@@ -50,7 +50,7 @@ Creamos un `GPT` de 3 bloques para cada uno de los dos tipos de embeddings posic
 En un modelo de 12 capas del tamaño de GPT-2 ($d = 768, H = 12, L = 12$), comparamos el tiempo transcurrido en dos operaciones. La primera es una pasada hacia adelante sin caché sobre $n$ tokens (`time_forward`), que la decodificación directa repite en *cada* paso. La segunda es un paso de decodificación con caché para una longitud del contexto de $n$ tokens (`time_decode`). La comparación muestra por qué la caché es imprescindible para generar texto con contextos largos:
 
 <!--en:5833f957-->
-A continuación, definimos dos funciones auxiliares para medir tiempos con `d2l.Benchmark`. La función `time_forward(model, n)` mide cuánto tarda el código compilado en ejecutar una pasada hacia adelante sobre el prefijo completo de $n$ tokens. La función `time_decode(model, batch_size, n)` calcula el tiempo medio transcurrido por paso a lo largo de $32$ pasos de decodificación con caché, con un token por paso y una longitud inicial del contexto de $n$ tokens:
+A continuación, definimos dos funciones auxiliares para medir tiempos con `d2l.Benchmark`. La función `time_forward(model, n)` mide cuánto tarda el código compilado en ejecutar una pasada hacia adelante sobre el prefijo completo de $n$ tokens. La función `time_decode(model, batch_size, n)` calcula la latencia media en tiempo transcurrido por paso a lo largo de $32$ pasos de decodificación con caché, con un token por paso y una longitud inicial del contexto de $n$ tokens:
 
 <!--en:e5763145-->
 Variamos la longitud del contexto $n$ desde $256$ hasta $4{,}032$ tokens. Duplicamos la longitud en cada medición salvo en la última. La latencia de cada paso sin caché crece linealmente, mientras que la de un paso de decodificación con caché se mantiene casi constante:
@@ -83,7 +83,7 @@ Evaluamos `kv_cache_bytes` en el modelo de 124 millones de parámetros en FP32 c
 - **Decodificación de una sola secuencia ($B = 1, n = 1$ token por paso, limitada por el ancho de banda de memoria):** En cada paso, los productos matriz-vector requieren solo $2 N_{\textrm{params}}$ operaciones de punto flotante, pero se leen de la HBM **todos** los $b_w N_{\textrm{params}}$ bytes de los pesos más $M_{\textrm{KV}}(n, 1)$ bytes de la caché. La intensidad aritmética es $\le 2 / b_w \approx 0.5\textrm{ FLOPs/byte}$ en FP32, o $1.0\textrm{ FLOP/byte}$ en BF16. Con esa intensidad, el throughput queda más de $100\times$ por debajo del límite de cómputo.
 
 <!--en:4c39b888-->
-![Modelo roofline de una RTX 4090 en FP32. El throughput alcanzable es el menor de dos valores. El primero es el límite de cómputo, de unos 83 TFLOP/s. El segundo es el producto de la intensidad aritmética por el ancho de banda de memoria, de aproximadamente 1 TB/s. Ambos coinciden en el punto de transición, a unas 82 operaciones de punto flotante por byte. Con un contexto de 2048 tokens, un paso de decodificación de un modelo del tamaño de GPT-2 requiere 0.38 operaciones de punto flotante por byte y se sitúa en la parte baja del tramo limitado por el ancho de banda. Un prefill de 2048 tokens alcanza unas 780 operaciones de punto flotante por byte si solo se cuentan los bytes de los pesos y de la caché, y se sitúa bajo el límite de cómputo.](../img/mdl-transformers-roofline.svg)
+![Modelo roofline de una RTX 4090 en FP32. El throughput alcanzable es el menor de dos valores. El primero es el límite de cómputo, de unos 83 TFLOP/s. El segundo es el producto de la intensidad aritmética por el ancho de banda de memoria, de aproximadamente 1 TB/s. Ambos coinciden en el punto de transición, a unas 82 operaciones de punto flotante por byte. Con un contexto de 2048 tokens, un paso de decodificación en un modelo del tamaño de GPT-2 requiere 0.38 operaciones de punto flotante por byte y se sitúa en la parte baja del tramo limitado por el ancho de banda. Un prefill de 2048 tokens alcanza unas 780 operaciones de punto flotante por byte si solo se cuentan los bytes de los pesos y de la caché, y se sitúa bajo el límite de cómputo.](../img/mdl-transformers-roofline.svg)
 
 <!--en:dcb9f087-->
 Comparamos los valores medidos de throughput en tokens por segundo y de intensidad aritmética con los límites que impone un ancho de banda de la HBM de $1\textrm{ TB/s}$. Así vemos por qué la decodificación de una sola secuencia se acerca al límite que impone el ancho de banda de memoria, mientras que el prefill de $2{,}048$ tokens alcanza un throughput más de $100\times$ mayor:
@@ -95,7 +95,7 @@ Comparamos los valores medidos de throughput en tokens por segundo y de intensid
 En un paso de decodificación de una sola secuencia ($B = 1$), la mayor parte del tiempo se dedica a leer de la HBM los $M_{\textrm{weights}} = b_w N_{\textrm{params}}$ bytes de los pesos del modelo. Por eso, al decodificar simultáneamente un lote de $B$ secuencias, cada peso que leemos sirve para los $B$ tokens del paso. Aun así, hay que leer $B$ cachés KV distintas ($B \, M_{\textrm{KV}}(n, 1)$ bytes). Si el ancho de banda de memoria es $\mathcal{B}_{\textrm{HBM}}$ (bytes/s), el throughput de decodificación (tokens/s) que permite ese ancho de banda es
 
 <!--en:d03e0ba6-->
-Con lotes pequeños ($B \, M_{\textrm{KV}} \ll M_{\textrm{weights}}$), el throughput crece de forma casi lineal con $B$ («procesamiento por lotes sin costo adicional»). Cuando $B$ o $n$ alcanzan valores grandes ($B \, M_{\textrm{KV}} \gg M_{\textrm{weights}}$), predominan las lecturas de la caché KV en el tráfico de la HBM y el throughput se satura en el **límite de throughput por el ancho de banda de la caché KV**, $\mathcal{B}_{\textrm{HBM}} / M_{\textrm{KV}}(n, 1)$:
+Cuando el tamaño del lote es pequeño ($B \, M_{\textrm{KV}} \ll M_{\textrm{weights}}$), el throughput crece de forma casi lineal con $B$ («procesamiento por lotes sin costo adicional»). Cuando $B$ o $n$ alcanzan valores grandes ($B \, M_{\textrm{KV}} \gg M_{\textrm{weights}}$), predominan las lecturas de la caché KV en el tráfico de la HBM y el throughput se satura en el **límite de throughput por el ancho de banda de la caché KV**, $\mathcal{B}_{\textrm{HBM}} / M_{\textrm{KV}}(n, 1)$:
 
 <!--en:26ac2e35-->
 ## Reducción de la caché KV
@@ -110,7 +110,7 @@ Tanto el número de secuencias que caben en memoria (:eqref:`eq_kv-cache-bytes`)
 2. **Representaciones de menor dimensión por token ($2 H_{\textrm{kv}} d_h \to r$):** Las proyecciones de rango bajo de claves y valores y la atención latente multicabeza (multi-head latent attention, MLA) :cite:`Liu.Feng.Xue.ea.2024` comprimen las claves y los valores de todas las cabezas en un vector latente de dimensión reducida (véase la :numref:`subsec_kv-cache-low-rank`).
 
 <!--en:16b2dd8a-->
-3. **Contexto más corto en la caché ($n \to w + s$):** La atención con ventana deslizante retira de la caché los tokens que quedan fuera de la ventana de tamaño $w$. Conserva $s \ge 1$ tokens iniciales que actúan como **sumideros de atención** (attention sinks) :cite:`Xiao.Tian.Chen.ea.2024` para estabilizar el denominador de la función softmax (véase la :numref:`subsec_kv-cache-sinks`).
+3. **Contexto más corto en la caché ($n \to w + s$):** La atención con ventana deslizante retira de la caché los tokens que quedan fuera de la ventana de tamaño $w$. Conserva $s \ge 1$ tokens iniciales que actúan como **sumideros de atención** :cite:`Xiao.Tian.Chen.ea.2024` para estabilizar el denominador de la función softmax (véase la :numref:`subsec_kv-cache-sinks`).
 
 <!--en:42bbda8c-->
 ![Cabezas de consulta y cabezas de claves y valores que consulta cada una. En la atención multicabeza, cada cabeza de consulta tiene su propia cabeza de claves y valores. En la atención de consultas agrupadas, se comparte una cabeza de claves y valores por grupo de cabezas de consulta. En la atención de consulta múltiple, todas las cabezas de consulta comparten una sola. El tamaño de la caché es proporcional al número de cabezas de claves y valores.](../img/mdl-transformers-gqa.svg)
@@ -125,16 +125,16 @@ La clase `CausalAttention` (véase la :numref:`sec_gpt`) ya admite `num_kv_heads
 En dos ejecuciones comparamos el entrenamiento desde cero con la conversión de un checkpoint. Entrenamos desde cero el `GPT` de 6 bloques que modela el lenguaje byte a byte ($H = 8$) durante 1000 pasos con $H_{\textrm{kv}} \in \{8, 2\}$. También lo entrenamos desde cero con $H_{\textrm{kv}} = 2$ durante solo 50 pasos. Para convertir el checkpoint entrenado con $H_{\textrm{kv}} = 8$ en un modelo con $H_{\textrm{kv}} = 2$, promediamos las cabezas de cada grupo o conservamos solo la primera. Evaluamos ambas conversiones sin entrenamiento adicional (0 pasos) y después de 50 y 100 pasos de entrenamiento adicional (100 pasos equivalen al $10\%$ del presupuesto original):
 
 <!--en:d61a3099-->
-Entrenamos el `GPT` de 6 bloques que modela el lenguaje byte a byte en `WikiText103` con $H_{\textrm{kv}} \in \{8, 2\}$. Evaluamos las dos opciones de `pool_heads`, `'mean'` y `'first'`, con $0$, $50$ y $100$ pasos de entrenamiento adicional:
+Entrenamos el `GPT` de 6 bloques que modela el lenguaje byte a byte en `WikiText103` con $H_{\textrm{kv}} \in \{8, 2\}$. Evaluamos las dos variantes de pooling de cabezas en `pool_heads`, `'mean'` y `'first'`, con $0$, $50$ y $100$ pasos de entrenamiento adicional:
 
 <!--en:8a3f1ad0-->
-Al entrenar desde cero, compartir las claves y los valores entre 4 cabezas de consulta ($H_{\textrm{kv}} = 2$, con una caché KV de un cuarto del tamaño original, una reducción de $4\times$) mantiene la pérdida de validación entre 1.34 y 1.35 nats por byte, frente a los 1.34 nats por byte del modelo de referencia. Justo después de la conversión por grupos de cabezas, la pérdida ronda los 2.8 nats por byte. En el modelo convertido al promediar las cabezas, 100 pasos de entrenamiento adicional reducen la pérdida a unos 1.47 nats por byte y cierran cerca del 90 % de la diferencia con el nivel de referencia. Con 50 pasos desde cero, la pérdida solo baja a unos 2.7 nats por byte. Tras el entrenamiento adicional, la pérdida es mayor si se conserva la primera cabeza de cada grupo que si se promedian las cabezas.
+Al entrenar desde cero, compartir las claves y los valores entre 4 cabezas de consulta ($H_{\textrm{kv}} = 2$, con una caché KV de un cuarto del tamaño original, una reducción de $4\times$) mantiene la pérdida de validación entre 1.34 y 1.35 nats por byte, frente a los 1.34 nats por byte del modelo de referencia. Justo después del pooling de cabezas, la pérdida ronda los 2.8 nats por byte. En el modelo convertido mediante pooling por media, 100 pasos de entrenamiento adicional reducen la pérdida a unos 1.47 nats por byte y cierran cerca del 90 % de la diferencia con el nivel de referencia. Con 50 pasos desde cero, la pérdida solo baja a unos 2.7 nats por byte. Tras el entrenamiento adicional, conservar la primera cabeza de cada grupo queda por detrás del pooling por media.
 
 <!--en:5303cab8-->
 ### Eje 2: proyecciones de rango bajo de claves y valores
 
 <!--en:34edc0b3-->
-¿Podemos reducir el tamaño de la caché manteniendo el número de cabezas $H_{\textrm{kv}}$? En cada token, las claves y los valores se concatenan en un vector de dimensión $2 d$, $[\mathbf{k}_t; \mathbf{v}_t] \in \mathbb{R}^{2d}$. En la capa $i$, probamos a comprimir ese vector mediante una proyección sobre un subespacio de dimensión $r$ ($r \ll 2d$). Lo probamos directamente con **GPT-2 Small** preentrenado (`124M`, con $d = 768$ y $2d = 1536$) en un pasaje de $T = 1024$ tokens de The Time Machine:
+¿Podemos reducir el tamaño de la caché sin disminuir el número de cabezas $H_{\textrm{kv}}$? En cada token, las claves y los valores se concatenan en un vector de dimensión $2 d$, $[\mathbf{k}_t; \mathbf{v}_t] \in \mathbb{R}^{2d}$. En la capa $i$, probamos a comprimir ese vector mediante una proyección sobre un subespacio de dimensión $r$ ($r \ll 2d$). Lo probamos directamente con **GPT-2 Small** preentrenado (`124M`, con $d = 768$ y $2d = 1536$) en un pasaje de $T = 1024$ tokens de The Time Machine:
 
 <!--en:b25809ca-->
 Para interceptar y transformar las claves y los valores de cada capa sin reescribir `GPT`, definimos `forward_blocks(model, X, attn_fn)`. Esta función delega el cálculo de la atención del bloque $i$ en la función de devolución de llamada `attn_fn(q, k, v, i)`. Comprobamos que, con la atención causal estándar, los logits coinciden con los de `gpt2(x)` dentro de una tolerancia de $10^{-5}$. A la vez, calculamos la pérdida de referencia con `tail_loss` en el tramo que abarca las posiciones $512 \dots 1023$:
@@ -155,7 +155,7 @@ En el tercer eje, limitamos la longitud de secuencia $n$ en la caché con una ve
 Para entender por qué, usamos `sink_mass` en cada una de las 12 capas de GPT-2. Esta función mide la probabilidad media de atención que las consultas de las posiciones $t \ge 64$ asignan al **token 0** (el primer token de la secuencia):
 
 <!--en:9cb64c07-->
-En las capas intermedias y superiores de GPT-2, las consultas **asignan al token 0 entre el 30 % y casi el 60 % de su peso total de atención**, sea cual sea la palabra que ocupa la posición 0. Las probabilidades de la función softmax deben sumar $1$. Cuando ningún token cercano resulta pertinente, las cabezas de atención asignan parte del peso a los primeros tokens, que actúan como **sumideros de atención** por defecto :cite:`Xiao.Tian.Chen.ea.2024`. La posición 0 es la única visible para *todas* las consultas causales. Con solo una ventana deslizante, el token 0 deja de contribuir al denominador de la función softmax cuando la ventana rebasa esa posición ($t \ge w$). Ese $30\text{--}60\%$ de la masa de probabilidad se redistribuye entre los tokens que quedan en la ventana y altera el flujo residual (residual stream).
+En las capas intermedias y superiores de GPT-2, las consultas **asignan al token 0 entre el 30 % y casi el 60 % de su peso total de atención**, sea cual sea la palabra que ocupa la posición 0. Las probabilidades de la función softmax deben sumar $1$. Cuando ningún token cercano resulta pertinente, las cabezas de atención asignan parte del peso a los primeros tokens, que actúan como **sumideros de atención** por defecto :cite:`Xiao.Tian.Chen.ea.2024`. La posición 0 es la única visible para *todas* las consultas causales. Con solo una ventana deslizante, el token 0 deja de contribuir al denominador de la función softmax cuando la ventana rebasa esa posición ($t \ge w$). Ese $30\text{--}60\%$ de la masa de probabilidad se redistribuye entre los tokens que quedan en la ventana y altera el flujo residual.
 
 <!--en:b46ea181-->
 Basta con mantener fijos al principio de la caché $s \in \{1, 4\}$ tokens sumidero iniciales y conservar además los $w = 256$ tokens más recientes ($w + s$ tokens en caché en total). Así, la pérdida de validación de GPT-2 vuelve casi al nivel de referencia que se obtiene con el contexto completo:
@@ -188,13 +188,13 @@ El **almacenamiento en caché KV** guarda las claves de los tokens anteriores tr
 ## Ejercicios
 
 <!--en:3ef60c5b-->
-1. **Memoria de la caché y tamaño máximo del lote de un modelo 70B.** Llama 3.1 70B tiene $L = 80$ capas, dimensión oculta $d = 8192$, $H = 64$ cabezas de consulta ($d_h = 128$) y $H_{\textrm{kv}} = 8$ cabezas de claves y valores. Las claves y los valores se almacenan en BF16 ($b = 2$ bytes).
+1. **Memoria de la caché y tamaño del lote máximo de un modelo 70B.** Llama 3.1 70B tiene $L = 80$ capas, dimensión oculta $d = 8192$, $H = 64$ cabezas de consulta ($d_h = 128$) y $H_{\textrm{kv}} = 8$ cabezas de claves y valores. Las claves y los valores se almacenan en BF16 ($b = 2$ bytes).
    1. Use la :eqref:`eq_kv-cache-bytes` para calcular el tamaño de la caché KV $M_{\textrm{KV}}(n, 1)$ de una sola secuencia con la longitud máxima del contexto, $n = 131{,}072$ ($128\textrm{K}$). Compárelo con la memoria que ocuparía la caché con MHA estándar ($H_{\textrm{kv}} = 64$).
-   2. Un nodo de 8 GPU dispone de $8 \times 80 = 640\textrm{ GB}$ de HBM en total, de los cuales los pesos del modelo en BF16 ocupan $140\textrm{ GB}$. ¿Cuál es el tamaño máximo del lote $B$ para que las secuencias de $128\textrm{K}$ tokens quepan en los $500\textrm{ GB}$ restantes con GQA ($H_{\textrm{kv}} = 8$) y con MHA ($H_{\textrm{kv}} = 64$)?
+   2. Un nodo de 8 GPU dispone de $8 \times 80 = 640\textrm{ GB}$ de HBM en total, de los cuales los pesos del modelo en BF16 ocupan $140\textrm{ GB}$. ¿Cuál es el tamaño del lote máximo $B$ para que las secuencias de $128\textrm{K}$ tokens quepan en los $500\textrm{ GB}$ restantes con GQA ($H_{\textrm{kv}} = 8$) y con MHA ($H_{\textrm{kv}} = 64$)?
    :exlabel:`ex_kv-cache-70b`
 
 <!--en:b7661909-->
-2. **Decodificación por lotes y límite de throughput por el ancho de banda de la caché KV.** Atienda solicitudes de inferencia con el modelo 70B del :exref:`ex_kv-cache-70b` con una longitud del contexto de $n = 32{,}768$. Use un sistema con un ancho de banda total de HBM de $\mathcal{B}_{\textrm{HBM}} = 24\textrm{ TB/s}$ y con $M_{\textrm{weights}} = 140\textrm{ GB}$.
+2. **Decodificación por lotes y límite de throughput por el ancho de banda de la caché KV.** Atienda solicitudes de inferencia con el modelo 70B del ejercicio :exref:`ex_kv-cache-70b` con una longitud del contexto de $n = 32{,}768$. Use un sistema con un ancho de banda total de HBM de $\mathcal{B}_{\textrm{HBM}} = 24\textrm{ TB/s}$ y con $M_{\textrm{weights}} = 140\textrm{ GB}$.
    1. Evalúe la cota superior que impone el ancho de banda según la :eqref:`eq_kv-cache-batch-throughput` para los tamaños del lote $B \in \{1, 8, 32, 128, 512\}$, tanto con GQA ($H_{\textrm{kv}} = 8$) como con MHA ($H_{\textrm{kv}} = 64$).
    2. ¿Con qué tamaño del lote $B_{1/2}$ alcanza cada configuración la mitad de su límite asintótico $\lim_{B \to \infty} \textrm{Throughput}(B, n) = \mathcal{B}_{\textrm{HBM}} / M_{\textrm{KV}}(n, 1)$?
    :exlabel:`ex_kv-cache-70b-batch`
@@ -227,7 +227,7 @@ El **almacenamiento en caché KV** guarda las claves de los tokens anteriores tr
 [Discusiones](https://d2l.discourse.group/t/36776)
 
 <!--en:003eaccb-->
-La caché KV, el modelo roofline del hardware y la reducción del tamaño de la caché<br>**Almacenamiento en caché KV · prefill frente a decodificación · intensidad aritmética · throughput por lotes · GQA y entrenamiento adicional · MLA de rango bajo · sumideros de atención**
+La caché KV, el modelo roofline del hardware y la reducción del tamaño de la caché<br>**almacenamiento en caché KV · prefill frente a decodificación · intensidad aritmética · throughput por lotes · GQA y entrenamiento adicional · MLA de rango bajo · sumideros de atención**
 
 <!--en:e58995e3-->
 ::: {.slide title="Generación directa: 250× el trabajo de la generación con caché"}
@@ -330,7 +330,7 @@ La caché KV es **exacta**. Procesar $16$ tokens en el prefill y luego $32$ uno 
 - En GPT-2 Small (FP32, $72\text{ KiB/token}$), con $n = 4{,}096$ la caché ocupa $288\text{ MiB}$ para $B = 1$ y **$4.5\text{ GiB}$ para $B = 16$** ($10\times$ la memoria que ocupan los pesos).
 
 <!--en:2c081b7b-->
-::: {.slide title="Por qué el ancho de banda de memoria limita la decodificación de un token por paso"}
+::: {.slide title="Por qué el ancho de banda limita la decodificación paso a paso"}
 
 <!--en:463ae47f-->
 [Tiempo mínimo de transferencia]{.kicker}
@@ -504,7 +504,7 @@ Hacer estos tres cálculos sobre la atención de solicitudes de inferencia:
 3. **El consumo se mantiene constante en $(256 + 4) \times 72\text{ KiB} = 18.3\text{ MiB}$** para cualquier longitud de secuencia (frente a $6.9\text{ GiB}$ para una caché sin ventana de $100\text{K}$ tokens).
 
 <!--en:8ae0b12a-->
-::: {.slide title="Resumen: regímenes de atención de solicitudes de inferencia y compresión de la caché KV"}
+::: {.slide title="Resumen: regímenes de inferencia y compresión de la caché KV"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}
@@ -528,4 +528,4 @@ Hacer estos tres cálculos sobre la atención de solicitudes de inferencia:
 | **GQA / MQA** | Compartir 1 cabeza de claves y valores entre $G = H / H_{\text{kv}}$ cabezas de consulta | La caché se reduce en un factor de $G\times$. Para convertir un checkpoint de MHA, se promedian por separado las proyecciones de claves y las de valores de cada grupo y se dedica al entrenamiento adicional el $5\text{--}10\%$ del presupuesto de entrenamiento original |
 
 <!--en:f4776996-->
-| **Rango bajo / MLA y sumideros de atención** | Representación latente de rango $r$ dada por $\mathbf{c}_t \in \mathbb{R}^r$. Ventana y sumideros con $w + s$ tokens en total | La compresión reduce la anchura en un factor de $6\text{--}16\times$. Conservar $s \ge 1$ tokens sumidero evita la degradación causada por la redistribución de los pesos de atención en la ventana deslizante |
+| **Rango bajo / MLA y sumideros de atención** | Representación latente de rango $r$ dada por $\mathbf{c}_t \in \mathbb{R}^r$. Ventana y sumideros con $w + s$ tokens en total | La compresión reduce la anchura en un factor de $6\text{--}16\times$. Conservar $s \ge 1$ tokens sumidero evita el colapso de la distribución softmax en la ventana deslizante |

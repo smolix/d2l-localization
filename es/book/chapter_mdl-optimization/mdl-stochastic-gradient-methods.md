@@ -28,7 +28,7 @@ ruido, el tamaño de paso y el número de pasos que podemos permitirnos.
 <!--en:aad476a7-->
 Comenzamos cuantificando el ruido de un gradiente de minilote. Sobre una función
 objetivo cuadrática, calculamos luego dónde se estanca un tamaño de paso fijo y
-cuántos pasos tarda en llegar hasta allí. A continuación mostramos cómo los
+cuántos pasos requiere para llegar hasta allí. A continuación mostramos cómo los
 tamaños de paso decrecientes eliminan ese estancamiento y qué constante requiere
 una programación $1/k$, antes de acotar el error que alcanza un paso constante
 ajustado a un presupuesto fijo tanto en pérdidas convexas como no convexas. Por
@@ -259,7 +259,7 @@ $\eta = 0.1$ ($\rho^2 = 0.81$), frente a solo $9$ pasos con $\eta = 0.3$
 ($\rho^2 = 0.49$). Reducir el tamaño de paso a un tercio reduce el mínimo a
 aproximadamente un tercio, pero exige cuatro veces más pasos para alcanzarlo.
 Cada método del resto de esta sección ofrece una forma distinta de gestionar
-este compromiso entre velocidad y precisión.
+este compromiso entre velocidad y exactitud.
 
 <!--en:639cb270-->
 Volvamos ahora al ejemplo a lo largo del capítulo
@@ -271,8 +271,8 @@ $\eta = 1/L = 10^{-3}$, la mitad del límite de estabilidad $2/1000$. La
 coordenada rígida tiene $\rho_2 = 0$: un solo paso elimina por completo su
 término transitorio y la deja en su error mínimo $V_2 = 10^{-3}/1000 = 10^{-6}$.
 La coordenada lenta tiene $\rho_1 = 0.999$ y error mínimo
-$V_1 = 10^{-3}/1.999 = 5.0 \times 10^{-4}$, y su término transitorio tarda
-$\log 1000/(-2\log 0.999) \approx 3{,}450$ pasos en reducirse mil veces. La
+$V_1 = 10^{-3}/1.999 = 5.0 \times 10^{-4}$, y su término transitorio requiere
+$\log 1000/(-2\log 0.999) \approx 3{,}450$ pasos para reducirse mil veces. La
 pérdida mínima total debida al ruido es de $7.5 \times 10^{-4}$, repartida entre
 $2.5 \times 10^{-4}$ de la coordenada lenta y $5 \times 10^{-4}$ de la rígida.
 Resulta irónico: la coordenada rígida que el descenso de gradiente elimina en un
@@ -788,8 +788,8 @@ de paso fijo converja linealmente en problemas fuertemente convexos.
    :exlabel:`ex_mdl-adaptive-stochastic-methods-svrg-inner-loop`
 
 <!--en:2fa32718-->
-1. **Estimadores sesgados del gradiente.** ● Mantenga la cota de varianza de la
-   :eqref:`eq_mdl-opt-sgd-oracle`, medida ahora en torno a la media condicional,
+1. **Estimadores sesgados del gradiente.** ● Mantenga la cota de
+   varianza de la :eqref:`eq_mdl-opt-sgd-oracle`, medida ahora en torno a la media condicional,
    pero sustituya la ausencia de sesgo por
    $\mathbb{E}[\mathbf{g}_k \mid \mathbf{x}_k] = \nabla f(\mathbf{x}_k) + \boldsymbol{\delta}_k$
    con $\|\boldsymbol{\delta}_k\| \le \delta$.
@@ -884,7 +884,7 @@ Métodos de gradiente estocástico<br>**varianza de minilote · mínimo estacion
 Al entrenar un modelo fundacional con $n = 10^9$ ejemplos nunca se evalúa el gradiente exacto $\nabla f(\mathbf{x}) = \frac{1}{n}\sum_{i=1}^n \nabla f_i(\mathbf{x})$:
 
 <!--en:0284c14c-->
-- **El costo de los gradientes exactos:** Alcanzar seis dígitos de precisión en $\tfrac12(x_1^2 + 1000\,x_2^2)$ lleva $\approx 7{,}000$ pasos de lote completo, lo que exige $7 \times 10^{12}$ evaluaciones de ejemplos.
+- **El costo de los gradientes exactos:** Alcanzar seis dígitos de exactitud en $\tfrac12(x_1^2 + 1000\,x_2^2)$ requiere $\approx 7{,}000$ pasos de lote completo, lo que exige $7 \times 10^{12}$ evaluaciones de ejemplos.
 
 <!--en:e6d49404-->
 - **El atajo del minilote:** Promediar sobre un minilote aleatorio $\mathcal{B}$ de tamaño $b = 256$ es aprox. $4 \times 10^6$ veces más barato por paso y apunta en promedio en la dirección correcta.
@@ -978,7 +978,7 @@ En el aprendizaje profundo interesa la brecha de suboptimidad esperada $\mathbb{
 - **Regla de escalado lineal:** Como la pérdida mínima depende de $(\eta, b)$ solo mediante $\eta/b$, duplicar el tamaño del lote $b$ y reducir a la mitad la tasa de aprendizaje $\eta$ rebajan ese mínimo exactamente en el mismo factor.
 
 <!--en:e1e2f17c-->
-::: {.slide title="Velocidad frente a precisión en el valle con κ = 1000"}
+::: {.slide title="Velocidad frente a exactitud en el valle con κ = 1000"}
 
 <!--en:44c0ed7b-->
 [Ejemplo de referencia]{.kicker}
@@ -987,7 +987,7 @@ En el aprendizaje profundo interesa la brecha de suboptimidad esperada $\mathbb{
 En $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ con $\eta = 1/L = 10^{-3}$ y ruido unitario ($\sigma_1^2 = \sigma_2^2 = 1$):
 
 <!--en:13ffae0c-->
-- **Modo plano ($\lambda_1 = 1$):** Se contrae con $\rho_1 = 0.999$ y tarda $\approx 3{,}450$ pasos en reducir su término transitorio hasta la pérdida mínima $\tfrac12\lambda_1 V_1 = 2.5 \times 10^{-4}$ ($33\%$).
+- **Modo plano ($\lambda_1 = 1$):** Se contrae con $\rho_1 = 0.999$ y requiere $\approx 3{,}450$ pasos para reducir su término transitorio hasta la pérdida mínima $\tfrac12\lambda_1 V_1 = 2.5 \times 10^{-4}$ ($33\%$).
 
 <!--en:0a75a11d-->
 - **Modo empinado ($\lambda_2 = 1000$):** Se contrae en $1$ paso ($\rho_2 = 0$), pero como $2 - \eta\lambda_2 = 1$, aporta $\tfrac12\lambda_2 V_2 = 5.0 \times 10^{-4}$ ($67\%$ de la pérdida mínima total debida al ruido de $7.5 \times 10^{-4}$).

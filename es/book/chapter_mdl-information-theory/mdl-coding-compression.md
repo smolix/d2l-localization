@@ -243,7 +243,7 @@ $\ell_i < \log_2(1/p_i) + 1$, y al promediar bajo $P$ se obtiene
 $\mathbb{E}[\ell] < H_2(P) + 1$. $\blacksquare$
 
 <!--en:48a72520-->
-La identidad :eqref:`eq_mdl-code-length-decomp` es aún más informativa que
+La identidad de la :eqref:`eq_mdl-code-length-decomp` es aún más informativa que
 la cota que establece, pues muestra que un código prefijo solo puede
 desperdiciar bits de dos maneras: al llevar implícita una distribución $Q$ distinta
 de $P$, o al dejar sin gastar parte de su presupuesto de Kraft ($Z < 1$).
@@ -333,7 +333,7 @@ código: nada para la fuente diádica, $0.1875$ para el código de Shannon de
 $P$ y $0.125$ para el código construido a partir de $Q$.
 
 <!--en:9a10ed87-->
-Observemos una sutileza: la cota :eqref:`eq_mdl-wrong-code-length` se aplica
+Observemos una sutileza: la cota de la :eqref:`eq_mdl-wrong-code-length` se aplica
 específicamente al código de Shannon de $Q$, no a cualquier código que pueda
 construirse a partir de $Q$. El código de Huffman para $Q$ tiene longitudes
 $2, 1, 2$, gasta todo el presupuesto de Kraft y promedia solo
@@ -385,7 +385,7 @@ La reducción directa en punto flotante solo funciona para mensajes cortos. Como
 ### Un modelo de lenguaje como compresor
 
 <!--en:9fd24f67-->
-Nada en la codificación aritmética supone que los símbolos sean independientes. Cualquier modelo condicional $q(\cdot \mid x_{<i})$ puede guiar la reducción del intervalo, siempre que el codificador y el decodificador calculen exactamente las mismas probabilidades del siguiente símbolo bit a bit en precisión finita. Al combinar un modelo de lenguaje autorregresivo con un codificador aritmético, se obtiene un compresor sin pérdidas: dados un tokenizador, un modelo y un codificador compartidos, cualquier documento se comprime hasta su sorpresa total bajo el modelo más como máximo dos bits. (Un formato de archivo práctico añade un pequeño costo adicional de encuadre y, si el propio modelo es fijo de antemano, ambas partes deben disponer ya de él).
+Nada en la codificación aritmética supone que los símbolos sean independientes. Cualquier modelo condicional $q(\cdot \mid x_{<i})$ puede guiar la reducción del intervalo, siempre que el codificador y el decodificador calculen exactamente las mismas probabilidades del siguiente símbolo bit a bit en precisión finita. Al combinar un modelo de lenguaje autorregresivo con un codificador aritmético, se obtiene un compresor sin pérdida: dados un tokenizador, un modelo y un codificador compartidos, cualquier documento se comprime hasta su sorpresa total bajo el modelo más como máximo dos bits. (Un formato de archivo práctico añade un pequeño costo adicional de encuadre y, si el propio modelo es fijo de antemano, ambas partes deben disponer ya de él).
 
 <!--en:4008e618-->
 El modelo más sencillo que aprende sobre la marcha es un modelo de recuento. Un *modelo adaptativo de orden $m$* predice cada carácter a partir de los $m$ caracteres que lo preceden inmediatamente, su *contexto* $s$, mediante
@@ -400,7 +400,7 @@ Probemos este compresor con *The Time Machine*. La primera celda descarga y limp
 A continuación evaluamos contextos de longitud entre cero y cuatro y los comparamos con `zlib` en su nivel máximo de compresión. Los contextos más largos predicen mejor una vez que sus recuentos se han poblado, pero también tienen muchos más recuentos que aprender; la salida muestra en qué punto se invierte ese compromiso.
 
 <!--en:a03802d4-->
-Añadir contexto reduce la longitud del código de $4.08$ bits por carácter sin contexto a $2.55$ bits por carácter con tres caracteres de contexto, superando los $2.84$ de `zlib`. Sin embargo, añadir un cuarto carácter revierte la ganancia: el modelo de orden $4$ vuelve a subir a $2.78$ bits por carácter. La mayoría de sus $27^4 \approx 530{,}000$ contextos posibles aparecen con una frecuencia demasiado baja en la novela como para que el modelo aprenda sus probabilidades del siguiente carácter, y cada bit adicional gastado durante el calentamiento de esos recuentos va a parar directamente al archivo.
+Añadir contexto reduce la longitud del código de $4.08$ bits por carácter sin contexto a $2.55$ bits por carácter con tres caracteres de contexto, con lo que supera los $2.84$ de `zlib`. Sin embargo, añadir un cuarto carácter revierte la ganancia: el modelo de orden $4$ vuelve a subir a $2.78$ bits por carácter. La mayoría de sus $27^4 \approx 530{,}000$ contextos posibles aparecen con una frecuencia demasiado baja en la novela como para que el modelo aprenda sus probabilidades del siguiente carácter, y cada bit adicional gastado durante el arranque de esos recuentos va a parar directamente al archivo.
 
 <!--en:3ac9df46-->
 En cambio, sin contexto alguno hay muy poco que aprender. La primera línea de la salida indica la entropía de las frecuencias empíricas de las letras en la novela, $4.078$ bits por carácter, que es la tasa que lograría un codificador sin contexto si conociera esas frecuencias de antemano. El modelo de orden $0$ parte desde cero, y la última línea mide el costo exacto de aprenderlas: apenas $0.0011$ bits por carácter, o $183$ bits en todo el libro. Aprender $26$ frecuencias de letras es barato; aprender medio millón de contextos, no. (Volveremos sobre las columnas de nats y perplejidad en la :numref:`subsec_mdl-perplexity`).
@@ -613,7 +613,7 @@ y la probabilidad de fallo cumple $P(A_\delta^c) \to 0$. Como $\delta > 0$
 puede hacerse arbitrariamente pequeño, toda tasa superior a $H$ es
 alcanzable. (Añadir al inicio un único bit indicador y recurrir a una copia
 sin comprimir para los mensajes atípicos hace que el código sea
-estrictamente sin pérdidas con la misma tasa asintótica). Recíprocamente,
+estrictamente sin pérdida con la misma tasa asintótica). Recíprocamente,
 cualquier código de longitud fija de tasa $R < H$ tiene solo $2^{nR}$
 palabras código, por lo que puede representar un conjunto $B$ de como máximo
 $2^{nR}$ mensajes. Al elegir $\delta < H - R$, obtenemos
@@ -660,7 +660,7 @@ aunque resulta un codificador poco práctico. Indexarlo directamente cuesta
 $189$ bits por cada cadena típica, $13$ bits por encima de $nH = 176.3$, y
 falla aproximadamente en uno de cada cien mensajes. En cambio, la
 codificación aritmética con el modelo verdadero es estrictamente sin
-pérdidas y promedia menos de $nH + 2 = 178.3$ bits según la
+pérdida y promedia menos de $nH + 2 = 178.3$ bits según la
 :eqref:`eq_mdl-arith-bound`. Lo que aporta el conjunto típico es intuición
 geométrica: un mensaje largo refleja casi seguramente la composición
 verdadera de la fuente, y aproximadamente $2^{nH}$ mensajes comparten esa
@@ -945,8 +945,8 @@ tras convertirla de nuevo a bits por carácter o bits por byte.
        divergencia KL es la de las distribuciones de Bernoulli con estos
        parámetros. En nats, esta divergencia KL es
        $(\theta_q - \hat\theta)^2 / \big(2\hat\theta(1 - \hat\theta)\big)$ a
-       segundo orden. Deduzca este desarrollo y demuestre que la longitud total
-       (:eqref:`eq_mdl-mdl`) de $\mathcal{M}_1$ excede a
+       segundo orden. Deduzca este desarrollo y demuestre que la longitud
+       total (:eqref:`eq_mdl-mdl`) de $\mathcal{M}_1$ excede a
        $n H_2(\hat\theta, 1 - \hat\theta)$ en, como máximo, aproximadamente
        $\log_2(1/\Delta) + n\Delta^2 /
        \big(8\hat\theta(1 - \hat\theta) \ln 2\big)$ bits.
@@ -1172,7 +1172,7 @@ Para especificar un intervalo diádico $[m 2^{-\ell}, (m+1)2^{-\ell})$ contenido
 En el mensaje de 10 símbolos `aaaaaaaaba` ($4.69$ bits de sorpresa con $q(\texttt{a}) = 0.9$), la codificación aritmética produce la palabra código de 6 bits `011001`, mientras que la codificación de Shannon símbolo a símbolo gasta 13 bits:
 
 <!--en:ee2c364b-->
-**Trampa de sistemas (subdesbordamiento de punto flotante de 53 bits):** La precisión doble IEEE-754 directa (`float64`) provoca el subdesbordamiento de `hi - lo` a cero tras $\sim 100$ símbolos. Los codificadores de producción usan registros enteros de anchura fija y emiten los bits iniciales cada vez que `lo` y `hi` coinciden en su bit más significativo.
+**Riesgo de sistemas (subdesbordamiento en punto flotante de 53 bits):** La precisión doble IEEE-754 directa (`float64`) provoca el subdesbordamiento de `hi - lo` a cero tras $\sim 100$ símbolos. Los codificadores de producción usan registros enteros de anchura fija y emiten los bits iniciales cada vez que `lo` y `hi` coinciden en su bit más significativo.
 
 <!--en:8929d7fa-->
 ::: {.slide title="Cualquier modelo de lenguaje autorregresivo es un compresor"}
@@ -1181,7 +1181,7 @@ En el mensaje de 10 símbolos `aaaaaaaaba` ($4.69$ bits de sorpresa con $q(\text
 [Modelos adaptativos y preentrenados]{.kicker}
 
 <!--en:0002b5ce-->
-Como la codificación aritmética solo requiere probabilidades del siguiente símbolo $q(\cdot \mid x_{<i})$, *cualquier* predictor causal (desde una tabla de n-gramas hasta un LLM Transformer) se convierte en un compresor sin pérdidas:
+Como la codificación aritmética solo requiere probabilidades del siguiente símbolo $q(\cdot \mid x_{<i})$, *cualquier* predictor causal (desde una tabla de n-gramas hasta un LLM Transformer) se convierte en un compresor sin pérdida:
 
 <!--en:a8a09d86-->
 - **Modelo adaptativo de recuento de orden $m$:** Predice el carácter $x_i$ a partir del contexto precedente de $m$ caracteres $s = x_{i-m:i}$ mediante recuentos acumulados suavizados sumando $\tfrac12$ (Krichevsky-Trofimov, $k = 27$):
@@ -1203,10 +1203,10 @@ Como la codificación aritmética solo requiere probabilidades del siguiente sí
 [Benchmark empírico de compresión]{.kicker}
 
 <!--en:1e616775-->
-Evaluar longitudes de contexto adaptativas $m \in \{0, 1, 2, 3, 4\}$ en *The Time Machine* ($173{,}428$ caracteres) revela un compromiso de sesgo-varianza y calentamiento:
+Evaluar longitudes de contexto adaptativas $m \in \{0, 1, 2, 3, 4\}$ en *The Time Machine* ($173{,}428$ caracteres) revela un compromiso entre sesgo-varianza y arranque:
 
 <!--en:5b055b1d-->
-- **Por qué gana el orden 3 ($2.55$ bpc frente a `zlib` con $2.84$ bpc):** Tres caracteres capturan morfemas del inglés y aparecen con suficiente frecuencia para poblar los recuentos con rapidez; el orden 4 ($27^4 \approx 530{,}000$ contextos) desperdicia más bits en el calentamiento de contextos poco frecuentes de los que ahorra el cuarto carácter.
+- **Por qué gana el orden 3 ($2.55$ bpc frente a `zlib` con $2.84$ bpc):** Tres caracteres capturan morfemas del inglés y aparecen con suficiente frecuencia para poblar los recuentos con rapidez; el orden 4 ($27^4 \approx 530{,}000$ contextos) desperdicia más bits en el arranque de contextos poco frecuentes de los que ahorra el cuarto carácter.
 
 <!--en:29e69773-->
 ::: {.slide title="LLM preentrenados como compresores universales"}
@@ -1351,7 +1351,7 @@ Los modelos de lenguaje expresan la pérdida de entropía cruzada en datos reser
 ::: {.slide title="Comparación de la perplejidad entre distintos tokenizadores"}
 
 <!--en:e07cd0b7-->
-[Trampa de sistemas: granularidad de los tokens]{.kicker}
+[Riesgo de sistemas: granularidad de los tokens]{.kicker}
 
 <!--en:0f533f6e-->
 Como la perplejidad se define *por token*, los modelos con vocabularios distintos deben compararse mediante **bits por carácter (bpc)** o **bits por byte (bpb)**:
@@ -1384,7 +1384,7 @@ Comprobar la comprensión de la codificación de fuente y la evaluación de mode
 1. **Códigos de símbolos:** Shannon redondea por exceso las sorpresas $(0.74, 1.74, 3.32)$ a $(1, 2, 4)$ y obtiene $\mathbb{E}[\ell] = 1.60\text{ bits}$ ($Z = 0.8125$). Huffman fusiona los dos símbolos menos frecuentes para obtener $(1, 2, 2)$ con $\mathbb{E}[\ell] = 1.40\text{ bits}$ ($Z = 1$).
 
 <!--en:a976e473-->
-2. **AEP frente a codificación aritmética:** Indexar $A_{0.1}$ emplea $189\text{ bits}$ ($12.7$ bits por encima de $nH$) y falla en el $1.1\%$ de los mensajes fuera de $A_{0.1}$; la codificación aritmética es estrictamente sin pérdidas en *todos* los mensajes y promedia menos de $nH + 2 = 178.3\text{ bits}$.
+2. **AEP frente a codificación aritmética:** Indexar $A_{0.1}$ emplea $189\text{ bits}$ ($12.7$ bits por encima de $nH$) y falla en el $1.1\%$ de los mensajes fuera de $A_{0.1}$; la codificación aritmética es estrictamente sin pérdida en *todos* los mensajes y promedia menos de $nH + 2 = 178.3\text{ bits}$.
 
 <!--en:1859996f-->
 3. **LLM uniforme:** $\textrm{PPL} = 50{,}000$ (el factor de ramificación); la pérdida es $\log_2 50{,}000 \approx 15.61\text{ bits/token}$ o $\ln 50{,}000 \approx 10.82\text{ nats/token}$.

@@ -146,7 +146,7 @@ que hallamos antes. Al aplicar el mismo barrido al grafo de cuatro entradas obte
 <!--en:f6c81987-->
 Así, una sola *pasada hacia atrás* (backward pass) produce las derivadas parciales respecto a
 las cuatro entradas a la vez (:numref:`fig_mdl-cal-backward-sweep`). Ejecutemos este
-barrido hacia atrás en Python, reutilizando las derivadas de arista de la celda anterior.
+barrido hacia atrás en Python con las derivadas de arista de la celda anterior.
 
 <!--en:154bbe90-->
 ![(a) La pasada hacia adelante registra cada valor de nodo y cada derivada de arista local. (b) La pasada hacia atrás acumula los adjuntos a partir de $\bar f = 1$, lo que da $\bar a = 328\cdot 20 + 328\cdot(-16) = 1312$ y $\bar w = 1312\cdot 2 + 11808\cdot 6 = 73472$.](../img/mdl-cal-backward-sweep.svg)
@@ -309,7 +309,7 @@ La regla de la cadena en grafos computacionales<br>**DAG de dependencias · deri
 - **Retropropagación como factorización de caminos:** Agrupar la regla de la cadena como suma sobre caminos desde $f$ hacia atrás reutiliza cada derivada posterior para todas las entradas.
 
 <!--en:8eb9ca3e-->
-::: {.slide title="Representación de una función como grafo de cálculo"}
+::: {.slide title="Representación de una función como grafo computacional"}
 
 <!--en:438da543-->
 [Grafos dirigidos acíclicos]{.kicker}
@@ -501,13 +501,13 @@ El framework devuelve `[73472., 73472., -68224., -68224.]`, resultado que coinci
 - **Por qué `float64` es imprescindible:** `float64` alcanza un error relativo de $\sim 10^{-11}$ en $h^\star \approx 10^{-5}$, mientras que `float32` se estanca en $\sim 10^{-4}$ y se anula por subdesbordamiento ($w + h == w$) para $h \le 10^{-8}$.
 
 <!--en:56d4b52f-->
-::: {.slide title="Repaso de conceptos: regla de la cadena en grafos de cálculo"}
+::: {.slide title="Repaso de conceptos: regla de la cadena en grafos computacionales"}
 
 <!--en:b6d9a92f-->
 [Repaso y práctica]{.kicker}
 
 <!--en:e76c05a1-->
-Resolver estas tres preguntas sobre grafos de cálculo y adjuntos:
+Resolver estas tres preguntas sobre grafos computacionales y adjuntos:
 
 <!--en:417a71d1-->
 1. **Derivada de arista frente a derivada total:** En el grafo $p = x + y$, $r = p^2$, $f = r + 3p$, ¿cuáles son la derivada de arista $\frac{\partial f}{\partial p}$ y la derivada total (adjunto) $\bar{p} = \frac{\mathrm{d}f}{\mathrm{d}p}$ en $p = 4$?
@@ -531,13 +531,13 @@ Resolver estas tres preguntas sobre grafos de cálculo y adjuntos:
 3. Como los dos caminos son simétricos, $\bar{h}_1 = \bar{h}_2$, $\bar{w}_1 = \bar{w}_2$ y $\bar{b}_1 = \bar{b}_2$ en cada paso, por lo que el descenso de gradiente actualiza ambas unidades de forma idéntica siempre. Las unidades ocultas deben inicializarse con asimetría aleatoria.
 
 <!--en:ccb5a959-->
-::: {.slide title="Resumen: grafos de cálculo y retropropagación"}
+::: {.slide title="Resumen: grafos computacionales y retropropagación"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}
 
 <!--en:6d283e1c-->
-| Concepto / Método | Fórmula matemática | Papel computacional y arquitectónico |
+| Concepto / método | Fórmula matemática | Papel computacional y arquitectónico |
 
 <!--en:f1f67057-->
 | **Derivada de arista ($\partial$)** | $\frac{\partial c}{\partial n}$ (demás padres directos de $c$ fijos) | Sensibilidad local de una sola operación elemental |

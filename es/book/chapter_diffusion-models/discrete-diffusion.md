@@ -290,7 +290,7 @@ $T = 100$ pasos y la máscara en el índice 2.
 
 <!--en:f8b0eec9-->
 El entrenamiento consta de 6000 actualizaciones en lotes de 128 imágenes, con una tasa
-de aprendizaje constante y una media móvil de los pesos con una vida media de
+de aprendizaje constante y una media móvil de los pesos con una semivida de
 1000 actualizaciones.
 
 <!--en:35b02d21-->
@@ -530,17 +530,17 @@ La difusión discreta corrompe tokens categóricos mediante matrices de transici
        ¿Qué pregunta sobre cada posición debe responder una red bajo este
        núcleo que no necesita responder bajo el núcleo absorbente?
     1. Deduzca la distribución a posteriori
-       $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0)$ a partir de la
-       :eqref:`eq_diffusion-discrete-posterior`, y trate por separado los
+       $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0)$ a partir de
+       la :eqref:`eq_diffusion-discrete-posterior`, y trate por separado los
        casos $\mathbf{x}_t = \mathbf{x}_0$ y $\mathbf{x}_t \neq \mathbf{x}_0$.
        Demuestre que para $t \geq 2$ cada uno de los $K$ valores tiene
        probabilidad positiva, a diferencia de lo que ocurre con la
-       distribución a posteriori de dos puntos de la
-       :eqref:`eq_diffusion-masked-posterior`.
+       distribución a posteriori de dos puntos
+       de la :eqref:`eq_diffusion-masked-posterior`.
     1. Los términos de divergencia de la cota comparan esta distribución a
        posteriori con el modelo inverso en cada posición. ¿Por qué resultan
-       más costosos de evaluar que el sumando de la
-       :eqref:`eq_diffusion-masked-loss`?
+       más costosos de evaluar que el sumando
+       de la :eqref:`eq_diffusion-masked-loss`?
    :exlabel:`ex_discrete-diffusion-uniform-kernel`
 
 <!--en:5c2cb4c8-->
@@ -564,8 +564,8 @@ La difusión discreta corrompe tokens categóricos mediante matrices de transici
        este recuento sobreestima el error del muestreador en texto?
     1. Un salto que no revela ningún token deja intacta la entrada del salto
        siguiente. Por tanto, un muestreador cuya red ignore el tiempo, como
-       hace la red exacta según el ejercicio
-       :exref:`ex_discrete-diffusion-time-agnostic`a, puede sortear primero
+       hace la red exacta según
+       el ejercicio :exref:`ex_discrete-diffusion-time-agnostic`a, puede sortear primero
        las decisiones de revelación y evaluar la red solo en los saltos que
        revelen al menos un token. Demuestre que, con $S$ saltos iguales bajo
        la programación lineal, el número esperado de evaluaciones es
@@ -584,8 +584,8 @@ La difusión discreta corrompe tokens categóricos mediante matrices de transici
    :exlabel:`ex_discrete-diffusion-pairs-revealed`
 
 <!--en:33f94ad5-->
-1. **Dos parametrizaciones inversas.** ● El modelo inverso de la
-   :eqref:`eq_diffusion-x0-parameterization` promedia la distribución a
+1. **Dos parametrizaciones inversas.** ● El modelo inverso
+   de la :eqref:`eq_diffusion-x0-parameterization` promedia la distribución a
    posteriori sobre la predicción de la red. En cambio,
    :citet:`Austin.Johnson.Ho.ea.2021` definen
 
@@ -597,8 +597,8 @@ La difusión discreta corrompe tokens categóricos mediante matrices de transici
    $q(\mathbf{x}_0 \mid \mathbf{x}_t)$ y
    $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t)$ las distribuciones condicionales
    del proceso directo iniciado a partir de los datos.
-    1. Considere un único token. Demuestre que, si la predicción en la
-       :eqref:`eq_diffusion-x0-parameterization` coincide con
+    1. Considere un único token. Demuestre que, si la predicción
+       en la :eqref:`eq_diffusion-x0-parameterization` coincide con
        $q(\mathbf{x}_0 \mid \mathbf{x}_t)$, el modelo inverso es la verdadera
        transición inversa $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t)$ para
        cualquier núcleo.
@@ -669,8 +669,8 @@ La difusión discreta corrompe tokens categóricos mediante matrices de transici
 
 <!--en:9baa5984-->
 1. **La cota independiente del orden.** ● Suponga que una red ignora el
-   tiempo, como hace la red exacta según el ejercicio
-   :exref:`ex_discrete-diffusion-time-agnostic`a, y escriba
+   tiempo, como hace la red exacta según
+   el ejercicio :exref:`ex_discrete-diffusion-time-agnostic`a, y escriba
    $\ell(i, U) = -\log p_{\boldsymbol{\theta}}(\mathbf{x}_0^i \mid \mathbf{x}_0^U)$
    para su pérdida en la posición $i$ cuando están desenmascaradas exactamente
    las posiciones del conjunto $U$. El límite en tiempo continuo de la cota de
@@ -693,8 +693,8 @@ La difusión discreta corrompe tokens categóricos mediante matrices de transici
        posiciones de $U$ y a continuación la posición $i$, y concluya que
        ambas expresiones coinciden.
     1. Con una red exacta, todos los órdenes dan el mismo valor. ¿Cuál es ese
-       valor? Compárelo con el ejercicio
-       :exref:`ex_discrete-diffusion-revealed-together`a cuando $T \to \infty$.
+       valor? Compárelo con
+       el ejercicio :exref:`ex_discrete-diffusion-revealed-together`a cuando $T \to \infty$.
     1. Utilice la desigualdad de Jensen para demostrar que la expresión
        también acota la log-verosimilitud negativa del modelo que elige un
        orden de manera uniforme al azar y luego muestrea los tokens en ese
@@ -707,8 +707,8 @@ La difusión discreta corrompe tokens categóricos mediante matrices de transici
    difusión enmascarada aprovechan mejor los datos repetidos que los modelos
    autorregresivos. Este problema repite los datos a propósito. Utilice las
    ventanas de caracteres `d2l.TimeMachine(batch_size=64, num_steps=128,
-   tokenization='char', num_train=100000, num_val=3000)` de la
-   :numref:`sec_text-sequence`, cuyas 100 000 ventanas de entrenamiento
+   tokenization='char', num_train=100000, num_val=3000)`
+   de la :numref:`sec_text-sequence`, cuyas 100 000 ventanas de entrenamiento
    comienzan en las primeras 100 000 posiciones de *The Time Machine*; así,
    2000 actualizaciones con minilotes de 64 ventanas de 128 caracteres
    recorren estas posiciones unas 160 veces.
@@ -741,8 +741,8 @@ La difusión discreta corrompe tokens categóricos mediante matrices de transici
        veces?
     1. Muestree ventanas con $S \in \{128, 32, 8\}$ pasos y compárelas con
        muestras de `GPT`. ¿Dónde fallan las muestras de pocos pasos? Relacione
-       esos fallos con el ejercicio
-       :exref:`ex_discrete-diffusion-pairs-revealed`c.
+       esos fallos con
+       el ejercicio :exref:`ex_discrete-diffusion-pairs-revealed`c.
    :exlabel:`ex_discrete-diffusion-language-model`
 
 <!--en:f3582890-->
@@ -761,7 +761,7 @@ Modelos de difusión discreta y enmascarada<br>**matrices de transición Q_t · 
 - **Sin suma continua de vectores:** Sumar $0.3\,\boldsymbol\epsilon$ al índice de token `412` (*«gato»*) carece de sentido: los identificadores categóricos no tienen estructura métrica euclidiana.
 
 <!--en:43a97739-->
-- **Cuello de botella secuencial de GPT:** La decodificación autorregresiva de $L = 1{,}024$ tokens exige $1{,}024$ llamadas secuenciales, cada una consistente en una pasada con caché sobre un nuevo token.
+- **Cuello de botella secuencial de GPT:** La decodificación autorregresiva de $L = 1{,}024$ tokens exige $1{,}024$ llamadas secuenciales, donde cada una es una pasada con caché sobre un nuevo token.
 
 <!--en:eacbfd40-->
 - **Difusión discreta (Austin et al., 2021; Sahoo et al., 2024):** Corromper tokens en máscaras $[\textrm{M}]$ mediante una cadena de Markov y entrenar un modelo de eliminación de ruido bidireccional para desenmascarar tokens en paralelo.
@@ -780,7 +780,7 @@ Modelos de difusión discreta y enmascarada<br>**matrices de transición Q_t · 
   $$q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0) = \mathrm{Cat}\!\left(\frac{\mathbf{x}_t\mathbf{Q}_t^\top \odot \mathbf{x}_0\bar{\mathbf{Q}}_{t-1}}{\mathbf{x}_0\bar{\mathbf{Q}}_t\mathbf{x}_t^\top}\right)$$
 
 <!--en:96d89b4e-->
-::: {.slide title="Ejemplo resuelto: distribución a posteriori de un cambio binario en dos pasos"}
+::: {.slide title="Ejemplo resuelto: probabilidad a posteriori en dos pasos binarios"}
 
 <!--en:174040a0-->
 [Evaluación manual de la distribución a posteriori del proceso directo]{.kicker}
@@ -835,7 +835,7 @@ En texto y códigos discretos de imagen, el **núcleo absorbente** (Austin et al
 - **Programación lineal ($\bar\alpha_t = 1 - t/T$):** Una fracción $t/T$ de los tokens queda enmascarada con peso $w_t = 1/t$, lo que produce un recuento ponderado esperado constante de $L/T$ máscaras en cada paso.
 
 <!--en:0d053d2c-->
-::: {.slide title="Invariancia respecto a la programación y optimalidad independiente del tiempo"}
+::: {.slide title="Invariancia a la programación y optimalidad sin tiempo"}
 
 <!--en:b4f5a2ac-->
 [Límite de CTMC en tiempo continuo (T → ∞)]{.kicker}
@@ -895,7 +895,7 @@ En la práctica, MaskGIT (Chang et al., 2022) y LLaDA (Nie et al., 2025) extraen
 - **Reenmascaramiento por confianza ($\mathrm{TV} = 0.179$, peor que 2 saltos aleatorios con $0.157$):** Como las realizaciones del modo con menor peso ($\pi_3 = 0.20$) tienen menor probabilidad marginal, pierden la comparación de confianza y se sobrescriben, lo que desploma el peso del modo 3 de **$0.200$ a $0.072$** y reduce la entropía a $4.41$ nats.
 
 <!--en:bd6f9a4b-->
-::: {.slide title="Límite inferior de la ELBO para modelos de eliminación de ruido factorizados"}
+::: {.slide title="Cota inferior de la ELBO en modelos factorizados"}
 
 <!--en:15da59d1-->
 [Por qué la ELBO discreta con T finito supera la entropía real en I / T]{.kicker}
@@ -970,7 +970,7 @@ Desenmascaramiento de $L = 784$ píxeles binarios en $S = 4$ saltos ($\approx 19
 - **Modelo de lenguaje enmascarado (BERT):** Un único nivel fijo de enmascaramiento $u = 0.15$; no puede generar desde el inicio totalmente enmascarado $u = 1.0$.
 
 <!--en:0510fd7c-->
-::: {.slide title="El capítulo §{num:chap_diffusion} en retrospectiva: fortalezas y fronteras abiertas"}
+::: {.slide title="Capítulo §{num:chap_diffusion} en retrospectiva: logros y fronteras"}
 
 <!--en:8fe36042-->
 [Comparación de modelos de difusión y flujo en el espacio de diseño]{.kicker}
@@ -997,13 +997,13 @@ A lo largo de las nueve secciones, todos los generadores continuos y discretos s
 | **Generación paralela de tokens discretos** | Difusión enmascarada absorbente ($w_t = (\bar\alpha_{t-1}-\bar\alpha_t)/(1-\bar\alpha_t)$) | Las revelaciones simultáneas introducen un error de independencia $\propto 1/S$ y no pueden revisar tokens ya fijados |
 
 <!--en:a9b7773e-->
-::: {.slide title="Repaso de conceptos: distribuciones a posteriori absorbentes y error en paralelo"}
+::: {.slide title="Repaso de conceptos: núcleo absorbente y error en paralelo"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:7b309179-->
-Comprobar el dominio de los mecanismos de la difusión discreta y enmascarada:
+Preguntas de repaso sobre los mecanismos de la difusión discreta y enmascarada:
 
 <!--en:09b9ac8e-->
 1. **Visibilidad en el núcleo absorbente frente al uniforme:** Bajo un núcleo de corrupción uniforme $\mathbf{Q}_t = (1 - \beta_t)\mathbf{I} + (\beta_t/K)\mathbf{1}\mathbf{1}^\top$, cada valor de token tiene probabilidad a posteriori positiva incluso en posiciones no enmascaradas. ¿Qué pregunta debe responder una red en cada token visible bajo el núcleo uniforme que nunca tiene que responder bajo el núcleo absorbente?
@@ -1015,13 +1015,13 @@ Comprobar el dominio de los mecanismos de la difusión discreta y enmascarada:
 **Respuestas:**
 
 <!--en:2c954566-->
-1. Bajo el núcleo uniforme, la red debe inferir **si cada token visible es un dato limpio real o fue remuestreado aleatoriamente por el ruido**; bajo el núcleo absorbente, se garantiza que cualquier token visible ($\neq [\textrm{M}]$) es $100\%$ limpio.
+1. Bajo el núcleo uniforme, la red debe inferir **si cada token visible es un dato limpio real o si el ruido lo volvió a muestrear al azar**; bajo el núcleo absorbente, se garantiza que cualquier token visible ($\neq [\textrm{M}]$) es $100\%$ limpio.
 
 <!--en:af7e3e43-->
 2. Como $w_t = 1/t$, se obtiene **$w_1 = 1$** y **$w_{32} = 1/32$**. En el paso $t$, el número esperado de tokens enmascarados es $L(t/T) = 2t/32$, por lo que el recuento ponderado esperado es $(2t/32) \cdot (1/t) = \mathbf{1/16 = L/T}$ en cada paso $t$.
 
 <!--en:215bece6-->
-::: {.slide title="Repaso de conceptos: distribuciones a posteriori absorbentes y error en paralelo (cont.)"}
+::: {.slide title="Repaso de conceptos: núcleo absorbente y error en paralelo (cont.)"}
 
 <!--en:929b7671-2-->
 [Comprobación de lo aprendido]{.kicker}
@@ -1042,7 +1042,7 @@ Comprobar el dominio de los mecanismos de la difusión discreta y enmascarada:
 [Ideas clave]{.kicker}
 
 <!--en:faf9cb35-->
-| Concepto / Fórmula | Expresión matemática | Propiedad clave / Escalado | Papel en la difusión discreta |
+| Concepto / fórmula | Expresión matemática | Propiedad clave / escalado | Papel en la difusión discreta |
 
 <!--en:affff6b7-->
 | **Cadena directa absorbente** | $\bar{\mathbf{Q}}_t = \bar\alpha_t\mathbf{I} + (1 - \bar\alpha_t)\mathbf{1}\mathbf{e}_{\textrm{M}}^\top$ | Cada token sobrevive $t$ pasos con prob. $\bar\alpha_t = \prod_{s \le t}(1-\beta_s)$ | Lleva cualquier secuencia a la máscara completa $[\textrm{M}]^L$ en $\bar\alpha_T = 0$ |

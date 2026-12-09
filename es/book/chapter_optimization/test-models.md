@@ -2,10 +2,10 @@
 # Dos modelos de prueba
 
 <!--en:c7ed911c-->
-Los modelos analíticos, como el valle cuadrático bidimensional, explican cómo la curvatura y el ruido del gradiente determinan el comportamiento de reglas de actualización sencillas. Sin embargo, para evaluar los optimizadores modernos necesitamos mediciones empíricas en redes neuronales reales. ¿Por qué AdamW supera por un amplio margen al descenso de gradiente estocástico (stochastic gradient descent, SGD) en los Transformers, mientras que en las redes convolucionales su ventaja es mucho menor? Para responder a estas preguntas, necesitamos entrenar modelos reales con un protocolo experimental controlado.
+Los modelos analíticos, como el valle cuadrático bidimensional, explican cómo la curvatura y el ruido del gradiente determinan el comportamiento de reglas de actualización sencillas. Sin embargo, para evaluar los optimizadores modernos necesitamos mediciones empíricas en redes neuronales reales. ¿Por qué AdamW supera por un amplio margen al SGD en los Transformers, mientras que en las redes convolucionales su ventaja es mucho menor? Para responder a estas preguntas, necesitamos entrenar modelos reales con un protocolo experimental controlado.
 
 <!--en:520d4aa5-->
-Las ejecuciones de entrenamiento estocástico varían con la inicialización aleatoria y el muestreo de los minilotes (minibatches). Por tanto, una diferencia entre dos configuraciones de optimizadores solo es significativa si supera la variación entre ejecuciones con una misma configuración. En esta sección presentamos las arquitecturas de los dos benchmarks con redes neuronales que usaremos en el resto del capítulo. La primera es el Transformer `TinyLM`, un modelo de lenguaje que opera con bytes ($470{,}784$ parámetros). La segunda es el clasificador convolucional `FashionCNN` ($421{,}642$ parámetros). También describimos el bucle de entrenamiento común, el sistema para el barrido de valores de la tasa de aprendizaje, las mediciones de referencia con SGD y los umbrales de significación.
+Las ejecuciones de entrenamiento estocástico varían con la inicialización aleatoria y el muestreo de los minilotes. Por tanto, una diferencia entre dos configuraciones de optimizadores solo es significativa si supera la variación entre ejecuciones con una misma configuración. En esta sección presentamos las arquitecturas de los dos benchmarks con redes neuronales que usaremos en el resto del capítulo. La primera es el Transformer `TinyLM`, un modelo de lenguaje que opera con bytes ($470{,}784$ parámetros). La segunda es el clasificador convolucional `FashionCNN` ($421{,}642$ parámetros). También describimos el bucle de entrenamiento común, el sistema para el barrido de valores de la tasa de aprendizaje, las mediciones de referencia con SGD y los umbrales de significación.
 
 <!--en:4bfce7ff-->
 ## El modelo de lenguaje TinyLM
@@ -20,7 +20,7 @@ Al crear una instancia con `WikiText103(batch_size=64, num_steps=64)`, descargam
 ### Arquitectura y grupos de parámetros
 
 <!--en:0e93031e-->
-`TinyLM` es un Transformer de solo decodificador con dos bloques (véase el :numref:`chap_transformers`). La anchura de los embeddings es $d_{\text{model}} = 128$. Cada bloque tiene $2$ cabezas de atención causal y un perceptrón multicapa (multilayer perceptron, MLP) de dos capas con activación GELU y una capa oculta de anchura $4 d_{\text{model}} = 512$. Antes de cada subcapa se aplica LayerNorm (véase la :numref:`subsec_layer-normalization-in-bn`). La conexión residual suma la salida de cada subcapa a la entrada sin normalizar. Tras el último bloque se aplica una LayerNorm final. Un cabezal de salida lineal proyecta el resultado a $256$ logits, uno por cada valor posible del byte. Inicializamos las filas de las tablas de embeddings con muestras de $\mathcal{N}(0, 1)$. Para todos los pesos y sesgos de las capas lineales, extraemos valores de la distribución uniforme en $[-1/\sqrt{\text{fan-in}}, 1/\sqrt{\text{fan-in}}]$.
+`TinyLM` es un Transformer de solo decodificador con dos bloques (véase el :numref:`chap_transformers`). La anchura de los embeddings es $d_{\text{model}} = 128$. Cada bloque tiene $2$ cabezas de atención causal y un MLP de dos capas con activación GELU y una capa oculta de anchura $4 d_{\text{model}} = 512$. Antes de cada subcapa se aplica LayerNorm (véase la :numref:`subsec_layer-normalization-in-bn`). La conexión residual suma la salida de cada subcapa a la entrada sin normalizar. Tras el último bloque se aplica una LayerNorm final. Un cabezal de salida lineal proyecta el resultado a $256$ logits, uno por cada valor posible del byte. Inicializamos las filas de las tablas de embeddings con muestras de $\mathcal{N}(0, 1)$. Para todos los pesos y sesgos de las capas lineales, extraemos valores de la distribución uniforme en $[-1/\sqrt{\text{fan-in}}, 1/\sqrt{\text{fan-in}}]$.
 
 <!--en:1577e145-->
 Desde el punto de vista del optimizador, los $470{,}784$ parámetros de `TinyLM` se dividen en tres grupos según su estructura. En secciones posteriores daremos un tratamiento distinto a cada grupo, por ejemplo, al aplicar el decaimiento desacoplado de pesos (decoupled weight decay) en la :numref:`sec_adamw` y la ortogonalización de matrices en la :numref:`sec_muon`:
@@ -44,7 +44,7 @@ El orden de los optimizadores según su rendimiento cambia considerablemente al 
 Comprobamos con `d2l.num_params` que `FashionCNN` tiene $421{,}642$ parámetros entrenables:
 
 <!--en:a1705428-->
-Si fijamos el tamaño del lote (batch size) en $256$, una ejecución de $2{,}000$ pasos equivale a $\sim 8.5$ pasadas por las $60{,}000$ imágenes de entrenamiento de Fashion-MNIST. Por eso, además de la pérdida de entrenamiento, presentamos la exactitud en el conjunto de prueba reservado, que calculamos con `evaluate_accuracy`:
+Si fijamos el tamaño del lote en $256$, una ejecución de $2{,}000$ pasos equivale a $\sim 8.5$ pasadas por las $60{,}000$ imágenes de entrenamiento de Fashion-MNIST. Por eso, además de la pérdida de entrenamiento, presentamos la exactitud en el conjunto de prueba reservado, que calculamos con `evaluate_accuracy`:
 
 <!--en:b1886d7f-->
 ## Sistema de entrenamiento y funciones auxiliares de evaluación
@@ -177,7 +177,7 @@ Dos modelos de prueba: TinyLM y FashionCNN<br>**Transformer por bytes · clasifi
 [Motivación]{.kicker}
 
 <!--en:f31c97d2-->
-- **Por qué no bastan las funciones cuadráticas:** La agudeza $\lambda_{\max}(\mathbf{x}_t)$ cambia durante el entrenamiento. Las magnitudes de los gradientes pueden diferir por un factor de $40\times$ entre capas y los resultados varían con la semilla aleatoria.
+- **Por qué no bastan las funciones cuadráticas:** En las redes neuronales, la agudeza $\lambda_{\max}(\mathbf{x}_t)$ evoluciona durante el entrenamiento, los gradientes difieren hasta $40\times$ entre capas y existe varianza estocástica entre semillas.
 
 <!--en:3c69060d-->
 - **Tres elementos del experimento:**
@@ -196,8 +196,8 @@ Dos modelos de prueba: TinyLM y FashionCNN<br>**Transformer por bytes · clasifi
 
 <!--en:1228b174-->
 - **Procesamiento en flujo de una sola pasada:**
-  - Corpus: primer fragmento de WikiText-103 ($\sim 2.7 \times 10^8$ bytes de artículos de Wikipedia en UTF-8)
-  - Minilote: $b = 64$ ventanas de $64$ bytes ($4{,}096$ bytes objetivo por paso) con posiciones iniciales elegidas al azar en el flujo de bytes
+  - Corpus: primer fragmento de WikiText-103 ($\sim 2.7 \times 10^8$ bytes de artículos de Wikipedia en UTF-8).
+  - Minilote: $b = 64$ ventanas de $64$ bytes ($4{,}096$ bytes objetivo por paso) con posiciones iniciales elegidas al azar en el flujo de bytes.
   - Una ejecución de $2{,}000$ pasos procesa $8.2 \times 10^6$ bytes (un volumen equivalente al $\sim 3\%$ del corpus). En cada paso se vuelve a muestrear el texto para limitar la repetición de ejemplos y la memorización.
 
 <!--en:6785d680-->
@@ -227,7 +227,7 @@ Dos modelos de prueba: TinyLM y FashionCNN<br>**Transformer por bytes · clasifi
 Para el optimizador, los parámetros de `TinyLM` ($470{,}784$ en total) se dividen en tres grupos según su estructura:
 
 <!--en:162a45a9-->
-- **1. Matrices densas de pesos 2D ($425{,}984$ parámetros, $90.5\%$):** Cuatro matrices por bloque (`qkv` $128 \to 384$, `proj` $128 \to 128$, `mlp` $128 \to 512 \to 128$), más la del cabezal de salida `head` ($128 \to 256$). AdamW aplica decaimiento de pesos a estas matrices (§{sec_adam}). Muon ortogonaliza las actualizaciones de las matrices internas (§{sec_muon}).
+- **1. Matrices densas de pesos 2D ($425{,}984$ parámetros, $90.5\%$):** Cuatro matrices por capa de bloques (`qkv` $128 \to 384$, `proj` $128 \to 128$, `mlp` $128 \to 512 \to 128$), más la del cabezal de salida `head` ($128 \to 256$). AdamW aplica decaimiento de pesos a estas matrices (§{sec_adam}). Muon ortogonaliza las actualizaciones de las matrices internas (§{sec_muon}).
 
 <!--en:c23d8e09-->
 - **2. Tablas de consulta de embeddings ($40{,}960$ parámetros, $8.7\%$):** `token_emb` ($256 \times 128$) y `pos_emb` ($64 \times 128$). El gradiente de la tabla de tokens es disperso por filas si el minilote solo contiene parte del vocabulario. Cada aparición de un byte aporta una contribución al gradiente de su fila.

@@ -29,7 +29,7 @@ Llevemos la agrupación al límite con $g = c_\textrm{i} = c_\textrm{o}$. Así, 
 ![Tres canales de entrada y tres de salida con núcleos de $3\times 3$. En la parte superior, cada canal de salida de la convolución densa tiene su propia pila de núcleos para leer todos los canales de entrada. En la parte inferior, una convolución por canal filtra cada canal de entrada por separado, una sola vez para todos los canales de salida. A continuación, una convolución puntual mezcla los canales con una pila de núcleos de $1\times 1$ por canal de salida.](../img/arch-conv-depthwise.svg)
 
 <!--en:43a201dd-->
-Cuantifiquemos el ahorro. Para una salida de $h\times w$ y un núcleo (kernel) de $k\times k$, una convolución densa requiere $hw\cdot c_\textrm{i} c_\textrm{o} k^2$ operaciones de multiplicación y suma. En cambio, el par de convoluciones de la factorización separable requiere $hw\cdot c_\textrm{i} k^2$ para el filtrado espacial y $hw\cdot c_\textrm{i} c_\textrm{o}$ para la mezcla puntual de canales. El cociente entre el costo del par y el de la convolución densa es
+Cuantifiquemos el ahorro. Para una salida de $h\times w$ y un núcleo de $k\times k$, una convolución densa requiere $hw\cdot c_\textrm{i} c_\textrm{o} k^2$ operaciones de multiplicación y suma. En cambio, el par de convoluciones de la factorización separable requiere $hw\cdot c_\textrm{i} k^2$ para el filtrado espacial y $hw\cdot c_\textrm{i} c_\textrm{o}$ para la mezcla puntual de canales. El cociente entre el costo del par y el de la convolución densa es
 
 <!--en:b265e527-->
 y el cociente es exactamente el mismo para el número de parámetros. En la :numref:`fig_conv_depthwise` ($c_\textrm{i} = c_\textrm{o} = k = 3$), la capa densa usa $3 \cdot 27 = 81$ pesos y el par de convoluciones usa $27 + 9 = 36$ (un cociente de $1/3 + 1/9 = 4/9$). Añadir un canal de salida requiere 27 pesos nuevos en la capa densa y solo 3 en la separable. Cuando $c_\textrm{o}$ es grande y $k = 3$, el cociente se aproxima a $1/9$, de modo que tanto el número de pesos como el de operaciones se reducen por un factor de casi nueve.
@@ -65,7 +65,7 @@ En Flax, `feature_group_count=c_i` convierte `nnx.Conv` en una convolución por 
 ### MobileNet
 
 <!--en:2e418b6b-->
-*MobileNet* :cite:`howard2017mobilenet` utilizó convoluciones separables por canales para construir una red troncal (backbone) completa para dispositivos móviles. La etapa inicial consta de una sola convolución densa. A partir de ahí, cada capa usa el bloque de la :numref:`fig_dws_block`, que combina una convolución por canal de $3 \times 3$ con una convolución puntual de $1 \times 1$, en ese orden. Después de cada convolución se aplican la normalización por lotes y una ReLU. Las convoluciones por canal con stride 2 se encargan directamente del submuestreo espacial (downsampling), sin necesidad de capas de pooling separadas. El modelo termina con el global average pooling de NiN y una sola capa lineal (véase la :numref:`sec_nin`). En ImageNet, MobileNet quedó a menos de un punto porcentual de VGG-16 en exactitud top-1 (70.6 % frente a 71.5 %) con solo 570 millones de operaciones de multiplicación y suma y 4.2 millones de parámetros. Esto supone $27\times$ menos operaciones aritméticas y $33\times$ menos parámetros.
+*MobileNet* :cite:`howard2017mobilenet` utilizó convoluciones separables por canales para construir una red troncal completa para dispositivos móviles. La etapa inicial consta de una sola convolución densa. A partir de ahí, cada capa usa el bloque de la :numref:`fig_dws_block`, que combina una convolución por canal de $3 \times 3$ con una convolución puntual de $1 \times 1$, en ese orden. Después de cada convolución se aplican la normalización por lotes y una ReLU. Las convoluciones por canal con stride 2 se encargan directamente del submuestreo espacial, sin necesidad de capas de pooling separadas. El modelo termina con el global average pooling de NiN y una sola capa lineal (véase la :numref:`sec_nin`). En ImageNet, MobileNet quedó a menos de un punto porcentual de VGG-16 en exactitud top-1 (70.6 % frente a 71.5 %) con solo 570 millones de operaciones de multiplicación y suma y 4.2 millones de parámetros. Esto supone $27\times$ menos operaciones aritméticas y $33\times$ menos parámetros.
 
 <!--en:7d025d59-->
 ![Bloque separable por canales con $c_\textrm{i}$ canales de entrada y $c_\textrm{o}$ canales de salida. La convolución por canal de $3 \times 3$ filtra cada canal de entrada por separado. La convolución puntual de $1 \times 1$ mezcla los canales en cada posición. Después de cada convolución se aplican la normalización por lotes y una ReLU.](../img/arch-dws-block.svg)
@@ -74,7 +74,7 @@ En Flax, `feature_group_count=c_i` convierte `nnx.Conv` en una convolución por 
 ### El cuello de botella invertido
 
 <!--en:8f1af9d0-->
-Recordemos que el cuello de botella clásico (bottleneck) de ResNet o ResNeXt (véase la :numref:`subsec_resnext`) *comprime* los canales antes del filtrado espacial. Una capa de $1 \times 1$ lleva una representación ancha a un subespacio de menor dimensión para mantener bajo control el costo de la convolución densa de $3 \times 3$. Una segunda capa de $1 \times 1$ recupera la anchura inicial. Sin embargo, cuando la capa de $3 \times 3$ es *por canal*, la lógica se invierte. Una convolución por canal cuesta poco incluso en mapas de características con muchos canales. Como aprende un solo filtro espacial por canal, le conviene trabajar con una anchura grande.
+Recordemos que el cuello de botella clásico de ResNet o ResNeXt (véase la :numref:`subsec_resnext`) *comprime* los canales antes del filtrado espacial. Una capa de $1 \times 1$ lleva una representación ancha a un subespacio de menor dimensión para mantener bajo control el costo de la convolución densa de $3 \times 3$. Una segunda capa de $1 \times 1$ recupera la anchura inicial. Sin embargo, cuando la capa de $3 \times 3$ es *por canal*, la lógica se invierte. Una convolución por canal cuesta poco incluso en mapas de características con muchos canales. Como aprende un solo filtro espacial por canal, le conviene trabajar con una anchura grande.
 
 <!--en:a8fa9a28-->
 Por eso, *MobileNetV2* :cite:`sandler2018mobilenetv2` *invierte* el cuello de botella. La vía residual se mantiene estrecha, por ejemplo, con 24 canales. Dentro del bloque, una convolución de $1 \times 1$ multiplica por seis el número de canales hasta llegar a 144. Una convolución por canal de $3 \times 3$ filtra ese espacio ampliado y una proyección lineal de $1 \times 1$ vuelve a reducirlo a 24 canales. Es crucial omitir la ReLU en la proyección final. En un cuello de botella muy estrecho, una ReLU pone a cero las coordenadas negativas y descarta información que las capas posteriores ya no pueden recuperar. La :numref:`fig_inverted_bottleneck` muestra lado a lado el cuello de botella clásico y el invertido.
@@ -95,7 +95,7 @@ Para probar la factorización separable por canales en Fashion-MNIST, construimo
 Al igual que en VGG (véase la :numref:`sec_vgg`), especificamos la arquitectura mediante una lista de pares `(out_channels, stride)`. La etapa inicial, con una convolución de $3 \times 3$ y stride 2, transforma la entrada de un solo canal en 32 canales con la mitad de resolución. A continuación vienen siete bloques separables por canales. En tres de ellos se duplica el número de canales y se reduce a la mitad la resolución espacial. Por último, el global average pooling y un cabezal lineal producen los diez logits de las clases.
 
 <!--en:2ce722e9-->
-Aquí también cambiamos de optimizador y usamos descenso de gradiente estocástico (stochastic gradient descent, SGD) con un momentum de 0.9. El optimizador acumula los gradientes anteriores con pesos que decrecen exponencialmente. Así, con la misma tasa de aprendizaje, el tamaño de paso efectivo puede llegar a ser diez veces el del SGD sin momentum (:numref:`sec_momentum`). Debido a este cambio de optimizador, evite comparar directamente las cifras de exactitud de este experimento con las que obtuvimos al entrenar ResNet-18 con SGD sin momentum en la :numref:`sec_resnet`. Como antes, la tasa de aprendizaje sigue un decaimiento cosenoidal de medio período hasta llegar a cero (:numref:`sec_alexnet`). El decaimiento abarca los `num_steps` pasos de entrenamiento (4690 minilotes en 10 épocas). Esta vez usamos el programador de tasa de aprendizaje por coseno integrado en cada framework, sin calentamiento.
+Aquí también cambiamos de optimizador y usamos SGD con un momentum de 0.9. El optimizador acumula los gradientes anteriores con pesos que decrecen exponencialmente. Así, con la misma tasa de aprendizaje, el tamaño de paso efectivo puede llegar a ser diez veces el del SGD sin momentum (:numref:`sec_momentum`). Debido a este cambio de optimizador, evite comparar directamente las cifras de exactitud de este experimento con las que obtuvimos al entrenar ResNet-18 con SGD sin momentum en la :numref:`sec_resnet`. Como antes, la tasa de aprendizaje sigue un decaimiento cosenoidal de medio período hasta llegar a cero (:numref:`sec_alexnet`). El decaimiento abarca los `num_steps` pasos de entrenamiento (4690 minilotes en 10 épocas). Esta vez usamos el programador de tasa de aprendizaje por coseno integrado en cada framework, sin calentamiento.
 
 <!--en:ba2d0b68-->
 Contemos los parámetros entrenables de `MiniMobileNet` y comparemos el resultado con el de una red densa. Guardamos la función `num_params` en `d2l` para reutilizarla en secciones posteriores.
@@ -110,7 +110,7 @@ Contemos los parámetros entrenables de `MiniMobileNet` y comparemos el resultad
 ¿Cuánta exactitud perdemos al factorizar y cuánto tiempo ahorramos en la práctica? Para averiguarlo, construimos primero `VGGSmall`, una red densa de estilo VGG (:numref:`sec_vgg`) con aproximadamente el mismo *número de parámetros* que `MiniMobileNet`. Cada capa densa de $3 \times 3$ usa aproximadamente nueve veces el número de pesos de un bloque separable. Por eso, con el mismo presupuesto de parámetros, `VGGSmall` se limita a 128 canales, mientras que `MiniMobileNet` llega a 512. Ambos modelos usan normalización por lotes, inicialización de He, un cabezal con global average pooling y exactamente el mismo programa de entrenamiento. Tenga en cuenta que, al igualar el número de parámetros, el tipo de capa y la anchura en canales pueden variar a la vez.
 
 <!--en:42b473c7-->
-Antes de iniciar el entrenamiento, calculemos el número exacto de operaciones de multiplicación y suma para entradas de $96 \times 96$. Con relleno (padding) de tipo «same» y stride $s$, una entrada de $h \times h$ produce una salida de lado $\lceil h/s \rceil$. Una convolución agrupada de $k \times k$ con $g$ grupos requiere $k^2 c_\textrm{i} / g$ operaciones de multiplicación y suma por elemento de salida.
+Antes de iniciar el entrenamiento, calculemos el número exacto de operaciones de multiplicación y suma para entradas de $96 \times 96$. Con relleno de tipo «same» y stride $s$, una entrada de $h \times h$ produce una salida de lado $\lceil h/s \rceil$. Una convolución agrupada de $k \times k$ con $g$ grupos requiere $k^2 c_\textrm{i} / g$ operaciones de multiplicación y suma por elemento de salida.
 
 <!--en:9bb59df6-->
 Aunque tienen un número similar de parámetros, `VGGSmall` ejecuta 385 millones de operaciones de multiplicación y suma por imagen, mientras que `MiniMobileNet` solo necesita 50 millones, una reducción del costo aritmético por un factor de $7.7\times$. La diferencia se explica por *dónde* utiliza cada modelo sus pesos. `VGGSmall` aplica filtros densos a mapas de características de alta resolución, de $96 \times 96$ a $24 \times 24$. En cambio, casi tres cuartas partes de los pesos de `MiniMobileNet` se concentran en sus dos últimas capas puntuales, que operan sobre pequeñas cuadrículas de $6 \times 6$.
@@ -119,7 +119,7 @@ Aunque tienen un número similar de parámetros, `VGGSmall` ejecuta 385 millones
 Sin embargo, en los dispositivos de borde, la comparación decisiva se hace *a igual costo aritmético*. Para que `VGGSmall` requiera unos 50 millones de operaciones de multiplicación y suma, como `MiniMobileNet`, dividimos el número de canales de cada etapa por un factor de aproximadamente 2.8. Las anchuras resultantes son `(11, 23, 46, 46)` (`narrow` en el código anterior). Así quedan solo 76 000 parámetros, aproximadamente la séptima parte del número de pesos de `MiniMobileNet`. Entrenemos los tres modelos durante 10 épocas con imágenes de Fashion-MNIST de $96 \times 96$.
 
 <!--en:5877a09f-->
-El recuento de operaciones mide el trabajo aritmético. El tiempo transcurrido se mide por separado. Para averiguar cómo se traduce el número de operaciones de multiplicación y suma en latencia real, medimos cuánto tarda una pasada hacia adelante durante la inferencia en la GPU para un lote (batch) de 128 imágenes. Ejecutamos primero una pasada de calentamiento y sincronizamos el dispositivo antes de cada lectura del reloj (:numref:`subsec_async_dispatch`).
+El recuento de operaciones mide el trabajo aritmético. El tiempo transcurrido se mide por separado. Para averiguar cómo se traduce el número de operaciones de multiplicación y suma en latencia real, medimos cuánto tarda una pasada hacia adelante durante la inferencia en la GPU para un lote de 128 imágenes. Ejecutamos primero una pasada de calentamiento y sincronizamos el dispositivo antes de cada lectura del reloj (:numref:`subsec_async_dispatch`).
 
 <!--en:65b3d15b-->
 La :numref:`tab_dws_vs_dense` resume los resultados de varias ejecuciones de los tres modelos. Para cada uno, muestra la exactitud de validación y la latencia de la pasada hacia adelante dividida por la de `MiniMobileNet`.
@@ -468,7 +468,7 @@ Incorporar la normalización por lotes a la convolución equivalente de $3\times
 ::: {.slide title="Equivalencia exacta en FP32 y riesgo de la cuantización en INT8"}
 
 <!--en:f02f2aab-->
-[Verificación del código y riesgo en el despliegue]{.kicker}
+[Verificación en código y riesgo en el despliegue]{.kicker}
 
 <!--en:24eda2a4-->
 Se implementan `fuse_bn` y `fuse_block`, se comprueba la equivalencia en `float32` hasta el error de redondeo y se examina un riesgo de la cuantización posterior al entrenamiento.
@@ -486,7 +486,7 @@ Se implementan `fuse_bn` y `fuse_block`, se comprueba la equivalencia en `float3
 [Repaso de conceptos]{.kicker}
 
 <!--en:f9fb00e6-->
-Cuantificar la eficiencia de cada técnica con estos tres cálculos.
+Cuantificar la eficiencia de cada técnica con estos tres cálculos:
 
 <!--en:f606a35e-->
 1. **Ahorro con una convolución separable por canales de $7\times 7$:** En ConvNeXt (§{sec_convnext}), un bloque usa una convolución por canal de $7\times 7$ seguida de una convolución puntual de $1\times 1$, con $c_{\textrm{i}} = c_{\textrm{o}} = 96$ canales. ¿Por qué factor se divide el costo de una convolución densa de $7\times 7$ con $c = 96$ al sustituirla por este par?
@@ -510,7 +510,7 @@ Cuantificar la eficiencia de cada técnica con estos tres cálculos.
 3. El factor de escala es $\gamma_o / \sqrt{\sigma_o^2 + \epsilon} = 1 / \sqrt{0.25} = 2$. Por tanto, $\hat{\mathbf{W}}_o = 2\mathbf{W}_o$ y $\hat{b}_o = 0 + 2(0 - 0.5) = -1$.
 
 <!--en:75d81987-->
-::: {.slide title="Resumen: puntos clave sobre las redes convolucionales eficientes"}
+::: {.slide title="Resumen: ideas clave sobre las redes convolucionales eficientes"}
 
 <!--en:d018528e-->
 [Resumen]{.kicker}

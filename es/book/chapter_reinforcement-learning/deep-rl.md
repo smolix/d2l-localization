@@ -14,7 +14,7 @@ El paso de las tablas a las redes es sencillo para los métodos de gradiente de 
 ## Redes en lugar de tablas
 
 <!--en:a29f3fcd-->
-En las secciones anteriores usamos tablas para representar la política (policy) y la estimación del valor que servía de nivel de referencia (baseline). Ahora sustituimos ambas tablas por redes. Antes de implementar las redes, veamos cómo representar una tabla como una red lineal.
+En las secciones anteriores usamos tablas para representar la política y la estimación del valor que servía de nivel de referencia. Ahora sustituimos ambas tablas por redes. Antes de implementar las redes, veamos cómo representar una tabla como una red lineal.
 
 <!--en:76bf5dfc-->
 ### Tablas como redes lineales con estados codificados como vectores one-hot
@@ -413,7 +413,7 @@ Aproximación de funciones en el aprendizaje por refuerzo<br>**tablas como redes
 En la tabla, se actualizan los valores en la misma memoria ($\eta_V = 0.1$). En la red de valor, se ajustan las predicciones a los valores objetivo $y_t \sim 100$ con pasos de Adam de tamaño $10^{-2}$:
 
 <!--en:99050266-->
-- **Un solo paso de gradiente por lote se queda corto:** En Pendulum, con `num_steps=1`, el crítico solo explica entre el $40\%$ y el $80\%$ de la varianza de los valores objetivo ($1 - \textrm{Var}(y - \hat{V})/\textrm{Var}(y)$). Queda mucho ruido en los pesos de la actualización de la política. Con `num_steps=40`, la fracción de varianza explicada sube a $\approx 99\%$.
+- **Por qué 1 paso de gradiente por lote se queda corto:** En Pendulum, con `num_steps=1`, el crítico solo explica entre el $40\%$ y el $80\%$ de la varianza de los retornos ($1 - \textrm{Var}(y - \hat{V})/\textrm{Var}(y)$), lo que deja mucho ruido en los pesos de la política; con `num_steps=40`, la varianza explicada sube a $\approx 99\%$.
 
 <!--en:6bbae790-->
 ::: {.slide title="Bootstrap en truncamientos por límite de tiempo"}
@@ -452,7 +452,7 @@ Con 3 semillas, el entrenamiento de `ActorCritic.mlp(4, 2)` en `CartPole-v1` con
 - **Efecto de la corrección por truncamiento debido al límite de tiempo:** Sin `truncation_bootstrap`, se penalizan los pasos finales de las trayectorias exitosas y el retorno cae con frecuencia por debajo de $500$ hacia el final del entrenamiento.
 
 <!--en:aaa9e489-->
-::: {.slide title="Por qué el valor de la pérdida sustituta no indica el rendimiento de la política"}
+::: {.slide title="Por qué el valor de la pérdida sustituta de política no informa"}
 
 <!--en:6b4df173-->
 [Qué medir durante el entrenamiento en aprendizaje por refuerzo]{.kicker}
@@ -461,7 +461,7 @@ Con 3 semillas, el entrenamiento de `ActorCritic.mlp(4, 2)` en `CartPole-v1` con
 Los frameworks de aprendizaje profundo obtienen la dirección de actualización de la política al diferenciar la **pérdida sustituta** escalar $L(\theta) = -\frac{1}{N}\sum_t \tilde{w}_t \log \pi_\theta(a_t \mid s_t)$ con los pesos $\tilde{w}_t$ desvinculados del grafo computacional:
 
 <!--en:80f5616d-->
-- **Dirección de actualización y valor de la pérdida:** En CartPole, el retorno sube de $20$ a $500$ y $L(\theta)$ se mantiene cerca de $-0.05$. Los pesos estandarizados $\tilde{w}_t$ tienen media $0$ y varianza unitaria.
+- **El gradiente coincide, pero el valor escalar no:** En CartPole, mientras el retorno sube de $20$ a $500$, el valor escalar de $L(\theta)$ se mantiene cerca de $-0.05$ porque los pesos estandarizados $\tilde{w}_t$ tienen media $0$ y varianza unitaria.
 
 <!--en:cb27c277-->
 - **Regla de depuración:** Vigilar siempre los retornos de los episodios, la fracción de la varianza de los valores objetivo que explica el crítico y la entropía de la política. No usar nunca el valor escalar de $L(\theta)$ para seguir el entrenamiento.
@@ -542,7 +542,7 @@ Con un solo paso de SGD básico se aumenta $\hat{V}_w(s_0)$ en aproximadamente $
 [Ventajas y riesgos de la aproximación de funciones]{.kicker}
 
 <!--en:2f69fceb-->
-Un corte 1D de la función de valor antes y después de una sola actualización de $+0.50$ en $x_0$ muestra el potencial y la fragilidad del aprendizaje por refuerzo con redes neuronales:
+Una rebanada 1D de la función de valor antes y después de una sola actualización de $+0.50$ en $x_0$ ilustra el potencial y la fragilidad del aprendizaje por refuerzo con redes neuronales:
 
 <!--en:0eb726c9-->
 - **Generalización (el pico positivo en torno a $x_0$):** La experiencia en $x_0$ influye de inmediato en las estimaciones de valor de los estados cercanos sin necesidad de visitarlos.
@@ -551,7 +551,7 @@ Un corte 1D de la función de valor antes y después de una sola actualización 
 - **Interferencia y tríada mortal:** Ajustar la red con lotes de estados de CartPole con la barra casi vertical cambia las estimaciones $\hat{V}_w(s)$ para inclinaciones grandes. La combinación de aproximación de funciones, bootstrapping y datos off-policy constituye la **tríada mortal** de §{sec_dqn}. En esas condiciones, el acoplamiento entre estados a través de los parámetros compartidos puede hacer divergir el aprendizaje de la función de valor. Tsitsiklis y Van Roy (1997) demostraron que esa divergencia es posible.
 
 <!--en:787fd309-->
-::: {.slide title="Síntesis: mapa de los métodos de los capítulos §{num:chap_reinforcement_learning} y §{num:chap_deep_rl}"}
+::: {.slide title="Síntesis: mapa del capítulo §{num:chap_reinforcement_learning} y del capítulo §{num:chap_deep_rl}"}
 
 <!--en:d9b3ea77-->
 [Qué aprende cada método y qué datos utiliza]{.kicker}
@@ -572,7 +572,7 @@ Los algoritmos de los capítulos §{num:chap_reinforcement_learning} y §{num:ch
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:dc750f4d-->
-Responder a estas preguntas sobre la corrección por truncamiento al alcanzar el límite de tiempo, el score de la política gaussiana y los gradientes por reparametrización:
+Preguntas sobre truncamiento por tiempo, score gaussiano y gradientes por reparametrización:
 
 <!--en:e4355598-->
 1. **Corrección por truncamiento:** En el paso $t = 490$ de un episodio de CartPole de 500 pasos ($\gamma = 0.99$), se tiene $\hat{V}_w(s) \approx 100$ para todos los estados con la barra cerca de la vertical. ¿Cuánto vale la recompensa futura acumulada $\hat{G}_{490}$ sin la corrección? ¿Cuál es el valor objetivo corregido $y_{490}$?

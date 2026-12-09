@@ -2,7 +2,7 @@
 # Parámetros, estado y memoria
 
 <!--en:7cb5c687-->
-En la sección anterior organizamos los modelos en árboles de módulos para que los frameworks puedan encontrar automáticamente cada parámetro. Hasta ahora podíamos dejar que el framework gestionara esos tensores sin preguntarnos qué más contiene un modelo ni cuánta memoria requiere el entrenamiento. A pequeña escala, esos detalles rara vez plantean problemas. A gran escala, condicionan cada decisión de ingeniería. Consideremos un modelo de 8000 millones de parámetros, como Llama 3 en la :numref:`sec_model_construction`. Sus pesos ocupan 32 GB en punto flotante de 32 bits. Para *entrenarlo* se necesita cuatro veces esa cantidad de memoria (128 GB) antes de procesar un solo ejemplo. Por cada tensor de pesos se necesita un tensor de gradientes de la misma forma. El optimizador Adam (:numref:`sec_adam`) mantiene otros dos tensores de esa forma, uno para la media móvil de los gradientes y otro para la media móvil de sus cuadrados. El total ya supera la memoria de una GPU de 80 GB.
+En la sección anterior organizamos los modelos en árboles de módulos para que los frameworks puedan encontrar automáticamente cada parámetro. Hasta ahora podíamos dejar que el framework gestionara esos tensores sin preguntarnos qué más contiene un modelo ni cuánta memoria requiere el entrenamiento. A pequeña escala, esos detalles rara vez plantean problemas. A gran escala, condicionan cada decisión de ingeniería. Consideremos un modelo de 8000 millones de parámetros, como Llama 3 en la :numref:`sec_model_construction`. Sus pesos ocupan 32 GB en punto flotante de 32 bits. Para *entrenarlo* se necesita cuatro veces esa cantidad de memoria (128 GB) antes de procesar un solo ejemplo. Por cada tensor de pesos se necesita un tensor de gradientes con idéntica forma. El optimizador Adam (:numref:`sec_adam`) mantiene otros dos tensores del mismo tamaño, uno para la media móvil de los gradientes y otro para la media móvil de sus cuadrados. El total ya supera la memoria de una GPU de 80 GB.
 
 <!--en:dbc26eb2-->
 Para calcular con exactitud cuánta memoria hace falta, necesitamos saber qué tensores contiene el modelo y qué función cumple cada uno. Las operaciones habituales dependen de ese mismo inventario. Los checkpoints deben guardar todos los tensores persistentes de los que depende la pasada hacia adelante (forward pass). Al transferir el modelo a la GPU, hay que moverlos todos juntos. En el ajuste fino (fine-tuning), hay que especificar con claridad qué tensores puede actualizar el optimizador.
@@ -23,7 +23,7 @@ El ejemplo que usaremos a lo largo del capítulo es un perceptrón multicapa (mu
 Los parámetros se encuentran en las hojas del árbol de módulos. La ruta a cada hoja (:numref:`fig_blocks`) consta de componentes separados por puntos y refleja cómo accedemos a ella mediante índices y atributos en Python. Esto facilita la inspección de una capa concreta al depurar el código. Sin embargo, los optimizadores y las rutinas que guardan checkpoints necesitan *todas* las hojas a la vez. Por eso, cada framework ofrece una forma de recorrer el árbol completo y obtener cada parámetro junto con su ruta.
 
 <!--en:bf2c2cc9-->
-En Gluon, `collect_params()` devuelve un diccionario cuyas claves son las rutas. Cada valor es un objeto `Parameter` que reúne el array `.data()` y su gradiente `.grad()`. Este último contiene ceros hasta que la retropropagación (backpropagation) escribe en él.
+En Gluon, `collect_params()` devuelve un diccionario cuyas claves son las rutas. Cada valor es un objeto `Parameter` que reúne el array `.data()` y su gradiente `.grad()`. Este último contiene ceros hasta que la retropropagación escribe en él.
 
 <!--en:97108842-->
 En PyTorch, el recorrido se hace con `named_parameters()`. Cada parámetro es un `nn.Parameter`, un tensor que se registra como entrenable en el sistema de módulos. Su atributo de gradiente `.grad` conserva el valor `None` hasta que la retropropagación escribe el gradiente en él.
@@ -104,7 +104,7 @@ Además de regir el guardado de checkpoints y la optimización, el registro dete
 ### Bytes por parámetro
 
 <!--en:d092542b-->
-¿Cuánta memoria necesitamos para entrenar el MLP residual? Si solo consideramos el estado del modelo y del optimizador, por cada parámetro contamos el peso, su gradiente y el estado que el optimizador conserve para ese parámetro. El SGD con minilotes, en su forma básica, no conserva estado entre pasos. En punto flotante de 32 bits (fp32, 4 bytes por número), el peso y su gradiente ocupan juntos 8 bytes por parámetro. Por cada tensor de parámetros, Adam añade dos tensores en fp32 de la misma forma. Uno guarda la media móvil exponencial del gradiente y el otro, la del gradiente al cuadrado. Como casi todas las ejecuciones de entrenamiento a gran escala usan Adam o una variante muy similar, en la práctica la memoria de referencia es de 16 bytes por parámetro:
+¿Cuánta memoria necesitamos para entrenar el MLP residual? Si solo consideramos el estado del modelo y del optimizador, por cada parámetro contamos el peso, su gradiente y el estado que el optimizador conserve para ese parámetro. El SGD con minilotes, en su forma básica, no conserva estado entre pasos. En punto flotante de 32 bits (fp32, 4 bytes por número), el peso y su gradiente ocupan juntos 8 bytes por parámetro. Por cada tensor de parámetros, Adam añade dos tensores en fp32 con idéntica forma. Uno guarda la media móvil exponencial del gradiente y el otro, la del gradiente al cuadrado. Como casi todas las ejecuciones de entrenamiento a gran escala usan Adam o una variante muy similar, en la práctica la memoria de referencia es de 16 bytes por parámetro:
 
 <!--en:86093fbf-->
 | Estado de entrenamiento | Precisión | Bytes por parámetro |
@@ -143,7 +143,7 @@ En Keras, `Adam` reserva memoria para los dos momentos de cada peso en la primer
 `nnx.Optimizer` reserva memoria para ambos momentos al construirse, antes de la primera actualización.
 
 <!--en:9d83423d-->
-Para este pequeño MLP, la memoria de referencia es de apenas 0.28 MiB. Por eso la memoria apenas nos preocupó en los capítulos anteriores. Si aplicamos el mismo cálculo a un modelo de 8000 millones de parámetros, el mínimo llega a 128 GB, sea cual sea el tamaño del lote. Cabría esperar que el entrenamiento con *precisión mixta* de 16 bits (:numref:`sec_numerics`) redujera a la mitad ese mínimo de memoria estática. Sin embargo, el mínimo se mantiene. En precisión mixta se conservan en fp32 tanto las copias maestras de los pesos como los momentos de Adam para que las actualizaciones muy pequeñas no se pierdan por redondeo :cite:`Micikevicius.Narang.Alben.ea.2018`. Para la pasada hacia adelante, los pesos se convierten de fp32 a 16 bits a partir de las copias maestras.
+Para este pequeño MLP, la memoria de referencia es de apenas 0.28 MiB. Por eso la memoria apenas nos preocupó en los capítulos anteriores. Si aplicamos el mismo cálculo a un modelo de 8000 millones de parámetros, el mínimo llega a 128 GB, sea cual sea el tamaño del lote. Cabría esperar que el entrenamiento con *precisión mixta* de 16 bits (:numref:`sec_numerics`) redujera a la mitad ese mínimo de memoria estática. Sin embargo, el mínimo se mantiene. En precisión mixta se conservan en fp32 tanto las copias principales de los pesos como los momentos de Adam para que las actualizaciones muy pequeñas no se pierdan por redondeo :cite:`Micikevicius.Narang.Alben.ea.2018`. Para la pasada hacia adelante, los pesos se convierten de fp32 a 16 bits a partir de las copias principales.
 
 <!--en:fcc3daab-->
 ### Recuento de parámetros sin reserva de memoria
@@ -218,7 +218,7 @@ Para comprobar numéricamente esta identidad, copiamos los pesos vinculados en e
 ### Parámetros congelados
 
 <!--en:98d5332c-->
-Al aplicar un ajuste fino (fine-tuning) a una red preentrenada para una tarea nueva (:numref:`sec_fine_tuning`), una estrategia habitual consiste en mantener fija la red troncal preentrenada (backbone) y entrenar solo un cabezal de salida nuevo. Así se reducen considerablemente tanto la cantidad de datos que se necesitan como la memoria que ocupa el optimizador. Impedir que los parámetros se actualicen mediante gradientes se denomina *congelación* (freezing). A continuación congelamos todas las capas de un nuevo MLP residual excepto el cabezal de salida. Solo quedan 650 parámetros entrenables de un total de 18 634.
+Al aplicar un ajuste fino a una red preentrenada para una tarea nueva (:numref:`sec_fine_tuning`), una estrategia habitual consiste en mantener fija la red troncal preentrenada (backbone) y entrenar solo un cabezal de salida nuevo. Así se reducen considerablemente tanto la cantidad de datos que se necesitan como la memoria que ocupa el optimizador. Impedir que los parámetros se actualicen mediante gradientes se denomina *congelación*. A continuación congelamos todas las capas de un nuevo MLP residual excepto el cabezal de salida. Solo quedan 650 parámetros entrenables de un total de 18 634.
 
 <!--en:e6889522-->
 `finetune[:-1].setattr('grad_req', 'null')` desactiva el cálculo de gradientes en todo el subárbol de la red troncal:
@@ -303,7 +303,7 @@ El estado persistente de un modelo forma un árbol de tensores con nombre. El re
 4. **Memoria para el ajuste fino.** Un modelo de lenguaje tiene 8000 millones de parámetros. Su capa de salida es una matriz de $4096 \times 128{,}256$ que no está vinculada al embedding. Todo el estado se almacena en fp32 y el optimizador es Adam.
     1. ¿Cuántos bytes ocupan los pesos, los gradientes y las medias móviles de Adam cuando se entrenan todos los parámetros? ¿A la capacidad de cuántas GPU de 80 GB equivale ese estado por sí solo?
     1. Congele todos los parámetros excepto los de la capa de salida y construya el optimizador solo con los parámetros de esa capa. ¿Cuántos bytes ocupa ahora el estado persistente? ¿Cabe en una sola GPU de 80 GB?
-    1. Suponga ahora que construyó el optimizador con todos los parámetros, dio un paso con él antes de la congelación y lo conservó después. ¿Cuántos bytes siguen ocupados por los tensores? ¿Sigue cabiendo ese estado en una sola GPU de 80 GB?
+    1. Suponga ahora que construyó el optimizador con todos los parámetros, dio un paso con él antes de la congelación y lo conservó después. ¿Cuántos bytes siguen ocupados por los tensores? ¿Cabe todavía ese estado en una sola GPU de 80 GB?
 
 <!--en:933ea121-->
 [Discusiones](https://d2l.discourse.group/t/36753)
@@ -312,7 +312,7 @@ El estado persistente de un modelo forma un árbol de tensores con nombre. El re
 Parámetros, estado y memoria<br>**el árbol de estado · parámetros entrenables frente a búferes · mínimo de 16 B por parámetro con Adam · vinculación de pesos · congelación de parámetros**
 
 <!--en:eed1a964-->
-::: {.slide title="Por qué un modelo de 8000 millones de parámetros necesita 128 GB antes de procesar un lote de tamaño 1"}
+::: {.slide title="Por qué un modelo 8B necesita 128 GB antes de un lote de tamaño 1"}
 
 <!--en:bb0d7688-->
 [Presupuesto de memoria del sistema]{.kicker}
@@ -489,7 +489,7 @@ Los modelos de lenguaje convierten los identificadores de los tokens de entrada 
 ::: {.slide title="Suma de los gradientes de todos los puntos de llamada en un tensor vinculado"}
 
 <!--en:27498137-->
-[Regla de la cadena para funciones de varias variables]{.kicker}
+[Regla de la cadena en varias variables]{.kicker}
 
 <!--en:0d6bafee-->
 ::: {.slide title="Congelación de parámetros para el aprendizaje por transferencia"}

@@ -951,7 +951,7 @@ LICQ o la condición de Slater), todo mínimo es un punto KKT.
 Para calcular soluciones con restricciones de forma iterativa, el descenso de
 gradiente proyectado aplica una proyección euclidiana $\Pi_C$ después de cada
 paso de gradiente. Como la proyección sobre un conjunto convexo cerrado es
-única, está caracterizada por la desigualdad del ángulo obtuso y es no
+única, se caracteriza por la desigualdad del ángulo obtuso y es no
 expansiva, el descenso de gradiente proyectado conserva la tasa de convergencia
 del descenso de gradiente sin restricciones. Las proyecciones sobre una bola,
 un semiespacio y el símplex de probabilidad se reducen, en cada caso, a
@@ -965,9 +965,8 @@ que el descenso por subgradiente no puede alcanzar.
 ## Ejercicios
 
 <!--en:f75c9832-->
-1. **Restricciones degeneradas.** La condición de Lagrange
-   (:eqref:`eq_mdl-opt-lagrange-condition`) y las condiciones KKT
-   (:eqref:`eq_mdl-opt-kkt`) se cumplen en un mínimo solo bajo una
+1. **Restricciones degeneradas.** La condición de Lagrange (:eqref:`eq_mdl-opt-lagrange-condition`)
+   y las condiciones KKT (:eqref:`eq_mdl-opt-kkt`) se cumplen en un mínimo solo bajo una
    calificación de restricciones. Cada uno de los siguientes problemas
    incumple una.
     1. Minimice $f(\mathbf{x}) = x_1 + x_2^2$ sobre $\mathbb{R}^3$ sujeto a
@@ -1119,7 +1118,7 @@ que el descenso por subgradiente no puede alcanzar.
        $\lambda\sum_u\|\mathbf{w}_u\|_2$, sumada sobre los vectores
        $\mathbf{w}_u$ de pesos de salida de las unidades ocultas $u$ de la red?
     1. [code] Compruebe el apartado (a) frente a una minimización por fuerza
-       bruta sobre una cuadrícula 2D para $\mathbf{z} = (0.3, 0.4)$ y
+       bruta sobre una cuadrícula de 2 dimensiones para $\mathbf{z} = (0.3, 0.4)$ y
        $\mathbf{z} = (3, 4)$ con $\lambda = 1$. Las respuestas son
        $\mathbf{0}$ y $(2.4, 3.2)$; ¿dónde ha aparecido $(2.4, 3.2)$ en esta
        sección?
@@ -1138,9 +1137,8 @@ que el descenso por subgradiente no puede alcanzar.
     1. Deduzca la descomposición de Moreau
        $\mathbf{z} = \mathrm{prox}_\psi(\mathbf{z}) + \mathrm{prox}_{\psi^*}(\mathbf{z})$.
     1. La conjugada de $\psi = \lambda\|\cdot\|_1$ es la indicadora de la
-       caja $\{\mathbf{y} : \|\mathbf{y}\|_\infty \le \lambda\}$. Demuestre
-       que la descomposición expresa la umbralización suave
-       (:eqref:`eq_mdl-opt-soft-threshold`) como $\mathbf{z}$ menos una copia
+       caja $\{\mathbf{y} : \|\mathbf{y}\|_\infty \le \lambda\}$. Demuestre que la descomposición
+       expresa la umbralización suave (:eqref:`eq_mdl-opt-soft-threshold`) como $\mathbf{z}$ menos una copia
        recortada de $\mathbf{z}$.
     1. La conjugada de $\psi = \lambda\|\cdot\|_2$ es la indicadora de la
        bola $\ell_2$ de radio $\lambda$, cuyo operador proximal es la
@@ -1153,8 +1151,8 @@ que el descenso por subgradiente no puede alcanzar.
 
 <!--en:78145982-->
 1. [code] **Gradiente proximal acelerado.** ● FISTA
-   :cite:`Beck.Teboulle.2009` añade momentum a la actualización de ISTA
-   (:eqref:`eq_mdl-opt-ista`) para $F = s + \psi$. Con
+   :cite:`Beck.Teboulle.2009` añade momentum a la
+   actualización de ISTA (:eqref:`eq_mdl-opt-ista`) para $F = s + \psi$. Con
    $\mathbf{v}_1 = \mathbf{x}_0$ y $t_1 = 1$, itera para $k \ge 1$
 
    $$\begin{aligned}\mathbf{x}_k &= \mathrm{prox}_{\eta \psi}\bigl(\mathbf{v}_k - \eta \nabla s(\mathbf{v}_k)\bigr), \\ t_{k+1} &= \tfrac12\Bigl(1 + \sqrt{1 + 4t_k^2}\Bigr), \\ \mathbf{v}_{k+1} &= \mathbf{x}_k + \frac{t_k - 1}{t_{k+1}}\,(\mathbf{x}_k - \mathbf{x}_{k-1}).\end{aligned}$$
@@ -1486,7 +1484,7 @@ El **lasso** minimiza $F(\mathbf{w}) = \tfrac12\|\mathbf{A}\mathbf{w} - \mathbf{
 El **operador proximal** minimiza una penalización convexa no suave $\psi(\mathbf{x})$ con un anclaje cuadrático a $\mathbf{z}$:
 
 <!--en:ea1bbf69-->
-- **Umbralización suave 1D ($\psi(x) = \lambda|x|$):** Por la regla de Fermat $0 \in \lambda\partial|x| + (x - z)$, $\mathrm{prox}_{\lambda|\cdot|}(z) = \mathrm{sign}(z)\max(|z| - \lambda, 0)$, con una **zona muerta** exactamente nula para $|z| \le \lambda$.
+- **Umbralización suave unidimensional ($\psi(x) = \lambda|x|$):** Por la regla de Fermat $0 \in \lambda\partial|x| + (x - z)$, $\mathrm{prox}_{\lambda|\cdot|}(z) = \mathrm{sign}(z)\max(|z| - \lambda, 0)$, con una **zona muerta** exactamente nula para $|z| \le \lambda$.
 
 <!--en:e65d17ab-->
 ::: {.slide title="El descenso de gradiente proximal (ISTA) recupera ceros exactos"}
@@ -1498,7 +1496,7 @@ El **operador proximal** minimiza una penalización convexa no suave $\psi(\math
 Para funciones objetivo compuestas $F(\mathbf{w}) = s(\mathbf{w}) + \psi(\mathbf{w})$ donde $s$ es convexa y $L$-suave y $\psi$ es convexa propia y cerrada, el **descenso de gradiente proximal** minimiza la cota superior cuadrática de $L$-suavidad de $s$ más la penalización $\psi$ *exacta*:
 
 <!--en:1e49517a-->
-- Cuando $\psi(\mathbf{w}) = \lambda\|\mathbf{w}\|_1$, esta actualización es **ISTA** (Iterative Shrinkage-Thresholding Algorithm): su zona muerta $[-\eta\lambda, \eta\lambda]$ absorbe la amplitud exacta de oscilación del descenso por subgradiente y recupera limpiamente los $5$ ceros fijados.
+- Cuando $\psi(\mathbf{w}) = \lambda\|\mathbf{w}\|_1$, esta actualización es **ISTA**: su zona muerta $[-\eta\lambda, \eta\lambda]$ absorbe la amplitud exacta de oscilación del descenso por subgradiente y recupera limpiamente los $5$ ceros fijados.
 
 <!--en:32fc2098-->
 ::: {.slide title="Descenso por coordenadas cíclico en el lasso"}

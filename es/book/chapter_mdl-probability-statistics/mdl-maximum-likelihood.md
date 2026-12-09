@@ -41,7 +41,7 @@ Los extremos $\theta=0$ y $\theta=1$ asignan probabilidad cero a cualquier secue
 La estimación MLE del sesgo de una moneda es la frecuencia observada de caras, tal como dicta la intuición. Sin embargo, conviene fijarse en la derivada: si codificamos cada lanzamiento como $x\in\{0,1\}$ (con $x=1$ para cara y $x=0$ para cruz), la derivada es una suma de un término por lanzamiento, $x/\theta-(1-x)/(1-\theta)$. Cada término es el gradiente de la log-probabilidad de una sola observación, y cobrará protagonismo cuando midamos la exactitud de $\hat\theta$.
 
 <!--en:cc6aa2b7-->
-Supongamos ahora que la misma frecuencia proviniera de diez veces más lanzamientos: $90$ caras de $130$. La estimación puntual no puede cambiar, ya que solo depende del cociente. Lo que cambia es la nitidez con la que los datos la identifican. A continuación representamos ambas verosimilitudes, dividiendo cada una por su máximo para que las dos curvas compartan un único eje vertical.
+Supongamos ahora que la misma frecuencia proviniera de diez veces más lanzamientos: $90$ caras de $130$. La estimación puntual no puede cambiar, ya que solo depende del cociente. Lo que cambia es la nitidez con la que los datos la identifican. A continuación representamos ambas verosimilitudes, tras dividir cada una por su máximo para que las dos curvas compartan un único eje vertical.
 
 <!--en:725f24b2-->
 Ambas curvas alcanzan su máximo en $9/13\approx 0.69$, pero la segunda es aproximadamente tres veces más estrecha. Más adelante en esta sección convertiremos la anchura de este pico en una barra de error precisa.
@@ -161,7 +161,7 @@ Para todas estas pérdidas, elegir una función de pérdida equivale a elegir un
 La elección del modelo de ruido importa en cuanto aparece un valor atípico en los datos. Supongamos que ajustamos una única constante $c$ a cinco lecturas de un sensor, $\{1,2,3,4,100\}$, donde la última procede de un sensor defectuoso. Bajo ruido gaussiano minimizamos $\tfrac12\sum_i(y_i-c)^2$, cuya derivada $-\sum_i(y_i-c)$ se anula en la media muestral, $c=22$. Bajo ruido de Laplace minimizamos $\sum_i\lvert y_i-c\rvert$, una suma de curvas en forma de V cuya pendiente en $c$ es igual al número de lecturas menores que $c$ menos el número de lecturas mayores. Esa pendiente es negativa a la izquierda de la mediana y positiva a la derecha, de modo que el mínimo se sitúa en la mediana, $c=3$. Si la quinta lectura hubiera sido $5$, ambos modelos de ruido habrían dado $3$. Como ilustra la :numref:`fig_mdl-mle-gauss-laplace`, la lectura defectuosa arrastra el ajuste gaussiano hasta $22$, mientras que deja intacto el ajuste de Laplace.
 
 <!--en:e811a738-->
-![Ajuste de una única constante $c$ a las lecturas $1, 2, 3, 4, 100$. (a) Log-verosimilitud negativa por ejemplo en función del residuo: cuadrática para el ruido gaussiano y en forma de V para el ruido de Laplace. (b) La pérdida cuadrática sumada forma una parábola cuyo mínimo, la media $22$, se desplaza mucho hacia el valor atípico. (c) La pérdida absoluta sumada presenta un punto anguloso en cada lectura (marcas negras) y alcanza su mínimo en la mediana $3$; cada punto tira de $c$ con una unidad de pendiente, sin importar lo lejos que se encuentre.](../img/mdl-prob-mle-gauss-laplace.svg)
+![Ajuste de una única constante $c$ a las lecturas $1, 2, 3, 4, 100$. (a) Log-verosimilitud negativa por ejemplo en función del residuo: cuadrática para el ruido gaussiano y en forma de V para el ruido de Laplace. (b) La pérdida cuadrática sumada forma una parábola cuyo mínimo, la media $22$, se desplaza mucho hacia el valor atípico. (c) La pérdida absoluta sumada presenta un punto anguloso en cada lectura (marcas negras) y alcanza su mínimo en la mediana $3$; cada punto tira de $c$ con una unidad de pendiente, por lejos que esté.](../img/mdl-prob-mle-gauss-laplace.svg)
 
 <!--en:1d135791-->
 ## Exactitud del estimador de máxima verosimilitud
@@ -416,7 +416,7 @@ cuesta entonces $-\log(1/5)=1.6$ nats, una sorpresa finita en lugar de infinita.
 ### Distribución a priori gaussiana y decaimiento de pesos
 
 <!--en:6cc7c691-->
-El decaimiento de pesos (weight decay), el regularizador estándar en
+El *decaimiento de pesos* (weight decay), el regularizador estándar en
 el aprendizaje profundo, es la penalización MAP de una distribución a priori
 gaussiana. Esto se cumple para el decaimiento de pesos en su forma de
 penalización $L_2$; la variante desacoplada que se usa con Adam
@@ -467,16 +467,16 @@ proporción a $n$ mientras la distribución a priori permanece fija. En cualquie
 de los dos límites, MAP converge de nuevo al MLE.
 
 <!--en:4deca5c6-->
-### Distribución a priori Beta y pseudorrecuentos
+### Distribución a priori beta y pseudorrecuentos
 
 <!--en:9dfaa1a8-->
 Para la moneda, el parámetro $\theta$ toma valores en $[0,1]$, por lo que la
-familia Beta es la distribución a priori natural. Una distribución a priori
+familia beta es la distribución a priori natural. Una distribución a priori
 $\mathrm{Beta}(a,b)$ con $a,b>0$ tiene una densidad proporcional a
 $\theta^{a-1}(1-\theta)^{b-1}$. Al multiplicar por la verosimilitud de la moneda
 de la :eqref:`eq_mdl-coin-like`, los recuentos observados se suman directamente
 a los exponentes, de modo que la distribución a posteriori permanece en la
-familia Beta, según la actualización conjugada de la
+familia beta, según la actualización conjugada de la
 :numref:`sec_mdl-exponential-family`:
 
 <!--en:c4ec064a-->
@@ -571,7 +571,7 @@ insesgados. Estas garantías clásicas fallan cuando el modelo está mal
 especificado o no es identificable, y las redes neuronales profundas presentan
 ambos problemas. Por último, introducir una distribución a priori convierte la
 estimación MAP en la NLL más un regularizador: una distribución a priori
-gaussiana produce decaimiento de pesos y una distribución a priori Beta añade
+gaussiana produce decaimiento de pesos y una distribución a priori beta añade
 pseudorrecuentos, aunque la estimación MAP sigue reduciendo la distribución a
 posteriori a un único punto.
 
@@ -728,8 +728,8 @@ posteriori a un único punto.
    entrada escalar $x$ y parámetros
    $\boldsymbol{\theta}=(a_1,w_1,\ldots,a_h,w_h)$, junto con el modelo de
    regresión $y\sim\mathcal N(f_{\boldsymbol{\theta}}(x),\sigma^2)$ con
-   $\sigma^2$ fija. La identificabilidad se define en la
-   :numref:`subsec_mdl-mle-estimator-theory`.
+   $\sigma^2$ fija. La identificabilidad se define
+   en la :numref:`subsec_mdl-mle-estimator-theory`.
     1. Demuestre que sustituir $(a_j,w_j)$ por $(c\,a_j,\,w_j/c)$ para
        cualquier $c>0$ deja inalterada a $f_{\boldsymbol{\theta}}$. ¿Cuántos
        vectores de parámetros distintos con la misma función produce la
@@ -754,9 +754,8 @@ posteriori a un único punto.
 
 <!--en:4923ca9c-->
 1. **Un soporte que se desplaza.** ● Sean $x_1,\ldots,x_n$ independientes y
-   uniformes en $[0,\theta]$ con $\theta>0$ desconocido. Este modelo infringe
-   una de las condiciones de regularidad de la
-   :numref:`subsec_mdl-mle-estimator-theory`.
+   uniformes en $[0,\theta]$ con $\theta>0$ desconocido. Este modelo infringe una de las condiciones de regularidad
+   de la :numref:`subsec_mdl-mle-estimator-theory`.
     1. Escriba la verosimilitud como función de $\theta$ y demuestre que el MLE
        es $\hat\theta=\max_i x_i$. ¿Por qué igualar una derivada a cero no lo
        encuentra?
@@ -767,8 +766,8 @@ posteriori a un único punto.
     1. En el soporte, el score es $s(x;\theta)=-1/\theta$. Calcule
        $\mathbb{E}_\theta[s]$. ¿Qué paso en la deducción del score de media
        cero falla (compárese con el ejercicio
-       :exref:`ex_mdl-integral-calculus-moving-support` de la
-       :numref:`sec_mdl-expectation-gradients`)?
+       :exref:`ex_mdl-integral-calculus-moving-support`
+       de la :numref:`sec_mdl-expectation-gradients`)?
     1. El estimador insesgado $\tfrac{n+1}{n}\hat\theta$ tiene varianza
        $\theta^2/(n(n+2))$. Compárela con el valor
        $1/(n\,\mathbb{E}_\theta[s^2])$ que la :eqref:`eq_mdl-cramer-rao` daría
@@ -781,8 +780,8 @@ posteriori a un único punto.
    cuando las dos formas de la información de Fisher difieren. Cuando ningún
    miembro de la familia de modelos coincide con la ley generadora de los
    datos, el MLE converge al parámetro pseudoverdadero
-   $\boldsymbol{\theta}^\dagger$ que minimiza la divergencia KL poblacional
-   (:numref:`subsec_mdl-mle-limits`), y su dispersión deja de ser $I^{-1}/n$
+   $\boldsymbol{\theta}^\dagger$ que minimiza la divergencia KL
+   poblacional (:numref:`subsec_mdl-mle-limits`), y su dispersión deja de ser $I^{-1}/n$
    :cite:`White.1982`. Escriba
    $\mathbf A=-\mathbb{E}\big[\nabla^2_{\boldsymbol{\theta}}\log p(x\mid\boldsymbol{\theta}^\dagger)\big]$
    y
@@ -913,7 +912,7 @@ Máxima verosimilitud, información de Fisher y estimación MAP<br>**verosimilit
 Incluso cuando existe una solución en forma cerrada, se puede minimizar numéricamente la NLL de la moneda $\ell(\theta) = -\bigl(n_H \log \theta + n_T \log(1-\theta)\bigr)$ con $n_H = 8{,}675{,}309$ caras y $n_T = 256{,}245$ cruces:
 
 <!--en:d9b90987-->
-**Trampa de sistemas (pérdida sumada frente a promediada):** Como $\ell(\theta)$ se *suma* sobre $n \approx 8.9 \times 10^6$ lanzamientos, su gradiente arrastra un factor $n$, lo que obliga a usar una tasa de aprendizaje diminuta `lr = 1e-9`. Dividir entre $n$ para minimizar la NLL *promedio* $\frac{1}{n}\ell(\boldsymbol{\theta})$ mantiene el tamaño de paso estable independiente del tamaño del lote o del conjunto de datos.
+**Escollo de sistemas (pérdida sumada frente a promediada):** Como $\ell(\theta)$ se *suma* sobre $n \approx 8.9 \times 10^6$ lanzamientos, su gradiente arrastra un factor $n$, lo que obliga a usar una tasa de aprendizaje diminuta `lr = 1e-9`. Dividir entre $n$ para minimizar la NLL *promedio* $\frac{1}{n}\ell(\boldsymbol{\theta})$ mantiene el tamaño de paso estable independiente del tamaño del lote o del conjunto de datos.
 
 <!--en:27157b8f-->
 ::: {.slide title="Entropía cruzada y cota inferior de entropía empírica"}
@@ -1043,7 +1042,7 @@ No toda pérdida es una log-verosimilitud negativa: la pérdida de bisagra de la
 - **Localización de Cauchy:** Para $p(x\mid\theta) = \frac{1}{\pi(1+(x-\theta)^2)}$, al sustituir $x-\theta = \tan\varphi$ se obtiene $s = \sin 2\varphi$ e $I(\theta) = \mathbb{E}[\sin^2 2\varphi] = \frac{1}{2}$.
 
 <!--en:e7a80930-->
-::: {.slide title="Verificación de la identidad de la información mediante diferenciación automática"}
+::: {.slide title="Identidad de la información con diferenciación automática"}
 
 <!--en:641f1d8b-->
 [Diferenciación automática]{.kicker}
@@ -1157,7 +1156,7 @@ Cada condición de regularidad que sustenta la normalidad asintótica y la cota 
 - **Regularización MAP:** Una distribución a priori $\mathrm{Beta}(2,2)$ añade $1$ cara virtual y $1$ cruz virtual y desplaza $\hat{\theta}_{\mathrm{MAP}}$ a $4/5 = 0.80$ ($1.61$ nats ante una cruz futura).
 
 <!--en:d94b19cb-->
-::: {.slide title="Distribuciones a priori gaussiana y de Laplace: penalizaciones L2 y L1"}
+::: {.slide title="Distribuciones a priori gaussiana y de Laplace: L2 y L1"}
 
 <!--en:0be53040-->
 [Decaimiento de pesos y dispersidad]{.kicker}
@@ -1173,7 +1172,7 @@ Cada condición de regularidad que sustenta la normalidad asintótica y la cota 
 - **Desvanecimiento asintótico:** Cuando $n \to \infty$ o $\tau \to \infty$, $\lambda \to 0$ y MAP vuelve a converger al MLE.
 
 <!--en:d960c3de-->
-::: {.slide title="Distribuciones a priori Beta, pseudorrecuentos y reparametrización"}
+::: {.slide title="Distribuciones a priori beta y reparametrización"}
 
 <!--en:3f4ee11a-->
 [Distribuciones a priori conjugadas y equivarianza]{.kicker}
@@ -1191,7 +1190,7 @@ Multiplicar la verosimilitud de la moneda $\theta^{n_H}(1-\theta)^{n_T}$ por una
 - **El MLE es equivariante:** Como la verosimilitud no tiene factor jacobiano, el MLE de $g(\theta)$ es siempre $g(\hat{\theta}_{\mathrm{MLE}})$.
 
 <!--en:219d94cd-->
-::: {.slide title="Repaso de conceptos: máxima verosimilitud, información de Fisher y MAP"}
+::: {.slide title="Repaso de conceptos: máxima verosimilitud, Fisher y MAP"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
@@ -1242,4 +1241,4 @@ Multiplicar la verosimilitud de la moneda $\theta^{n_H}(1-\theta)^{n_T}$ por una
 | **Normalidad asintótica y cota de Cramér-Rao** | $\sqrt{n}(\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}^\star) \xrightarrow{d} \mathcal{N}\bigl(\mathbf{0}, I(\boldsymbol{\theta}^\star)^{-1}\bigr)$ | El MLE alcanza la cota inferior de varianza de Cramér-Rao cuando $n \to \infty$ |
 
 <!--en:21953d12-->
-| **Estimación MAP** | $\operatorname{argmin}_{\boldsymbol{\theta}} [\ell(\boldsymbol{\theta}) - \log p(\boldsymbol{\theta})]$ | La distribución a priori gaussiana da decaimiento de pesos $L_2$ ($\lambda = \frac{\sigma^2}{n\tau^2}$); la Beta añade pseudorrecuentos |
+| **Estimación MAP** | $\operatorname{argmin}_{\boldsymbol{\theta}} [\ell(\boldsymbol{\theta}) - \log p(\boldsymbol{\theta})]$ | La distribución a priori gaussiana da decaimiento de pesos $L_2$ ($\lambda = \frac{\sigma^2}{n\tau^2}$); la beta añade pseudorrecuentos |

@@ -4,14 +4,14 @@
 <!--en:d2ffd1d7-->
 A lo largo de este capítulo demostramos los resultados principales bajo
 supuestos limpios que la práctica del aprendizaje profundo suele forzar: una red
-ReLU está llena de puntos angulosos (kinks), una cinta (tape) de modo inverso puede desbordar con facilidad la memoria de la GPU y una
+ReLU está llena de puntos angulosos, una cinta de modo inverso puede desbordar con facilidad la memoria de la GPU y una
 integral de mil dimensiones no cabe en una cuadrícula. Las breves notas
 siguientes resumen qué ocurre cuando esos supuestos dejan de cumplirse, seguidas
 de una selección de libros de texto, cursos y tutoriales sobre el contenido
 central del capítulo. Dos temas inciden directamente en el entrenamiento
 cotidiano y conviene leerlos primero: los campos conservativos, que explican en
 qué sentido la retropropagación a través de puntos angulosos sigue siendo
-válida, y el guardado recursivo de checkpoints, que mantiene la memoria dentro
+válida, y el guardado recursivo de puntos de control, que mantiene la memoria dentro
 de límites manejables en cálculos largos. Ninguna otra parte del libro depende
 de esta sección.
 
@@ -42,9 +42,9 @@ de modo que los puntos angulosos de la pérdida de una red ReLU ocupan un
 conjunto de medida cero.
 
 <!--en:303b85df-->
-El mismo trabajo resuelve la cuestión práctica de si el descenso de gradiente
+Ese mismo trabajo resuelve la cuestión práctica de si el descenso de gradiente
 estocástico guiado por estos valores de retropropagación sigue convergiendo.
-Para pérdidas construidas con capas estándar de redes neuronales, suponiendo
+Para pérdidas construidas con capas estándar de redes neuronales, bajo la hipótesis de
 iterados acotados y las condiciones habituales sobre los tamaños de paso y el
 ruido del gradiente, los iterados convergen al conjunto de puntos críticos donde
 el campo conservativo contiene el cero. Esta garantía rige en aritmética exacta,
@@ -132,7 +132,7 @@ multiplicamos una cadena de matrices jacobianas puede alterar el costo
 computacional en un factor del orden de la anchura de la capa. Para una cadena
 lineal de $K$ factores, hallar la parentización más barata es el problema
 clásico de la multiplicación encadenada de matrices, que la programación
-dinámica resuelve en tiempo $O(K^3)$. Un grafo de cálculo general con ramas y
+dinámica resuelve en tiempo $O(K^3)$. Un grafo computacional general con ramas y
 conexiones de salto abre un espacio mucho mayor de órdenes de eliminación: cada
 nodo intermedio se puede eliminar multiplicando las derivadas parciales de sus
 aristas entrantes y salientes, en cualquier secuencia. Encontrar el orden de
@@ -145,10 +145,10 @@ eliminación de vértices, aristas y caras en toda su generalidad y repasan las
 heurísticas empleadas por los compiladores de derivadas.
 
 <!--en:a06624e4-->
-### Guardado recursivo de checkpoints
+### Guardado recursivo de puntos de control
 
 <!--en:094675ad-->
-El esquema de guardado de checkpoints de un nivel de la
+El esquema de guardado selectivo de un nivel de la
 :numref:`sec_mdl-matrix-calculus-autodiff` reduce el pico de memoria de
 activaciones a $T/s+s$ estados almacenados y alcanza $2\sqrt T$ con el tamaño de
 bloque óptimo $s$, a costa de una pasada hacia adelante adicional
@@ -157,9 +157,9 @@ iterativos desenrollados, incluso una memoria $O(\sqrt T)$ puede resultar
 excesiva. Al aplicar la misma idea de forma recursiva dentro de cada segmento
 recalculado, la memoria desciende hasta $O(\log T)$ con un recálculo de
 $O(T\log T)$ :cite:`Griewank.1992`. Cuando cada paso tiene el mismo costo, el
-esquema binomial de guardado de checkpoints de Griewank es demostrablemente
+esquema binomial de puntos de control de Griewank es demostrablemente
 óptimo para cualquier presupuesto fijo de memoria :cite:`Griewank.Walther.2008`.
-En la práctica, las utilidades de guardado de checkpoints implementan un nivel
+En la práctica, las utilidades de guardado selectivo implementan un nivel
 por cada bloque marcado.
 
 <!--en:17f669c1-->
@@ -244,7 +244,7 @@ entonces $\int f_k\to\int f$ :cite:`Folland.1999`.
 En la :numref:`subsec_mdl-monte-carlo` comparamos una cuadrícula de segundo
 orden, cuyo error decae como $N^{-2/d}$, con la integración de Monte Carlo,
 cuyo error decae como $N^{-1/2}$ con independencia de la dimensión. Sin embargo,
-las muestras puramente aleatorias dejan inevitablemente agrupaciones
+las muestras aleatorias puras dejan inevitablemente agrupaciones
 accidentales y huecos vacíos. Los conjuntos de puntos de *baja discrepancia*
 (como las sucesiones de Sobol, las sucesiones de Halton y las reglas de
 retículo) se construyen para cubrir el cubo unitario de forma mucho más
@@ -263,15 +263,15 @@ varianza. :citet:`Owen.2013` trata tanto los métodos deterministas como los
 aleatorizados en los capítulos 15 a 17.
 
 <!--en:26a4906a-->
-### Estimadores del gradiente más allá de la función score y la trayectoria
+### Estimadores del gradiente más allá de la función score y la reparametrización
 
 <!--en:aca1b809-->
-En la :numref:`sec_mdl-expectation-gradients` dedujimos los estimadores de
-función score y por trayectoria, y redujimos la varianza del estimador de
+En la :numref:`sec_mdl-expectation-gradients` dedujimos los estimadores con la
+función score y por reparametrización, y redujimos la varianza del estimador con la
 función score con un nivel de referencia constante. Las variables de control más
 sofisticadas aprovechan la estructura del propio modelo: REBAR
-:cite:`Tucker.Mnih.Maddison.ea.2017` resta el gradiente por trayectoria de una
-relajación continua al estimador de función score y vuelve a sumar su esperanza
+:cite:`Tucker.Mnih.Maddison.ea.2017` resta el gradiente por reparametrización de una
+relajación continua al estimador con la función score y vuelve a sumar su esperanza
 analítica, lo que reduce la varianza y mantiene insesgado el estimador para
 variables aleatorias discretas. Las propias relajaciones continuas, como
 Gumbel-softmax :cite:`Jang.Gu.Poole.2017,Maddison.Mnih.Teh.2017` y los
@@ -299,7 +299,7 @@ que se aplica cada una.
 - [The Matrix Cookbook](https://archive.org/details/imm3274), de Petersen y Pedersen: una tabla de referencia de identidades de derivadas matriciales útil para comprobar resultados obtenidos con el método diferencial (:numref:`sec_mdl-matrix-calculus`).
 
 <!--en:b4291163-->
-- [Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation](https://epubs.siam.org/doi/book/10.1137/1.9780898717761), de Griewank y Walther, y [The Art of Differentiating Computer Programs](https://epubs.siam.org/doi/book/10.1137/1.9781611972078), de Naumann: las monografías de referencia sobre el modo directo y el modo inverso, los VJP y los JVP, el guardado de checkpoints y los compiladores de derivadas (:numref:`sec_mdl-matrix-calculus-autodiff`).
+- [Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation](https://epubs.siam.org/doi/book/10.1137/1.9780898717761), de Griewank y Walther, y [The Art of Differentiating Computer Programs](https://epubs.siam.org/doi/book/10.1137/1.9781611972078), de Naumann: las monografías de referencia sobre el modo directo y el modo inverso, los VJP y los JVP, el guardado de puntos de control y los compiladores de derivadas (:numref:`sec_mdl-matrix-calculus-autodiff`).
 
 <!--en:6eeb657c-->
 **Cursos y tutoriales**
@@ -311,7 +311,7 @@ que se aplica cada una.
 - [Matrix Calculus for Machine Learning and Beyond (18.S096)](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/), de Edelman y Johnson (MIT OCW), [The Matrix Calculus You Need For Deep Learning](https://explained.ai/matrix-calculus/), de Parr y Howard, y [matrixcalculus.org](https://www.matrixcalculus.org/), de Laue, Mitterreiter y Giesen.
 
 <!--en:8c4697b5-->
-- [Calculus on Computational Graphs: Backpropagation](https://colah.github.io/posts/2015-08-Backprop/), de Christopher Olah, [Automatic Differentiation in Machine Learning: a Survey](https://www.jmlr.org/papers/volume18/17-468/17-468.pdf), de Baydin et al., [The Autodiff Cookbook](https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html) y [Autodidax](https://docs.jax.dev/en/latest/autodidax.html) en la documentación de JAX (:numref:`sec_mdl-matrix-calculus-autodiff`), y [Monte Carlo Gradient Estimation in Machine Learning](https://jmlr.org/papers/v21/19-346.html), de Mohamed et al., sobre el estimador de función score (REINFORCE), la reparametrización por trayectoria y la reducción de varianza con variables de control (:numref:`sec_mdl-expectation-gradients`).
+- [Calculus on Computational Graphs: Backpropagation](https://colah.github.io/posts/2015-08-Backprop/), de Christopher Olah, [Automatic Differentiation in Machine Learning: a Survey](https://www.jmlr.org/papers/volume18/17-468/17-468.pdf), de Baydin et al., [The Autodiff Cookbook](https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html) y [Autodidax](https://docs.jax.dev/en/latest/autodidax.html) en la documentación de JAX (:numref:`sec_mdl-matrix-calculus-autodiff`), y [Monte Carlo Gradient Estimation in Machine Learning](https://jmlr.org/papers/v21/19-346.html), de Mohamed et al., sobre el estimador con la función score (REINFORCE), el estimador por reparametrización y la reducción de varianza con variables de control (:numref:`sec_mdl-expectation-gradients`).
 
 <!--en:9b6632a7-->
 [Discusiones](https://d2l.discourse.group/t/36858)

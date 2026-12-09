@@ -29,7 +29,7 @@ La configuración depende de qué tokens están disponibles al inicio del cálcu
 ### Un codificador bidireccional
 
 <!--en:07f8da1a-->
-Al quitar la máscara causal de `d2l.TransformerBlock`, convertimos una pila causal en un **codificador del Transformer con autoatención bidireccional** (`TransformerEncoder`). Este recibe un lote (batch) de identificadores de tokens y, opcionalmente, una máscara de relleno (padding mask). A partir de esa entrada produce representaciones contextuales de forma $(B, n, d)$:
+Al quitar la máscara causal de `d2l.TransformerBlock`, convertimos una pila causal en un **codificador del Transformer con autoatención bidireccional** (`TransformerEncoder`). Este recibe un lote de identificadores de tokens y, opcionalmente, una máscara de relleno (padding mask). A partir de esa entrada produce representaciones contextuales de forma $(B, n, d)$:
 
 <!--en:9ad2ca11-->
 ### Función objetivo del modelado de lenguaje enmascarado (MLM)
@@ -110,7 +110,7 @@ En **Perceiver** :cite:`Jaegle.Gimeno.Brock.ea.2021` y en los remuestreadores mu
 ## Elección entre las tres configuraciones
 
 <!--en:6c2d164e-->
-* La arquitectura de **solo codificador (`is_causal=False`)** da a cada token acceso a todo el contexto bidireccional en una sola pasada. Es la configuración habitual de las redes troncales para generar embeddings densos de texto, reordenar resultados por relevancia y clasificar por token. También es habitual en las redes troncales de visión no autorregresivas (:numref:`sec_vision-transformer`).
+* La arquitectura de **solo codificador (`is_causal=False`)** da a cada token acceso a todo el contexto bidireccional en una sola pasada. Es la configuración habitual de las redes troncales para generar embeddings densos de texto y para tareas de reordenación por relevancia y clasificación de tokens. También es habitual en las redes troncales de visión no autorregresivas (:numref:`sec_vision-transformer`).
 
 <!--en:0c7e1bbf-->
 * La arquitectura de **solo decodificador (`is_causal=True`)** se entrena con el $100\%$ de los tokens de la secuencia mediante la predicción del siguiente token (frente al $15\%$ en el MLM). Usa la misma pila de capas, con los mismos parámetros y la misma caché KV, para procesar los prompts y las continuaciones generadas (:numref:`sec_kv-cache`). Por estas razones, es la arquitectura predominante en los modelos de lenguaje de propósito general.
@@ -157,7 +157,7 @@ El mismo `TransformerBlock` se puede configurar como **codificador bidireccional
 Codificadores bidireccionales, arquitecturas codificador-decodificador y atención cruzada<br>**tres configuraciones de bloques · modelado de lenguaje enmascarado · atención cruzada de secuencia a secuencia · cuellos de botella latentes de Perceiver**
 
 <!--en:8cdd20b6-->
-::: {.slide title="Por qué perjudica el enmascaramiento causal cuando se dispone de toda la entrada"}
+::: {.slide title="Por qué perjudica la máscara causal si se dispone de toda la entrada"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -208,7 +208,7 @@ Al quitar la máscara triangular de `d2l.TransformerBlock`, se convierte una pil
 Cada vector de salida $\mathbf{h}_i^{(L)} \in \mathbb{R}^d$ resume toda la secuencia desde la perspectiva de la posición $i$. Para obtener un único embedding de dimensión fija por documento, se aplica pooling por media o se toma el vector de índice 0.
 
 <!--en:caa34b13-->
-::: {.slide title="Por qué falla la predicción del siguiente token al entrenar un codificador bidireccional"}
+::: {.slide title="Por qué falla la pérdida del siguiente token en codificadores"}
 
 <!--en:121d0f94-->
 [Riesgo de fuga de información]{.kicker}
@@ -346,10 +346,10 @@ Al entrenar `EncoderDecoder` con 1 bloque y un nuevo lote aleatorio de $128$ cad
 [Reglas de enmascaramiento]{.kicker}
 
 <!--en:ba807f98-->
-- **1. Autoatención del codificador $(S \times S)$:** Máscara de relleno de la secuencia de origen ($j < s_b$)
+- **1. Autoatención del codificador $(S \times S)$:** Máscara de relleno de la secuencia de origen ($j < s_b$).
 
 <!--en:ca4a7f7f-->
-- **2. Autoatención del decodificador $(T_{\text{dec}} \times T_{\text{dec}})$:** Máscara causal triangular inferior $\land$ máscara de relleno de la secuencia de destino
+- **2. Autoatención del decodificador $(T_{\text{dec}} \times T_{\text{dec}})$:** Máscara causal triangular inferior $\land$ máscara de relleno de la secuencia de destino.
 
 <!--en:88ab4966-->
 - **3. Atención cruzada $(T_{\text{dec}} \times S)$:** Se usa **solo** la máscara de relleno de origen. Nunca se aplica una máscara causal, porque el token de destino en $t = 0$ debe poder leer de inmediato el último token de origen. Si la secuencia ocupa toda la ventana, ese token está en la posición $S - 1$.
@@ -397,7 +397,7 @@ Al entrenar `EncoderDecoder` con 1 bloque y un nuevo lote aleatorio de $128$ cad
 [Guía para elegir la arquitectura]{.kicker}
 
 <!--en:1208c7fa-->
-- **Solo codificador:** Contexto completo a ambos lados en una sola pasada paralela (embeddings, modelos de reordenamiento, ViT)
+- **Solo codificador:** Contexto completo a ambos lados en una sola pasada paralela (embeddings, reordenación por relevancia, ViT).
 
 <!--en:57efd542-->
 - **Solo decodificador:** Calcula puntuaciones para el $100\%$ de los tokens en cada pasada con una pila unificada y una caché KV.

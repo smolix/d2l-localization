@@ -50,7 +50,7 @@ La traza de ejecución forma el *grafo computacional* de la :numref:`fig_autogra
 ### La pasada hacia atrás
 
 <!--en:cab06b1c-->
-La pasada hacia atrás (backward pass) propaga las sensibilidades desde la salida, donde $\partial L/\partial L = 1$, hasta $\mathbf{w}$. En cada nodo se aplica la regla local de derivación,
+La pasada hacia atrás propaga las sensibilidades desde la salida, donde $\partial L/\partial L = 1$, hasta $\mathbf{w}$. En cada nodo se aplica la regla local de derivación,
 
 <!--en:687852ac-->
 con lo que obtenemos de nuevo $(2, 4)$:
@@ -262,7 +262,7 @@ La diferenciación automática registra en un grafo computacional las operacione
 Diferenciación automática con grafos computacionales, modo inverso y programas con flujo de control dinámico<br>**modos directo e inverso · grafos computacionales · productos vector-jacobiana (VJP) · desconexión y control de memoria · flujo de control dinámico**
 
 <!--en:e9d67459-->
-::: {.slide title="Tres formas de diferenciar código y por qué el aprendizaje profundo necesita la diferenciación automática"}
+::: {.slide title="Tres formas de diferenciar código: por qué hace falta diferenciación automática"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -304,7 +304,7 @@ Para una función $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$ con matriz jacobia
 - En los frameworks de aprendizaje profundo se programa **solo la pasada hacia adelante**. El código del modelo no incluye ninguna fórmula de derivación escrita a mano.
 
 <!--en:7363c44c-->
-- **Ejemplo de la sección (§{sec_calculus}):** Pérdida $L(\mathbf{w}) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2$ del modelo lineal con matriz de diseño $\mathbf{X} \in \mathbb{R}^{3 \times 2}$ y valores objetivo $\mathbf{y} = [1, 1, 0]^\top$, evaluada en $\mathbf{w} = [1, 0]^\top$
+- **Ejemplo de la sección (§{sec_calculus}):** Pérdida $L(\mathbf{w}) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2$ del modelo lineal con matriz de diseño $\mathbf{X} \in \mathbb{R}^{3 \times 2}$ y valores objetivo $\mathbf{y} = [1, 1, 0]^\top$, evaluada en $\mathbf{w} = [1, 0]^\top$.
 
 <!--en:8b4f3a81-->
 - Cada operador primitivo de `loss(w)` (producto de una matriz por un vector, resta, cuadrado elemento a elemento y suma) tiene su propia regla local para calcular el VJP en la pasada hacia atrás.
@@ -411,7 +411,7 @@ Para una función $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$ con matriz jacobia
   - **Desconectado (b):** `c = u.detach()` (`stop_gradient(u)`) crea una constante con el valor de $u$, es decir, $x^2 \implies \frac{\partial z}{\partial x}\big|_c = c = x^2$.
 
 <!--en:2587f097-->
-- **Aplicaciones en aprendizaje automático:** Redes objetivo en DQN, ramas del maestro en BYOL y SimSiam y actualizaciones del discriminador en las GAN
+- **Aplicaciones en aprendizaje automático:** Redes objetivo en DQN, ramas del maestro en BYOL y SimSiam y actualizaciones del discriminador en las GAN.
 
 <!--en:e4577fd5-->
 ::: {.slide title="Desconexión en el código: gradientes con el tensor conectado (3x²) y desconectado (x²)"}
@@ -449,7 +449,7 @@ Para una función $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$ con matriz jacobia
 - **Traza definida durante la ejecución:** En cada pasada hacia adelante se registra la secuencia exacta de operaciones primitivas con tensores que *se ejecutaron realmente* para esa entrada.
 
 <!--en:3d6dc927-->
-- Considerar `f(a)`:
+- En la función `f(a)`:
   1. Tras la duplicación inicial, la función duplica `b` en un bucle `while` cuya condición depende de los datos hasta que $\|\mathbf{b}\|_2 \ge 1000$ ($k$ duplicaciones en total).
   2. Según el resultado de `b.sum() > 0`, toma una de dos ramas y devuelve `b` o `100 * b`.
 
@@ -531,7 +531,7 @@ Predecir qué ocurre en cada caso y qué gradiente se obtiene:
 3. El **modo directo (JVP)** solo necesita **$n = 3$ barridos** (uno por columna), mientras que el modo inverso necesita $m = 10^6$ barridos (uno por fila).
 
 <!--en:50e899fb-->
-::: {.slide title="Resumen de las operaciones primitivas de diferenciación automática, su efecto en la memoria y sus aplicaciones en aprendizaje automático" only="pytorch"}
+::: {.slide title="Resumen: primitivas de diferenciación automática, memoria y aplicaciones" only="pytorch"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}
@@ -555,7 +555,7 @@ Predecir qué ocurre en cada caso y qué gradiente se obtiene:
 | **Inferencia sin seguimiento de gradientes** | `with torch.no_grad():` | Evita construir el grafo y almacenar activaciones en caché ($3\text{--}10\times$ menos VRAM) | Bucles de validación, inferencia en producción y actualizaciones de parámetros |
 
 <!--en:9c45af02-->
-::: {.slide title="Resumen de las operaciones primitivas de diferenciación automática, su efecto en la memoria y sus aplicaciones en aprendizaje automático" only="tensorflow"}
+::: {.slide title="Resumen: primitivas de diferenciación automática, memoria y aplicaciones" only="tensorflow"}
 
 <!--en:c5a222f8-2-->
 [Ideas clave]{.kicker}
@@ -579,7 +579,7 @@ Predecir qué ocurre en cada caso y qué gradiente se obtiene:
 | **Inferencia sin seguimiento de gradientes** | Fuera de `GradientTape` | Evita construir el grafo y almacenar activaciones en caché ($3\text{--}10\times$ menos VRAM) | Bucles de validación, inferencia en producción y actualizaciones de parámetros |
 
 <!--en:fc0d418a-->
-::: {.slide title="Resumen de las operaciones primitivas de diferenciación automática, su efecto en la memoria y sus aplicaciones en aprendizaje automático" only="jax"}
+::: {.slide title="Resumen: primitivas de diferenciación automática, memoria y aplicaciones" only="jax"}
 
 <!--en:c5a222f8-3-->
 [Ideas clave]{.kicker}
@@ -603,7 +603,7 @@ Predecir qué ocurre en cada caso y qué gradiente se obtiene:
 | **Inferencia sin seguimiento de gradientes** | Fuera de `jax.grad` | Evita construir el grafo y almacenar activaciones en caché ($3\text{--}10\times$ menos VRAM) | Bucles de validación, inferencia en producción y actualizaciones de parámetros |
 
 <!--en:0768ef12-->
-::: {.slide title="Resumen de las operaciones primitivas de diferenciación automática, su efecto en la memoria y sus aplicaciones en aprendizaje automático" only="mxnet"}
+::: {.slide title="Resumen: primitivas de diferenciación automática, memoria y aplicaciones" only="mxnet"}
 
 <!--en:c5a222f8-4-->
 [Ideas clave]{.kicker}

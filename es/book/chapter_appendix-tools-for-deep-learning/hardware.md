@@ -50,7 +50,7 @@ Para una primera máquina de entrenamiento, la capacidad de memoria fija el mín
 ### La estación de trabajo con RTX 5090
 
 <!--en:234f8576-->
-Cuando 16 o 24 GB se quedan cortos, el siguiente escalón en un equipo de escritorio son 32 GB. La RTX 5090 (32 GB de GDDR7 a 1.79 TB/s y 575 W) tenía un precio oficial de 1999 dólares, pero nueva se vendía entre 6000 y 8000 dólares aproximadamente en noviembre de 2026, debido a la escasez de suministro. Es la tarjeta de consumo más rápida: ofrece aproximadamente la mitad del ancho de banda de una H100, dispone de Tensor Core para FP8 y FP4 y cuenta con memoria suficiente para ajustes finos completos de hasta unos 2B de parámetros y ajustes finos con QLoRA de hasta unos 30B. NVIDIA especifica una fuente de alimentación de 1000 W para el sistema, el chasis debe evacuar 575 W de calor y el circuito eléctrico debe soportar el consumo total del equipo. Una configuración equilibrada (véase la :numref:`fig_tools_workstation`) añade una CPU de 16 núcleos, entre 64 y 128 GB de RAM y almacenamiento NVMe rápido, con un costo total aproximado de entre 8500 y 12 500 dólares.
+Cuando 16 o 24 GB se quedan cortos, el siguiente escalón en un equipo de escritorio son 32 GB. La RTX 5090 (32 GB de GDDR7 a 1.79 TB/s y 575 W) tenía un precio oficial de 1999 dólares, pero nueva se vendía entre 6000 y 8000 dólares aproximadamente en noviembre de 2026, debido a la escasez de suministro. Es la tarjeta de consumo más rápida: ofrece aproximadamente la mitad del ancho de banda de una H100, dispone de Tensor Core para FP8 y FP4 y cuenta con memoria suficiente para ajustes finos completos de hasta unos 2B de parámetros y ajustes finos con QLoRA de hasta unos 30B. NVIDIA especifica una fuente de alimentación de 1000 W para el sistema, el chasis debe evacuar 575 W de calor y el circuito eléctrico debe alimentar todo el equipo. Una configuración equilibrada (véase la :numref:`fig_tools_workstation`) añade una CPU de 16 núcleos, entre 64 y 128 GB de RAM y almacenamiento NVMe rápido, con un costo total aproximado de entre 8500 y 12 500 dólares.
 
 <!--en:540e2451-->
 ![Una estación de trabajo equilibrada abastece a la GPU, almacena los datos y checkpoints y mantiene el suministro eléctrico y la refrigeración bajo carga.](../img/tools-workstation.svg)
@@ -144,8 +144,7 @@ La selección de hardware parte de la restricción física limitante: la capacid
        ajustes finos cabe en una tarjeta de 16 GB? ¿Qué término es el mayor en
        el que sí cabe?
     1. El término de activaciones no es una constante: crece con el número de
-       tokens por paso. Con el guardado selectivo de activaciones por bloque
-       (:numref:`subsec_mp-checkpointing`), un modelo solo conserva la entrada
+       tokens por paso. Con el guardado selectivo de activaciones por bloque (:numref:`subsec_mp-checkpointing`), un modelo solo conserva la entrada
        de cada bloque, $d$ valores bf16 por token, más las activaciones de un
        bloque durante su recálculo, que este apartado ignora. Asigne al ajuste
        fino con QLoRA del segundo apartado la forma de Llama 3.1 8B
@@ -165,11 +164,11 @@ La selección de hardware parte de la restricción física limitante: la capacid
    la caché KV de todos los tokens anteriores además de los pesos, razón por
    la cual el código que define `bandwidth_gbs` asigna a un modelo de 8B a
    4 bits `active_gb = 4.5` GB por token. Un modelo con $L$ capas y
-   $H_\textrm{kv}$ cabezas clave-valor de dimensión $d_h$ almacena
+   $H_\textrm{kv}$ cabezas de claves y valores de dimensión $d_h$ almacena
    $2 L H_\textrm{kv} d_h$ valores por token de contexto, una clave y un valor
    por cabeza y capa (:numref:`sec_kv-cache`). Llama 3.1 8B
-   :cite:`Grattafiori.Dubey.Jauhri.ea.2024` tiene 32 capas y 8 cabezas
-   clave-valor de dimensión 128, y mantiene su caché en bf16.
+   :cite:`Grattafiori.Dubey.Jauhri.ea.2024` tiene 32 capas y 8 cabezas de
+   claves y valores de dimensión 128, y mantiene su caché en bf16.
     1. Calcule los bytes de caché por token. ¿A qué longitud del contexto
        corresponden los 0.5 GB de tráfico de caché en `active_gb`?
     1. Acote la tasa de decodificación en la RTX 5070 Ti y en el M5 Ultra con
@@ -190,8 +189,7 @@ La selección de hardware parte de la restricción física limitante: la capacid
    de parámetros de los cuales 3000 millones están activos por token, y un
    modelo denso de 30B, ambos con pesos de 4 bits. Ignore la caché KV.
     1. Use la :eqref:`eq_hardware-buyers-decode` para acotar la tasa de
-       decodificación de ambos modelos en cada máquina de la
-       :numref:`tab_unified_memory`. ¿Qué máquinas decodifican cada modelo a
+       decodificación de ambos modelos en cada máquina de la :numref:`tab_unified_memory`. ¿Qué máquinas decodifican cada modelo a
        más de 20 tokens/s, un umbral habitual para el uso interactivo?
     1. Un modelo denso de 3B a 4 bits lee tantos bytes por token como el MoE.
        ¿Qué costo impone el MoE a quien compra el equipo que no impone el
@@ -206,8 +204,7 @@ La selección de hardware parte de la restricción física limitante: la capacid
        pesos en bf16. Calcule los bytes que lee un paso de decodificación,
        teniendo en cuenta que la consulta en la matriz de embeddings lee una
        sola fila. Acote la tasa de decodificación en el DGX Spark y en Strix
-       Halo, y compare las cotas con las tasas de llama.cpp que recoge la
-       :numref:`subsec_hardware-buyers-unified`.
+       Halo, y compare las cotas con las tasas de llama.cpp que recoge la :numref:`subsec_hardware-buyers-unified`.
     1. La tasa medida en el DGX Spark supera su cota. El archivo del modelo de
        llama.cpp correspondiente ocupa 59.02 GiB para 116.83B de parámetros.
        ¿Qué implica su tamaño sobre el formato de los pesos fuera de los
@@ -309,8 +306,7 @@ La selección de hardware parte de la restricción física limitante: la capacid
        sumando los bytes de caché del problema
        :exref:`ex_hardware-context-decode`. Mida ambas y compare sus errores
        de predicción con el factor de dos del resumen y con una cifra
-       publicada para su hardware en las fuentes de la
-       :numref:`subsec_hardware-buyers-current`.
+       publicada para su hardware en las fuentes de la :numref:`subsec_hardware-buyers-current`.
 
 <!--en:7c8acad0-->
 [Discusiones](https://d2l.discourse.group/t/36844)
@@ -396,7 +392,7 @@ Aplicar $\beta / (4.5\text{ GB})$ a tarjetas dedicadas de consumo, equipos de me
   - Un DGX Spark ($273\text{ GB/s}$) y un Strix Halo ($256\text{ GB/s}$) se sitúan ambos en $\le 57\text{--}61\text{ tok/s}$, aunque el Spark cuesta el doble y tiene mucho más cómputo.
 
 <!--en:efe33c47-->
-::: {.slide title="Cómo los contextos largos desplazan el cuello de botella a la caché KV"}
+::: {.slide title="Contextos largos: el cuello de botella pasa a la caché KV"}
 
 <!--en:1053cc5f-->
 [Aritmética de contexto largo]{.kicker}
@@ -456,7 +452,7 @@ Dar el salto a **32 GB GDDR7 a $1.79\text{ TB/s}$** (RTX 5090, precio de mercado
 - **Límites multi-GPU en consumo:** Ninguna tarjeta de consumo posterior a la 3090 tiene NVLink, y las placas base de escritorio rara vez ofrecen varias ranuras PCIe x16 completas sin plataformas Threadripper o EPYC.
 
 <!--en:b8f5cfba-->
-::: {.slide title="Arquitectura de memoria unificada: capacidad frente a ancho de banda"}
+::: {.slide title="Memoria unificada: capacidad frente a ancho de banda"}
 
 <!--en:b2910723-->
 [Inferencia local de modelos grandes]{.kicker}
@@ -486,7 +482,7 @@ Dar el salto a **32 GB GDDR7 a $1.79\text{ TB/s}$** (RTX 5090, precio de mercado
 - **Nivel de $614\text{--}1{,}200\text{ GB/s}$ (Apple Silicon):** Mac Studio y MacBook Pro M5 Max ($128\text{ GB}$, $614\text{ GB/s}$) y M5 Ultra (hasta $512\text{ GB}$, $1.2\text{ TB/s}$) duplican o cuadruplican el ancho de banda de decodificación en memoria unificada.
 
 <!--en:b990f493-->
-::: {.slide title="Por qué la mezcla de expertos (MoE) destaca en memoria unificada"}
+::: {.slide title="Por qué la mezcla de expertos destaca en memoria unificada"}
 
 <!--en:5e8101e3-->
 [Decodificación densa frente a dispersa]{.kicker}
@@ -498,7 +494,7 @@ Dar el salto a **32 GB GDDR7 a $1.79\text{ TB/s}$** (RTX 5090, precio de mercado
 - **MoE `gpt-oss-120b` (117B totales, 5.1B activos/token):** Necesita $\sim 59\text{ GiB}$ de capacidad para alojar todos los expertos, pero lee solo **$\sim 3\text{--}3.5\text{ GB/token}$**, y decodifica a **$50\text{--}60\text{ tok/s}$** en Strix/Spark y a **$115\text{--}120\text{ tok/s}$** en M5 Ultra.
 
 <!--en:aaa00cd1-->
-::: {.slide title="El cómputo de prefill distingue máquinas de igual ancho de banda"}
+::: {.slide title="El prefill distingue máquinas de igual ancho de banda"}
 
 <!--en:7e7ae4eb-->
 [Procesamiento del prompt frente a decodificación]{.kicker}
@@ -510,7 +506,7 @@ Dar el salto a **32 GB GDDR7 a $1.79\text{ TB/s}$** (RTX 5090, precio de mercado
 - **Prompt de agente de programación de 30 000 tokens:** El prefill está limitado por cómputo; los Tensor Core Blackwell del Spark procesan el prefill a $2{,}400\text{ tok/s}$ frente a $1{,}000\text{ tok/s}$ y reducen el tiempo hasta el primer token de **$30.0\text{ s} \to 12.5\text{ s}$** ($2.4\times$ más rápido).
 
 <!--en:71468c60-->
-::: {.slide title="GPU de estación de trabajo y punto de equilibrio entre alquilar y comprar"}
+::: {.slide title="GPU de estación de trabajo: equilibrio alquilar-comprar"}
 
 <!--en:ffcf5006-->
 [Costo total de propiedad]{.kicker}
@@ -539,7 +535,7 @@ La **RTX PRO 6000 Blackwell** ofrece **96 GB GDDR7 a $1.79\text{ TB/s}$** ($\$16
 - **Modelo afín calibrado y fuentes primarias:** Ajustar el costo adicional por token $t_0$ y la eficiencia del bus $\eta \in [0.6, 0.85]$ a partir de los debates estandarizados de `llama-bench`, las reseñas de ServeTheHome/Level1Techs y los registros de `r/LocalLLaMA`.
 
 <!--en:5ea85b37-->
-::: {.slide title="Repaso de conceptos: dimensionamiento de hardware y cotas roofline"}
+::: {.slide title="Repaso de conceptos: hardware y cotas roofline"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
@@ -557,7 +553,7 @@ Resolver estos tres cálculos de dimensionamiento de hardware:
 3. ¿Por qué no puede ejecutarse el modelo MoE 30B-A3B en una RTX 5070 Ti de 16 GB aunque solo lea $1.5\text{ GB}$ de pesos por token?
 
 <!--en:98b6bc76-->
-::: {.slide title="Repaso de conceptos: dimensionamiento de hardware y cotas roofline (cont.)"}
+::: {.slide title="Repaso de conceptos: hardware y cotas roofline (cont.)"}
 
 <!--en:929b7671-2-->
 [Comprobación de lo aprendido]{.kicker}

@@ -319,7 +319,7 @@ Todos los términos cruzados se anulan porque los signos independientes y equipr
 El panel (a) de la :numref:`fig_mdl-gen-rademacher` ilustra el primer paso de esta demostración: para cualquier patrón de signos, el vector de pesos óptimo se alinea con la suma con signos de las entradas.
 
 <!--en:5c54286f-->
-Sorprendentemente, solo un paso de esta demostración introduce holgura. Como la identidad $\mathbb{E}\|\sum_i\varepsilon_i\mathbf x_i\|^2=\sum_i\|\mathbf x_i\|^2$ es exacta, toda la brecha proviene de sustituir la longitud media de la suma con signos por la media cuadrática de su longitud. Esa desigualdad es ajustada siempre que la longitud varíe poco entre patrones de signos. Para los ocho puntos de la figura, la holgura es del 11 % ($0.316$ frente a $0.354$). En dos dimensiones, una suma con signos de muchos vectores unitarios bien repartidos se comporta como un vector gaussiano bidimensional, cuya longitud media es $\sqrt\pi/2\approx0.89$ veces la media cuadrática de su longitud, de modo que la holgura permanece cerca del 11 % con independencia de $n$. En veinte dimensiones, sin embargo, la longitud de la suma con signos se concentra estrechamente en torno a su media cuadrática por el fenómeno de la capa fina de la :numref:`subsec_mdl-thin-shell`, y la holgura desciende a aproximadamente el 1 %.
+Sorprendentemente, solo un paso de esta demostración introduce holgura. Como la identidad $\mathbb{E}\|\sum_i\varepsilon_i\mathbf x_i\|^2=\sum_i\|\mathbf x_i\|^2$ es exacta, toda la brecha proviene de sustituir la longitud media de la suma con signos por la media cuadrática de su longitud. Esa desigualdad es ajustada siempre que la longitud varíe poco entre patrones de signos. Para los ocho puntos de la figura, la holgura es del 11 % ($0.316$ frente a $0.354$). En dos dimensiones, una suma con signos de muchos vectores unitarios bien repartidos se comporta como un vector gaussiano bidimensional, cuya longitud media es $\sqrt\pi/2\approx0.89$ veces la media cuadrática de su longitud, de modo que la holgura permanece cerca del 11 % con independencia de $n$. En veinte dimensiones, sin embargo, la longitud de la suma con signos se concentra estrechamente en torno a su media cuadrática por el fenómeno del cascarón delgado de la :numref:`subsec_mdl-thin-shell`, y la holgura desciende a aproximadamente el 1 %.
 
 <!--en:97a7a577-->
 Observemos qué falta en la :eqref:`eq_mdl-linear-rademacher`: la dimensión de entrada $d$ no aparece en absoluto. Solo interviene de forma indirecta a través de $B$ y $r$. En esta cota, la capacidad de un modelo lineal está determinada por el producto de la norma de sus pesos y el radio de las entradas, tanto si opera sobre diez características como sobre un millón. Esto proporciona una motivación teórica clara para el decaimiento de pesos (:numref:`sec_weight_decay`): mantener $\|\mathbf w\|$ pequeño reduce la clase de funciones que contiene el modelo entrenado. Este comportamiento independiente de la dimensión tampoco se limita a los modelos lineales: una red ReLU de dos capas cuyos pesos de salida tienen norma $\ell_1$ como máximo $B_1$ y cuyos vectores de pesos ocultos tienen norma $\ell_2$ como máximo $B_2$ tiene una complejidad de Rademacher como máximo $2B_1B_2r/\sqrt n$, con independencia de su anchura (ejercicio :exref:`ex_mdl-generalization-bounds-two-layer-norm-bound`).
@@ -719,7 +719,7 @@ de la solución aprendida y no de toda la clase de funciones.
    finitas y la complejidad de Rademacher de las clases lineales acotadas en
    norma $\ell_1$ se apoyan en una misma cota para el máximo esperado de
    variables subgaussianas.
-    1. Sean $Z_1,\ldots,Z_N$ centradas y subgaussianas con parámetro de
+    1. Sean $Z_1,\ldots,Z_N$ centradas y subgaussianas con proxy de
        varianza $\sigma^2$, es decir,
        $\mathbb{E}[e^{\lambda Z_j}]\le e^{\lambda^2\sigma^2/2}$ para todo
        $\lambda$, aunque no necesariamente independientes. Demuestre que
@@ -838,8 +838,8 @@ de la solución aprendida y no de toda la clase de funciones.
     1. Muestre a partir de las normas almacenadas que la monotonía por
        anidamiento falla por debajo del umbral, y explique por qué el argumento
        de relleno no se aplica allí.
-    1. En $p=n$, descomponga $\mathbf w$ según la
-       :eqref:`eq_mdl-svd-interpolant`. Informe, como mediana sobre los
+    1. En $p=n$, descomponga $\mathbf w$
+       según la :eqref:`eq_mdl-svd-interpolant`. Informe, como mediana sobre los
        ensayos, el coeficiente
        $|\langle\mathbf u_n,\mathbf y\rangle|/\sigma_{\min}$ de la dirección
        singular más pequeña junto a $\|\mathbf w\|$. ¿Qué fracción de la norma
@@ -908,7 +908,7 @@ de la solución aprendida y no de toda la clase de funciones.
     1. Demuestre que $\mathcal F_2$ está contenida en $B_1$ veces la envolvente
        convexa de $\mathcal F_1\cup(-\mathcal F_1)$, y que tomar la envolvente
        convexa de una clase no modifica su complejidad de Rademacher empírica.
-       Sugerencia:
+       *Sugerencia:*
        $\sum_jw_jf_j=\|\mathbf w\|_1\sum_j\frac{|w_j|}{\|\mathbf w\|_1}(\pm f_j)$.
     1. A partir de $0\in\mathcal F_1$, demuestre que
        $\mathbb{E}_{\boldsymbol\varepsilon}\sup_{f\in\mathcal F_1}|\sum_i\varepsilon_if(\mathbf x_i)|\le2n\,\widehat{\mathfrak R}_S(\mathcal F_1)$,
@@ -979,7 +979,7 @@ Repetir el experimento de $1{,}000$ monedas $2{,}000$ veces muestra que la banda
 - **Colapso de las colas polinomiales:** Con la cola $1/n$ de Chebyshev, una cota de la unión sobre $2{,}000$ modelos produce una cota vacua de $\pm 100\%$.
 
 <!--en:a9fd9b2e-->
-::: {.slide title="Trampa: las tablas de clasificación adaptativas rompen la cota de la unión"}
+::: {.slide title="Escollo: las tablas adaptativas rompen la cota de la unión"}
 
 <!--en:e7a166e0-->
 [Consultas no adaptativas frente a adaptativas]{.kicker}
@@ -1048,7 +1048,7 @@ Para acotar el riesgo de generalización, se aplica la complejidad de Rademacher
 - **Relación exacta para clasificación binaria $0\text{--}1$:** Para predictores $f(\mathbf{x}) \in \{-1, +1\}$ y etiquetas $y \in \{-1, +1\}$, la pérdida $0\text{--}1$ es $g(\mathbf{x}, y) = \frac{1 - yf(\mathbf{x})}{2}$. Como $-\varepsilon_i y_i$ tiene exactamente la misma distribución que $\varepsilon_i$, $\widehat{\mathfrak{R}}_S(\mathcal{G}) = \frac{1}{2}\widehat{\mathfrak{R}}_S(\mathcal{F})$ y $2\widehat{\mathfrak{R}}_S(\mathcal{G}) = \widehat{\mathfrak{R}}_S(\mathcal{F})$.
 
 <!--en:0ac40014-->
-::: {.slide title="Demostración por simetrización: muestra fantasma e intercambio de signos"}
+::: {.slide title="Simetrización: muestra fantasma e intercambio de signos"}
 
 <!--en:6e807739-->
 [El argumento de simetrización en tres pasos]{.kicker}
@@ -1103,7 +1103,7 @@ Acotar la norma euclidiana esperada de $\mathbf{s} = \sum_{i=1}^n \varepsilon_i 
 - **Contracción de Talagrand:** Multiplica la complejidad de Rademacher lineal $Br/\sqrt{n}$ por $1/\gamma$, lo que demuestra que un margen grande $\gamma / B$ certifica un error de prueba bajo en cualquier dimensión $d$.
 
 <!--en:a7b4efd2-->
-::: {.slide title="Verificación de Monte Carlo de la complejidad independiente de la dimensión"}
+::: {.slide title="Verificación de Monte Carlo: complejidad sin dimensión"}
 
 <!--en:fae9edc0-->
 [Complejidad de Rademacher empírica en código]{.kicker}
@@ -1112,10 +1112,10 @@ Acotar la norma euclidiana esperada de $\mathbf{s} = \sum_{i=1}^n \varepsilon_i 
 Promediar el supremo exacto $\frac{B}{n}\bigl\|\sum_{i=1}^n \varepsilon_i \mathbf{x}_i\bigr\|_2$ sobre $2{,}000$ vectores de signos aleatorios para $n = 50$ vectores unitarios ($B = r = 1$) en dimensiones $d \in \{2, 20, 1000\}$ confirma la teoría:
 
 <!--en:6720488c-->
-- **Por qué la cota se ajusta más en altas dimensiones:** La única desigualdad en la demostración fue la de Jensen, $\mathbb{E}\|\mathbf{s}\|_2 \le \sqrt{\mathbb{E}\|\mathbf{s}\|_2^2}$. En $d = 2$, la longitud media de una gaussiana 2D es $\frac{\sqrt{\pi}}{2} \approx 0.89$ de su longitud cuadrática media ($0.125$ frente a $0.141$); en $d \ge 20$, la concentración de la norma en la capa fina (§{sec_mdl-concentration-generalization}) hace que $\|\mathbf{s}\|_2$ sea casi constante entre patrones de signos y reduce la holgura a $< 1\%$.
+- **Por qué la cota se ajusta más en altas dimensiones:** La única desigualdad en la demostración fue la de Jensen, $\mathbb{E}\|\mathbf{s}\|_2 \le \sqrt{\mathbb{E}\|\mathbf{s}\|_2^2}$. En $d = 2$, la longitud media de una gaussiana 2D es $\frac{\sqrt{\pi}}{2} \approx 0.89$ de su longitud cuadrática media ($0.125$ frente a $0.141$); en $d \ge 20$, la concentración de la norma en el cascarón delgado (§{sec_mdl-concentration-generalization}) hace que $\|\mathbf{s}\|_2$ sea casi constante entre patrones de signos y reduce la holgura a $< 1\%$.
 
 <!--en:bfa308da-->
-::: {.slide title="Dónde se detiene la convergencia uniforme: ajuste de etiquetas aleatorias"}
+::: {.slide title="Límite de la convergencia uniforme: etiquetas aleatorias"}
 
 <!--en:f80ab8e6-->
 [La frontera de interpolación]{.kicker}

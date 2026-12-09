@@ -8,7 +8,7 @@ En la sección anterior representamos el lago helado mediante dos arrays y un fa
 En la década de 1950, Richard Bellman estudió este tipo de decisiones en varias etapas y descubrió que esta puntuación, el *valor* de un estado, satisface una ecuación local :cite:`BellmanDPBook`. Para cada posible resultado de un movimiento, sumamos la recompensa del movimiento y el valor descontado de la casilla a la que conduce. El valor de la casilla de partida es la media de esas sumas sobre los posibles deslizamientos. Los valores se definen a partir de todo el futuro, pero cada uno se relaciona directamente solo con los valores de las casillas vecinas. Por eso podemos calcularlos todos a la vez mediante evaluaciones repetidas a un paso. Bellman llamó *programación dinámica* a este método. Sus soluciones son exactas y los métodos de aprendizaje de las secciones posteriores intentan aproximarse a ellas. En problemas pequeños podemos usar estas soluciones para comprobar los métodos de aprendizaje.
 
 <!--en:a05bff06-->
-En esta sección definimos los valores de una política fija (policy) y de una política óptima. Deducimos las ecuaciones de Bellman y demostramos que el cálculo converge al repetir la evaluación a un paso. También damos un criterio de parada. En el lago resbaladizo, la tasa de éxito de la política óptima es unas dieciséis veces la de la política del camino más corto. En cuatro casillas, la política óptima ordena alejarse de la meta. Veremos cómo se explican ambos resultados. Al final retomamos la bonificación por acercarse a la meta de la sección anterior y calculamos cómo afecta a la política óptima. Todos estos cálculos utilizan la tabla de transiciones conocida $P$.
+En esta sección definimos los valores de una política fija y de una política óptima. Deducimos las ecuaciones de Bellman y demostramos que el cálculo converge al repetir la evaluación a un paso. También damos un criterio de parada. En el lago resbaladizo, la tasa de éxito de la política óptima es unas dieciséis veces la de la política del camino más corto. En cuatro casillas, la política óptima ordena alejarse de la meta. Veremos cómo se explican ambos resultados. Al final retomamos la bonificación por acercarse a la meta de la sección anterior y calculamos cómo afecta a la política óptima. Todos estos cálculos utilizan la tabla de transiciones conocida $P$.
 
 <!--en:63c44335-->
 ## Los valores y las ecuaciones de Bellman
@@ -582,7 +582,7 @@ Al comparar la distancia real $\|V_k - V^*\|_\infty$ con la cota a priori $\gamm
 - **Fiabilidad del certificado:** Si se espera a que $\frac{\gamma}{1-\gamma}\|V_k - V_{k-1}\|_\infty \leq 10^{-6}$, la iteración se detiene en el barrido 164, solo 6 barridos después de que el error real caiga por debajo de $10^{-6}$ en el barrido 158.
 
 <!--en:8e5a53e1-->
-::: {.slide title="Evaluación de políticas: barridos frente a resolución directa del sistema lineal" layout="tight"}
+::: {.slide title="Evaluación de políticas: barridos frente a sistema lineal" layout="tight"}
 
 <!--en:5ceb004b-->
 [Cálculo del valor de una política fija]{.kicker}
@@ -594,7 +594,7 @@ Al comparar la distancia real $\|V_k - V^*\|_\infty$ con la cota a priori $\gamm
 - **Solución matricial exacta:** Para $\gamma < 1$, la expresión $V^\pi = (I - \gamma P_\pi)^{-1}r_\pi$ da el valor de la política uniforme en el estado inicial, $V(s_0) = 0.0078$. Basta con resolver el sistema una vez, con un costo de $O(|\mathcal{S}|^3)$.
 
 <!--en:34bf1fdc-->
-::: {.slide title="Evaluación de políticas: barridos frente a resolución directa del sistema lineal (código)" layout="tight"}
+::: {.slide title="Evaluación de políticas: barridos frente a sistema lineal (código)" layout="tight"}
 
 <!--en:5ceb004b-2-->
 [Cálculo del valor de una política fija]{.kicker}
@@ -630,7 +630,7 @@ La iteración de políticas y la iteración de valores son dos extremos de la **
 - **Iteración de valores:** Completa un solo barrido de evaluación antes de mejorar la política. Certificar $V^*$ requiere 164 barridos ($10{,}496$ actualizaciones de Bellman), pero la política voraz ya coincide con $\pi^*$ desde el barrido 14 ($896$ actualizaciones de Bellman).
 
 <!--en:3966e81e-->
-::: {.slide title="Tasas de éxito en hielo resbaladizo: 16 a 1 a favor de la política óptima frente a la del camino más corto"}
+::: {.slide title="El óptimo para hielo resbaladizo supera 16 a 1 al camino más corto"}
 
 <!--en:f45c4686-->
 [Tasas de éxito exactas frente a estimaciones de Monte Carlo]{.kicker}
@@ -678,7 +678,7 @@ Al aplicar la iteración de valores al MDP con la recompensa modificada $\tilde{
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:7e2f748c-->
-Responder a estas tres preguntas sobre programación dinámica:
+Tres preguntas sobre programación dinámica:
 
 <!--en:279e30a8-->
 1. **Ecuación de Bellman en la casilla 14:** La casilla 14 está a la izquierda de la meta, junto a la pared inferior. Para una política $\pi$ que da la orden *abajo* en la casilla 14, escribir la ecuación de esperanza de Bellman para $V^\pi(14)$ en función de $V^\pi(13)$ y $V^\pi(14)$.

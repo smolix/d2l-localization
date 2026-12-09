@@ -282,7 +282,7 @@ Recurrencias lineales y barridos asociativos paralelos<br>**transiciones de esta
 [Compromiso entre paralelismo y capacidad expresiva]{.kicker}
 
 <!--en:049372e0-->
-- **Limitación de una sola capa:** Como la puerta $\mathbf{z}_t = \sigma(\mathbf{W}_\textrm{z}\mathbf{x}_t + \mathbf{b}_\textrm{z})$ no tiene acceso a $\mathbf{h}_{t-1}$, una `minGRU` de una sola capa no puede detectar si una posición de memoria ya está ocupada y sobrescribe su contenido al recibir los dígitos siguientes.
+- **Limitación de una sola capa:** Como la puerta $\mathbf{z}_t = \sigma(\mathbf{W}_\textrm{z}\mathbf{x}_t + \mathbf{b}_\textrm{z})$ no tiene acceso a $\mathbf{h}_{t-1}$, una `minGRU` de 1 capa no puede detectar si una posición de memoria ya está ocupada y sobrescribe su contenido al recibir los dígitos siguientes.
 
 <!--en:db3a8eda-->
 - **Cada capa añade una ronda de decisiones que dependen del estado:** Al apilar 2 bloques, el estado de la capa 1, $\mathbf{h}_t^{(1)}$, resume la historia de la secuencia. Así, la puerta de la capa 2, $\mathbf{z}_t^{(2)}$, puede bloquear la escritura en esa posición sin perder el barrido paralelo durante el entrenamiento.

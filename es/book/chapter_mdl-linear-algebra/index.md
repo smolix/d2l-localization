@@ -11,7 +11,7 @@ Consideremos una imagen de Fashion-MNIST de 784 píxeles que se transforma en 25
 Una matriz complicada se vuelve transparente cuando se observa a lo largo de las direcciones adecuadas. Hacia 1810, Gauss ajustó la órbita del asteroide Palas a más observaciones que incógnitas mediante mínimos cuadrados, un problema que la primera sección resuelve y la última retoma. En ejes ortonormales, las longitudes y los ángulos se reducen a productos escalares; a lo largo de los vectores propios, una matriz cuadrada escala cada dirección por un único escalar; y en un par de bases singulares, *cualquier* matriz se descompone en estiramientos independientes. Estas ideas explican por qué la atención divide las puntuaciones por $\sqrt{d}$ (:numref:`sec_attention-scoring-functions`), cuándo explotan los gradientes recurrentes (:numref:`sec_bptt`) y qué puede representar un adaptador de bajo rango.
 
 <!--en:f7f9125b-->
-El capítulo avanza en dos etapas. Primero, aplicamos una matriz una sola vez: la :numref:`sec_mdl-geometry-linear-algebraic-ops` extiende las longitudes, los ángulos y las proyecciones ortogonales (que proporcionan el punto más cercano en un subespacio), mientras que la :numref:`sec_mdl-linear-maps` analiza qué direcciones colapsan a cero y cuándo una aplicación es invertible. Después, elegimos coordenadas adaptadas a la matriz: los vectores propios y el teorema espectral para matrices simétricas (:numref:`sec_mdl-eigendecompositions`), el comportamiento no normal que los valores propios por sí solos no captan (:numref:`sec_mdl-spectra-in-practice`) y los vectores singulares con truncamiento óptimo de bajo rango para cualquier forma (:numref:`sec_mdl-svd-low-rank`). Dos matrices pequeñas ponen a prueba nuestra intuición a lo largo de todo el capítulo: $\mathbf{A}=\left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$, con valores propios complejos, y la cizalladura $\mathbf{T}=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, cuyos vectores propios no generan el plano.
+El capítulo avanza en dos etapas. Primero, aplicamos una matriz una sola vez: la :numref:`sec_mdl-geometry-linear-algebraic-ops` extiende las longitudes, los ángulos y las proyecciones ortogonales (que proporcionan el punto más cercano en un subespacio), mientras que la :numref:`sec_mdl-linear-maps` analiza qué direcciones colapsan a cero y cuándo una aplicación es invertible. Después, elegimos coordenadas adaptadas a la matriz: los vectores propios y el teorema espectral para matrices simétricas (:numref:`sec_mdl-eigendecompositions`), el comportamiento no normal que los valores propios por sí solos no captan (:numref:`sec_mdl-spectra-in-practice`) y los vectores singulares con truncamiento óptimo de bajo rango para cualquier forma (:numref:`sec_mdl-svd-low-rank`). Dos matrices pequeñas ponen a prueba nuestra intuición a lo largo de todo el capítulo: $\mathbf{A}=\left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$, con valores propios complejos, y el cizallamiento $\mathbf{T}=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, cuyos vectores propios no generan el plano.
 
 <!--en:3796f690-->
 En una primera lectura, puede ojear los determinantes de dimensión $n$ y el análisis de los discos de Gershgorin, PageRank y los pseudoespectros en la :numref:`sec_mdl-spectra-in-practice`. En la :numref:`sec_mdl-linear-algebra-further-reading` se repasan los algoritmos numéricos para calcular valores propios y resolver sistemas lineales.
@@ -20,7 +20,7 @@ En una primera lectura, puede ojear los determinantes de dimensión $n$ y el an�
 Álgebra lineal: geometría, espectros y estructura de bajo rango<br>**proyecciones · transformaciones lineales · descomposiciones en valores propios · estabilidad espectral · descomposición en valores singulares**
 
 <!--en:8e674e67-->
-::: {.slide title="Por qué el aprendizaje profundo necesita el álgebra lineal geométrica"}
+::: {.slide title="Álgebra lineal geométrica para el aprendizaje profundo"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -62,13 +62,13 @@ En una primera lectura, puede ojear los determinantes de dimensión $n$ y el an�
 - **3. Eckart-Young-Mirsky ($\mathbf{A}_k$):** Truncar la SVD en el rango $k$ da la aproximación óptima de rango $k$ en las normas espectral y de Frobenius.
 
 <!--en:f71b0cda-->
-::: {.slide title="Matrices de referencia y benchmarks empíricos"}
+::: {.slide title="Matrices de ejemplo y referencias empíricas"}
 
 <!--en:05adf916-->
 [Hilo pedagógico]{.kicker}
 
 <!--en:3662cffc-->
-- **Matrices de prueba concretas de $2 \times 2$:** Matriz de referencia $\mathbf{A}$ ($\lambda = 2 \pm i$ complejos, $\det = 5$), cizalladura defectuosa $\mathbf{T}$ ($g = 1 < a = 2$, deriva lineal) y matriz singular $\mathbf{B}$ de rango 1.
+- **Matrices de prueba concretas de $2 \times 2$:** Matriz de ejemplo $\mathbf{A}$ ($\lambda = 2 \pm i$ complejos, $\det = 5$), cizallamiento defectuoso $\mathbf{T}$ ($g = 1 < a = 2$, deriva lineal) y matriz singular $\mathbf{B}$ de rango 1.
 
 <!--en:14c9a2bf-->
 - **Datos reales de alta dimensión:** Fashion-MNIST en $\mathbb{R}^{784}$ ($92\%$ con el hiperplano de media más cercana; cosenos no isotrópicos) y una foto de un gato de $400 \times 500$ ($9\%$ de almacenamiento con SVD de rango 20 y $8\%$ de error).
@@ -80,7 +80,7 @@ En una primera lectura, puede ojear los determinantes de dimensión $n$ y el an�
 [Guía de estudio]{.kicker}
 
 <!--en:8bad973b-->
-- **Lo esencial en una primera lectura:** Centrarse en las proyecciones ortogonales y el escalado de la atención por $1/\sqrt{d}$ (§{sec_mdl-geometry-linear-algebraic-ops}), los espacios columna y nulo y el teorema rango-nulidad (§{sec_mdl-linear-maps}), el teorema espectral y las matrices definidas positivas (§{sec_mdl-eigendecompositions}), la iteración de la potencia y el crecimiento transitorio (§{sec_mdl-spectra-in-practice}), y el flujo completo de SVD, LoRA y condicionamiento (§{sec_mdl-svd-low-rank}).
+- **Lo esencial en una primera lectura:** Centrarse en las proyecciones ortogonales y el escalado de la atención por $1/\sqrt{d}$ (§{sec_mdl-geometry-linear-algebraic-ops}), los espacios columna y nulo y el teorema de rango-nulidad (§{sec_mdl-linear-maps}), el teorema espectral y las matrices definidas positivas (§{sec_mdl-eigendecompositions}), la iteración de la potencia y el crecimiento transitorio (§{sec_mdl-spectra-in-practice}), y el flujo completo de SVD, LoRA y condicionamiento (§{sec_mdl-svd-low-rank}).
 
 <!--en:17f74952-->
 - **Qué ojear en una primera lectura:** El determinante axiomático por permutaciones de dimensión $n$ (§{sec_mdl-linear-maps}), los discos de Gershgorin, PageRank y los $\varepsilon$-pseudoespectros (§{sec_mdl-spectra-in-practice}) se pueden omitir sin perder el hilo principal.

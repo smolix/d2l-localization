@@ -32,7 +32,7 @@ Los frameworks actuales capturan grafos mediante el *registro de operaciones* (t
 En PyTorch, `torch.compile` intercepta el código de bytes de Python mediante TorchDynamo :cite:`Ansel.Yang.He.ea.2024` y registra las operaciones tensoriales en un grafo. Con AOTAutograd captura de antemano el grafo de la pasada hacia atrás y con Inductor compila ambos grafos en kernels fusionados de Triton y C++. Dynamo añade *condiciones de validez* (guards) sobre las formas y los tipos de datos de entrada. Si se cumplen, las llamadas posteriores pasan directamente a los kernels compilados.
 
 <!--en:5d9858b6-->
-En JAX, `jax.jit` usa trazadores abstractos (tracers) para registrar las operaciones de la función en una representación intermedia tipada (*jaxpr*, que se puede examinar con `jax.make_jaxpr`) :cite:`Frostig.Johnson.Leary.2018`. El compilador XLA traduce esa representación a kernels fusionados de GPU que se almacenan en caché según la forma y el tipo de datos de las entradas.
+En JAX, `jax.jit` usa *trazadores* abstractos (tracers) para registrar las operaciones de la función en una representación intermedia tipada (*jaxpr*, que se puede examinar con `jax.make_jaxpr`) :cite:`Frostig.Johnson.Leary.2018`. El compilador XLA traduce esa representación a kernels fusionados de GPU que se almacenan en caché según la forma y el tipo de datos de las entradas.
 
 <!--en:cca46009-->
 ### Bifurcaciones que dependen de los valores
@@ -68,7 +68,7 @@ Los compiladores especializan los kernels según la forma de los tensores. Para 
 Dynamo compila en la primera llamada ($n = 8$) y reutiliza ese grafo en la segunda ($n = 8$). Cuando recibe una entrada con $n = 16$, recompila con una dimensión simbólica (`SymInt` `s77`). El nuevo grafo admite $n = 32$ sin necesidad de volver a compilar.
 
 <!--en:913152c4-->
-`jax.jit` se especializa exclusivamente en formas estáticas. El `print` de Python se ejecuta durante el registro de operaciones para las longitudes 8, 16 y 32 (tres registros en cuatro llamadas). La segunda llamada con longitud 8 reutiliza la versión compilada que ya está en la caché.
+`jax.jit` se especializa exclusivamente en formas estáticas. El `print` de Python se ejecuta durante el registro de operaciones para las longitudes 8, 16 y 32 (tres trazas de ejecución en cuatro llamadas). La segunda llamada con longitud 8 reutiliza la versión compilada que ya está en la caché.
 
 <!--en:7fbec394-->
 ## Fusión de operaciones
@@ -86,7 +86,7 @@ Incluso el kernel fusionado solo realiza unas 12 operaciones de punto flotante p
 ![Tráfico de memoria de `gelu_ish`. En ejecución inmediata se ejecutan ocho kernels que, en conjunto, leen diez arrays y escriben ocho. El kernel fusionado lee la entrada una sola vez, conserva los siete resultados intermedios en registros y escribe el resultado una sola vez.](../img/mdl-perf-fusion.svg)
 
 <!--en:d7d6149b-->
-Ambas versiones transfieren datos de memoria a una velocidad de entre 0.6 y 0.9 TB/s. Al eliminar 16 de las 18 transferencias de DRAM, la versión compilada consigue una aceleración de entre $8\times$ y $11\times$, cercana al factor de $9\times$ que predice el recuento de bytes.
+Ambas versiones transfieren datos de memoria a una velocidad de entre 0.6 y 0.9 TB/s. Al eliminar 16 de las 18 transferencias de DRAM, la versión compilada consigue una aceleración de entre $8\times$ y $11\times$, cercana a la predicción de $9\times$ del recuento de bytes.
 
 <!--en:f853597c-->
 ¿Cuánto influye la fusión de la activación dentro de un bloque Transformer? Consideremos un GPT de 1000 millones de parámetros en bf16, con una anchura de $d = 2048$ y una FFN cuya capa oculta tiene una anchura de $4d = 8192$. Al procesar $M$ tokens, una activación de 8 operaciones sin fusionar transfiere $18 \cdot 4dM \cdot 2 = 144\,dM$ bytes. Los dos productos de matrices de la FFN, uno antes y otro después de la activación, realizan $2 \cdot 2 \cdot M \cdot d \cdot 4d = 16\,d^2M$ operaciones de punto flotante. El cociente entre el tiempo de la activación y el de los dos productos es independiente del número de tokens $M$:
@@ -113,7 +113,7 @@ Los compiladores no inventan algoritmos nuevos. No pueden acelerar un producto d
 ## Compilación de un paso de entrenamiento
 
 <!--en:cdb85962-->
-Compilemos ahora un paso completo de entrenamiento (pasada hacia adelante, pérdida cuadrática, pasada hacia atrás y actualización con SGD) para un MLP de 4 capas de anchura 1024 con activaciones `gelu_ish`. Usaremos un lote (batch) de 512 ejemplos.
+Compilemos ahora un paso completo de entrenamiento (pasada hacia adelante, pérdida cuadrática, pasada hacia atrás y actualización con SGD) para un MLP de 4 capas de anchura 1024 con activaciones `gelu_ish`. Usaremos un lote de 512 ejemplos.
 
 <!--en:108b545e-->
 Estimemos cuánto tarda el paso. Los cuatro productos matriciales de la pasada hacia adelante y los siete de la pasada hacia atrás (la primera capa no necesita el gradiente respecto a la entrada) requieren unas $11 \times 2
@@ -199,7 +199,7 @@ En modo de ejecución inmediata, se ejecuta una operación a la vez. Cada kernel
 <!--en:7fb6b456-->
 2. [code] **Cambios de forma.** Una función compilada con JIT se especializa para las formas de sus argumentos (:numref:`subsec_comp-capture`).
     1. Compile con JIT una función que devuelva `jnp.tanh(x).mean()` e incremente un contador de Python durante el registro de operaciones. Llámela con vectores de longitudes 100, 200 y 300, tres veces por longitud. Compare el tiempo de la primera llamada para cada longitud con el de las llamadas que usan la caché.
-    1. Rellene cada entrada hasta la longitud 512 y pase una máscara o la longitud original para que un único registro de operaciones permita calcular la media exacta sin contar el relleno en los tres casos.
+    1. Rellene cada entrada hasta la longitud 512 y pase una máscara o la longitud original para que una única traza de ejecución permita calcular la media exacta sin contar el relleno en los tres casos.
     1. Compare dos opciones: pasar la longitud como un array cuyo valor se representa simbólicamente durante el registro de operaciones o marcarla como argumento estático con `static_argnums`.
 
 <!--en:e7515bd3-->
@@ -235,7 +235,7 @@ En modo de ejecución inmediata, se ejecuta una operación a la vez. Cada kernel
 Compiladores, fusión de operaciones y captura de grafos<br>**captura de grafos y registro de operaciones · bifurcaciones que dependen de los valores y formas dinámicas · fusión de operaciones · compilación del paso completo · grafos CUDA**
 
 <!--en:95a244b6-->
-::: {.slide title="Por qué una activación de ocho operaciones transfiere 9× la cantidad mínima de bytes"}
+::: {.slide title="Por qué una activación de ocho operaciones mueve 9× más bytes"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -250,7 +250,7 @@ Compiladores, fusión de operaciones y captura de grafos<br>**captura de grafos 
 - **Optimización con el compilador:** La fusión de operaciones conserva los resultados intermedios en registros y reduce el tráfico de DRAM en un factor de $9\times$. La reejecución de grafos CUDA requiere 1 sola llamada desde el anfitrión.
 
 <!--en:e4292703-->
-::: {.slide title="Diferenciación automática en ejecución inmediata frente a captura anticipada de grafos"}
+::: {.slide title="Autograd en ejecución inmediata frente a captura anticipada de grafos"}
 
 <!--en:efcc5bd7-->
 [Grafos de cálculo]{.kicker}
@@ -286,7 +286,7 @@ Compiladores, fusión de operaciones y captura de grafos<br>**captura de grafos 
 - **Traducción a bajo nivel y almacenamiento en caché (`jax.jit`):** `jax.jit` registra las operaciones en un `jaxpr` tipado. XLA lo traduce a kernels fusionados de GPU y los almacena en caché según la forma y el tipo de datos de las entradas.
 
 <!--en:2aaed29f-->
-::: {.slide title="Tres estrategias del trazador ante bifurcaciones que dependen de los datos" only="pytorch"}
+::: {.slide title="Tres respuestas del trazador ante bifurcaciones dependientes de datos" only="pytorch"}
 
 <!--en:e9cfaa0d-->
 [Flujo de control]{.kicker}
@@ -301,7 +301,7 @@ Compiladores, fusión de operaciones y captura de grafos<br>**captura de grafos 
 - **3. Volver a Python (opción predeterminada de `torch.compile`):** Introduce un **corte en el grafo** y sincroniza la GPU con Python para evaluar `if` antes de lanzar el grafo 2.
 
 <!--en:95539374-->
-::: {.slide title="Tres estrategias del trazador ante bifurcaciones que dependen de los datos" only="jax"}
+::: {.slide title="Tres respuestas del trazador ante bifurcaciones dependientes de datos" only="jax"}
 
 <!--en:e9cfaa0d-2-->
 [Flujo de control]{.kicker}
@@ -358,7 +358,7 @@ Los tamaños de los bloques y los límites de los bucles de cada kernel compilad
 - **Generalización simbólica automática:** Dynamo compila una vez para $n = 8$ y reutiliza el kernel de la caché en la segunda llamada con $n = 8$. Al encontrar $n = 16$, recompila con una dimensión entera simbólica (`SymInt` `s77`) que admite $n = 32$ sin otra compilación.
 
 <!--en:c7d6ada6-->
-::: {.slide title="Especialización para formas estáticas y almacenamiento en caché en jax.jit" only="jax"}
+::: {.slide title="Especialización en formas estáticas y caché en jax.jit" only="jax"}
 
 <!--en:8b31df1d-->
 [Formas estáticas]{.kicker}
@@ -385,7 +385,7 @@ Los tamaños de los bloques y los límites de los bucles de cada kernel compilad
 - **Último lote de cada época:** Pasar siempre `drop_last=True` (o rellenar el último lote) al compilar para formas estáticas o al volver a ejecutar grafos CUDA.
 
 <!--en:8e7c1fad-->
-::: {.slide title="Fusión de operaciones sin transferencias intermedias de ida y vuelta a la DRAM externa al chip"}
+::: {.slide title="La fusión de operaciones evita transferencias intermedias a la DRAM"}
 
 <!--en:abb92aa8-->
 [Fusión de operaciones]{.kicker}
@@ -395,7 +395,7 @@ Los tamaños de los bloques y los límites de los bucles de cada kernel compilad
   $$\textrm{Traffic Reduction} \;=\; \frac{\textrm{bytes moved (eager)}}{\textrm{bytes moved (fused)}} \;=\; \frac{(10\textrm{ reads} + 8\textrm{ writes})\, n b}{(1\textrm{ read} + 1\textrm{ write})\, n b} \;=\; 9\times$$
 
 <!--en:ecfacf5c-->
-::: {.slide title="Aceleración de 9× con gelu_ish fusionada, tal como predice el recuento de bytes"}
+::: {.slide title="Aceleración de 9× en gelu_ish fusionada según la predicción en bytes"}
 
 <!--en:6b0b22da-->
 [Medición del efecto de la fusión]{.kicker}
@@ -407,7 +407,7 @@ Incluso después de la fusión, `gelu_ish` efectúa solo $\sim 12\text{ FLOPs}$ 
 Comprobar siempre primero el resultado con `allclose`, porque la fusión puede cambiar el orden de las sumas de punto flotante. Ambas versiones transfieren datos a $0.6\text{--}0.9\text{ TB/s}$. El kernel compilado es **$8\text{--}11\times$ más rápido**, en consonancia con el factor de $9\times$ previsto a partir del recuento de bytes.
 
 <!--en:f020f291-->
-::: {.slide title="Efecto de fusionar la activación en un bloque de un GPT de mil millones de parámetros"}
+::: {.slide title="Efecto de fusionar la activación en un bloque de GPT de 1B"}
 
 <!--en:0f41375a-->
 [Fusión en la FFN del Transformer]{.kicker}
@@ -434,13 +434,13 @@ Comprobar siempre primero el resultado con `allclose`, porque la fusión puede c
 - **Algoritmos específicos por bloques:** Evitar que se materialice en DRAM la matriz de atención de $T \times T$ requiere el cambio de escala en línea de la función softmax que aplica FlashAttention al procesar los bloques de claves y valores.
 
 <!--en:9b7a3c79-->
-::: {.slide title="Desglose del tiempo de un paso completo de entrenamiento de un MLP de 4 capas"}
+::: {.slide title="Desglose temporal de un paso de entrenamiento de un MLP de 4 capas"}
 
 <!--en:50434989-->
 [Predicción del tiempo del paso completo]{.kicker}
 
 <!--en:f84656f2-->
-Considerar un paso completo de entrenamiento (pasada hacia adelante, pérdida por error cuadrático medio, pasada hacia atrás y actualización con SGD) de un MLP de 4 capas de anchura $1024$ con activaciones `gelu_ish`, para un lote de tamaño $B = 512$ en `float32` (modo `tf32` de los Tensor Core, $P = 82.6\text{ TFLOP/s}$):
+Sea un paso completo de entrenamiento (pasada hacia adelante, pérdida por error cuadrático medio, pasada hacia atrás y actualización con SGD) de un MLP de 4 capas de anchura $1024$ con activaciones `gelu_ish`, para un lote de tamaño $B = 512$ en `float32` (modo `tf32` de los Tensor Core, $P = 82.6\text{ TFLOP/s}$):
 
 <!--en:2211e57e-->
 - **Cota inferior del tiempo de cómputo ($0.14\text{ ms}$):** Los cuatro productos matriciales de la pasada hacia adelante y los siete de la pasada hacia atrás requieren $11 \times 2 \cdot 512 \cdot 1024^2 \approx 1.18 \times 10^{10}\text{ FLOPs}$. La primera capa no necesita el gradiente respecto a la entrada. En total, estos productos tardan $0.14\text{ ms}$ a $82.6\text{ TFLOP/s}$.
@@ -452,7 +452,7 @@ Considerar un paso completo de entrenamiento (pasada hacia adelante, pérdida po
 - **Cota inferior del tiempo de lanzamiento en ejecución inmediata ($> 1.0\text{ ms}$):** Se envían $> 100$ operaciones pequeñas desde el anfitrión, cada una con una latencia de lanzamiento de $h \ge 10\,\mu\text{s}$. El paso queda **limitado por el costo adicional de lanzamiento** y tarda $5\text{--}10\times$ lo que requiere el trabajo en el dispositivo.
 
 <!--en:330c08a8-->
-::: {.slide title="Compilación del paso de entrenamiento: cortes en el grafo y lanzamientos de kernels" only="pytorch"}
+::: {.slide title="Compilación del paso: cortes en el grafo y lanzamientos de kernels" only="pytorch"}
 
 <!--en:8600c8d3-->
 [Compilación del paso completo]{.kicker}
@@ -491,13 +491,13 @@ En el primer paso, el tiempo transcurrido en la captura del grafo, la optimizaci
 - **Cachés de compilación persistentes:** Los compiladores pueden almacenar en una caché de disco los binarios compilados. En las siguientes ejecuciones del proceso, $t_{\textrm{compile}}$ pasa de decenas de segundos a una fracción de segundo.
 
 <!--en:38d8e85d-->
-::: {.slide title="Cuando la fusión no basta: costo adicional de lanzamiento en capas estrechas"}
+::: {.slide title="Cuando la fusión no basta: costo de lanzamiento en capas estrechas"}
 
 <!--en:f9da750b-->
 [Régimen limitado por el costo adicional de lanzamiento]{.kicker}
 
 <!--en:1bd5f11e-->
-La fusión de operaciones no puede combinar multiplicaciones de matrices consecutivas. Considerar una red de 60 capas lineales de $256 \times 256$ con activaciones $\tanh$ y un lote de tamaño $B = 64$ ($120$ operaciones por llamada a la pasada hacia adelante):
+La fusión de operaciones no puede combinar multiplicaciones de matrices consecutivas. Sea una red de 60 capas lineales de $256 \times 256$ con activaciones $\tanh$ y un lote de tamaño $B = 64$ ($120$ operaciones por llamada a la pasada hacia adelante):
 
 <!--en:2a0089e8-->
 - **Trabajo del dispositivo por capa ($\sim 4\text{--}5\,\mu\text{s}$):** Cada capa requiere $2 \cdot 64 \cdot 256^2 = 8.4 \times 10^6\text{ FLOPs}$ y transfiere $384\text{ KiB}$. Según el modelo roofline, la cota inferior del tiempo por capa es de $< 0.5\,\mu\text{s}$. En la práctica, cada kernel tarda $\sim 1\text{--}3\,\mu\text{s}$ más que el tiempo mínimo de arranque que impone el hardware. Se ejecutan $2\text{--}3$ kernels por capa.
@@ -506,7 +506,7 @@ La fusión de operaciones no puede combinar multiplicaciones de matrices consecu
 - **Costo de lanzamiento desde el anfitrión ($120\,h$):** Lanzar los $120\text{--}180$ kernels uno a uno desde Python ocupa al anfitrión durante $\gtrsim 2\text{ ms}$, frente a $\sim 0.3\text{ ms}$ de trabajo en la GPU. La GPU permanece inactiva el $\sim 85\%$ del tiempo.
 
 <!--en:3a052097-->
-::: {.slide title="Grafos CUDA: un solo registro y un lanzamiento desde el anfitrión por reejecución"}
+::: {.slide title="Grafos CUDA: registrar una vez y reejecutar en un solo lanzamiento"}
 
 <!--en:5f680546-->
 [Reejecución de kernels]{.kicker}
@@ -521,7 +521,7 @@ La fusión de operaciones no puede combinar multiplicaciones de matrices consecu
 - **Requisitos estáticos:** Las formas y las direcciones de los búferes quedan fijas. Dentro del grafo no se admiten formas dinámicas ni barreras de sincronización con el anfitrión (`item()`, `print`).
 
 <!--en:c400a1d0-->
-::: {.slide title="Aceleración de 7× en la red de 60 capas con la reejecución de grafos CUDA" only="pytorch"}
+::: {.slide title="Aceleración de 7× en la pila de 60 capas al reejecutar grafos CUDA" only="pytorch"}
 
 <!--en:cdf86c15-->
 [Medición del efecto de la reejecución]{.kicker}
@@ -533,7 +533,7 @@ Al comparar `eager`, `torch.compile` con la configuración predeterminada (`fuse
 Con la configuración predeterminada de `torch.compile`, la GPU está ocupada solo durante el $\sim 15\%$ de la llamada porque Python sigue lanzando uno a uno los kernels de cuBLAS y Triton de cada capa. Con `mode='reduce-overhead'` se vuelven a ejecutar todos los kernels con un solo lanzamiento. La llamada se acelera en un factor de **$7\times$** y queda en los $\sim 0.3\text{ ms}$ durante los que la GPU está ocupada.
 
 <!--en:770dd06d-->
-::: {.slide title="Aceleración de 30× en la red de 60 capas con los búferes de comandos de XLA" only="jax"}
+::: {.slide title="Aceleración de 30× en la pila de 60 capas con búferes de XLA" only="jax"}
 
 <!--en:cdf86c15-2-->
 [Medición del efecto de la reejecución]{.kicker}

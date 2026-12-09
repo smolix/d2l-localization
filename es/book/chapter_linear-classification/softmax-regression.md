@@ -64,7 +64,7 @@ Durante la inferencia, si solo necesitamos la categoría con mayor probabilidad 
 2. **Reducción a la regresión logística para $q = 2$:** Con dos clases, las probabilidades dependen únicamente de la diferencia $o = o_1 - o_2$:
    $$\hat{y}_1 = \frac{\exp(o_1)}{\exp(o_1) + \exp(o_2)} = \frac{1}{1 + \exp(-o)} = \sigma(o),$$
    :eqlabel:`eq_softmax_to_sigmoid`
-   donde $\sigma(o)$ es la *sigmoide logística*. Por tanto, la regresión softmax con dos clases es idéntica a la *regresión logística* clásica. La cantidad $o = \log(\hat{y}_1 / \hat{y}_2)$ es el logaritmo de las posibilidades (log-odds), origen del término *logit*.
+   donde $\sigma(o)$ es la *sigmoide logística*. Por tanto, la regresión softmax con dos clases es idéntica a la *regresión logística* clásica. La cantidad $o = \log(\hat{y}_1 / \hat{y}_2)$ es el logaritmo del cociente de probabilidades (log-odds), origen del término *logit*.
 
 <!--en:6a5d56b2-->
 3. **Gradientes sencillos con el método de máxima verosimilitud:** Como veremos más adelante, la exponencial de la función softmax se combina con el logaritmo de la verosimilitud, de modo que el gradiente de la pérdida se reduce al residuo $\hat{\mathbf{y}} - \mathbf{y}$.
@@ -163,7 +163,7 @@ Por la *desigualdad de Gibbs*, $H(\mathbf{p}, \hat{\mathbf{p}}) \geq H(\mathbf{p
 Evaluamos los clasificadores por su *exactitud* (accuracy) o por su *tasa de error* ($= 1 - \textrm{accuracy}$). Sin embargo, no podemos entrenarlos derivando directamente el error cero-uno. Definimos el *margen* de un ejemplo como la diferencia entre el logit de la clase verdadera y el mayor de los logits de las demás clases:
 
 <!--en:4897186e-->
-El clasificador se equivoca si $m < 0$ y acierta si $m > 0$. El error es, por tanto, una función escalón discontinua de $m$ (:numref:`fig_mdl-clf-margin-losses`). Su derivada es cero en todos los puntos donde existe, por lo que el descenso de gradiente carece de señal de aprendizaje. La entropía cruzada sustituye ese escalón por una función suave, estrictamente decreciente y convexa ($\log(1 + e^{-m})$ para $q = 2$). Si la expresamos en bits al dividir por $\log 2$, obtenemos una cota superior del error cero-uno. Además, la entropía cruzada proporciona un gradiente distinto de cero para cada ejemplo.
+El clasificador comete un error ($m < 0$) o produce una predicción correcta ($m > 0$) según una función escalón discontinua de $m$ (:numref:`fig_mdl-clf-margin-losses`). Su derivada es cero en todos los puntos donde existe, por lo que el descenso de gradiente carece de señal de aprendizaje. La entropía cruzada sustituye ese escalón plano por una función sustituta suave, estrictamente decreciente y convexa ($\log(1 + e^{-m})$ para $q = 2$) que acota superiormente el error cero-uno (expresada en bits al dividir por $\log 2$) y proporciona un gradiente distinto de cero para cada ejemplo.
 
 <!--en:80eca7e9-->
 ![Error cero-uno de clasificación y pérdida de entropía cruzada para dos clases (en bits, $\log_2(1 + e^{-m})$) en función del margen $m = o_y - \max_{j \neq y} o_j$.](../img/mdl-clf-margin-losses.svg)
@@ -172,13 +172,13 @@ El clasificador se equivoca si $m < 0$ y acierta si $m > 0$. El error es, por ta
 ### Calibración y temperatura
 
 <!--en:10acf908-->
-La curva suave de la :numref:`fig_mdl-clf-margin-losses` muestra que la entropía cruzada sigue disminuyendo incluso cuando $m > 0$ y el clasificador ya acierta. Un conjunto de datos de entrenamiento es *linealmente separable* si existen parámetros $(\mathbf{W}, \mathbf{b})$ que clasifican correctamente todos los ejemplos de entrenamiento ($m^{(i)} > 0$ para todo $i$). En ese caso, al multiplicar $(\mathbf{W}, \mathbf{b})$ por cualquier factor de escala $c > 1$, cada margen se multiplica por $c$. Al aumentar el factor, podemos acercar la pérdida de entrenamiento a cero tanto como queramos (ejercicio :exref:`ex_softmax-regression-separable`). Las probabilidades predichas tienden a $0$ para las clases incorrectas y a $1$ para la clase verdadera, sin que se desplace la frontera de decisión.
+La curva suave de la :numref:`fig_mdl-clf-margin-losses` tiene una consecuencia importante: la entropía cruzada sigue disminuyendo incluso cuando $m > 0$ y la decisión de clasificación ya es correcta. Si un conjunto de datos de entrenamiento es *linealmente separable*, es decir, si existen parámetros $(\mathbf{W}, \mathbf{b})$ que clasifican correctamente todos los ejemplos de entrenamiento ($m^{(i)} > 0$ para todo $i$), al multiplicar $(\mathbf{W}, \mathbf{b})$ por cualquier factor de escala $c > 1$ cada margen se multiplica por $c$ y la pérdida de entrenamiento tiende a cero sin cota (ejercicio :exref:`ex_softmax-regression-separable`), llevando todas las probabilidades predichas hacia $0$ y $1$ sin desplazar en absoluto la frontera de decisión.
 
 <!--en:6c19b57a-->
 En general, si dividimos todos los logits por una *temperatura* positiva $T > 0$ antes de aplicar la función softmax,
 
 <!--en:26c6de6a-->
-la distribución se concentra en la clase con mayor logit cuando $T \to 0$ y tiende a su vector one-hot si el máximo es único. En el otro extremo, se aproxima a la distribución uniforme $(1/q, \ldots, 1/q)$ cuando $T \to \infty$ (:numref:`fig_mdl-clf-temperature`). Para cualquier temperatura positiva se conserva la ordenación de los logits y, por tanto, la exactitud del clasificador. La *calibración* indica hasta qué punto la confianza del modelo en la clase predicha concuerda con la proporción de aciertos observada para ese nivel de confianza. En la :numref:`sec_classification` evaluaremos la calibración de un modelo entrenado con datos reservados (held-out data).
+la distribución se concentra en la clase con mayor logit cuando $T \to 0$ y tiende a su vector one-hot si el máximo es único. En el otro extremo, se aproxima a la distribución uniforme $(1/q, \ldots, 1/q)$ cuando $T \to \infty$ (:numref:`fig_mdl-clf-temperature`). Para cualquier temperatura positiva se conserva la ordenación de los logits y, por tanto, la exactitud del clasificador. Hasta qué punto las probabilidades predichas por un modelo entrenado concuerdan con la exactitud empírica real —propiedad denominada *calibración* (calibration)— es una cuestión empírica que evaluaremos con datos reservados en la :numref:`sec_classification`.
 
 <!--en:fca0e31e-->
 ![Probabilidades de las clases para los logits $\mathbf{o} = (1.0, 2.2, 0.3)$ al aplicar la función softmax a tres temperaturas: $T = 0.25$ (distribución concentrada), $T = 1$ (función softmax estándar) y $T = 4$ (distribución casi uniforme).](../img/mdl-clf-temperature.svg)
@@ -357,7 +357,7 @@ Cuando $q = 2$, por la invariancia ante desplazamientos, las dos probabilidades 
 - **Equivalencia con la sigmoide logística:** Aquí $\sigma(o) = (1 + e^{-o})^{-1}$ y $\hat{y}_2 = 1 - \hat{y}_1 = \sigma(-o)$.
 
 <!--en:5e011d26-->
-- **Parametrización redundante:** Los parámetros $(\mathbf{w}_1, b_1), (\mathbf{w}_2, b_2)$ se reducen a un único vector de diferencias $(\mathbf{w}_1 - \mathbf{w}_2, b_1 - b_2)$. El logaritmo de las posibilidades (log-odds) es $o = \log(\hat{y}_1 / \hat{y}_2)$.
+- **Parametrización redundante:** Los parámetros $(\mathbf{w}_1, b_1), (\mathbf{w}_2, b_2)$ se reducen a un único vector de diferencias $(\mathbf{w}_1 - \mathbf{w}_2, b_1 - b_2)$, cuyo logaritmo del cociente de probabilidades es $o = \log(\hat{y}_1 / \hat{y}_2)$.
 
 <!--en:b9f2713f-->
 ::: {.slide title="Vectorización de la función softmax para un minilote"}
@@ -496,7 +496,7 @@ El **margen** de clasificación de un ejemplo se define como la diferencia entre
 Como la entropía cruzada sigue disminuyendo para $m > 0$, al minimizarla se acercan las probabilidades predichas a $0$ o a $1$ incluso cuando el clasificador ya acierta en todos los ejemplos:
 
 <!--en:48caf8af-->
-- **Pesos que crecen sin límite con datos linealmente separables:** Supóngase que $(\mathbf{W}, \mathbf{b})$ clasifica correctamente todos los ejemplos de entrenamiento ($m^{(i)} > 0$). Con los parámetros $(c\mathbf{W}, c\mathbf{b})$, cuando $c \to \infty$ la pérdida tiende a $0$ sin que se desplace la frontera de decisión. Si todas las clases aparecen en los datos, el decaimiento de pesos ($\frac{\lambda}{2}\|\mathbf{W}\|_F^2$) garantiza que exista un minimizador finito.
+- **Pesos no acotados con datos linealmente separables:** Si $(\mathbf{W}, \mathbf{b})$ clasifica bien todos los ejemplos de entrenamiento ($m^{(i)} > 0$), al reescalar $(c\mathbf{W}, c\mathbf{b})$ con $c \to \infty$ la pérdida tiende a $0$ sin mover la frontera de decisión. El decaimiento de pesos ($\frac{\lambda}{2}\|\mathbf{W}\|_F^2$) restablece un minimizador finito.
 
 <!--en:2ab1d826-->
 - **Escalado por temperatura:** Al dividir los logits por $T > 0$ antes de aplicar la función softmax, se obtiene la distribución
@@ -519,13 +519,13 @@ Responder las tres preguntas a partir de las propiedades de la función softmax 
 2. **Calibración fiel a las frecuencias observadas (desigualdad de Gibbs):** En un conjunto de imágenes ambiguas, la prenda es una camisa en el $60\%$ de los casos y una camiseta en el $40\%$. ¿Cuál de las dos predicciones constantes da una entropía cruzada esperada menor, $(0.6, 0.4)$ o $(0.9, 0.1)$?
 
 <!--en:bd9181db-->
-3. **Cota del error a partir de la pérdida:** Si un clasificador alcanza una pérdida media de entropía cruzada de $0.10\text{ nats}$ en $60{,}000$ imágenes de entrenamiento, ¿cuántas de esas imágenes puede clasificar mal como máximo?
+3. **Cota del error a partir de la pérdida:** Si un clasificador alcanza una pérdida de entropía cruzada media de $0.10\text{ nats}$ en $60{,}000$ imágenes de entrenamiento, ¿cuántas de esas imágenes puede clasificar mal como máximo?
 
 <!--en:19bc6c25-->
-**Respuestas:** **(1)** Al restar $100$ a cada logit, se obtiene $\mathrm{softmax}(2, 0, 0) \approx (0.79, 0.11, 0.11)$. El cociente entre las probabilidades de la primera clase y la segunda es $e^{102-100} = e^2 \approx 7.39$. **(2)** La predicción $(0.6, 0.4)$ da la entropía cruzada esperada mínima, $H(\mathbf{p}) = -0.6\log 0.6 - 0.4\log 0.4 \approx 0.67\text{ nats}$. Con $(0.9, 0.1)$, la entropía cruzada esperada sube a $-0.6\log 0.9 - 0.4\log 0.1 \approx 0.98\text{ nats}$. **(3)** La pérdida total es de $60{,}000 \times 0.10 = 6{,}000\text{ nats}$ y cada error ($m \le 0$) aporta al menos $\log 2 \approx 0.693\text{ nats}$. Al dividir la pérdida total por el logaritmo natural de dos y tomar la parte entera, se obtiene un máximo de 8656 errores. En la expresión $6{,}000 / 0.693 \approx 8{,}656$, el denominador se muestra redondeado. La cota equivale aproximadamente al $14.4\%$ de las imágenes.
+**Respuestas:** **(1)** Al restar $100$ a cada logit, se obtiene $\mathrm{softmax}(2, 0, 0) \approx (0.79, 0.11, 0.11)$, con cociente $e^{102-100} = e^2 \approx 7.39$. **(2)** $(0.6, 0.4)$ da $H(\mathbf{p}) = -0.6\log 0.6 - 0.4\log 0.4 \approx 0.67\text{ nats}$ y supera a $(0.9, 0.1)$, que da $-0.6\log 0.9 - 0.4\log 0.1 \approx 0.98\text{ nats}$. **(3)** La pérdida total es de $60{,}000 \times 0.10 = 6{,}000\text{ nats}$ y cada error ($m \le 0$) cuesta al menos $\log 2 \approx 0.693\text{ nats}$, lo que permite a lo sumo $6{,}000 / 0.693 \approx 8{,}656$ errores ($14.4\%$).
 
 <!--en:a25aa511-->
-::: {.slide title="Resumen: conceptos clave de la regresión softmax"}
+::: {.slide title="Resumen: ideas clave de la regresión softmax"}
 
 <!--en:27de615d-->
 [Resumen de la sección]{.kicker}
@@ -552,4 +552,4 @@ Responder las tres preguntas a partir de las propiedades de la función softmax 
 | **Gradientes respecto a los logits y a los pesos** | $\nabla_{\mathbf{o}} l = \hat{\mathbf{y}} - \mathbf{y},\; \nabla_{\mathbf{W}} L = \frac{1}{n}\mathbf{X}^\top(\hat{\mathbf{Y}}-\mathbf{Y})$ | El gradiente respecto a los logits es la predicción menos el valor objetivo. Cuando el modelo se equivoca con mucha confianza, este gradiente no se desvanece, mientras que el del error cuadrático tiende a cero |
 
 <!--en:76b48bf1-->
-| **Escalado por temperatura** | $\hat{\mathbf{y}}(T) = \mathrm{softmax}(\mathbf{o} / T),\; T > 0$ | Ajusta la confianza sin cambiar la clase predicha. Cuando $T \to 0$, la probabilidad se concentra en las clases con logit máximo. Cuando $T \to \infty$, la distribución tiende a la uniforme |
+| **Escalado por temperatura** | $\hat{\mathbf{y}}(T) = \mathrm{softmax}(\mathbf{o} / T),\; T > 0$ | Ajusta la confianza ($T \to 0$ concentra en el máximo, $T \to \infty$ tiende a la uniforme) sin cambiar las predicciones de clase |

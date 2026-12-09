@@ -116,7 +116,7 @@ Las dos puertas cumplen funciones distintas. Según cómo se combinen sus valore
 ### Cálculo por segmentos
 
 <!--en:1e26dab2-->
-La transición $a_t(\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top)$ es una matriz de $d_k \times d_k$. Por tanto, un barrido directo token a token multiplicaría matrices de $d_k \times d_k$ con un costo de $O(T d_k^3)$. :citet:`Yang.Wang.Zhang.ea.2024` mostraron cómo evaluar la :eqref:`eq_dn-gated` por segmentos de tamaño $m$ mediante la *representación WY*. Reescribamos la :eqref:`eq_dn-gated` como una actualización aditiva con decaimiento $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{u}_t \mathbf{k}_t^\top$, con *valor corregido efectivo* $\mathbf{u}_t = \beta_t(\mathbf{v}_t - a_t \mathbf{S}_{t-1}\mathbf{k}_t)$. En un segmento de longitud $m$ con estado inicial $\mathbf{S}_0$, al desarrollar la recurrencia obtenemos $a_t \mathbf{S}_{t-1}\mathbf{k}_t = \gamma_t \mathbf{S}_0 \mathbf{k}_t + \sum_{s < t} L_{ts}(\mathbf{k}_s^\top \mathbf{k}_t)\mathbf{u}_s$, donde $L_{ts} = \prod_{r=s+1}^t a_r$ y $\gamma_t = \prod_{r=1}^t a_r$. De aquí resulta un sistema lineal triangular inferior de $m \times m$ con unos en la diagonal para los valores corregidos $\mathbf{u}_1, \ldots, \mathbf{u}_m$ del segmento:
+La transición $a_t(\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top)$ es una matriz de $d_k \times d_k$ en lugar de un escalar, por lo que un barrido directo token a token multiplicaría matrices de $d_k \times d_k$ con un costo de $O(T d_k^3)$. :citet:`Yang.Wang.Zhang.ea.2024` mostraron cómo evaluar la :eqref:`eq_dn-gated` por segmentos de tamaño $m$ mediante la *representación WY*. Reescribamos la :eqref:`eq_dn-gated` como una actualización aditiva con decaimiento $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{u}_t \mathbf{k}_t^\top$, con *valor corregido efectivo* $\mathbf{u}_t = \beta_t(\mathbf{v}_t - a_t \mathbf{S}_{t-1}\mathbf{k}_t)$. En un segmento de longitud $m$ con estado inicial $\mathbf{S}_0$, al desarrollar la recurrencia obtenemos $a_t \mathbf{S}_{t-1}\mathbf{k}_t = \gamma_t \mathbf{S}_0 \mathbf{k}_t + \sum_{s < t} L_{ts}(\mathbf{k}_s^\top \mathbf{k}_t)\mathbf{u}_s$, donde $L_{ts} = \prod_{r=s+1}^t a_r$ y $\gamma_t = \prod_{r=1}^t a_r$. De aquí resulta un sistema lineal triangular inferior de $m \times m$ con unos en la diagonal para los valores corregidos $\mathbf{u}_1, \ldots, \mathbf{u}_m$ del segmento:
 
 <!--en:03c87c24-->
 Como el miembro derecho es una función afín de $\mathbf{S}_0$, `delta_rule_writes` resuelve el sistema triangular inferior de $m \times m$ con unos en la diagonal y matriz $\mathbf{M} = \mathbf{I} + \textrm{diag}(\boldsymbol{\beta})\,\textrm{tril}_{-1}(\mathbf{L} \odot \mathbf{K}\mathbf{K}^\top)$. El cálculo se hace en paralelo en todos los segmentos y cabezas. Para los dos miembros derechos se obtienen las soluciones $\mathbf{W} = \mathbf{M}^{-1}(\boldsymbol{\beta} \odot \mathbf{V})$ y $\mathbf{Z} = \mathbf{M}^{-1}((\boldsymbol{\beta} \odot \boldsymbol{\gamma}) \odot \mathbf{K})$. Así podemos calcular $\mathbf{U} = \mathbf{W} - \mathbf{Z}\mathbf{S}_0^\top$ una vez conocido $\mathbf{S}_0$.
@@ -312,19 +312,19 @@ Al sacar $\mathbf{S}_{t-1}$ como factor común en la actualización delta, se ob
 Para una clave unitaria ($\|\mathbf{k}_t\| = 1$), la matriz $\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top$ tiene valor propio **$1$** en el subespacio de dimensión $(d_k - 1)$ ortogonal a la clave, $\mathbf{k}_t^\perp$, y valor propio **$1 - \beta_t$** en la dirección de $\mathbf{k}_t$:
 
 <!--en:1e237e32-->
-- **$\beta_t = 0$:** Identidad $\mathbf{I}$ (la memoria se conserva intacta)
+- **$\beta_t = 0$:** Identidad $\mathbf{I}$ (la memoria se conserva intacta).
 
 <!--en:c73bdf92-->
-- **$\beta_t \in (0, 1)$:** Contracción parcial en la dirección de $\mathbf{k}_t$
+- **$\beta_t \in (0, 1)$:** Contracción parcial en la dirección de $\mathbf{k}_t$.
 
 <!--en:c91fd284-->
-- **$\beta_t = 1$:** Proyección ortogonal $\mathbf{I} - \mathbf{k}_t\mathbf{k}_t^\top$ (borra por completo la componente en la dirección de $\mathbf{k}_t$ antes de escribir $\mathbf{v}_t \mathbf{k}_t^\top$)
+- **$\beta_t = 1$:** Proyección ortogonal $\mathbf{I} - \mathbf{k}_t\mathbf{k}_t^\top$ (borra por completo la componente en la dirección de $\mathbf{k}_t$ antes de escribir $\mathbf{v}_t \mathbf{k}_t^\top$).
 
 <!--en:37a8eb53-->
-- **$\beta_t = 2$:** Reflexión de Householder $\mathbf{I} - 2\mathbf{k}_t\mathbf{k}_t^\top$ (valor propio $-1$, que invierte el signo de la componente en la dirección de $\mathbf{k}_t$)
+- **$\beta_t = 2$:** Reflexión de Householder $\mathbf{I} - 2\mathbf{k}_t\mathbf{k}_t^\top$ (valor propio $-1$, que invierte el signo de la componente en la dirección de $\mathbf{k}_t$).
 
 <!--en:c8f2b5b0-->
-::: {.slide title="Estabilidad con claves unitarias y cálculo de la paridad mediante reflexiones de Householder"}
+::: {.slide title="Estabilidad con claves unitarias y paridad con reflexiones de Householder"}
 
 <!--en:add1fec0-->
 [Propiedades espectrales]{.kicker}
@@ -387,7 +387,7 @@ El benchmark distingue tres casos que justifican aprender una puerta dependiente
   3. **Acumulación gradual ($a_t \approx 1, \beta_t \approx 0.2$):** La escritura asociativa apenas atenúa las señales anteriores.
 
 <!--en:fdc094b9-->
-::: {.slide title="Cálculo por segmentos mediante la resolución de un sistema triangular inferior (forma WY)"}
+::: {.slide title="Cálculo por segmentos con sistema triangular inferior (forma WY)"}
 
 <!--en:39be9e78-->
 [Sistema triangular de cada segmento]{.kicker}
@@ -423,7 +423,7 @@ Como `GatedLinearAttention` (§{sec_matrix-state}) encapsula la recurrencia del 
 Se heredan sin cambios la convolución causal de anchura 4, las consultas y claves normalizadas con la norma $\ell_2$, la inicialización loguniforme del decaimiento de cada cabeza, RMSNorm por cabeza y la puerta de salida SiLU.
 
 <!--en:383f1923-->
-::: {.slide title="Experimento de reasignación de claves: sobrescritura poco después de la primera escritura"}
+::: {.slide title="Reasignación de claves: sobrescritura tras un intervalo corto"}
 
 <!--en:edf40355-->
 [Resultados del benchmark de reasignación de claves]{.kicker}
@@ -504,7 +504,7 @@ Se compara un modelo `GatedLinearAttention` de 1 bloque con un modelo `GatedDelt
 | **Atención softmax** | Regresión no paramétrica de Nadaraya-Watson con función núcleo | Añade $(\mathbf{k}_t, \mathbf{v}_t)$ a la caché y evalúa la regresión en cada consulta | $t \times (d_k + d_v)$ |
 
 <!--en:d9a85aa2-->
-::: {.slide title="Repaso de conceptos: transiciones de la regla delta y resolución de sistemas por segmentos"}
+::: {.slide title="Repaso de conceptos: transiciones delta y sistemas por segmentos"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}

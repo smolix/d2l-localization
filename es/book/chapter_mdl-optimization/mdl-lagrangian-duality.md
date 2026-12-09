@@ -482,8 +482,8 @@ La dualidad fuerte aporta tres ventajas prácticas:
   cuánto puede alejarse $f(\mathbf{x})$ de $p^\star$.
 
 <!--en:a84c9e43-->
-- *La solución dual ayuda a recuperar la solución primal.* Por la
-  :eqref:`eq_mdl-opt-saddle-point`, $\mathbf{x}^\star$ se encuentra *entre* los
+- *La solución dual ayuda a recuperar la solución primal.*
+  Por la :eqref:`eq_mdl-opt-saddle-point`, $\mathbf{x}^\star$ se encuentra *entre* los
   minimizadores de
   $\mathcal{L}(\cdot, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$.
   Cuando ese minimizador es único (por ejemplo, cuando $f$ es estrictamente
@@ -581,13 +581,13 @@ Cuando la pérdida $\ell$ es *convexa*, esta equivalencia funciona en ambas dire
 En sentido inverso, de la restricción a la penalización, tomemos cualquier presupuesto $r > 0$. El origen $\mathbf{w} = \mathbf{0}$ es estrictamente factible, de modo que se cumple la condición de Slater. Si el mínimo restringido se alcanza en $\mathbf{w}^\star$, la necesidad de las condiciones KKT proporciona un multiplicador $\lambda^\star(r) \ge 0$, y $\mathbf{w}^\star$ minimiza el objetivo penalizado convexo $\ell(\mathbf{w}) + \tfrac{\lambda^\star}{2}\|\mathbf{w}\|^2$. Siempre que $\lambda^\star > 0$, el término cuadrático vuelve estrictamente convexo este objetivo, por lo que $\mathbf{w}^\star$ es su único minimizador; cuando el presupuesto tiene holgura, $\lambda^\star = 0$ y el problema penalizado se reduce a una minimización sin regularización. Por la proposición del precio sombra, $\lambda^\star(r) = -\partial p^\star / \partial(\tfrac12 r^2)$: el coeficiente de decaimiento de pesos es la reducción marginal de la pérdida de entrenamiento por unidad de la mitad de la norma al cuadrado.
 
 <!--en:325d14fc-->
-De hecho, ninguna de las dos direcciones depende específicamente de la norma $\ell_2$. Sustituyamos $\tfrac12\|\mathbf{w}\|^2$ por cualquier penalización convexa $\Omega(\mathbf{w})$, como la norma $\ell_1$ $\|\mathbf{w}\|_1$ empleada en Lasso (:numref:`subsec_mdl-proximal-operators`). Todo minimizador $\mathbf{w}_\lambda$ de $\ell + \lambda\Omega$ resuelve el problema restringido con presupuesto $\Omega(\mathbf{w}) \le \Omega(\mathbf{w}_\lambda)$, ya que cualquier $\mathbf{w}$ dentro de ese presupuesto satisface $\ell(\mathbf{w}) \ge \ell(\mathbf{w}_\lambda) + \lambda\,(\Omega(\mathbf{w}_\lambda) - \Omega(\mathbf{w})) \ge \ell(\mathbf{w}_\lambda)$. Recíprocamente, para una pérdida $\ell$ convexa y cualquier presupuesto estrictamente superior a $\inf \Omega$, se cumple la condición de Slater, y la proposición del punto de silla garantiza que todo minimizador restringido también minimiza $\ell + \lambda^\star\Omega$.
+De hecho, ninguna de las dos direcciones depende específicamente de la norma $\ell_2$. Sustituyamos $\tfrac12\|\mathbf{w}\|^2$ por cualquier penalización convexa $\Omega(\mathbf{w})$, como la norma $\ell_1$ $\|\mathbf{w}\|_1$ empleada en el lasso (:numref:`subsec_mdl-proximal-operators`). Todo minimizador $\mathbf{w}_\lambda$ de $\ell + \lambda\Omega$ resuelve el problema restringido con presupuesto $\Omega(\mathbf{w}) \le \Omega(\mathbf{w}_\lambda)$, ya que cualquier $\mathbf{w}$ dentro de ese presupuesto satisface $\ell(\mathbf{w}) \ge \ell(\mathbf{w}_\lambda) + \lambda\,(\Omega(\mathbf{w}_\lambda) - \Omega(\mathbf{w})) \ge \ell(\mathbf{w}_\lambda)$. Recíprocamente, para una pérdida $\ell$ convexa y cualquier presupuesto estrictamente superior a $\inf \Omega$, se cumple la condición de Slater, y la proposición del punto de silla garantiza que todo minimizador restringido también minimiza $\ell + \lambda^\star\Omega$.
 
 <!--en:b0e393c0-->
 Sin embargo, la convexidad de $\ell$ es esencial para que la equivalencia sea completa. En una pérdida no convexa, un punto estacionario del problema penalizado sigue siendo un punto KKT del problema restringido correspondiente, pero los conjuntos de soluciones globales pueden diferir y ciertos presupuestos de norma pueden resultar inalcanzables para *cualquier* peso de penalización $\lambda$ (ejercicio :exref:`ex_mdl-lagrangian-duality-penalty-nonconvex`).
 
 <!--en:96d1aa2c-->
-Conviene señalar una tercera interpretación del mismo término cuadrático. Para una pérdida cuadrática con varianza del ruido $\sigma^2$ y una distribución a priori gaussiana isotrópica $\mathcal{N}(\mathbf{0}, \tau^2\mathbf{I})$ sobre los pesos, la penalización $\tfrac\lambda2\|\mathbf{w}\|^2$ con $\lambda = \sigma^2/\tau^2$ es el logaritmo negativo de la distribución a priori salvo una constante y un factor de escala global (:numref:`sec_mdl-maximum_likelihood`). Así, un mismo número $\lambda$ admite tres lecturas: como coeficiente de decaimiento de pesos, como multiplicador de Lagrange de un presupuesto de norma y como cociente entre la varianza del ruido y la varianza a priori.
+Conviene señalar una tercera interpretación del mismo término cuadrático. Para una pérdida cuadrática con varianza del ruido $\sigma^2$ y una distribución a priori gaussiana isótropa $\mathcal{N}(\mathbf{0}, \tau^2\mathbf{I})$ sobre los pesos, la penalización $\tfrac\lambda2\|\mathbf{w}\|^2$ con $\lambda = \sigma^2/\tau^2$ es el logaritmo negativo de la distribución a priori salvo una constante y un factor de escala global (:numref:`sec_mdl-maximum_likelihood`). Así, un mismo número $\lambda$ admite tres lecturas: como coeficiente de decaimiento de pesos, como multiplicador de Lagrange de un presupuesto de norma y como cociente entre la varianza del ruido y la varianza a priori.
 
 <!--en:16d30b1e-->
 Verifiquemos esta equivalencia numéricamente. Para la pérdida convexa de mínimos cuadrados $\ell(\mathbf{w}) = \tfrac12\|\mathbf{A}\mathbf{w} - \mathbf{b}\|^2$ sobre datos aleatorios, resolvemos el problema penalizado en forma cerrada mediante $(\mathbf{A}^\top\mathbf{A} + \lambda\mathbf{I})\mathbf{w} = \mathbf{A}^\top\mathbf{b}$, fijamos $r = \|\mathbf{w}_\lambda\|$ y luego resolvemos el problema restringido mediante descenso de gradiente proyectado con tamaño de paso $1/\lambda_{\max}(\mathbf{A}^\top\mathbf{A})$, proyectando sobre la bola de radio $r$ por recorte. ¿Recupera el método restringido los mismos pesos y coincide el multiplicador calculado a partir de la estacionariedad (al tomar el producto interno de $\nabla\ell(\mathbf{w}) + \lambda\mathbf{w} = \mathbf{0}$ con $\mathbf{w}$ para obtener $\lambda = -\mathbf{w}^\top\nabla\ell(\mathbf{w}) / r^2$) con $\lambda$?
@@ -1131,8 +1131,8 @@ minimización de $-x^2$ en $[0, 1]$ sujeta a $x \le \tfrac12$.
    a partir de la :eqref:`eq_mdl-opt-conjugate`.
     1. $f(\mathbf{x}) = \lambda\|\mathbf{x}\|_1$ con $\lambda > 0$.
     1. $f(\mathbf{x}) = \tfrac12 \mathbf{x}^\top \mathbf{A} \mathbf{x}$ con
-       $\mathbf{A} \succ 0$. ¿Qué establece la desigualdad de Fenchel-Young
-       (:eqref:`eq_mdl-opt-fenchel-young`) para este par?
+       $\mathbf{A} \succ 0$. ¿Qué establece la desigualdad de
+       Fenchel-Young (:eqref:`eq_mdl-opt-fenchel-young`) para este par?
     1. La función softplus $f(t) = \log(1 + e^t)$ en $\mathbb{R}$. La entropía
        cruzada binaria de un logit $t$ frente a una etiqueta suave $p \in [0, 1]$ es
        $\log(1 + e^t) - pt$. Use la desigualdad de Fenchel-Young para demostrar que es al menos
@@ -1199,8 +1199,8 @@ minimización de $-x^2$ en $[0, 1]$ sujeta a $x \le \tfrac12$.
        óptimo sin resolver el problema?
 
 <!--en:0d13d622-->
-1. **Vectores de soporte y valor dual.** En el dual de la SVM con el término constante incorporado
-   (:eqref:`eq_mdl-opt-svm-dual-folded`), sea $\boldsymbol{\alpha}^\star$
+1. **Vectores de soporte y valor dual.** En el dual de la SVM con el término constante
+   incorporado (:eqref:`eq_mdl-opt-svm-dual-folded`), sea $\boldsymbol{\alpha}^\star$
    óptimo y sea
    $\tilde{\mathbf{w}}^\star = \sum_i \alpha_i^\star y_i \tilde{\mathbf{x}}_i$.
     1. Demuestre que $\sum_i \alpha_i^\star = \|\tilde{\mathbf{w}}^\star\|^2$ al
@@ -1368,7 +1368,7 @@ Dualidad<br>**Función dual de Lagrange · dualidad débil y fuerte · condició
 [Motivación]{.kicker}
 
 <!--en:0bb3660b-->
-Suponer que un solucionador iterativo para $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$ ($\mathbf{x}_0 = (3, 4)$) se detiene en el punto factible $\mathbf{x} = (0.55, 0.835)$ con $f(\mathbf{x}) = 8.01 \ge p^\star$:
+Si un solucionador iterativo para $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$ ($\mathbf{x}_0 = (3, 4)$) se detiene en el punto factible $\mathbf{x} = (0.55, 0.835)$ con $f(\mathbf{x}) = 8.01 \ge p^\star$:
 
 <!--en:f701a7a6-->
 - **Por qué fallan las comprobaciones sin restricciones:** En el óptimo con restricciones $\mathbf{x}^\star = (0.6, 0.8)$, $\nabla f(\mathbf{x}^\star) = (-2.4, -3.2) \neq \mathbf{0}$.
@@ -1439,7 +1439,7 @@ Maximizar la función dual cóncava sobre multiplicadores factibles para el dual
   $$q(\boldsymbol{\lambda}, \boldsymbol{\nu}) = \inf_{\mathbf{z} \in \mathcal{D}}\mathcal{L}(\mathbf{z}, \boldsymbol{\lambda}, \boldsymbol{\nu}) \le \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu}) = f(\mathbf{x}) + \sum_{i=1}^m \lambda_i g_i(\mathbf{x}) + \sum_{j=1}^p \nu_j h_j(\mathbf{x}) \le f(\mathbf{x})$$
 
 <!--en:78108cda-->
-- **Brecha de dualidad y certificados de parada:** La diferencia no negativa $p^\star - d^\star \ge 0$ es la **brecha de dualidad**. Todo par $(\boldsymbol{\lambda}, \boldsymbol{\nu})$ factible para el dual acota de inmediato la suboptimalidad de cualquier candidato $\mathbf{x}$ factible para el primal mediante $f(\mathbf{x}) - p^\star \le f(\mathbf{x}) - q(\boldsymbol{\lambda}, \boldsymbol{\nu})$.
+- **Brecha de dualidad y certificados de parada:** La diferencia no negativa $p^\star - d^\star \ge 0$ es la **brecha de dualidad**. Todo par $(\boldsymbol{\lambda}, \boldsymbol{\nu})$ factible para el dual acota de inmediato la suboptimidad de cualquier candidato $\mathbf{x}$ factible para el primal mediante $f(\mathbf{x}) - p^\star \le f(\mathbf{x}) - q(\boldsymbol{\lambda}, \boldsymbol{\nu})$.
 
 <!--en:f79c54ae-->
 ::: {.slide title="Condición de Slater y dualidad fuerte"}
@@ -1493,7 +1493,7 @@ Los óptimos primal y dual son los dos órdenes de un juego min-max sobre $\math
 - **Recuperación primal y reducción de dimensión:** Cuando $f$ es estrictamente convexa, $\mathbf{x}^\star = \mathrm{argmin}_{\mathbf{x}}\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ recupera la solución primal a partir del dual de $n$ variables (p. ej., SVM con núcleo cuando $n \ll d$).
 
 <!--en:d5426d44-->
-- **Inestabilidad rotacional en GAN y entrenamiento adversarial:** En un juego bilineal $\min_x\max_y xy$, el descenso-ascenso de gradiente simultáneo multiplica el radio por $\sqrt{1 + \eta^2} > 1$ en cada paso y traza una espiral hacia afuera salvo que se estabilice con extragradiente o amortiguamiento.
+- **Inestabilidad rotacional en GAN y entrenamiento adversarial:** En un juego bilineal $\min_x\max_y xy$, el descenso de gradiente y ascenso simultáneos multiplican el radio por $\sqrt{1 + \eta^2} > 1$ en cada paso y trazan una espiral hacia afuera salvo que se estabilicen con extragradiente o amortiguación.
 
 <!--en:55b6a930-->
 ::: {.slide title="Multiplicadores de Lagrange como precios sombra"}
@@ -1696,7 +1696,7 @@ Para ver por qué la convexidad es necesaria para la dualidad fuerte, minimizar 
 Comprobar la comprensión de los certificados duales, los precios sombra y el llenado de agua:
 
 <!--en:24bd50c0-->
-1. En el problema de recorte al disco ($p^\star = 8$), un algoritmo se detiene en un punto factible con $f(\mathbf{x}) = 8.01$. Sin hallar $\lambda^\star = 4$, ¿qué cota de suboptimalidad certifica el multiplicador no optimizado $\lambda = 3$ ($q(3) = 7.875$)?
+1. En el problema de recorte al disco ($p^\star = 8$), un algoritmo se detiene en un punto factible con $f(\mathbf{x}) = 8.01$. Sin hallar $\lambda^\star = 4$, ¿qué cota de suboptimidad certifica el multiplicador no optimizado $\lambda = 3$ ($q(3) = 7.875$)?
 
 <!--en:fa0e6d78-->
 2. El recorte de $(3, 4)$ al disco unitario ($\tfrac12(\|\mathbf{x}\|^2 - 1) \le 0$) tiene $p^\star(0) = 8$ y multiplicador óptimo $\lambda^\star = 4$. Si se relaja la restricción en $u = \tfrac12$ (ampliando el disco a radio $r = \sqrt{2}$), ¿qué cota inferior sobre $p^\star(\tfrac12)$ garantiza el precio sombra y cómo se compara con el verdadero $p^\star(\tfrac12)$?

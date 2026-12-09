@@ -78,7 +78,7 @@ La función auxiliar `left_sum` implementa esta **regla del extremo izquierdo**
 para cualquier función $f$: divide $[a,b]$ en franjas de anchura $\epsilon$ y
 evalúa $f$ en el extremo izquierdo de cada franja, como muestra la
 :numref:`fig_mdl-riemann`. Utilizaremos `left_sum` para todas las sumas sobre
-cuadrícula de esta sección, empezando por una comprobación rápida con $x^2$.
+cuadrícula de esta sección; empezaremos con una comprobación rápida sobre $x^2$.
 
 <!--en:e08dedd3-->
 Las sumas numéricas coinciden con la fórmula cerrada en todos los dígitos
@@ -199,9 +199,9 @@ $F'(x)=f(x)$.
 ![El área acumulada $F(x)$ bajo $f(y)=y/(1+y^2)$ desde $a=0$ hasta $x=1.2$ (claro), y la franja añadida al avanzar hasta $x+\epsilon$ (oscuro). La franja se aproxima al rectángulo discontinuo de altura $f(x)$, por lo que $F(x+\epsilon)-F(x)\approx\epsilon f(x)$.](../img/mdl-cal-ftc-sliver.svg)
 
 <!--en:e11e10e8-->
-**Teorema (Teorema fundamental del cálculo).** *Sea $f$ integrable según
+**Teorema (teorema fundamental del cálculo).** *Sea $f$ integrable según
 Riemann en $[a,b]$, sea $F(x)=\int_a^x f(y)\,dy$ y supongamos que $f$ es
-continua en un punto $x\in(a,b)$. Entonces $F$ es derivable en $x$ y*
+continua en un punto $x\in(a,b)$. Entonces $F$ es diferenciable en $x$ y*
 
 <!--en:168c283b-->
 *En otras palabras, la tasa a la que se acumula el área es igual a la altura
@@ -325,7 +325,7 @@ obtenemos
 
 <!--en:32554d86-->
 (En $s=1$ la expresión toma la forma $0/0$; la integral definida es $\log b$,
-que es el límite de la fórmula cuando $s\to 1$ y diverge cuando $b\to\infty$.)
+que es el límite de la fórmula cuando $s\to 1$ y diverge cuando $b\to\infty$).
 Así, $\int_1^\infty x^{-2}\,dx=1$ mientras que $\int_1^\infty x^{-1}\,dx=\infty$:
 la línea divisoria entre el área finita y la infinita se sitúa exactamente en
 $s=1$.
@@ -377,7 +377,7 @@ regla de integración correspondiente. La regla del producto se convierte en la
 integración por partes.
 
 <!--en:27a6f6bf-->
-Para funciones continuamente derivables $u$ y $v$ en $[a,b]$,
+Para funciones continuamente diferenciables $u$ y $v$ en $[a,b]$,
 
 <!--en:ad961390-->
 donde $[\,h(x)\,]_a^b$ abrevia $h(b)-h(a)$. La demostración ocupa una línea: por
@@ -403,7 +403,7 @@ probabilidad y aprendizaje automático consiste en trasladar una derivada desde
 un factor intratable hacia uno tratable. La curva de campana muestra esta
 técnica en su forma más limpia. Consideremos el peso de campana sin normalizar
 $w(z)=e^{-z^2/2}$, que satisface $w'(z)=-z\,w(z)$. Sea $g$ continuamente
-derivable con $g(z)w(z)\to0$ cuando $z\to\pm\infty$, y supongamos que las dos
+diferenciable con $g(z)w(z)\to0$ cuando $z\to\pm\infty$, y supongamos que las dos
 integrales siguientes convergen. Al integrar por partes en $[-a,b]$ y tomar
 después $a\to\infty$ y $b\to\infty$ por separado, obtenemos
 
@@ -430,7 +430,7 @@ primera vez.
 
 <!--en:abb50eeb-->
 Leer la regla de la cadena al revés a través de la regla de evaluación produce
-la regla de sustitución. Supongamos que $u$ es continuamente derivable en
+la regla de sustitución. Supongamos que $u$ es continuamente diferenciable en
 $[a,b]$ y que $f$ es continua en un intervalo que contiene a $u([a,b])$, con
 primitiva $G$. Por la regla de la cadena, $(G\circ u)'(x)=f(u(x))\,u'(x)$, de
 modo que
@@ -626,7 +626,7 @@ pasos y es el cálculo más elegante de la sección. (Una vez normalizada, la
 primitiva es la **función de error**
 $\operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^x e^{-t^2}\,dt$, que tiende a
 $1$ cuando $x\to\infty$ en virtud del resultado que vamos a demostrar; las
-bibliotecas estándar la ofrecen como `math.erf`.)
+bibliotecas estándar la ofrecen como `math.erf`).
 
 <!--en:33d9b2c8-->
 **I. Elevar al cuadrado y factorizar.** En el cuadrado $[-b,b]^2$, la regla del
@@ -675,7 +675,7 @@ lo que la forma de la región creciente no importa. En segundo lugar, la
 aplicación polar omite la semirrecta no negativa $\theta=0$, que tiene área cero
 y no aporta nada a la integral. En tercer lugar, aplicamos el cambio de
 variables en los rectángulos acotados $(0,b)\times(0,2\pi)$, donde el integrando
-es acotado y continuo, y luego hacemos tender $b\to\infty$.
+está acotado y es continuo, y luego hacemos tender $b\to\infty$.
 
 <!--en:f5bd54cd-->
 La constante de normalización de la distribución normal estándar se deduce ahora
@@ -776,19 +776,19 @@ de la distribución normal estándar, $\sqrt{2\pi}$.
 1. **Función gamma por partes.** La *función gamma* es
    $\Gamma(t)=\int_0^\infty u^{t-1}e^{-u}\,du$. Para $t<1$, el integrando no
    está acotado en $u=0$ y la integral cerca de $0$ se define mediante un
-   límite, $\int_0^1=\lim_{a\to 0^+}\int_a^1$, como en la
-   :numref:`subsec_mdl-improper-integrals`.
+   límite, $\int_0^1=\lim_{a\to 0^+}\int_a^1$,
+   como en la :numref:`subsec_mdl-improper-integrals`.
     1. ¿Para qué valores de $t$ converge la integral en $u=0$? Compare esta
-       condición con el criterio para $\int_0^1x^{-s}\,dx$ de la
-       :numref:`subsec_mdl-improper-integrals`.
+       condición con el criterio para $\int_0^1x^{-s}\,dx$
+       de la :numref:`subsec_mdl-improper-integrals`.
     1. Integre por partes (:eqref:`eq_mdl-parts`) para un $t>0$ arbitrario y
        demuestre que $\Gamma(t+1)=t\,\Gamma(t)$; concluya que $\Gamma(n+1)=n!$
        para todo entero $n\ge 0$. ¿Dónde utiliza el argumento la condición
        $t>0$? Use el resultado para calcular la varianza de la densidad
-       exponencial $e^{-u}$ en $u\ge 0$, cuya media calculamos en la
-       :numref:`subsec_mdl-integration-by-parts`.
-    1. Sustituya $u=x^2$ y use la integral gaussiana
-       (:eqref:`eq_mdl-gaussian-integral`) para evaluar $\Gamma(\tfrac12)$.
+       exponencial $e^{-u}$ en $u\ge 0$, cuya media calculamos
+       en la :numref:`subsec_mdl-integration-by-parts`.
+    1. Sustituya $u=x^2$ y use la
+       integral gaussiana (:eqref:`eq_mdl-gaussian-integral`) para evaluar $\Gamma(\tfrac12)$.
     1. La regla del producto (:eqref:`eq_mdl-fubini-product`), aplicada $d$
        veces, da $\int_{\mathbb R^d}e^{-\|\mathbf x\|^2}\,d\mathbf x=\pi^{d/2}$.
        En forma polar, la misma integral es
@@ -831,7 +831,7 @@ de la distribución normal estándar, $\sqrt{2\pi}$.
        para demostrar que $p$ está normalizada. ¿Qué valores de $\mu$ y
        $\sigma^2$ tiene la densidad $\tfrac{1}{\sqrt\pi}e^{-x^2}$?
     1. Sea $X$ una variable aleatoria con densidad $p$ y sea $g$ una función
-       continuamente derivable tal que $g(x)\,p(x)\to 0$ cuando
+       continuamente diferenciable tal que $g(x)\,p(x)\to 0$ cuando
        $x\to\pm\infty$. Use $p'(x)=-\tfrac{x-\mu}{\sigma^2}\,p(x)$ y la
        integración por partes para demostrar que
 
@@ -860,7 +860,7 @@ de la distribución normal estándar, $\sqrt{2\pi}$.
 [Discusiones](https://d2l.discourse.group/t/1093)
 
 <!--en:27621000-->
-Cálculo integral<br>**Sumas de Riemann · teorema fundamental · integrales impropias · integración por partes y sustitución · teorema de Fubini · determinantes jacobianos · integral gaussiana**
+Cálculo integral<br>**sumas de Riemann · teorema fundamental · integrales impropias · integración por partes y sustitución · teorema de Fubini · determinantes jacobianos · integral gaussiana**
 
 <!--en:edca331b-->
 ::: {.slide title="Por qué las probabilidades continuas requieren integración"}
@@ -938,7 +938,7 @@ En la integral de ejemplo $\int_0^2 \frac{x}{1 + x^2}\,dx = \tfrac{1}{2}\log 5 \
 [Tasa de acumulación de área]{.kicker}
 
 <!--en:c5b466c7-->
-- **Teorema (primera parte):** Sea $f$ integrable según Riemann en $[a, b]$ y sea $F(x) = \int_a^x f(y)\,dy$. En todo punto interior $x \in (a, b)$ donde $f$ es continua, $F$ es derivable y
+- **Teorema (parte 1 del teorema fundamental):** Sea $f$ integrable según Riemann en $[a, b]$ y sea $F(x) = \int_a^x f(y)\,dy$. En todo punto interior $x \in (a, b)$ donde $f$ es continua, $F$ es diferenciable y
   $$\frac{dF}{dx}(x) = f(x)$$
 
 <!--en:cce2750c-->
@@ -947,19 +947,19 @@ En la integral de ejemplo $\int_0^2 \frac{x}{1 + x^2}\,dx = \tfrac{1}{2}\log 5 \
   Por la continuidad de $f$ en $x$, se cumple $m_\epsilon, M_\epsilon \to f(x)$ cuando $\epsilon \to 0$.
 
 <!--en:26aad0cf-->
-::: {.slide title="La regla de evaluación y trampas con las primitivas"}
+::: {.slide title="La regla de evaluación y dificultades con las primitivas"}
 
 <!--en:08418c91-->
 [Cálculo de integrales]{.kicker}
 
 <!--en:a4e99498-->
-- **Regla de evaluación (segunda parte):** Si $f$ es continua en $[a, b]$ y $G'(x) = f(x)$ para **todo** $x \in [a, b]$, entonces $\int_a^b f(x)\,dx = G(b) - G(a)$.
+- **Regla de evaluación (parte 2 del teorema fundamental):** Si $f$ es continua en $[a, b]$ y $G'(x) = f(x)$ para **todo** $x \in [a, b]$, entonces $\int_a^b f(x)\,dx = G(b) - G(a)$.
 
 <!--en:da638df0-->
 - **Ejemplo de la sección:** $\int_0^2 \frac{x}{1+x^2}\,dx = [\tfrac{1}{2}\log(1+x^2)]_0^2 = \tfrac{1}{2}\log 5$.
 
 <!--en:8afaec73-->
-- **Trampa de la primitiva singular:** Escribir $\int_{-1}^1 x^{-2}\,dx = [-1/x]_{-1}^1 = -2$ es falso porque $-1/x$ diverge en $x = 0 \in [-1, 1]$.
+- **Escollo de la primitiva singular:** Escribir $\int_{-1}^1 x^{-2}\,dx = [-1/x]_{-1}^1 = -2$ es falso porque $-1/x$ diverge en $x = 0 \in [-1, 1]$.
 
 <!--en:fbd21dda-->
 ::: {.slide title="Verificación de la función de área acumulada en [0, 2]"}
@@ -988,7 +988,7 @@ Al comparar la suma acumulada por la izquierda $F(x) = \int_0^x \frac{y}{1+y^2}\
 ::: {.slide title="Error de truncamiento frente a error de discretización"}
 
 <!--en:524a4b8f-->
-[Trampa de la cuadratura numérica]{.kicker}
+[Riesgo de la cuadratura numérica]{.kicker}
 
 <!--en:554f5dda-->
 Aproximar una integral impropia $\int_0^\infty e^{-x}\,dx = 1$ en una cuadrícula finita $[0, b]$ con anchura de franja $\epsilon = 10^{-3}$ introduce dos errores independientes: el **error de truncamiento** del dominio $e^{-b}$ y el **error de discretización** por franjas $\tfrac{\epsilon}{2} = 0.0005$:
@@ -1111,7 +1111,7 @@ Como $e^{-x^2}$ carece de primitiva elemental, $I = \int_{-\infty}^\infty e^{-x^
 ::: {.slide title="Recubrimiento del plano y probabilidades de la normal estándar"}
 
 <!--en:f989df99-->
-[Verificación con código]{.kicker}
+[Verificación en código]{.kicker}
 
 <!--en:29733ffb-->
 Al sustituir $z = \sqrt{2}\,x$ ($dz = \sqrt{2}\,dx$) en $\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt{\pi}$ se obtiene la constante de normalización de la normal estándar $\int_{-\infty}^\infty e^{-z^2/2}\,dz = \sqrt{2\pi} \approx 2.5066$, y $P(-1 \le Z \le 1) = \operatorname{erf}(1/\sqrt{2}) \approx 0.6827$:
@@ -1168,7 +1168,7 @@ Comprobar la comprensión del teorema fundamental, el cambio de variables y los 
 | **Criterio impropio de ley de potencias** | $\int_1^\infty x^{-s}dx = \frac{1}{s-1}$ ($s>1$); $\int_0^1 x^{-s}dx = \frac{1}{1-s}$ ($s<1$) | Determina cuándo las distribuciones de colas pesadas tienen media y varianza finitas |
 
 <!--en:8c9a0c3b-->
-| **Integración por partes y Stein** | $\int_a^b u v'\,dx = [uv]_a^b - \int_a^b u'v\,dx$; $\mathbb{E}[g'(Z)] = \mathbb{E}[Z g(Z)]$ | Traslada derivadas fuera de densidades desconocidas (score matching, momentos) |
+| **Integración por partes y Stein** | $\int_a^b u v'\,dx = [uv]_a^b - \int_a^b u'v\,dx$; $\mathbb{E}[g'(Z)] = \mathbb{E}[Z g(Z)]$ | Traslada derivadas fuera de densidades desconocidas (score matching y cálculo de momentos) |
 
 <!--en:5cb74a5b-->
 | **Teorema de Fubini** | $\iint_R f\,dx\,dy = \int_a^b(\int_c^d f\,dy)dx$ ($\iint\|f\|<\infty$ o $f\ge 0$) | Marginaliza densidades conjuntas; factoriza integrales de productos independientes |

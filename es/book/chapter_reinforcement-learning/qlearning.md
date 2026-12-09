@@ -2,7 +2,7 @@
 # Aprendizaje por diferencias temporales
 
 <!--en:b1663aa0-->
-En la sección anterior encontramos la mejor forma de cruzar el lago resbaladizo con la tabla de transiciones. Para cada casilla y cada orden, sumamos las contribuciones de los tres destinos posibles tras el deslizamiento. Un agente situado en un lago real carece de esa tabla. Solo puede actuar, observar adónde llega y recibir la recompensa correspondiente. En cada paso, el entorno le muestra un único estado sucesor. La lista de sucesores posibles y sus probabilidades queda fuera de su alcance. ¿Puede aun así aprender cuánto vale cada orden a partir de esas realizaciones aleatorias y deducir la mejor política (policy)?
+En la sección anterior encontramos la mejor forma de cruzar el lago resbaladizo con la tabla de transiciones. Para cada casilla y cada orden, sumamos las contribuciones de los tres destinos posibles tras el deslizamiento. Un agente situado en un lago real carece de esa tabla. Solo puede actuar, observar adónde llega y recibir la recompensa correspondiente. En cada paso, el entorno le muestra un único estado sucesor. La lista de sucesores posibles y sus probabilidades queda fuera de su alcance. ¿Puede aun así aprender cuánto vale cada orden a partir de esas realizaciones aleatorias y deducir la mejor política?
 
 <!--en:2f632049-->
 Richard Sutton encontró la respuesta para la predicción de valores en 1988 y Chris Watkins para la elección de acciones en 1989 :cite:`Sutton.1988,Watkins.1989,Watkins.Dayan.1992`. Usemos el único estado sucesor observado para estimar, con una sola muestra, la suma que el agente no puede calcular. Acerquemos el elemento de la tabla a esa estimación con un paso pequeño. Al cabo de muchas visitas, los pasos promedian las muestras. Su media corresponde a la actualización de Bellman (backup) de la programación dinámica. El método resultante, *Q-learning*, no necesita un modelo del entorno. Si sustituimos la tabla por una red neuronal, obtenemos el Q-learning profundo, que estudiaremos más adelante.
@@ -44,7 +44,7 @@ El número $\delta$ es el *error de diferencia temporal* (temporal-difference er
 El bootstrapping es opcional. La estimación de *Monte Carlo* espera hasta el final del episodio y usa el retorno observado como valor objetivo para $Q(s_t, a_t)$. Ese valor objetivo estima sin sesgo el valor de la política que generó el episodio, pero incorpora la aleatoriedad de todas las transiciones posteriores. Un valor objetivo de *diferencia temporal* tiene en cuenta un solo paso y se basa en la tabla para el resto. Presenta sesgo mientras la tabla contenga errores y suele ser mucho menos variable :cite:`Sutton.1988,Sutton.Barto.2018`. Q-learning incorpora el máximo al valor objetivo de un paso y con él estima $Q^*$ en vez del valor de la política con la que se recogen los datos.
 
 <!--en:8cc3e9a3-->
-### Actualización a mano con una transición
+### Una transición a mano
 
 <!--en:08c4aa20-->
 Partamos de una tabla de ceros en el lago resbaladizo, con $\gamma = 0.95$ y, para simplificar los cálculos, $\alpha = 0.5$. Hasta que el agente llega por primera vez a la meta, todos los valores objetivo son cero, porque la recompensa es cero en cualquier otra casilla y todos los elementos de la tabla que podrían intervenir en el bootstrapping también valen cero. Supongamos que el agente llega por primera vez a la meta desde la casilla $14$. Allí, con la orden *derecha*, el agente se desliza hasta la meta, la casilla $15$, con probabilidad $1/3$. Como la meta es un estado terminal, el valor objetivo se reduce a la recompensa y obtenemos
@@ -140,7 +140,7 @@ Cuando la tabla aún no contiene información, conviene explorar mucho. Cuando l
 Todas las celdas de esta sección usan solo NumPy porque, para trabajar con una tabla, basta con la aritmética de índices. Entrenamos una tabla por semilla durante $4{,}000$ episodios y representamos el retorno de cada episodio:
 
 <!--en:10fd7323-->
-Cada punto de la curva muestra el retorno medio de los últimos $200$ episodios hasta ese punto inclusive. Por eso la curva empieza en el episodio $200$. La banda abarca los resultados de las distintas semillas. El retorno se mantiene cerca de cero mientras los éxitos son poco frecuentes y aumenta a medida que el valor se propaga hacia atrás desde la meta. Se estabiliza cerca de $0.5$ una vez que la tasa de exploración alcanza su mínimo en el episodio $2{,}000$.
+Cada punto de la curva muestra el retorno medio de los últimos $200$ episodios hasta ese punto inclusive. Por eso la curva empieza en el episodio $200$. La banda abarca los resultados de las distintas semillas. El retorno se mantiene cerca de cero mientras los éxitos son poco frecuentes y aumenta a medida que el valor se propaga hacia atrás desde la meta. Se aplana cerca de $0.5$ una vez que la tasa de exploración alcanza su mínimo en el episodio $2{,}000$.
 
 <!--en:6ea8a72c-->
 ### La tabla aprendida y la solución exacta
@@ -466,7 +466,7 @@ La política de comportamiento $\pi_e$ explora con probabilidad $\epsilon$ para 
 [Retorno de la política de comportamiento frente a evaluación de la política voraz]{.kicker}
 
 <!--en:4e6e9d05-->
-Con 5 semillas y $4{,}000$ episodios por semilla en FrozenLake con hielo resbaladizo, la media móvil de los retornos de entrenamiento, calculada sobre 200 episodios, sube y se estabiliza cerca de $0.50$:
+Con 5 semillas y $4{,}000$ episodios por semilla en FrozenLake con hielo resbaladizo, la media móvil de los retornos de entrenamiento, calculada sobre 200 episodios, sube y se aplana cerca de $0.50$:
 
 <!--en:ded4fb6a-->
 - **Qué mide la curva:** Los retornos de entrenamiento miden el rendimiento de la *política de comportamiento* $\pi_e$, que sigue eligiendo una acción al azar en uno de cada veinte pasos ($\epsilon = 0.05$) después del episodio $2{,}000$.
@@ -502,7 +502,7 @@ Al comparar los valores aprendidos $\max_a \hat{Q}(s, a)$ y las órdenes de la p
 - **Resolución de un empate exacto en la casilla 6:** Con la semilla 0, la orden en la casilla 6 es *derecha* (`>`). La iteración de valores eligió *izquierda* (`<`). Las dos acciones tienen el mismo valor, $Q^*(6, \textrm{left}) = Q^*(6, \textrm{right})$, y la misma probabilidad de caer en un agujero, $1/3$.
 
 <!--en:2ec0fa29-->
-::: {.slide title="Reglas para el tamaño de paso en hielo sin deslizamientos y en hielo resbaladizo" layout="tight"}
+::: {.slide title="Reglas de tamaño de paso en hielo firme y resbaladizo" layout="tight"}
 
 <!--en:6ba35433-->
 [Dinámica de la convergencia con un número finito de episodios]{.kicker}
@@ -565,7 +565,7 @@ Cada transición $(s, a, r, s')$ puede aportar datos más allá de una sola actu
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:9da0f1b0-->
-Comprobar lo aprendido sobre las actualizaciones de TD, los tamaños de paso y los modelos empíricos:
+Preguntas sobre actualizaciones TD, tamaños de paso y modelos empíricos:
 
 <!--en:d5a2d7fa-->
 1. **Actualización de TD a mano:** Supóngase que $Q(14, \textrm{right}) = 0.25$. En la siguiente visita, al dar la orden *derecha*, el agente se desliza hasta la meta terminal ($r = 1$). Con $\alpha = 0.5$, ¿cuánto vale el error de TD $\delta$ y qué valor toma el elemento actualizado?

@@ -234,7 +234,7 @@ momentos finitos. Entonces*
 
 <!--en:b4fc0540-->
 *donde $C$ no depende de $\boldsymbol{\theta}$. El lado derecho es la función
-objetivo explícita :eqref:`eq_mdl-esm-objective` para $p_\sigma$, por lo que el
+objetivo explícita (:eqref:`eq_mdl-esm-objective`) para $p_\sigma$, por lo que el
 denoising score matching y el score matching explícito sobre los datos con
 ruido tienen los mismos minimizadores y los mismos gradientes.*
 
@@ -260,7 +260,7 @@ límite $\sigma\to0$). Por consiguiente, un modelo que genera muestras nuevas se
 lo debe a una regresión que no alcanza su mínimo, no a la función objetivo; la
 :numref:`sec_diffusion-further-reading` resume lo que se sabe sobre cuándo
 ocurre esto. Se elige ruido gaussiano porque su score condicional
-:eqref:`eq_mdl-dsm-target` es el propio ruido escalado por $-1/\sigma$.
+(:eqref:`eq_mdl-dsm-target`) es el propio ruido escalado por $-1/\sigma$.
 Predecir el score y predecir el ruido $\boldsymbol{\epsilon}$ son, por tanto,
 la misma tarea, y una red $\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ que
 predice el ruido define el modelo de score
@@ -320,7 +320,7 @@ Esa pérdida mínima debida al ruido también es general. En el óptimo, el erro
 cuadrático medio $2J_{\mathrm{DSM}}$ coincide con
 $\mathbb{E}\|Y - \mathbf{m}(X)\|^2$, que es la varianza a posteriori promedio
 del valor objetivo y el *riesgo de Bayes* de la regresión. Para calcularlo,
-aplicamos el lema :eqref:`eq_mdl-regression-lemma` al campo
+aplicamos el lema de la :eqref:`eq_mdl-regression-lemma` al campo
 $\mathbf{v} = \mathbf{0}$, lo que da
 $\mathbb{E}\|Y\|^2 = \mathbb{E}\|\mathbf{m}(X)\|^2 + \mathbb{E}\|Y - \mathbf{m}(X)\|^2$.
 El valor objetivo $Y = -\boldsymbol{\epsilon}/\sigma$ cumple
@@ -358,7 +358,7 @@ distribución de datos y cualquier $\sigma > 0$,*
 $1/\sigma^2$.*
 
 <!--en:17714a0d-->
-**Demostración.** Por la fórmula de Tweedie :eqref:`eq_mdl-tweedie`,
+**Demostración.** Por la fórmula de Tweedie (:eqref:`eq_mdl-tweedie`),
 $\nabla \log p_\sigma(\tilde{\mathbf{x}}) = (\mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}] - \tilde{\mathbf{x}})/\sigma^2$,
 así que basta con derivar la media a posteriori
 $\mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}] = \int \mathbf{x}\, p(\mathbf{x} \mid \tilde{\mathbf{x}})\, d\mathbf{x}$.
@@ -404,7 +404,7 @@ fuera del valle.
 <!--en:9499493c-->
 El modelo no es una red, sino una combinación lineal de 17 características
 fijas: dieciséis campanas gaussianas de anchura $0.6$ centradas en
-$[-4.5, 4.5]$ más la identidad $x$. Lo elegimos porque ajustar la pérdida DSM
+$[-4.5, 4.5]$ más la identidad $x$. Lo elegimos porque ajustar la pérdida DSM de la
 :eqref:`eq_mdl-dsm-loss` se reduce entonces a mínimos cuadrados ordinarios sobre
 los pares $(\tilde x, -\epsilon/\sigma)$, que `np.linalg.lstsq` resuelve de
 forma exacta; así, cualquier diferencia entre el ajuste y el score se debe al
@@ -421,7 +421,7 @@ $-\epsilon/\sigma$ que se extiende varias unidades en cada $\tilde x$. Por el
 centro de la nube pasa su media condicional, el score de $p_\sigma$, y el
 ajuste por mínimos cuadrados coincide con ella. Los resultados impresos siguen
 el lema de regresión. La pérdida mínima poblacional debida al ruido
-:eqref:`eq_mdl-dsm-floor`, aquí
+(:eqref:`eq_mdl-dsm-floor`), aquí
 $\tfrac{1}{\sigma^2} - \mathbb{E}_{p_\sigma}(\nabla\log p_\sigma)^2$ calculada
 por cuadratura, es $2.11$, que corresponde a la dispersión cuadrática media
 vertical de la nube alrededor de la curva. Tanto el ajuste como el score exacto
@@ -493,7 +493,7 @@ sumo linealmente.
 
 <!--en:fb9bc8e8-->
 **Proposición (estacionariedad).** *Sea $p$ una densidad positiva y suave cuyo
-score $\nabla \log p$ es localmente Lipschitz y crece a lo sumo linealmente, de
+score $\nabla \log p$ es localmente lipschitziano y crece a lo sumo linealmente, de
 modo que la :eqref:`eq_mdl-langevin` tiene una única solución que no explota y
 su ecuación de Fokker-Planck tiene una única solución para cada densidad
 inicial. Si $\mathbf{X}_0 \sim p$, entonces $\mathbf{X}_t \sim p$ para todo
@@ -708,7 +708,7 @@ cualquier $w$ positivo, el minimizador poblacional es
 $\mathbf{s}(\cdot, t) = \nabla \log p_t$ en todo $t$, por el teorema de Vincent
 en cada nivel, siempre que la red pueda representarlo. Lo que cambia el peso es
 la magnitud de la contribución de cada nivel. Por la :eqref:`eq_mdl-dsm-floor`,
-la cota inferior en el nivel $t$ es
+la pérdida mínima en el nivel $t$ es
 $d/\sigma_t^2 - \mathbb{E}\|\nabla \log p_t\|^2$, que crece como $d/\sigma_t^2$
 cuando $\sigma_t$ es pequeño. Por tanto, los niveles menos ruidosos dominan una
 pérdida sin ponderación.
@@ -726,9 +726,9 @@ los niveles, acota la divergencia KL de los datos al modelo que define la SDE
 inversa en el tiempo, salvo un término por la discrepancia entre $p_T$ y la
 gaussiana desde la que parte el muestreador (ejercicio
 :exref:`ex_mdl-score-matching-diffusion-flow-likelihood-bound`). La pérdida que
-podemos calcular incluye la cota inferior sumada a este error y, bajo la
-ponderación de verosimilitud, dicha cota resulta problemática. En el proceso VP
-se tiene $g^2 = \beta$, y la cota inferior ponderada crece como $d/t$ cuando
+podemos calcular incluye la pérdida mínima sumada a este error y, bajo la
+ponderación de verosimilitud, dicha pérdida mínima resulta problemática. En el proceso VP
+se tiene $g^2 = \beta$, y la pérdida mínima ponderada crece como $d/t$ cuando
 $t \to 0$, de modo que su integral hasta $t = 0$ es infinita. Por eso, el
 entrenamiento comienza en un instante pequeño $\varepsilon > 0$ (ejercicio
 :exref:`ex_mdl-score-matching-diffusion-flow-weightings`).
@@ -828,11 +828,11 @@ $\tfrac12\mathbb{E}_{t, \mathbf{x}_0, \boldsymbol{\epsilon}} \| \boldsymbol{\eps
 es la pérdida DSM condicionada al ruido de la :eqref:`eq_mdl-ncsm-loss` con
 peso $w(t) = \sigma_t^2 = 1 - \bar{\alpha}_t$. «Predecir el ruido añadido» es
 denoising score matching con un peso que cancela el crecimiento como
-$1/\sigma_t^2$ de la cota inferior: cada nivel aporta una pérdida de orden $d$.
+$1/\sigma_t^2$ de la pérdida mínima: cada nivel aporta una pérdida de orden $d$.
 (Una advertencia para quienes lean :cite:`ho2020denoising`: el artículo usa
 $\alpha_t$ para $1 - \beta_t$, mientras que nuestro $\alpha_t$ es el
 coeficiente de señal $\sqrt{\bar\alpha_t}$, y su pérdida simple omite nuestro
-factor $\tfrac12$.)
+factor $\tfrac12$).
 
 <!--en:ce3bfc89-->
 La tercera parte es el muestreador. El *muestreo ancestral* recorre los niveles
@@ -990,7 +990,7 @@ Un score no necesita constante de normalización y, para datos con ruido, es la
 media condicional de un valor objetivo conocido para cada par de
 entrenamiento: $-\boldsymbol{\epsilon}/\sigma$. Por tanto, los mínimos
 cuadrados sobre pares con ruido permiten aprenderlo únicamente a partir de
-muestras, y su pérdida se detiene en la cota inferior de la varianza a
+muestras, y su pérdida se detiene en la pérdida mínima dada por la varianza a
 posteriori, no en cero. Un solo nivel de ruido no basta: lejos de los datos el
 ajuste es arbitrario, y la dinámica de Langevin conserva las proporciones
 iniciales, con casi la mitad de sus muestras en una moda que concentra una
@@ -1013,9 +1013,9 @@ pronunciada de la que puede tener cualquier densidad con ruido.
 <!--en:ca210c8e-->
 1. [code] **Sesgo de discretización de Langevin.** Para el objetivo gaussiano
    $p = \mathcal{N}(0, v)$, el muestreador de Langevin de la
-   :eqref:`eq_mdl-langevin` con paso $h$ es la recursión lineal
+   :eqref:`eq_mdl-langevin` con paso $h$ es la recurrencia lineal
    $x \leftarrow (1 - \tfrac{h}{2v})\, x + \sqrt{h}\, \xi$.
-    1. Halle los tamaños de paso para los cuales la recursión tiene una
+    1. Halle los tamaños de paso para los cuales la recurrencia tiene una
        distribución estacionaria, calcule su varianza y desarrolle el sesgo a
        primer orden en $h$.
     1. Trate cada moda de la mezcla en la celda que define `langevin` como una
@@ -1059,34 +1059,34 @@ pronunciada de la que puede tener cualquier densidad con ruido.
        $p_\sigma$ a la derecha de cero en cada nivel e indique en qué nivel
        quedaron fijadas las proporciones.
     1. :citet:`song2019generative` escalan el tamaño de paso de cada nivel con
-       $\sigma^2$. Use el factor de contracción de la recursión lineal del
+       $\sigma^2$. Use el factor de contracción de la recurrencia lineal del
        ejercicio :exref:`ex_mdl-score-matching-diffusion-flow-langevin-stationarity`
        para explicar por qué falla el paso fijo en los niveles de ruido altos.
    :exlabel:`ex_mdl-score-matching-diffusion-flow-annealing`
 
 <!--en:73e4404d-->
-1. [code] **La cota inferior del riesgo de Bayes.** ● La celda que ajusta
+1. [code] **La pérdida mínima del riesgo de Bayes.** ● La celda que ajusta
    `w_ls` imprime el error cuadrático medio del ajuste y el del score exacto,
-   ambos promediados sobre los mismos 16 384 pares con ruido, así como la cota
-   inferior poblacional obtenida por cuadratura.
-    1. El texto obtiene la cota inferior de la :eqref:`eq_mdl-dsm-floor`, que
+   ambos promediados sobre los mismos 16 384 pares con ruido, así como la
+   pérdida mínima poblacional obtenida por cuadratura.
+    1. El texto obtiene la pérdida mínima de la :eqref:`eq_mdl-dsm-floor`, que
        es el riesgo de Bayes de la regresión, a partir del lema con
-       $\mathbf{v} = \mathbf{0}$. Use la fórmula de Tweedie
-       (:eqref:`eq_mdl-tweedie`) para demostrar que también es igual a
+       $\mathbf{v} = \mathbf{0}$. Use la fórmula de Tweedie (:eqref:`eq_mdl-tweedie`)
+       para demostrar que también es igual a
        $\mathbb{E}\, \operatorname{tr} \textrm{Cov}[\mathbf{x} \mid \tilde{\mathbf{x}}] / \sigma^4$,
        y compruebe que ambas expresiones coinciden para
        $\mathbf{x} \sim \mathcal{N}(\mathbf{0}, v \mathbf{I})$. ¿Cómo se
-       comporta la cota inferior cuando $\sigma \to 0$ para datos con una
+       comporta esa pérdida mínima cuando $\sigma \to 0$ para datos con una
        densidad suave, y cómo lo hace para un conjunto de entrenamiento de $n$
        puntos distintos? ¿Qué devuelve en ese límite el eliminador de ruido
        óptimo del conjunto de entrenamiento?
-    1. El promedio impreso del score exacto no es la cota inferior. Calcule su
+    1. El promedio impreso del score exacto no coincide con la pérdida mínima. Calcule su
        error estándar dos veces: a partir de los 16 384 errores cuadráticos
        por par como si fueran independientes, y a partir de los 4096 promedios
        sobre las cuatro copias con ruido de cada punto limpio. ¿Por qué
        difieren ambos valores y cuál coincide con `errs.std()`, la desviación
        estándar sobre veinte nuevas realizaciones aleatorias que imprime el
-       texto? ¿Es el valor impreso acorde con la cota inferior poblacional?
+       texto? ¿Es el valor impreso acorde con la pérdida mínima poblacional?
        Explique a continuación por qué el ajuste y el score exacto, evaluados
        en los mismos pares, difieren entre sí mucho menos que este error
        estándar.
@@ -1102,7 +1102,7 @@ pronunciada de la que puede tener cualquier densidad con ruido.
    $\mathbb{R}^d$ tienen una densidad suave y que
    $\mathbb{E} \| \nabla \log p_t \|^2$ permanece acotado cuando $t \to 0$.
    Denote por $R(t)$ el riesgo de Bayes de la pérdida DSM condicionada al ruido
-   de la :eqref:`eq_mdl-ncsm-loss` en el nivel $t$, es decir, la cota inferior
+   de la :eqref:`eq_mdl-ncsm-loss` en el nivel $t$, es decir, la pérdida mínima
    de la :eqref:`eq_mdl-dsm-floor` con $\sigma_t$ en lugar de $\sigma$.
     1. Demuestre que $R(t) \approx d / (\beta_{\min} t)$ cuando $t \to 0$.
     1. Halle el comportamiento de $w(t)\, R(t)$ cuando $t \to 0$ para $w = 1$,
@@ -1241,8 +1241,7 @@ pronunciada de la que puede tener cualquier densidad con ruido.
        características ajustadas del texto en los niveles en que se ajustaron.
        ¿Dónde es mayor cada error?
     1. Muestree con `ddim` a partir del ruido `z` con $K = 10$ y $K = 50$, así
-       como con el paso ancestral de la
-       :numref:`sec_mdl-ddpm-discretized-sde`, es decir, el bucle de
+       como con el paso ancestral de la :numref:`sec_mdl-ddpm-discretized-sde`, es decir, el bucle de
        `cfg_sample` con el score de la red en lugar del score guiado. Compare
        cada conjunto de muestras con `x_exact`, `x_fit` y `x_true` mediante la
        masa de la moda ligera, las anchuras de ambas modas y `ks`. ¿Qué
@@ -1456,7 +1455,7 @@ Entrenar una única red de score condicionada al tiempo $\mathbf{s}_{\boldsymbol
 3. **Proporciones de modas correctas:** Al disminuir el ruido durante el muestreo inverso, la divisoria del score a $\sigma_t$ intermedios reparte las partículas en proporción exacta a los pesos de la mezcla $(0.8, 0.2)$.
 
 <!--en:295c4ca9-->
-::: {.slide title="La pérdida DSM condicionada al ruido y las ponderaciones por nivel"}
+::: {.slide title="Pérdida DSM condicionada al ruido y pesos por nivel"}
 
 <!--en:c73ccb7c-->
 [Entrenamiento en todos los niveles]{.kicker}
@@ -1483,7 +1482,7 @@ El **Denoising Diffusion Probabilistic Model (DDPM)** ejecuta una cadena de Mark
 - **Salto a cualquier nivel en una sola extracción:** El entrenamiento nunca simula la cadena de 1000 pasos; muestrea $\mathbf{x}_t$ directamente a partir de $\mathbf{x}_0$ en tiempo $O(1)$, mientras la relación ruido-señal $\bar{\sigma}_t = \sqrt{(1-\bar{\alpha}_t)/\bar{\alpha}_t}$ crece de $0.01$ a $157$.
 
 <!--en:423f39bb-->
-::: {.slide title="Pérdida simple de DDPM y muestreador ancestral de la SDE inversa"}
+::: {.slide title="Pérdida simple de DDPM y muestreador ancestral inverso"}
 
 <!--en:14d08712-->
 [Predicción del ruido y muestreo]{.kicker}
@@ -1513,7 +1512,7 @@ Parametrizar el modelo de score mediante una red de predicción del ruido $\math
 - **Paso exacto de Euler explícito:** DDIM aplica el método de Euler explícito de primer orden a la ODE de flujo de probabilidad VP $\frac{d\bar{\mathbf{x}}}{d\bar{\sigma}} = \mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{x}_t]$, lo que permite realizar 20-50 saltos deterministas.
 
 <!--en:822e4d54-->
-::: {.slide title="Error por salto en DDIM: masas puntuales frente a contracción gaussiana"}
+::: {.slide title="Error por salto en DDIM: masas puntuales y contracción"}
 
 <!--en:802972f9-->
 [Análisis del error de truncamiento de DDIM]{.kicker}
@@ -1530,7 +1529,7 @@ Como DDIM es un método de Euler de primer orden en el reloj $\bar{\sigma}$, su 
   donde $\bar{\alpha}_t = \cos^2\phi_t$ ($0.832\times$ en 10 saltos, $0.964\times$ en 50 saltos).
 
 <!--en:6af1bc06-->
-::: {.slide title="Medición de la contracción y convergencia de los saltos de DDIM"}
+::: {.slide title="Contracción y convergencia de los saltos de DDIM"}
 
 <!--en:60ed9f76-->
 [10 frente a 50 frente a 999 saltos]{.kicker}
@@ -1542,7 +1541,7 @@ Comparación de 10, 50 y 999 (uno por nivel) saltos equiespaciados de DDIM con l
 - **Convergencia de Euler de primer orden:** Pasar de $10$ a $50$ saltos (paso $5\times$ más fino) reduce el error de contracción gaussiana en un factor de $4.7\times$ ($1 - 0.832 = 0.168 \to 1 - 0.964 = 0.036$) y la diferencia final en la mezcla de aprox. $0.08$ a aprox. $0.015$.
 
 <!--en:a6df0def-->
-::: {.slide title="DDIM con scores de mínimos cuadrados recupera los pesos de las modas"}
+::: {.slide title="DDIM con scores ajustados recupera los pesos de las modas"}
 
 <!--en:89b09f02-->
 [Aprendizaje multinivel de extremo a extremo]{.kicker}
@@ -1554,7 +1553,7 @@ Ajuste del modelo lineal de 17 características mediante mínimos cuadrados ridg
 **La regresión multinivel resuelve la ponderación de las modas:** Donde la dinámica de Langevin en un solo nivel con el score *exacto* dejaba un $48\%$ de las muestras en la moda ligera, DDIM de 50 saltos con scores *ajustados por mínimos cuadrados* recupera la masa real del $20\%$ de la moda ligera con un margen de una o dos centésimas y reproduce la trayectoria de DDIM con score exacto a una distancia KS de unas centésimas.
 
 <!--en:0f3c9b85-->
-::: {.slide title="Guiado por clasificador y sin clasificador mediante la regla de Bayes"}
+::: {.slide title="Guiado con y sin clasificador mediante la regla de Bayes"}
 
 <!--en:a4a59926-->
 [Orientación condicional]{.kicker}
@@ -1566,7 +1565,7 @@ Por la regla de Bayes, $\nabla\log p_t(y \mid \mathbf{x}) = \mathbf{s}_y - \math
 - **Ruptura de la cota de curvatura ($\gamma > 1$):** Cuando $\gamma$ es grande, $-\nabla^2\log\tilde{p}_t$ supera la cota universal $1/\sigma_t^2$ de cualquier densidad real con ruido, lo que agudiza y desplaza hacia fuera la moda final.
 
 <!--en:3d9a63eb-->
-::: {.slide title="Medición del desplazamiento de la moda con escalas de guiado altas"}
+::: {.slide title="Desplazamiento de la moda con escalas de guiado altas"}
 
 <!--en:dd02b6e1-->
 [Experimento de guiado]{.kicker}

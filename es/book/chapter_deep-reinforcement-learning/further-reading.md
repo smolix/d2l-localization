@@ -1,5 +1,5 @@
 <!--en:7902ddfd-->
-# Lecturas adicionales
+# Lecturas complementarias
 
 <!--en:c45e1dc7-->
 Cada sección de este capítulo presentó un método y lo evaluó en una tarea pequeña. Quien abra un artículo reciente encontrará variantes de estos métodos, y la mayoría cambia un solo aspecto: un detalle de la actualización, los datos que esta puede usar o lo que restringe. Esta página enumera las variantes más habituales, en el orden del capítulo, con el problema que aborda cada una y lo que modifica, y concluye con recursos de referencia y un proyecto que construye por completo el bucle de postentrenamiento de la :numref:`sec_rl_sequences`.
@@ -77,7 +77,7 @@ La sobreestimación no es el único límite de la razón de actualización. :cit
 ## Modelos, imaginación y búsqueda
 
 <!--en:ef7763ae-->
-El planificador de la :numref:`sec_model_based` consume miles de evaluaciones del modelo por paso real y solo confía en él cerca de los datos; los métodos siguientes aprovechan un modelo aprendido de otra manera. Dyna :cite:`Sutton.1990` lo emplea para imaginar transiciones adicionales destinadas a un método sin modelo; el modelo por recuentos de la :numref:`sec_qlearning` impulsa así actualizaciones de Q-learning entre pasos reales. MBPO :cite:`Janner.Fu.Zhang.ea.2019` mantiene cortos los despliegues imaginados (unos pocos pasos que parten de estados del búfer de repetición) y los mezcla en los lotes del actor-crítico suave, de modo que el error acumulado del modelo se mantiene pequeño. REDQ, visto en el tema anterior, igualó la eficiencia muestral de MBPO sin usar un modelo, lo que sugiere que gran parte de la ganancia de MBPO provenía de un mayor número de actualizaciones por paso real.
+El planificador de la :numref:`sec_model_based` consume miles de evaluaciones del modelo por paso real y solo confía en él cerca de los datos; los métodos siguientes aprovechan un modelo aprendido de otra manera. Dyna :cite:`Sutton.1990` lo emplea para imaginar transiciones adicionales destinadas a un método sin modelo; el modelo por recuentos de la :numref:`sec_qlearning` impulsa así actualizaciones de Q-learning entre pasos reales. MBPO :cite:`Janner.Fu.Zhang.ea.2019` mantiene cortos los despliegues imaginados (unos pocos pasos que parten de estados del búfer de repetición) y los mezcla en los lotes del actor-crítico suave, de modo que la acumulación del error del modelo se mantiene pequeña. REDQ, visto en el tema anterior, igualó la eficiencia muestral de MBPO sin usar un modelo, lo que sugiere que gran parte de la ganancia de MBPO provenía de un mayor número de actualizaciones por paso real.
 
 <!--en:ae2866c9-->
 PETS :cite:`Chua.Calandra.McAllister.ea.2018` ajusta un ensamble de redes probabilísticas y planifica a partir de muestras extraídas de él mediante el método de entropía cruzada. Los miembros coinciden donde los datos son densos y discrepan fuera de esas regiones, de modo que su desacuerdo señala dónde no conviene confiar en un plan. Dreamer :cite:`Hafner.Pasukonis.Ba.ea.2025` aprende un modelo recurrente de la dinámica en un espacio latente aprendido, a partir de imágenes, y entrena el actor y el crítico por completo con trayectorias latentes imaginadas, con una única configuración de hiperparámetros en numerosos dominios.
@@ -149,7 +149,7 @@ Junto con los recursos fundamentales del :numref:`chap_reinforcement_learning` (
 - [RL Baselines3 Zoo](https://github.com/DLR-RM/rl-baselines3-zoo) :cite:`Raffin.Hill.Gleave.ea.2021` incluye hiperparámetros ajustados por entorno para PPO (:numref:`sec_ppo`), DQN (:numref:`sec_dqn`) y SAC (:numref:`sec_sac`).
 
 <!--en:79721658-->
-- [rliable](https://github.com/google-research/rliable) :cite:`Agarwal.Schwarzer.Castro.ea.2021` proporciona intervalos de confianza de bootstrap estratificado y perfiles de rendimiento para comparar ejecuciones de aprendizaje por refuerzo profundo con un número reducido de semillas.
+- [rliable](https://github.com/google-research/rliable) :cite:`Agarwal.Schwarzer.Castro.ea.2021` proporciona intervalos de confianza de bootstrap estratificado y perfiles de rendimiento para comparar ejecuciones de RL profundo con un número reducido de semillas.
 
 <!--en:47df5cc5-->
 - La revisión de :citet:`Levine.Kumar.Tucker.ea.2020` continúa la :numref:`sec_offline` desde el diagnóstico tabular hasta los métodos profundos sin interacción con el entorno.
@@ -176,7 +176,7 @@ La :numref:`sec_rl_sequences` ensambla la actualización de postentrenamiento y 
 4. **El criterio para la reutilización.** Con $\beta = 0$ y el mismo tamaño de paso, cuatro épocas por grupo deberían alcanzar una tasa de éxito de 0.9 con aproximadamente la mitad de las respuestas muestreadas que necesita una época, en cada semilla que pruebe, mientras la fracción de recorte aumenta de la primera época a la cuarta.
 
 <!--en:dd0af492-->
-5. **El criterio para la penalización.** En la tarea del verificador de un solo token con el comprobador permisivo de la :numref:`sec_rl_sequences`, use el peso dejando uno fuera de la :numref:`sec_baselines` y $\beta = 1/2$, y entrene hasta que la política se estabilice. Con la pérdida $k_3$, la respuesta comodín debería conservar aproximadamente la mitad de la probabilidad en `8*8`, el maximizador de la función objetivo con la KL en la dirección opuesta (ejercicio :exref:`ex_rl-sequences-kl-loss`); con la penalización incorporada en la recompensa debería mantenerse por debajo del dos por ciento, el óptimo inclinado. Explique por qué el peso dejando uno fuera es necesario para obtener estos dos valores y qué cambiaría la estandarización por grupo.
+5. **El criterio para la penalización.** En la tarea del verificador de un solo token con el comprobador permisivo de la :numref:`sec_rl_sequences`, use el peso dejando uno fuera de la :numref:`sec_baselines` y $\beta = 1/2$, y entrene hasta que la política se estabilice. Con la pérdida $k_3$, la respuesta evasiva debería conservar aproximadamente la mitad de la probabilidad en `8*8`, el maximizador de la función objetivo con la KL en la dirección opuesta (ejercicio :exref:`ex_rl-sequences-kl-loss`); con la penalización incorporada en la recompensa debería mantenerse por debajo del dos por ciento, el óptimo inclinado. Explique por qué el peso dejando uno fuera es necesario para obtener estos dos valores y qué cambiaría la estandarización por grupo.
 
 <!--en:829dcf23-->
 [Discusiones](https://d2l.discourse.group/t/36873)

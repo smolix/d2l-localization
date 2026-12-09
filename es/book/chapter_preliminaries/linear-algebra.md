@@ -14,7 +14,7 @@ donde $\mathbf{b}$ se suma a cada fila mediante broadcasting (:numref:`fig_la_ma
 ![Puntuaciones de un clasificador lineal para un minilote de 256 imágenes y 10 categorías. La fila $i$ de $\mathbf{X}$ contiene la imagen $i$ y la columna $j$ de $\mathbf{W}$ contiene los pesos de la categoría $j$. Ambas se combinan para obtener la puntuación $o_{ij}$.](../img/linear-algebra-matmul.svg)
 
 <!--en:d4361331-->
-En esta sección llegaremos a $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$ a partir de escalares, vectores, matrices y tensores. Para ello estudiaremos las reducciones, los productos escalares (dot products) y los productos de matrices. Concluiremos con las *normas* y los *valores propios* (eigenvalues). Para consultar las convenciones de notación, véase el resumen correspondiente (:numref:`chap_notation`).
+En esta sección llegaremos a $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$ a partir de escalares, vectores, matrices y tensores. Para ello estudiaremos las reducciones, los productos escalares (dot products) y los productos de matrices. Concluiremos con las *normas* y los *valores propios*. Para consultar las convenciones de notación, véase el resumen correspondiente (:numref:`chap_notation`).
 
 <!--en:2a9f53fc-->
 ## Escalares, vectores, matrices y tensores
@@ -251,7 +251,7 @@ Si la matriz de pesos de cada capa no mantiene, en promedio, un factor de cambio
 ## Resumen
 
 <!--en:2339a129-->
-El álgebra lineal permite expresar de forma compacta los modelos que procesan un minilote completo. Al apilar $256$ imágenes aplanadas en la matriz $\mathbf{X} \in \mathbb{R}^{256 \times 784}$, calculamos las $2{,}560$ puntuaciones de las categorías mediante $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$. Las reducciones combinan elementos a lo largo de los ejes especificados (`keepdims=True` conserva el eje con longitud $1$ para el broadcasting). Con los productos escalares $\mathbf{x}^\top\mathbf{y} = \sum_i x_i y_i$ se calculan los productos de matrices por vectores $\mathbf{A}\mathbf{x}$ y los productos de matrices $\mathbf{A}\mathbf{B}$ (estos últimos tienen un costo de $\approx 2mkn$ FLOP). Las normas ($\ell_2$, $\ell_1$, $\ell_p$, de Frobenius y espectral) miden la magnitud de vectores y matrices. Los productos escalares normalizados dan la similitud coseno $\cos\theta = \mathbf{x}^\top\mathbf{y}/(\|\mathbf{x}\|\|\mathbf{y}\|)$. Los vectores propios ($\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$) explican por qué, al multiplicar repetidamente por la misma matriz, cada componente en una dirección propia cambia por un factor de $\lambda^k$. Para una matriz que no es simétrica, los valores singulares miden el estiramiento y el mayor de ellos es la norma espectral.
+El álgebra lineal permite expresar de forma compacta los modelos que procesan un minilote completo. Al apilar $256$ imágenes aplanadas en la matriz $\mathbf{X} \in \mathbb{R}^{256 \times 784}$, calculamos las $2{,}560$ puntuaciones de las categorías mediante $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$. Las reducciones combinan elementos a lo largo de los ejes especificados (`keepdims=True` conserva el eje con longitud $1$ para el broadcasting). Con los productos escalares $\mathbf{x}^\top\mathbf{y} = \sum_i x_i y_i$ se calculan los productos de matrices por vectores $\mathbf{A}\mathbf{x}$ y la multiplicación de matrices $\mathbf{A}\mathbf{B}$ (con un costo de $\approx 2mkn$ FLOP). Las normas ($\ell_2$, $\ell_1$, $\ell_p$, de Frobenius y espectral) miden la magnitud de vectores y matrices. Los productos escalares normalizados dan la similitud coseno $\cos\theta = \mathbf{x}^\top\mathbf{y}/(\|\mathbf{x}\|\|\mathbf{y}\|)$. Los vectores propios ($\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$) explican por qué, al multiplicar repetidamente por la misma matriz, cada componente en una dirección propia cambia por un factor de $\lambda^k$. Para una matriz que no es simétrica, los valores singulares miden el estiramiento y el mayor de ellos es la norma espectral.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -343,13 +343,13 @@ El álgebra lineal como motor de cálculo del aprendizaje profundo<br>**tensores
 ::: {.slide title="Escalares y vectores: dimensionalidad del vector frente a orden del tensor"}
 
 <!--en:b47479c8-->
-[Elementos básicos]{.kicker}
+[Bloques básicos]{.kicker}
 
 <!--en:3cca4604-->
-- **Escalares ($x \in \mathbb{R}$):** Tensores de orden $0^\textrm{th}$ con forma vacía `()` (p. ej., la pérdida $\mathcal{L}$ o la tasa de aprendizaje $\eta$)
+- **Escalares ($x \in \mathbb{R}$):** Tensores de orden $0^\textrm{th}$ con forma vacía `()` (p. ej., la pérdida $\mathcal{L}$ o la tasa de aprendizaje $\eta$).
 
 <!--en:a2ecb13e-->
-- **Vectores ($\mathbf{x} \in \mathbb{R}^d$):** Tensores de orden $1^\textrm{st}$ y forma `(d,)` que en notación matemática se representan como vectores columna $\mathbf{x} = [x_1, \ldots, x_d]^\top$
+- **Vectores ($\mathbf{x} \in \mathbb{R}^d$):** Tensores de orden $1^\textrm{st}$ y forma `(d,)` que en notación matemática se representan como vectores columna $\mathbf{x} = [x_1, \ldots, x_d]^\top$.
 
 <!--en:e6868c4a-->
 - **Dos términos que suelen confundirse:** La **dimensionalidad** $d$ de un vector es su longitud en el eje 0 (`len(x)`). El **orden (rango)** de un tensor es su número de ejes (`ndim`). Un vector de dimensión $784$ es un tensor de orden $1^\textrm{st}$.
@@ -367,7 +367,7 @@ El álgebra lineal como motor de cálculo del aprendizaje profundo<br>**tensores
 - **Transpuesta ($[\mathbf{A}^\top]_{ij} = a_{ji}$):** Los elementos se reflejan respecto a la diagonal principal y la forma cambia según $(m, n) \to (n, m)$.
 
 <!--en:daf1a779-->
-- **Matrices simétricas ($\mathbf{S} = \mathbf{S}^\top$):** Matrices de covarianza $\frac{1}{n}\mathbf{X}^\top\mathbf{X}$ para datos centrados y hessianas $\nabla^2 \mathcal{L}$
+- **Matrices simétricas ($\mathbf{S} = \mathbf{S}^\top$):** Matrices de covarianza $\frac{1}{n}\mathbf{X}^\top\mathbf{X}$ para datos centrados y hessianas $\nabla^2 \mathcal{L}$.
 
 <!--en:36dfe6ca-->
 ::: {.slide title="Tensores de orden superior y aritmética elemento a elemento (Hadamard)"}
@@ -425,7 +425,7 @@ El álgebra lineal como motor de cálculo del aprendizaje profundo<br>**tensores
 ::: {.slide title="Similitud coseno y desigualdad de Cauchy-Schwarz"}
 
 <!--en:3dda3eba-->
-[Ángulos en espacios de dimensión alta]{.kicker}
+[Ángulos en altas dimensiones]{.kicker}
 
 <!--en:5e1a83b4-->
 - Al dividir el producto escalar por el producto de las longitudes euclidianas, se obtiene la **similitud coseno** en cualquier dimensión $d$:
@@ -497,7 +497,7 @@ El álgebra lineal como motor de cálculo del aprendizaje profundo<br>**tensores
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:2d84dbac-->
-El minilote `X` tiene forma `(256, 784)` y contiene una imagen aplanada por fila. La matriz de pesos `W_T` se almacena por filas y tiene forma `(10, 784)`.
+Dado el minilote `X` de forma `(256, 784)` (una imagen aplanada por fila) y la matriz de pesos `W_T` almacenada por filas con forma `(10, 784)`:
 
 <!--en:5fc52908-->
 1. ¿Por qué falla `X @ W_T`? ¿Qué expresión calcula la matriz de logits de forma `(256, 10)`?
@@ -528,9 +528,9 @@ El minilote `X` tiene forma `(256, 784)` y contiene una imagen aplanada por fila
 
 <!--en:a19b37a7-->
 - Toda norma $\|\cdot\|$ satisface $\|\alpha\mathbf{x}\| = |\alpha|\|\mathbf{x}\|$, $\|\mathbf{x} + \mathbf{y}\| \leq \|\mathbf{x}\| + \|\mathbf{y}\|$ y $\|\mathbf{x}\| > 0$ para $\mathbf{x} \neq \mathbf{0}$:
-  - **Euclidiana ($\ell_2$):** $\|\mathbf{x}\|_2 = \sqrt{\sum_i x_i^2}$ (para $(3, -4)$, $\|\mathbf{x}\|_2 = 5$)
-  - **De Manhattan ($\ell_1$):** $\|\mathbf{x}\|_1 = \sum_i |x_i|$ (para $(3, -4)$, $\|\mathbf{x}\|_1 = 7$)
-  - **$\ell_p$ y de Frobenius:** $\|\mathbf{x}\|_p = (\sum_i |x_i|^p)^{1/p}$, $\|\mathbf{A}\|_\textrm{F} = \sqrt{\sum_{i,j} a_{ij}^2}$
+  - **Euclidiana ($\ell_2$):** $\|\mathbf{x}\|_2 = \sqrt{\sum_i x_i^2}$ (para $(3, -4)$, $\|\mathbf{x}\|_2 = 5$).
+  - **De Manhattan ($\ell_1$):** $\|\mathbf{x}\|_1 = \sum_i |x_i|$ (para $(3, -4)$, $\|\mathbf{x}\|_1 = 7$).
+  - **$\ell_p$ y de Frobenius:** $\|\mathbf{x}\|_p = (\sum_i |x_i|^p)^{1/p}$, $\|\mathbf{A}\|_\textrm{F} = \sqrt{\sum_{i,j} a_{ij}^2}$.
 
 <!--en:e2f67264-->
 ::: {.slide title="Por qué importa la elección de la norma: valores atípicos, decaimiento de pesos y dispersidad"}
@@ -588,7 +588,7 @@ El minilote `X` tiene forma `(256, 784)` y contiene una imagen aplanada por fila
 - El objetivo de mantener los factores de estiramiento de cada capa (sus valores singulares) cerca de $1$ motiva el uso de la **inicialización de Xavier o de He**, las **conexiones residuales** y **LayerNorm**.
 
 <!--en:dc9c827f-->
-::: {.slide title="Resumen de las operaciones de álgebra lineal, sus formas y sus usos"}
+::: {.slide title="Resumen: operaciones de álgebra lineal, formas y funciones"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

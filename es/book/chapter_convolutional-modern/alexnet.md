@@ -11,7 +11,7 @@ El punto de inflexión llegó con el concurso ImageNet de 2012. Había que disti
 ## Características aprendidas, datos y hardware
 
 <!--en:fd231cf1-->
-¿Qué patrones descubrió la retropropagación (backpropagation) en ImageNet que los descriptores diseñados a mano pasaban por alto? La :numref:`fig_filters` muestra los 96 núcleos (kernel) de $11 \times 11$ que aprendió la primera capa convolucional de AlexNet. Algunos son detectores de bordes y frecuencias espaciales con distintas orientaciones. Otros presentan manchas de colores oponentes. La red aprendió estos patrones solo al minimizar la pérdida de clasificación. Las capas más profundas los combinan para representar texturas, partes de objetos y categorías de objetos.
+¿Qué patrones descubrió la retropropagación en ImageNet que los descriptores diseñados a mano pasaban por alto? La :numref:`fig_filters` muestra los 96 núcleos de $11 \times 11$ que aprendió la primera capa convolucional de AlexNet. Algunos son detectores de bordes y frecuencias espaciales con distintas orientaciones. Otros presentan manchas de colores oponentes. La red aprendió estos patrones solo al minimizar la pérdida de clasificación. Las capas más profundas los combinan para representar texturas, partes de objetos y categorías de objetos.
 
 <!--en:32ac17c4-->
 ![Los 96 núcleos que aprendió la primera capa convolucional de AlexNet en ImageNet. Reproducción por cortesía de :citet:`Krizhevsky.Sutskever.Hinton.2012`.](../img/filters.png)
@@ -47,7 +47,7 @@ AlexNet pasa de las cinco capas con parámetros de LeNet a ocho, cinco convoluci
 Tres decisiones de diseño hacen que esta red de mayor tamaño funcione bien. Las dos primeras proceden de la AlexNet original y la tercera es una actualización que incorporamos aquí:
 
 <!--en:1f8fbf30-->
-1. **Activaciones ReLU:** Las sigmoides se saturan. Su derivada es $\le 1/4$, de modo que el producto de las derivadas de K sigmoides es como máximo $4^{-K}$. Al sustituir las sigmoides por $\textrm{ReLU}(x) = \max(x, 0)$, la derivada se mantiene en 1 en las unidades activas. Así se alcanza un error de entrenamiento del 25 % en CIFAR-10 en una sexta parte del tiempo que se necesita con $\tanh$ :cite:`Krizhevsky.Sutskever.Hinton.2012`.
+1. **Activaciones ReLU:** Las sigmoides se saturan y su derivada $\le 1/4$ atenúa los gradientes de las capas profundas en un factor de hasta $4^{-K}$. Al sustituir las sigmoides por $\textrm{ReLU}(x) = \max(x, 0)$, la derivada se mantiene en 1 en las unidades activas. Así se alcanza un error de entrenamiento del 25 % en CIFAR-10 en una sexta parte del tiempo que se necesita con $\tanh$ :cite:`Krizhevsky.Sutskever.Hinton.2012`.
 
 <!--en:acd2e8d2-->
 2. **Dropout:** Aplicar dropout ($p = 0.5$, :numref:`sec_dropout`) después de cada una de las dos capas densas de 4096 unidades evita que el cabezal de clasificación memorice el conjunto de entrenamiento.
@@ -59,7 +59,7 @@ Tres decisiones de diseño hacen que esta red de mayor tamaño funcione bien. La
 `init.MSRAPrelu('in', 0)` extrae los pesos de una distribución normal con varianza $2/n_\textrm{in}$. Esta es la inicialización de He para una ReLU (una PReLU con pendiente 0 en la parte negativa). La red es de tipo `HybridSequential` y `hybridize()` la compila en un único grafo.
 
 <!--en:ef1062f1-->
-Las capas de inicialización diferida (lazy layers) no tienen pesos hasta que el primer minilote (minibatch) determina la forma de esos pesos. Como en LeNet, `Trainer` llama entonces al método `weight_init` del modelo para cada capa.
+Las capas de inicialización diferida no tienen pesos hasta que el primer minilote determina la forma de esos pesos. Como en LeNet, `Trainer` llama entonces al método `weight_init` del modelo para cada capa.
 
 <!--en:8a38b88f-->
 Cada capa recibe su propio inicializador porque, si no se especifica una semilla, un mismo inicializador de Keras devuelve los mismos valores en cada llamada.
@@ -71,7 +71,7 @@ Las capas de NNX generan sus pesos al azar en el constructor, por lo que cada ca
 Para comprobar que el código reproduce la arquitectura de la :numref:`fig_alexnet`, pasamos una imagen ficticia de un solo canal y de $224 \times 224$ píxeles por `layer_summary` y examinamos la forma de cada tensor de salida.
 
 <!--en:caa71645-->
-Cada dimensión coincide con lo que predicen las fórmulas de la :numref:`sec_padding`. La convolución inicial con stride 4 reduce la longitud de cada lado de 224 a $\lfloor (224 - 11)/4 \rfloor + 1 = 54$. Cada capa de max pooling con ventanas superpuestas de $3 \times 3$ y stride 2 reduce esa longitud de $n$ a $\lfloor (n - 3)/2 \rfloor + 1$ ($54 \to 26 \to 12 \to 5$). Como las convoluciones intermedias con relleno (padding) conservan las dimensiones espaciales, al aplanar la salida de la última etapa convolucional obtenemos un vector de $256 \times 5 \times 5 = 6400$ elementos para el cabezal de clasificación denso.
+Cada dimensión coincide con lo que predicen las fórmulas de la :numref:`sec_padding`. La convolución inicial con stride 4 reduce la longitud de cada lado de 224 a $\lfloor (224 - 11)/4 \rfloor + 1 = 54$. Cada capa de max pooling con ventanas superpuestas de $3 \times 3$ y stride 2 reduce esa longitud de $n$ a $\lfloor (n - 3)/2 \rfloor + 1$ ($54 \to 26 \to 12 \to 5$). Como las convoluciones intermedias con relleno conservan las dimensiones espaciales, al aplanar la salida de la última etapa convolucional obtenemos un vector de $256 \times 5 \times 5 = 6400$ elementos para el cabezal de clasificación denso.
 
 <!--en:51e9e5ff-->
 ### Parámetros y operaciones de multiplicación y suma
@@ -221,7 +221,7 @@ AlexNet y las representaciones aprendidas de imágenes<br>**características apr
 - **El avance de AlexNet en 2012:** Se entrenaron 8 capas de extremo a extremo a partir de los píxeles de 1.2 millones de imágenes. Con un ensamble de siete redes, el error top-5 bajó al **15.3 %** (con una sola red, $\approx 18\%$).
 
 <!--en:fc35e159-->
-- **Tres factores decisivos:** Un conjunto de un millón de imágenes, el paralelismo de las GPU y la optimización con la activación ReLU, que no se satura
+- **Tres factores decisivos:** Un conjunto de un millón de imágenes, el paralelismo de las GPU y la optimización con la activación ReLU, que no se satura.
 
 <!--en:80dfeb4e-->
 ::: {.slide title="Descubrimiento de bordes orientados y manchas de color mediante retropropagación"}
@@ -248,7 +248,7 @@ Basta con minimizar la pérdida de entropía cruzada para que las primeras capas
 [Datos frente a capacidad]{.kicker}
 
 <!--en:6dbc0cb9-->
-- **Escala de ILSVRC-2012:** $1.2 \times 10^6$ imágenes de entrenamiento distribuidas en $1{,}000$ categorías ($\sim 1{,}200$ por clase)
+- **Escala de ILSVRC-2012:** $1.2 \times 10^6$ imágenes de entrenamiento distribuidas en $1{,}000$ categorías ($\sim 1{,}200$ por clase).
 
 <!--en:adbb222c-->
 - **Aumento geométrico de datos:** Se extraen recortes aleatorios de $224 \times 224$ de imágenes de $256 \times 256$. Con las dos orientaciones posibles de cada recorte (con o sin volteo horizontal), se obtienen $32^2 \times 2 = 2{,}048$ vistas por imagen.
@@ -308,7 +308,7 @@ AlexNet conserva el diseño general de LeNet. Un tronco convolucional extrae las
 [Optimización y regularización]{.kicker}
 
 <!--en:948d8324-->
-- **1. ReLU sin saturación:** La pendiente $\textrm{ReLU}'(x) = 1$ para $x>0$ evita la atenuación del gradiente por el factor $4^{-K}$ de las sigmoides. En CIFAR-10, con ReLU se alcanza el mismo error de entrenamiento $6\times$ más rápido que con la tangente hiperbólica.
+- **1. ReLU sin saturación:** La pendiente $\textrm{ReLU}'(x) = 1$ para $x>0$ evita la atenuación del gradiente por el factor $4^{-K}$ de las sigmoides (convergencia $6\times$ más rápida en CIFAR-10).
 
 <!--en:0fd172b3-->
 - **2. Ajuste de la varianza de He (2015, actualización de esta sección):** La inicialización $W \sim \mathcal{N}(0, 2/(c_\textrm{i} k^2))$ compensa el efecto de ReLU, que pone a cero la mitad de las activaciones. La AlexNet original usaba $\mathcal{N}(0, 0.01^2)$.
@@ -458,7 +458,7 @@ Al restar los pesos aleatorios iniciales `K0` de los filtros de $11\times 11$ de
 [Repaso de conceptos]{.kicker}
 
 <!--en:3aa51f18-->
-Resolver estas dos cuestiones de sistemas y arquitectura.
+Resolver estas dos cuestiones de sistemas y arquitectura:
 
 <!--en:f2645529-->
 1. **Intensidad aritmética de las primeras capas:** Conv1 tiene $11{,}712$ parámetros de tipo float32 ($46.8\text{ KB}$) y ejecuta $33.9\text{M}$ operaciones de multiplicación y suma por imagen. Dense1 tiene $26.22\text{M}$ parámetros de tipo float32 ($104.9\text{ MB}$) y ejecuta $26.22\text{M}$ operaciones de multiplicación y suma. Con un tamaño del lote $B=1$, ¿cuántas operaciones de multiplicación y suma ejecuta cada capa por byte de pesos leído y cuál es la razón entre los dos valores?
@@ -476,7 +476,7 @@ Resolver estas dos cuestiones de sistemas y arquitectura.
 2. Conv1 reduce la longitud de cada lado según $227 \to \lfloor(227 - 11)/4\rfloor + 1 = 55$. Las capas de max pooling de $3\times 3$ con stride 2 reducen el lado en tres etapas ($55$ $\to$ $27$ $\to$ $13$ $\to$ $6$). Al aplanar el mapa de características final de $256\times 6\times 6$, se obtienen $9{,}216$ unidades, por lo que Dense1 tiene $9216 \times 4096 = 37.7\text{M}$ pesos.
 
 <!--en:7f134bd0-->
-::: {.slide title="Resumen: puntos clave de AlexNet"}
+::: {.slide title="Resumen: ideas clave de AlexNet"}
 
 <!--en:d018528e-->
 [Resumen]{.kicker}

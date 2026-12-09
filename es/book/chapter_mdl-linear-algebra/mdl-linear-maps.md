@@ -136,7 +136,7 @@ seis matrices de $2 \times 2$ mediante su efecto sobre el cuadrado unitario. Una
 rotación de $90^\circ$ en sentido antihorario envía $\mathbf{e}_1$ a
 $\mathbf{e}_2$ y $\mathbf{e}_2$ a $-\mathbf{e}_1$, por lo que sus columnas son
 $(0, 1)$ y $(-1, 0)$. Un cizallamiento (shear) horizontal deja
-intacto $\mathbf{e}_1$ e inclina $\mathbf{e}_2$ hasta $(1, 1)$, desplazando
+intacto $\mathbf{e}_1$ e inclina $\mathbf{e}_2$ hasta $(1, 1)$, de modo que desplaza
 lateralmente cada recta horizontal en proporción a su altura. Los dos últimos
 paneles son cualitativamente distintos: pierden una dimensión y aplanan todo el
 cuadrado, y con él el plano entero, sobre una única recta.
@@ -248,7 +248,7 @@ Conviene señalar dos sutilezas de esta definición. Primero, no basta con que l
 columnas sean perpendiculares: $\operatorname{diag}(1, 10)$ tiene columnas
 perpendiculares de longitudes $1$ y $10$, pero deforma el ángulo de $90^\circ$
 entre $(1, 1)$ y $(1, -1)$ hasta $\arccos(-99/101) \approx 169^\circ$
-(:exref:`ex_mdl-geometry-linear-algebraic-ops-angle-preserving`). Segundo, el
+(ejercicio :exref:`ex_mdl-geometry-linear-algebraic-ops-angle-preserving`). Segundo, el
 nombre «ortogonal» se reserva para matrices cuadradas. Una matriz alta de
 $n \times k$ con $k < n$ columnas ortonormales sigue conservando las longitudes,
 pero incrusta $\mathbb{R}^k$ en un espacio mayor $\mathbb{R}^n$ y, por tanto, no
@@ -780,7 +780,7 @@ positivo conserva la orientación, uno negativo la invierte y uno nulo colapsa
 el cuadrado.
 
 <!--en:4a9f4d35-->
-![El determinante como área con signo para nuestros tres ejemplos de $2 \times 2$. El cuadrado unitario (en línea discontinua) se transforma en la región generada por las columnas. (a) $\mathbf{A}$, con determinante $5$: las columnas conservan el orden antihorario (flecha curva). (b) $\mathbf{A}$ con sus columnas intercambiadas, determinante $-5$: el mismo paralelogramo con orientación invertida. (c) $\mathbf{B}$, determinante $0$: el cuadrado colapsa sobre un segmento de la recta $y = 2x$. El panel (c) está dibujado a la mitad de la escala de (a) y (b).](../img/mdl-la-determinant.svg)
+![El determinante como área con signo para los tres ejemplos de $2 \times 2$. El cuadrado unitario (en línea discontinua) se transforma en la región generada por las columnas. (a) $\mathbf{A}$, con determinante $5$: las columnas conservan el orden antihorario (flecha curva). (b) $\mathbf{A}$ con sus columnas intercambiadas, determinante $-5$: el mismo paralelogramo con orientación invertida. (c) $\mathbf{B}$, determinante $0$: el cuadrado colapsa sobre un segmento de la recta $y = 2x$. El panel (c) está dibujado a la mitad de la escala de (a) y (b).](../img/mdl-la-determinant.svg)
 
 <!--en:17e36f2d-->
 La fórmula de base por altura resuelve el caso del plano. Para pasar a $n$
@@ -1060,8 +1060,8 @@ otra vez en el resto de este capítulo:
 
    por lo que $\det\mathbf{Q} = \pm 1$. Los movimientos rígidos nunca cambian
    el volumen, y el signo distingue en el plano las rotaciones que conservan la
-   orientación ($\det = +1$) de las reflexiones que la invierten ($\det = -1$)
-   (:numref:`subsec_mdl-orthogonal-matrices`).
+   orientación ($\det = +1$) de las reflexiones que la invierten
+   ($\det = -1$; véase la :numref:`subsec_mdl-orthogonal-matrices`).
 
 <!--en:12aa97d1-->
 ### Invertibilidad y determinante
@@ -1189,7 +1189,7 @@ determinante $10^{-400}$ es tan diminuto que sufre subdesbordamiento (underflow)
 precisión doble. En segundo lugar, el cizallamiento extremo
 $\left(\begin{smallmatrix}1 & 10^8\\ 0 & 1\end{smallmatrix}\right)$ tiene
 determinante $1$, pero cambiar su elemento inferior izquierdo en solo $10^{-8}$
-lo vuelve singular (:exref:`ex_mdl-geometry-linear-algebraic-ops-det-near-singular`).
+lo vuelve singular (ejercicio :exref:`ex_mdl-geometry-linear-algebraic-ops-det-near-singular`).
 
 <!--en:ee7d19fe-->
 A continuación calculamos ambos determinantes (con `slogdet` para el primero, a
@@ -1345,7 +1345,7 @@ Las matrices como transformaciones lineales<br>**geometría de columnas · compo
 - **Capas afines ($\mathbf{W}\mathbf{x} + \mathbf{b}$):** Una traslación por un sesgo no nulo desplaza el origen ($\mathbf{0} \mapsto \mathbf{b}$), de modo que una capa afín es una transformación lineal seguida de un desplazamiento.
 
 <!--en:92d5d6a9-->
-::: {.slide title="La multiplicación de matrices es composición de transformaciones"}
+::: {.slide title="Multiplicar matrices es componer transformaciones"}
 
 <!--en:bfe139b3-->
 [Composición]{.kicker}
@@ -1397,7 +1397,7 @@ Las matrices como transformaciones lineales<br>**geometría de columnas · compo
 - **Ejes conservados frente a ejes sumados:** `'bhij,bhtj->bhit'` conserva el lote $b$, la cabeza $h$, la consulta $i$ y la clave $t$, y suma sobre la anchura de características $j$.
 
 <!--en:a865184c-->
-- **Trampa del orden de contracción:** Evaluar $\mathbf{A}(\mathbf{B}\mathbf{v})$ requiere $2n^2$ operaciones frente a $n^3$ para $(\mathbf{A}\mathbf{B})\mathbf{v}$.
+- **Riesgo en el orden de contracción:** Evaluar $\mathbf{A}(\mathbf{B}\mathbf{v})$ requiere $2n^2$ operaciones frente a $n^3$ para $(\mathbf{A}\mathbf{B})\mathbf{v}$.
 
 <!--en:9fa0b371-->
 ::: {.slide title="Espacio columna y espacio nulo de una matriz"}
@@ -1572,10 +1572,10 @@ Para una matriz cuadrada $\mathbf{A}$ de $n \times n$, ser inyectiva y ser sobre
 - **Cinco equivalencias unificadas para matrices de $n \times n$:** Invertible $\iff$ columnas independientes $\iff$ $\ker\mathbf{A} = \{\mathbf{0}\}$ $\iff$ $\operatorname{rank}\mathbf{A} = n$ $\iff$ $\det\mathbf{A} \neq 0$.
 
 <!--en:3db4b4b5-->
-::: {.slide title="Por qué el tamaño del determinante no mide el condicionamiento"}
+::: {.slide title="Por qué el determinante no mide el condicionamiento"}
 
 <!--en:a6dc8563-->
-[Trampas numéricas]{.kicker}
+[Riesgos numéricos]{.kicker}
 
 <!--en:4503e8cf-->
 - **Dos modos de fallo opuestos:** Un determinante diminuto no implica una matriz casi singular, y $\det = 1$ no implica una matriz bien condicionada:
@@ -1601,7 +1601,7 @@ Para una matriz cuadrada $\mathbf{A}$ de $n \times n$, ser inyectiva y ser sobre
 - **Verdadera cercanía a la singularidad:** El cociente $\kappa(\mathbf{A}) = \sigma_1/\sigma_n$, y no $\det\mathbf{A}$, mide cuán cerca está una matriz de colapsar el espacio.
 
 <!--en:bb2516b3-->
-::: {.slide title="Repaso de conceptos: transformaciones lineales, rango y determinantes"}
+::: {.slide title="Repaso de conceptos: aplicaciones, rango y determinante"}
 
 <!--en:26a317d8-->
 [Repaso de conceptos]{.kicker}

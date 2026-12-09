@@ -34,9 +34,9 @@ estimar entonces $\ell'(\theta)$ únicamente a partir de muestras?
 <!--en:b1d3ee51-->
 El cálculo ofrece dos respuestas fundamentalmente distintas. Ambas expresan la
 esperanza como una integral (:numref:`sec_mdl-integral_calculus`) e introducen
-la derivada dentro de ella. A partir de ahí divergen: el estimador de *función
+la derivada dentro de ella. A partir de ahí divergen: el estimador *con la función
 score* deriva la densidad de probabilidad sin tocar las muestras, mientras que
-el estimador *por trayectoria* (pathwise) deriva las muestras sin
+el estimador *por reparametrización* (pathwise) deriva las muestras sin
 tocar la densidad del ruido. Ninguno de los dos métodos domina en todos los
 escenarios, y compararlos (:numref:`subsec_mdl-stochastic-gradient-estimators`)
 es el objetivo central de esta sección. Primero recordamos brevemente cómo se
@@ -177,8 +177,8 @@ log-sum-exp. Al aplicar la regla de la cadena y la
 obtenemos
 
 <!--en:e600e67b-->
-El miembro derecho es la media de $x$ bajo la densidad *inclinada*
-exponencialmente (tilted), proporcional a $e^{\theta x}p(x)$. Para la
+El miembro derecho es la media de $x$ bajo la densidad *inclinada* (tilted)
+exponencialmente, proporcional a $e^{\theta x}p(x)$. Para la
 densidad normal estándar, completar el cuadrado mediante
 $\theta z-\tfrac12z^2=\tfrac12\theta^2-\tfrac12(z-\theta)^2$ muestra que la
 densidad inclinada es $\mathcal N(\theta,1)$ y que
@@ -189,7 +189,7 @@ identidad como la derivada $A'(\eta)$ de la función log-partición en la
 :numref:`sec_mdl-exponential-family`.
 
 <!--en:1b3e03ee-->
-## Gradientes de función score y por trayectoria
+## Gradientes con la función score y por reparametrización
 
 <!--en:94ff0dca-->
 Al aplicar el intercambio a una pérdida esperada se obtiene la integral
@@ -201,7 +201,7 @@ extraer muestras de ella. Dos identidades sencillas reescriben esta integral de
 nuevo como una esperanza que se puede estimar con muestras.
 
 <!--en:19b0f589-->
-### El estimador de función score
+### El estimador con la función score
 
 <!--en:1dc30004-->
 Sea $p_{\boldsymbol\theta}$ una densidad parametrizada por
@@ -250,7 +250,7 @@ Una buena elección de $b$ puede reducir considerablemente la varianza de la
 estimación.
 
 <!--en:973453ba-->
-### El estimador por trayectoria
+### El estimador por reparametrización
 
 <!--en:bccdef04-->
 La segunda identidad devuelve a la muestra la memoria de $\boldsymbol\theta$. A
@@ -261,7 +261,7 @@ $\boldsymbol\theta$. Por ejemplo, una variable aleatoria normal
 $\mathcal N(\mu,\sigma^2)$ es solo $\mu+\sigma z$ con $z\sim\mathcal N(0,1)$.
 Al reescribir la esperanza como una integral sobre $\mathbf z$, se elimina por
 completo $\boldsymbol\theta$ de la densidad, de modo que el intercambio produce
-la **identidad por trayectoria**:
+la **identidad de reparametrización**:
 
 <!--en:aeefe2e5-->
 En lugar de derivar la densidad, este estimador deriva directamente a través de
@@ -287,13 +287,13 @@ pasar por alto. Consideremos la función escalón $g(x)=\mathbf{1}(x>0)$, que
 vale $1$ para $x$ positivo y $0$ en caso contrario, con $X=\theta+z$. La
 esperanza exacta $\mathbb{E}[g(X)]=P(z>-\theta)$ tiene derivada
 $\varphi(\theta)=e^{-\theta^2/2}/\sqrt{2\pi}$, que vale aproximadamente $0.13$
-en $\theta=1.5$. Sin embargo, la muestra por trayectoria
+en $\theta=1.5$. Sin embargo, la muestra por reparametrización
 $\partial_\theta\mathbf{1}(\theta+z>0)$ es $0$ para todo $z$ salvo en el único
 punto $z=-\theta$ (un suceso de probabilidad cero), de modo que el estimador
-por trayectoria devuelve $0$ con probabilidad $1$. En cambio, la muestra de
+por reparametrización devuelve $0$ con probabilidad $1$. En cambio, la muestra con la
 función score $\mathbf{1}(x>0)\,z$ tiene esperanza
 $\int_{-\theta}^\infty z\,\varphi(z)\,dz=\bigl[-\varphi(z)\bigr]_{-\theta}^\infty=\varphi(\theta)$
-y recupera la derivada exacta. Como el estimador de función score nunca deriva
+y recupera la derivada exacta. Como el estimador con la función score nunca deriva
 a través de $g$ ni del paso de muestreo, se aplica igual de bien a pérdidas
 discontinuas y a distribuciones discretas como las elecciones de Bernoulli o
 categóricas, donde no existe ningún camino diferenciable desde
@@ -306,9 +306,9 @@ $\boldsymbol\theta$ hasta la muestra.
 Ya disponemos de dos estimadores insesgados de la misma derivada, y nuestro
 ejemplo a lo largo de la sección, $\ell(\theta)=\mathbb{E}[X^2]$ con
 $X=\theta+z$, es lo bastante sencillo como para calcular la varianza de ambos a
-mano. En el estimador por trayectoria, una sola muestra aporta
+mano. En el estimador por reparametrización, una sola muestra aporta
 $\partial_\theta(\theta+z)^2 = 2X$, cuya varianza es $\textrm{Var}(2X)=4$. En
-el estimador de función score, el score de la familia normal de localización es
+el estimador con la función score, el score de la familia normal de localización es
 $\partial_\theta\log p_\theta(X)=X-\theta=z$, por lo que una muestra aporta
 $X^2z$, o $(X^2-b)z$ si se usa un nivel de referencia $b$. Para hallar la
 varianza de $X^2z$, utilizamos los momentos de la normal estándar
@@ -324,14 +324,14 @@ $\theta^4+14\theta^2+15$. El nivel de referencia constante que minimiza la
 varianza resulta ser $b^\star=\theta^2+3$, lo que reduce la varianza a
 $8\theta^2+6$ (ejercicio :exref:`ex_mdl-integral-calculus-quartic-estimators`).
 En $\theta=1.5$, las tres desviaciones estándar por muestra son $2$ para el
-estimador por trayectoria, $7.18$ para el estimador de función score simple y
-$4.90$ para el estimador de función score con el nivel de referencia óptimo.
+estimador por reparametrización, $7.18$ para el estimador simple con la función score y
+$4.90$ para el estimador con la función score y el nivel de referencia óptimo.
 Aunque el nivel de referencia ayuda notablemente, no logra cerrar la brecha
 para esta pérdida, ya que $8\theta^2+6>4$ para todo $\theta$.
 
 <!--en:ebeef0a1-->
 Pongamos a prueba las tres predicciones en forma cerrada en una sola simulación
-de Monte Carlo. Como la derivada por trayectoria es solo $2x_i$, ni siquiera
+de Monte Carlo. Como la derivada por reparametrización es solo $2x_i$, ni siquiera
 necesitamos diferenciación automática aquí. Si el álgebra es correcta, las tres
 desviaciones estándar muestrales deberían situarse cerca de $2$, $7.18$ y
 $4.90$, y cada media muestral debería quedar a unos pocos errores estándar
@@ -341,26 +341,26 @@ $\mathrm{sd}/\sqrt n$ de la derivada exacta $3$.
 En ejecuciones habituales, las tres medias se sitúan a un par de errores
 estándar de $3$, y las desviaciones estándar empíricas coinciden con las
 predicciones en forma cerrada salvo un pequeño porcentaje. Para un presupuesto
-fijo de muestras, la estimación por trayectoria es unas $3.6$ veces más exacta
-que la estimación de función score simple; de forma equivalente, el estimador
-de función score simple necesita aproximadamente trece veces más muestras para
+fijo de muestras, la estimación por reparametrización es unas $3.6$ veces más exacta
+que la estimación simple con la función score; de forma equivalente, el estimador
+simple con la función score necesita aproximadamente trece veces más muestras para
 alcanzar la misma precisión.
 
 <!--en:725435cb-->
-Sin embargo, sería un error concluir que el estimador por trayectoria tiene
+Sin embargo, sería un error concluir que el estimador por reparametrización tiene
 siempre menor varianza. Consideremos una pérdida oscilante
 $g(x)=\sin(\omega x)$, para la cual la derivada exacta de la esperanza es
-$\omega\cos(\omega\theta)e^{-\omega^2/2}$. La muestra por trayectoria
+$\omega\cos(\omega\theta)e^{-\omega^2/2}$. La muestra por reparametrización
 $\omega\cos(\omega X)$ crece con la frecuencia $\omega$ y tiene una desviación
-estándar cercana a $\omega/\sqrt2$, mientras que la muestra de función score
+estándar cercana a $\omega/\sqrt2$, mientras que la muestra con la función score
 $\sin(\omega X)\,z$ tiene una desviación estándar de como máximo
 $\sqrt{\mathbb{E}[z^2]}=1$ porque $|\sin|\le1$. Siempre que un integrando
 oscile rápidamente, su derivada puede ser enorme aunque sus valores permanezcan
-acotados. Comparemos ambos estimadores en $\omega=1$ y $\omega=3$, reutilizando
+acotados. Comparemos ambos estimadores en $\omega=1$ y $\omega=3$ con
 las muestras ya extraídas.
 
 <!--en:c418b70d-->
-Incluso en $\omega=1$, el estimador de función score ya presenta la menor
+Incluso en $\omega=1$, el estimador con la función score ya presenta la menor
 dispersión (aproximadamente $0.5$ frente a $0.7$), y en $\omega=3$ gana por un
 factor de tres (aproximadamente $0.7$ frente a $2.1$). Ambas medias muestrales
 coinciden con las derivadas exactas dentro de un margen de unos pocos errores
@@ -368,8 +368,8 @@ estándar.
 
 <!--en:c9dee437-->
 Ninguno de los dos estimadores domina en todos los problemas. El estimador por
-trayectoria deriva $g$, por lo que su varianza crece cuando $g'$ es grande; el
-estimador de función score multiplica $g$ por el score, por lo que su varianza
+reparametrización deriva $g$, por lo que su varianza crece cuando $g'$ es grande; el
+estimador con la función score multiplica $g$ por el score, por lo que su varianza
 crece cuando la propia $g$ es grande. En ambos casos, la desviación estándar por
 muestra $\sigma$ determina cuántas muestras se necesitan para lograr una
 exactitud dada. Como $\sigma$ también depende de la distribución de la que
@@ -390,7 +390,7 @@ el parámetro, los términos de frontera de la regla de Leibniz. La identidad de
 la función score deriva la log-densidad; sirve para pérdidas arbitrarias $g$ y
 variables aleatorias discretas, aunque sus muestras escalan con la magnitud de
 $g$ y pueden resultar ruidosas sin un buen nivel de referencia. La identidad
-por trayectoria deriva a través de una muestra reparametrizada; requiere que
+de reparametrización deriva a través de una muestra reparametrizada; requiere que
 $g$ sea diferenciable y suele lograr, aunque no siempre, una varianza mucho
 menor. Dado que ambos estimadores tienen una raíz del error cuadrático medio
 igual a $\sigma/\sqrt n$ (:numref:`subsec_mdl-monte-carlo`), la desviación
@@ -409,7 +409,7 @@ problema dado.
        ¿Qué parte del resultado produce el intercambio directo de la
        :eqref:`eq_mdl-diff-under-integral` y qué parte omite?
     1. En el soporte, $\log p_\theta(x)=-\log\theta$. Calcule la
-       esperanza del estimador de función score
+       esperanza del estimador con la función score
        $X^2\,\partial_\theta\log p_\theta(X)$
        de la :eqref:`eq_mdl-score-function-gradient`. A continuación, sea $g$
        continua en $[0,\infty)$. Demuestre que la media de
@@ -419,7 +419,7 @@ problema dado.
        sesgo como estimación de $\frac{d}{d\theta}\mathbb{E}[g(X)]$, en función
        de $g(\theta)$ y $\theta$?
     1. Escriba $X=\theta U$ con $U$ uniforme en $[0,1]$ y calcule la
-       esperanza del estimador por trayectoria
+       esperanza del estimador por reparametrización
        de la :eqref:`eq_mdl-pathwise-gradient`. ¿Por qué no necesita ningún
        término de frontera, aunque el soporte de $X$ se desplace con $\theta$?
    :exlabel:`ex_mdl-integral-calculus-moving-support`
@@ -430,8 +430,8 @@ problema dado.
    $s(X)=\partial_\theta\log p_\theta(X)=z$ el score.
     1. Tome $g(X)=X^4$, de modo que
        $\frac{d}{d\theta}\mathbb{E}[X^4]=4\theta^3+12\theta$. Deduzca el
-       estimador por trayectoria de una sola muestra a partir de la
-       :eqref:`eq_mdl-pathwise-gradient` y el estimador de función score de una
+       estimador por reparametrización de una sola muestra a partir de la
+       :eqref:`eq_mdl-pathwise-gradient` y el estimador con la función score de una
        sola muestra a partir de la :eqref:`eq_mdl-score-function-gradient`.
        Utilice la identidad del ejercicio
        :exref:`ex_mdl-integral-calculus-gaussian-normalizers` (b) para
@@ -445,27 +445,27 @@ problema dado.
        texto.
     1. Evalúe $b^\star$ para $g(X)=X^4$. Con $10^6$ muestras en
        $\theta\in\{0,1,2\}$, estime las desviaciones estándar del
-       estimador por trayectoria, del estimador de función score y del
-       estimador de función score con nivel de referencia. ¿Para qué $\theta$
+       estimador por reparametrización, del estimador con la función score y del
+       estimador con la función score y nivel de referencia. ¿Para qué $\theta$
        es mayor la mejora del nivel de referencia? ¿Llega alguna vez a cerrar
-       la brecha con el estimador por trayectoria? Explique el orden obtenido a
+       la brecha con el estimador por reparametrización? Explique el orden obtenido a
        partir de las magnitudes de $g'$ y de $g$.
     1. Tome $g(x)=\mathbf{1}(x>0)$ en $\theta=1.5$. El texto muestra que el
-       estimador por trayectoria es $0$ para casi toda muestra, mientras que el
-       estimador de función score $\mathbf{1}(x>0)\,z$ tiene la media correcta
+       estimador por reparametrización es $0$ para casi toda muestra, mientras que el
+       estimador con la función score $\mathbf{1}(x>0)\,z$ tiene la media correcta
        $\varphi(\theta)=0.1295$. Compruebe ambos resultados mediante simulación.
    :exlabel:`ex_mdl-integral-calculus-quartic-estimators`
 
 <!--en:912fec6b-->
 1. [extended] **Gradientes a través del lanzamiento de una moneda.** ●● Cuando
    $x$ es una elección discreta no existe ningún camino diferenciable de
-   $\theta$ a la muestra, de modo que tampoco existe el estimador por trayectoria.
+   $\theta$ a la muestra, de modo que tampoco existe el estimador por reparametrización.
    Las relajaciones continuas como Gumbel-softmax
    :cite:`Jang.Gu.Poole.2017,Maddison.Mnih.Teh.2017` crean un sustituto
    diferenciable, y los estimadores straight-through
    :cite:`Bengio.Leonard.Courville.2013` utilizan la muestra discreta en la
-   pasada hacia adelante y el sustituto en la pasada hacia atrás; ambos son
-   sesgados respecto a la función objetivo original. Este problema mide ese
+   pasada hacia adelante y el sustituto en la pasada hacia atrás; ambos presentan
+   sesgo respecto a la función objetivo original. Este problema mide ese
    sesgo. :citet:`Tucker.Mnih.Maddison.ea.2017` lo ilustran en un problema de
    juguete. Una única variable de Bernoulli $b\in\{0,1\}$ satisface
    $P(b=1)=\sigma(\theta)$ para un logit $\theta$, y la función objetivo es
@@ -504,7 +504,7 @@ problema dado.
 [Discusiones](https://d2l.discourse.group/t/36878)
 
 <!--en:bc41bda6-->
-Esperanzas y sus gradientes<br>**derivación bajo el signo integral · regla de Leibniz · función score (REINFORCE) · reparametrización por trayectoria · compromisos de varianza**
+Esperanzas y sus gradientes<br>**derivación bajo el signo integral · regla de Leibniz · función score (REINFORCE) · estimador por reparametrización · compromisos de varianza**
 
 <!--en:7bf6c776-->
 ::: {.slide title="Cuando los parámetros rigen la distribución de muestreo"}
@@ -516,7 +516,7 @@ Esperanzas y sus gradientes<br>**derivación bajo el signo integral · regla de 
 - **Dónde aparece el muestreo parametrizado:** Los VAE muestrean códigos latentes $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}_{\boldsymbol{\theta}}, \operatorname{diag}(\boldsymbol{\sigma}_{\boldsymbol{\theta}}^2))$ y las políticas de RL muestrean acciones $a \sim \pi_{\boldsymbol{\theta}}(a \mid s)$.
 
 <!--en:d5c84a15-->
-- **El obstáculo de la ruptura del grafo:** Una muestra sin procesar $x_i \sim p_{\boldsymbol{\theta}}$ es solo un número sin grafo de cálculo que la vincule a $\boldsymbol{\theta}$.
+- **El obstáculo de la ruptura del grafo:** Una muestra sin procesar $x_i \sim p_{\boldsymbol{\theta}}$ es solo un número sin grafo computacional que la vincule a $\boldsymbol{\theta}$.
 
 <!--en:c2bd7d0a-->
 - **Ejemplo de referencia:** Para $X \sim \mathcal{N}(\theta, 1)$ y $\ell(\theta) = \mathbb{E}[X^2] = \theta^2 + 1$, la pendiente verdadera en $\theta = 1.5$ es $\ell'(1.5) = 2\theta = 3$.
@@ -576,7 +576,7 @@ Esperanzas y sus gradientes<br>**derivación bajo el signo integral · regla de 
 ::: {.slide title="Por qué ignorar los términos de frontera invierte el signo"}
 
 <!--en:66bdb56c-->
-[Trampa del soporte móvil]{.kicker}
+[Riesgo del soporte móvil]{.kicker}
 
 <!--en:d003adf3-->
 - **Media de la uniforme en $(0, \theta)$:** $\mathbb{E}[X] = \int_0^\theta \frac{x}{\theta}\,dx = \frac{\theta}{2}$ tiene derivada verdadera $+\frac{1}{2}$.
@@ -599,7 +599,7 @@ Esperanzas y sus gradientes<br>**derivación bajo el signo integral · regla de 
 <!--en:053f5925-->
 - **Dos salidas para volver a una esperanza:**
   1. *Función score:* Multiplicar y dividir por $p_{\boldsymbol{\theta}}(x)$ ($\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}$).
-  2. *Por trayectoria:* Cambiar de variable a $X = T_{\boldsymbol{\theta}}(\mathbf{z})$ con $\mathbf{z} \sim q(\mathbf{z})$.
+  2. *Por reparametrización:* Cambiar de variable a $X = T_{\boldsymbol{\theta}}(\mathbf{z})$ con $\mathbf{z} \sim q(\mathbf{z})$.
 
 <!--en:7e2b12f1-->
 ::: {.slide title="El truco de la derivada logarítmica y la función score"}
@@ -629,7 +629,7 @@ Esperanzas y sus gradientes<br>**derivación bajo el signo integral · regla de 
 - **Nivel de referencia constante óptimo:** $b^\star = \frac{\mathbb{E}[g(X)s_\theta(X)^2]}{\mathbb{E}[s_\theta(X)^2]}$ ($= \theta^2 + 3$ para $g(X) = X^2$), lo que reduce la varianza de $O(\theta^4)$ a $8\theta^2 + 6 = O(\theta^2)$.
 
 <!--en:137c921f-->
-::: {.slide title="El estimador por trayectoria (de reparametrización)"}
+::: {.slide title="El estimador por reparametrización"}
 
 <!--en:73f03067-->
 [Derivación a través de muestras]{.kicker}
@@ -641,7 +641,7 @@ Esperanzas y sus gradientes<br>**derivación bajo el signo integral · regla de 
 - **Regla de la cadena directa a través de $g$:** Para $\mathbf{x} = \boldsymbol{\mu} + \boldsymbol{\sigma}\odot\mathbf{z}$, la retropropagación deriva $g(\boldsymbol{\mu} + \boldsymbol{\sigma}\odot\mathbf{z})$ directamente con baja varianza.
 
 <!--en:43e28602-->
-::: {.slide title="Cuándo falla el estimador por trayectoria: pérdidas escalón y elecciones discretas"}
+::: {.slide title="Cuándo falla la reparametrización: pérdidas escalón y elecciones discretas"}
 
 <!--en:ff8d5f64-->
 [Frontera de diferenciabilidad]{.kicker}
@@ -650,7 +650,7 @@ Esperanzas y sus gradientes<br>**derivación bajo el signo integral · regla de 
 - **Pérdida escalón $g(x) = \mathbf{1}(x > 0)$ en $\theta = 1.5$:** La derivada verdadera de $\Phi(\theta)$ es $\varphi(1.5) \approx 0.1295$.
 
 <!--en:be87e9a8-->
-- **El estimador por trayectoria devuelve $0$ casi seguramente:** El escalón $\theta \mapsto \mathbf{1}(\theta + z > 0)$ es plano en todas partes salvo en el salto de probabilidad cero $z = -\theta$.
+- **El estimador por reparametrización devuelve $0$ casi seguramente:** El escalón $\theta \mapsto \mathbf{1}(\theta + z > 0)$ es plano en todas partes salvo en el salto de probabilidad cero $z = -\theta$.
 
 <!--en:9012c708-->
 - **La función score acierta:** $\mathbb{E}[\mathbf{1}(\theta + Z > 0)Z] = \varphi(\theta) \approx 0.1295$.
@@ -663,33 +663,33 @@ Esperanzas y sus gradientes<br>**derivación bajo el signo integral · regla de 
 
 <!--en:4f532f01-->
 - **Varianzas exactas para $\ell(\theta) = \mathbb{E}[X^2]$ en $\theta = 1.5$:**
-  - *Por trayectoria ($2X$):* $\operatorname{Var} = 4 \implies \sigma = 2.000$.
+  - *Por reparametrización ($2X$):* $\operatorname{Var} = 4 \implies \sigma = 2.000$.
   - *Función score + nivel de referencia ($b^\star = \theta^2+3$):* $\operatorname{Var} = 8\theta^2+6 \implies \sigma = 4.899$.
   - *REINFORCE simple ($X^2 Z$):* $\operatorname{Var} = \theta^4+14\theta^2+15 \implies \sigma = 7.181$ (varianza $12.9\times$ mayor).
 
 <!--en:86fef3fb-->
-::: {.slide title="Verificación de Monte Carlo: por trayectoria frente a REINFORCE"}
+::: {.slide title="Verificación de Monte Carlo: reparametrización frente a REINFORCE"}
 
 <!--en:a55ebaca-->
-[Comparativa empírica]{.kicker}
+[Benchmark empírico]{.kicker}
 
 <!--en:026d42ef-->
 Extraer $n = 200{,}000$ muestras en $\theta = 1.5$ confirma que los tres estimadores son insesgados para $\ell'(1.5) = 3.0000$ y reproduce las desviaciones estándar teóricas exactas $2.000$, $7.181$ y $4.899$:
 
 <!--en:038e4738-->
-::: {.slide title="Cuando la función score supera al estimador por trayectoria: pérdidas de oscilación rápida"}
+::: {.slide title="Cuando la función score supera a la reparametrización: pérdidas de oscilación rápida"}
 
 <!--en:a0923fa5-->
 [Régimen de alta frecuencia]{.kicker}
 
 <!--en:bdacecc5-->
-¿Tiene siempre el estimador por trayectoria menor varianza que el estimador de función score? **No.** Sea la pérdida oscilante $g(x) = \sin(\omega x)$, donde $\frac{d}{d\theta}\mathbb{E}[\sin(\omega X)] = \omega\cos(\omega\theta)e^{-\omega^2/2}$:
+¿Tiene siempre el estimador por reparametrización menor varianza que el estimador con la función score? **No.** Sea la pérdida oscilante $g(x) = \sin(\omega x)$, donde $\frac{d}{d\theta}\mathbb{E}[\sin(\omega X)] = \omega\cos(\omega\theta)e^{-\omega^2/2}$:
 
 <!--en:164bbae1-->
-- **La varianza por trayectoria escala con $|g'|^2 = O(\omega^2)$:** Una muestra por trayectoria es $\omega\cos(\omega X)$, cuya desviación estándar crece linealmente con la frecuencia como $\approx \omega/\sqrt{2}$.
+- **La varianza por reparametrización escala con $|g'|^2 = O(\omega^2)$:** Una muestra por reparametrización es $\omega\cos(\omega X)$, cuya desviación estándar crece linealmente con la frecuencia como $\approx \omega/\sqrt{2}$.
 
 <!--en:6e3c9384-->
-- **La varianza de función score está acotada por $|g|^2 \le 1$:** Una muestra del score es $\sin(\omega X)\,Z$; como $|\sin(\omega X)| \le 1$, su segundo momento es como máximo $\mathbb{E}[Z^2] = 1$, sin importar cuánto crezca $\omega$.
+- **La varianza con la función score está acotada por $|g|^2 \le 1$:** Una muestra del score es $\sin(\omega X)\,Z$; como $|\sin(\omega X)| \le 1$, su segundo momento es como máximo $\mathbb{E}[Z^2] = 1$, sin importar cuánto crezca $\omega$.
 
 <!--en:2376a307-->
 ::: {.slide title="Guía de decisión: elección de un estimador del gradiente"}
@@ -698,7 +698,7 @@ Extraer $n = 200{,}000$ muestras en $\theta = 1.5$ confirma que los tres estimad
 [Compromisos de diseño]{.kicker}
 
 <!--en:0498280d-->
-| Propiedad / requisito | Función score (REINFORCE) | Por trayectoria (reparametrización) | Relajado / straight-through (p. ej., Gumbel-Softmax) |
+| Propiedad / requisito | Función score (REINFORCE) | Por reparametrización | Relajado / straight-through (p. ej., Gumbel-Softmax) |
 
 <!--en:e17bf90c-->
 | **Fórmula principal** | $g(X)\,\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)$ | $\nabla_{\boldsymbol{\theta}}g(T_{\boldsymbol{\theta}}(\mathbf{z}))$ $= \mathbf{J}_{T}^\top \nabla_x g$ | Derivar el sustituto suave $z_\tau = \sigma((\theta+\zeta)/\tau)$ |
@@ -722,16 +722,16 @@ Extraer $n = 200{,}000$ muestras en $\theta = 1.5$ confirma que los tres estimad
 [Repaso y práctica]{.kicker}
 
 <!--en:02d1b095-->
-Resolver estas tres preguntas sobre la regla de Leibniz y los estimadores de función score y por trayectoria:
+Resolver estas tres preguntas sobre la regla de Leibniz y los estimadores con la función score y por reparametrización:
 
 <!--en:14ca7ad6-->
-1. **Sesgo por soporte móvil:** Para $X \sim \mathrm{Uniform}(0, \theta)$ con densidad $p_\theta(x) = 1/\theta$ en $[0, \theta]$, el score es $\partial_\theta \log(1/\theta) = -1/\theta$. ¿Qué valor da en esperanza el estimador de función score $X^2 \partial_\theta \log p_\theta(X)$ para $\ell(\theta) = \mathbb{E}[X^2] = \theta^2/3$, y por qué no coincide con $\ell'(\theta) = 2\theta/3$?
+1. **Sesgo por soporte móvil:** Para $X \sim \mathrm{Uniform}(0, \theta)$ con densidad $p_\theta(x) = 1/\theta$ en $[0, \theta]$, el score es $\partial_\theta \log(1/\theta) = -1/\theta$. ¿Qué valor da en esperanza el estimador con la función score $X^2 \partial_\theta \log p_\theta(X)$ para $\ell(\theta) = \mathbb{E}[X^2] = \theta^2/3$, y por qué no coincide con $\ell'(\theta) = 2\theta/3$?
 
 <!--en:fae67e1c-->
-2. **Reparametrización de Uniform$(0, \theta)$:** ¿Cómo se puede reparametrizar $X \sim \mathrm{Uniform}(0, \theta)$ usando $U \sim \mathrm{Uniform}(0, 1)$ para que el estimador por trayectoria dé la derivada exacta insesgada $\ell'(\theta) = 2\theta/3$ sin término de frontera?
+2. **Reparametrización de Uniform$(0, \theta)$:** ¿Cómo se puede reparametrizar $X \sim \mathrm{Uniform}(0, \theta)$ usando $U \sim \mathrm{Uniform}(0, 1)$ para que el estimador por reparametrización dé la derivada exacta insesgada $\ell'(\theta) = 2\theta/3$ sin término de frontera?
 
 <!--en:5999e77b-->
-3. **Comparación de varianzas en alta dimensión:** Si $g(\mathbf{x}) = \|\mathbf{x}\|_2^2$ para $\mathbf{X} \sim \mathcal{N}(\boldsymbol{\theta}, \mathbf{I}_d)$, ¿cómo escalan con la dimensión $d$ las magnitudes de $g(\mathbf{X})$ (que interviene en REINFORCE) y de $\nabla_{\mathbf{x}} g(\mathbf{X}) = 2\mathbf{X}$ (que interviene en el estimador por trayectoria)?
+3. **Comparación de varianzas en alta dimensión:** Si $g(\mathbf{x}) = \|\mathbf{x}\|_2^2$ para $\mathbf{X} \sim \mathcal{N}(\boldsymbol{\theta}, \mathbf{I}_d)$, ¿cómo escalan con la dimensión $d$ las magnitudes de $g(\mathbf{X})$ (que interviene en REINFORCE) y de $\nabla_{\mathbf{x}} g(\mathbf{X}) = 2\mathbf{X}$ (que interviene en el estimador por reparametrización)?
 
 <!--en:b908ffa6-->
 ::: {.slide title="Repaso de conceptos: derivación de esperanzas (cont.)"}
@@ -746,10 +746,10 @@ Resolver estas tres preguntas sobre la regla de Leibniz y los estimadores de fun
 1. $\mathbb{E}[X^2(-1/\theta)] = -\frac{1}{\theta}\frac{\theta^2}{3} = -\frac{\theta}{3}$, lo que equivale al intercambio interior directo $\int_0^\theta x^2 \partial_\theta(1/\theta)\,dx$ y omite el término de frontera superior de Leibniz $f(\theta, \theta)b'(\theta) = \theta^2(1/\theta)(1) = +\theta$ ($-\frac{\theta}{3} + \theta = +\frac{2\theta}{3}$).
 
 <!--en:06a74c08-->
-2. Escribir $X = T_\theta(U) = \theta U$ sobre el soporte fijo $U \in [0, 1]$: el estimador por trayectoria es $\partial_\theta(\theta U)^2 = 2\theta U^2$, cuya esperanza es $2\theta\mathbb{E}[U^2] = 2\theta(\tfrac{1}{3}) = \frac{2\theta}{3}$.
+2. Escribir $X = T_\theta(U) = \theta U$ sobre el soporte fijo $U \in [0, 1]$: el estimador por reparametrización es $\partial_\theta(\theta U)^2 = 2\theta U^2$, cuya esperanza es $2\theta\mathbb{E}[U^2] = 2\theta(\tfrac{1}{3}) = \frac{2\theta}{3}$.
 
 <!--en:0bc27b7f-->
-3. La pérdida escalar $g(\mathbf{X}) = \sum_{j=1}^d X_j^2 = O(d)$ multiplica las $d$ coordenadas del vector score, por lo que la varianza de REINFORCE crece como $O(d^2)$ (o $O(d)$ con un nivel de referencia), mientras que la derivada por trayectoria de la coordenada $k$ es $2X_k$, con varianza $O(1)$ independiente de $d$.
+3. La pérdida escalar $g(\mathbf{X}) = \sum_{j=1}^d X_j^2 = O(d)$ multiplica las $d$ coordenadas del vector score, por lo que la varianza de REINFORCE crece como $O(d^2)$ (o $O(d)$ con un nivel de referencia), mientras que la derivada por reparametrización de la coordenada $k$ es $2X_k$, con varianza $O(1)$ independiente de $d$.
 
 <!--en:f477f248-->
 ::: {.slide title="Resumen: herramientas para gradientes de esperanzas"}
@@ -776,4 +776,4 @@ Resolver estas tres preguntas sobre la regla de Leibniz y los estimadores de fun
 | **Nivel de referencia óptimo $b^\star$** | $b^\star = \mathbb{E}[g(X)s_\theta(X)^2] / \mathbb{E}[s_\theta(X)^2]$ | Insesgado porque $\mathbb{E}[\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)] = \mathbf{0}$ con soporte fijo |
 
 <!--en:763f7804-->
-| **Por trayectoria (reparametrizado)** | $\nabla_{\boldsymbol{\theta}}\mathbb{E}_{p_{\boldsymbol{\theta}}}[g(X)] = \mathbb{E}_{\mathbf{z}\sim q}\bigl[\nabla_{\boldsymbol{\theta}}g(T_{\boldsymbol{\theta}}(\mathbf{z}))\bigr]$ | Requiere $g$ suave y $X = T_{\boldsymbol{\theta}}(\mathbf{z})$ continuo; la varianza escala con $\|\nabla g\|^2$ |
+| **Por reparametrización** | $\nabla_{\boldsymbol{\theta}}\mathbb{E}_{p_{\boldsymbol{\theta}}}[g(X)] = \mathbb{E}_{\mathbf{z}\sim q}\bigl[\nabla_{\boldsymbol{\theta}}g(T_{\boldsymbol{\theta}}(\mathbf{z}))\bigr]$ | Requiere $g$ suave y $X = T_{\boldsymbol{\theta}}(\mathbf{z})$ continuo; la varianza escala con $\|\nabla g\|^2$ |

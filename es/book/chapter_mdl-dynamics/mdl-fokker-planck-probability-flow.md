@@ -724,8 +724,7 @@ niveles intermedios de ruido, mientras las modas se separan. En todos estos mues
     1. Imponga $\partial_t p = 0$ en la ecuación de Fokker-Planck del proceso OU,
        $0 = \theta\,\partial_x(x p) + \tfrac12 g^2 \partial_{xx} p$.
        Integre una vez respecto a $x$ y argumente, a partir del decaimiento en el infinito, que la
-       constante de integración, que es el opuesto de la corriente de probabilidad
-       (:eqref:`eq_mdl-dyn-probability-current`), se anula. Resuelva la
+       constante de integración, que es el opuesto de la corriente de probabilidad (:eqref:`eq_mdl-dyn-probability-current`), se anula. Resuelva la
        ODE de primer orden resultante y demuestre que
        $p_\infty = \mathcal{N}(0, g^2/(2\theta))$ sin suponer una
        forma gaussiana.
@@ -808,8 +807,7 @@ niveles intermedios de ruido, mientras las modas se separan. En todos estos mues
    $\dot{p}_i = -(j_{i+1/2} - j_{i-1/2})/\delta$. Esto forma un sistema lineal
    $\dot{\mathbf{p}} = \mathbf F\mathbf{p}$.
     1. Demuestre que $\sum_i p_i\,\delta$ se conserva para todo $\mathbf{p}$
-       (el equivalente discreto del teorema de la divergencia,
-       :eqref:`eq_mdl-dyn-divergence-theorem`) e indique qué condición de contorno de
+       (el equivalente discreto del teorema de la divergencia, :eqref:`eq_mdl-dyn-divergence-theorem`) e indique qué condición de contorno de
        la :numref:`sec_mdl-continuity-equation` imponen las corrientes exteriores
        nulas.
     1. Construya $\mathbf F$ para $\theta = 1$, $g = \sqrt{2}$ y
@@ -922,8 +920,7 @@ niveles intermedios de ruido, mientras las modas se separan. En todos estos mues
    la referencia $q_T = \mathcal{N}(0, 1)$ en lugar de la $p_T$ exacta.
    Este proyecto compara cómo la SDE inversa y la ODE de flujo de probabilidad
    inversa trasladan ese desajuste hasta $t = 0$. Utilice los pesos
-   desiguales $w=(0.8, 0.2)$ del muestreador inverso de la
-   :numref:`sec_mdl-time-reversal`, que hacen que $p_T$ difiera visiblemente de
+   desiguales $w=(0.8, 0.2)$ del muestreador inverso de la :numref:`sec_mdl-time-reversal`, que hacen que $p_T$ difiera visiblemente de
    $q_T$ para valores pequeños de $T$: pase `**uneven` a `p_t`, `score_t`, `mixture_cdf`
    y `sample_p0`, y
    `score=lambda x, t: score_t(x, t, **uneven)` a `pf_velocity`.
@@ -935,8 +932,7 @@ niveles intermedios de ruido, mientras las modas se separan. En todos estos mues
     1. El teorema de Anderson se cumple para todo el proceso: si parte de
        $X_T = y$, la SDE inversa produce $X_0 \sim p(x_0 \mid x_T = y)$.
        Utilice esto para predecir la masa de la moda izquierda de la SDE como la esperanza sobre
-       $y \sim q_T$ de una responsabilidad de $p_T$
-       (:eqref:`eq_mdl-dyn-mixture-score`). Para la ODE, utilice el hecho de que su aplicación
+       $y \sim q_T$ de una responsabilidad de $p_T$ (:eqref:`eq_mdl-dyn-mixture-score`). Para la ODE, utilice el hecho de que su aplicación
        de $x_T$ a $x_0$ es creciente y lleva $p_T$ a $p_0$, y
        prediga la masa de la moda izquierda a partir de la CDF de la distribución normal estándar y las CDF
        de $p_T$ y $p_0$. Evalúe ambas predicciones mediante cuadratura y
@@ -967,7 +963,7 @@ niveles intermedios de ruido, mientras las modas se separan. En todos estos mues
 La ecuación de Fokker-Planck, SDE inversas y flujo de probabilidad<br>**PDE de la densidad marginal · función score · difusión como transporte · ODE de flujo de probabilidad · inversión temporal de Anderson**
 
 <!--en:f650b20c-->
-::: {.slide title="100 000 trayectorias aleatorias dibujan exactamente el mismo histograma"}
+::: {.slide title="100 000 trayectorias aleatorias trazan el mismo histograma"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -979,7 +975,7 @@ Bajo la SDE de Ornstein-Uhlenbeck $dX = -X\,dt + \sqrt{2}\,dW$, cada trayectoria
 **De trayectorias aleatorias a densidades deterministas:** ¿Qué ecuación diferencial parcial mueve la densidad marginal $p_t(\mathbf{x})$ de la nube de una SDE y cómo se puede ejecutar hacia atrás esa evolución del ruido a los datos?
 
 <!--en:574bcf43-->
-::: {.slide title="Cálculo vectorial: divergencia, laplaciano e integración por partes"}
+::: {.slide title="Cálculo vectorial: divergencia, laplaciano y partes"}
 
 <!--en:b6b1294c-->
 [Preliminares matemáticos]{.kicker}
@@ -998,7 +994,7 @@ Convertir el lema de Itô para promedios de partículas en una PDE para $p_t(\ma
   $$\int \psi\,(\nabla\cdot\mathbf{u})\,d\mathbf{x} = -\int \nabla\psi \cdot \mathbf{u}\,d\mathbf{x}, \quad \int \psi\,\Delta p\,d\mathbf{x} = \int p\,\Delta\psi\,d\mathbf{x}$$
 
 <!--en:cf59c634-->
-::: {.slide title="Deducción de Fokker-Planck, I: evolución esperada de una función meseta"}
+::: {.slide title="Deducción de Fokker-Planck, I: evolución de función meseta"}
 
 <!--en:fbb3dd92-->
 [Deducción en forma débil]{.kicker}
@@ -1163,7 +1159,7 @@ Para un movimiento browniano puro ($\mathbf{f} = \mathbf{0}, g = 1$) que parte d
 - **Mismo histograma, trayectorias distintas:** Para $v_0 = 1$ en $t = 3$, la ODE estira cada partícula de forma determinista por un factor $\sqrt{4} = 2\times$ y reproduce así la marginal $\mathcal{N}(0, 4)$ de las trayectorias brownianas irregulares.
 
 <!--en:6bdf1eea-->
-::: {.slide title="Simulación del flujo del calor: impulsos brownianos frente a ODE con Heun"}
+::: {.slide title="Flujo del calor: impulsos brownianos frente a ODE con Heun"}
 
 <!--en:1b718c47-2-->
 [Verificación numérica]{.kicker}
@@ -1172,7 +1168,7 @@ Para un movimiento browniano puro ($\mathbf{f} = \mathbf{0}, g = 1$) que parte d
 A partir de $20{,}000$ realizaciones aleatorias $z \sim \mathcal{N}(0, 1)$, tanto sumar un incremento browniano $\mathcal{N}(0, 3)$ como integrar $\dot{x} = \frac{x}{2(1+t)}$ con el método de Heun producen una nube $\mathcal{N}(0, 2^2)$ en $T = 3$:
 
 <!--en:4ba932b1-->
-::: {.slide title="La ODE de flujo de probabilidad: gemelo determinista de una SDE"}
+::: {.slide title="ODE de flujo de probabilidad: gemelo determinista de la SDE"}
 
 <!--en:44f0b790-->
 [ODE de flujo de probabilidad]{.kicker}
@@ -1261,7 +1257,7 @@ Al tomar el límite continuo $\tau \to 0$ se obtiene la **SDE inversa en el tiem
 - **Por qué se necesitan dos mitades:** En el reloj invertido $\bar{t} = T - t$, el primer $+\frac{1}{2}g^2\nabla\log p_t$ deshace el suavizado directo de Fokker-Planck ($\lambda = 0$, la **ODE de flujo de probabilidad**). Inyectar ruido inverso $\lambda g\,d\mathbf{W}_{\bar{t}}$ añade un nuevo suavizado laplaciano $+\frac{\lambda^2}{2}g^2\Delta p_t$, que exige una atracción adicional $+\frac{\lambda^2}{2}g^2\nabla\log p_t$ cuesta arriba para cancelarlo ($\lambda = 1$, la **SDE inversa de Anderson**).
 
 <!--en:ad0689b9-->
-::: {.slide title="Generación de modas asimétricas a partir de ruido simétrico"}
+::: {.slide title="Modas asimétricas a partir de ruido simétrico"}
 
 <!--en:4b09b2eb-->
 [Muestreo inverso en el tiempo]{.kicker}
@@ -1270,7 +1266,7 @@ Al tomar el límite continuo $\tau \to 0$ se obtiene la **SDE inversa en el tiem
 Se inician $20{,}000$ partículas desde ruido simétrico a priori $\mathcal{N}(0, 1)$ en $T = 3$ y se integra la SDE inversa de Anderson hasta $t = 0$ sobre la mezcla **asimétrica** $p_0 = 0.8\,\mathcal{N}(-2, 0.25) + 0.2\,\mathcal{N}(2, 0.25)$:
 
 <!--en:537810b7-->
-::: {.slide title="Generación de modas asimétricas a partir de ruido simétrico (cont.)"}
+::: {.slide title="Modas asimétricas a partir de ruido simétrico (cont.)"}
 
 <!--en:4b09b2eb-2-->
 [Muestreo inverso en el tiempo]{.kicker}
@@ -1297,7 +1293,7 @@ Seguir la recurrencia exacta de la varianza de Euler-Maruyama inverso en una ún
 - **Dos causas que se acumulan:** (1) La pendiente de la deriva inversa $\kappa_t = \theta - g^2/v_t$ es más pronunciada en $t = 0$ ($1 - 2/0.25 = -7$ frente a $-1$ cerca de $t = T$), y (2) los errores tempranos en $t$ grande se contraen con cada factor de paso posterior $(1 + \kappa_t\Delta t)^2 < 1$, mientras que los errores cerca de $t = 0$ llegan a la salida sin atenuarse.
 
 <!--en:18ffc04c-->
-::: {.slide title="Repaso de conceptos: Fokker-Planck, scores e inversión temporal"}
+::: {.slide title="Repaso de conceptos: Fokker-Planck e inversión temporal"}
 
 <!--en:26a317d8-->
 [Repaso de conceptos]{.kicker}
@@ -1327,7 +1323,7 @@ Comprobar la comprensión de la evolución de densidades y los procesos inversos
 3. Para un $T = 3$ finito, $p_T$ conserva aún una media $-1.2e^{-3} \approx -0.06 \ne 0$. Como la PF-ODE es una biyección determinista, preserva hasta $t = 0$ los cuantiles exactos de la CDF del inicio desajustado $\mathcal{N}(0, 1)$, mientras que la inyección de ruido de la SDE inversa mezcla y diluye el desajuste inicial de la distribución a priori.
 
 <!--en:96152d03-->
-::: {.slide title="Resumen: Fokker-Planck, flujo de probabilidad e inversión temporal"}
+::: {.slide title="Resumen: Fokker-Planck, flujo de probabilidad e inversión"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

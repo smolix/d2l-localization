@@ -143,7 +143,7 @@ La dinámica invariante en el tiempo tiene una limitación fundamental. A un ret
 ## Resumen
 
 <!--en:d59e130a-->
-Consideremos un modelo diagonal de espacio de estados en tiempo continuo $\mathbf{h}'(t) = \mathbf{A}\mathbf{h}(t) + \mathbf{B}x(t)$ con tasas de decaimiento $\lambda_n < 0$. Al discretizarlo mediante retención de orden cero con tamaño de paso $\Delta$, obtenemos una recurrencia lineal con factores de decaimiento $\bar{a}_n = e^{\Delta\lambda_n}$ y semividas $\ln 2 / (\Delta|\lambda_n|)$. Inicializamos las tasas con $\lambda_n = -n$ y extraemos $\Delta$ de una distribución loguniforme en $[0.001, 0.1]$. Así, cada canal de `S4D` dispone de $N$ estados que decaen exponencialmente, con semividas que van de menos de un paso a casi 700 pasos. Como sus parámetros son invariantes en el tiempo, podemos evaluar `S4D` de dos formas equivalentes. Durante la inferencia usamos una recurrencia con un estado de tamaño $O(1)$ y durante el entrenamiento calculamos una convolución causal mediante la FFT. En la tarea de recuerdo diferido a 1000 pasos, el factor decisivo para el aprendizaje es empezar con escalas temporales largas, ya sea al inicializar `S4D` o al reproducir esas escalas mediante los sesgos de las puertas de `minGRU`. Aun así, una dinámica fija no puede ignorar de forma selectiva las entradas irrelevantes.
+Consideremos un modelo diagonal de espacio de estados en tiempo continuo $\mathbf{h}'(t) = \mathbf{A}\mathbf{h}(t) + \mathbf{B}x(t)$ con tasas de decaimiento $\lambda_n < 0$. Al discretizarlo mediante retención de orden cero con tamaño de paso $\Delta$, obtenemos una recurrencia lineal con factores de decaimiento $\bar{a}_n = e^{\Delta\lambda_n}$ y semividas $\ln 2 / (\Delta|\lambda_n|)$. Inicializamos las tasas con $\lambda_n = -n$ y extraemos $\Delta$ de una distribución loguniforme en $[0.001, 0.1]$. Así, cada canal de `S4D` dispone de $N$ estados que decaen exponencialmente, con semividas que van de menos de 1 paso a casi 700 pasos. Como sus parámetros son invariantes en el tiempo, podemos evaluar `S4D` de dos formas equivalentes. Durante la inferencia usamos una recurrencia con un estado de tamaño $O(1)$ y durante el entrenamiento calculamos una convolución causal mediante la FFT. En la tarea de recuerdo diferido a 1000 pasos, el factor decisivo para el aprendizaje es empezar con escalas temporales largas, ya sea al inicializar `S4D` o al reproducir esas escalas mediante los sesgos de las puertas de `minGRU`. Aun así, una dinámica fija no puede ignorar de forma selectiva las entradas irrelevantes.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -168,7 +168,7 @@ Consideremos un modelo diagonal de espacio de estados en tiempo continuo $\mathb
     1. Demuestre que la retención de orden cero da $\bar{a} = e^{-\alpha\Delta}
        e^{i\omega\Delta}$. Demuestre también que dos estados cuyas tasas, pesos de entrada y pesos de lectura son conjugados por pares aportan un núcleo real $K_k = r\,
        e^{-\alpha\Delta k} \cos(\omega\Delta k + \varphi)$ para ciertos valores de $r \ge 0$ y $\varphi$. ¿Cuántos parámetros reales tiene un par de este tipo? ¿Y un par de estados reales?
-    1. ¿Qué núcleos pueden representar estos pares que no se puedan representar con tasas reales? Piense en una entrada que se repite con un periodo fijo.
+    1. ¿Qué núcleos pueden representar estos pares que no se puedan representar con tasas reales? Piense en una entrada que se repite con un período fijo.
     1. Modifique `fit_kernel` para que use las tasas complejas $\lambda_m = -1/2 + i\pi
        m$ para $m = 0, \ldots, N-1$ (la inicialización S4D-Lin de :citet:`Gu.Gupta.Goel.Re.2022`) y ajuste la parte real del núcleo. Para el pico en el retardo 20, compare el error y la magnitud de los pesos con los del ajuste con tasas reales. Explique la diferencia.
 
@@ -184,7 +184,7 @@ Consideremos un modelo diagonal de espacio de estados en tiempo continuo $\mathb
 Modelos estructurados de espacio de estados (S4D)<br>**dinámica en tiempo continuo · discretización con retención de orden cero · tres representaciones: ODE, recurrencia y convolución · inicialización con múltiples escalas temporales**
 
 <!--en:7707b282-->
-::: {.slide title="Por qué la memoria con múltiples escalas temporales necesita factores de decaimiento estructurados"}
+::: {.slide title="Por qué múltiples escalas temporales exigen decaimientos estructurados"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -341,7 +341,7 @@ El módulo `S4D` almacena `log_neg_rate` ($\lambda_n = -e^{\theta_n} < 0$), `log
 Los tres algoritmos evalúan exactamente la misma función matemática. Sus resultados coinciden salvo por el redondeo de `float32` ($\sim 10^{-7}$).
 
 <!--en:15881a62-->
-::: {.slide title="Efectos por separado de las escalas temporales y de la arquitectura en el recuerdo diferido"}
+::: {.slide title="Efecto de las escalas temporales frente a la arquitectura en el recuerdo"}
 
 <!--en:5fc3bff8-->
 [Diseño del estudio de ablación controlado]{.kicker}

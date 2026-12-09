@@ -14,7 +14,7 @@ Queremos centrarnos en el modelado y, al mismo tiempo, poder entender y modifica
 2. **`DataModule` (datos):** Encapsula la descarga, el preprocesamiento y la división del conjunto de datos. Los métodos `train_dataloader()` y `val_dataloader()` dan acceso a los datos mediante objetos iterables.
 
 <!--en:7565dc6c-->
-3. **`Trainer` (bucle de entrenamiento):** Conecta cualquier `Module` con cualquier `DataModule`. En cada época ejecuta las pasadas de entrenamiento y validación por minilotes (minibatches), promedia las métricas de los lotes (batches) y traza las curvas de aprendizaje en tiempo real en un `ProgressBoard`.
+3. **`Trainer` (bucle de entrenamiento):** Conecta cualquier `Module` con cualquier `DataModule`. En cada época ejecuta las pasadas de entrenamiento y validación por minilotes, promedia las métricas de los lotes y traza las curvas de aprendizaje en tiempo real en un `ProgressBoard`.
 
 <!--en:d9bad7a4-->
 ![Las tres clases principales del sistema de entrenamiento de `d2l`. `DataModule` proporciona los minilotes de entrenamiento y validación, `Module` define el modelo, la pérdida y el optimizador, y `Trainer` controla los bucles de entrenamiento y validación.](../img/mdl-linreg-oo-classes.svg)
@@ -53,7 +53,7 @@ La clase `Module` es la clase base de todos los modelos que implementamos. Hered
 - Al llamar a `model(X)`, se invoca `model.forward(X)`.
 
 <!--en:8a22a3a6-->
-- `training_step(batch)` pasa las características (features) `batch[:-1]` por el modelo, compara las predicciones con las etiquetas (labels) `batch[-1]` y devuelve la pérdida media del minilote. Los modelos que veremos más adelante pueden devolver un diccionario de métricas que incluya `'loss'`.
+- `training_step(batch)` pasa las características `batch[:-1]` por el modelo, compara las predicciones con las etiquetas `batch[-1]` y devuelve la pérdida media del minilote. Los modelos que veremos más adelante pueden devolver un diccionario de métricas que incluya `'loss'`.
 
 <!--en:e03db1cb-->
 - `validation_step(batch)` calcula la misma pérdida en un minilote de datos de validación. En la :numref:`sec_softmax_scratch`, la clase `Classifier` redefinirá `validation_step` para devolver tanto `'loss'` como `'acc'`.
@@ -95,7 +95,7 @@ Ahora encapsulamos la regla de actualización de SGD con minilotes que implement
 Por último, `configure_optimizers` conecta el modelo con nuestro optimizador `SGD`:
 
 <!--en:69e3dc6d-->
-Pasamos a `SGD` los arrays subyacentes que devuelve `.data()`. Sus atributos `.grad` reciben los gradientes durante la retropropagación (backpropagation).
+Pasamos a `SGD` los arrays subyacentes que devuelve `.data()`. Sus atributos `.grad` reciben los gradientes durante la retropropagación.
 
 <!--en:864d49c6-->
 ## Datos
@@ -116,7 +116,7 @@ En `get_dataloader` necesitamos un objeto que se pueda recorrer una vez por épo
 Para crear este objeto, escribimos desde cero la clase `ArrayLoader`. En ella reunimos el código de la :numref:`sec_linear_scratch` que permuta los índices y recorre la permutación rebanada por rebanada:
 
 <!--en:3f5404da-->
-`TensorDataset` alinea los tensores por su primer eje, que corresponde a los ejemplos. `DataLoader` los divide en minilotes y, si `shuffle=True`, vuelve a barajar los ejemplos automáticamente en cada pasada.
+`TensorDataset` alinea los tensores por su primer eje, que corresponde a los ejemplos. `DataLoader` extrae rebanadas para dividirlos en minilotes y, si `shuffle=True`, vuelve a barajar los ejemplos automáticamente en cada pasada.
 
 <!--en:f3d180ce-->
 `from_tensor_slices` empareja los ejemplos correspondientes de los distintos tensores. `shuffle` extrae ejemplos al azar de un búfer. En el entrenamiento, el búfer tiene el tamaño de toda la partición para que todas las permutaciones sean equiprobables. En la validación, su tamaño es `1` para conservar el orden. Por último, `batch` agrupa los ejemplos en minilotes.
@@ -167,7 +167,7 @@ La :numref:`fig_oo_epoch_timeline` muestra por qué los puntos de las dos curvas
 ### Medias por época
 
 <!--en:28577fae-->
-El último minilote de una época suele tener menos ejemplos de los que indica `batch_size` (por ejemplo, $1{,}000 = 31 \times 32 + 8$). Por eso, una media sin ponderar de las pérdidas medias de los lotes daría a los 8 ejemplos del último lote, en conjunto, el mismo peso que a los 32 de cualquiera de los lotes anteriores. Para cada métrica, la clase auxiliar `Averager` multiplica la media de cada lote por su tamaño `n` y acumula los productos. Así, `avg.mean()` siempre devuelve la media exacta sobre todos los ejemplos de la partición:
+El último minilote de una época suele tener menos ejemplos de los que indica `batch_size` (por ejemplo, $1{,}000 = 31 \times 32 + 8$). Por eso, una media sin ponderar de las pérdidas medias de los lotes daría a los 8 ejemplos del último lote, en conjunto, el mismo peso que a los 32 de cualquiera de los lotes anteriores. Para cada métrica, la clase auxiliar `Averager` multiplica la media de cada lote por el tamaño del lote `n` y acumula los productos. Así, `avg.mean()` siempre devuelve la media exacta sobre todos los ejemplos de la partición:
 
 <!--en:b55ca022-->
 ### Pasadas de entrenamiento y validación

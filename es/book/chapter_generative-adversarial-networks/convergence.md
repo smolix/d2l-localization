@@ -401,7 +401,7 @@ Integrar la Dirac-GAN desde $(\theta_0, \psi_0) = (1, 1)$ (radio inicial $\sqrt{
   $$c^\star = -\frac{\mu}{1 + 4\gamma}, \qquad V_\gamma(D^\star) - 2\ell(0) \approx \frac{\mu^2}{4 + 16\gamma}$$
 
 <!--en:3ca8effe-->
-::: {.slide title="Efecto de las penalizaciones en la función de valor local (comprobación)" layout="tall-output"}
+::: {.slide title="Efecto de las penalizaciones en la función de valor local (cont.)" layout="tall-output"}
 
 <!--en:fc6c1469-2-->
 [Expansión cuadrática y desplazamiento gaussiano]{.kicker}
@@ -452,10 +452,10 @@ R3GAN (Huang et al., 2024) combina la pérdida de emparejamiento relativista (`r
 `generator_step` da un paso sobre la pérdida del generador frente al crítico actual:
 
 <!--en:043c6037-->
-::: {.slide title="Benchmark de cobertura de modos: 25 gaussianas en una cuadrícula de 5×5"}
+::: {.slide title="Cobertura de modos: 25 gaussianas en una cuadrícula de 5×5"}
 
 <!--en:5e7332f1-->
-[Diseño experimental]{.kicker}
+[Diseño del experimento]{.kicker}
 
 <!--en:72c9740d-->
 - **Cuadrícula de $5 \times 5$ gaussianas (espaciado $2.0, \sigma = 0.05$):** Generador MLP ReLU de 3 capas ($64 \to 256 \to 256 \to 2$) y crítico con ReLU con fuga entrenados durante $10{,}000$ pasos con Adam **$\beta_1 = 0, \beta_2 = 0.99$**.
@@ -512,7 +512,7 @@ La comparación entre la fracción de muestras sobre los modos y la pérdida del
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:5cfed2a1-->
-Comprobar la comprensión de la dinámica rotacional minimax y las penalizaciones de gradiente centradas en cero:
+Preguntas de repaso sobre la dinámica rotacional minimax y las penalizaciones de gradiente centradas en cero:
 
 <!--en:c1fb0c56-->
 1. **Umbral de estabilidad de Euler discreto:** En la Dirac-GAN penalizada con pérdida logística ($\ell'(0) = \frac{1}{2}$), los valores propios de la matriz jacobiana continua son $\nu_{1,2} = -\frac{\gamma}{2} \pm i\sqrt{\ell'(0)^2 - \gamma^2/4}$ en el régimen subamortiguado $\gamma < 1$. ¿Cuál es el tamaño de paso máximo $h$ para el que convergen los pasos simultáneos discretos de Euler ($|1 + h\nu_{1,2}| < 1$), y cuál es su valor numérico en $\gamma = 0.3$?

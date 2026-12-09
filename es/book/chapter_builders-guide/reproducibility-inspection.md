@@ -2,7 +2,7 @@
 # Reproducibilidad e inspección
 
 <!--en:8d1c4c05-->
-Suponga que modifica una sola línea de un script de entrenamiento y que la exactitud de validación en Fashion-MNIST aumenta 0.3 puntos porcentuales. Antes de celebrar la mejora, conviene saber cuánto varían los resultados entre dos ejecuciones del script *sin cambios*. En la :numref:`subsec_seed_spread` entrenamos un modelo de regresión softmax cinco veces y solo cambiamos la semilla aleatoria (random seed). Las diferencias en los pesos iniciales y en el barajado de los datos para formar los lotes (batch) bastan para producir una dispersión de uno a cuatro puntos porcentuales en la exactitud final. Una mejora de 0.3 puntos puede pasar inadvertida con esa dispersión.
+Suponga que modifica una sola línea de un script de entrenamiento y que la exactitud de validación en Fashion-MNIST aumenta 0.3 puntos porcentuales. Antes de celebrar la mejora, conviene saber cuánto varían los resultados entre dos ejecuciones del script *sin cambios*. En la :numref:`subsec_seed_spread` entrenamos un modelo de regresión softmax cinco veces y solo cambiamos la semilla aleatoria (random seed). Las diferencias en los pesos iniciales y en el barajado de los datos para formar los lotes bastan para producir una dispersión de uno a cuatro puntos porcentuales en la exactitud final. Una mejora de 0.3 puntos puede pasar inadvertida con esa dispersión.
 
 <!--en:413b2575-->
 Al depurar una ejecución de entrenamiento que falla, nos encontramos con el problema inverso. Si la pérdida se dispara y llega a NaN tras horas de entrenamiento, queremos reproducir la secuencia exacta de pasos que llevaron al fallo. Después queremos inspeccionar la red en ejecución para identificar qué capa produjo el primer valor no finito.
@@ -92,7 +92,7 @@ Así funciona `jax.random` en JAX.
 ### Dispersión entre semillas
 
 <!--en:b09ee08c-->
-Midamos ahora la dispersión entre semillas que mencionamos al principio de la sección. Entrenamos un modelo de regresión softmax (:numref:`sec_softmax_concise`) con Fashion-MNIST en una GPU durante tres épocas con cada una de las cinco semillas (de 0 a 4). En cada ejecución fijamos la semilla de todos los generadores que intervienen y devolvemos la exactitud final de validación y los pesos finales.
+Midamos ahora la varianza entre semillas que mencionamos al principio de la sección. Entrenamos un modelo de regresión softmax (:numref:`sec_softmax_concise`) con Fashion-MNIST en una GPU durante tres épocas con cada una de las cinco semillas (de 0 a 4). En cada ejecución fijamos la semilla de todos los generadores que intervienen y devolvemos la exactitud final de validación y los pesos finales.
 
 <!--en:0eba80b7-->
 Aunque las cinco ejecuciones usan el mismo código y los mismos hiperparámetros, las exactitudes finales rondan el 81 % y la diferencia entre la mayor y la menor es de uno a cuatro puntos porcentuales. Con esa dispersión, un aumento de 0.3 puntos en una sola ejecución puede deberse por completo al azar. Las comparaciones empíricas rigurosas siempre indican la media y la dispersión de los resultados obtenidos con varias semillas.
@@ -119,10 +119,10 @@ Bastan tres números float32 para ver el efecto con claridad. Cerca de $10^8$, l
 Basta con cambiar los paréntesis de lugar para que el resultado pase de `1.0` a `0.0`. En reducciones largas, la discrepancia es más sutil, pero frecuente. Al sumar un millón de números de punto flotante en orden directo y luego en orden inverso, los resultados suelen diferir en los bits menos significativos.
 
 <!--en:53fd63a2-->
-En una CPU con un número fijo de hilos, el orden de reducción suele mantenerse constante, de modo que las ejecuciones con la misma semilla dan los mismos resultados. En una GPU, miles de hilos se ejecutan en paralelo. Varios kernels rápidos acumulan resultados parciales mediante *sumas atómicas* que se efectúan en el orden en que terminan los hilos. Entre ellos están los que calculan los gradientes de los embeddings, las sumas indexadas (scatter-add), ciertas pasadas hacia atrás de convoluciones y las reducciones. Por eso, dos ejecuciones con la misma semilla en la misma GPU pueden diferir en los bits menos significativos. La dinámica caótica de los pasos de gradiente acaba por amplificar esas diferencias hasta producir curvas de pérdida visiblemente distintas. Cada framework ofrece un modo determinista (o un kernel alternativo) que impone un orden de suma fijo, por lo general a costa de cierta velocidad. Para observar el efecto directamente en una GPU, ejecutamos dos veces seguidas una *suma indexada* que acumula un millón de números aleatorios en diez grupos.
+En una CPU con un número fijo de hilos, el orden de reducción suele mantenerse constante, de modo que las ejecuciones con la misma semilla dan los mismos resultados. En una GPU, miles de hilos se ejecutan en paralelo. Varios kernels rápidos acumulan resultados parciales mediante *sumas atómicas* que se ejecutan en el orden en que terminan los hilos. Entre ellos están los que calculan los gradientes de los embeddings, las sumas indexadas (scatter-add), ciertas pasadas hacia atrás de convoluciones y las reducciones. Por eso, dos ejecuciones con la misma semilla en la misma GPU pueden diferir en los bits menos significativos. La dinámica caótica de los pasos de gradiente acaba por amplificar esas diferencias hasta producir curvas de pérdida visiblemente distintas. Cada framework ofrece un modo determinista (o un kernel alternativo) que impone un orden de suma fijo, por lo general a costa de cierta velocidad. Para observar el efecto directamente en una GPU, ejecutamos dos veces seguidas una *suma indexada* que acumula un millón de números aleatorios en diez grupos.
 
 <!--en:b25f296d-->
-`MXNET_ENFORCE_DETERMINISM=1` restringe la elección de algoritmos de convolución de cuDNN, pero `npx.index_add` sigue sin ser determinista en la GPU. Si expresamos la suma indexada como una multiplicación de matrices en la que uno de los factores tiene codificación one-hot, cuBLAS efectúa la reducción en un orden fijo:
+`MXNET_ENFORCE_DETERMINISM=1` restringe la elección de algoritmos de convolución de cuDNN, pero `npx.index_add` sigue sin ser determinista en la GPU. Si expresamos la suma indexada como una multiplicación de matrices en la que uno de los factores tiene codificación one-hot, cuBLAS calcula la reducción en un orden fijo:
 
 <!--en:2fa8700c-->
 `torch.use_deterministic_algorithms(True)` hace que operaciones como `index_add_` usen kernels deterministas (o lanza una excepción `RuntimeError` si no existe ninguno):
@@ -131,7 +131,7 @@ En una CPU con un número fijo de hilos, el orden de reducción suele mantenerse
 `tf.config.experimental.enable_op_determinism()` impone el uso de kernels deterministas en la GPU (por ejemplo, para `tf.math.unsorted_segment_sum`) durante el resto del proceso:
 
 <!--en:3ca14d76-->
-Al pasar `compiler_options={'xla_gpu_deterministic_ops': True}` a `jax.jit` (o al configurar `XLA_FLAGS=--xla_gpu_deterministic_ops=true`), obligamos a XLA a efectuar las reducciones de forma determinista en la GPU:
+Al pasar `compiler_options={'xla_gpu_deterministic_ops': True}` a `jax.jit` (o al configurar `XLA_FLAGS=--xla_gpu_deterministic_ops=true`), obligamos a XLA a calcular las reducciones de forma determinista en la GPU:
 
 <!--en:bd0d194f-->
 Con el modo determinista desactivado, ejecutamos dos veces seguidas la suma indexada en la GPU con los mismos datos. Cuando la suma de un grupo es del orden de unos cientos, los dos resultados pueden diferir en unas milésimas. Con un kernel determinista, los resultados de ambas llamadas coinciden bit a bit.
@@ -146,7 +146,7 @@ La reproducibilidad bit a bit requiere mantener la misma máquina, el mismo conj
 ## Inspección de modelos con puntos de extensión
 
 <!--en:1dab14a0-->
-Poder reproducir un fallo de forma fiable confirma que existe. Queda por averiguar *dónde* se origina dentro de la red. Insertar instrucciones de impresión en el método `forward` de cada capa es engorroso. Además, resulta poco práctico con modelos de bibliotecas de terceros si queremos evitar mantener una copia modificada del código fuente. Un *punto de extensión* (hook) es una función de devolución de llamada que registramos desde fuera del modelo. El framework la invoca automáticamente antes o después de que se ejecute una capa.
+Poder reproducir un fallo de forma fiable confirma que existe. Queda por averiguar *dónde* se origina dentro de la red. Insertar instrucciones de impresión en el método `forward` de cada capa es engorroso. Además, resulta poco práctico con modelos de bibliotecas de terceros si queremos evitar mantener una copia modificada del código fuente. Un *punto de extensión* es una función de devolución de llamada que registramos desde fuera del modelo. El framework la invoca automáticamente antes o después de que se ejecute una capa.
 
 <!--en:94e3a019-->
 `block.register_forward_hook(f)` hace que `f(block, inputs, output)` se ejecute dentro de `__call__` después de `forward` (con `register_forward_pre_hook`, la función se ejecuta antes).
@@ -179,7 +179,7 @@ Las ejecuciones anteriores con semilla fija dejaron el generador global de PyTor
 En la :numref:`sec_init_param` escribimos un bucle para recorrer los bloques y medir cómo variaba con la profundidad la desviación estándar de las activaciones. Con los puntos de extensión podemos obtener exactamente el mismo perfil sin modificar el modelo. Bastan unas líneas de código y un minilote de 256 entradas extraídas de la distribución normal estándar:
 
 <!--en:1972d24e-->
-La desviación estándar de las activaciones aumenta de forma sostenida con la profundidad, tal como predice la teoría. Pasa de unos 0.7 justo después de la capa de entrada a valores que suelen estar entre 3 y 4.5 después del octavo bloque. Con la inicialización de Xavier, los pesos de la capa de entrada $20 \to 64$ tienen varianza $2/84$, de modo que la varianza de la salida es $20 \cdot 2/84 \approx 0.48$ (desviación estándar de 0.69). A continuación, cada bloque residual suma a la entrada la salida de su rama residual. La correlación entre ambas es aproximadamente nula y la varianza de la salida de la rama es la mitad de la varianza de entrada. La primera capa lineal conserva la varianza, ReLU reduce a la mitad la media de los cuadrados y la segunda capa lineal conserva esa media. Así, en cada bloque la varianza total se multiplica por $1.5$ y la desviación estándar por $\sqrt{1.5} \approx 1.22$. Tras ocho bloques obtenemos $0.69 \times 1.5^4 \approx 3.5$, un valor que cae justo en el centro de nuestras mediciones. Es el mismo análisis del crecimiento de la varianza que vimos en la :numref:`sec_init_param`, con un factor de $1.5$ en este caso en lugar del factor de $2$ de la inicialización de He. Esto explica por qué conviene reducir la escala de las proyecciones de salida en las ramas residuales profundas.
+La desviación estándar de las activaciones aumenta de forma sostenida con la profundidad, tal como predice la teoría. Pasa de unos 0.7 justo después de la capa de entrada a valores que suelen estar entre 3 y 4.5 después del octavo bloque. Con la inicialización de Xavier, los pesos de la capa de entrada $20 \to 64$ tienen varianza $2/84$, de modo que la varianza de la salida es $20 \cdot 2/84 \approx 0.48$ (desviación estándar de 0.69). A continuación, cada bloque residual suma a la entrada la salida de su rama residual. La correlación entre ambas es aproximadamente nula y la varianza de la salida de la rama es la mitad de la varianza de entrada. La primera capa lineal conserva la varianza, ReLU reduce a la mitad la media de los cuadrados y la segunda capa lineal conserva esa media. Así, en cada bloque la varianza total se multiplica por $1.5$ y la desviación estándar por $\sqrt{1.5} \approx 1.22$. Tras ocho bloques obtenemos $0.69 \times 1.5^4 \approx 3.5$, un valor que cae justo en el centro de las mediciones. Es el mismo análisis del crecimiento de la varianza que vimos en la :numref:`sec_init_param`, con un factor de $1.5$ en este caso en lugar del factor de $2$ de la inicialización de He. Esto explica por qué conviene reducir la escala de las proyecciones de salida en las ramas residuales profundas.
 
 <!--en:bed2233b-->
 Seguimos dos reglas para evitar fugas de memoria al usar puntos de extensión. Primero, aplicamos siempre `.detach()` a cualquier tensor que guardemos dentro de un punto de extensión. De lo contrario, todo el grafo de diferenciación automática permanece en memoria de un paso al siguiente. Segundo, al terminar la inspección, siempre desactivamos el punto de extensión mediante su identificador (`h.detach()`).
@@ -346,10 +346,10 @@ Reproducibilidad, depuración e inspección de modelos<br>**Semillas y claves de
 [Cinco fuentes de aleatoriedad]{.kicker}
 
 <!--en:0f1d1f3b-->
-- **Aleatoriedad del modelo y de las capas:** Inicialización de pesos ($\mathbf{W}_0$) y máscaras estocásticas en la pasada hacia adelante (dropout $\boldsymbol{\xi}_j$)
+- **Aleatoriedad del modelo y de las capas:** Inicialización de pesos ($\mathbf{W}_0$) y máscaras estocásticas en la pasada hacia adelante (dropout $\boldsymbol{\xi}_j$).
 
 <!--en:cd7f5dd4-->
-- **Aleatoriedad de los datos y de los procesos de carga:** Barajado de minilotes en cada época, transformaciones aleatorias de aumento de datos y procesos de carga creados por bifurcación (todos heredan el mismo estado del generador de números aleatorios de NumPy salvo que se fije una nueva semilla para cada proceso)
+- **Aleatoriedad de los datos y de los procesos de carga:** Barajado de minilotes en cada época, transformaciones aleatorias de aumento de datos y procesos de carga creados por bifurcación (todos heredan el mismo estado del generador de números aleatorios de NumPy salvo que se fije una nueva semilla para cada proceso).
 
 <!--en:84402ff4-->
 ::: {.slide title="Reproducción bit a bit de una trayectoria de entrenamiento con semillas fijas" except="tensorflow"}
@@ -427,7 +427,7 @@ Cuando un `DataLoader` crea `num_workers=2` procesos mediante `fork` del sistema
 [Reproducibilidad estadística]{.kicker}
 
 <!--en:fa09763d-->
-Al entrenar un modelo de regresión softmax con Fashion-MNIST durante 3 épocas con cada una de las cinco semillas (`0..4`), sin variar el código ni los hiperparámetros, se observa cuánto varían los resultados de la optimización estocástica:
+Al entrenar un modelo de regresión softmax con Fashion-MNIST durante 3 épocas con cada una de las cinco semillas (`0..4`), sin variar el código ni los hiperparámetros, se observa la varianza natural de la optimización estocástica:
 
 <!--en:ace2554f-->
 - **Nunca confiar en una diferencia observada con una sola semilla:** La diferencia entre la mayor y la menor exactitud final de validación es de $1\text{--}4$ puntos porcentuales. Presentar siempre la **media $\pm$ desviación estándar** de los resultados con varias semillas.
@@ -490,7 +490,7 @@ Al depurar una red profunda, resulta engorroso editar el método `forward` de ca
 - Se construye un MLP de 8 bloques residuales ($20 \to 64 \to 8\text{ blocks of width } 64 \to 10$). Los pesos se inicializan con la distribución uniforme de Xavier y los sesgos se fijan en cero.
 
 <!--en:5fa35b14-->
-::: {.slide title="La pila de 8 bloques residuales en código"}
+::: {.slide title="La pila de 8 bloques residuales en el código"}
 
 <!--en:e829c7c5-2-->
 [Pila residual con inicialización de Xavier sin reescalar]{.kicker}
@@ -511,7 +511,7 @@ Con un punto de extensión de la pasada hacia adelante en cada módulo de primer
 - **Sin cambios en el modelo:** Al capturar las salidas intermedias desde fuera del modelo, se registra la escala de salida de cada bloque sin modificar las definiciones de las capas.
 
 <!--en:6f6cf73d-->
-::: {.slide title="Por qué la desviación estándar se multiplica por √1.5 ≈ 1.22 en cada bloque residual con inicialización de Xavier"}
+::: {.slide title="Por qué los bloques residuales con Xavier crecen por √1.5 ≈ 1.22"}
 
 <!--en:3d6d2933-->
 [Verificación analítica de las mediciones obtenidas con puntos de extensión]{.kicker}

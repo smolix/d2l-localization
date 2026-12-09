@@ -119,7 +119,7 @@ Si la regresión lineal tiene una solución analítica que cabe en una línea, �
 Por eso entrenamos casi todos los modelos de aprendizaje profundo de forma iterativa con el *descenso de gradiente* y sus variantes estocásticas. Como vimos en la :numref:`sec_calculus`, el gradiente $\nabla L(\mathbf{w}, b)$ apunta en la dirección de máximo aumento de la pérdida. Un paso suficientemente pequeño en la dirección *opuesta* reduce la pérdida. Sin embargo, para evaluar el gradiente completo $\nabla L(\mathbf{w}, b) = \frac{1}{n}\sum_{i=1}^n \nabla l^{(i)}(\mathbf{w}, b)$, hay que recorrer los $n$ ejemplos de entrenamiento para actualizar los parámetros una sola vez. Cuando $n = 10^7$, el descenso de gradiente con lote completo es sumamente lento y poco eficiente desde el punto de vista estadístico. El gradiente medio de 100 ejemplos elegidos al azar ya ofrece una estimación útil del gradiente medio de los 10 millones de ejemplos. Cuando la muestra es pequeña en relación con el conjunto de datos, la precisión de la estimación depende principalmente del tamaño de la muestra.
 
 <!--en:78262fff-->
-El *descenso de gradiente estocástico con minilotes* (minibatch stochastic gradient descent), abreviado como SGD con minilotes, aprovecha esta redundancia estadística. En cada paso $t$, elegimos al azar un *minilote* (minibatch) $\mathcal{B}_t \subset \{1, \ldots, n\}$ de $|\mathcal{B}|$ ejemplos. Promediamos los gradientes de la pérdida solo sobre $\mathcal{B}_t$ y actualizamos los parámetros con una *tasa de aprendizaje* (learning rate), es decir, un tamaño de paso positivo $\eta > 0$:
+El *descenso de gradiente estocástico con minilotes*, abreviado como SGD con minilotes, aprovecha esta redundancia estadística. En cada paso $t$, elegimos al azar un *minilote* (minibatch) $\mathcal{B}_t \subset \{1, \ldots, n\}$ de $|\mathcal{B}|$ ejemplos. Promediamos los gradientes de la pérdida solo sobre $\mathcal{B}_t$ y actualizamos los parámetros con una *tasa de aprendizaje* (learning rate), es decir, un tamaño de paso positivo $\eta > 0$:
 
 <!--en:b6a9571e-->
 Como elegimos $\mathcal{B}_t$ mediante muestreo uniforme del conjunto de entrenamiento, el gradiente de minilote es un *estimador insesgado* (unbiased estimator) del verdadero gradiente del lote completo. Su error estándar decrece como $1/\sqrt{|\mathcal{B}|}$. En la regresión lineal con la pérdida cuadrática de la :eqref:`eq_mse`, al derivar explícitamente $l^{(i)} = \frac{1}{2}(\mathbf{w}^\top\mathbf{x}^{(i)} + b - y^{(i)})^2$ obtenemos la regla de actualización
@@ -146,7 +146,7 @@ Al reducir $\eta$ a la mitad o duplicar $|\mathcal{B}|$, disminuye el tamaño fi
 ### Vectorización para acelerar los cálculos
 
 <!--en:98621d3d-->
-Al implementar las actualizaciones por minilotes de la :eqref:`eq_linreg_batch_update`, nunca recorra los ejemplos $i \in \mathcal{B}_t$ uno por uno con un bucle en Python. En su lugar, *vectorizamos* el cálculo. Expresamos la pasada hacia adelante (forward pass) y el paso de gradiente de todo el minilote como operaciones sobre arrays y matrices. Las bibliotecas de C++/CUDA reciben estas operaciones y las ejecutan en paralelo en unidades vectoriales SIMD o en núcleos de GPU.
+Al implementar las actualizaciones por minilotes de la :eqref:`eq_linreg_batch_update`, nunca recorra los ejemplos $i \in \mathcal{B}_t$ uno por uno con un bucle en Python. En su lugar, *vectorizamos* el cálculo. Expresamos la pasada hacia adelante y el paso de gradiente de todo el minilote como operaciones sobre arrays y matrices. Las bibliotecas de C++/CUDA reciben estas operaciones y las ejecutan en paralelo en unidades vectoriales SIMD o en núcleos de GPU.
 
 <!--en:f02b9c5e-->
 Para comprobar la diferencia, midamos cuánto tardamos en predecir las etiquetas de $n = 1{,}000$ ejemplos con los pesos $\mathbf{w} = (2, -3.4)^\top$ y el sesgo $b = 4.2$. Primero calculamos una predicción por ejemplo con un bucle `for` en Python y luego calculamos las de los $1{,}000$ ejemplos a la vez con un único producto matricial en la expresión `X @ w + b`:
@@ -155,7 +155,7 @@ Para comprobar la diferencia, midamos cuánto tardamos en predecir las etiquetas
 La función auxiliar `seconds` hace primero una llamada de calentamiento para que el tiempo medido excluya los costos iniciales de preparación y compilación JIT. Antes de detener el cronómetro, llama a `wait` porque los frameworks para GPU y otros aceleradores envían las operaciones de forma asíncrona y pueden devolver el control a Python mientras el hardware sigue calculando.
 
 <!--en:30075075-->
-Aunque ambos métodos efectúan las mismas operaciones aritméticas, calcular las $1{,}000$ predicciones en una sola llamada vectorizada es cientos de veces más rápido. En cada ejemplo, el bucle incurre en el costo adicional del intérprete de Python y en la latencia de lanzamiento de kernel. La multiplicación de matrices incurre en ese costo adicional una sola vez y entrega todo el lote a una única rutina compilada de álgebra lineal. A lo largo del libro, el hábito más importante para escribir código rápido de aprendizaje profundo es vectorizar los cálculos de cada minilote. Así sustituimos $n$ productos internos $\mathbf{w}^\top\mathbf{x}^{(i)}$ por un solo producto matriz-vector $\mathbf{X}\mathbf{w}$.
+Aunque ambos métodos ejecutan las mismas operaciones aritméticas, calcular las $1{,}000$ predicciones en una sola llamada vectorizada es cientos de veces más rápido. En cada ejemplo, el bucle incurre en el costo adicional del intérprete de Python y en la latencia de lanzamiento de kernel. La multiplicación de matrices incurre en ese costo adicional una sola vez y entrega todo el lote a una única rutina compilada de álgebra lineal. A lo largo del libro, el hábito más importante para escribir código rápido de aprendizaje profundo es vectorizar los cálculos de cada minilote. Así sustituimos $n$ productos internos $\mathbf{w}^\top\mathbf{x}^{(i)}$ por un solo producto matriz-vector $\mathbf{X}\mathbf{w}$.
 
 <!--en:928a6b07-->
 ## Pérdida cuadrática y ruido gaussiano
@@ -188,7 +188,7 @@ Con este modelo, la media condicional $\mathbb{E}[y \mid \mathbf{x}]$ es, en efe
 En este modelo de ruido gaussiano aditivo, dadas las características $\mathbf{x}$, la distribución condicional de la etiqueta observada $y$ es normal con media $\mathbf{w}^\top\mathbf{x} + b$ y varianza $\sigma^2$:
 
 <!--en:9e960224-->
-Según el principio de *máxima verosimilitud* (maximum likelihood), elegimos $(\mathbf{w}, b)$ para maximizar la densidad de probabilidad conjunta de las etiquetas observadas $\{y^{(1)}, \ldots, y^{(n)}\}$ dadas las entradas $\{\mathbf{x}^{(1)}, \ldots, \mathbf{x}^{(n)}\}$. Si los ejemplos se extraen de forma independiente, la verosimilitud del conjunto de datos se factoriza como el producto $\prod_{i=1}^n P(y^{(i)} \mid \mathbf{x}^{(i)})$. Maximizar este producto positivo equivale a minimizar el opuesto de su logaritmo, la *log-verosimilitud negativa* (negative log-likelihood):
+Según el principio de *máxima verosimilitud* (maximum likelihood), elegimos $(\mathbf{w}, b)$ para maximizar la densidad de probabilidad condicional conjunta de las etiquetas observadas $\{y^{(1)}, \ldots, y^{(n)}\}$ dadas las entradas $\{\mathbf{x}^{(1)}, \ldots, \mathbf{x}^{(n)}\}$. Si los ejemplos se extraen de forma independiente, la verosimilitud del conjunto de datos se factoriza como el producto $\prod_{i=1}^n P(y^{(i)} \mid \mathbf{x}^{(i)})$. Maximizar este producto positivo equivale a minimizar el opuesto de su logaritmo, la *log-verosimilitud negativa* (negative log-likelihood):
 
 <!--en:075e341c-->
 Examinemos los dos términos del lado derecho. El primero, $\frac{n}{2}\log(2\pi\sigma^2)$, no depende de $\mathbf{w}$ ni de $b$. El segundo es $\frac{n}{\sigma^2} L(\mathbf{w}, b)$. Se obtiene al multiplicar la pérdida cuadrática media (la mitad del error cuadrático medio) por la constante positiva $n/\sigma^2$. Por tanto, con ruido gaussiano independiente y homocedástico, al minimizar la pérdida cuadrática obtenemos el *estimador de máxima verosimilitud* de $(\mathbf{w}, b)$, sea cual sea el valor de $\sigma^2$.
@@ -239,7 +239,7 @@ Para relacionar la regresión lineal con las arquitecturas profundas de capítul
 ![La regresión lineal es una red neuronal de una sola capa (una sola neurona artificial).](../img/singleneuron.svg)
 
 <!--en:a61d2166-->
-Por convención, solo contamos las capas que contienen parámetros ajustables. Por eso, la regresión lineal es una red de *una sola capa*. Como todas las características de entrada se conectan al nodo de salida, esta capa recibe el nombre de *capa totalmente conectada* (fully connected layer) o *capa densa*. De forma análoga, cada neurona de la corteza cerebral integra señales ponderadas de miles de sinapsis en sus dendritas. Esta analogía inspiró a pioneros como McCulloch y Pitts :cite:`McCulloch.Pitts.1943`, aunque en este libro nos centramos en las matemáticas y la ingeniería que permiten combinar estas capas para formar redes profundas.
+Por convención, solo contamos las capas que contienen parámetros ajustables. Por eso, la regresión lineal es una red de *una sola capa*. Como todas las características de entrada se conectan al nodo de salida, esta capa recibe el nombre de *capa totalmente conectada* (o *capa densa*). De forma análoga, cada neurona de la corteza cerebral integra señales ponderadas de miles de sinapsis en sus dendritas. Esta analogía inspiró a pioneros como McCulloch y Pitts :cite:`McCulloch.Pitts.1943`, aunque en este libro nos centramos en las matemáticas y la ingeniería que permiten combinar estas capas para formar redes profundas.
 
 <!--en:30ac03ff-->
 ## Resumen
@@ -479,7 +479,7 @@ Incluso en el minimizador exacto de la pérdida empírica $\hat{\mathbf{w}}$, do
 ::: {.slide title="Vectorización: bucles de Python frente a kernels matriciales"}
 
 <!--en:4a0103de-->
-[Rendimiento de los sistemas]{.kicker}
+[Rendimiento del sistema]{.kicker}
 
 <!--en:8e9180bf-->
 - **Reducción del costo de enviar operaciones:** El bucle de Python incurre 1000 veces en el costo del intérprete y en la latencia de lanzamiento de kernel. La expresión `X @ w + b` procesa todo el lote de una vez con rutinas compiladas de BLAS o de la GPU. Al medir el tiempo, sincronizar los flujos asíncronos de la GPU.

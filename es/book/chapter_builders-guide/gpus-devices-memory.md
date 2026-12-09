@@ -17,7 +17,7 @@ En esta sección respondemos a tres preguntas. ¿Cómo colocamos tensores y mode
 ### Objetos de dispositivo
 
 <!--en:b6c53d98-->
-Cada tensor reside en un *dispositivo* concreto (device), ya sea la CPU con la RAM del sistema o una GPU con su propia memoria. Al ejecutar `nvidia-smi` en una terminal, se obtiene una lista de todas las GPU NVIDIA de la computadora, con la memoria total y ocupada de cada una y sus procesos activos. Aunque los nombres de los dispositivos varían ligeramente de un framework a otro, los cuatro siguen el mismo principio. Cada operación se ejecuta en un solo dispositivo, por lo que todos sus operandos deben residir en él.
+Cada tensor reside en un *dispositivo* concreto, ya sea la CPU con la RAM del sistema o una GPU con su propia memoria. Al ejecutar `nvidia-smi` en una terminal, se obtiene una lista de todas las GPU NVIDIA de la computadora, con la memoria total y ocupada de cada una y sus procesos activos. Aunque los nombres de los dispositivos varían ligeramente de un framework a otro, los cuatro siguen el mismo principio. Cada operación se ejecuta en un solo dispositivo, por lo que todos sus operandos deben residir en él.
 
 <!--en:fd176641-->
 `npx.cpu()` y `npx.gpu(i)` representan la CPU y la GPU $i$, respectivamente (el contexto del dispositivo se llamaba `ctx` antes de MXNet 2.0).
@@ -38,7 +38,7 @@ Para consultar los dispositivos, definimos tres funciones auxiliares que importa
 El objeto de dispositivo siempre se puede crear. Solo al colocar un tensor en ese dispositivo se comprueba si existe el hardware correspondiente.
 
 <!--en:ff4f3abe-->
-Por defecto, TensorFlow usa la *asignación flexible de dispositivos* (soft placement). Si la GPU solicitada en un ámbito no existe, TensorFlow usa la CPU sin avisar.
+Por defecto, TensorFlow usa la *asignación flexible de dispositivos*. Si la GPU solicitada en un ámbito no existe, TensorFlow usa la CPU sin avisar.
 
 <!--en:88afa312-->
 `jax.devices('gpu')` consulta de inmediato el hardware disponible y genera un error si no hay ninguna GPU.
@@ -95,7 +95,7 @@ Para trasladar el array se usa el método `to_device`, que devuelve el propio ar
 ### Modelos en un dispositivo
 
 <!--en:e9a6ff47-->
-Como la pasada hacia adelante (forward pass) combina las entradas con los parámetros del modelo, todo el modelo debe estar en el mismo dispositivo que los minilotes (minibatches). Gracias al árbol de módulos de la :numref:`sec_model_construction`, cada framework puede trasladar o inicializar todos los parámetros con una sola llamada.
+Como la pasada hacia adelante combina las entradas con los parámetros del modelo, todo el modelo debe estar en el mismo dispositivo que los minilotes. Gracias al árbol de módulos de la :numref:`sec_model_construction`, cada framework puede trasladar o inicializar todos los parámetros con una sola llamada.
 
 <!--en:caa51f7c-->
 Cuando las entradas y los parámetros están en el mismo dispositivo, la pasada hacia adelante se ejecuta allí y la salida también queda en ese dispositivo.
@@ -125,19 +125,19 @@ Los kernels de la GPU se ejecutan de forma asíncrona, mientras que las operacio
 Los kernels de la GPU se ejecutan de forma asíncrona, mientras que las operaciones de la CPU se ejecutan de forma síncrona. La llamada a `tf.test.experimental.sync_devices()` espera hasta que la GPU termina todo el trabajo en cola.
 
 <!--en:2525d7ad-->
-Python pone las 32 multiplicaciones de matrices en la cola en una pequeña fracción del tiempo que lleva calcularlas. ¿Cuándo se bloquea la CPU a la espera de la GPU? Solo cuando Python necesita recuperar un valor concreto en el sistema anfitrión, por ejemplo, para imprimir un tensor, convertir un escalar en un número de punto flotante de Python, convertir un tensor en un array de NumPy o evaluar una condición sobre un tensor en una sentencia `if`. En cada *punto de sincronización*, Python espera a que la GPU procese las operaciones en cola hasta la que produce ese valor. Después, la GPU queda inactiva mientras Python se pone al día (:numref:`fig_bg_async_queue`). Registrar la pérdida (loss) como un número de Python después de cada minilote introduce una pausa de sincronización en cada paso. Por eso, `Trainer` conserva las pérdidas en el dispositivo dentro de un `d2l.Averager` y solo las convierte en números de punto flotante de Python una vez por época (:numref:`sec_oo-design`).
+Python pone las 32 multiplicaciones de matrices en la cola en una pequeña fracción del tiempo que lleva calcularlas. ¿Cuándo se bloquea la CPU a la espera de la GPU? Solo cuando Python necesita recuperar un valor concreto en el sistema anfitrión, por ejemplo, para imprimir un tensor, convertir un escalar en un número de punto flotante de Python, convertir un tensor en un array de NumPy o evaluar una condición sobre un tensor en una sentencia `if`. En cada *punto de sincronización*, Python espera a que la GPU procese las operaciones en cola hasta la que produce ese valor. Después, la GPU queda inactiva mientras Python se pone al día (:numref:`fig_bg_async_queue`). Registrar la pérdida como un número de Python después de cada minilote introduce una pausa de sincronización en cada paso. Por eso, `Trainer` conserva las pérdidas en el dispositivo dentro de un `d2l.Averager` y solo las convierte en números de punto flotante de Python una vez por época (:numref:`sec_oo-design`).
 
 <!--en:87df6748-->
 ![Python pone en la cola las operaciones de op1 a op4 y continúa mientras la GPU las ejecuta en orden. Leer la pérdida como un número de Python es un punto de sincronización. La CPU se bloquea hasta que la GPU vacía la cola. Entonces Python reanuda la ejecución y la GPU queda inactiva hasta que recibe más trabajo.](../img/bg-async-queue.svg)
 
 <!--en:2dbb6705-->
-El envío asíncrono de operaciones también impone cuatro reglas para obtener benchmarks fiables de la GPU. (1) Haga primero llamadas de calentamiento para excluir del tiempo medido la reserva inicial de memoria, la preparación de la biblioteca y la compilación JIT. (2) Sincronice el dispositivo justo *antes* de iniciar el cronómetro y justo *antes* de detenerlo. (3) Calcule la media de los tiempos de varias repeticiones. (4) Use `time.perf_counter` para obtener una resolución inferior a un milisegundo. En la celda de demostración anterior hicimos el calentamiento y la sincronización, pero mostramos el tiempo total de los 32 productos. La clase auxiliar `Benchmark` que definimos a continuación automatiza las cuatro reglas para este capítulo y los siguientes.
+El envío asíncrono de operaciones también impone cuatro reglas para obtener benchmarks fiables de la GPU: (1) hacer primero llamadas de calentamiento para excluir del tiempo medido la reserva inicial de memoria, la preparación de la biblioteca y la compilación JIT; (2) sincronizar el dispositivo justo *antes* de iniciar el cronómetro y justo *antes* de detenerlo; (3) promediar los tiempos de varias repeticiones; y (4) usar `time.perf_counter` para obtener una resolución inferior a un milisegundo. En la celda de demostración anterior hicimos el calentamiento y la sincronización, pero mostramos el tiempo total de los 32 productos. La clase auxiliar `Benchmark` que definimos a continuación automatiza las cuatro reglas para este capítulo y los siguientes.
 
 <!--en:cd2324f3-->
 JAX espera a que estén listos determinados arrays sin tener que esperar a que termine todo el trabajo del dispositivo. Por eso, la función que cronometramos debe devolver lo que calcula, y `Benchmark` espera a que esté listo el valor que devuelve la última llamada.
 
 <!--en:0d29e549-->
-Con `Benchmark` cuantificamos dos afirmaciones anteriores. ¿Cuánto más rápida es una GPU que una CPU al multiplicar matrices grandes? ¿Cuánto tardan las transferencias del sistema anfitrión al dispositivo en comparación con el cálculo? A continuación cronometramos un producto de matrices de $4096 \times 4096$ en la CPU con fp32 y en la GPU tanto con tf32 (:numref:`sec_numerics`) como con precisión de 16 bits. También cronometramos la copia de una sola matriz de $4096 \times 4096$ desde la RAM de la CPU a la GPU.
+Con `Benchmark` cuantificamos dos afirmaciones anteriores. ¿Cuánto más rápida es una GPU que una CPU en la multiplicación de matrices grandes? ¿Cuánto tardan las transferencias del sistema anfitrión al dispositivo en comparación con el cálculo? A continuación cronometramos un producto de matrices de $4096 \times 4096$ en la CPU con fp32 y en la GPU tanto con tf32 (:numref:`sec_numerics`) como con precisión de 16 bits. También cronometramos la copia de una sola matriz de $4096 \times 4096$ desde la RAM de la CPU a la GPU.
 
 <!--en:193954e5-->
 Por defecto, MXNet usa tf32 para los productos de matrices en fp32. Como la operación de multiplicación de matrices de MXNet no admite bf16, aquí calculamos el producto de 16 bits en fp16. El cálculo en fp16 usa los mismos Tensor Core y se ejecuta a la misma velocidad que en bf16.
@@ -152,7 +152,7 @@ En esta GPU, JAX usa tf32 para los productos de matrices con la configuración d
 En una GPU moderna, el producto de matrices de $4096 \times 4096$ tarda menos de 2 ms. En la CPU tarda entre unos 100 ms y 2 s, lo que supone una aceleración aproximada de $100\times$ a $1000\times$ según el número de núcleos de la CPU. Al reducir la precisión a 16 bits, el tiempo en la GPU vuelve a reducirse aproximadamente a la mitad. Así se obtiene la aceleración que anticipamos en la :numref:`sec_numerics` gracias a los Tensor Core.
 
 <!--en:0155e3f0-->
-Fíjese en la última línea. Solo *copiar* la matriz de la memoria de la CPU a la GPU lleva de tres a seis veces *más tiempo* que multiplicarla una vez allí, aunque la multiplicación requiere 4096 operaciones de multiplicación y suma por cada elemento copiado. En una copia convencional desde la memoria del sistema, los datos pasan primero por una zona de memoria *fijada* (pinned memory), cuyas páginas están bloqueadas. Así, el motor DMA de la GPU puede leerlos directamente. Fijar de antemano las páginas de memoria de los lotes (batches) elimina esa copia adicional y permite solapar las transferencias con el cálculo (:numref:`sec_hardware`).
+Fíjese en la última línea. Solo *copiar* la matriz de la memoria de la CPU a la GPU lleva de tres a seis veces *más tiempo* que multiplicarla una vez allí, aunque la multiplicación requiere 4096 operaciones de multiplicación y suma por cada elemento copiado. En una copia convencional desde la memoria del sistema, los datos pasan primero por una zona de memoria *fijada* (pinned memory), cuyas páginas están bloqueadas. Así, el motor DMA de la GPU puede leerlos directamente. Fijar de antemano las páginas de memoria de los lotes elimina esa copia adicional y permite solapar las transferencias con el cálculo (:numref:`sec_hardware`).
 
 <!--en:4a829697-->
 ## Memoria de la GPU
@@ -200,7 +200,7 @@ El asignador de memoria con caché de MXNet, escrito en C++, no ofrece en Python
 ### Memoria durante el entrenamiento
 
 <!--en:a31fdc85-->
-En la :numref:`sec_parameters` calculamos la memoria estática mínima para entrenar con Adam en fp32. Se necesitan $16N$ bytes para $N$ parámetros ($4N$ para los pesos, $4N$ para los gradientes y $8N$ para los momentos de Adam). Durante un paso de entrenamiento se añade un cuarto término, el de las *activaciones*. La retropropagación (backpropagation) requiere conservar las salidas intermedias de la pasada hacia adelante hasta que las use la pasada hacia atrás (backward pass). A diferencia de los $16N$ bytes estáticos, la memoria de activaciones crece linealmente con el tamaño del minilote y con la anchura de las capas. Podemos calcularla antes de medirla. Consideremos un perceptrón multicapa (multilayer perceptron, MLP) con tres capas ocultas de anchura 4096 y entradas de dimensión 1024 ($N \approx 3.8 \times 10^7$ parámetros, por lo que los pesos ocupan $4N \approx 144$ MiB). Con un minilote de 4096 ejemplos, la salida de cada capa oculta es un tensor de $4096 \times 4096$ en fp32 que ocupa 64 MiB. Las tres salidas suman 192 MiB, un tercio más de lo que ocupan los propios pesos.
+En la :numref:`sec_parameters` calculamos la memoria estática mínima para entrenar con Adam en fp32. Se necesitan $16N$ bytes para $N$ parámetros ($4N$ para los pesos, $4N$ para los gradientes y $8N$ para los momentos de Adam). Durante un paso de entrenamiento se añade un cuarto término, el de las *activaciones*. La retropropagación requiere conservar las salidas intermedias de la pasada hacia adelante hasta que las use la pasada hacia atrás. A diferencia de los $16N$ bytes estáticos, la memoria de activaciones crece linealmente con el tamaño del minilote y con la anchura de las capas. Podemos calcularla antes de medirla. Consideremos un perceptrón multicapa (MLP) con tres capas ocultas de anchura 4096 y entradas de dimensión 1024 ($N \approx 3.8 \times 10^7$ parámetros, por lo que los pesos ocupan $4N \approx 144$ MiB). Con un minilote de 4096 ejemplos, la salida de cada capa oculta es un tensor de $4096 \times 4096$ en fp32 que ocupa 64 MiB. Las tres salidas suman 192 MiB, un tercio más de lo que ocupan los propios pesos.
 
 <!--en:95436ba6-->
 MXNet no ofrece en Python un contador que indique, en cada paso, cuántos bytes ocupan los tensores en uso. Por eso, esta subsección no incluye código de MXNet. El presupuesto de memoria que calculamos a continuación también se aplica a MXNet sin cambios: $16N$ bytes más la memoria de activaciones.
@@ -219,7 +219,7 @@ Cuando las activaciones hacen que se supere la memoria disponible, la medida má
 ### Guardado selectivo de activaciones
 
 <!--en:7e8d23b1-->
-Una segunda forma de reducir la memoria de activaciones consiste en aprovechar la arquitectura del modelo. La retropropagación estándar almacena la salida intermedia de cada capa para leerla una sola vez en el barrido hacia atrás. El *guardado selectivo de activaciones* (activation checkpointing) también se conoce como *gradient checkpointing* o *rematerialización* :cite:`Chen.Xu.Zhang.ea.2016`. Durante la pasada hacia adelante, esta técnica descarta la mayoría de las activaciones intermedias y conserva solo las entradas de los segmentos elegidos. Durante la pasada hacia atrás, vuelve a calcular las activaciones internas de cada segmento cuando las necesita. (Aunque comparten el término inglés checkpoint, esta técnica opera en memoria y no guarda relación con los checkpoints en disco de la :numref:`sec_read_write`.)
+Una segunda forma de reducir la memoria de activaciones consiste en aprovechar la arquitectura del modelo. La retropropagación estándar almacena la salida intermedia de cada capa para leerla una sola vez en el barrido hacia atrás. El *guardado selectivo de activaciones* también se conoce como *gradient checkpointing* o *rematerialización* :cite:`Chen.Xu.Zhang.ea.2016`. Durante la pasada hacia adelante, esta técnica descarta la mayoría de las activaciones intermedias y conserva solo las entradas de los segmentos elegidos. Durante la pasada hacia atrás, vuelve a calcular las activaciones internas de cada segmento cuando las necesita. (Aunque comparten el término inglés checkpoint, esta técnica opera en memoria y no guarda relación con los checkpoints en disco de la :numref:`sec_read_write`.)
 
 <!--en:2a9e7017-->
 Si dividimos $K$ capas uniformes en segmentos de $s$ capas, solo conservamos las entradas de los $K/s$ segmentos y las $s$ activaciones en uso dentro del segmento activo (unos $K/s + s$ tensores en lugar de $K$). Con $s = \sqrt{K}$, el máximo de memoria de activaciones baja de $O(K)$ a $O(\sqrt{K})$. A cambio, la retropropagación requiere una pasada hacia adelante adicional por segmento (:numref:`fig_bg_activation_checkpoint`). En una capa lineal, la pasada hacia atrás calcula dos productos de matrices, uno para el gradiente respecto a la entrada y otro para el gradiente respecto a los pesos. La pasada hacia adelante calcula un solo producto. Al añadir una pasada hacia adelante, el cálculo total por paso pasa del equivalente de unas 3 pasadas hacia adelante a 4. Esto da un límite superior aproximado del 33 % de cálculo adicional, según el hardware y la combinación de capas.
@@ -279,7 +279,7 @@ Tras el calentamiento, comparamos cuánto dura una época de entrenamiento en Fa
 La aceleración medida pone en perspectiva el resultado anterior. En esta pequeña red para Fashion-MNIST, el entrenamiento por época es, a lo sumo, unas pocas veces más rápido en la GPU que en la CPU. La mejora queda lejos del factor de $100\times$ que observamos en los productos de matrices de $4096 \times 4096$. Aquí, la mayor matriz de pesos es de solo $784 \times 256$. Se aprovecha muy poco la GPU y la mayor parte del tiempo se consume en cargar los datos y lanzar los kernels. Las GPU resultan ventajosas cuando la mayor parte del trabajo corresponde a convoluciones grandes, cabezas de atención y capas lineales anchas, como veremos a partir del próximo capítulo.
 
 <!--en:8d88d85b-->
-Este pequeño modelo entrenado con SGD cabe holgadamente en la memoria de la GPU y aún quedan gigabytes libres. Volvamos, sin embargo, al modelo de 8000 millones de parámetros. Si reducimos el tamaño del lote y activamos el guardado selectivo de activaciones, las activaciones ocupan menos memoria. Aun así, los pesos, los gradientes y los momentos de Adam en fp32 siguen requiriendo un mínimo fijo de 128 GB. Recordemos que `Trainer` no puede avisarnos antes de que se produzca un error por falta de memoria (OOM). Por eso sigue siendo esencial estimar, aunque sea de forma aproximada, cuánta memoria necesitaremos. Cuando la memoria de un solo dispositivo ya no basta, entra en juego el paralelismo con varias GPU, que estudiaremos en el :numref:`chap_performance`.
+Este pequeño modelo entrenado con SGD cabe holgadamente en la memoria de la GPU y aún quedan gigabytes libres. Volvamos, sin embargo, al modelo de 8000 millones de parámetros. Si reducimos el tamaño del lote y activamos el guardado selectivo de activaciones, las activaciones ocupan menos memoria. Aun así, los pesos, los gradientes y los momentos de Adam en fp32 imponen un mínimo estático fijo de 128 GB. Recordemos que `Trainer` no puede avisarnos antes de que se produzca un error por falta de memoria (OOM). Por eso sigue siendo esencial estimar, aunque sea de forma aproximada, cuánta memoria necesitaremos. Cuando la memoria de un solo dispositivo ya no basta, entra en juego el paralelismo con varias GPU, que estudiaremos en el :numref:`chap_performance`.
 
 <!--en:30ac03ff-->
 ## Resumen
@@ -420,7 +420,7 @@ Al evaluar `B = A @ A`, Python añade un lanzamiento de kernel a la **cola de ej
 [Medición del tiempo de ejecución de kernels asíncronos]{.kicker}
 
 <!--en:6d757652-->
-::: {.slide title="Multiplicación de matrices de 4096×4096 frente a copia de la RAM del sistema a la GPU por PCIe"}
+::: {.slide title="Producto matricial de 4096×4096 frente a copia a la GPU por PCIe"}
 
 <!--en:5dd66761-->
 [Throughput de cálculo frente a ancho de banda de memoria]{.kicker}
@@ -486,7 +486,7 @@ El seguimiento de la memoria en uso en la GPU durante un paso de entrenamiento d
 - **Fallos por falta de memoria (OOM) debidos a las activaciones ($O(K \cdot B \cdot T \cdot d)$):** Reducir primero a la mitad el tamaño del microlote $B$ y activar después el **guardado selectivo de activaciones**.
 
 <!--en:fa5d83dc-->
-::: {.slide title="Guardado selectivo de activaciones: O(√K) de memoria de activaciones a cambio de 1 pasada adicional"}
+::: {.slide title="Guardado selectivo de activaciones: memoria O(√K) por 1 pasada extra"}
 
 <!--en:21644f0c-->
 [Más cálculo para reducir la memoria de activaciones]{.kicker}
@@ -519,7 +519,7 @@ El **guardado selectivo de activaciones** (Chen et al., 2016) conserva solo las 
 - Recalcular las activaciones nunca debe alterar el resultado matemático. En una pila de ocho bloques dividida en dos segmentos, cada gradiente coincide con el que se obtiene con la retropropagación estándar:
 
 <!--en:04292743-->
-::: {.slide title="Ahorro de memoria por paso superior al 50 % a cambio de un 25 % más de tiempo aproximadamente" except="mxnet"}
+::: {.slide title="Medición: >50 % menos de memoria por paso por ~25 % más de tiempo" except="mxnet"}
 
 <!--en:f5963e5e-->
 [16 bloques residuales en una GPU]{.kicker}

@@ -1,5 +1,5 @@
 <!--en:7902ddfd-->
-# Lecturas adicionales
+# Lecturas complementarias
 
 <!--en:e3a1d72f-->
 Siete secciones nos llevaron desde la trayectoria de un punto hasta un flujo
@@ -11,7 +11,7 @@ respuesta.
 
 <!--en:25736441-->
 La práctica de los modelos de difusión corresponde al :numref:`chap_diffusion`
-y a sus lecturas adicionales (:numref:`sec_diffusion-further-reading`), por lo
+y a sus lecturas complementarias (:numref:`sec_diffusion-further-reading`), por lo
 que cualquier método tratado allí solo recibe una referencia. Lo que queda
 son matemáticas. Leeríamos primero tres apartados: los integradores
 exponenciales, una de las razones por las que un muestreador de difusión
@@ -376,10 +376,10 @@ muestreador decae como $e^{-T}$, y el error de discretización crece con la
 dimensión y disminuye con el paso; la :numref:`sec_mdl-time-reversal` midió
 ambos. El tercer término es la raíz del error cuadrático medio del score bajo
 los datos con ruido, que es precisamente lo que mide una pérdida de eliminación
-de ruido por encima de su mínimo. El teorema establece que no interviene nada
+de ruido por encima de su pérdida mínima. El teorema establece que no interviene nada
 más y exige muy poco: un segundo momento finito de los datos y scores
-lipschitzianos de las densidades con ruido. No se requiere un único modo, por lo
-que los dos modos que derrotaron a la dinámica de Langevin en la
+lipschitzianos de las densidades con ruido. No se requiere una única moda, por lo
+que las dos modas que derrotaron a la dinámica de Langevin en la
 :numref:`sec_mdl-langevin-sampling` quedan cubiertos.
 
 <!--en:77190567-->
@@ -424,7 +424,7 @@ tiene marginales que una ODE o una familia de SDE pueden generar (ejercicio
 ### Acoplamientos rectos y acoplamientos óptimos
 
 <!--en:c1e1db73-->
-Un emparejamiento que Reflow deja invariante tiene trayectorias rectas que no se
+Un emparejamiento que el reflow deja invariante tiene trayectorias rectas que no se
 cruzan, pero en más de una dimensión no tiene por qué ser óptimo. El ejemplo de
 la :numref:`sec_mdl-ot-connection` empareja cada punto de una nube gaussiana con
 su giro de un cuarto de vuelta. Los segmentos nunca se cruzan, y su costo es $4$
@@ -435,7 +435,7 @@ origen no lo es.
 
 <!--en:9c6d535b-->
 Por ello, :citet:`Liu.2022` restringe el campo de velocidades a un gradiente
-$\nabla\phi_t$ y argumenta que los emparejamientos que este Reflow restringido
+$\nabla\phi_t$ y argumenta que los emparejamientos que este reflow restringido
 deja invariantes son los óptimos. La afirmación necesita más de lo que supone.
 :citet:`Hertrich.Chambolle.Delon.2025` la demuestran cuando la nube en tránsito
 cubre todo el espacio en todo instante, y dan contraejemplos en los que la nube
@@ -504,7 +504,7 @@ Una advertencia antes de abrir las referencias siguientes: las notas y el curso 
 - [Flow Matching for Generative Modeling — Lipman et al. (ICLR 2023)](https://arxiv.org/abs/2210.02747): entrenamiento sin simulación de flujos continuos mediante la regresión de campos vectoriales condicionales, el método de la :numref:`sec_mdl-flow-matching-transport`.
 
 <!--en:b2ee27b6-->
-- [Flow Straight and Fast: Rectified Flow — Liu, Gong & Liu (ICLR 2023)](https://arxiv.org/abs/2209.03003): trayectorias rectas de interpolación y Reflow para el muestreo en pocos pasos, para la :numref:`sec_mdl-flow-matching-transport`.
+- [Flow Straight and Fast: Rectified Flow — Liu, Gong & Liu (ICLR 2023)](https://arxiv.org/abs/2209.03003): trayectorias rectas de interpolación y reflow para el muestreo en pocos pasos, para la :numref:`sec_mdl-flow-matching-transport`.
 
 <!--en:959bee44-->
 **Blogs y explicaciones visuales**

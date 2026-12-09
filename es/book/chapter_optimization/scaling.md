@@ -161,7 +161,7 @@ Para una matriz cuadrada de $n \times n$ de una capa oculta, la :eqref:`eq_spect
 ### Profundidad, decaimiento de pesos y tamaño finito
 
 <!--en:9e0d2250-->
-Hasta aquí solo hemos variado la anchura. En la práctica, al ampliar un modelo también se añaden capas. Con AdamW, además, el decaimiento de pesos (weight decay) debe ajustarse a los cambios en la tasa de aprendizaje. Tanto la profundidad como el decaimiento de pesos necesitan su propia regla.
+Hasta aquí solo hemos variado la anchura. En la práctica, al ampliar un modelo también se añaden capas. Con AdamW, además, el decaimiento de pesos debe ajustarse a los cambios en la tasa de aprendizaje. Tanto la profundidad como el decaimiento de pesos necesitan su propia regla.
 
 <!--en:dba6e1cd-->
 Consideremos primero la profundidad. En una red con $L$ bloques residuales, el flujo residual es la suma de las salidas de $L$ ramas. Si la contribución de cada rama es de orden $\Theta(1)$, la suma crece con $L$. También crece el efecto de un paso del optimizador, ya que cada bloque modifica la salida. La solución sigue el mismo principio que el multiplicador de los logits. Multiplicamos la salida de cada rama residual por $(L_{\text{base}}/L)^{\alpha}$. Se han propuesto dos exponentes. Con $\alpha = 1/2$, las salidas de las ramas se suman como términos aleatorios independientes. En la inicialización son independientes :cite:`Bordelon.Noci.Li.ea.2024,Yang.Yu.Zhu.ea.2024`. Con $\alpha = 1$, se suman como términos alineados. Esa alineación aparece cuando el entrenamiento correlaciona las salidas. Por el mismo razonamiento elegimos el factor $1/n$ para la capa de salida y descartamos $1/\sqrt{n}$. :citet:`Dey.Zhang.Noci.ea.2025` observaron que, en los Transformers, solo con $\alpha = 1$ todos los bloques siguen aprendiendo características a medida que crece $L$. En ese caso, la tasa de aprendizaje se transfiere entre profundidades igual que entre anchuras.
@@ -176,7 +176,7 @@ Por último, todas estas reglas son exactas solo en el límite de tamaño infini
 ## Resumen
 
 <!--en:21fa2891-->
-Con la parametrización estándar (SP), un solo paso de Adam modifica en $\Theta(\eta n)$ la salida de una capa oculta con $n$ entradas por unidad. Por eso, la tasa de aprendizaje óptima $\eta^\star(n)$ disminuye al aumentar la anchura de la red. La **parametrización de actualización máxima ($\mu\text{P}$)** multiplica las tasas de aprendizaje de las matrices de las capas ocultas por $1/m$ (donde $m = n/n_{\text{base}}$). Fija la varianza inicial de la capa de salida en $1/n_{\text{base}}$ y multiplica los logits por $1/m$. En los Transformers, multiplica las puntuaciones de atención por $1/d_k$. Así se obtienen actualizaciones de las características de orden $\Theta(1)$ y se transfiere la tasa de aprendizaje entre anchuras sin reajuste. Con una **comprobación de coordenadas** verificamos que, tras un paso del optimizador, la magnitud de las activaciones de cada capa se mantiene estable en una progresión geométrica de anchuras. Para transferir los hiperparámetros cuando también aumenta la profundidad, multiplicamos la salida de cada rama residual por $L_{\text{base}}/L$. Al variar las tasas de aprendizaje de las capas, mantenemos constante la escala temporal del decaimiento de pesos de AdamW $\tau = 1/(\eta\lambda)$. Así obtenemos una referencia asintótica para centrar barridos de valores en intervalos estrechos al tamaño objetivo.
+Con la parametrización estándar (SP), un solo paso de Adam modifica en $\Theta(\eta n)$ la salida de una capa oculta con $n$ entradas por unidad. Por eso, la tasa de aprendizaje óptima $\eta^\star(n)$ disminuye al aumentar la anchura de la red. La **parametrización de actualización máxima ($\mu\text{P}$)** multiplica las tasas de aprendizaje de las matrices de las capas ocultas por $1/m$ (donde $m = n/n_{\text{base}}$). Fija la varianza de inicialización de la capa de salida en $1/n_{\text{base}}$ y multiplica los logits por $1/m$. En los Transformers, multiplica las puntuaciones de atención por $1/d_k$. Así se obtienen actualizaciones de las características de orden $\Theta(1)$ y se transfiere la tasa de aprendizaje entre anchuras sin reajuste. Con una **comprobación de coordenadas** verificamos que, tras un paso del optimizador, la magnitud de las activaciones de cada capa se mantiene estable en una progresión geométrica de anchuras. Para transferir los hiperparámetros cuando también aumenta la profundidad, multiplicamos la salida de cada rama residual por $L_{\text{base}}/L$. Al variar las tasas de aprendizaje de las capas, mantenemos constante la escala temporal del decaimiento de pesos de AdamW $\tau = 1/(\eta\lambda)$. Así obtenemos una referencia asintótica para centrar barridos de valores en intervalos estrechos al tamaño objetivo.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -296,9 +296,9 @@ Como los $n$ términos $|h_j| > 0$ se suman con el mismo signo, un solo paso de 
 
 <!--en:07670065-->
 - Con anchura base $n_{\text{base}}$ y multiplicador de anchura $m = n / n_{\text{base}}$, $\mu\text{P}$ (Yang et al., 2022) mantiene las activaciones y las actualizaciones de cada capa en $\Theta(1)$ cuando $m \to \infty$:
-  - **1. Pesos de entrada y sesgos 1D:** Varianza inicial $1/\text{fan-in}$, tasa de aprendizaje de Adam $\eta$
-  - **2. Matrices ocultas ($n \times n$):** Varianza inicial $1/n$, tasa de aprendizaje de Adam ajustada a **$\eta / m$**
-  - **3. Capa de salida ($n \to d_{\text{out}}$):** Varianza inicial **$1/n_{\text{base}}$**, tasa de aprendizaje de Adam $\eta$, multiplicador **$1/m$** en la pasada hacia adelante
+  - **1. Pesos de entrada y sesgos 1D:** Varianza inicial $1/\text{fan-in}$, tasa de aprendizaje de Adam $\eta$.
+  - **2. Matrices ocultas ($n \times n$):** Varianza inicial $1/n$, tasa de aprendizaje de Adam ajustada a **$\eta / m$**.
+  - **3. Capa de salida ($n \to d_{\text{out}}$):** Varianza inicial **$1/n_{\text{base}}$**, tasa de aprendizaje de Adam $\eta$, multiplicador **$1/m$** en la pasada hacia adelante.
 
 <!--en:d8939ca9-->
 ::: {.slide title="Por qué la capa de salida debe promediar (1/n) y qué papel cumple la anchura base"}
@@ -355,7 +355,7 @@ Como los $n$ términos $|h_j| > 0$ se suman con el mismo signo, un solo paso de 
 <!--en:f71d1e81-->
 - **Asimetría del diagnóstico:**
   - Las curvas ascendentes **revelan** de inmediato un error en la implementación de $\mu\text{P}$ (p. ej., si se omite el factor $1/m$ de los logits o la tasa de aprendizaje $\eta/m$ de las matrices ocultas).
-  - Las curvas planas descartan las actualizaciones *explosivas* ($\gg \Theta(1)$), pero una tasa de aprendizaje demasiado pequeña (como $\eta/m^2$) también produce curvas planas tras 1 paso porque los pesos apenas se apartan de sus valores iniciales.
+  - Las curvas planas descartan las actualizaciones *explosivas* ($\gg \Theta(1)$), pero una tasa de aprendizaje demasiado pequeña (como $\eta/m^2$) también produce curvas planas tras 1 paso porque los pesos apenas se apartan de la inicialización.
 
 <!--en:3ebfccd2-->
 ::: {.slide title="Transferencia sin reajuste de la tasa de aprendizaje entre anchuras con μP"}

@@ -62,16 +62,16 @@ El pipeline de entrenamiento de la regresión (cargadores de minilotes, GEMM vec
 Las seis secciones parten de la formulación matemática y los datos de referencia para abordar la implementación, las métricas de decisión, las garantías estadísticas y la robustez en el despliegue:
 
 <!--en:c8693da4-->
-- **Modelo y pipeline (§{sec_softmax}–§{sec_softmax_scratch}):** Probabilidades de la función softmax, pérdida de entropía cruzada, `DataModule` de Fashion-MNIST ($60\text{k} + 10\text{k}$ prendas), clase base `Classifier`, matrices de confusión de $10\times 10$ y pérdida con la operación fusionada LogSumExp
+- **Modelo y pipeline (§{sec_softmax}–§{sec_softmax_scratch}):** Probabilidades de la función softmax, pérdida de entropía cruzada, `DataModule` de Fashion-MNIST ($60\text{k} + 10\text{k}$ prendas), clase base `Classifier`, matrices de confusión de $10\times 10$ y pérdida con la operación fusionada LogSumExp.
 
 <!--en:7f5ddf9f-->
-- **Decisiones, cotas y cambios de distribución (§{sec_classification}–§{sec_environment-and-distribution-shift}):** Precisión y exhaustividad, umbrales de Bayes según los costos, calibración medida con el ECE, barras de error del conjunto de prueba ($\le 0.5/\sqrt{n}$), sobreajuste adaptativo, dimensión VC y corrección del cambio de covariables y del cambio de etiquetas
+- **Decisiones, cotas y cambios de distribución (§{sec_classification}–§{sec_environment-and-distribution-shift}):** Precisión y exhaustividad, umbrales de Bayes según los costos, calibración medida con el ECE, barras de error del conjunto de prueba ($\le 0.5/\sqrt{n}$), sobreajuste adaptativo, dimensión VC y corrección del cambio de covariables y del cambio de etiquetas.
 
 <!--en:268ead54-->
 ::: {.slide title="Benchmarks a lo largo de las seis secciones"}
 
 <!--en:4ed205ed-->
-[Referencias empíricas]{.kicker}
+[Resultados de referencia]{.kicker}
 
 <!--en:f91443c1-->
 Cada concepto del capítulo se ilustra con cifras concretas y experimentos reproducibles:

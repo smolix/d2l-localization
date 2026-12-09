@@ -17,7 +17,7 @@ y cómo calculamos sus medias y varianzas?
 <!--en:24211856-->
 Sorprendentemente, un solo lanzamiento de moneda nos bastará para construir casi toda
 la respuesta. Supongamos que una moneda cae en cara 9 veces en 13 lanzamientos. Si la
-moneda es justa, ¿hasta qué punto es inusual ese resultado? Responder esta pregunta requiere
+moneda es equilibrada, ¿hasta qué punto es inusual ese resultado? Responder esta pregunta requiere
 la distribución del número de caras en lanzamientos repetidos, que resulta ser exactamente
 la misma distribución que rige cuántos ejemplos de prueba acierta un clasificador. Como
 veremos enseguida, la probabilidad de obtener 9 caras es de aproximadamente un 9 %.
@@ -61,7 +61,7 @@ La :numref:`fig_mdl-prob-discrete-pmfs` adelanta las distribuciones discretas qu
 veremos en esta parte, evaluadas en nuestros ejemplos a lo largo del capítulo.
 
 <!--en:9b48a888-->
-![Cuatro funciones de masa de probabilidad en los ejemplos a lo largo del capítulo. Bernoulli$(9/13)$: un solo lanzamiento de una moneda que coincide con la frecuencia observada de caras. Binomial$(13,\frac{1}{2})$: el número de caras en 13 lanzamientos justos, con el segmento vertical naranja destacando $P(X=9)=715/8192\approx0.087$. Poisson$(4)$: peticiones a un servidor por minuto a una tasa media de cuatro. Una distribución categórica sobre cuatro clases producida por los logits $(2, 1, 0.1, -1)$, mostrada frente a la probabilidad uniforme $1/4$. Las distribuciones binomial y de Poisson alcanzan su máximo cerca de sus medias ($6.5$ y $4$) y comparten escala vertical; los dos paneles con menos resultados comparten otra.](../img/mdl-prob-discrete-pmfs.svg)
+![Cuatro funciones de masa de probabilidad en los ejemplos a lo largo del capítulo. Bernoulli$(9/13)$: un solo lanzamiento de una moneda que coincide con la frecuencia observada de caras. Binomial$(13,\frac{1}{2})$: el número de caras en 13 lanzamientos de una moneda equilibrada, con el segmento vertical naranja destacando $P(X=9)=715/8192\approx0.087$. Poisson$(4)$: peticiones a un servidor por minuto a una tasa media de cuatro. Una distribución categórica sobre cuatro clases producida por los logits $(2, 1, 0.1, -1)$, mostrada frente a la probabilidad uniforme $1/4$. Las distribuciones binomial y de Poisson alcanzan su máximo cerca de sus medias ($6.5$ y $4$) y comparten escala vertical; los dos paneles con menos resultados comparten otra.](../img/mdl-prob-discrete-pmfs.svg)
 
 <!--en:0c1a3cab-->
 ### Bernoulli
@@ -87,7 +87,7 @@ $\mathbb{E}[X]=1\cdot p + 0\cdot(1-p)=p$. Como $X$ solo toma los valores $0$
 y $1$, se cumple $X^2=X$, de modo que también $\mathbb{E}[X^2]=p$. La varianza es,
 por tanto, $\textrm{Var}(X)=p-p^2=p(1-p)$, el producto de las probabilidades de ambos
 resultados. Se anula cuando el resultado es seguro ($p=0$ o $p=1$) y alcanza su
-máximo de $\tfrac14$ para una moneda justa ($p=\tfrac12$).
+máximo de $\tfrac14$ para una moneda equilibrada ($p=\tfrac12$).
 
 <!--en:ea17f015-->
 En aprendizaje profundo, un clasificador binario produce una estimación $\hat p$ de la
@@ -99,7 +99,7 @@ por consiguiente, a ajustar una distribución de Bernoulli a cada etiqueta.
 
 <!--en:4ae3db6c-->
 En lo que sigue aparecerán dos monedas distintas, y conviene no confundirlas. Nuestra
-pregunta inicial se refiere a una moneda justa, con $p=\tfrac12$. En cambio, la moneda
+pregunta inicial se refiere a una moneda equilibrada, con $p=\tfrac12$. En cambio, la moneda
 cuya probabilidad coincide con los datos observados tiene $p=9/13\approx0.69$, y un
 solo lanzamiento suyo tiene varianza $\tfrac{9}{13}\cdot\tfrac{4}{13}\approx0.21$.
 
@@ -108,7 +108,7 @@ solo lanzamiento suyo tiene varianza $\tfrac{9}{13}\cdot\tfrac{4}{13}\approx0.21
 
 <!--en:203c61d6-->
 Volviendo a nuestro problema inicial, queremos conocer la distribución del número
-de caras en 13 lanzamientos justos y, en particular, cuál es la probabilidad de obtener 9.
+de caras en 13 lanzamientos de una moneda equilibrada y, en particular, cuál es la probabilidad de obtener 9.
 
 <!--en:328d2b8d-->
 Empecemos por el caso no trivial más pequeño: dos lanzamientos. Los cuatro resultados
@@ -131,14 +131,14 @@ Al multiplicar el número de ordenaciones por la probabilidad de una ordenación
 se obtiene la PMF binomial:
 
 <!--en:f6b93e74-->
-Para $n=2$, esto reproduce las tres probabilidades anteriores. En nuestra moneda justa,
+Para $n=2$, esto reproduce las tres probabilidades anteriores. En nuestra moneda equilibrada,
 9 caras en 13 lanzamientos pueden darse en $\binom{13}{9}=715$ ordenaciones distintas,
 cada una con probabilidad $2^{-13}=1/8192$, así que
 
 <!--en:4b907eb7-->
 La probabilidad de obtener 9 caras *o más* es
 $(715+286+78+13+1)/8192$, que equivale a $1093/8192\approx0.133$. Si una probabilidad de cola
-de $13.3\%$ es motivo suficiente para dudar de que la moneda sea justa es una cuestión
+de $13.3\%$ es motivo suficiente para dudar de que la moneda sea equilibrada es una cuestión
 estadística que dejaremos aparte por ahora.
 
 <!--en:c6670502-->
@@ -154,7 +154,7 @@ independientes tienen covarianza nula, de modo que la varianza de una suma de va
 
 <!--en:13817f08-->
 Así, $n$ lanzamientos independientes tienen $n$ veces la media y $n$ veces la varianza
-de un solo lanzamiento. Para 13 lanzamientos justos, la media es $6.5$, la varianza es $3.25$
+de un solo lanzamiento. Para 13 lanzamientos de una moneda equilibrada, la media es $6.5$, la varianza es $3.25$
 y la desviación estándar es $\sqrt{3.25}\approx1.80$. Obtener 9 caras nos sitúa
 $(9-6.5)/1.80\approx1.4$ desviaciones estándar por encima de la media.
 
@@ -163,7 +163,7 @@ Observemos que las dos fórmulas de los momentos se apoyan en supuestos distinto
 distinción fácil de pasar por alto. La media $np$ se cumple incluso si los lanzamientos son
 dependientes, y si el lanzamiento $i$ tiene su propia probabilidad $p_i$, la media pasa a
 ser $\sum_i p_i$. La fórmula de la varianza, en cambio, exige de manera esencial la
-independencia. Si nuestros 13 «lanzamientos» fueran en realidad un único lanzamiento justo
+independencia. Si nuestros 13 «lanzamientos» fueran en realidad un único lanzamiento de una moneda equilibrada
 copiado 13 veces, $X$ solo tomaría los valores $0$ o $13$, y su varianza sería
 $13^2\cdot\tfrac14=42.25$, trece veces mayor que $np(1-p)$.
 
@@ -318,13 +318,13 @@ categórica a cada etiqueta.
 <!--en:ce7e4082-->
 **La uniforme discreta.** La distribución categórica más simple asigna a cada resultado
 la misma probabilidad. Sobre $\{1,\dots,n\}$ con $p_k=1/n$, esta es la distribución
-*uniforme discreta* $\mathrm{Unif}\{1,\dots,n\}$: un dado justo o un índice elegido al
+*uniforme discreta* $\mathrm{Unif}\{1,\dots,n\}$: un dado equilibrado o un índice elegido al
 azar de forma uniforme. Su media y su varianza se obtienen de las sumas conocidas
 $\sum_{i=1}^n i=\tfrac{n(n+1)}2$ y $\sum_{i=1}^n i^2=\tfrac{n(n+1)(2n+1)}6$:
 
 <!--en:bbd3a0a9-->
 La media queda justo en el punto medio, mientras que la varianza crece como $n^2$
-porque los resultados abarcan un intervalo de longitud $n-1$. Para un dado justo de seis
+porque los resultados abarcan un intervalo de longitud $n-1$. Para un dado equilibrado de seis
 caras, la media es $3.5$ y la varianza es $35/12\approx2.92$.
 
 <!--en:cbd92dc5-->
@@ -449,7 +449,7 @@ Cuando $x$ es del orden de la desviación estándar $\sqrt{npq}$ y $n$ es grande
 donde combinamos las fracciones mediante $\frac1{nq}+\frac1{np}=\frac{p+q}{npq}=\frac{1}{npq}$. En el orden dominante, cada paso de $\log P(X=k)$ a $\log P(X=k+1)$ varía linealmente con la distancia $x$ a la media, con pendiente $-1/(npq)$. ¿Qué tipo de función tiene un incremento que cambia linealmente? Una parábola. En efecto, la parábola $-x^2/(2npq)$ cambia en
 
 <!--en:1dcb8fb5-->
-cuando $x$ aumenta en $1$. Esto coincide con el incremento de $\log P$ salvo una constante diminuta $(p-q)/(2npq)$, que se anula por completo en una moneda justa y en general solo acumula $O(1/\sqrt n)$ a lo largo de los $\sqrt{npq}$ pasos alrededor del máximo. Concluimos que
+cuando $x$ aumenta en $1$. Esto coincide con el incremento de $\log P$ salvo una constante diminuta $(p-q)/(2npq)$, que se anula por completo en una moneda equilibrada y en general solo acumula $O(1/\sqrt n)$ a lo largo de los $\sqrt{npq}$ pasos alrededor del máximo. Concluimos que
 
 <!--en:5c45b19f-->
 para alguna constante $C$, en todo recuento $k=np+x$ a pocas desviaciones estándar de la media, con independencia de si $np$ es entero (para nuestros 13 lanzamientos, $np=6.5$). Al exponenciar ambos lados, vemos que cerca del máximo la binomial adopta la forma de una curva de campana, $e^{C}e^{-x^2/(2npq)}$, centrada en la media y con anchura determinada por su desviación estándar $\sqrt{npq}$. Como descartamos los restos de orden superior de manera informal, esto constituye un esbozo de deducción más que una demostración rigurosa; la versión rigurosa es el *teorema de De Moivre-Laplace*, la forma más temprana del teorema del límite central.
@@ -461,7 +461,7 @@ para alguna constante $C$, en todo recuento $k=np+x$ a pocas desviaciones están
 Por tanto, $I=\sqrt{2\pi}$. El factor adicional $r$ del determinante de la matriz jacobiana en coordenadas polares otorga a $r\,e^{-r^2/2}$ la primitiva elemental $-e^{-r^2/2}$, de la que carece $e^{-x^2/2}$ por sí solo. Un cambio de variables mediante $x=\sqrt{npq}\,u$ da entonces $\int_{-\infty}^\infty e^{-x^2/(2npq)}\,dx=\sqrt{2\pi npq}$, lo que fija $e^C=1/\sqrt{2\pi npq}$ y deja
 
 <!--en:54780370-->
-Probémoslo con nuestros 13 lanzamientos justos, donde $npq=3.25$ y $k=9$ corresponde a $x=2.5$: la campana da $e^{-2.5^2/6.5}/\sqrt{2\pi\cdot3.25}\approx0.0846$, sorprendentemente cerca del valor exacto $0.0873$ incluso para un $n$ tan pequeño. A continuación medimos con qué rapidez se afina la aproximación de campana al crecer $n$.
+Probémoslo con nuestros 13 lanzamientos de una moneda equilibrada, donde $npq=3.25$ y $k=9$ corresponde a $x=2.5$: la campana da $e^{-2.5^2/6.5}/\sqrt{2\pi\cdot3.25}\approx0.0846$, sorprendentemente cerca del valor exacto $0.0873$ incluso para un $n$ tan pequeño. A continuación medimos con qué rapidez se afina la aproximación de campana al crecer $n$.
 
 <!--en:115dce97-->
 En $n=13$ y $k=9$, la campana queda solo alrededor de un 3 % por debajo, y su error relativo en el máximo cae de $1.7\%$ en $n=13$ a $0.25\%$ en $n=100$ y a $0.03\%$ en $n=1000$, con una reducción aproximada de orden $1/n$.
@@ -554,7 +554,7 @@ En estas coordenadas rotadas, la matriz de covarianza es diagonal. Los nuevos ej
 El conjunto de nivel donde esta suma vale $r^2$ es un elipsoide alineado con los vectores propios $\mathbf v_i$, cuyos semiejes tienen longitudes $r\sqrt{\gamma_i}$. Así, los contornos de cualquier gaussiana multivariante son elipsoides cuyos ejes principales son los vectores propios de $\boldsymbol\Sigma$, estirados en proporción a las desviaciones estándar $\sqrt{\gamma_i}$. En nuestro ejemplo de referencia, son elipses inclinadas $45^\circ$ con una relación de ejes $\sqrt3:1$ (:numref:`fig_mdl-prob-mvn-contours`, izquierda). Como $|\boldsymbol\Sigma|=\prod_i\gamma_i$, la densidad en $\mathbf u$ también se factoriza en un producto de $d$ gaussianas unidimensionales: a lo largo de las direcciones de los vectores propios, las coordenadas son independientes con varianzas $\gamma_i$. En el caso particular $\boldsymbol\Sigma=\sigma^2\mathbf I$, los contornos son esferas y las coordenadas originales ya son independientes.
 
 <!--en:a32775dc-->
-![La gaussiana bivariante de referencia con matriz de covarianza $\boldsymbol{\Sigma}$ de filas $(2, 1)$ y $(1, 2)$. (a) 400 muestras y tres contornos de densidad en los que la forma cuadrática del exponente vale $1$, $4$ y $9$. Los ejes de las elipses siguen los vectores propios de $\boldsymbol{\Sigma}$ con semiejes proporcionales a $\sqrt{\gamma_1} = \sqrt{3}$ y $\sqrt{\gamma_2} = 1$; las flechas $\mathbf{v}_1$ y $\mathbf{v}_2$ llegan hasta el contorno intermedio. (b) Al observar $x_2 = 2$ se corta la densidad a lo largo de la recta discontinua, lo que produce la densidad condicional $\mathcal{N}(1, \frac{3}{2})$ para $x_1$. En todos los cortes, las medias condicionales se alinean sobre $x_1 = x_2/2$ y la varianza condicional permanece fija en $3/2$.](../img/mdl-prob-mvn-contours.svg)
+![La gaussiana bivariada de referencia con matriz de covarianza $\boldsymbol{\Sigma}$ de filas $(2, 1)$ y $(1, 2)$. (a) 400 muestras y tres contornos de densidad en los que la forma cuadrática del exponente vale $1$, $4$ y $9$. Los ejes de las elipses siguen los vectores propios de $\boldsymbol{\Sigma}$ con semiejes proporcionales a $\sqrt{\gamma_1} = \sqrt{3}$ y $\sqrt{\gamma_2} = 1$; las flechas $\mathbf{v}_1$ y $\mathbf{v}_2$ llegan hasta el contorno intermedio. (b) Al observar $x_2 = 2$ se corta la densidad a lo largo de la recta discontinua, lo que produce la densidad condicional $\mathcal{N}(1, \frac{3}{2})$ para $x_1$. En todos los cortes, las medias condicionales se alinean sobre $x_1 = x_2/2$ y la varianza condicional permanece fija en $3/2$.](../img/mdl-prob-mvn-contours.svg)
 
 <!--en:42d5e5ab-->
 Conviene advertir una salvedad desde el principio. En altas dimensiones, la intuición de baja dimensión de una campana concentrada cerca de la media puede resultar engañosa: un vector gaussiano estándar en $\mathbb R^d$ casi siempre tiene una norma cercana a $\sqrt d$, y dos realizaciones aleatorias independientes son casi ortogonales. Demostraremos ambos hechos en la :numref:`sec_mdl-concentration-generalization`.
@@ -631,7 +631,7 @@ También podemos comprobar el condicionamiento gaussiano directamente sobre las 
 Como predice la teoría, el residuo tiene una covarianza cercana a $0$ con $x_2$ y una varianza próxima a $\tfrac32$. Unas cuatro mil muestras caen dentro del corte, y sus valores de $x_1$ tienen una media cercana a $1$ y una varianza próxima a $\tfrac32$, en concordancia con $\mathcal N(1,\tfrac32)$.
 
 <!--en:e7515d36-->
-Quedan abiertas dos preguntas naturales. Primero, casi todas las distribuciones que vimos comparten una misma plantilla algebraica, que la :numref:`sec_mdl-exponential-family` aprovecha para unificar sus pérdidas, gradientes y actualizaciones conjugadas. Segundo, nuestro cálculo inicial de $715/8192$ supuso que la moneda era justa; inferir un sesgo desconocido a partir de 13 lanzamientos y cuantificar la incertidumbre al respecto es el tema de la :numref:`sec_mdl-statistics`.
+Quedan abiertas dos preguntas naturales. Primero, casi todas las distribuciones que vimos comparten una misma plantilla algebraica, que la :numref:`sec_mdl-exponential-family` aprovecha para unificar sus pérdidas, gradientes y actualizaciones conjugadas. Segundo, nuestro cálculo inicial de $715/8192$ supuso que la moneda era equilibrada; inferir un sesgo desconocido a partir de 13 lanzamientos y cuantificar la incertidumbre al respecto es el tema de la :numref:`sec_mdl-statistics`.
 
 <!--en:30ac03ff-->
 ## Resumen
@@ -710,8 +710,8 @@ respecto a otro se reduce directamente a una regresión lineal.
 
 <!--en:8c32e9de-->
 1. **Mezcla gamma-Poisson.** Suponga que la propia tasa de Poisson es aleatoria,
-   $\lambda\sim\mathrm{Gamma}(\alpha,\beta)$ con la densidad de la
-   :eqref:`eq_mdl-gamma_pdf`, y que $X\mid\lambda\sim\mathrm{Poisson}(\lambda)$.
+   $\lambda\sim\mathrm{Gamma}(\alpha,\beta)$ con la densidad
+   de la :eqref:`eq_mdl-gamma_pdf`, y que $X\mid\lambda\sim\mathrm{Poisson}(\lambda)$.
     1. Use la ley de la esperanza total
        $\mathbb{E}[X]=\mathbb{E}\bigl[\mathbb{E}[X\mid\lambda]\bigr]$ y la ley
        de la varianza total
@@ -753,8 +753,8 @@ respecto a otro se reduce directamente a una regresión lineal.
    :citet:`Church.Gale.1995` observaron que los recuentos de palabras en un texto
    varían entre documentos más de lo que permite un modelo de Poisson, y que las
    mezclas de Poisson como la binomial negativa se ajustan mejor a ellos.
-   Reproduzca este resultado a pequeña escala con *The Time Machine*
-   (:numref:`sec_text-sequence`). Descargue el texto con
+   Reproduzca este resultado a pequeña escala
+   con *The Time Machine* (:numref:`sec_text-sequence`). Descargue el texto con
    `d2l.download(d2l.DATA_URL + 'timemachine.txt')`, conserve solo las letras
    como hace `d2l.TimeMachine._preprocess`, divídalo en palabras y corte la
    secuencia de palabras en fragmentos consecutivos de $L=500$ palabras, que
@@ -797,7 +797,7 @@ respecto a otro se reduce directamente a una regresión lineal.
        $$p(x)=\frac{\Gamma\bigl(\frac{\nu+1}{2}\bigr)}{\sqrt{\pi\nu}\,\Gamma\bigl(\frac{\nu}{2}\bigr)}\Bigl(1+\frac{(x-\mu)^2}{\nu}\Bigr)^{-(\nu+1)/2},$$
 
        la *distribución $t$ de Student* con $\nu$ grados de libertad.
-       *Indicación:* $\int_0^\infty\tau^{a-1}e^{-c\tau}\,d\tau=\Gamma(a)/c^a$
+       *Sugerencia:* $\int_0^\infty\tau^{a-1}e^{-c\tau}\,d\tau=\Gamma(a)/c^a$
        para $a,c>0$.
     1. Demuestre que $p(x)$ decae como $|x|^{-(\nu+1)}$, de modo que
        $\mathbb{E}|X-\mu|^k$ es finito solo para $k<\nu$. ¿Qué distribución de
@@ -825,7 +825,7 @@ respecto a otro se reduce directamente a una regresión lineal.
        Verifique que $\mathbf L\mathbf L^\top=\mathbf M\mathbf M^\top=\boldsymbol\Sigma$.
     1. Demuestre que cualesquiera dos factores invertibles con
        $\mathbf M_1\mathbf M_1^\top=\mathbf M_2\mathbf M_2^\top$ satisfacen
-       $\mathbf M_2=\mathbf M_1\mathbf Q$ con $\mathbf Q$ ortogonal (*indicación:*
+       $\mathbf M_2=\mathbf M_1\mathbf Q$ con $\mathbf Q$ ortogonal (*sugerencia:*
        defina $\mathbf Q=\mathbf M_1^{-1}\mathbf M_2$). ¿Cuál es la distribución
        de $\mathbf Q\mathbf z$ para $\mathbf z\sim\mathcal N(\mathbf 0,\mathbf I)$?
        Concluya que $\boldsymbol\mu+\mathbf M_1\mathbf z$ y
@@ -883,7 +883,7 @@ respecto a otro se reduce directamente a una regresión lineal.
        todas las covarianzas?
     1. Demuestre que $\textrm{Cov}(\mathbf x)\mathbf 1=\mathbf 0$, y explíquelo
        a partir de la restricción $\sum_kx_k=n$.
-    1. Para 12 lanzamientos de un dado justo, calcule $\textrm{Var}(x_k)$,
+    1. Para 12 lanzamientos de un dado equilibrado, calcule $\textrm{Var}(x_k)$,
        $\textrm{Cov}(x_j,x_k)$ y la correlación entre dos recuentos.
     1. Demuestre que $x_k$ por sí solo sigue una distribución
        $\mathrm{Binomial}(n,p_k)$ agrupando las otras $K-1$ clases en una sola.
@@ -942,7 +942,7 @@ Distribuciones de probabilidad habituales: de un lanzamiento de moneda a la gaus
 <!--en:1a809f7e-->
 - Una PMF discreta asigna masa $P(X = k) \ge 0$ a resultados numerables con $\sum_k P(X = k) = 1$:
   1. **$\mathrm{Bernoulli}(9/13)$:** Un lanzamiento acorde con la frecuencia empírica de la moneda ($0.692$ frente a $0.308$).
-  2. **$\mathrm{Binomial}(13, 1/2)$:** Número de caras en $13$ lanzamientos justos, con máximo en $6$ y $7$ ($\mu = 6.5$).
+  2. **$\mathrm{Binomial}(13, 1/2)$:** Número de caras en $13$ lanzamientos equilibrados, con máximo en $6$ y $7$ ($\mu = 6.5$).
   3. **$\mathrm{Poisson}(4)$:** Peticiones a un servidor web por minuto a tasa $\lambda = 4$, sin cota superior en $\{0, 1, 2, \dots\}$.
   4. **$\mathrm{Categorical}(\mathbf{p})$:** Distribución softmax de cuatro clases a partir de los logits $\mathbf{z} = (2, 1, 0.1, -1)$.
 
@@ -956,7 +956,7 @@ Distribuciones de probabilidad habituales: de un lanzamiento de moneda a la gaus
 - **Momentos mediante $X^2 = X$:** $\mathbb{E}[X] = p$ y $\mathrm{Var}(X) = \mathbb{E}[X^2] - p^2 = p(1 - p)$.
 
 <!--en:a3f3d9ce-->
-- **Parábola de la varianza:** $\mathrm{Var}(X) = p(1-p)$ se anula en $p \in \{0, 1\}$ y alcanza el máximo en **$1/4 = 0.25$** para una moneda justa ($p = 1/2$), frente a $0.213$ en $p = 9/13$.
+- **Parábola de la varianza:** $\mathrm{Var}(X) = p(1-p)$ se anula en $p \in \{0, 1\}$ y alcanza el máximo en **$1/4 = 0.25$** para una moneda equilibrada ($p = 1/2$), frente a $0.213$ en $p = 9/13$.
 
 <!--en:2abed7fc-->
 ::: {.slide title="Distribución binomial: recuento de caras en n lanzamientos"}
@@ -968,10 +968,10 @@ Distribuciones de probabilidad habituales: de un lanzamiento de moneda a la gaus
 - **Estructura combinatoria:** $\binom{n}{k}$ ordenaciones distintas de $k$ caras y $n-k$ cruces, cada una con probabilidad $p^k(1-p)^{n-k}$.
 
 <!--en:10f63352-->
-- **Momentos a partir de $X = \sum_{i=1}^n X_i$:** $\mathbb{E}[X] = np$ y, por independencia, $\mathrm{Var}(X) = np(1 - p)$ (si los $13$ lanzamientos copiaran un solo lanzamiento justo, la varianza aumentaría $13\times$, de $3.25$ a $42.25$).
+- **Momentos a partir de $X = \sum_{i=1}^n X_i$:** $\mathbb{E}[X] = np$ y, por independencia, $\mathrm{Var}(X) = np(1 - p)$ (si los $13$ lanzamientos copiaran un solo lanzamiento equilibrado, la varianza aumentaría $13\times$, de $3.25$ a $42.25$).
 
 <!--en:ea1cb172-->
-::: {.slide title="Evaluación de la binomial sin factoriales mediante cocientes"}
+::: {.slide title="Evaluación binomial sin factoriales mediante cocientes"}
 
 <!--en:bca767b1-->
 [Estabilidad numérica y unimodalidad]{.kicker}
@@ -983,7 +983,7 @@ Evaluar $n!$ provoca desbordamiento en punto flotante de 64 bits para $n > 170$.
 - **Significado combinatorio y máximo:** A partir de $k$ caras, cualquiera de las $n - k$ cruces puede pasar a cara de $k + 1$ formas equivalentes; el cociente supera $1$ si y solo si $k + 1 < (n + 1)p$, lo que demuestra que la binomial asciende hasta un único máximo cerca de $np$.
 
 <!--en:5b7de97d-->
-::: {.slide title="Evaluación de la binomial sin factoriales mediante cocientes (cont.)"}
+::: {.slide title="Evaluación binomial sin factoriales mediante cocientes (cont.)"}
 
 <!--en:bca767b1-2-->
 [Estabilidad numérica y unimodalidad]{.kicker}
@@ -1211,7 +1211,7 @@ Particionar $\mathbf{x} = (\mathbf{x}_1, \mathbf{x}_2)$ con media $(\boldsymbol{
 - **Ejemplo de referencia ($x_2 = 2$, $B = 1/2$):** $x_1 \mid x_2 = 2 \sim \mathcal{N}\!\left(0 + \frac{1}{2}(2),\ 2 - \frac{1^2}{2}\right) = \mathcal{N}\!\left(1,\ \frac{3}{2}\right)$:
 
 <!--en:2af70ca3-->
-::: {.slide title="Repaso de conceptos: esperas de Poisson, teorema del límite central y condicionamiento"}
+::: {.slide title="Repaso de conceptos: esperas de Poisson, CLT y condicionamiento"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
@@ -1223,7 +1223,7 @@ Poner a prueba la intuición con tres cálculos del catálogo de distribuciones:
 1. **Recuentos de Poisson frente a esperas exponenciales:** Las peticiones llegan con una tasa de Poisson de $\lambda = 4$ por minuto. ¿Cuál es la probabilidad de un minuto sin peticiones ($0$ peticiones) y cuál es la probabilidad de esperar más de $30$ segundos ($t = 0.5\text{ min}$) por la siguiente petición?
 
 <!--en:77c42351-->
-2. **Condicionamiento de una gaussiana bivariante:** Sea $(X_1, X_2)$ conjuntamente gaussiano con media $\mathbf{0}$, varianzas unitarias $\Sigma_{11} = \Sigma_{22} = 1$ y correlación $\rho \in (-1, 1)$. ¿Cuál es la distribución condicional $X_1 \mid X_2 = x_2$?
+2. **Condicionamiento de una gaussiana bivariada:** Sea $(X_1, X_2)$ conjuntamente gaussiano con media $\mathbf{0}$, varianzas unitarias $\Sigma_{11} = \Sigma_{22} = 1$ y correlación $\rho \in (-1, 1)$. ¿Cuál es la distribución condicional $X_1 \mid X_2 = x_2$?
 
 <!--en:cb72c487-->
 3. **Por qué importa la gaussianidad conjunta:** Si $Z \sim \mathcal{N}(0, 1)$ y $S \in \{\pm 1\}$ es un signo aleatorio equiprobable, tanto $Z$ como $Y = SZ$ son marginalmente $\mathcal{N}(0, 1)$ con $\mathrm{Cov}(Y, Z) = 0$. ¿Por qué $Y \mid Z = 2$ no sigue una distribución $\mathcal{N}(0, 1)$?

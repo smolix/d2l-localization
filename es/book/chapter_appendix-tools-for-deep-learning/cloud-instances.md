@@ -107,7 +107,7 @@ proveedores, o con VS Code Remote SSH. Ejecute las tareas largas dentro de
 compruebe primero la máquina:
 
 <!--en:501c4493-->
-Una prueba rápida de verificación (smoke test) —pasar un lote por el
+Una prueba rápida (smoke test) —pasar un lote por el
 modelo, escribir un checkpoint y volver a leerlo— detecta problemas que los
 indicadores de estado del proveedor pasan por alto: controladores defectuosos,
 discos llenos, montajes de solo lectura y conjuntos de datos que se transmiten
@@ -117,7 +117,7 @@ demasiado despacio para mantener ocupada la GPU.
 ### Instancias desechables, resultados duraderos
 
 <!--en:58d2e1d2-->
-Una instancia alquilada puede ser desalojada por el proveedor, fallar o
+El proveedor puede desalojar una instancia alquilada, o esta puede fallar o
 eliminarse por error, y el trabajo que contiene debe sobrevivir a los tres
 casos.
 
@@ -162,8 +162,7 @@ La mayoría de los cuadernos del libro requieren menos de 8 GB de memoria de GPU
    del libro consumen menos de 8 GB de memoria de GPU, de modo que una tarjeta
    de 24 GB de la :numref:`tab_cloud_prices` deja margen para un lote mayor.
    Ejecute el ajuste fino del codificador de la [:numref:`sec_natural-language-inference-bert`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_bert`]{.content-visible when-profile="staging"} en una
-   GPU, por ejemplo en un cuaderno alojado en la nube
-   (:numref:`sec_hosted_notebooks`), una vez con su tamaño de lote original y
+   GPU, por ejemplo en un cuaderno alojado en la nube (:numref:`sec_hosted_notebooks`), una vez con su tamaño de lote original y
    otra con la mitad. Registre el pico de cada una de las tres vistas de la
    memoria de la GPU de la :numref:`fig_bg_allocator` en ambas ejecuciones.
     1. ¿Cuál de las tres vistas decide si una ejecución cabe en una tarjeta y
@@ -213,7 +212,7 @@ La mayoría de los cuadernos del libro requieren menos de 8 GB de memoria de GPU
    :exlabel:`ex_cloud-instances-engineering-time`
 
 <!--en:47408d3e-->
-1. [code] **Script de prueba rápida de verificación.** Escriba un script que
+1. [code] **Script de prueba rápida.** Escriba un script que
    una máquina alquilada deba superar antes de una ejecución larga. El script
    entrena un modelo pequeño de su elección en `d2l.FashionMNIST` y termina con
    un mensaje claro ante la primera comprobación fallida.
@@ -242,8 +241,7 @@ La mayoría de los cuadernos del libro requieren menos de 8 GB de memoria de GPU
    PCIe 5.0. Una tarea con paralelismo de datos entrena un Transformer con $N$
    parámetros y gradientes en BF16, de modo que $S = 2N$ bytes intervienen en
    el tiempo de comunicación (:numref:`sec_multi_gpu`). Cada GPU procesa $b$
-   tokens por paso, lo que cuesta $6Nb$ operaciones de punto flotante
-   (:numref:`sec_scaling-laws`). Tome el ancho de banda del bus
+   tokens por paso, lo que cuesta $6Nb$ operaciones de punto flotante (:numref:`sec_scaling-laws`). Tome el ancho de banda del bus
    $1/\beta_\textrm{link}$ como la tasa nominal por dirección, 450 GB/s para
    NVLink y 64 GB/s para PCIe, y suponga que ambos nodos sostienen el 40 % de
    los 989 TFLOPS de cómputo denso en BF16 de la H100. Suponga que la
@@ -252,8 +250,7 @@ La mayoría de los cuadernos del libro requieren menos de 8 GB de memoria de GPU
        $b = 16{,}384$ y con $b = 4{,}096$. ¿En qué fracción debe bajar el
        precio de PCIe para igualar al nodo con NVLink en costo por token?
     1. La razón entre el tiempo de comunicación y el tiempo de cómputo no
-       depende de $N$, porque ambos tiempos crecen en proporción a ese valor
-       (:numref:`sec_hardware`). En cada nodo, halle el número de tokens por
+       depende de $N$, porque ambos tiempos crecen en proporción a ese valor (:numref:`sec_hardware`). En cada nodo, halle el número de tokens por
        GPU y paso para el que la comunicación tarda tanto como el cómputo.
     1. La acumulación de gradientes (:numref:`subsec_mp-accumulation`) comunica
        una vez cada $N_{\textrm{accumulation}}$ microlotes. ¿Cómo cambia el
@@ -329,7 +326,7 @@ Los proveedores de alquiler de GPU se diferencian menos por el silicio que por l
 - **Mercados de cómputo (Vast.ai, RunPod):** Agrupan centros de datos y anfitriones comunitarios, incluidas RTX 4090 de consumo ($\sim\$0.30\text{--}0.89/\text{hr}$) y H100 desde $\sim\$1.80/\text{hr}$.
 
 <!--en:10c7c72f-->
-::: {.slide title="Fronteras de confianza, cumplimiento y aislamiento del anfitrión"}
+::: {.slide title="Fronteras de confianza, cumplimiento y aislamiento"}
 
 <!--en:601ce421-->
 [Arquitectura de seguridad]{.kicker}
@@ -341,7 +338,7 @@ Los proveedores de alquiler de GPU se diferencian menos por el silicio que por l
 - **Centros de datos verificados e hiperescaladores:** Usar niveles verificados y tokens de corta duración y alcance limitado para pesos propios, y exigir un acuerdo legal **BAA** firmado (además de controles VPC/KMS) antes de subir datos regulados (HIPAA).
 
 <!--en:0373268b-->
-::: {.slide title="Instantánea fechada de precios de GPU bajo demanda (nov. 2026)"}
+::: {.slide title="Instantánea de precios de GPU bajo demanda (nov. 2026)"}
 
 <!--en:bfe6f3da-->
 [Dispersión del mercado]{.kicker}
@@ -422,7 +419,7 @@ Comparar una RTX 4090 de un mercado de cómputo ($\$0.40/\text{hr}$), una A100 d
 - **No ejecutar nunca trabajos sin checkpoints ni sesiones interactivas en vivo en VM spot.**
 
 <!--en:e23b326e-->
-::: {.slide title="Cómo el guardado de checkpoints hace rentable la capacidad spot"}
+::: {.slide title="Cómo los checkpoints hacen rentable la capacidad spot"}
 
 <!--en:1616a06c-->
 [Ejecuciones spot resilientes]{.kicker}
@@ -454,7 +451,7 @@ Cuando un script de entrenamiento guarda un checkpoint duradero de duración $\d
 - **Tres reglas preventivas:** Ubicar el cómputo y el almacenamiento de objetos en la misma región de la nube, usar almacenamiento sin tarifas de egreso (p. ej., R2 o RunPod) en flujos multinube y eliminar de inmediato los volúmenes NVMe desacoplados.
 
 <!--en:95fc5039-->
-::: {.slide title="Comprobaciones iniciales y prueba rápida de verificación"}
+::: {.slide title="Comprobaciones iniciales y prueba rápida"}
 
 <!--en:7012bfd8-->
 [Puesta en marcha de la instancia]{.kicker}

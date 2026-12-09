@@ -33,7 +33,7 @@ Redes neuronales lineales para regresión<br>
 ::: {.slide title="De los fundamentos a un pipeline de entrenamiento reutilizable"}
 
 <!--en:c7d201c1-->
-[Etapas del diseño]{.kicker}
+[Recorrido por las arquitecturas]{.kicker}
 
 <!--en:4004a8f2-->
 - **Teoría y oráculo sintético:** Formular el modelo afín, la pérdida cuadrática, las ecuaciones normales y la actualización del SGD con minilotes. Comprobar los resultados tomando como referencia los parámetros verdaderos $(\mathbf{w}^*, b^*)$ y la pérdida mínima debida al ruido $\sigma^2/2$.
@@ -48,7 +48,7 @@ Redes neuronales lineales para regresión<br>
 ::: {.slide title="Benchmarks utilizados a lo largo del capítulo"}
 
 <!--en:418d9f93-->
-[Referencias cuantitativas]{.kicker}
+[Cifras de referencia]{.kicker}
 
 <!--en:acad204f-->
 - **Proyección y pruebas con datos sintéticos:** Al ajustar una recta a los 3 puntos $(0,1),(1,1),(2,0)$ se obtiene $\hat{\mathbf{w}} = (7/6, -1/2)^\top$, con $\mathbf{X}^\top\mathbf{r} = \mathbf{0}$. Para $n = 1{,}000$ ejemplos con $\mathbf{w}^* = (2, -3.4)^\top, b^* = 4.2, \sigma = 0.01$, la pérdida baja de $16.6$ a $\sigma^2/2 = 5 \times 10^{-5}$.

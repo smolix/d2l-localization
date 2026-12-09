@@ -47,7 +47,7 @@ Aprendizaje profundo por refuerzo: eficiencia muestral y aproximación de funcio
 - **3. Acotar los cambios de política (§{sec_ppo}–§{num:sec_regularized}, §{sec_rl_sequences}):** Limita los pasos mediante el recorte de razones o un anclaje KL respecto a $\pi_{\textrm{ref}}$.
 
 <!--en:c929d493-->
-- **4. Planificar en un modelo del mundo (§{sec_model_based}):** Sustituye los ensayos reales por simulaciones internas durante la evaluación a costa del error acumulado a lo largo de la trayectoria.
+- **4. Planificar en un modelo del mundo (§{sec_model_based}):** Sustituye los ensayos reales por simulaciones internas durante la evaluación a costa de la acumulación del error a lo largo del despliegue.
 
 <!--en:1c8c8cec-->
 ::: {.slide title="La tríada mortal: cuando las redes de valor divergen"}

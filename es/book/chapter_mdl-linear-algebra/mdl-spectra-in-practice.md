@@ -33,7 +33,7 @@ instancia, los valores singulares de la :numref:`sec_mdl-svd-low-rank`.
 No todos los temas que siguen tienen el mismo peso en el aprendizaje profundo,
 y conviene saber dónde centrar la atención. Tres ideas reaparecen a lo largo
 del libro. La iteración de la potencia (power iteration;
-:numref:`subsec_mdl-power-iteration`) estima el mayor estiramiento de una capa
+véase la :numref:`subsec_mdl-power-iteration`) estima el mayor estiramiento de una capa
 y constituye el motor de la normalización espectral
 (:numref:`subsec_mdl-spectrum-control`). El crecimiento transitorio y los
 productos de matrices jacobianas (:numref:`subsec_mdl-transient-growth`,
@@ -101,7 +101,7 @@ aislado centrado en $1$. La :numref:`fig_mdl-la-gershgorin` muestra los discos
 junto con los valores propios.
 
 <!--en:70ab8624-->
-![Discos de Gershgorin de la matriz de $3\times3$ del texto (centros en los elementos diagonales y radios dados por las sumas de los valores absolutos de los elementos fuera de la diagonal en cada fila) y sus valores propios (cruces). Los dos discos solapados centrados en 4 contienen juntos dos valores propios, el par complejo; el disco disjunto centrado en 1 contiene el tercero.](../img/mdl-la-gershgorin.svg)
+![Discos de Gershgorin para la matriz de $3\times3$ del texto (centros en los elementos diagonales y radios dados por las sumas de los valores absolutos de los elementos fuera de la diagonal en cada fila) y sus valores propios (cruces). Los dos discos solapados centrados en 4 contienen juntos dos valores propios, el par complejo; el disco disjunto centrado en 1 contiene el tercero.](../img/mdl-la-gershgorin.svg)
 
 <!--en:f5d358d4-->
 Esa separación, con dos valores propios en el par solapado y uno en el disco
@@ -364,8 +364,8 @@ compleja, sustituimos la transpuesta por la transpuesta conjugada
 $\mathbf{A}^*$ y exigimos $\mathbf{A}^*\mathbf{A}=\mathbf{A}\mathbf{A}^*$). Las
 matrices simétricas, las matrices ortogonales y los bloques de rotación y
 cambio de escala $r\mathbf{R}_\theta$ de la
-:numref:`subsec_mdl-complex-rotation` son todos normales. En cambio, el ejemplo
-recurrente
+:numref:`subsec_mdl-complex-rotation` son todos normales. En cambio, nuestra matriz de
+ejemplo
 $\mathbf{A}=\left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ no es
 normal:
 $\mathbf{A}\mathbf{A}^\top=\left(\begin{smallmatrix}5&5\\5&10\end{smallmatrix}\right)$,
@@ -533,7 +533,7 @@ sobre su producto. Consideremos las dos matrices de $2\times 2$
 
 <!--en:c04b4aa4-->
 Tanto $\mathbf{D}_1$ como $\mathbf{D}_2$ son nilpotentes con $\rho=0$, de modo
-que toda potencia de cualquiera de las dos se anula ya en el segundo paso. Sin
+que toda potencia de cualquiera de las dos matrices se anula ya en el segundo paso. Sin
 embargo, su producto tiene $\rho=4$: $\mathbf{D}_1$ copia la segunda coordenada
 en la primera y la duplica, y $\mathbf{D}_2$ la devuelve a la segunda y la
 vuelve a duplicar.
@@ -696,8 +696,7 @@ $\sqrt{n}$, mientras que su norma espectral es cercana a $2\sqrt{n}$.
    matriz no normal de la :eqref:`eq_mdl-nonnormal-example` y
    $\boldsymbol\Lambda=\operatorname{diag}(0.9,0.8)$ la matriz normal con los
    mismos valores propios, como en la :numref:`subsec_mdl-transient-growth`.
-    1. Demuestre la igualdad de los dos conjuntos de la
-       :eqref:`eq_mdl-pseudospectrum`. Primero demuestre que
+    1. Demuestre la igualdad entre ambos conjuntos en la :eqref:`eq_mdl-pseudospectrum`. Primero demuestre que
        $\|(z\mathbf I-\mathbf A)^{-1}\|_2=1/\sigma_{\min}(z\mathbf I-\mathbf A)$,
        donde $\sigma_{\min}(\mathbf X)=\min_{\|\mathbf x\|=1}\|\mathbf X\mathbf x\|$.
        Para una inclusión, tome vectores unitarios $\mathbf u$ y $\mathbf v$
@@ -772,8 +771,8 @@ $\sqrt{n}$, mientras que su norma espectral es cercana a $2\sqrt{n}$.
    $\mathbf{D}_1,\mathbf{D}_2,\ldots$ matrices independientes de $n\times n$
    con elementos independientes $\mathcal{N}(0,1/n)$ (un modelo lineal de las
    matrices jacobianas de una red profunda con inicialización según el número
-   de entradas por unidad), y sea $\mathbf{x}_0$ un vector unitario. Según la
-   :numref:`subsec_mdl-random-matrices`, cada factor tiene un radio espectral
+   de entradas por unidad), y sea $\mathbf{x}_0$ un vector unitario.
+   Según la :numref:`subsec_mdl-random-matrices`, cada factor tiene un radio espectral
    cercano a $1$ cuando $n$ es grande. La
    :numref:`subsec_mdl-jacobian-products` resume el crecimiento del producto
    mediante su exponente de Lyapunov máximo
@@ -819,7 +818,7 @@ $\sqrt{n}$, mientras que su norma espectral es cercana a $2\sqrt{n}$.
 [Discusiones](https://d2l.discourse.group/t/36876)
 
 <!--en:6a644630-->
-Espectros en la práctica<br>**Discos de Gershgorin · iteración de la potencia y PageRank · crecimiento transitorio no normal · productos de jacobianas · matrices aleatorias**
+Espectros en la práctica<br>**discos de Gershgorin · iteración de la potencia y PageRank · crecimiento transitorio no normal · productos de jacobianas · matrices aleatorias**
 
 <!--en:363792c5-->
 ::: {.slide title="Matrices de mil millones de filas y valores propios engañosos"}
@@ -837,7 +836,7 @@ Espectros en la práctica<br>**Discos de Gershgorin · iteración de la potencia
 - **Matrices jacobianas cambiantes en BPTT:** La retropropagación recurrente multiplica $T$ matrices distintas $\mathbf{D}_1^\top\cdots\mathbf{D}_T^\top$, donde los valores propios individuales no garantizan nada.
 
 <!--en:75657658-->
-::: {.slide title="Discos de Gershgorin: acotar valores propios desde los elementos"}
+::: {.slide title="Discos de Gershgorin: cotas desde los elementos"}
 
 <!--en:f76e120b-->
 [Localización de valores propios]{.kicker}
@@ -890,7 +889,7 @@ Para $\mathbf{A} = \left(\begin{smallmatrix}4&1&0\\-1&4&0.5\\0.5&0&1\end{smallma
 En una matriz positiva de $5 \times 5$, 200 pasos de iteración de la potencia recuperan $|\lambda_1|$ con 10 decimales, mientras que las matrices con un par dominante complejo conjugado nunca estabilizan su dirección:
 
 <!--en:2c28ae53-->
-**Matrices positivas frente a gaussianas:** En $10{,}000$ realizaciones aleatorias de $5 \times 5$, las matrices positivas uniformes tienen un valor propio real estrictamente dominante el $100\%$ de las veces (razón de brecha $0.14$-$0.37$), mientras que las matrices gaussianas estándar presentan un par dominante complejo $\sim 40\%$ de las veces, lo que hace oscilar indefinidamente el cociente de normas.
+**Matrices positivas frente a gaussianas:** En $10{,}000$ realizaciones aleatorias de $5 \times 5$, las matrices positivas uniformes tienen un valor propio real estrictamente dominante el $100\%$ de las veces (razón de brecha $0.14$–$0.37$), mientras que las matrices gaussianas estándar presentan un par dominante complejo $\sim 40\%$ de las veces, lo que hace oscilar indefinidamente el cociente de normas.
 
 <!--en:27aac536-->
 ::: {.slide title="PageRank y el teorema de Perron-Frobenius"}
@@ -973,7 +972,7 @@ Aunque $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\righ
 - **Discos normales frente a expansión no normal:** En $z = 1$, $\|(\mathbf{I} - \boldsymbol{\Lambda})^{-1}\|_2 = 1/(1 - 0.9) = 10$, mientras que $\|(\mathbf{I} - \mathbf{M})^{-1}\|_2 = 200.3$: una pequeña perturbación de tamaño $\varepsilon \approx 0.005$ lleva un valor propio de $\mathbf{M}$ a la circunferencia unitaria.
 
 <!--en:0c305e28-->
-::: {.slide title="Productos de matrices jacobianas cambiantes en redes recurrentes"}
+::: {.slide title="Productos de jacobianas cambiantes en redes recurrentes"}
 
 <!--en:6e8ced2d-->
 [Retropropagación a través del tiempo]{.kicker}
@@ -1012,7 +1011,7 @@ Aunque $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\righ
 - **Paradoja del producto profundo ($\mu < 0$):** El cambio de escala por número de entradas por unidad $\mathcal{N}(0, 1/n)$ conserva $\mathbb{E}\|\mathbf{D}\mathbf{x}\|^2 = \|\mathbf{x}\|^2$, pero la concavidad de $\log$ hace que los productos profundos se encojan a tasa $\mu \approx -1/(2n)$.
 
 <!--en:7f1e7b86-->
-::: {.slide title="Por qué el aprendizaje profundo necesita los valores singulares"}
+::: {.slide title="Por qué el aprendizaje profundo requiere valores singulares"}
 
 <!--en:fc9c4e1c-->
 [Puente hacia la SVD]{.kicker}
@@ -1024,7 +1023,7 @@ Aunque $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\righ
 - **La solución mediante SVD (§{sec_mdl-svd-low-rank}):** Bases ortonormales separadas de entrada ($\mathbf{V}$) y salida ($\mathbf{U}$) descomponen *toda* matriz en estiramientos no negativos $\sigma_1 \ge \sigma_2 \ge \cdots \ge 0$.
 
 <!--en:c1b2f971-->
-::: {.slide title="Repaso de conceptos: discos, iteración de la potencia y estabilidad"}
+::: {.slide title="Repaso de conceptos: discos, potencia y estabilidad"}
 
 <!--en:26a317d8-->
 [Repaso de conceptos]{.kicker}

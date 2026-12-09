@@ -398,7 +398,7 @@ consecuencia.
        para una matriz definida positiva $\mathbf{P}$, y halle $\mathbf{P}$.
        Según el ejercicio
        :exref:`ex_mdl-gradient-based-optimization-show-that-is-de`b, esta es la
-       dirección de máximo descenso en la norma $\|\cdot\|_{\mathbf{P}}$.
+       dirección de descenso más pronunciado en la norma $\|\cdot\|_{\mathbf{P}}$.
        ¿Cómo se expresa $\|\mathbf{x}\|_{\mathbf{P}}$ en las coordenadas
        $\mathbf{y}$?
     1. Para $f(\mathbf{x}) = \tfrac12\mathbf{x}^\top \mathbf{A}\,\mathbf{x}$ con
@@ -634,7 +634,7 @@ El método de Newton se ve arrastrado hacia el punto de silla $(0, 0)$ con $f = 
 [Métodos cuasi-Newton]{.kicker}
 
 <!--en:8d95ab26-->
-En 1D, el **método de la secante** estima $f''(x_k)$ a partir de los dos últimos gradientes:
+En una dimensión, el **método de la secante** estima $f''(x_k)$ a partir de los dos últimos gradientes:
 
 <!--en:5edd0033-->
 - **Convergencia superlineal:** Los errores cumplen $e_{k+1} \approx C e_k e_{k-1}$, y las cifras exactas se multiplican por la razón áurea $\approx 1.618$ en cada paso usando solo primeras derivadas.

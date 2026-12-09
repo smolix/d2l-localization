@@ -487,8 +487,7 @@ mal condicionamiento equivale a la rigidez.
        $\sqrt{1 + h^2 b^2}$ en cada paso y que Euler hacia atrás lo divide por
        el mismo factor. ¿Por qué factor modifica cada método $\|\mathbf{x}\|$
        tras una vuelta completa, es decir, $2\pi/(hb)$ pasos, cuando $hb = 0.1$?
-    1. La función de estabilidad de RK4 es la última fórmula de la
-       :eqref:`eq_mdl-ode-stability-function`, y su módulo al cuadrado sobre el
+    1. La función de estabilidad de RK4 es la última fórmula de la :eqref:`eq_mdl-ode-stability-function`, y su módulo al cuadrado sobre el
        eje imaginario determina la rotación. Demuestre que
        $|R(\mathrm iy)|^2 = 1 - y^6/72 + y^8/576$ para $y$ real, y halle el
        intervalo de $hb$ en el que RK4 no amplifica la rotación.
@@ -570,8 +569,7 @@ mal condicionamiento equivale a la rigidez.
 
 <!--en:2302f9cb-->
 1. [code] **Regularización implícita del gradiente.** ●● El descenso de
-   gradiente equivale a Euler hacia adelante sobre el flujo de gradiente
-   (:numref:`sec_mdl-gd-as-solver`), por lo que cada paso se aparta del flujo
+   gradiente equivale a Euler hacia adelante sobre el flujo de gradiente (:numref:`sec_mdl-gd-as-solver`), por lo que cada paso se aparta del flujo
    de $\mathcal L$ en $O(\eta^2)$. El análisis del error hacia atrás busca un
    campo modificado $\tilde{\mathbf{f}} = \mathbf{f} + \eta\mathbf{f}_1$ cuyo
    flujo exacto al cabo de un tiempo $\eta$ coincida con un paso de Euler hasta
@@ -653,7 +651,7 @@ mal condicionamiento equivale a la rigidez.
 Solucionadores numéricos de ecuaciones diferenciales ordinarias: exactitud, rigidez y optimización<br>**Euler y Runge-Kutta · error local frente a error global · función de estabilidad R(z) · rigidez y A-estabilidad · descenso de gradiente**
 
 <!--en:ba7c2bbb-->
-::: {.slide title="Por qué el descenso de gradiente se dispara en un cuenco sencillo"}
+::: {.slide title="Por qué el descenso de gradiente diverge en un cuenco simple"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -674,7 +672,7 @@ Cuando una ejecución de entrenamiento diverge con una tasa de aprendizaje $\eta
 La ecuación diferencial $\dot{x} = -50x$ es completamente estable; los **pasos numéricos** son inestables siempre que $h > 2/50 = 0.04$.
 
 <!--en:07faf183-->
-::: {.slide title="Euler hacia adelante como interés compuesto en un campo vectorial"}
+::: {.slide title="Euler hacia adelante como interés compuesto vectorial"}
 
 <!--en:b9a796ef-->
 [Solucionador de primer orden]{.kicker}
@@ -689,7 +687,7 @@ Con tamaño de paso $h = T/n$ e instantes de la malla $t_n = nh$, **Euler hacia 
 - **Exactitud de primer orden ($p = 1$):** Duplicar $n$ reduce a la mitad el error final $|x_n - e| \approx \frac{e}{2n} \approx 1.36\,h$.
 
 <!--en:2f40e769-->
-::: {.slide title="Error de truncamiento local frente a acumulación del error global"}
+::: {.slide title="Error de truncamiento local frente a error global acumulado"}
 
 <!--en:44a9369d-->
 [Análisis del error I]{.kicker}
@@ -704,7 +702,7 @@ Con tamaño de paso $h = T/n$ e instantes de la malla $t_n = nh$, **Euler hacia 
 - **Por qué se pierde una potencia de $h$:** Sumar $n = T/h$ pasos divide por $h$ y produce un orden global $p = 1$: $\varepsilon_n \le \frac{Mh}{2L}(e^{LT} - 1) = O(h)$.
 
 <!--en:81157bf2-->
-::: {.slide title="Demostración de la convergencia global de orden 1 de Euler hacia adelante"}
+::: {.slide title="Convergencia global de orden 1 de Euler hacia adelante"}
 
 <!--en:0c621399-->
 [Análisis del error II]{.kicker}
@@ -821,7 +819,7 @@ En la espiral plana $\mathbf{A} = -\frac{1}{2}\mathbf{I} + \mathbf{K}$ ($\lambda
 - **Euler simpléctico y leapfrog (HMC):** Actualizar $q_{n+1} = q_n + h p_n$ y luego $p_{n+1} = p_n - h q_{n+1}$ en osciladores hamiltonianos preserva exactamente el área del espacio de fases ($\det\mathbf{S}_h = 1$) para todo $h$, y mantiene las órbitas acotadas para $h < 2$.
 
 <!--en:f4bd28f2-->
-::: {.slide title="Rigidez: los modos rápidos extinguidos siguen limitando el paso"}
+::: {.slide title="Rigidez: los modos rápidos extinguidos limitan el paso"}
 
 <!--en:6d547161-->
 [El cuello de botella de la rigidez]{.kicker}
@@ -878,7 +876,7 @@ La **región de estabilidad** $\{z \in \mathbb{C} : |R(z)| < 1\}$ de un método 
 - **Ningún método RK explícito es A-estable:** Todo método de Runge-Kutta explícito de $s$ etapas tiene un polinomio $R(z)$ de grado $\le s$, que diverge cuando $|z| \to \infty$. Solo los métodos implícitos, como Euler hacia atrás, cubren todo el semiplano izquierdo $\operatorname{Re}z < 0$ (**A-estabilidad**).
 
 <!--en:85195b7e-->
-::: {.slide title="El descenso de gradiente es Euler hacia adelante sobre el flujo de gradiente"}
+::: {.slide title="Descenso de gradiente: Euler explícito en flujo de gradiente"}
 
 <!--en:1c4ce518-->
 [La optimización como dinámica]{.kicker}
@@ -906,7 +904,7 @@ Integración del flujo de gradiente $\dot{\mathbf{x}} = -\mathbf{H}\mathbf{x}$ s
 **El límite es un cociente:** La hessiana de la pérdida aporta el denominador $\lambda_{\max} = 10$, mientras que la frontera real de estabilidad del método aporta el numerador ($2 / 10 = 0.20$ para Euler, $2.79 / 10 = 0.279$ para RK4 e $\infty$ para Euler hacia atrás).
 
 <!--en:411d1ff6-->
-::: {.slide title="Por qué los optimizadores de aprendizaje profundo usan Euler (y momentum)"}
+::: {.slide title="Por qué en aprendizaje profundo se usa Euler (y momentum)"}
 
 <!--en:a723b9bd-->
 [Compromisos del sistema]{.kicker}

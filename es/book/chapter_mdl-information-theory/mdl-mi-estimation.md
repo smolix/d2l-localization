@@ -17,7 +17,7 @@ Una pérdida contrastiva bien conocida concreta el desafío. Sistemas como SimCL
 y CLIP se entrenan con *vistas* emparejadas de un mismo ejemplo, como dos
 recortes aleatorios de una fotografía o una imagen junto con su pie de foto.
 Dada una vista, el modelo aprende a identificar su pareja verdadera entre un
-lote (batch) de candidatos, por ejemplo $128$, al minimizar una
+lote de candidatos, por ejemplo $128$, al minimizar una
 pérdida de entropía cruzada conocida como pérdida InfoNCE. En los artículos
 es frecuente restar esta pérdida de $\ln 128 = 4.85$ y presentar la diferencia
 como la información mutua entre ambas vistas. Sin embargo, esa diferencia nunca
@@ -31,8 +31,7 @@ cota del error de un modelo aprendido.
 <!--en:6779c040-->
 Existen dos enfoques principales para estimar la información mutua a partir de
 muestras. El enfoque directo cuenta muestras, ya sea dentro de los intervalos de
-un histograma o en regiones de vecinos más cercanos (nearest
-neighbors); funciona bien para cantidades pequeñas de información entre
+un histograma o en regiones de vecinos más cercanos; funciona bien para cantidades pequeñas de información entre
 variables de baja dimensión, pero fracasa con vectores. El segundo enfoque
 reemplaza las densidades desconocidas por un modelo aprendido diseñado de modo
 que la esperanza resultante sea una cota inferior de $I(X; Y)$, y luego
@@ -314,8 +313,8 @@ $y = \rho x$: dado $x$, cada coordenada de $y$ tiene desviación estándar
 $\sqrt{1 - \rho^2} = 0.44$, alrededor de $0.07$ de la amplitud total (de unos
 $-3.3$ a $3.3$) de la muestra. Una caja muchas veces más ancha que esa banda
 difumina la dependencia igual que un intervalo demasiado grueso en un
-histograma. Ejecutemos KSG sobre $2{,}000$ muestras para $d = 1, 2, 4, 8, 16$,
-registrando tanto la estimación como el recuento medio de las franjas, junto con
+histograma. Ejecutemos KSG sobre $2{,}000$ muestras para $d = 1, 2, 4, 8, 16$
+y registremos tanto la estimación como el recuento medio de las franjas, junto con
 el caso $Y = X$ que alcanza el techo.
 
 <!--en:ab61d4da-->
@@ -938,8 +937,8 @@ sola la calidad de una representación aprendida.
        tiende a cero cuando $N \to \infty$ si $I(X;Y)$ es finita. Evalúe la
        corrección mediante Monte Carlo en $\rho = 0.99$ y $N = 8$, y compárela
        con la brecha entre el valor del crítico exacto (aproximadamente $1.4$)
-       y el valor verdadero ($1.96$) en la
-       :numref:`subsec_mdl-infonce-learned-critic`.
+       y el valor verdadero ($1.96$) en
+       la :numref:`subsec_mdl-infonce-learned-critic`.
     1. La aproximación de la :eqref:`eq_mdl-infonce-smooth-min` sustituye la
        contribución de los negativos en el promedio por $1$ y
        $\textrm{pmi}(x, y^+)$ por $I$. Use la desigualdad de Jensen para
@@ -1137,7 +1136,7 @@ Como todo punto estrictamente interior a la caja conjunta $\ell_\infty$ de semia
 En $d$ copias independientes del par gaussiano con $\rho = 0.9$ (valor verdadero $I = 0.830\,d\text{ nats}$), KSG ($n = 2{,}000, m = 5$) es preciso para $d \le 2$, pero se estanca por debajo de $3\text{ nats}$ para $d \ge 8$, muy por debajo de su techo muestral de $6.09$ nats:
 
 <!--en:12cab317-->
-- **Fallo geométrico de la constancia local:** Capturar una fracción $m/n = 0.0025$ de muestras en $2d$ dimensiones exige una caja que abarque $(m/n)^{1/(2d)}$ de cada eje ($5\%$ en $d = 1$ y hasta $83\%$ en $d = 16$), lo que difumina la banda condicional de anchura $7\%$.
+- **Fallo geométrico de la constancia local:** Capturar una fracción $m/n = 0.0025$ de muestras en $2d$ dimensiones exige una caja que abarque $(m/n)^{1/(2d)}$ de cada eje ($5\%$ en $d = 1$ y hasta $83\%$ en $d = 16$), lo que difumina la banda condicional de un $7\%$ de anchura.
 
 <!--en:356ffa82-->
 ::: {.slide title="El límite independiente de la distribución de McAllester-Stratos"}
@@ -1185,7 +1184,7 @@ En una red determinista, las activaciones agrupadas $Z_{\textrm{bin}} = f_{\text
 [La reconstrucción certifica información]{.kicker}
 
 <!--en:1285afb2-->
-Sustituir la distribución a posteriori verdadera desconocida $p(x \mid y)$ en $I(X; Y) = H(X) - H(X \mid Y) = H(X) + \mathbb{E}[\log p(x \mid y)]$ por cualquier decodificador manejable $q(x \mid y)$ produce la **cota de Barber-Agakov** (2003):
+Sustituir la distribución a posteriori verdadera desconocida $p(x \mid y)$ en $I(X; Y) = H(X) - H(X \mid Y) = H(X) + \mathbb{E}[\log p(x \mid y)]$ por cualquier decodificador tratable $q(x \mid y)$ produce la **cota de Barber-Agakov** (2003):
 
 <!--en:87f96f56-->
 - **Holgura exacta:** Restar la cota de $I(X; Y)$ deja $\mathbb{E}_{y \sim P_Y}\big[D_{\textrm{KL}}(p(\cdot \mid y) \,\|\, q(\cdot \mid y))\big] \ge 0$, que se anula si y solo si $q(x \mid y) = p(x \mid y)$.
@@ -1236,7 +1235,7 @@ En Donsker-Varadhan, el logaritmo exterior de $-\log \mathbb{E}_Q[e^T]$ hace que
 En lugar de promediar una exponencial sin normalizar $e^{T(x, y)}$, **InfoNCE** (van den Oord et al., 2018) normaliza $e^{T}$ *dentro* de una bolsa de $N$ candidatos: una pareja positiva $y_1 = y^+$ extraída de $p(y \mid x)$ y $N - 1$ negativos $y_{2:N}$ extraídos de forma i.i.d. de $P_Y$:
 
 <!--en:1a3b8aba-->
-- **Pérdida contrastiva de entropía cruzada:**
+- **Pérdida de entropía cruzada contrastiva:**
   $$\mathcal{L}_{\textrm{NCE}} = -\mathbb{E}\!\left[\log\frac{e^{T(x, y^+)}}{e^{T(x, y^+)} + \sum_{j=2}^N e^{T(x, y_j)}}\right]$$
 
 <!--en:794ad171-->
@@ -1374,7 +1373,7 @@ Evaluar el crítico de doble codificador entrenado junto con el crítico exacto 
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:75b69e39-->
-Preguntas sobre estimación de la información mutua y cotas contrastivas:
+Comprobar la comprensión de la estimación de la información mutua y las cotas contrastivas:
 
 <!--en:27ccffbc-->
 1. **KSG en copias deterministas:** Se ejecuta KSG con $m = 5$ vecinos sobre $n = 2{,}000$ muestras de un par continuo donde $Y = X \sim \mathcal{N}(0, 1)$ ($I(X; Y) = \infty$ real). ¿Qué valor numérico devuelve KSG y por qué?
@@ -1410,10 +1409,10 @@ Preguntas sobre estimación de la información mutua y cotas contrastivas:
 [Ideas clave]{.kicker}
 
 <!--en:309ab664-->
-| Estimador / Cota | Fórmula matemática | Techo / Escala de varianza | Mejor régimen y limitación principal |
+| Estimador / cota | Fórmula matemática | Techo / escala de varianza | Mejor régimen y limitación principal |
 
 <!--en:5b7ce624-->
-| **Histograma / Rangos** | $\sum_{i,j} \hat{p}_{ij}\log\frac{\hat{p}_{ij}}{\hat{p}_i\hat{p}_j}$ en cuadrícula de $b \times b$ | $\le \log b$; $b^{2d}$ celdas en $\mathbb{R}^{2d}$ | Los histogramas de rangos 1D son invariantes a coordenadas; fallan para $d > 2$ |
+| **Histograma / rangos** | $\sum_{i,j} \hat{p}_{ij}\log\frac{\hat{p}_{ij}}{\hat{p}_i\hat{p}_j}$ en cuadrícula de $b \times b$ | $\le \log b$; $b^{2d}$ celdas en $\mathbb{R}^{2d}$ | Los histogramas de rangos 1D son invariantes a coordenadas; fallan para $d > 2$ |
 
 <!--en:cb0a793c-->
 | **Vecinos KSG** | $\psi(m) + \psi(n) - \overline{\psi(n_x+1) + \psi(n_y+1)}$ | $\le \psi(n) - \psi(m) \approx \log(n/m)$ | Referencia estándar para $d \le 2$; las cajas abarcan $(m/n)^{1/(2d)}$ y fallan para $d$ grande |

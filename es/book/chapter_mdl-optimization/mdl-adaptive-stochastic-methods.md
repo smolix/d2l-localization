@@ -253,7 +253,7 @@ cálculo con $\beta_1$ muestra que $\hat{\mathbf{m}}_t$ es insesgada para el
 gradiente medio.
 
 <!--en:7e2584b3-->
-Sin esta corrección, el déficit inicial es a la vez grande y duradero: con el
+Sin esta corrección, el déficit de inicialización es a la vez grande y duradero: con el
 valor predeterminado $\beta_2 = 0.999$, $\mathbf{v}_{10}$ captura solo
 alrededor del $1\%$ de su valor objetivo estacionario, e incluso en $t = 1000$
 apenas ha alcanzado el $63\%$ (:numref:`sec_adam`). Más llamativo aún es cómo
@@ -412,7 +412,7 @@ RMSProp y Adam olvidan los gradientes pasados, mientras que AdaGrad los recuerda
 **Proposición (Adam no tiene por qué converger).** *Sea $C > 2$ y consideremos la optimización en línea sobre $x \in [-1, 1]$ con las pérdidas periódicas*
 
 <!--en:218e7b84-->
-*Ejecutemos Adam sin corrección de sesgo, con $\beta_1 = 0$, $\beta_2 = 1/(1 + C^2)$, tamaños de paso $\eta_t = \eta/\sqrt{t}$ tales que $\eta < \sqrt{1 - \beta_2}$ y proyección de cada iterado sobre $[-1, 1]$, partiendo de $x_1 = 1$. Entonces $x_t > 0$ para todo $t$ y $x_{3k+1} = 1$ para todo $k \ge 0$. Cada periodo de tres pasos suma al menos $2C - 4 > 0$ al arrepentimiento, por lo que el arrepentimiento medio nunca tiende a cero.* :cite:`Reddi.Kale.Kumar.2019`
+*Si se ejecuta Adam sin corrección de sesgo, con $\beta_1 = 0$, $\beta_2 = 1/(1 + C^2)$, tamaños de paso $\eta_t = \eta/\sqrt{t}$ tales que $\eta < \sqrt{1 - \beta_2}$ y proyección de cada iterado sobre $[-1, 1]$, partiendo de $x_1 = 1$, entonces $x_t > 0$ para todo $t$ y $x_{3k+1} = 1$ para todo $k \ge 0$. Cada periodo de tres pasos suma al menos $2C - 4 > 0$ al arrepentimiento, por lo que el arrepentimiento medio nunca tiende a cero.* :cite:`Reddi.Kale.Kumar.2019`
 
 <!--en:0e799958-->
 Aquí, la proyección sobre $[-1, 1]$ consiste únicamente en recortar el valor (la :numref:`sec_mdl-constrained-optimization-duality` trata la proyección en general). Como los gradientes de cada periodo de tres pasos suman $C - 2 > 0$, el mejor punto fijo a posteriori es $x^\star = -1$. Sin embargo, Adam regresa a $x = +1$, el peor punto del intervalo, al comienzo de cada periodo. Cada periodo le cuesta a Adam al menos $C - 2$ (incurre en $C$ en el primer paso en $x = 1$, y al menos en $-1$ en cada uno de los otros dos), mientras que $x^\star = -1$ incurre en $-(C - 2)$, lo que produce un incremento del arrepentimiento de al menos $2C - 4$ por periodo. La demostración procede por inducción sobre los periodos; el ejercicio :exref:`ex_mdl-adaptive-stochastic-methods-reddi-by-hand` desarrolla el paso clave, donde $\eta < \sqrt{1 - \beta_2}$ garantiza que el paso descendente permanezca en $(0, 1]$. Este fallo tampoco es un artefacto de fijar $\beta_1 = 0$: el mismo artículo construye, para todo par fijo con $\beta_1 < \sqrt{\beta_2}$, tanto una secuencia convexa en línea como un problema convexo estocástico en los que Adam no converge.
@@ -658,10 +658,10 @@ Dividir la actualización de cada coordenada por la media cuadrática de sus
 gradientes pasados —el hilo conductor que une a AdaGrad, RMSProp y Adam—
 elimina el número de condición siempre que la curvatura se alinee con los
 ejes de coordenadas. Con $\epsilon = 0$, los iterados de Adam son
-estrictamente invariantes ante el cambio de escala por coordenada, de modo
-que el cambio de escala por sí solo supera en un orden de magnitud al método
+estrictamente invariantes ante el escalado por coordenadas, de modo
+que el escalado por sí solo supera en un orden de magnitud al método
 de la bola pesada con ajuste óptimo en un valle alineado. Sin embargo, si se
-rota el valle $45^\circ$, esa ventaja desaparece: el cambio de escala por sí
+rota el valle $45^\circ$, esa ventaja desaparece: el escalado por sí
 solo nunca converge, y Adam con momentum requiere aproximadamente el doble de
 pasos que el método de la bola pesada.
 
@@ -683,7 +683,7 @@ puro son aproximadamente cuatro veces mayores que su tamaño en régimen
 estacionario debido al promedio de momentum y no al precondicionador, y
 omitir la corrección de sesgo las amplifica aún más durante cientos de pasos;
 en la práctica, los calentamientos más largos responden en cambio a la
-curvatura inicial. Más allá del cambio de escala diagonal, los
+curvatura inicial. Más allá del escalado diagonal, los
 precondicionadores con factorización de Kronecker, como K-FAC, Shampoo y
 Muon, capturan la estructura entre coordenadas dentro de las matrices de
 pesos mediante dos factores compactos, y Muon iguala las direcciones
@@ -908,16 +908,16 @@ Las redes neuronales modernas tienen entre $10^7$ y $10^{11}$ parámetros cuyas 
 - **Momentum de bola pesada ajustado:** $296$ pasos.
 
 <!--en:2382bcd5-->
-- **Cambio de escala RMS por coordenada (alineado):** **$22$ pasos**, y aumentar $\kappa$ de $10^3$ a $10^5$ añade solo $6$ pasos.
+- **Escalado RMS por coordenadas (alineado):** **$22$ pasos**, y aumentar $\kappa$ de $10^3$ a $10^5$ añade solo $6$ pasos.
 
 <!--en:dfb2be84-->
-- **Rotado $45^\circ$:** El cambio de escala por sí solo **nunca** alcanza $10^{-8}$.
+- **Rotado $45^\circ$:** El escalado por sí solo **nunca** alcanza $10^{-8}$.
 
 <!--en:1b295193-->
 ::: {.slide title="Precondicionamiento diagonal ideal frente a aproximaciones por gradiente"}
 
 <!--en:a292733c-->
-[Cambio de escala por coordenada]{.kicker}
+[Escalado por coordenadas]{.kicker}
 
 <!--en:c764f46d-->
 En un cuenco diagonal $f(\mathbf{x}) = \tfrac12\sum_i h_i x_i^2$, cada coordenada se actualiza mediante $x_{t+1,i} = (1 - \eta_i h_i)x_{t,i}$:
@@ -961,7 +961,7 @@ AdaGrad se diseñó para la **optimización convexa en línea**, con el objetivo
   Cuando la masa del gradiente se concentra en un pequeño subconjunto de coordenadas (p. ej., frecuencias de palabras de Zipf), la cota de AdaGrad es hasta $\sqrt{d}$ veces menor.
 
 <!--en:97e879f1-->
-- **Por qué AdaGrad se estanca en redes profundas:** Bajo ruido de minilote persistente de varianza $\sigma^2$, la suma acumulada crece linealmente ($s_{t,i} \approx \sigma^2 t$), lo que hace que el tamaño de paso efectivo $\eta/(\sigma\sqrt{t})$ decaiga sin cesar hacia cero incluso lejos de un mínimo.
+- **Por qué AdaGrad se estanca en redes profundas:** Bajo ruido de minilote persistente de varianza $\sigma^2$, la suma acumulada crece linealmente ($s_{t,i} \approx \sigma^2 t$), lo que hace que el tamaño de paso efectivo $\eta/(\sigma\sqrt{t})$ decaiga sin cesar hacia cero incluso cuando el optimizador está lejos de un mínimo.
 
 <!--en:92b46ebf-->
 ::: {.slide title="RMSProp: media móvil exponencial de los cuadrados"}
@@ -1018,7 +1018,7 @@ Si la escala del gradiente al cuadrado es estacionaria ($\mathbb{E}[\mathbf{g}_\
 Cuando $\epsilon = 0$ y $\nabla\tilde{f}(\mathbf{x}) = \mathrm{diag}(c_1, \ldots, c_d)\nabla f(\mathbf{x})$ ($c_i > 0$), la linealidad de las EMA produce $\tilde{m}_{t,i} = c_i m_{t,i}$ y $\tilde{v}_{t,i} = c_i^2 v_{t,i}$:
 
 <!--en:1a77bd6b-->
-- **Trayectorias idénticas:** Adam sobre $\tfrac12(x_1^2 + 1000\,x_2^2)$ desde $(1, 1)$ sigue exactamente la misma trayectoria $x_{t,1} = x_{t,2}$ que sobre la esfera circular $\tfrac12(x_1^2 + x_2^2)$.
+- **Trayectorias idénticas:** Adam sobre $\tfrac12(x_1^2 + 1000\,x_2^2)$ desde $(1, 1)$ sigue exactamente la misma trayectoria $x_{t,1} = x_{t,2}$ que sobre el cuenco circular $\tfrac12(x_1^2 + x_2^2)$.
 
 <!--en:54c5cecd-->
 ::: {.slide title="Consecuencias y límites de la invariancia de escala"}
@@ -1238,7 +1238,7 @@ Comprobar la comprensión de los optimizadores adaptativos y con precondicionami
 1. En el paso $t = 1$, ¿cuánto desplaza Adam con corrección de sesgo ($\epsilon = 10^{-8}$) una coordenada con gradiente $g_{1,i} = 10^{-6}$, y al cabo de cuántos pasos reduce a la mitad $\beta_2 = 0.999$ el peso de un gradiente al cuadrado antiguo?
 
 <!--en:3b6989ab-->
-2. En la pérdida 1D $\ell(w) = \tfrac12(w - 3)^2$ con gradientes exactos y $\lambda = 1$, ¿cuál es el punto fijo estacionario de Adam acoplado (penalización $\ell_2$) frente a AdamW desacoplado ($\epsilon \to 0$)?
+2. En la pérdida unidimensional $\ell(w) = \tfrac12(w - 3)^2$ con gradientes exactos y $\lambda = 1$, ¿cuál es el punto fijo estacionario de Adam acoplado (penalización $\ell_2$) frente a AdamW desacoplado ($\epsilon \to 0$)?
 
 <!--en:6fce0983-->
 3. ¿Por qué rotar el valle de $1000{:}1$ un ángulo de $45^\circ$ anula el escalado diagonal de Adam, mientras que el factor polar $\mathbf{U}\mathbf{V}^\top$ de Muon permanece equivariante?

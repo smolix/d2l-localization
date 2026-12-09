@@ -23,7 +23,7 @@ Veamos de qué manera $N_{\textrm{total}}$ y $N_{\textrm{active}}$ determinan el
 - La **capacidad de VRAM** necesaria es proporcional a **$N_{\textrm{total}}$**, porque los $E$ expertos deben residir en la memoria del dispositivo.
 
 <!--en:df01466a-->
-- **Ancho de banda en la decodificación por lotes:** Si el tamaño del lote (batch size) es $B = 1$, solo se leen de la memoria HBM los pesos de $k$ expertos para procesar un token ($N_{\textrm{active}}$ bytes de pesos). Sin embargo, en un lote (batch) de $B$ tokens, distintos tokens activan distintos expertos. Cuando $B \gg E / k$, casi todos los $E$ expertos se activan para al menos un token del lote. Por tanto, en cada paso de decodificación se leen de la HBM casi **$N_{\textrm{total}}$** bytes de pesos y se ejecutan $2 B N_{\textrm{active}}$ operaciones de punto flotante.
+- **Ancho de banda en la decodificación por lotes:** Si el tamaño del lote es $B = 1$, solo se leen de la memoria HBM los pesos de $k$ expertos para procesar un token ($N_{\textrm{active}}$ bytes de pesos). Sin embargo, en un lote de $B$ tokens, distintos tokens activan distintos expertos. Cuando $B \gg E / k$, casi todos los $E$ expertos se activan para al menos un token del lote. Por tanto, en cada paso de decodificación se leen de la HBM casi **$N_{\textrm{total}}$** bytes de pesos y se ejecutan $2 B N_{\textrm{active}}$ operaciones de punto flotante.
 
 <!--en:eb75457c-->
 ## Una capa de mezcla de expertos
@@ -35,7 +35,7 @@ Veamos de qué manera $N_{\textrm{total}}$ y $N_{\textrm{active}}$ determinan el
 Para cada token $\mathbf{x} \in \mathbb{R}^d$, el enrutador calcula las probabilidades $\mathbf{p}(\mathbf{x}) = \textrm{softmax}(\mathbf{x}\mathbf{W}_r) \in \Delta^{E-1}$ y selecciona el conjunto $T(\mathbf{x}) \subset \{1, \dots, E\}$ de los $k$ expertos con mayor puntuación. Usa sus probabilidades originales como pesos, $g_e(\mathbf{x}) = p_e(\mathbf{x})$. Renormalizarlas sobre $T(\mathbf{x})$ dejaría sin gradiente a un enrutador top-1 (véase el ejercicio :exref:`ex_moe-router-gradient`). Con estos pesos, el enrutador calcula la suma ponderada:
 
 <!--en:2c19b664-->
-![Capa de mezcla de expertos con ocho expertos, dos de ellos activos por token. El enrutador asigna una puntuación a cada experto. Se ejecutan los dos expertos con mayor probabilidad. Sus salidas se ponderan por sus respectivas probabilidades y se suman. Los otros seis expertos permanecen en memoria sin efectuar ningún cálculo para este token.](../img/mdl-transformers-moe.svg)
+![Capa de mezcla de expertos con ocho expertos, dos de ellos activos por token. El enrutador asigna una puntuación a cada experto. Se ejecutan los dos expertos con mayor probabilidad. Sus salidas se ponderan por sus respectivas probabilidades y se suman. Los otros seis expertos permanecen en memoria sin hacer ningún cálculo para este token.](../img/mdl-transformers-moe.svg)
 
 <!--en:5ed65233-->
 ### Distribución de tokens entre los búferes de capacidad fija de los expertos
@@ -44,13 +44,13 @@ Para cada token $\mathbf{x} \in \mathbb{R}^d$, el enrutador calcula las probabil
 En el entrenamiento con código compilado o en el entrenamiento distribuido, cada experto $e \in \{1, \dots, E\}$ reserva de antemano memoria para un búfer de capacidad fija con $S = \lceil \gamma \cdot n k / E \rceil$ posiciones para un lote de $n$ tokens. Aquí, $n k / E$ es la carga por experto si el reparto es uniforme y $\gamma \ge 1$ es el **factor de capacidad** (con $\gamma = E$ se obtiene $S = n k$ y no se descarta ninguna asignación). Si se asignan más de $S$ tokens al experto $e$, las asignaciones sobrantes **se descartan**. Su contribución a la :eqref:`eq_moe-layer` es cero y esos tokens pasan por la conexión de salto residual del bloque que contiene la capa. La :numref:`fig_mdl-transformers-moe-capacity` muestra cómo se distribuyen seis tokens.
 
 <!--en:2f9ece0f-->
-![Distribución de seis tokens entre cuatro expertos. Se eligen los dos expertos con mayor puntuación para cada token. Con el factor de capacidad $\gamma = 1.25$, cada experto dispone de $S = 4$ posiciones. Las asignaciones entran en la cola de cada experto en el orden de los tokens. La quinta y la sexta asignaciones al experto 1 quedan fuera de sus $S$ posiciones y se descartan. Así, solo el segundo experto elegido procesa los tokens 5 y 6. Si se descartan todas las asignaciones de un token, este conserva solo la contribución de la conexión de salto residual.](../img/mdl-transformers-moe-capacity.svg)
+![Distribución de seis tokens entre cuatro expertos con selección top-2 para cada token. Con el factor de capacidad $\gamma = 1.25$, cada experto dispone de $S = 4$ posiciones. Las asignaciones entran en la cola de cada experto en el orden de los tokens. La quinta y la sexta asignaciones al experto 1 quedan fuera de sus $S$ posiciones y se descartan. Así, solo el segundo experto elegido procesa los tokens 5 y 6. Si se descartan todas las asignaciones de un token, este conserva solo la contribución de la conexión de salto residual.](../img/mdl-transformers-moe-capacity.svg)
 
 <!--en:95562f67-->
 `MoELayer` implementa el enrutador, la distribución de tokens entre los búferes de $S$ posiciones y la regla de descarte:
 
 <!--en:1c2d7f25-->
-Usamos dos funciones auxiliares, `moe_layers(model)` y `active_params(model)`. La primera reúne todos los submódulos `MoELayer` de la red. La segunda cuenta cuántos parámetros intervienen en la pasada hacia adelante (forward pass) de un solo token. El recuento incluye una fracción $k / E$ de los parámetros del conjunto de expertos y todos los parámetros compartidos:
+Usamos dos funciones auxiliares, `moe_layers(model)` y `active_params(model)`. La primera reúne todos los submódulos `MoELayer` de la red. La segunda cuenta cuántos parámetros intervienen en la pasada hacia adelante de un solo token. El recuento incluye una fracción $k / E$ de los parámetros del conjunto de expertos y todos los parámetros compartidos:
 
 <!--en:d1b18641-->
 Como `d2l.TransformerBlock` (véase la :numref:`sec_transformer-block`) admite el punto de extensión `ffn_factory`, basta con pasar una función lambda para sustituir la FFN densa por una capa `MoELayer` que selecciona 2 de sus 8 expertos por token:
@@ -62,7 +62,7 @@ Como `d2l.TransformerBlock` (véase la :numref:`sec_transformer-block`) admite e
 ### Carga desigual y retroalimentación positiva
 
 <!--en:93613a2b-->
-Ya en la inicialización, los pesos aleatorios del enrutador hacen que algunos expertos reciban más tokens que otros. Si se entrena sin un mecanismo de equilibrio de carga (load balancing), un **bucle de retroalimentación positiva** amplifica esta asimetría hasta provocar el **colapso del enrutamiento** (routing collapse) :cite:`Shazeer.Mirhoseini.Maziarz.ea.2017`. Los expertos que reciben más tokens en el paso 1 reciben actualizaciones por gradiente de mayor magnitud. En el paso 2 reducen más rápido la pérdida del modelo de lenguaje y, en el paso 3, el gradiente $\nabla_{\mathbf{W}_r}\mathcal{L}$ aumenta los logits que les asigna el enrutador. Sin intervención, unos pocos expertos pueden acabar ocupando la mayoría de las posiciones de la selección top-$k$, mientras que los demás reciben tan pocos tokens que no llegan a aprender nada.
+Ya en la inicialización, los pesos aleatorios del enrutador hacen que algunos expertos reciban más tokens que otros. Si se entrena sin un mecanismo de equilibrio de carga (load balancing), un **bucle de retroalimentación positiva** amplifica esta asimetría hasta provocar el **colapso del enrutamiento** (routing collapse) :cite:`Shazeer.Mirhoseini.Maziarz.ea.2017`. Los expertos que reciben más tokens en el paso 1 reciben actualizaciones por gradiente de mayor magnitud. En el paso 2 reducen más rápido la pérdida del modelo de lenguaje y, en el paso 3, el gradiente $\nabla_{\mathbf{W}_r}\mathcal{L}$ aumenta los logits que les asigna el enrutador. Sin intervención, unos pocos expertos pueden acaparar la mayoría de las posiciones de la selección top-$k$, mientras que los demás reciben tan pocos tokens que no llegan a aprender nada.
 
 <!--en:d4a80d0c-->
 ### Dos soluciones: pérdida auxiliar de equilibrio de carga y controlador de sesgo sin pérdida auxiliar
@@ -200,13 +200,13 @@ Las capas de **mezcla de expertos (MoE)** (véase la :eqref:`eq_moe-layer`) sust
 Transformers con mezcla dispersa de expertos (MoE)<br>**capacidad almacenada frente a capacidad activa · enrutamiento top-k · búferes de capacidad fija · pérdida auxiliar frente a control de sesgo · expertos de grano fino y expertos compartidos**
 
 <!--en:af715f66-->
-::: {.slide title="Desacoplamiento entre la capacidad del modelo y el número de operaciones de punto flotante"}
+::: {.slide title="Desacoplamiento entre la capacidad del modelo y los FLOP por token"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
 
 <!--en:27131ec9-->
-- **Transformer denso:** Para cada token se efectúan multiplicaciones con todas las matrices de pesos ($N_{\text{active}} = N_{\text{total}}$).
+- **Transformer denso:** Cada token se multiplica por todas las matrices de pesos ($N_{\text{active}} = N_{\text{total}}$).
 
 <!--en:c9350e15-->
 - **Mezcla dispersa de expertos (MoE):** Sustituye la FFN de cada bloque ($8d^2$ de sus $12d^2$ parámetros) por $E$ **expertos** en paralelo, cada uno con su propia FFN. Cada token se distribuye solo entre los $k$ expertos con mayor puntuación ($1 \le k \ll E$).
@@ -228,7 +228,7 @@ Transformers con mezcla dispersa de expertos (MoE)<br>**capacidad almacenada fre
   $$\mathrm{MoE}(\mathbf{x}) = \sum_{e \in \mathcal{T}_k(\mathbf{x})} p_e(\mathbf{x}) \, \mathrm{FFN}_e(\mathbf{x})$$
 
 <!--en:61921192-->
-- **Cómputo nulo en los expertos no seleccionados:** Los $E - k$ expertos restantes permanecen en memoria sin efectuar una sola operación de punto flotante para el token $\mathbf{x}$.
+- **Cómputo nulo en los expertos no seleccionados:** Los $E - k$ expertos restantes permanecen en memoria sin ejecutar ni una sola operación de punto flotante para el token $\mathbf{x}$.
 
 <!--en:7267810b-->
 ::: {.slide title="Parámetros almacenados (N_total) frente a parámetros activos (N_active)"}
@@ -279,7 +279,7 @@ En un modelo MoE de $L$ bloques con $E$ expertos SwiGLU de anchura intermedia $w
 - **Desbordamiento y descarte de tokens:** Si una asignación ocupa una posición $\text{rank} \ge S$ en la cola, se desvía a una posición ficticia de desbordamiento y se descarta. El token sigue por el flujo residual sin contribución de esa asignación.
 
 <!--en:672a83d2-->
-::: {.slide title="Distribución vectorizada de tokens, SwiGLU por lotes y extracción mediante índices" only="pytorch"}
+::: {.slide title="Distribución vectorizada, SwiGLU por lotes y extracción por índices" only="pytorch"}
 
 <!--en:c6695647-->
 [Implementación de MoELayer]{.kicker}
@@ -288,7 +288,7 @@ En un modelo MoE de $L$ bloques con $E$ expertos SwiGLU de anchura intermedia $w
 `MoELayer.forward` calcula la posición de cada asignación en la cola del experto mediante sumas acumuladas de indicadores one-hot. Distribuye los tokens en `buf` (la posición ficticia `E * S` recibe los desbordamientos). Ejecuta los $E$ expertos conjuntamente mediante multiplicaciones matriciales por lotes (`bmm`) y extrae los resultados mediante índices:
 
 <!--en:b4d27d1a-->
-::: {.slide title="Distribución vectorizada de tokens, SwiGLU por lotes y extracción mediante índices" only="jax"}
+::: {.slide title="Distribución vectorizada, SwiGLU por lotes y extracción por índices" only="jax"}
 
 <!--en:c6695647-2-->
 [Implementación de MoELayer]{.kicker}
@@ -303,7 +303,7 @@ En un modelo MoE de $L$ bloques con $E$ expertos SwiGLU de anchura intermedia $w
 [Implementación de MoELayer]{.kicker}
 
 <!--en:a9080f6a-->
-::: {.slide title="Causas del enrutamiento desigual: distribución desigual de las entradas y retroalimentación positiva"}
+::: {.slide title="Causas del enrutamiento desigual: asimetría de entrada y retroalimentación"}
 
 <!--en:cb26526d-->
 [Colapso del enrutamiento]{.kicker}
@@ -368,7 +368,7 @@ Se evalúan cinco configuraciones de enrutamiento con un GPT que modela el lengu
 - **Uso uniforme ($1/8 = 12.5\%$):** Tanto con la pérdida auxiliar de Switch (`C1`) como con el controlador de sesgo sin pérdida auxiliar (`C2`), las proporciones de los 8 expertos quedan cerca de la línea negra horizontal que marca el reparto uniforme del $12.5\%$ por experto.
 
 <!--en:8142aabb-->
-::: {.slide title="Comparación con igual número de FLOP por token: MoE de 8 expertos frente a GPT denso"}
+::: {.slide title="Configuración IsoFLOP: MoE de 8 expertos frente a GPT denso"}
 
 <!--en:0be646cb-->
 [Diseño de la comparación controlada]{.kicker}
@@ -383,7 +383,7 @@ Se evalúan cinco configuraciones de enrutamiento con un GPT que modela el lengu
 - **$5.3\times$ la capacidad de parámetros almacenados del GPT denso:** El modelo con MoE almacena $2.26\text{M}$ parámetros ($8$ redes prealimentadas de expertos por capa en lugar de $1$). El factor de capacidad $\gamma = 2$ evita que las ráfagas iniciales de bytes frecuentes provoquen descartes de asignaciones.
 
 <!--en:1b75025a-->
-::: {.slide title="El GPT con MoE acaba por superar al GPT denso con igual número de FLOP por token"}
+::: {.slide title="El GPT con MoE supera al GPT denso con iguales FLOP activos"}
 
 <!--en:b8b7c7a0-->
 [Curvas de aprendizaje con igual número de FLOP por token]{.kicker}
@@ -434,7 +434,7 @@ Hacer los tres cálculos siguientes sobre el diseño de modelos MoE:
 2. **Cálculo de la pérdida auxiliar de Switch:** En una capa de $4$ expertos ($E = 4$), el experto 1 recibe el $50\%$ de las asignaciones de un minilote ($f_1 = \bar{p}_1 = 1/2$) y cada uno de los expertos 2, 3 y 4 recibe $1/6$ de ellas ($f_e = \bar{p}_e = 1/6$). ¿Cuánto vale $\mathcal{L}_{\text{aux}} = E \sum_{e=1}^4 f_e \bar{p}_e$?
 
 <!--en:76c26a90-->
-3. **Bytes de entrenamiento por experto:** En el entrenamiento de $6{,}000$ pasos con WikiText-103 ($64 \times 128 = 8{,}192$ bytes por paso), ¿cuántos bytes de entrenamiento pasan por la FFN densa y cuántos por cada experto de una capa MoE con 8 expertos, enrutamiento top-1 y carga equilibrada?
+3. **Tokens procesados por experto:** En el entrenamiento de $6{,}000$ pasos con WikiText-103 ($64 \times 128 = 8{,}192$ bytes por paso), ¿cuántos bytes de entrenamiento pasan por la FFN densa y cuántos por cada experto de una capa MoE con 8 expertos, enrutamiento top-1 y carga equilibrada?
 
 <!--en:557b98b6-->
 **Respuestas:**

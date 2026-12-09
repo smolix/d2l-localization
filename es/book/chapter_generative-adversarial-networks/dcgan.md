@@ -71,10 +71,10 @@ El bucle `d2l.train_gan` de la :numref:`sec_basic_gan`, que alterna un paso de r
 Muestreamos a partir de un promedio de los pesos recientes del generador en lugar de los últimos. `EMA` mantiene una media móvil exponencial de los parámetros, que se actualiza tras cada paso como
 
 <!--en:df4704de-->
-de modo que el peso de un paso anterior se reduce a la mitad cada $n_{1/2}$ pasos, la *vida media* (half-life). Los iterados del juego rotan alrededor del equilibrio (:numref:`sec_gan_convergence`), por lo que su promedio se sitúa más cerca de él que los propios iterados. Las estadísticas de la normalización por lotes no son parámetros y la media móvil las copia de la red activa. Esas copias corresponden a los pesos activos, no a los promediados, así que las reestimamos al terminar el entrenamiento.
+de modo que el peso de un paso anterior se reduce a la mitad cada $n_{1/2}$ pasos, la *semivida* (half-life). Los iterados del juego rotan alrededor del equilibrio (:numref:`sec_gan_convergence`), por lo que su promedio se sitúa más cerca de él que los propios iterados. Las estadísticas de la normalización por lotes no son parámetros y la media móvil las copia de la red activa. Esas copias corresponden a los pesos activos, no a los promediados, así que las reestimamos al terminar el entrenamiento.
 
 <!--en:55993539-->
-Las ejecuciones posteriores de esta sección promedian sobre 32 000 imágenes, una vida media de 500 pasos con tamaño del lote 64. Con tamaño del lote 256, esas mismas 32 000 imágenes equivalen a 125 pasos, menos de una vigésima parte de los 2840 pasos de esta ejecución (20 épocas de 142).
+Las ejecuciones posteriores de esta sección promedian sobre 32 000 imágenes, una semivida de 500 pasos con tamaño del lote 64. Con tamaño del lote 256, esas mismas 32 000 imágenes equivalen a 125 pasos, menos de una vigésima parte de los 2840 pasos de esta ejecución (20 épocas de 142).
 
 <!--en:fb1ae5b0-->
 La pérdida del crítico que se imprime es la suma de las dos medias por lote de la :numref:`sec_basic_gan`, igual a $2 \log 2 \approx 1.39$ en el equilibrio; allí la pérdida del generador sería igual a $\log 2 \approx 0.69$.
@@ -128,7 +128,7 @@ El generador tiene $\sim 2.8\text{M}$ de parámetros y el crítico $\sim 1.6\tex
 ### Tres ramas experimentales
 
 <!--en:f7aa79a4-->
-Entrenamos la red troncal sin normalización tres veces a partir de pesos iniciales idénticos con Adam ($\beta_1 = 0, \beta_2 = 0.99, \text{lr} = 2 \times 10^{-4}$), tamaño del lote 64, volteos horizontales aleatorios y EMA ($\text{half-life} = 500$ pasos), variando únicamente el objetivo de entrenamiento:
+Entrenamos la red troncal sin normalización tres veces a partir de pesos iniciales idénticos con Adam ($\beta_1 = 0, \beta_2 = 0.99, \text{lr} = 2 \times 10^{-4}$), tamaño del lote 64, volteos horizontales aleatorios y EMA ($\text{half-life} = 500$ pasos) y variamos únicamente el objetivo de entrenamiento:
 
 <!--en:07a5188f-->
 donde $L(D)$ es la pérdida logística clásica (`d2l.gan_loss_D`) o la pérdida de emparejamiento relativista (`d2l.rpgan_loss_D`), y el generador usa la pérdida no saturante correspondiente:
@@ -279,7 +279,7 @@ Con $1.6\text{M}$ de parámetros y $36{,}538$ sprites de entrenamiento, el crít
 ## Resumen
 
 <!--en:c913f398-->
-La arquitectura DCGAN estabiliza el entrenamiento adversarial convolucional con la pérdida logística clásica mediante convoluciones transpuestas y con stride, normalización por lotes, una inicialización de pesos pequeña ($\sigma = 0.02$) y Adam con $\beta_1 = 0.5$. Eliminar la normalización por lotes y los estabilizadores arquitectónicos provoca el colapso completo de la pérdida logística sin penalizar, mientras que añadir penalizaciones de gradiente centradas en cero ($R_1 + R_2$) amortigua los gradientes del crítico en dos órdenes de magnitud y permite entrenar con fiabilidad una red troncal minimalista con remuestreo bilineal. El promedio móvil exponencial de los pesos del generador atenúa aún más las oscilaciones minimax, siempre que se recalibren las estadísticas móviles de la normalización por lotes cuando esta esté presente. Por último, la evaluación cuantitativa de imágenes compara las nubes de características reales y generadas mediante la distancia de Fréchet (:eqref:`eq_gan_fid`), la Kernel Inception Distance (:eqref:`eq_gan_kid`) y la precisión y exhaustividad $K$-NN, siempre calibradas respecto a una cota inferior de muestra finita real frente a real.
+La arquitectura DCGAN estabiliza el entrenamiento adversarial convolucional con la pérdida logística clásica mediante convoluciones transpuestas y con stride, normalización por lotes, una inicialización de pesos pequeña ($\sigma = 0.02$) y Adam con $\beta_1 = 0.5$. Eliminar la normalización por lotes y los estabilizadores arquitectónicos provoca el colapso completo de la pérdida logística sin penalizar, mientras que añadir penalizaciones de gradiente centradas en cero ($R_1 + R_2$) amortigua los gradientes del crítico en dos órdenes de magnitud y permite entrenar con fiabilidad una red troncal minimalista con remuestreo bilineal. La media móvil exponencial de los pesos del generador atenúa aún más las oscilaciones minimax, siempre que se recalibren las estadísticas móviles de la normalización por lotes cuando esta esté presente. Por último, la evaluación cuantitativa de imágenes compara las nubes de características reales y generadas mediante la distancia de Fréchet (:eqref:`eq_gan_fid`), la Kernel Inception Distance (:eqref:`eq_gan_kid`) y la precisión y exhaustividad $K$-NN, siempre calibradas respecto a una cota inferior de muestra finita real frente a real.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -390,13 +390,13 @@ Radford, Metz y Chintala (2015) estabilizaron la pérdida logística no saturant
 3. **Activaciones, inicialización y Adam:** ReLU + $\tanh$ de salida en $G$; ReLU con fuga ($\text{slope} = 0.2$) en todo $D$; pesos extraídos de $\mathcal{N}(0, 0.02^2)$; Adam con momentum reducido $\beta_1 = 0.5$.
 
 <!--en:e8e90be1-->
-::: {.slide title="Implementación de los bloques del generador y del crítico de DCGAN" only="pytorch"}
+::: {.slide title="Bloques del generador y del crítico de DCGAN en código" only="pytorch"}
 
 <!--en:5a2cf839-->
 [Construcción del código]{.kicker}
 
 <!--en:bcce77dd-->
-::: {.slide title="Implementación de los bloques del generador y del crítico de DCGAN" only="jax"}
+::: {.slide title="Bloques del generador y del crítico de DCGAN en código" only="jax"}
 
 <!--en:5a2cf839-2-->
 [Construcción del código]{.kicker}
@@ -405,7 +405,7 @@ Radford, Metz y Chintala (2015) estabilizaron la pérdida logística no saturant
 Inicialización de DCGAN: núcleos de $\mathcal{N}(0, 0.02^2)$, escalas de BatchNorm de $\mathcal{N}(1, 0.02^2)$ y medias móviles con decaimiento $0.9$:
 
 <!--en:0a270180-->
-::: {.slide title="Implementación de los bloques del generador y del crítico de DCGAN (cont.)" only="jax"}
+::: {.slide title="Bloques del generador y del crítico de DCGAN en código (cont.)" only="jax"}
 
 <!--en:5a2cf839-3-->
 [Construcción del código]{.kicker}
@@ -414,7 +414,7 @@ Inicialización de DCGAN: núcleos de $\mathcal{N}(0, 0.02^2)$, escalas de Batch
 El bloque del generador sobremuestrea con una convolución transpuesta; el bloque del crítico submuestrea con una convolución con stride:
 
 <!--en:6859f9b8-->
-::: {.slide title="Implementación de los bloques del generador y del crítico de DCGAN (redes)" only="jax"}
+::: {.slide title="Bloques del generador y del crítico de DCGAN en código (redes)" only="jax"}
 
 <!--en:5a2cf839-4-->
 [Construcción del código]{.kicker}
@@ -432,9 +432,9 @@ Al apilar los bloques, un vector latente de dimensión 100 se transforma en una 
 Como los iterados de gradiente minimax orbitan alrededor del equilibrio (§{sec_gan_convergence}), su centro de masas se sitúa más cerca de la solución que el último iterado. Por ello se muestrea a partir de una **media móvil exponencial (EMA)** de los parámetros del generador:
 
 <!--en:c4f2d78e-->
-- **Parametrización por vida media ($n_{1/2}$ pasos, $\beta = 2^{-1/n_{1/2}}$):**
+- **Parametrización por semivida ($n_{1/2}$ pasos, $\beta = 2^{-1/n_{1/2}}$):**
   $$\bar{\theta} \leftarrow \beta\,\bar{\theta} + (1 - \beta)\,\theta$$
-  La vida media se fija en $32{,}000$ imágenes ($n_{1/2} = 125$ pasos con tamaño del lote $256$; $500$ pasos con tamaño del lote $64$).
+  La semivida se fija en $32{,}000$ imágenes ($n_{1/2} = 125$ pasos con tamaño del lote $256$; $500$ pasos con tamaño del lote $64$).
 
 <!--en:9d2a1a2b-->
 - **Trampa: estadísticas de BatchNorm obsoletas:** Copiar los búferes de media y varianza móviles de la red activa no concuerda con los pesos promediados $\bar{\theta}$. Tras el entrenamiento, se ejecutan $100$ lotes nuevos hacia adelante en modo `train()` ($0.9^{100} \approx 3 \times 10^{-5}$) para recalibrar los búferes de BatchNorm para $\bar{\theta}$.
@@ -449,9 +449,9 @@ Como los iterados de gradiente minimax orbitan alrededor del equilibrio (§{sec_
 Como los iterados de gradiente minimax orbitan alrededor del equilibrio (§{sec_gan_convergence}), su centro de masas se sitúa más cerca de la solución que el último iterado. Por ello se muestrea a partir de una **media móvil exponencial (EMA)** de los parámetros del generador:
 
 <!--en:c4f2d78e-2-->
-- **Parametrización por vida media ($n_{1/2}$ pasos, $\beta = 2^{-1/n_{1/2}}$):**
+- **Parametrización por semivida ($n_{1/2}$ pasos, $\beta = 2^{-1/n_{1/2}}$):**
   $$\bar{\theta} \leftarrow \beta\,\bar{\theta} + (1 - \beta)\,\theta$$
-  La vida media se fija en $32{,}000$ imágenes ($n_{1/2} = 125$ pasos con tamaño del lote $256$; $500$ pasos con tamaño del lote $64$).
+  La semivida se fija en $32{,}000$ imágenes ($n_{1/2} = 125$ pasos con tamaño del lote $256$; $500$ pasos con tamaño del lote $64$).
 
 <!--en:9d2a1a2b-2-->
 - **Trampa: estadísticas de BatchNorm obsoletas:** Copiar los búferes de media y varianza móviles de la red activa no concuerda con los pesos promediados $\bar{\theta}$. Tras el entrenamiento, se ejecutan $100$ lotes nuevos hacia adelante en modo `train()` ($0.9^{100} \approx 3 \times 10^{-5}$) para recalibrar los búferes de BatchNorm para $\bar{\theta}$.
@@ -531,7 +531,7 @@ Entrenar DCGAN durante $20$ épocas ($2{,}840$ pasos con tamaño del lote $256$,
 [Diseño experimental]{.kicker}
 
 <!--en:32e84cac-->
-Se entrena la red troncal sin normalización tres veces a partir de pesos iniciales idénticos (Adam $\beta_1 = 0$, $\beta_2 = 0.99$, $\text{lr} = 2 \times 10^{-4}$, tamaño del lote $64$, volteos horizontales, vida media de EMA de $500$ pasos), cambiando un solo componente del objetivo cada vez:
+Se entrena la red troncal sin normalización tres veces a partir de pesos iniciales idénticos (Adam $\beta_1 = 0$, $\beta_2 = 0.99$, $\text{lr} = 2 \times 10^{-4}$, tamaño del lote $64$, volteos horizontales, semivida de EMA de $500$ pasos) y se cambia un solo componente del objetivo cada vez:
 
 <!--en:8162d4c0-->
 | Rama experimental | Pérdida del crítico $L(D)$ | Penalización del gradiente $\frac{\gamma}{2}(R_1 + R_2)$ | Pasos de entrenamiento | Hipótesis evaluada |
@@ -619,7 +619,7 @@ Una única distancia como la FID o la KID confunde la **baja fidelidad de las mu
 [Estimación del soporte con k-NN]{.kicker}
 
 <!--en:e5215078-->
-::: {.slide title="Evaluación de ejecuciones respecto a la cota real frente a real" layout="tall-output"}
+::: {.slide title="Evaluación frente a la cota inferior real frente a real" layout="tall-output"}
 
 <!--en:8ac029fe-->
 [Evaluación de 4059 sprites]{.kicker}
@@ -631,7 +631,7 @@ Con características de 128 dimensiones del clasificador de CIFAR-10 de 3 bloque
 - **1. Cota inferior real frente a real:** Dos conjuntos reales disjuntos obtienen $\mathrm{FD} \approx 0.18$ (sesgo de muestra finita de la covarianza), $\widehat{\mathrm{MMD}}^2 \approx 0.000$ y precisión/exhaustividad de $0.95$.
 
 <!--en:b563e641-->
-::: {.slide title="Evaluación de ejecuciones respecto a la cota real frente a real (cont.)"}
+::: {.slide title="Evaluación frente a la cota inferior real frente a real (cont.)"}
 
 <!--en:8ac029fe-2-->
 [Evaluación de 4059 sprites]{.kicker}
@@ -679,7 +679,7 @@ Para comprobar que `RpGAN + R1 + R2` aprende una variedad suave de imágenes en 
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:8bc0297f-->
-Comprobar la comprensión de las arquitecturas GAN convolucionales y las métricas de evaluación:
+Preguntas de repaso sobre las arquitecturas GAN convolucionales y las métricas de evaluación:
 
 <!--en:9738d455-->
 1. **Escalado de $\gamma$ con la resolución:** Se sobremuestrea una imagen $x$ de $64 \times 64$ a $128 \times 128$ al replicar cada píxel en un bloque de $2 \times 2$ ($Ux$), y un crítico $D'(Ux) = D(x)$ de $128 \times 128$ vuelve a promediar cada bloque de $2 \times 2$. ¿Cómo se compara $\|\nabla D'(Ux)\|^2$ con $\|\nabla D(x)\|^2$, y cómo debe escalar $\gamma'$ con la resolución $r$ para mantener invariante la penalización?
@@ -721,7 +721,7 @@ Comprobar la comprensión de las arquitecturas GAN convolucionales y las métric
 - **De las heurísticas de DCGAN a R3GAN:** El remuestreo bilineal junto con convoluciones de $3 \times 3$ elimina los patrones en tablero de ajedrez de las convoluciones transpuestas, mientras que prescindir de BatchNorm mantiene independientes las filas del lote para calcular penalizaciones de gradiente $R_1 + R_2$ exactas por muestra.
 
 <!--en:98821b57-->
-- **Promedio móvil exponencial (EMA) de pesos:** Suaviza las órbitas rotacionales minimax ($\bar{\theta} \leftarrow \beta\bar{\theta} + (1-\beta)\theta$); requiere $100$ pasadas nuevas en modo `train()` para recalibrar los búferes de BatchNorm cuando está presente.
+- **Media móvil exponencial (EMA) de pesos:** Suaviza las órbitas rotacionales minimax ($\bar{\theta} \leftarrow \beta\bar{\theta} + (1-\beta)\theta$); requiere $100$ pasadas nuevas en modo `train()` para recalibrar los búferes de BatchNorm cuando está presente.
 
 <!--en:abe10f69-->
 - **Métricas complementarias en características:** Calibrar la **FID** frente a la cota inferior $+O(1/n)$ real frente a real, usar la **KID** para comparaciones insesgadas con $n$ finito e informar la **precisión y exhaustividad $K$-NN** para separar la fidelidad de la cobertura de modos.

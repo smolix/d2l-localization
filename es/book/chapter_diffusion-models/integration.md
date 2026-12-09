@@ -5,7 +5,7 @@
 Una red entrenada a lo largo de una trayectoria gaussiana predice, en cada nivel de ruido $t \in [0, 1]$, la velocidad marginal $\mathbf{u}_t(\mathbf{x})$ (o, de manera equivalente, el score $\nabla \log p_t(\mathbf{x})$). ¿Por qué integrar este campo vectorial determinista hacia atrás desde $\mathbf{x}_1 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ en $t = 1$ hasta $t = 0$ produce muestras distribuidas según $p_0$, con los pesos exactos de los modos $0.5, 0.3, 0.2$ que las cadenas de Langevin de nivel fijo no lograban recuperar?
 
 <!--en:a7f344f8-->
-La garantía proviene de la *ecuación de continuidad* del transporte de probabilidad. Dado que cada nube gaussiana condicional $p_t(\mathbf{x} \mid \mathbf{x}_0)$ satisface la conservación de la masa bajo su velocidad condicional, al promediar sobre $p(\mathbf{x}_0)$ se demuestra que la densidad marginal $p_t$ es transportada por la velocidad media a posteriori $\mathbf{u}_t(\mathbf{x})$. :citet:`song2021score` formularon el muestreo determinista mediante esta *ecuación diferencial ordinaria de flujo de probabilidad* (probability-flow ODE), mientras que :citet:`ho2020denoising` muestrearon mediante una cadena de Markov inversa estocástica; como mostraremos, cada paso ancestral de DDPM se descompone, a primer orden, en un paso de Euler de la ODE de flujo de probabilidad más un paso de Langevin en el nivel de ruido actual. En esta sección deducimos ambos muestreadores, expresamos la ODE en coordenadas $(\bar{\mathbf{x}}, \bar\sigma)$ independientes de la trayectoria y comparamos las redes entrenadas con el oráculo exacto en la mezcla de tres modos.
+La garantía proviene de la *ecuación de continuidad* del transporte de probabilidad. Dado que cada nube gaussiana condicional $p_t(\mathbf{x} \mid \mathbf{x}_0)$ satisface la conservación de la masa bajo su velocidad condicional, al promediar sobre $p(\mathbf{x}_0)$ se demuestra que a la densidad marginal $p_t$ la transporta la velocidad media a posteriori $\mathbf{u}_t(\mathbf{x})$. :citet:`song2021score` formularon el muestreo determinista mediante esta *ecuación diferencial ordinaria de flujo de probabilidad* (probability-flow ODE), mientras que :citet:`ho2020denoising` muestrearon mediante una cadena de Markov inversa estocástica; como mostraremos, cada paso ancestral de DDPM se descompone, a primer orden, en un paso de Euler de la ODE de flujo de probabilidad más un paso de Langevin en el nivel de ruido actual. En esta sección deducimos ambos muestreadores, expresamos la ODE en coordenadas $(\bar{\mathbf{x}}, \bar\sigma)$ independientes de la trayectoria y comparamos las redes entrenadas con el oráculo exacto en la mezcla de tres modos.
 
 <!--en:ee3537de-->
 Cada sección se ejecuta como un cuaderno independiente, por lo que la celda siguiente reconstruye lo necesario de la :numref:`sec_diffusion-gaussian-paths`: la mezcla de tres modos y dos de sus trayectorias, la trayectoria de preservación de varianza (variance-preserving, VP) y la trayectoria lineal. También define las medias a posteriori exactas $(\hat{\mathbf{x}}_0, \hat{\boldsymbol\epsilon})$ de la mezcla en cualquier punto y nivel de ruido, a las que el código llama `oracle`, como en la sección anterior. A continuación vuelve a entrenar dos redes, una para cada muestreador de esta sección: un modelo de velocidad en la trayectoria lineal para el flujo y un modelo de ruido en la trayectoria VP para la cadena de DDPM. El procedimiento es el mismo de la sección anterior con la mitad de pasos, y veinte mil pasos son suficientes. Para comprobarlo, la celda imprime la pérdida de entrenamiento media de los últimos mil pasos, que se puede comparar con las pérdidas mínimas debidas al ruido de la sección anterior, de aproximadamente $4.9$ para la velocidad y $0.54$ para el ruido. Ambos entrenamientos juntos tardan alrededor de un minuto en una GPU.
@@ -89,7 +89,7 @@ Un muestreador necesita $\hat{\mathbf{x}}_0$ y $\hat{\boldsymbol\epsilon}$ en cu
 ### El campo aprendido
 
 <!--en:7d579c3a-->
-¿Se comporta la red de velocidad entrenada como el campo exacto, cayendo en la media de los datos tras un paso y en los modos tras diez? La ejecutamos desde $2{,}000$ puntos iniciales de la gaussiana estándar con uno, diez y cien pasos de `ode_sample`. Dos filas adicionales facilitan la lectura de las cifras: $2{,}000$ muestras de los propios datos (los puntos grises de la gráfica) y el oráculo con los mismos diez pasos desde los mismos puntos iniciales. Por último, la celda ejecuta `ode_sample` con el oráculo frente al bucle de Euler directo con `mix.velocity`. En la trayectoria lineal ambos dan pasos idénticos, por lo que deben coincidir salvo error de redondeo.
+¿Se comporta la red de velocidad entrenada como el campo exacto, de modo que caiga en la media de los datos tras un paso y en los modos tras diez? La ejecutamos desde $2{,}000$ puntos iniciales de la gaussiana estándar con uno, diez y cien pasos de `ode_sample`. Dos filas adicionales facilitan la lectura de las cifras: $2{,}000$ muestras de los propios datos (los puntos grises de la gráfica) y el oráculo con los mismos diez pasos desde los mismos puntos iniciales. Por último, la celda ejecuta `ode_sample` con el oráculo frente al bucle de Euler directo con `mix.velocity`. En la trayectoria lineal ambos dan pasos idénticos, por lo que deben coincidir salvo error de redondeo.
 
 <!--en:19ba1928-->
 Un solo paso colapsa todos los puntos iniciales sobre la media de los datos $\approx (-0.5, -0.7)$ (salvo un pequeño error de aproximación de la red de unas pocas centésimas en $t = 1$). Diez pasos de Euler separan los tres modos con pesos cercanos a $0.5, 0.3, 0.2$, pero dejan $\approx 3\%$ de puntos desviados (frente a entre $1.1\%$ y $1.5\%$ en los datos reales) y estrechan ligeramente la dispersión dentro de cada modo ($0.45$ frente a entre $0.48$ y $0.49$). Al ejecutar 10 pasos de Euler con el `oracle` exacto se obtienen los mismos pesos de los modos (con una diferencia menor de $0.003$) y una dispersión de $0.46$. El campo exacto estrecha los modos casi tanto como la red, por lo que ese estrechamiento proviene del solucionador. Los puntos desviados tienen dos fuentes: el oráculo deja entre un $2\%$ y un $3\%$, más que los datos pero menos que la red, de modo que contribuyen tanto el solucionador como la red. Con 100 pasos de Euler, la red aprendida iguala la proporción de puntos desviados ($\approx 1.3\%$), la dispersión y los pesos de los modos de los datos reales dentro del error de Monte Carlo, mientras que `ode_sample` sobre el oráculo exacto coincide con el bucle de Euler explícito hasta la exactitud de punto flotante de precisión simple ($10^{-4}$).
@@ -241,7 +241,7 @@ Integración en tiempo inverso: ODE y cadenas ancestrales<br>**ecuación de cont
 ::: {.slide title="Dos predictores entrenados y el oráculo exacto"}
 
 <!--en:5e7332f1-->
-[Configuración experimental]{.kicker}
+[Diseño del experimento]{.kicker}
 
 <!--en:29220287-->
 Para separar el error de discretización del error de aproximación de la red neuronal, se comparan dos modelos `TimeMLP(256, 3)` entrenados frente al oráculo exacto de la mezcla (`oracle`):
@@ -280,7 +280,7 @@ Para separar el error de discretización del error de aproximación de la red ne
 - **Paso 2: Promedio mediante la regla de Bayes:** Al usar $p(\mathbf{x}_0)p_t(\mathbf{x} \mid \mathbf{x}_0) = p_t(\mathbf{x})p(\mathbf{x}_0 \mid \mathbf{x}_t = \mathbf{x})$, se extrae $p_t(\mathbf{x})$ fuera de la esperanza y se obtiene $\partial_t p_t = -\nabla \cdot (p_t\mathbf{u}_t)$ por linealidad.
 
 <!--en:c0ff42dd-->
-::: {.slide title="Por qué las trayectorias de la ODE nunca cruzan las líneas condicionales"}
+::: {.slide title="Por qué las trayectorias de la ODE no cruzan rectas condicionales"}
 
 <!--en:239731d1-->
 [Geometría de la ODE de flujo de probabilidad]{.kicker}
@@ -400,7 +400,7 @@ Ejecutar `ode_sample` sobre la red de velocidad lineal entrenada `ema_v` desde $
 - **ODE de flujo de probabilidad (determinista):** Suprime $g\,d\bar{\mathbf{W}}$ y divide a la mitad el término del score ($g^2 \to \frac{1}{2}g^2$) para definir una biyección invertible $\mathbf{x}_1 \leftrightarrow \mathbf{x}_0$ que comparte exactamente las mismas marginales $p_t(\mathbf{x})$.
 
 <!--en:98e69a0e-->
-::: {.slide title="Comparación emparejada: 20 000 puntos iniciales frente al oráculo exacto"}
+::: {.slide title="Comparación emparejada: 20 000 inicios frente al oráculo exacto"}
 
 <!--en:f8a88645-->
 [Cadena ancestral frente a ODE de flujo de probabilidad]{.kicker}
@@ -448,7 +448,7 @@ Todo modelo de difusión y de flow matching en la bibliografía queda definido p
 | **DDPM** (Ho et al., 2020) | VP con $\beta$ lineal ($\alpha_t^2 + \sigma_t^2 = 1$) | Ruido $\boldsymbol\epsilon$ | Cadena ancestral (SDE inversa) | §{sec_diffusion-gaussian-paths}-§{num:sec_diffusion-integration} |
 
 <!--en:8c841b56-->
-| **Flow matching / Rectified flow** | Lineal $(1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ | Velocidad $\boldsymbol\epsilon - \mathbf{x}_0$ | Euler / Heun en ODE de flujo | §{sec_diffusion-gaussian-paths}-§{num:sec_diffusion-samplers} |
+| **Flow matching / rectified flow** | Lineal $(1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ | Velocidad $\boldsymbol\epsilon - \mathbf{x}_0$ | Euler / Heun en ODE de flujo | §{sec_diffusion-gaussian-paths}-§{num:sec_diffusion-samplers} |
 
 <!--en:e0f5b193-->
 | **Predicción de $\mathbf{v}$** (Salimans y Ho) | VP coseno ($\cos\frac{\pi t}{2}, \sin\frac{\pi t}{2}$) | Velocidad angular $\mathbf{v} = \alpha_t\boldsymbol\epsilon - \sigma_t\mathbf{x}_0$ | Muestreador de ODE o ancestral | §{sec_diffusion-gaussian-paths}, §{sec_diffusion-design-space} |
@@ -457,13 +457,13 @@ Todo modelo de difusión y de flow matching en la bibliografía queda definido p
 | **EDM** (Karras et al., 2022) | Coordenadas VE $\bar{\mathbf{x}} = \mathbf{x}_0 + \bar\sigma\boldsymbol\epsilon$ | Punto limpio preacondicionado $\hat{\mathbf{x}}_0$ | Heun de segundo orden en cuadrícula $\bar\sigma^{1/\rho}$ | §{sec_diffusion-samplers}-§{num:sec_diffusion-design-space} |
 
 <!--en:c2d81b72-->
-::: {.slide title="Repaso de conceptos: transporte, pasos de Euler y descomposición de la SDE"}
+::: {.slide title="Repaso de conceptos: transporte, pasos de Euler y SDE inversa"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:99f18c36-->
-Comprobar la comprensión de la integración en tiempo inverso y la mecánica de los muestreadores:
+Preguntas de repaso sobre la integración en tiempo inverso y la mecánica de los muestreadores:
 
 <!--en:763156f3-->
 1. **Un solo paso de Euler desde ruido puro:** En la mezcla de tres modos con medias $(-2.5, -1.5)$, $(2.5, -1.5)$, $(0, 2.5)$ y pesos $(0.5, 0.3, 0.2)$, ¿a dónde envía un único paso de Euler $\mathbf{x}_0 = \mathbf{x}_1 - \mathbf{u}_1(\mathbf{x}_1)$ a cualquier punto inicial $\mathbf{x}_1$?

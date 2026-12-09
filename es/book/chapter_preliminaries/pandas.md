@@ -8,7 +8,7 @@ Hasta ahora trabajamos con datos sintéticos que ya venían en tensores con la f
 Consideremos el ejemplo que usaremos a lo largo de esta sección. Se trata de una pequeña tabla con diez ventas de viviendas. Para cada venta se registran el número de habitaciones (`NumRooms`), el material del techo (`RoofType`), la superficie en pies cuadrados (`Area`) y el precio de venta en dólares (`Price`). Pese a su tamaño, la tabla ilustra los tres obstáculos que impiden usar datos tabulares sin procesar como entrada directa de una red neuronal:
 
 <!--en:aff6de83-->
-1. **Valores faltantes:** En tres de las diez viviendas falta el número de habitaciones y en cuatro falta el tipo de techo. Estos son los valores faltantes (missing values) de la tabla.
+1. **Valores faltantes:** En tres de las diez viviendas falta el número de habitaciones y en cuatro falta el tipo de techo.
 
 <!--en:c8d5ad2d-->
 2. **Campos de texto categóricos:** El tipo de techo se registra con una palabra (`Slate` o `Tile`), mientras que las redes neuronales solo operan con números.
@@ -41,7 +41,7 @@ Los archivos de *valores separados por comas* (comma-separated values, CSV) alma
 Al llamar a `pd.read_csv`, obtenemos un *DataFrame* de pandas a partir del archivo. Es una tabla bidimensional en la que cada columna tiene un nombre y un tipo de datos. En el margen izquierdo aparece el índice de las filas (de $0$ a $9$):
 
 <!--en:1a5030b3-->
-`pandas` sustituyó automáticamente cada campo vacío y ciertos tokens estándar, como `NA`, por `NaN` (*no es un número*; not a number). Este es el valor centinela que indica un *valor faltante*.
+`pandas` sustituyó automáticamente cada campo vacío y ciertos tokens estándar, como `NA`, por `NaN` (*no es un número*; not a number). Este es el valor centinela que indica un *valor faltante* (missing value).
 
 <!--en:e795d840-->
 ### Tipos de datos y resúmenes estadísticos
@@ -143,7 +143,7 @@ Cuando dividimos un conjunto de datos en un *conjunto de entrenamiento* (trainin
 ### Conversión a tensores
 
 <!--en:8ece07d9-->
-Por último, `.to_numpy(dtype='float32')` extrae las columnas limpias como arrays de NumPy con valores de punto flotante de 32 bits. Así se reduce la precisión respecto al tipo `float64` que pandas usa de forma predeterminada. Para el constructor de tensores del framework (:numref:`sec_ndarray`) buscamos arrays contiguos en memoria, una propiedad que la conversión por sí sola no garantiza:
+Por último, `.to_numpy(dtype='float32')` extrae las columnas limpias como arrays contiguos de NumPy en punto flotante de 32 bits —reduciendo la precisión respecto al tipo `float64` predeterminado de pandas—, listos para el constructor de tensores del framework (:numref:`sec_ndarray`):
 
 <!--en:d59833f0-->
 La matriz de características `X` tiene forma `(10, 5)` (una fila por cada una de las $10$ viviendas y una columna por cada una de las $2$ características numéricas estandarizadas y los $3$ indicadores del tipo de techo). El vector de la variable objetivo `y` tiene forma `(10,)`. Ambos son de tipo `float32`. Antes de llegar a esta etapa, los pipelines de producción suelen combinar varias tablas relacionales y comprobar si hay registros dañados o valores centinela (como `-9999` para una coordenada desconocida). Una vez organizados en una matriz de diseño $\mathbf{X}$, los datos sirven de entrada a las operaciones de álgebra lineal de la sección siguiente.
@@ -367,7 +367,7 @@ De los datos tabulares sin procesar a los tensores limpios<br>**inspección del 
 `NumRooms` y `Area` contienen ahora puntuaciones $z$ y los indicadores `RoofType_*` conservan sus valores $0/1$:
 
 <!--en:74bfef84-->
-::: {.slide title="Regla de oro del preprocesamiento: ajuste con los datos de entrenamiento y aplicación a los de prueba"}
+::: {.slide title="Regla de oro del preprocesamiento: ajustar en entrenamiento y aplicar en prueba"}
 
 <!--en:f4309661-->
 [Regla metodológica]{.kicker}

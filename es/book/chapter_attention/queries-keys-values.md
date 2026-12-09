@@ -76,7 +76,7 @@ Para ver cómo influye el ancho de banda $\sigma$ en el estimador, generamos $n 
 La implementación calcula la distancia entre cada consulta y cada clave, evalúa el núcleo gaussiano, normaliza la fila de cada consulta y multiplica la matriz resultante por `y_train`.
 
 <!--en:a5e6c63a-->
-Cuando $\sigma \to 0$, si hay un único punto de entrenamiento más cercano, todo el peso se concentra en él (interpolación por el vecino más cercano). Cuando $\sigma \to \infty$, todos los pesos tienden a $1/n$ y la predicción tiende a la media muestral global. A continuación representamos las predicciones para $\sigma \in \{0.1, 0.5,
+Cuando $\sigma \to 0$, si hay un único punto de entrenamiento más cercano, todo el peso se concentra en él (interpolación por 1 vecino más cercano). Cuando $\sigma \to \infty$, todos los pesos tienden a $1/n$ y la predicción tiende a la media muestral global. A continuación representamos las predicciones para $\sigma \in \{0.1, 0.5,
 2.0\}$.
 
 <!--en:7b82baf1-->
@@ -291,7 +291,7 @@ Consultas, claves y valores: del suavizado no paramétrico a la atención<br>**b
 - **Crecimiento lineal de la memoria para claves y valores:** Con $m = 1{,}024$ en GPT-2 small ($d = 768, H = 12, d_h = 64$), cada cabeza almacena $2 \times 1{,}024 \times 64 = 131{,}072$ números de punto flotante ($1.57\text{M}$ en total entre las $12$ cabezas, frente a $768$ en una RNN).
 
 <!--en:37b42a74-->
-- **Acceso directo en un solo salto:** El token $m$ asigna directamente al token $1$ el peso $\alpha(\mathbf{q}_m, \mathbf{k}_1)$, sin compresión recurrente.
+- **Acceso directo en 1 salto:** El token $m$ asigna directamente al token $1$ el peso $\alpha(\mathbf{q}_m, \mathbf{k}_1)$, sin compresión recurrente.
 
 <!--en:c1dcc233-->
 ::: {.slide title="Un antecedente clásico: la regresión por núcleos de Nadaraya-Watson"}
@@ -348,7 +348,7 @@ Se generan $n = 40$ observaciones con ruido a partir de $y = 2\sin(x) + x + \eps
 [Control de la concentración de los pesos]{.kicker}
 
 <!--en:0de8192f-->
-- **Inverso del cuadrado del ancho de banda como temperatura inversa ($\beta = 1/\sigma^2$):**
+- **Inverso de la varianza del núcleo como temperatura inversa ($\beta = 1/\sigma^2$):**
   $$\alpha_i(q) = \mathrm{softmax}_i\!\left(\frac{1}{\sigma^2} \cdot \left(-\frac{1}{2}\|q - k_i\|^2\right)\right)$$
 
 <!--en:b5341294-->
@@ -364,7 +364,7 @@ Se generan $n = 40$ observaciones con ruido a partir de $y = 2\sin(x) + x + \eps
 [Diagnóstico estadístico]{.kicker}
 
 <!--en:e66a440c-->
-¿Cuántas claves contribuyen de manera efectiva a la predicción para una consulta? Supongamos que $y_i = g(x_i) + \epsilon_i$ y que el ruido de observación es independiente entre observaciones, con varianza $\textrm{Var}(\epsilon_i) = s^2$. La varianza condicional de la estimación por atención viene dada por
+¿Cuántas claves contribuyen de manera efectiva a la predicción para una consulta? Si $y_i = g(x_i) + \epsilon_i$, con ruido de observación independiente de varianza $\textrm{Var}(\epsilon_i) = s^2$, la varianza condicional de la estimación por atención viene dada por
 
 <!--en:2bcca72a-->
 - **Tamaño efectivo de la muestra $n_{\textrm{eff}}(q) \in [1, n]$:** Indica a cuántos valores de entrenamiento con igual peso equivale el promedio para la consulta $q$.
@@ -406,13 +406,13 @@ Se generan $n = 40$ observaciones con ruido a partir de $y = 2\sin(x) + x + \eps
 - **Solución:** Pasar las puntuaciones logarítmicas $-(q - k_i)^2/(2\sigma^2)$ directamente a una implementación de `softmax` que reste el máximo antes de calcular las exponenciales.
 
 <!--en:04547451-->
-::: {.slide title="Problema 2: por qué los núcleos fijos y los mapas de calor de los pesos de atención pueden inducir a error"}
+::: {.slide title="Problema 2: por qué los núcleos fijos y los mapas de calor engañan"}
 
 <!--en:b088e25c-->
 [Límites de la interpretación y del modelado]{.kicker}
 
 <!--en:061bb831-->
-Antes de diseñar capas de atención para redes profundas, tener en cuenta dos limitaciones fundamentales del pooling por atención con núcleos fijos:
+Antes de diseñar capas de atención para redes profundas, conviene tener presentes dos limitaciones fundamentales del pooling por atención con núcleos fijos:
 
 <!--en:79b7426d-->
 - **1. Los pesos de atención indican *dónde* se fija una capa sin indicar *qué* transmite:** En el ejemplo con vectores 2D, la clave $\mathbf{k}_2 = (2, 1)$ recibió el $24\%$ del peso de atención, aunque su valor $\mathbf{v}_2 = (0, 0)$ aportó cero a la suma. En una red profunda, si el valor de un token está en el espacio nulo de las proyecciones posteriores, su contribución directa a través del valor es nula aunque el token reciba mucha atención.

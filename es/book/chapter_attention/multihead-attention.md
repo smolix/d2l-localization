@@ -91,7 +91,7 @@ Para resolver la tarea de copiar ambos valores se necesitan (1) al menos dos *ve
 ### Proyecciones de cada cabeza
 
 <!--en:2d09fb9b-->
-La *atención multicabeza* (multi-head attention) :cite:`Vaswani.Shazeer.Parmar.ea.2017` ejecuta en paralelo $H$ cabezas independientes, cada una con sus propias proyecciones de consultas, claves y valores $\mathbf{W}_i^{(q)}, \mathbf{W}_i^{(k)}, \mathbf{W}_i^{(v)}
+La *atención multicabeza* :cite:`Vaswani.Shazeer.Parmar.ea.2017` ejecuta en paralelo $H$ cabezas independientes, cada una con sus propias proyecciones de consultas, claves y valores $\mathbf{W}_i^{(q)}, \mathbf{W}_i^{(k)}, \mathbf{W}_i^{(v)}
 \in \mathbb{R}^{d \times d_h}$:
 
 <!--en:212ce8a9-->
@@ -104,7 +104,7 @@ y concatena las salidas de las cabezas antes de aplicar una proyección lineal f
 ### Recuento de parámetros y operaciones de punto flotante
 
 <!--en:60cddb2b-->
-Si fijamos la anchura de cada cabeza en $d_h = d/H$, la dimensión total de las cabezas se mantiene en $H d_h = d$. Al colocar una junto a otra las $H$ matrices de proyección de las consultas, obtenemos una sola matriz de $d \times d$. Las matrices de proyección de claves, de valores y de salida tienen ese mismo tamaño. Si contamos cada operación de multiplicación y suma como $2$ operaciones de punto flotante (FLOPs), una capa de autoatención multicabeza que procesa $n$ tokens requiere
+Si fijamos la anchura de cada cabeza en $d_h = d/H$, la dimensión total de las cabezas se mantiene en $H d_h = d$. Al colocar una junto a otra las $H$ matrices de proyección de las consultas, obtenemos una sola matriz de $d \times d$. Las matrices de proyección de claves, de valores y de salida tienen ese mismo tamaño. Si contamos cada operación de multiplicación y suma como $2$ operaciones de punto flotante (FLOP), una capa de autoatención multicabeza que procesa $n$ tokens requiere
 
 <!--en:8eea6b05-->
 Para una capa de GPT-2 small ($d = 768$, $n = 1{,}024$), esto supone $4.8$ GFLOP para las proyecciones, $3.2$ GFLOP para calcular las puntuaciones y combinar los valores, y $2.4 \times 10^6$ parámetros. Tanto el número de parámetros como el recuento principal de operaciones de punto flotante son independientes del número de cabezas $H$. Al repartir las $d$ dimensiones entre $H$ cabezas, el costo de cada producto interno se multiplica por $1/H$ y se calculan $H$ productos. Solo el costo adicional de la función softmax, de orden $O(Hn^2)$, aumenta con $H$. Hay un límite práctico a cuánto podemos reducir $d_h$. Cuando $d_h = 1$, las puntuaciones escalares $q k_j$ son monótonas en $k_j$. Por tanto, una consulta solo puede concentrar el peso en las claves de uno de los extremos (ejercicio :exref:`ex_multihead-narrow-heads`). En la práctica, lo habitual es usar $d_h \in \{64, 128\}$.
@@ -375,7 +375,7 @@ En la mezcla que recibió *gave*, los tres sustantivos tienen el mismo peso. Su 
 ::: {.slide title="Inversión de la mezcla mediante dos cabezas, con precisión de máquina"}
 
 <!--en:63718f6d-->
-[Comprobación empírica]{.kicker}
+[Verificación empírica]{.kicker}
 
 <!--en:4b35ed12-->
 Dos cabezas con vectores de pesos distintos producen mezclas con una matriz de mezcla invertible, incluso si ambas reparten el peso entre los dos valores como en $(0.88, 0.12)$ y $(0.12, 0.88)$. A partir del par de mezclas $[\mathbf{m}_1; \mathbf{m}_2] \in \mathbb{R}^{2d_v}$, una lectura lineal recupera los valores originales con precisión `float32`:
@@ -401,7 +401,7 @@ Para recuperar $k$ valores independientes de dimensión $d_v$ se necesitan simul
 ![La atención multicabeza ejecuta H búsquedas en paralelo, cada una en su propio subespacio, y proyecta las salidas concatenadas.](../img/mdl-attention-multi-head.svg){.nostretch width=100%}
 
 <!--en:2ae790b2-->
-::: {.slide title="El número de parámetros y el recuento principal de operaciones de punto flotante son independientes de H"}
+::: {.slide title="Los recuentos de parámetros y de FLOP son independientes de H"}
 
 <!--en:0b56ca18-->
 [Complejidad computacional]{.kicker}
@@ -450,7 +450,7 @@ Para recuperar $k$ valores independientes de dimensión $d_v$ se necesitan simul
 - En lugar de ejecutar $H$ multiplicaciones de matrices por separado en un bucle de Python, se calculan a la vez las proyecciones de todas las cabezas en un tensor de forma `(batch, n, H * d_h)`.
 
 <!--en:55afb9a1-->
-- **`split_heads`:** Divide el eje de características en dos para obtener la forma `(batch, n, H, d_h)` e intercambia los ejes `1` y `2`. Con la forma resultante `(batch, H, n, d_h)`, `H` actúa como eje de lote.
+- **`split_heads`:** Divide el eje de características en dos para obtener la forma `(batch, n, H, d_h)` y transpone los ejes `1` y `2`. Con la forma resultante `(batch, H, n, d_h)`, `H` actúa como eje de lote.
 
 <!--en:334952a6-->
 - **`merge_heads`:** Vuelve a intercambiar los ejes `1` y `2` y aplana `(H, d_h)` en un solo eje de tamaño `H * d_h` antes de aplicar la proyección $\mathbf{W}_o$.
@@ -495,7 +495,7 @@ La pasada hacia adelante separa las cabezas, repite cada cabeza de claves y valo
 ::: {.slide title="Capas de atención multicabeza entrenadas en la tarea de copiar ambos valores"}
 
 <!--en:63718f6d-2-->
-[Comprobación empírica]{.kicker}
+[Verificación empírica]{.kicker}
 
 <!--en:34c1f832-->
 Se entrena `MultiHeadAttention` ($d = 16$, valores de dimensión $d_v = 8$ con relleno de ceros hasta la dimensión $16$, $4 \times 16^2 = 1{,}024$ parámetros en todos los modelos) durante $2{,}000$ pasos de Adam en la tarea de copiar ambos valores:
@@ -525,7 +525,7 @@ Se entrena `MultiHeadAttention` ($d = 16$, valores de dimensión $d_v = 8$ con r
 ![Distribución de las cabezas de claves y valores entre las cabezas de consulta en MHA, GQA y MQA.](../img/mdl-transformers-gqa.svg){.nostretch width=100%}
 
 <!--en:eb302660-->
-::: {.slide title="Evaluación de la compartición de cabezas de claves y valores en la tarea de copiar ambos valores"}
+::: {.slide title="Compartición de cabezas KV en la tarea de copiar ambos valores"}
 
 <!--en:63a4df4c-->
 [Experimentos con GQA y MQA]{.kicker}

@@ -3,7 +3,7 @@
 
 <!--en:5590f6c1-->
 A lo largo de este libro, cada vez que ajustamos un modelo por máxima
-verosimilitud, medimos qué tan bien concuerda con los datos con un solo número:
+verosimilitud, medimos hasta qué punto concuerda con los datos con un solo número:
 la divergencia KL. Sin embargo, como vimos al final de la
 :numref:`sec_mdl-information_theory`, la divergencia KL tiene un punto ciego
 evidente: salta a infinito en cuanto un modelo asigna probabilidad cero a un
@@ -529,7 +529,7 @@ la política de referencia nunca toma.
 <!--en:96ffbb83-->
 Si la familia de modelos contiene a $P$, ambos sentidos recuperan $P$. Sus
 caminos se separan cuando el modelo está *mal especificado* (misspecified), y el ejemplo más claro consiste en ajustar una sola gaussiana a
-una mezcla bimodal. Con la KL directa ni siquiera hace falta optimizar. Como la
+una mezcla bimodal. Con la KL directa ni siquiera hace falta optimización. Como la
 KL directa es igual a una constante menos $\mathbb{E}_P[\log q(X)]$, su
 minimizador es la gaussiana de máxima verosimilitud con $P$ en lugar de la
 distribución empírica, y la máxima verosimilitud en una familia exponencial
@@ -548,7 +548,7 @@ que para pesos $w_1$, $w_2$ y medias separadas por $\Delta$ vale
 $w_1 w_2 \Delta^2$, lo que da $0.36 + 0.7 \cdot 0.3 \cdot 4^2 = 3.72$. Para el
 ajuste inverso, ejecutamos un optimizador sin derivadas sobre
 $\boldsymbol{\theta} = (\mu, \log\sigma)$ desde dos puntos de partida, una vez
-en el origen y otra cerca del modo menor, evaluando cada KL mediante
+en el origen y otra cerca del modo menor, y evaluamos cada KL mediante
 cuadratura numérica en una cuadrícula. Para cada ajuste, la siguiente celda
 muestra la media, la desviación estándar y ambas divergencias.
 
@@ -568,8 +568,8 @@ una aproximación variacional depende de su inicialización.
 <!--en:25fee1af-->
 Como la KL inversa promedia bajo el modelo, ningún modo que el modelo deje de
 visitar llega a inspeccionarse. La función objetivo solo percibe que el modo
-elegido tiene peso $0.7$ (o $0.3$) en lugar de $1$. Por eso las distribuciones
-a posteriori variacionales son conocidas por subestimar la incertidumbre: aquí
+elegido tiene peso $0.7$ (o $0.3$) en lugar de $1$. Por eso es bien sabido que las distribuciones
+a posteriori variacionales subestiman la incertidumbre: aquí
 el ajuste inverso tiene una desviación estándar de $0.60$, mientras que la de
 la distribución objetivo es de $1.93$.
 
@@ -1003,13 +1003,13 @@ cuán cerca o lejos se encuentren dichos soportes.
        simétrica siempre que $f^\diamond(u) = f(u) + c\,(u - 1)$ para alguna
        constante $c$. Compruebe esta condición en las filas de la
        :numref:`tab_mdl-f-div-generators` marcadas como simétricas y demuestre
-       que $D_{f_\alpha}(Q\|P) = D_{f_{1-\alpha}}(P\|Q)$ para la función de la
-       :eqref:`eq_mdl-alpha-generator`. Utilice esta identidad para confirmar el
+       que $D_{f_\alpha}(Q\|P) = D_{f_{1-\alpha}}(P\|Q)$ para la función de
+       la :eqref:`eq_mdl-alpha-generator`. Utilice esta identidad para confirmar el
        elemento de la fila de la $\alpha$-divergencia en la columna
        «¿Simétrica?».
     1. Desarrolle la :eqref:`eq_mdl-js-def` en función de la razón $u = p/q$ y
-       recupere la función de Jensen-Shannon de la
-       :numref:`tab_mdl-f-div-generators`.
+       recupere la función de Jensen-Shannon de
+       la :numref:`tab_mdl-f-div-generators`.
     1. *Divergencia de Rényi.* Para $\alpha > 0$, $\alpha \neq 1$, defina
        $D_\alpha(P\|Q) = \frac{1}{\alpha - 1} \log \sum_x p(x)^\alpha\,
        q(x)^{1-\alpha}$ :cite:`Renyi.1961`. Demuestre que
@@ -1092,8 +1092,8 @@ cuán cerca o lejos se encuentren dichos soportes.
        El ejercicio :exref:`ex_mdl-information-theory-two-part-coin`a de la
        :numref:`sec_mdl-coding-compression` obtiene el mismo desarrollo
        directamente a partir de la divergencia KL de Bernoulli. El factor
-       $1/\big(b(1-b)\big)$ es la información de Fisher de la moneda (véase la
-       :numref:`sec_mdl-maximum_likelihood`). Calcule el límite de
+       $1/\big(b(1-b)\big)$ es la información de Fisher de la
+       moneda (:numref:`sec_mdl-maximum_likelihood`). Calcule el límite de
        $\textrm{TV}/\sqrt{D_{\textrm{KL}}/2}$ cuando $\delta \to 0$ y los
        valores de $b$ para los que la desigualdad de Pinsker es ajustada en este
        límite. El experimento con monedas que sigue a la desigualdad de Pinsker
@@ -1112,8 +1112,8 @@ cuán cerca o lejos se encuentren dichos soportes.
        $|p - q| = |\sqrt{p} - \sqrt{q}|\,(\sqrt{p} + \sqrt{q})$.
     1. Demuestre que
        $\textrm{TV}(P, Q) \leq d_{\mathrm{H}}(P, Q) \sqrt{1 - \tfrac{1}{4} d_{\mathrm{H}}^2(P, Q)}$
-       mediante la desigualdad de Cauchy-Schwarz de la
-       :numref:`sec_mdl-geometry-linear-algebraic-ops`, y reescriba la cota como
+       mediante la desigualdad de Cauchy-Schwarz de
+       la :numref:`sec_mdl-geometry-linear-algebraic-ops`, y reescriba la cota como
        $\textrm{TV}^2 \leq 1 - \textrm{BC}^2$.
     1. Utilice la desigualdad de Jensen para demostrar que
        $\textrm{BC}(P, Q) \geq e^{-D_{\textrm{KL}}(P\|Q)/2}$ y deduzca la
@@ -1385,7 +1385,7 @@ La **desigualdad de Pinsker** acota la máxima diferencia entre eventos mediante
 ::: {.slide title="Ajuste y límites de la desigualdad de Pinsker"}
 
 <!--en:7213e337-->
-[Verificación de Monte Carlo]{.kicker}
+[Verificación por Monte Carlo]{.kicker}
 
 <!--en:45cf88e7-->
 En $10{,}000$ pares aleatorios de 5 resultados, $\textrm{TV}/\sqrt{\textrm{KL}/2}$ tiene una mediana cercana a $0.78$ y nunca supera $1$, mientras que las monedas casi justas ($\delta \to 0$) demuestran que la constante $\tfrac12$ no puede mejorarse:

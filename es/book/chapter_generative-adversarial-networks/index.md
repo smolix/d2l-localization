@@ -132,7 +132,7 @@ Goodfellow et al. (2014) convirtieron la clasificación binaria de dos muestras 
 - **Parte III: imágenes, condicionamiento y aplicaciones (§§{sec_dcgan}–§{num:sec_gan_beyond}):** DCGAN frente a redes troncales sin normalización, FID/KID y precisión/exhaustividad mediante $K$-NN, críticos de proyección y destilación de difusión (ADD/DMD2).
 
 <!--en:72b72fbb-->
-::: {.slide title="Benchmarks transversales y guía de estudio"}
+::: {.slide title="Benchmarks del capítulo y guía de estudio"}
 
 <!--en:05adf916-->
 [Hilo pedagógico]{.kicker}
@@ -156,7 +156,7 @@ Goodfellow et al. (2014) convirtieron la clasificación binaria de dos muestras 
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:d36a1bfa-->
-Poner a prueba la intuición en tres escenarios fundamentales del resumen del capítulo:
+Preguntas de repaso sobre tres escenarios fundamentales del resumen del capítulo:
 
 <!--en:ba1c76c2-->
 1. **Lectura del logit de un crítico óptimo:** Un crítico óptimo de pérdida logarítmica devuelve $D^\star(x_1) = 1.2$ en el punto $x_1$ y $D^\star(x_2) = -2.0$ en el punto $x_2$. ¿Cuál es la razón de densidades $p(x)/q(x)$ en cada punto y cerca de qué punto debe reducir el generador su densidad de muestras?

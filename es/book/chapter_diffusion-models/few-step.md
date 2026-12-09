@@ -685,8 +685,8 @@ Un solo paso de Euler de la ecuación diferencial ordinaria de flujo de probabil
    :exlabel:`ex_few-step-lagrangian`
 
 <!--en:48baa9c3-->
-1. [code] **La detención del gradiente y la ponderación.** Dos detalles de la
-   :eqref:`eq_diffusion-flow-map-loss` determinan cuál es su minimizador.
+1. [code] **La detención del gradiente y la ponderación.** Dos detalles
+   de la :eqref:`eq_diffusion-flow-map-loss` determinan cuál es su minimizador.
     1. Copie `flow_map_error` en una celda y elimine la detención del gradiente
        sobre el objetivo. Entrene el estudiante de MeanFlow en la mezcla con
        esta pérdida e indique sus pesos, sus muestras desviadas y su
@@ -714,12 +714,12 @@ Un solo paso de Euler de la ecuación diferencial ordinaria de flujo de probabil
    :exlabel:`ex_few-step-stop-gradient`
 
 <!--en:57410adb-->
-1. [code] **Un estudiante guiado.** ● El guiado sin clasificador, como en la
-   :numref:`subsec_diffusion-images-guided`, evalúa la red dos veces por paso.
+1. [code] **Un estudiante guiado.** ● El guiado sin clasificador, como
+   en la :numref:`subsec_diffusion-images-guided`, evalúa la red dos veces por paso.
    :citet:`Meng.Rombach.Gao.ea.2023` destilan la velocidad guiada en una sola
    red, lo que reduce a la mitad el costo de cada paso incluso antes de
-   disminuir el número de pasos. Entrene la U-Net condicional por clase de la
-   :numref:`sec_diffusion-images` con `time_freqs=slow`, tal como se entrenó el
+   disminuir el número de pasos. Entrene la U-Net condicional por clase
+   de la :numref:`sec_diffusion-images` con `time_freqs=slow`, tal como se entrenó el
    maestro de imágenes de esta sección, y destílela en un estudiante de dos
    tiempos cuya velocidad de referencia $\mathbf{u}_{\textrm{ref}}$ sea la
    velocidad guiada $\tilde{\mathbf{u}}$, `d2l.cfg(teacher, c, 2.0)`, para
@@ -755,9 +755,8 @@ Un solo paso de Euler de la ecuación diferencial ordinaria de flujo de probabil
        en cada $t$. ¿Por qué el mínimo está cerca de $\log 2$ para valores
        pequeños de $t$? Relacione el resultado con la omisión de modos en las
        GAN (:numref:`subsec_gan_mode_dropping`) y con la fusión de modos bajo
-       ruido (ejercicio
-       :exref:`ex_mdl-fokker-planck-probability-flow-mode-merging` de la
-       :numref:`sec_mdl-fokker-planck-probability-flow`). ¿Qué aporta a un
+       ruido (véase el ejercicio :exref:`ex_mdl-fokker-planck-probability-flow-mode-merging`
+       de la :numref:`sec_mdl-fokker-planck-probability-flow`). ¿Qué aporta a un
        generador gaussiano ponderar los niveles hacia valores grandes de $t$ y
        qué no puede conseguir ninguna ponderación?
    :exlabel:`ex_few-step-matching-noised`
@@ -766,7 +765,7 @@ Un solo paso de Euler de la ecuación diferencial ordinaria de flujo de probabil
 [Discusiones](https://d2l.discourse.group/t/36893)
 
 <!--en:27c0d252-->
-Generación en pocos pasos: aplicaciones de flujo, consistencia y destilación<br>**trayectorias curvas de la ODE · Rectified Flow y Reflow · aplicaciones de flujo y velocidad media · identidad de MeanFlow · modelos de consistencia · DMD**
+Generación en pocos pasos: aplicaciones de flujo, consistencia y destilación<br>**trayectorias curvas de la ODE · rectified flow y Reflow · aplicaciones de flujo y velocidad media · identidad de MeanFlow · modelos de consistencia · DMD**
 
 <!--en:e9910006-->
 ::: {.slide title="¿Por qué un modelo de difusión estándar no puede dar un solo paso?"}
@@ -802,7 +801,7 @@ Ejecutar el método de Euler sobre la velocidad exacta de la mezcla `mix.velocit
 - **4 frente a 10 pasos de Euler:** Las muestras desviadas siguen en $\approx 6.5\%$ con $4$ pasos y bajan a $\approx 2\%$ con $10$ pasos ($\approx 1\%$ en los datos reales).
 
 <!--en:44fb27e0-->
-::: {.slide title="Rectified Flow y Reflow: enderezamiento de trayectorias"}
+::: {.slide title="Rectified flow y Reflow: enderezamiento de trayectorias"}
 
 <!--en:76f3c8c6-->
 [Reemparejamiento de ruido y datos según cuerdas de la ODE]{.kicker}
@@ -848,7 +847,7 @@ En lugar de enderezar trayectorias reemparejando datos, se puede entrenar una re
 - **Salto de aplicación de flujo en 1 paso ($\bar{u}(x, 0, 1) = 0.5x - 2$):** Aterriza en $x - (0.5x - 2) = \mathbf{2 + 0.5x} \sim \mathcal{N}(2, 0.5^2)$.
 
 <!--en:68a9a2e7-->
-::: {.slide title="Tres identidades diferenciales que caracterizan las aplicaciones de flujo"}
+::: {.slide title="Tres identidades diferenciales de las aplicaciones de flujo"}
 
 <!--en:66b729a6-->
 [Formulaciones composicional, lagrangiana y euleriana]{.kicker}
@@ -887,7 +886,7 @@ En lugar de enderezar trayectorias reemparejando datos, se puede entrenar una re
 - **Un solo JVP en modo directo:** A lo largo de $d\mathbf{x}_t/dt = \mathbf{u}_t$, la derivada total $\frac{d}{dt}\bar{\mathbf{u}} = \partial_t\bar{\mathbf{u}} + (\nabla_{\mathbf{x}}\bar{\mathbf{u}})\mathbf{u}_t$ es un único JVP en la dirección de la tangente $(\mathbf{u}_t, 1)$.
 
 <!--en:117e3ad0-->
-::: {.slide title="La pérdida unificada de aplicación de flujo y la regla de detención del gradiente"}
+::: {.slide title="Pérdida unificada de aplicación de flujo y detención del gradiente"}
 
 <!--en:a43f5721-->
 [Cuatro métodos de pocos pasos en una sola ecuación]{.kicker}
@@ -899,7 +898,7 @@ En lugar de enderezar trayectorias reemparejando datos, se puede entrenar una re
 - **Detención del gradiente obligatoria $\mathrm{sg}[\cdot]$:** Congelar $\boldsymbol\theta$ dentro del valor objetivo impide que el estudiante minimice la varianza al colapsar $\nabla_{\mathbf{x}}\bar{\mathbf{u}}_{\boldsymbol\theta}$.
 
 <!--en:266e9593-->
-::: {.slide title="Implementación del error de aplicación de flujo y embeddings temporales lentos" layout="tight"}
+::: {.slide title="Error de aplicación de flujo y embeddings temporales lentos" layout="tight"}
 
 <!--en:63942fb9-->
 [Prevención de la inestabilidad del JVP en las características temporales]{.kicker}
@@ -908,7 +907,7 @@ En lugar de enderezar trayectorias reemparejando datos, se puede entrenar una re
 En código, `flow_map_error` evalúa $\bar{\mathbf{u}}_{\boldsymbol\theta}$ y su derivada direccional $d\bar{\mathbf{u}}_{\boldsymbol\theta}/dt$ simultáneamente en una sola llamada a `jvp`:
 
 <!--en:94fc7b67-->
-::: {.slide title="Implementación del error de aplicación de flujo y embeddings temporales lentos (cont.)" layout="tight"}
+::: {.slide title="Error de aplicación de flujo y embeddings temporales lentos (cont.)" layout="tight"}
 
 <!--en:63942fb9-2-->
 [Prevención de la inestabilidad del JVP en las características temporales]{.kicker}
@@ -933,7 +932,7 @@ Con una red maestro `TimeMLP` entrenada durante 20 000 pasos, se entrenan seis s
   - MeanFlow sustituye la velocidad condicional ruidosa de cada ejemplo $\boldsymbol\epsilon - \mathbf{x}_0$ tanto en $\mathbf{u}_{\textrm{ref}}$ como en la tangente JVP $(\mathbf{u}_{\textrm{ref}}, 1)$, lo que genera un gran límite inferior irreducible de varianza condicional ($\approx 76$-$85$).
 
 <!--en:bd038e9f-->
-::: {.slide title="Evaluación comparativa de estudiantes en pocos pasos sobre la mezcla 2D"}
+::: {.slide title="Evaluación de estudiantes en pocos pasos en la mezcla 2D"}
 
 <!--en:c785151a-->
 [1, 2 y 4 evaluaciones en seis semillas de entrenamiento]{.kicker}
@@ -942,7 +941,7 @@ Con una red maestro `TimeMLP` entrenada durante 20 000 pasos, se entrenan seis s
 Se evalúan las 18 redes estudiante entrenadas sobre $20{,}000$ puntos iniciales gaussianos frente al maestro con 50 pasos de Euler y los datos reales:
 
 <!--en:8c984381-->
-::: {.slide title="Evaluación comparativa de estudiantes en pocos pasos sobre la mezcla 2D (resultados)" layout="tall-output"}
+::: {.slide title="Evaluación de estudiantes en pocos pasos en la mezcla 2D (cont.)" layout="tall-output"}
 
 <!--en:c785151a-2-->
 [1, 2 y 4 evaluaciones en seis semillas de entrenamiento]{.kicker}
@@ -981,7 +980,7 @@ Al comparar las seis semillas independientes de `distillation` en dos tiempos fr
 **Por qué las tangentes JVP ruidosas contraen la dispersión:** Cuando $\boldsymbol\epsilon - \mathbf{x}_0$ define la tangente JVP, la alta varianza del término de corrección $(t - s)\,d\bar{\mathbf{u}}/dt$ hace que el estudiante subajuste la corrección de curvatura, con lo que revierte parcialmente hacia un paso grueso de Euler que reduce la varianza de los modos.
 
 <!--en:182acf08-->
-::: {.slide title="Destilación de un estudiante U-Net en pocos pasos en Fashion-MNIST" layout="tight"}
+::: {.slide title="Destilación de una U-Net en pocos pasos en Fashion-MNIST" layout="tight"}
 
 <!--en:d93768c7-->
 [Condicionamiento por intervalo inicializado en cero]{.kicker}
@@ -990,7 +989,7 @@ Al comparar las seis semillas independientes de `distillation` en dos tiempos fr
 Para destilar la U-Net de velocidad en Fashion-MNIST de $1.2\text{M}$ parámetros en una aplicación de flujo de dos tiempos `UNetFlowMap`, se inicializa el estudiante como una copia exacta del maestro y se inyecta el intervalo de paso $t - s$ mediante una **capa lineal inicializada en cero**:
 
 <!--en:b94f7df2-->
-::: {.slide title="Destilación de un estudiante U-Net en pocos pasos en Fashion-MNIST (cont.)" layout="tight"}
+::: {.slide title="Destilación de una U-Net en pocos pasos en Fashion-MNIST (cont.)" layout="tight"}
 
 <!--en:d93768c7-2-->
 [Condicionamiento por intervalo inicializado en cero]{.kicker}
@@ -1002,7 +1001,7 @@ Para destilar la U-Net de velocidad en Fashion-MNIST de $1.2\text{M}$ parámetro
 - **Anclaje diagonal del 50 % ($s = t$):** En la mitad de cada minilote se fija $s = t$ (donde el valor objetivo es la velocidad instantánea del maestro $\hat{\mathbf{u}}_{\textrm{teacher}}$) para que el estudiante no olvide el campo tangente mientras aprende saltos largos $s < t$ durante $5{,}000$ actualizaciones.
 
 <!--en:9e3f80c5-->
-::: {.slide title="Pasos de Euler del maestro frente a saltos del estudiante en Fashion-MNIST" layout="tight"}
+::: {.slide title="Euler del maestro frente a saltos del estudiante en Fashion-MNIST" layout="tight"}
 
 <!--en:b5aa76d0-->
 [Evolución de la FD de 1 a 50 evaluaciones]{.kicker}
@@ -1017,7 +1016,7 @@ La evaluación del maestro (de $1$ a $50$ pasos de Euler) y de dos estudiantes d
 - **2 evaluaciones:** El método de Euler del maestro obtiene $\mathrm{FD} \approx 80$, mientras que 2 saltos del estudiante alcanzan **$\mathrm{FD} \approx 4.5$ a $5$** (superando los 10 pasos del maestro, cercanos a $7$).
 
 <!--en:ab9f30bf-->
-- **4 evaluaciones:** El estudiante alcanza **$\mathrm{FD} \approx 3.7$**, igualando 20 pasos de Euler del maestro ($3.5$ a $4$) y a un factor de $1.4\times$ del maestro con 50 pasos ($2.6$).
+- **4 evaluaciones:** El estudiante alcanza **$\mathrm{FD} \approx 3.7$**, con lo que iguala 20 pasos de Euler del maestro ($3.5$ a $4$) y a un factor de $1.4\times$ del maestro con 50 pasos ($2.6$).
 
 <!--en:14e677c8-->
 ::: {.slide title="Conservación de trayectorias: Euler del maestro frente al estudiante"}
@@ -1047,13 +1046,13 @@ La evaluación del maestro (de $1$ a $50$ pasos de Euler) y de dos estudiantes d
 - **Compromiso frente a las aplicaciones de flujo:** Añadir un crítico adversarial con imágenes reales (ADD / DMD2) puede superar la FD del maestro en 1 paso, pero renuncia a la biyección determinista de trayectorias de la ODE $\mathbf{z} \leftrightarrow \mathbf{x}_0$.
 
 <!--en:a5c4b78c-->
-::: {.slide title="Repaso de conceptos: aplicaciones de flujo, MeanFlow y detención del gradiente"}
+::: {.slide title="Repaso de conceptos: aplicaciones de flujo y MeanFlow"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:1a4350d9-->
-Comprobación de las identidades de aplicaciones de flujo y la destilación en pocos pasos:
+Preguntas de repaso sobre las identidades de aplicaciones de flujo y la destilación en pocos pasos:
 
 <!--en:6177c482-->
 1. **Verificación de la identidad de MeanFlow en gaussianas 1D:** Para $x_0 \sim \mathcal{N}(2, 0.5^2)$ en $s = 0, t = 1$, se obtuvo $\bar{u}(x, 0, 1) = 0.5x - 2$ y velocidad instantánea $u_1(x) = x - 2$. Según la identidad de MeanFlow $\bar{u} = u_1 - (1 - 0)\frac{d}{dt}\bar{u}$, ¿a qué debe ser igual la derivada total $\frac{d}{dt}\bar{u}(x_t, 0, t)$ en $t = 1$?
@@ -1065,13 +1064,13 @@ Comprobación de las identidades de aplicaciones de flujo y la destilación en p
 **Respuestas:**
 
 <!--en:ffb1ef36-->
-1. Por la identidad de MeanFlow, $\frac{d}{dt}\bar{u} = u_1(x) - \bar{u}(x, 0, 1) = (x - 2) - (0.5x - 2) = \mathbf{0.5\,x}$. (Directamente: a lo largo de una trayectoria $\bar{u}(x_t, 0, t) = (x_t - x_0)/t$, por lo que $\frac{d}{dt}\bar{u} = (u_t - \bar{u})/t = 0.5x$ en $t = 1$.)
+1. Por la identidad de MeanFlow, $\frac{d}{dt}\bar{u} = u_1(x) - \bar{u}(x, 0, 1) = (x - 2) - (0.5x - 2) = \mathbf{0.5\,x}$. (Directamente: a lo largo de una trayectoria $\bar{u}(x_t, 0, t) = (x_t - x_0)/t$, por lo que $\frac{d}{dt}\bar{u} = (u_t - \bar{u})/t = 0.5x$ en $t = 1$).
 
 <!--en:c15c69e6-->
 2. En $t = 1$, el primer medio paso dirige cada punto hacia la media global de los datos $\mathbb{E}[\mathbf{x}_0] = (-0.5, -0.7)$, que es el punto más cercano espacialmente al modo de mayor peso $(-2.5, -1.5)$, y desplaza masa adicional hacia la cuenca de atracción del modo 1 en $t = 0.5$.
 
 <!--en:951704c8-->
-::: {.slide title="Repaso de conceptos: aplicaciones de flujo, MeanFlow y detención del gradiente (cont.)"}
+::: {.slide title="Repaso de conceptos: aplicaciones de flujo y MeanFlow (cont.)"}
 
 <!--en:929b7671-2-->
 [Comprobación de lo aprendido]{.kicker}
@@ -1098,7 +1097,7 @@ Comprobación de las identidades de aplicaciones de flujo y la destilación en p
 | **Solucionador de ODE de Euler** | Instantánea $\mathbf{u}_t(\mathbf{x}_t)$ | Regresión CFM estándar | $K$ pasos tangentes | Colapsa en $\mathbb{E}[\mathbf{x}_0]$ con $K = 1$; necesita $20$-$50$ NFE |
 
 <!--en:3864e296-->
-| **Reflow (Rectified Flow)** | Instantánea $\mathbf{u}_t(\mathbf{x}_t)$ | Reentrenar con pares del maestro $(\hat{\mathbf{x}}_0, \mathbf{z})$ | Pasos de Euler enderezados | Endereza las cuerdas, pero hereda los errores de las muestras del maestro |
+| **Reflow (rectified flow)** | Instantánea $\mathbf{u}_t(\mathbf{x}_t)$ | Reentrenar con pares del maestro $(\hat{\mathbf{x}}_0, \mathbf{z})$ | Pasos de Euler enderezados | Endereza las cuerdas, pero hereda los errores de las muestras del maestro |
 
 <!--en:572a9391-->
 | **Destilación de consistencia** | Extremo $\Phi_{t \to 0}(\mathbf{x}_t)$ ($s = 0$) | Maestro preentrenado + 1 JVP | Reintroducción estocástica de ruido en $t'$ | Buen salto en 1 paso; el segundo paso requiere ruido nuevo $\boldsymbol\epsilon'$ |

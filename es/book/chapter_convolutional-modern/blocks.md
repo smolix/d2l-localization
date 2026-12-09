@@ -2,10 +2,10 @@
 # Bloques, cuellos de botella y ramas: VGG, NiN y GoogLeNet
 
 <!--en:734692bf-->
-AlexNet (:numref:`sec_alexnet`) se diseñó capa por capa. En una capa se eligió un núcleo (kernel) de $11 \times 11$, en otra se fijaron 384 canales y tras la primera, la segunda y la quinta convolución se aplicó max pooling. Ajustar cada capa a mano es viable en un modelo de ocho capas, pero pasar a veinte o más capas exige reglas de diseño sistemáticas. También llama la atención que AlexNet concentre el 92 % de sus 47 millones de parámetros en el cabezal de clasificación totalmente conectado (fully connected classification head). Este cabezal solo requiere el 5 % de las operaciones aritméticas y depende de una tasa alta de dropout para evitar que la red memorice el conjunto de entrenamiento. Entre 2013 y 2014, tres arquitecturas que marcaron un hito abordaron sucesivamente estos cuellos de botella (bottlenecks). Aunque hoy rara vez se despliegan estos modelos en su forma original, las ideas de diseño que introdujeron aparecen en casi todas las redes convolucionales modernas.
+AlexNet (:numref:`sec_alexnet`) se diseñó capa por capa. En una capa se eligió un núcleo de $11 \times 11$, en otra se fijaron 384 canales y tras la primera, la segunda y la quinta convolución se aplicó max pooling. Ajustar cada capa a mano es viable en un modelo de ocho capas, pero pasar a veinte o más capas exige reglas de diseño sistemáticas. También llama la atención que AlexNet concentre el 92 % de sus 47 millones de parámetros en el cabezal de clasificación totalmente conectado. Este cabezal solo requiere el 5 % de las operaciones aritméticas y depende de una tasa alta de dropout para evitar que la red memorice el conjunto de entrenamiento. Entre 2013 y 2014, tres arquitecturas que marcaron un hito abordaron sucesivamente estos cuellos de botella. Aunque hoy rara vez se despliegan estos modelos en su forma original, las ideas de diseño que introdujeron aparecen en casi todas las redes convolucionales modernas.
 
 <!--en:59f11b2c-->
-En primer lugar, con *VGG* :cite:`Simonyan.Zisserman.2014` la unidad de diseño pasó de la capa individual al *bloque* repetible. Cada bloque consta de varias convoluciones de $3 \times 3$ seguidas de pooling. Así, basta una lista compacta de especificaciones de bloques para describir toda la arquitectura. En segundo lugar, *Network in Network* (NiN) :cite:`Lin.Chen.Yan.2013` eliminó por completo el voluminoso cabezal totalmente conectado. NiN mezcla los canales en cada píxel mediante convoluciones de $1 \times 1$ y aplica global average pooling a los mapas de características (feature maps) finales para obtener directamente una puntuación por clase. En tercer lugar, *GoogLeNet* :cite:`Szegedy.Liu.Jia.ea.2015` evitó tener que elegir un único tamaño de núcleo al aplicar filtros de varios tamaños en paralelo dentro de cada bloque. Los cuellos de botella de $1 \times 1$ reducen el número de canales y mantienen bajo el costo de las convoluciones más grandes. A continuación construimos las tres arquitecturas y contamos sus parámetros y sus operaciones de multiplicación y suma, como hicimos con AlexNet. Para compararlas directamente, las entrenamos en Fashion-MNIST con la misma programación cosenoidal de la tasa de aprendizaje.
+En primer lugar, con *VGG* :cite:`Simonyan.Zisserman.2014` la unidad de diseño pasó de la capa individual al *bloque* repetible. Cada bloque consta de varias convoluciones de $3 \times 3$ seguidas de pooling. Así, basta una lista compacta de especificaciones de bloques para describir toda la arquitectura. En segundo lugar, *Network in Network* (NiN) :cite:`Lin.Chen.Yan.2013` eliminó por completo el voluminoso cabezal totalmente conectado. NiN mezcla los canales en cada píxel mediante convoluciones de $1 \times 1$ y aplica global average pooling a los mapas de características finales para obtener directamente una puntuación por clase. En tercer lugar, *GoogLeNet* :cite:`Szegedy.Liu.Jia.ea.2015` evitó tener que elegir un único tamaño de núcleo al aplicar filtros de varios tamaños en paralelo dentro de cada bloque. Los cuellos de botella de $1 \times 1$ reducen el número de canales y mantienen bajo el costo de las convoluciones más grandes. A continuación construimos las tres arquitecturas y contamos sus parámetros y sus operaciones de multiplicación y suma, como hicimos con AlexNet. Para compararlas directamente, las entrenamos en Fashion-MNIST con la misma programación cosenoidal de la tasa de aprendizaje.
 
 <!--en:debe1453-->
 ## VGG: el bloque como unidad de diseño
@@ -14,10 +14,10 @@ En primer lugar, con *VGG* :cite:`Simonyan.Zisserman.2014` la unidad de diseño 
 ### Pilas de convoluciones de $3 \times 3$
 
 <!--en:3f6b9c8a-->
-Si aplicáramos pooling con stride 2 después de cada capa convolucional, una entrada de anchura $d$ admitiría como máximo $\lfloor\log_2 d\rfloor$ capas antes de reducirse a $1 \times 1$ ($224 \to 112 \to 56 \to 28 \to 14 \to 7 \to 3 \to 1$). Para aumentar la profundidad, en cada resolución espacial hay que apilar varias convoluciones con stride 1 que conserven la forma antes de aplicar el submuestreo (downsampling).
+Si aplicáramos pooling con stride 2 después de cada capa convolucional, una entrada de anchura $d$ admitiría como máximo $\lfloor\log_2 d\rfloor$ capas antes de reducirse a $1 \times 1$ ($224 \to 112 \to 56 \to 28 \to 14 \to 7 \to 3 \to 1$). Para aumentar la profundidad, en cada resolución espacial hay que apilar varias convoluciones con stride 1 que conserven la forma antes de aplicar el submuestreo.
 
 <!--en:71ea682c-->
-VGG :cite:`Simonyan.Zisserman.2014` adoptó como norma el núcleo de $3 \times 3$, el filtro simétrico más pequeño que abarca los vecinos de la izquierda, la derecha, arriba y abajo. Dos capas de $3 \times 3$ apiladas cubren el mismo campo receptivo de $5 \times 5$ que una capa de $5 \times 5$, con $2 \cdot 9c^2 = 18c^2$ pesos en lugar de $25c^2$. Tres capas de $3 \times 3$ apiladas cubren una ventana de $7 \times 7$ con $27c^2$ pesos en lugar de $49c^2$ e introducen tres no linealidades ReLU en lugar de una. Un *bloque VGG* apila `num_convs` convoluciones de $3 \times 3$ con relleno (padding) y ReLU. A continuación aplica max pooling de $2 \times 2$ con stride 2.
+VGG :cite:`Simonyan.Zisserman.2014` adoptó como norma el núcleo de $3 \times 3$, el filtro simétrico más pequeño que abarca los vecinos de la izquierda, la derecha, arriba y abajo. Dos capas de $3 \times 3$ apiladas cubren el mismo campo receptivo de $5 \times 5$ que una capa de $5 \times 5$, con $2 \cdot 9c^2 = 18c^2$ pesos en lugar de $25c^2$. Tres capas de $3 \times 3$ apiladas cubren una ventana de $7 \times 7$ con $27c^2$ pesos en lugar de $49c^2$ e introducen tres no linealidades ReLU en lugar de una. Un *bloque VGG* apila `num_convs` convoluciones de $3 \times 3$ con relleno y ReLU. A continuación aplica max pooling de $2 \times 2$ con stride 2.
 
 <!--en:0dbd5afd-->
 ### La red VGG
@@ -35,7 +35,7 @@ Dos enteros especifican por completo cada bloque VGG (el número de convolucione
 Al igual que en AlexNet, construimos las redes con contenedores `HybridSequential` y bloques `HybridBlock`. Con `hybridize()` compilamos cada red en un único grafo. La capa `Dense` de Gluon aplana la entrada, por lo que el cabezal no necesita una capa de aplanamiento.
 
 <!--en:6bf815dd-->
-Al igual que en AlexNet, `Trainer` llama a `weight_init` en cada capa una vez que el primer minilote (minibatch) ha determinado las formas de los parámetros de las capas de inicialización diferida.
+Al igual que en AlexNet, `Trainer` llama a `weight_init` en cada capa una vez que el primer minilote ha determinado las formas de los parámetros de las capas de inicialización diferida.
 
 <!--en:c38ad8f5-->
 `he()` asigna a cada capa su propio inicializador, ya que un inicializador de Keras sin semilla explícita devuelve los mismos valores en cada llamada.
@@ -56,7 +56,7 @@ El último bloque convolucional produce un tensor de $512 \times 7 \times 7$ que
 ### Entrenamiento
 
 <!--en:7fb7b362-->
-Para una demostración con Fashion-MNIST, dedicar ocho veces el cómputo de AlexNet resulta excesivo. Por eso entrenamos una VGG-11 con la cuarta parte de la anchura original, con 16, 32, 64, 128 y 128 canales en los bloques sucesivos. Esta red realiza 512 millones de operaciones de multiplicación y suma por imagen, aproximadamente la mitad de los 938 millones de AlexNet. Mantenemos los demás ajustes de entrenamiento de la :numref:`sec_alexnet`. Ampliamos las imágenes a $224 \times 224$, usamos un tamaño del lote de 128 y entrenamos durante 10 épocas con descenso de gradiente estocástico (stochastic gradient descent, SGD). Para aplicar el calentamiento inicial y el posterior decaimiento cosenoidal de la :numref:`sec_alexnet`, reutilizamos `configure_optimizers` de AlexNet.
+Para una demostración con Fashion-MNIST, dedicar ocho veces el cómputo de AlexNet resulta excesivo. Por eso entrenamos una VGG-11 con la cuarta parte de la anchura original, con 16, 32, 64, 128 y 128 canales en los bloques sucesivos. Esta red realiza 512 millones de operaciones de multiplicación y suma por imagen, aproximadamente la mitad de los 938 millones de AlexNet. Mantenemos los demás ajustes de entrenamiento de la :numref:`sec_alexnet`. Ampliamos las imágenes a $224 \times 224$, usamos un tamaño del lote de 128 y entrenamos durante 10 épocas con SGD. Para aplicar el calentamiento inicial y el posterior decaimiento cosenoidal de la :numref:`sec_alexnet`, reutilizamos `configure_optimizers` de AlexNet.
 
 <!--en:bec8842c-->
 El único hiperparámetro que varía entre las redes de esta sección es la tasa de aprendizaje máxima. Con un máximo de 0.1, varias de las arquitecturas sin normalización que veremos a continuación rozan el límite de la estabilidad. En algunas ejecuciones, el entrenamiento diverge o la exactitud se estanca en el nivel que se obtendría al predecir al azar. Por eso entrenamos esos modelos con un máximo de 0.03. La VGG con la cuarta parte de la anchura original se entrena de forma estable con 0.1 y gana entre 1.5 y 2 puntos porcentuales respecto a 0.03, por lo que usamos 0.1.
@@ -77,7 +77,7 @@ Un cabezal de clasificación denso consume decenas de millones de parámetros po
 ### Bloques NiN
 
 <!--en:195f8123-->
-Una convolución de $1 \times 1$ aplica la misma capa totalmente conectada a cada píxel por separado. Por eso, si después de una convolución espacial aplicamos dos convoluciones de $1 \times 1$, cada una seguida de una ReLU, obtenemos en cada posición espacial un pequeño perceptrón multicapa (multilayer perceptron, MLP) con una sola capa oculta. De ahí el nombre *Network in Network*. La :numref:`fig_nin` compara el cabezal denso de VGG con la parte final de NiN.
+Una convolución de $1 \times 1$ aplica la misma capa totalmente conectada a cada píxel por separado. Por eso, si después de una convolución espacial aplicamos dos convoluciones de $1 \times 1$, cada una seguida de una ReLU, obtenemos en cada posición espacial un pequeño MLP con una sola capa oculta. De ahí el nombre *Network in Network*. La :numref:`fig_nin` compara el cabezal denso de VGG con la parte final de NiN.
 
 <!--en:4eb38e1a-->
 ![El cabezal de VGG (izquierda) y la parte final de NiN (derecha), ambos para diez clases. La entrada aparece abajo. VGG aplana el último mapa de características y lo pasa a las capas totalmente conectadas. Tras el dropout, el último bloque de NiN aplica una convolución de $3 \times 3$ y dos de $1 \times 1$, sin ReLU después de la última. El bloque produce un canal por clase y el global average pooling convierte cada canal en una puntuación.](../img/arch-nin.svg)
@@ -311,13 +311,13 @@ Un bloque VGG apila `num_convs` convoluciones de $3\times 3$ con relleno (`paddi
 Una tupla `(num_convs, out_channels)` define cada bloque VGG. Así, basta con pasar una lista `arch` a una sola clase para especificar toda una familia de arquitecturas:
 
 <!--en:3169cc16-->
-- **Especificación de VGG-11:** `arch = ((1, 64), (1, 128), (2, 256), (2, 512), (2, 512))` (8 capas convolucionales + 3 capas densas = 11 capas)
+- **Especificación de VGG-11:** `arch = ((1, 64), (1, 128), (2, 256), (2, 512), (2, 512))` (8 capas convolucionales + 3 capas densas = 11 capas).
 
 <!--en:970c1bb9-->
 - **Relación entre resolución espacial y anchura:** Cada una de las cinco capas de pooling con stride 2 reduce a la mitad las dimensiones espaciales ($224$ $\to$ $112$ $\to$ $56$ $\to$ $28$ $\to$ $14$ $\to$ $7$). El número de canales se duplica entre etapas hasta alcanzar el máximo ($64$ $\to$ $128$ $\to$ $256$ $\to$ $512$). Así, el costo por capa, $h w c^2$, se mantiene aproximadamente constante entre etapas.
 
 <!--en:202e9168-->
-- **VGG-16 y VGG-19:** Cambiar en `arch` el número de convoluciones de cada bloque según `(2, 2, 3, 3, 3)` o `(2, 2, 4, 4, 4)`, sin modificar el código de la clase
+- **VGG-16 y VGG-19:** Cambiar en `arch` el número de convoluciones de cada bloque según `(2, 2, 3, 3, 3)` o `(2, 2, 4, 4, 4)`, sin modificar el código de la clase.
 
 <!--en:8441c2d9-->
 ::: {.slide title="Formas de los tensores de VGG-11 y cuello de botella de la capa densa de 103 millones de parámetros" layout="tall-output"}
@@ -442,7 +442,7 @@ En las imágenes naturales, los objetos aparecen a escalas espaciales muy distin
 [GoogLeNet: código del bloque]{.kicker}
 
 <!--en:39cf5573-->
-Con el relleno «same», las salidas de las cuatro ramas conservan las mismas dimensiones espaciales y se pueden concatenar a lo largo del eje de canales:
+Con el relleno «same», las salidas de las cuatro ramas conservan las mismas dimensiones espaciales y quedan listas para su concatenación a lo largo del eje de canales:
 
 <!--en:2e7f69b8-->
 ::: {.slide title="Por qué los cuellos de botella de 1×1 reducen a la décima parte el costo del filtro espacial"}
@@ -529,7 +529,7 @@ Preguntas de repaso sobre bloques, cuellos de botella y cabezales con pooling:
 2. La convolución directa de $3\times 3$ requiere $9 \cdot 192 \cdot 128 = 221{,}184$ pesos. Con el cuello de botella de $1\times 1$ se necesitan $192 \cdot 96 + 9 \cdot 96 \cdot 128 = 18{,}432 + 110{,}592 = 129{,}024$ pesos (una **reducción de $1.71\times$**).
 
 <!--en:1c83799f-->
-::: {.slide title="Resumen: puntos clave de VGG, NiN y GoogLeNet"}
+::: {.slide title="Resumen: ideas clave de VGG, NiN y GoogLeNet"}
 
 <!--en:d018528e-->
 [Resumen]{.kicker}

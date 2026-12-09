@@ -782,7 +782,7 @@ Cálculo multivariable<br>**derivadas parciales · el gradiente · derivadas dir
 ::: {.slide title="Por qué las derivadas parciales por sí solas no bastan"}
 
 <!--en:2287b2d2-->
-[Trampa de la diferenciabilidad]{.kicker}
+[Escollo de la diferenciabilidad]{.kicker}
 
 <!--en:31485fc9-->
 - **Cresta patológica $f(x, y) = \frac{2xy}{x^2+y^2}$ ($f(0,0)=0$):** Se anula idénticamente a lo largo de ambos ejes ($\partial_x f(0,0) = \partial_y f(0,0) = 0$), pero vale $1$ a lo largo de la diagonal $y = x \neq 0$.

@@ -23,13 +23,13 @@ Evaluamos todos los cambios de esta sección con la misma medición. Por eso man
 Entrenamos `d2l.GPT` (:numref:`sec_gpt`). Tiene seis bloques con normalización previa y ocho cabezas de atención en cada uno. Usa embeddings posicionales rotatorios, RMSNorm, SwiGLU y un embedding de entrada que comparte sus pesos con la capa de salida. Los datos son ventanas de 128 bytes de WikiText-103 que extraemos desde posiciones iniciales aleatorias. El vocabulario consta de los 256 valores posibles de un byte (`d2l.WikiText103`, :numref:`sec_test_models`).
 
 <!--en:b619a793-->
-Duplicamos la anchura de 256 a 512 para situar los productos matriciales claramente en el régimen limitado por cómputo (compute-bound) (:numref:`sec_perf_model`). Multiplicar una matriz de activaciones de $n \times d$ por una matriz de pesos de $d \times d'$ requiere $2ndd'$ operaciones de punto flotante y mueve $b(nd + dd' + nd')$ bytes ($b$ bytes por elemento). Con $n = 8{,}192$ tokens y una anchura $d = 512$, las proyecciones de los bloques alcanzan $125\text{--}185\text{ FLOP/byte}$ en tf32 ($b = 4$) y $250\text{--}370\text{ FLOP/byte}$ en bf16 ($b = 2$). Ambos intervalos quedan muy por encima de los respectivos puntos de transición (ridge points) de la RTX 4090 ($82\text{ FLOP/byte}$ en tf32 y $164\text{ FLOP/byte}$ en bf16). Por tanto, un formato numérico más rápido reduce directamente el tiempo de estos productos. Con una anchura de 256, los productos quedan a ambos lados del punto de transición (ejercicio :exref:`ex_ft-width`).
+Duplicamos la anchura de 256 a 512 para situar los productos matriciales claramente en el régimen *limitado por cómputo* (compute-bound) (:numref:`sec_perf_model`). Multiplicar una matriz de activaciones de $n \times d$ por una matriz de pesos de $d \times d'$ requiere $2ndd'$ operaciones de punto flotante y mueve $b(nd + dd' + nd')$ bytes ($b$ bytes por elemento). Con $n = 8{,}192$ tokens y una anchura $d = 512$, las proyecciones de los bloques alcanzan $125\text{--}185\text{ FLOP/byte}$ en tf32 ($b = 4$) y $250\text{--}370\text{ FLOP/byte}$ en bf16 ($b = 2$). Ambos intervalos quedan muy por encima de los respectivos *puntos de transición* (ridge points) de la RTX 4090 ($82\text{ FLOP/byte}$ en tf32 y $164\text{ FLOP/byte}$ en bf16). Por tanto, un formato numérico más rápido reduce directamente el tiempo de estos productos. Con una anchura de 256, los productos quedan a ambos lados del punto de transición (ejercicio :exref:`ex_ft-width`).
 
 <!--en:88dd9141-->
-El corpus de entrenamiento de 270 MB cabe en la memoria de la GPU como un array unidimensional de bytes. En la siguiente celda lo colocamos en la GPU, definimos `windows` para muestrear minilotes (minibatches) directamente en el dispositivo sin transferencias desde el anfitrión y construimos el modelo.
+El corpus de entrenamiento de 270 MB cabe en la memoria de la GPU como un array unidimensional de bytes. En la siguiente celda lo colocamos en la GPU, definimos `windows` para muestrear minilotes directamente en el dispositivo sin transferencias desde el anfitrión y construimos el modelo.
 
 <!--en:d3da2a04-->
-Con 16 bytes por parámetro (el peso, el gradiente y dos momentos de Adam), el estado de entrenamiento del modelo de 19 millones de parámetros ocupa solo $0.3\text{ GiB}$. Por tanto, podemos prescindir de la acumulación de gradientes y de la partición del estado de entrenamiento (sharding) (:numref:`sec_memory_precision`, :numref:`sec_sharding`). Mantener el corpus en la GPU también aísla el paso de entrenamiento de la canalización de entrada (:numref:`sec_hardware`).
+Con 16 bytes por parámetro (el peso, el gradiente y dos momentos de Adam), el estado de entrenamiento del modelo de 19 millones de parámetros ocupa solo $0.3\text{ GiB}$. Por tanto, podemos prescindir de la acumulación de gradientes y de la *partición del estado de entrenamiento* (sharding) (:numref:`sec_memory_precision`, :numref:`sec_sharding`). Mantener el corpus en la GPU también aísla el paso de entrenamiento de la canalización de entrada (:numref:`sec_hardware`).
 
 <!--en:48bb432b-->
 ### Medición del throughput
@@ -80,7 +80,7 @@ Primero optimizamos el paso de entrenamiento en una sola GPU. Partimos de la imp
 Como configuración de referencia usamos el paso de entrenamiento estándar de la :numref:`sec_gpt` con AdamW. Este paso comprende la pasada hacia adelante, el cálculo de la pérdida de entropía cruzada, la pasada hacia atrás y la actualización de parámetros.
 
 <!--en:0cb5b086-->
-El paso usa la ejecución inmediata (eager execution). Python y el sistema de diferenciación automática envían por separado cada operación de las pasadas hacia adelante y hacia atrás. Cada envío da lugar al lanzamiento de un kernel. Por su parte, AdamW (`fused=True`) actualiza todos los parámetros y momentos con unos pocos kernels fusionados. `make_step` encapsula el paso de entrenamiento. Sus argumentos `forward` y `bf16` permiten introducir las modificaciones de las subsecciones siguientes.
+El paso usa la *ejecución inmediata* (eager execution). Python y el sistema de diferenciación automática envían por separado cada operación de las pasadas hacia adelante y hacia atrás. Cada envío da lugar al lanzamiento de un kernel. Por su parte, AdamW (`fused=True`) actualiza todos los parámetros y momentos con unos pocos kernels fusionados. `make_step` encapsula el paso de entrenamiento. Sus argumentos `forward` y `bf16` permiten introducir las modificaciones de las subsecciones siguientes.
 
 <!--en:ca239df1-->
 `train_step` se compila con `nnx.jit`, como en `d2l.train_steps` (:numref:`sec_test_models`). Recibe el modelo y el optimizador como argumentos y calcula la pérdida de entropía cruzada a partir de los logits en fp32.
@@ -143,7 +143,7 @@ Los tiempos de ejecución de los kernels en el dispositivo se mantienen porque `
 Como la GPU se mantiene ocupada y dedica la mayor parte del tiempo a los productos matriciales, el siguiente paso es acelerarlos. Al pasar de tf32 a bf16, el throughput máximo de los Tensor Core de la RTX 4090 se duplica hasta alcanzar $165\text{ TFLOP/s}$ y la huella de memoria de las activaciones se reduce a la mitad al representarlas en bf16 (:numref:`sec_memory_precision`). Si los productos matriciales consumen una fracción $f \in [2/3, 0.7]$ del paso y solo ellos duplican su velocidad, el paso tarda una fracción $1 - f/2$ de su duración original. Esto supone una aceleración de aproximadamente $1.5\times$, que se acerca a $2\times$ si los demás kernels también transfieren la mitad de bytes.
 
 <!--en:42c8a73f-->
-Aplicamos el método de precisión mixta de la :numref:`subsec_mp-mixed`. Los productos matriciales (incluidos los de la atención) y las operaciones intermedias elemento a elemento se ejecutan en bf16. Los pesos principales (master weights), los gradientes, los momentos de Adam, las normalizaciones, la pérdida y el flujo residual (residual stream) se mantienen en fp32. Al mantener el flujo residual en fp32, evitamos que las pequeñas actualizaciones de los bloques se pierdan por redondeo con el significando de 8 bits de bf16. Como bf16 tiene el mismo intervalo de exponentes que fp32, no hace falta aplicar el escalado de la pérdida (loss scaling). Antes de medir el tiempo, comprobamos que los logits de la pasada hacia adelante en bf16 coincidan con los de fp32 dentro del margen de precisión de bf16 (aproximadamente un 1 %).
+Aplicamos el método de precisión mixta de la :numref:`subsec_mp-mixed`. Los productos matriciales (incluidos los de la atención) y las operaciones intermedias elemento a elemento se ejecutan en bf16. Los *pesos principales* (master weights), los gradientes, los momentos de Adam, las normalizaciones, la pérdida y el *flujo residual* (residual stream) se mantienen en fp32. Al mantener el flujo residual en fp32, evitamos que las pequeñas actualizaciones de los bloques se pierdan por redondeo con el significando de 8 bits de bf16. Como bf16 tiene el mismo intervalo de exponentes que fp32, no hace falta aplicar el *escalado de la pérdida* (loss scaling). Antes de medir el tiempo, comprobamos que los logits de la pasada hacia adelante en bf16 coincidan con los de fp32 dentro del margen de precisión de bf16 (aproximadamente un 1 %).
 
 <!--en:257a48f7-->
 `torch.autocast` aplica la precisión mixta a cada operación (:numref:`sec_numerics`). Convierte a bf16 las entradas de los productos matriciales y de la atención. Mantiene en fp32 los embeddings, las normalizaciones, el flujo residual y la función softmax que se usa para calcular la pérdida.
@@ -194,16 +194,16 @@ El dispositivo está ocupado durante todo el paso. Los productos matriciales (in
 ### Guardado selectivo de activaciones
 
 <!--en:388405c0-->
-El guardado selectivo de activaciones (activation checkpointing) ahorra memoria (:numref:`subsec_mp-checkpointing`). Durante la pasada hacia adelante, guardamos solo la entrada de cada bloque. Durante la pasada hacia atrás, volvemos a calcular sus activaciones internas. Como un lote de tamaño 512 solo ocupa un tercio de la memoria de la GPU, aquí el guardado selectivo es innecesario y solo puede alargar el paso. Podemos predecir cuánto se ralentiza de dos maneras:
+El *guardado selectivo de activaciones* (activation checkpointing) ahorra memoria (:numref:`subsec_mp-checkpointing`). Durante la pasada hacia adelante, guardamos solo la entrada de cada bloque. Durante la pasada hacia atrás, volvemos a calcular sus activaciones internas. Como un tamaño del lote de 512 solo ocupa un tercio de la memoria de la GPU, aquí el guardado selectivo es innecesario y solo puede alargar el paso. Podemos predecir cuánto se ralentiza de dos maneras:
 
 <!--en:3a5cc03e-->
 1. *Mediante el recuento de operaciones de punto flotante*: repetir la pasada hacia adelante eleva de $6$ a $8\text{ FLOPs/param}$ el trabajo aritmético de los bloques por token. Por tanto, se prevé conservar una fracción de $6/8 = 0.75$ del throughput que se obtiene sin guardado selectivo.
 
 <!--en:aafccd39-->
-2. *Mediante la medición del tiempo de la pasada hacia adelante*: a continuación medimos el tiempo $t_{\text{fwd}}$ de una pasada hacia adelante aislada con un lote de tamaño 512 y calculamos $1 / (1 + t_{\text{fwd}} / t_{\text{step}})$.
+2. *Mediante la medición del tiempo de la pasada hacia adelante*: a continuación medimos el tiempo $t_{\text{fwd}}$ de una pasada hacia adelante aislada con un tamaño del lote de 512 y calculamos $1 / (1 + t_{\text{fwd}} / t_{\text{step}})$.
 
 <!--en:37418439-->
-Para un lote de tamaño 512, comparamos `t_forward` con la duración del paso completo `t_step`. Si se repite la pasada hacia adelante de cada bloque, la fracción prevista del throughput que se conserva es `1 / (1 + t_forward / t_step)`:
+Para un tamaño del lote de 512, comparamos `t_forward` con la duración del paso completo `t_step`. Si se repite la pasada hacia adelante de cada bloque, la fracción prevista del throughput que se conserva es `1 / (1 + t_forward / t_step)`:
 
 <!--en:280ca79a-->
 Ambas estimaciones concuerdan. La pasada hacia adelante ocupa alrededor de un tercio del paso, por lo que repetirla debería conservar al menos tres cuartas partes del throughput. Debería conservarse un poco más porque el guardado selectivo no se aplica a los embeddings ni a la proyección de salida. Ahora envolvemos cada bloque en `Checkpointed`, comprobamos que los logits son iguales y medimos tanto el throughput (`kept=False`) como la memoria de activaciones.
@@ -284,7 +284,7 @@ Comparamos ahora todas las optimizaciones en una sola GPU, comprobamos que el pa
 ### Comparación de las optimizaciones acumuladas
 
 <!--en:3e1a2793-->
-La tabla siguiente presenta las configuraciones con una sola GPU en el orden en que se probaron. La columna `step` da el factor de aceleración respecto a la fila anterior y `total` da el factor acumulado respecto a la configuración de referencia. El guardado selectivo de activaciones aparece debajo de la línea como una variante que se probó y se descartó. La columna `TFLOP/s` convierte el throughput en una tasa de cálculo a razón de $6\text{ FLOPs}$ por parámetro y token. La columna `MFU` divide esa tasa por el máximo teórico de la RTX 4090 en bf16, de $165.2\text{ TFLOP/s}$. Este cociente expresa la *utilización del hardware según las operaciones de punto flotante del modelo* (model FLOPs utilization, véase :citet:`chowdhery2022palm`). El ejercicio :exref:`ex_ft-mfu` incluye también las operaciones de punto flotante necesarias para calcular las puntuaciones de atención.
+La tabla siguiente presenta las configuraciones con una sola GPU en el orden en que se probaron. La columna `step` da el factor de aceleración respecto a la fila anterior y `total` da el factor acumulado respecto a la configuración de referencia. El guardado selectivo de activaciones aparece debajo de la línea como una variante que se probó y se descartó. La columna `TFLOP/s` convierte el throughput en una tasa de cálculo a razón de $6\text{ FLOPs}$ por parámetro y token. La columna `MFU` divide esa tasa por el máximo teórico de la RTX 4090 en bf16, de $165.2\text{ TFLOP/s}$. Este cociente expresa la *utilización de FLOP del modelo* (véase :citet:`chowdhery2022palm`). El ejercicio :exref:`ex_ft-mfu` incluye también las operaciones de punto flotante necesarias para calcular las puntuaciones de atención.
 
 <!--en:45c016b6-->
 En conjunto, las optimizaciones en una sola GPU duplican el throughput de entrenamiento. La tasa de cálculo alcanza aproximadamente el 50 % del máximo teórico de la RTX 4090 en bf16. Casi toda la mejora proviene de acelerar los productos matriciales con bf16 y de reducir el tráfico de memoria en torno a ellos mediante la fusión de kernels. Tal como predecían los perfiles, eliminar el costo adicional del envío desde el anfitrión y aumentar el tamaño del minilote mejoran el throughput unos pocos puntos porcentuales cada uno.
@@ -296,13 +296,13 @@ El factor de aceleración de cada optimización depende de su posición en la se
 ### Comprobación del entrenamiento
 
 <!--en:9b5dbffe-->
-Aumentar el throughput no sirve de nada si una optimización introduce un fallo en el entrenamiento que pasa inadvertido. Para comprobar que el entrenamiento sigue funcionando, inicializamos dos modelos de forma idéntica y los entrenamos con los mismos 200 minilotes de 512 ventanas ($\sim 13\text{M}$ tokens). En uno usamos el paso de referencia y en el otro, el paso final compilado en bf16. Aumentamos linealmente la tasa de aprendizaje durante los primeros 50 pasos (learning-rate warm-up) para evitar picos de pérdida en etapas posteriores del entrenamiento con AdamW (véase la :numref:`sec_gpt`). Comprobamos que la diferencia entre los dos modelos no supera los $0.15\text{ nats/byte}$ ni en la pérdida media de los últimos 20 pasos ni en la pérdida de validación (`d2l.lm_perplexity`, véase la :numref:`sec_test_models`). También verificamos que ambos logran una pérdida de validación inferior a los $2.45\text{ nats/byte}$ del modelo de referencia de bigramas de la :numref:`sec_gpt`.
+Aumentar el throughput no sirve de nada si una optimización introduce un fallo en el entrenamiento que pasa inadvertido. Para comprobar que el entrenamiento sigue funcionando, inicializamos dos modelos de forma idéntica y los entrenamos con los mismos 200 minilotes de 512 ventanas ($\sim 13\text{M}$ tokens). En uno usamos el paso de referencia y en el otro, el paso final compilado en bf16. Aplicamos un *calentamiento lineal de la tasa de aprendizaje* (learning-rate warm-up) durante los primeros 50 pasos para evitar picos de pérdida en etapas posteriores del entrenamiento con AdamW (véase la :numref:`sec_gpt`). Comprobamos que la diferencia entre los dos modelos no supera los $0.15\text{ nats/byte}$ ni en la pérdida media de los últimos 20 pasos ni en la pérdida de validación (`d2l.lm_perplexity`, véase la :numref:`sec_test_models`). También verificamos que ambos logran una pérdida de validación inferior a los $2.45\text{ nats/byte}$ del modelo de referencia de bigramas de la :numref:`sec_gpt`.
 
 <!--en:f5256a3c-->
 Comparamos la evolución de la pérdida de entrenamiento en los pasos 1, 50, 100 y 200, la pérdida media de los últimos 20 pasos (`late`) y el logaritmo de la perplejidad en validación (`validation`). Comprobamos que en ambas ejecuciones la pérdida de validación queda por debajo del umbral de $2.45\text{ nats/byte}$ del modelo de bigramas. También comprobamos que la diferencia entre ambas ejecuciones es de como máximo $0.15\text{ nats/byte}$ tanto en la media final como en validación:
 
 <!--en:93c33b05-->
-Las dos curvas parten de $\log 256 \approx 5.55$ y se mantienen muy próximas durante los 200 pasos. Las pérdidas de validación son casi idénticas y quedan muy por debajo del umbral del modelo de bigramas. Sin embargo, tras 200 pasos con lotes de 512 ($13\text{M}$ tokens), la pérdida es mayor que tras los 1000 pasos con decaimiento cosenoidal de la tasa de aprendizaje y lotes de 64 ($8\text{M}$ tokens) de la :numref:`sec_gpt`. El throughput de tokens por sí solo no determina cuánto se tarda en alcanzar una pérdida objetivo (ejercicio :exref:`ex_ft-target`).
+Las dos curvas parten de $\log 256 \approx 5.55$ y se mantienen muy próximas durante los 200 pasos. Las pérdidas de validación son casi idénticas y quedan muy por debajo del umbral del modelo de bigramas. Sin embargo, tras 200 pasos con un tamaño del lote de 512 ($13\text{M}$ tokens), la pérdida es mayor que tras los 1000 pasos con decaimiento cosenoidal de la tasa de aprendizaje y un tamaño del lote de 64 ($8\text{M}$ tokens) de la :numref:`sec_gpt`. El throughput de tokens por sí solo no determina cuánto se tarda en alcanzar una pérdida objetivo (ejercicio :exref:`ex_ft-target`).
 
 <!--en:cc8329d4-->
 ### Desglose del tiempo del paso final
@@ -323,7 +323,7 @@ El perfil de los kernels identifica el cuello de botella de un paso de entrenami
 ## Ejercicios
 
 <!--en:94c0ab12-->
-1. [code] **Utilización del hardware según las operaciones de punto flotante del modelo.** El GPT de la :numref:`subsec_ft-subject` tiene $L = 6$ bloques de anchura $d = 512$ y una longitud del contexto de $T = 128$. Salvo por el redondeo de SwiGLU, los productos matriciales de cada bloque emplean $12d^2$ pesos. El entrenamiento requiere unas $6\text{ FLOPs}$ por peso y por token.
+1. [code] **Utilización de FLOP del modelo.** El GPT de la :numref:`subsec_ft-subject` tiene $L = 6$ bloques de anchura $d = 512$ y una longitud del contexto de $T = 128$. Salvo por el redondeo de SwiGLU, los productos matriciales de cada bloque emplean $12d^2$ pesos. El entrenamiento requiere unas $6\text{ FLOPs}$ por peso y por token.
     1. Tanto el producto $\mathbf{Q}\mathbf{K}^\top$ que calcula las puntuaciones de atención como la agregación de valores son productos matriciales sin pesos. Cuente cuántas operaciones de punto flotante requieren ambos productos durante el entrenamiento por token y por bloque. Suponga que la pasada hacia atrás requiere el doble de operaciones que la pasada hacia adelante e incluya los elementos enmascarados. Demuestre que el cociente entre ese recuento y el de las operaciones que emplean pesos es $T/(6d)$. Evalúe el cociente para $T = 128$ y $T = 1{,}024$.
     1. Vuelva a calcular las columnas `TFLOP/s` y `MFU` de la tabla de optimizaciones acumuladas e incluya las operaciones de punto flotante de la atención. Calcule también qué fracción del rendimiento máximo de su formato nativo alcanza cada configuración ($165\text{ TFLOP/s}$ en bf16 y $83\text{ TFLOP/s}$ en tf32).
     1. Nombre dos configuraciones o kernels de la :numref:`subsec_ft-rungs` en los que el número teórico de operaciones de punto flotante del modelo difiera del número de operaciones que ejecuta el hardware. Indique qué número es mayor en cada caso.
@@ -390,7 +390,7 @@ Estudio de caso: optimización paso a paso de un Transformer<br>**cotas de Amdah
 - **Desglose de la diferencia de $19\text{ ms}$:** Unos $6\text{ ms}$ se deben a la diferencia de velocidad de los Tensor Core entre `tf32` y `bf16`. Los $\sim 13\text{ ms}$ restantes corresponden a kernels sin fusionar limitados por el ancho de banda y a esperas en el envío de operaciones desde el anfitrión.
 
 <!--en:83e754d7-->
-::: {.slide title="Anchura 512: intensidad de los productos matriciales por encima del punto de transición I*"}
+::: {.slide title="Elección de la anchura 512: productos matriciales por encima de I*"}
 
 <!--en:b5d4a230-->
 [Posición en el modelo roofline]{.kicker}
@@ -519,7 +519,7 @@ Al activar `torch.autocast('cuda', torch.bfloat16)`, las capas lineales y el ker
 - **Por qué la aceleración de $1.74\times$ queda holgadamente dentro de $[1.55\times, 2.0\times]$:** La diferencia entre los logits no supera el $0.2\%$ y cumple el criterio de $< 1\%$. La aceleración supera la cota de $1.55\times$ prevista al acelerar solo los productos matriciales. Las operaciones GEMM en `bfloat16` aprovechan mejor los Tensor Core que en `tf32` y los kernels intermedios fusionados transfieren tensores `bfloat16` de 2 bytes por elemento en lugar de tensores `float32` de 4 bytes por elemento.
 
 <!--en:ef455a2d-->
-::: {.slide title="Por qué bf16 superó la cota de Amdahl prevista al acelerar solo los productos matriciales" only="pytorch"}
+::: {.slide title="Por qué bf16 superó la cota de Amdahl solo para productos matriciales" only="pytorch"}
 
 <!--en:1b42d278-->
 [Precisión y ancho de banda]{.kicker}
@@ -537,7 +537,7 @@ El desglose de la aceleración de $1.75\times$ obtenida con `torch.autocast('cud
 - **Qué se mantiene en `float32` (y por qué la aceleración no llega a $2.0\times$):** Para preservar la estabilidad numérica, se mantienen en 32 bits los pesos principales, los gradientes, los momentos de AdamW ($28\text{ B/param}$), las reducciones de RMSNorm, las sumas del flujo residual y los logaritmos de las probabilidades que intervienen en la entropía cruzada.
 
 <!--en:b5d11595-->
-::: {.slide title="Etapa 2a: paso 1.45× más rápido con productos matriciales en bf16 y precisión mixta" only="jax"}
+::: {.slide title="Etapa 2a: aceleración de 1.45× con precisión mixta en bf16" only="jax"}
 
 <!--en:cdef7d8b-2-->
 [Precisión reducida]{.kicker}
@@ -549,7 +549,7 @@ Al aplicar `d2l.to_bf16`, se establece `dtype=jnp.bfloat16` en todas las proyecc
 - **Por qué `bf16` por sí solo aceleró el paso completo $1.45\times$ (cerca del factor de $1.48\times$ previsto al acelerar solo los productos matriciales):** Por defecto, `jax.nn.dot_product_attention` usa una implementación de XLA que materializa en DRAM la matriz de atención completa de $T \times T$.
 
 <!--en:0815153d-->
-::: {.slide title="Etapa 2b: aceleración adicional de 1.35× con FlashAttention fusionado de cuDNN" only="jax"}
+::: {.slide title="Etapa 2b: otro factor de 1.35× con FlashAttention fusionado de cuDNN" only="jax"}
 
 <!--en:a672c839-->
 [Atención en el chip]{.kicker}
@@ -576,7 +576,7 @@ La GPU ya está ocupada el $100\%$ del tiempo. Al aumentar el tamaño del lote p
 - **Predicción (mejora de $\le 5\%$):** Amortizar $7/8$ de los $0.75\text{ ms}$ supone una pequeña mejora porcentual del throughput. El paso se alarga hasta $\sim 95\text{ ms}$, lo que permite escalar a varias GPU con la operación allreduce.
 
 <!--en:9c4a6f4d-->
-::: {.slide title="Perfil con lotes de 512: 60% del tiempo del paso en productos matriciales y 40% en tráfico de memoria"}
+::: {.slide title="Perfil con lote de 512: 60 % productos matriciales y 40 % memoria"}
 
 <!--en:8f9e500b-->
 [Tercer perfil]{.kicker}
@@ -588,13 +588,13 @@ Con un tamaño del lote de $512$, la memoria de activaciones ocupa $\sim 8\text{
 - **Distribución del tiempo:** La GPU está ocupada el $100\%$ de los $\sim 91\text{--}100\text{ ms}$ que dura el paso. Los productos matriciales y la atención fusionada consumen el **$\sim 57\text{--}60\%$** del tiempo. Los kernels fusionados limitados por el ancho de banda de memoria (RMSNorm, SwiGLU, RoPE y conversiones entre `fp32` y `bf16`) consumen el **$\sim 40\%$** restante.
 
 <!--en:eb46cc5a-->
-::: {.slide title="Prueba de una variante: predicción del costo del guardado selectivo de activaciones"}
+::: {.slide title="Prueba de variante: costo previsto del guardado selectivo"}
 
 <!--en:af7c9de0-->
 [Predicción con guardado selectivo de activaciones]{.kicker}
 
 <!--en:747a1da8-->
-Aunque un lote de $512$ cabe de sobra en $24\text{ GiB}$, ¿qué ocurre si se activa el guardado selectivo de activaciones por bloque (variante `kept=False`)? Hay dos formas de acotar la fracción del throughput que se conserva:
+Aunque un tamaño del lote de $512$ cabe de sobra en $24\text{ GiB}$, ¿qué ocurre si se activa el guardado selectivo de activaciones por bloque (variante `kept=False`)? Hay dos formas de acotar la fracción del throughput que se conserva:
 
 <!--en:bb2f7699-->
 1. **Por el recuento de operaciones de punto flotante:** Repetir la pasada hacia adelante de cada bloque durante la retropropagación aumenta el trabajo aritmético de los bloques ($6N \to 8N\text{ FLOPs/token}$). El throughput previsto es $6/8 = \mathbf{0.75\times}$ el original.
@@ -603,7 +603,7 @@ Aunque un lote de $512$ cabe de sobra en $24\text{ GiB}$, ¿qué ocurre si se ac
 2. **Por la duración de la pasada hacia adelante por separado ($t_{\textrm{fwd}}$):** Al medir esa pasada de forma aislada, se predice un throughput de $\frac{1}{1 + t_{\textrm{fwd}} / t_{\textrm{step}}} \approx \mathbf{0.76\text{--}0.77\times}$ el original.
 
 <!--en:5ddd43a2-->
-::: {.slide title="Medición del guardado selectivo de activaciones: el recálculo fusionado supera la cota inferior de throughput"}
+::: {.slide title="Guardado selectivo medido: el recálculo fusionado supera la cota"}
 
 <!--en:4e066523-->
 [Medición con guardado selectivo de activaciones]{.kicker}
@@ -615,19 +615,19 @@ Al envolver los 6 bloques Transformer en `Checkpointed`, la memoria de activacio
 - **Por qué el recálculo cuesta menos que una pasada hacia adelante por separado:** Los productos matriciales de los bloques deben repetirse por completo ($+14\text{ ms}$). El compilador fusiona los kernels de las operaciones elemento a elemento que se recalculan (SwiGLU, RoPE y normalizaciones) directamente con los kernels de la pasada hacia atrás que usan sus resultados. Así se ahorra la mayor parte de los $13\text{ ms}$ que el tráfico de datos con la DRAM requiere al ejecutar esas operaciones por separado.
 
 <!--en:9f9d86d2-->
-::: {.slide title="Mejora acumulada por etapas en una GPU: aceleración de ~2× y MFU del 45-50 %"}
+::: {.slide title="Mejora acumulada en una GPU: aceleración de ~2× y MFU del 45-50 %"}
 
 <!--en:432b13ec-->
 [Resultados con una sola GPU]{.kicker}
 
 <!--en:9b18928c-->
-Para comparar todas las etapas en una sola GPU, el throughput de tokens se expresa en `TFLOP/s` a razón de $6N\text{ FLOPs/token}$. A partir de esa tasa se calcula la **utilización del hardware según las operaciones de punto flotante del modelo** ($\textrm{MFU} = \textrm{achieved FLOP/s} / 165.2\text{ TFLOP/s}$):
+Para comparar todas las etapas en una sola GPU, el throughput de tokens se expresa en `TFLOP/s` a razón de $6N\text{ FLOPs/token}$. A partir de esa tasa se calcula la **utilización de FLOP del modelo** ($\textrm{MFU} = \textrm{achieved FLOP/s} / 165.2\text{ TFLOP/s}$):
 
 <!--en:3188afaf-->
 - **Conclusión:** En conjunto, las optimizaciones en una sola GPU **duplican el throughput ($\sim 2.0\text{--}2.1\times$)** y alcanzan una **MFU del $\sim 45\text{--}50\%$** en la RTX 4090. Casi toda la mejora se debe al cálculo en `bfloat16` con Tensor Core, a la fusión de operaciones y a la atención fusionada.
 
 <!--en:cc46e389-->
-::: {.slide title="Predicción del escalado a varias GPU con los tiempos del paso y del enlace"}
+::: {.slide title="Predicción del escalado a varias GPU según tiempos de paso y enlace"}
 
 <!--en:d023c261-->
 [Modelo de costo del paralelismo de datos]{.kicker}
@@ -639,7 +639,7 @@ Para comparar todas las etapas en una sola GPU, el throughput de tokens se expre
 - **Dos predicciones opuestas:** Con lotes de $64$ por GPU ($t_{\textrm{step}}(1) \approx 22\text{ ms} < 31\text{ ms}$), el entrenamiento con $k=2$ **se ralentiza** ($\sim 0.85\times$). Con lotes de $512$ por GPU ($t_{\textrm{step}}(1) \approx 95\text{ ms}$) y $k=4$, se alcanza una aceleración de **$\approx 2.6\text{--}2.7\times$**.
 
 <!--en:13e31eb0-->
-::: {.slide title="Escalado medido: menor throughput con 2 GPU y lotes de 64, 3× con 4 GPU y lotes de 512"}
+::: {.slide title="Escalado medido: lote 64 pierde velocidad y lote 512 alcanza 3×"}
 
 <!--en:f5d70ecf-->
 [Mediciones con varias GPU]{.kicker}
@@ -651,7 +651,7 @@ Se prueban ambas predicciones con paralelismo de datos en producción y $k = 1, 
 **Se cumplen ambas predicciones:** La operación allreduce de $76\text{ MB}$ tarda por sí sola $31\text{ ms}$ ($k=2$) y $48\text{ ms}$ ($k=4$). Con lotes de $64$ por GPU, añadir una segunda GPU ralentiza el entrenamiento ($\sim 0.85\text{--}0.95\times$). Con lotes de $512$ por GPU en `bfloat16`, las $4$ GPU alcanzan **$\sim 2.9\text{--}3.2\times$ el throughput de una sola GPU** ($\sim 1.9\text{--}2.3\text{M tokens/s}$, es decir, **$6\text{--}7\times$ el throughput de la configuración de referencia con una GPU**). La aceleración supera la cota inferior prevista sin solapamiento porque la comunicación de los grupos de gradientes se solapa con la pasada hacia atrás.
 
 <!--en:31f4b0f0-->
-::: {.slide title="Comprobación del entrenamiento de extremo a extremo: convergencia comparable a la de referencia"}
+::: {.slide title="Verificación de extremo a extremo: convergencia igual a la referencia"}
 
 <!--en:1b718c47-->
 [Verificación numérica]{.kicker}

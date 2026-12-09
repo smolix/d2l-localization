@@ -80,7 +80,7 @@ Para un campo con buen comportamiento, se puede construir una solución iterando
 Los iterados convergen a la solución $e^t$. Aquí cada iteración añade un término de la serie de Taylor de $e^t$; para otros campos los iterados tienen otro aspecto, pero siguen convergiendo siempre que el campo no cambie demasiado bruscamente de un punto a otro. El teorema precisa qué significa «demasiado bruscamente».
 
 <!--en:cb1256c8-->
-**Teorema (Picard-Lindelöf).** *Sea $\mathbf{f}(\mathbf{x}, t)$ continua en $t$ y globalmente Lipschitz en $\mathbf{x}$: existe una constante $L$ tal que*
+**Teorema (Picard-Lindelöf).** *Sea $\mathbf{f}(\mathbf{x}, t)$ continua en $t$ y globalmente lipschitziana en $\mathbf{x}$: existe una constante $L$ tal que*
 
 <!--en:62a8e952-->
 *Entonces el problema de valor inicial (:eqref:`eq_mdl-ode-ivp`) tiene exactamente una solución en $[0, T]$, para todo $\mathbf{x}_0$ y todo $T>0$* :cite:`Coddington.Levinson.1955`.
@@ -92,7 +92,7 @@ Este es el teorema que permite definir un modelo mediante un campo. La constante
 **Demostración.** Un camino continuo $\boldsymbol\varphi$ en $[0,\delta]$ resuelve el problema si y solo si es un punto fijo del **operador de Picard**
 
 <!--en:f0293896-->
-En palabras, $P$ es una ronda de iteración de Picard: lee las velocidades a lo largo de un camino propuesto y las acumula desde el inicio. (Toda solución satisface la forma integral; recíprocamente, un punto fijo continuo es diferenciable por el teorema fundamental del cálculo, con la derivada adecuada y el valor inicial correcto.)
+En palabras, $P$ es una ronda de iteración de Picard: lee las velocidades a lo largo de un camino propuesto y las acumula desde el inicio. (Toda solución satisface la forma integral; recíprocamente, un punto fijo continuo es diferenciable por el teorema fundamental del cálculo, con la derivada adecuada y el valor inicial correcto).
 
 <!--en:4055bcbd-->
 El paso que no es rutinario consiste en llevar la cota de Lipschitz al interior de la integral. Para dos caminos en $[0,\delta]$, escribimos $d(\boldsymbol\varphi,\boldsymbol\psi)=\max_{t\le\delta}\|\boldsymbol\varphi(t)-\boldsymbol\psi(t)\|$. Entonces, para $t\le\delta$,
@@ -110,13 +110,13 @@ Por último, reiniciamos en $t=\delta$ a partir de $\boldsymbol\varphi(\delta)$.
 El teorema exige una cota de Lipschitz y que esta valga globalmente, y cada requisito descarta un fallo distinto. El abanico muestra qué ocurre sin cota de Lipschitz. Sin la cota global, la solución puede explotar. El campo $\dot x=x^2$ es suave y podemos resolverlo. Como $\tfrac{d}{dt}(-1/x)=\dot x/x^2=1$, la cantidad $-1/x$ crece a tasa unitaria: $-1/x(t)=t-1/x_0$, y por tanto
 
 <!--en:d2b4e5c3-->
-que, desde un inicio $x_0>0$, alcanza el infinito en el tiempo finito $t=1/x_0$ (panel (b) de la :numref:`fig_mdl-dyn-uniqueness-fan`). El último paso de la demostración explica por qué el teorema no lo cubre. En el intervalo $|x|\le\rho$, el campo es Lipschitz con $L=2\rho$, pues $|x^2-y^2|=|x+y|\,|x-y|$. En consecuencia, la longitud de reinicio $1/(2L)=1/(4\rho)$ se encoge a medida que la solución crece, y los reinicios pueden sumar un tiempo finito. Un campo que es Lipschitz solo en conjuntos acotados garantiza una solución únicamente durante un tiempo limitado.
+que, desde un inicio $x_0>0$, alcanza el infinito en el tiempo finito $t=1/x_0$ (panel (b) de la :numref:`fig_mdl-dyn-uniqueness-fan`). El último paso de la demostración explica por qué el teorema no lo cubre. En el intervalo $|x|\le\rho$, el campo es lipschitziano con $L=2\rho$, pues $|x^2-y^2|=|x+y|\,|x-y|$. En consecuencia, la longitud de reinicio $1/(2L)=1/(4\rho)$ se encoge a medida que la solución crece, y los reinicios pueden sumar un tiempo finito. Un campo que es lipschitziano solo en conjuntos acotados garantiza una solución únicamente durante un tiempo limitado.
 
 <!--en:0c163fe6-->
 ### La aplicación de flujo
 
 <!--en:7936817d-->
-Un modelo generativo desplaza toda una nube de puntos iniciales a la vez, así que ahora fijamos el campo y variamos el punto de partida. Tomemos primero el caso sencillo, un campo que no cambia con el tiempo; el viento regresará al final de la subsección. Para un campo autónomo y globalmente Lipschitz, escribimos
+Un modelo generativo desplaza toda una nube de puntos iniciales a la vez, así que ahora fijamos el campo y variamos el punto de partida. Tomemos primero el caso sencillo, un campo que no cambia con el tiempo; el viento regresará al final de la subsección. Para un campo autónomo y globalmente lipschitziano, escribimos
 
 <!--en:ab63f527-->
 para el estado en el instante $t$ de la única trayectoria que parte de $\mathbf x_0$. Esta **aplicación de flujo** $\Phi_t:\mathbb R^d\to\mathbb R^d$ desplaza todo el espacio hacia adelante un tiempo $t$ siguiendo las flechas.
@@ -128,10 +128,10 @@ Para el decaimiento, la aplicación de flujo es $\Phi_t(x)=e^{-t}x$. Fluir duran
 La razón es que las flechas no cambian con el tiempo: el camino $\tau\mapsto\mathbf x(s+\tau)$ parte de $\Phi_s(\mathbf x_0)$ y sigue las mismas flechas, así que por unicidad es la trayectoria desde ese punto. El ejemplo del decaimiento sugiere que la ley también vale para tiempos negativos. Así es, porque recorrer un campo hacia atrás equivale a aplicar el mismo teorema a un segundo campo.
 
 <!--en:f53277a2-->
-**Corolario (la aplicación de flujo es una biyección).** *Sea $\mathbf f(\mathbf x)$ un campo autónomo y globalmente Lipschitz. Entonces $\Phi_t$ existe para todo $t\in\mathbb R$, y cada $\Phi_t$ es una biyección de $\mathbb R^d$ con inversa $\Phi_{-t}$. Si, en cambio, $\mathbf f(\mathbf x,t)$ depende del tiempo y satisface las hipótesis del teorema, entonces para todo $T>0$ la aplicación que lleva el estado en el instante $0$ al estado en el instante $T$ es una biyección de $\mathbb R^d$.*
+**Corolario (la aplicación de flujo es una biyección).** *Sea $\mathbf f(\mathbf x)$ un campo autónomo y globalmente lipschitziano. Entonces $\Phi_t$ existe para todo $t\in\mathbb R$, y cada $\Phi_t$ es una biyección de $\mathbb R^d$ con inversa $\Phi_{-t}$. Si, en cambio, $\mathbf f(\mathbf x,t)$ depende del tiempo y satisface las hipótesis del teorema, entonces para todo $T>0$ la aplicación que lleva el estado en el instante $0$ al estado en el instante $T$ es una biyección de $\mathbb R^d$.*
 
 <!--en:e3cd9d92-->
-**Demostración.** El campo $\mathbf g(\mathbf y)=-\mathbf f(\mathbf y)$ es Lipschitz con la misma $L$. Un camino $\mathbf x(t)$ resuelve $\dot{\mathbf x}=\mathbf f$ en $[-T,0]$ si y solo si $\mathbf y(s)=\mathbf x(-s)$ resuelve $\dot{\mathbf y}=\mathbf g$ en $[0,T]$, puesto que $\dot{\mathbf y}(s)=-\dot{\mathbf x}(-s)=-\mathbf f(\mathbf y(s))$. Al aplicar el teorema a $\mathbf g$ obtenemos una solución única hacia atrás en el tiempo para cada punto inicial, de modo que $\Phi_t$ está definida para todo $t$ real. La ley de composición (:eqref:`eq_mdl-ode-flow-group`), cuyo argumento no empleó el signo de $s$ ni el de $t$, da entonces $\Phi_{-t}\circ\Phi_t=\Phi_t\circ\Phi_{-t}=\Phi_0=\mathrm{id}$.
+**Demostración.** El campo $\mathbf g(\mathbf y)=-\mathbf f(\mathbf y)$ es lipschitziano con la misma $L$. Un camino $\mathbf x(t)$ resuelve $\dot{\mathbf x}=\mathbf f$ en $[-T,0]$ si y solo si $\mathbf y(s)=\mathbf x(-s)$ resuelve $\dot{\mathbf y}=\mathbf g$ en $[0,T]$, puesto que $\dot{\mathbf y}(s)=-\dot{\mathbf x}(-s)=-\mathbf f(\mathbf y(s))$. Al aplicar el teorema a $\mathbf g$ obtenemos una solución única hacia atrás en el tiempo para cada punto inicial, de modo que $\Phi_t$ está definida para todo $t$ real. La ley de composición (:eqref:`eq_mdl-ode-flow-group`), cuyo argumento no empleó el signo de $s$ ni el de $t$, da entonces $\Phi_{-t}\circ\Phi_t=\Phi_t\circ\Phi_{-t}=\Phi_0=\mathrm{id}$.
 
 <!--en:94db6126-->
 La inversión temporal no necesitaba que las flechas permanecieran quietas. Para un campo dependiente del tiempo, reproducimos la película hacia atrás desde el instante $T$: un camino $\mathbf x(t)$ resuelve $\dot{\mathbf x}=\mathbf f(\mathbf x,t)$ en $[0,T]$ si y solo si $\mathbf y(s)=\mathbf x(T-s)$ resuelve $\dot{\mathbf y}=\mathbf g(\mathbf y,s)$ con $\mathbf g(\mathbf y,s)=-\mathbf f(\mathbf y,T-s)$. Este campo $\mathbf g$ vuelve a ser continuo en el tiempo y Lipschitz con la misma $L$, así que, por el teorema, de cada punto $\mathbf z$ sale exactamente un camino invertido. Leído hacia adelante, es la única trayectoria que termina en $\mathbf z$ en el instante $T$: cada estado final proviene de exactamente un estado inicial. $\blacksquare$
@@ -146,7 +146,7 @@ Los tres instantes pueden aparecer en cualquier orden, por lo que $\Phi_{t\to s}
 Una consecuencia es que dos trayectorias distintas nunca se encuentran en el mismo punto al mismo tiempo: al retroceder desde tal encuentro, el teorema solo permite un camino. Para un viento Lipschitz, esto responde a las tres primeras preguntas del inicio. La trayectoria del globo queda determinada, dos globos soltados juntos permanecen juntos y reproducir el mapa meteorológico hacia atrás muestra dónde estaban hace una hora.
 
 <!--en:bcd2fcda-->
-Un flujo generativo necesita una aplicación invertible del ruido a los datos cuya inversa pueda calcularse, y los campos de muchas redes neuronales cumplen este requisito. Un campo construido a partir de transformaciones lineales y activaciones Lipschitz, como $\mathbf f(\mathbf x)=\mathbf W_2\tanh(\mathbf W_1\mathbf x+\mathbf b_1)+\mathbf b_2$, es globalmente Lipschitz, con una constante $L$ acotada por el producto de las normas de los pesos y las constantes de las activaciones ($\|\mathbf W_2\|\,\|\mathbf W_1\|$ en este caso). El modelo de la :numref:`sec_mdl-neural-odes-cnf`, cuyo campo también puede depender del tiempo, está por tanto bien planteado y, por el corolario, su aplicación de la entrada a la salida es una biyección.
+Un flujo generativo necesita una aplicación invertible del ruido a los datos cuya inversa pueda calcularse, y los campos de muchas redes neuronales cumplen este requisito. Un campo construido a partir de transformaciones lineales y activaciones lipschitzianas, como $\mathbf f(\mathbf x)=\mathbf W_2\tanh(\mathbf W_1\mathbf x+\mathbf b_1)+\mathbf b_2$, es globalmente lipschitziano, con una constante $L$ acotada por el producto de las normas de los pesos y las constantes de las activaciones ($\|\mathbf W_2\|\,\|\mathbf W_1\|$ en este caso). El modelo de la :numref:`sec_mdl-neural-odes-cnf`, cuyo campo también puede depender del tiempo, está por tanto bien planteado y, por el corolario, su aplicación de la entrada a la salida es una biyección.
 
 <!--en:446f45d2-->
 ## ODE lineales y estabilidad
@@ -192,7 +192,7 @@ Por tanto, $\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ satisface la ODE y, en
 $t = 0$, la serie se reduce a $\mathbf I$, de modo que
 $\mathbf{x}(0) = \mathbf{x}_0$. La unicidad se sigue del teorema de
 Picard-Lindelöf: el campo $\mathbf{x} \mapsto \mathbf A\mathbf{x}$ es
-Lipschitz con constante $L = \|\mathbf A\|$. $\blacksquare$
+lipschitziano con constante $L = \|\mathbf A\|$. $\blacksquare$
 
 <!--en:bc952285-->
 Una serie infinita de potencias de matrices todavía no es una fórmula fácil de
@@ -326,8 +326,7 @@ aparece en la :numref:`subsec_mdl-complex-rotation`.
 En dos dimensiones esto deja seis configuraciones, y la
 :numref:`fig_mdl-dyn-phase-portraits` muestra un campo de cada tipo. Con valores
 propios reales, el origen es un **nodo estable** (ambos negativos), un
-**nodo inestable** (ambos positivos) o un **punto de silla** (saddle;
-uno de cada signo). Con un par complejo es una **espiral estable**, una
+**nodo inestable** (ambos positivos) o un **punto de silla** (uno de cada signo). Con un par complejo es una **espiral estable**, una
 **espiral inestable** o, cuando la parte real es cero, un **centro** (se excluye
 el valor propio nulo, pues produce toda una recta de puntos en reposo). La
 espiral estable es nuestro ejemplo a lo largo del capítulo.
@@ -594,7 +593,7 @@ trayectoria que imitan? ¿Y pueden fallar allí donde la ecuación no falla?
 <!--en:6323980f-->
 Una ecuación diferencial ordinaria asigna una velocidad a cada punto, y la
 primera pregunta es si eso determina un movimiento. Cuando el campo es
-globalmente Lipschitz, así ocurre: por cada punto pasa una única trayectoria,
+globalmente lipschitziano, así ocurre: por cada punto pasa una única trayectoria,
 hacia adelante y hacia atrás, de modo que la aplicación de flujo es una
 biyección y un modelo se puede definir mediante un campo. Los sistemas
 lineales se resuelven mediante
@@ -617,8 +616,7 @@ esto calcula una trayectoria cuando no existe una fórmula.
 1. **Un exponente, dos fallos.** Considere $\dot x=|x|^\alpha$ para
    $\alpha>0$.
     1. Para $0<\alpha<1$, halle todas las soluciones con $x(0)=0$ y compruebe
-       que $\alpha=\tfrac12$ produce el abanico de la
-       :numref:`fig_mdl-dyn-uniqueness-fan`. ¿Qué hipótesis del teorema de
+       que $\alpha=\tfrac12$ produce el abanico de la :numref:`fig_mdl-dyn-uniqueness-fan`. ¿Qué hipótesis del teorema de
        Picard-Lindelöf falla y en qué punto?
     1. Para $\alpha=1$, el teorema es aplicable. ¿Cuánto vale $L$ y cuál es la
        solución que parte de $x(0)=0$?
@@ -627,8 +625,8 @@ esto calcula una trayectoria cuando no existe una fórmula.
        que la solución alcanza el infinito. ¿Qué hipótesis falla ahora? Demuestre
        que, aun así, la solución que parte de $x(0)=0$ es única. (Dos
        soluciones permanecen ambas en $|x|\le1$ durante un tiempo breve, donde
-       el campo es Lipschitz con constante $\alpha$; aplique el paso de
-       unicidad de la demostración en un intervalo corto y luego reinicie.)
+       el campo es lipschitziano con constante $\alpha$; aplique el paso de
+       unicidad de la demostración en un intervalo corto y luego reinicie).
     1. Invierta el tiempo en el caso $\alpha=\tfrac12$. La ecuación
        $\dot x=-\sqrt x$ para $x\ge0$ describe, en unidades adecuadas, el
        nivel de agua en un recipiente que se vacía por un orificio en el fondo
@@ -640,9 +638,8 @@ esto calcula una trayectoria cuando no existe una fórmula.
 <!--en:c275d724-->
 1. **Separación de trayectorias.** Considere un campo de la forma
    $\mathbf{f}(\mathbf{x}) = \mathbf W_2 \tanh(\mathbf W_1\mathbf{x} + \mathbf{b}_1) + \mathbf{b}_2$,
-   el tipo de campo que integra una ecuación diferencial ordinaria neuronal
-   (:numref:`sec_mdl-neural-odes-cnf`).
-    1. Demuestre que $\mathbf{f}$ es Lipschitz con constante
+   el tipo de campo que integra una ecuación diferencial ordinaria neuronal (:numref:`sec_mdl-neural-odes-cnf`).
+    1. Demuestre que $\mathbf{f}$ es lipschitziano con constante
        $L = \|\mathbf W_2\|\,\|\mathbf W_1\|$ en la norma espectral. ¿Qué
        propiedad de $\tanh$ utiliza la demostración? ¿Cambia la cota al
        sustituir $\tanh$ por ReLU?
@@ -688,7 +685,7 @@ esto calcula una trayectoria cuando no existe una fórmula.
 1. [code] **Retención de orden cero.** Considere la ecuación escalar
    $\dot x=\lambda x+b\,u(t)$ con $\lambda<0$. (El ejercicio sobre reglas de
    discretización de la :numref:`sec_ssm` compara esta retención con otras
-   tres formas de convertir la ecuación en una recurrencia.)
+   tres formas de convertir la ecuación en una recurrencia).
     1. Especialice la :eqref:`eq_mdl-ode-zoh` a una dimensión para obtener
        $\bar a=e^{h\lambda}$ y $\bar b=(e^{h\lambda}-1)\,b/\lambda$, y halle
        el límite de $\bar b$ cuando $\lambda\to0$. Demuestre que, para una
@@ -762,7 +759,7 @@ esto calcula una trayectoria cuando no existe una fórmula.
        $x_2$ asciende sobre el valor $x_1x_2$, tiene el campo $\dot x_1=-x_2$,
        $\dot x_2=x_1$: la rotación $\mathbf K$. Demuestre que este campo no es
        el gradiente negativo de ninguna función. (Compare
-       $\partial f_1/\partial x_2$ con $\partial f_2/\partial x_1$.) ¿Qué
+       $\partial f_1/\partial x_2$ con $\partial f_2/\partial x_1$). ¿Qué
        implica entonces el apartado (a) sobre la diferencia entre entrenar una
        única pérdida y entrenar a dos jugadores uno contra otro?
    :exlabel:`ex_mdl-odes-solvers-gradient-flow-orbits`
@@ -868,7 +865,7 @@ Una ecuación diferencial ordinaria general de primer orden prescribe un vector 
   $$\mathbf{x}(t) = \mathbf{x}_0 + \int_0^t \mathbf{f}(\mathbf{x}(s), s)\,ds$$
 
 <!--en:f4144cab-->
-::: {.slide title="Cuándo falla la unicidad: ramificación no Lipschitz"}
+::: {.slide title="Cuándo falla la unicidad: ramificación no lipschitziana"}
 
 <!--en:db490683-->
 [Contraejemplo]{.kicker}
@@ -887,7 +884,7 @@ Si la velocidad cambia demasiado bruscamente cerca de un punto, una sola condici
 - **Causa fundamental:** La derivada $\frac{d}{dx}\sqrt{x} = \frac{1}{2\sqrt{x}} \to \infty$ cuando $x \to 0^+$. Ninguna constante lineal $L$ puede acotar $|f(x) - f(0)| \le L|x - 0|$ cerca del origen.
 
 <!--en:4f4bfefe-->
-::: {.slide title="Iteración de Picard: construcción de soluciones mediante integración"}
+::: {.slide title="Iteración de Picard: construcción de soluciones integrando"}
 
 <!--en:76c65690-->
 [Existencia constructiva]{.kicker}
@@ -923,7 +920,7 @@ entonces $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, t)$, $\mathbf{x}(0) = \mathb
 - **Extensión global:** Elegir $\delta = \frac{1}{2L}$ reduce a la mitad la distancia en cada paso de Picard, lo que garantiza convergencia y unicidad en $[0, \delta]$. Como $L$ es global, $\delta$ no depende del estado, de modo que $\lceil 2LT \rceil$ reinicios cubren todo $[0, T]$.
 
 <!--en:80952ad5-->
-::: {.slide title="Lipschitz local sin cota global: explosión en tiempo finito"}
+::: {.slide title="Campo localmente lipschitziano sin cota global: explosión"}
 
 <!--en:49c0f019-->
 [Límites del teorema]{.kicker}
@@ -941,7 +938,7 @@ Cuando $f(x) = x^2$ es solo *localmente* Lipschitz ($L_\rho = 2\rho$ en $|x| \le
 [Aplicaciones de flujo e invertibilidad]{.kicker}
 
 <!--en:83aadfbc-->
-Al fijar un campo vectorial globalmente Lipschitz y variar $\mathbf{x}_0$ se define la **aplicación de flujo** $\Phi_t(\mathbf{x}_0) = \mathbf{x}(t)$:
+Al fijar un campo vectorial globalmente lipschitziano y variar $\mathbf{x}_0$ se define la **aplicación de flujo** $\Phi_t(\mathbf{x}_0) = \mathbf{x}(t)$:
 
 <!--en:7c5b9f23-->
 - **Biyección y no cruce:** El campo con el tiempo invertido ($\dot{\mathbf{y}} = -\mathbf{f}(\mathbf{y}, T-s)$) también es globalmente $L$-Lipschitz, de modo que dos trayectorias distintas nunca pueden cruzarse en el espacio-tiempo y $\Phi_T : \mathbb{R}^d \to \mathbb{R}^d$ es una biyección suave.
@@ -1046,7 +1043,7 @@ Mantener la entrada constante en cada paso ($\mathbf{u}(s) = \mathbf{u}_n$ en $[
 - **Estabilidad incondicional:** Siempre que $\operatorname{Re}\lambda < 0$, se cumple $|\bar{a}| = e^{h\operatorname{Re}\lambda} < 1$ para *cualquier* tamaño de paso $h > 0$ (en $\lambda = -50, h = 0.05$, $\bar{a} = e^{-2.5} \approx 0.082$, mientras que el factor de Euler $1 + h\lambda = -1.5$ diverge).
 
 <!--en:1e1623a0-->
-::: {.slide title="Evaluación de la retención de orden cero en modos rápidos y lentos"}
+::: {.slide title="Retención de orden cero en modos rápidos y lentos"}
 
 <!--en:f473cea7-->
 [Experimento numérico]{.kicker}
@@ -1058,7 +1055,7 @@ Integrar $\dot{x} = \lambda x + \sin t$ hasta $T = 2$ con la entrada constante e
 En $\lambda = -50$ y $h = 0.5$, el paso es $25\times$ más largo que el tiempo de relajación $1/|\lambda|$; sin embargo, la recurrencia ZOH permanece completamente estable ($e^{h\lambda} = 1.4 \times 10^{-11}$, error $1.6 \times 10^{-3}$) mientras que $1 + h\lambda = -24$ diverge.
 
 <!--en:212a1247-->
-::: {.slide title="Matrices no normales y crecimiento transitorio antes del decaimiento"}
+::: {.slide title="Matrices no normales y crecimiento transitorio previo"}
 
 <!--en:c11ee6eb-->
 [Dinámica transitoria]{.kicker}
@@ -1106,7 +1103,7 @@ Comprobar la comprensión sobre campos vectoriales, exponenciales de matriz y es
 **Respuestas:**
 
 <!--en:812de3bd-->
-1. Solo $\dot{x} = \tanh(x)$ (globalmente Lipschitz con $L = \max \operatorname{sech}^2(x) = 1$). El campo $x^3$ diverge en tiempo finito para $x_0 \ne 0$, y $|x|^{1/3}$ incumple la unicidad de Lipschitz en $x_0 = 0$.
+1. Solo $\dot{x} = \tanh(x)$ (globalmente lipschitziano con $L = \max \operatorname{sech}^2(x) = 1$). El campo $x^3$ diverge en tiempo finito para $x_0 \ne 0$, y $|x|^{1/3}$ incumple la unicidad de Lipschitz en $x_0 = 0$.
 
 <!--en:6e02cb6f-->
 2. **No:** En cualquier punto crítico, la matriz jacobiana de $-\nabla\mathcal{L}$ es menos la hessiana simétrica $-\mathbf{H}(\mathbf{x}^\star)$, cuyos valores propios son puramente reales ($\mathrm{i}b_j = 0$). Los flujos de gradiente forman nodos y puntos de silla, nunca espirales ni centros.

@@ -2,7 +2,7 @@
 # Optimización de políticas con regularización KL
 
 <!--en:d0beca46-->
-Todos los métodos del :numref:`chap_reinforcement_learning` y los vistos hasta aquí en este capítulo suponían que alguien había escrito explícitamente la recompensa. En un lago helado o en un carro con un péndulo eso es sencillo: llegar a la meta, mantener el péndulo erguido. En la mayoría de las tareas que realmente importan, no lo es. Nadie puede escribir una fórmula que puntúe una respuesta útil, un cambio de carril seguro o una demostración legible. Sin embargo, las personas sí pueden observar dos intentos e indicar cuál prefieren, y es posible ajustar una recompensa a ese tipo de comparaciones. Así fue como se enseñó a ser útiles a los primeros modelos conversacionales de uso masivo: se ajustó un modelo de recompensa (reward model) a comparaciones humanas y luego se entrenó una política (policy) frente a él :cite:`Christiano.Leike.Brown.ea.2017,ouyang2022training`.
+Todos los métodos del :numref:`chap_reinforcement_learning` y los vistos hasta aquí en este capítulo suponían que alguien había escrito explícitamente la recompensa. En un lago helado o en un carro con una barra eso es sencillo: llegar a la meta, mantener la barra erguida. En la mayoría de las tareas que realmente importan, no lo es. Nadie puede escribir una fórmula que puntúe una respuesta útil, un cambio de carril seguro o una demostración legible. Sin embargo, las personas sí pueden observar dos intentos e indicar cuál prefieren, y es posible ajustar una recompensa a ese tipo de comparaciones. Así fue como se enseñó a ser útiles a los primeros modelos conversacionales de uso masivo: se ajustó un modelo de recompensa (reward model) a comparaciones humanas y luego se entrenó una política frente a él :cite:`Christiano.Leike.Brown.ea.2017,ouyang2022training`.
 
 <!--en:319e913c-->
 Una recompensa ajustada plantea un problema que una escrita a mano nunca presentó. El modelo solo es preciso donde los datos de comparación aportan información y conjetura en el resto del espacio, mientras que un optimizador busca en todas partes. Si el optimizador encuentra una región que las comparaciones nunca cubrieron y donde la recompensa ajustada resulta ser alta, se dirige hacia allí y la calidad real cae. El remedio adoptado en la práctica consiste en imponer un costo a la política por alejarse de la política que generó las comparaciones, mediante una penalización sobre la divergencia KL respecto a esa referencia. La región de confianza (trust region) de la :numref:`sec_ppo` limitaba cuánto se desplaza cada actualización respecto a la política anterior. Esta penalización, en cambio, forma parte de la función objetivo, de modo que modifica la solución y no solo el camino hacia ella; además, esa solución tiene forma cerrada: la distribución de referencia reponderada por la exponencial de la recompensa.
@@ -318,8 +318,8 @@ Una recompensa ajustada a comparaciones solo es precisa allí donde existen comp
 <!--en:3547baff-->
 1. **Pendiente de la frontera.** ● Escriba $u = 1 / \beta$, y sean $R(u)$ y
    $D(u)$ la recompensa esperada y la divergencia
-   $D_{\textrm{KL}}(\pi^\star \Vert \pi_{\textrm{ref}})$ del óptimo de la
-   :eqref:`eq_kl_optimum`.
+   $D_{\textrm{KL}}(\pi^\star \Vert \pi_{\textrm{ref}})$ del óptimo
+   de la :eqref:`eq_kl_optimum`.
     1. Demuestre que $R(u) = \frac{d}{du} \log Z$ y que
        $R'(u) = \textrm{Var}_{\pi^\star}(r)$. A continuación, utilice el valor
        $\beta \log Z$ de la proposición para demostrar que
@@ -351,8 +351,8 @@ Una recompensa ajustada a comparaciones solo es precisa allí donde existen comp
    que la actualización idealizada
    $\pi_{k+1} = \operatorname{argmax}_\pi\ \mathbb{E}_\pi[r] - \tilde{\beta}\, D_{\textrm{KL}}(\pi \Vert \pi_k)$,
    iniciada en $\pi_0 = \pi_{\textrm{ref}}$, converge al argmax.
-    1. Añada ahora la penalización con referencia fija de la
-       :eqref:`eq_kl_objective`, como hace el ajuste fino al estilo de PPO, de
+    1. Añada ahora la penalización con referencia fija
+       de la :eqref:`eq_kl_objective`, como hace el ajuste fino al estilo de PPO, de
        modo que $\pi_{k+1}$ maximice
        $$\mathbb{E}_\pi[r] - \beta\, D_{\textrm{KL}}(\pi \Vert \pi_{\textrm{ref}}) - \tilde{\beta}\, D_{\textrm{KL}}(\pi \Vert \pi_k).$$
        Demuestre que, salvo una constante,
@@ -444,7 +444,7 @@ Al inspeccionar la recompensa ajustada $\hat{r}$ en los 64 pares estado-acción 
 **El punto ciego de los datos escasos:** Como los movimientos hacia las casillas de peligro ($5$ y $6$) aparecen solo en $2$-$4$ episodios de $1{,}000$, el decaimiento de pesos mantiene sus recompensas ajustadas cerca de **$0.00$** en lugar de su costo real **$-1.50$**.
 
 <!--en:63dd8438-->
-::: {.slide title="Por qué las comparaciones no detectan el moldeado de la recompensa mediante un potencial"}
+::: {.slide title="Por qué las comparaciones no ven el moldeado por potencial"}
 
 <!--en:0eddf6f1-->
 [Identificabilidad y moldeado]{.kicker}
@@ -605,7 +605,7 @@ Dado que $m_\beta(Q) = \beta \log \sum_a \pi_{\textrm{ref}}(a) e^{Q(a)/\beta}$ e
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:d1855d6f-->
-Resolver estas tres preguntas a partir de la teoría de la sección:
+Tres preguntas sobre la teoría de la sección:
 
 <!--en:6a85c1aa-->
 1. **Invariancia al nivel de referencia del prompt:** En el aprendizaje por preferencias con LLM, ¿por qué sustituir $r(x, y)$ por $r(x, y) + f(x)$ para cualquier función $f(x)$ del prompt deja completamente inalteradas tanto la verosimilitud de Bradley-Terry como la política ponderada $\pi^\star(y \mid x)$?

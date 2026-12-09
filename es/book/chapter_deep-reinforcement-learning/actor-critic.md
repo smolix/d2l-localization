@@ -2,16 +2,16 @@
 # Métodos actor-crítico y retornos multipaso
 
 <!--en:e10976f8-->
-El agente de la :numref:`sec_deeprl` aprende a equilibrar el péndulo, pero lo hace tarde. Cada actualización espera a que concluyan ocho episodios completos, hasta 4000 pasos de equilibrio, y solo entonces evalúa, para cada acción, si el resto del episodio salió mejor de lo esperado. El agente de Q-learning de la :numref:`sec_qlearning` no necesitaba tanta paciencia: modificaba un elemento de la tabla tras cada transición y empleaba su propia estimación de lo que seguía en lugar del resto del episodio. ¿Puede un agente de gradiente de política aprender del mismo modo?
+El agente de la :numref:`sec_deeprl` aprende a equilibrar la barra, pero lo hace tarde. Cada actualización espera a que concluyan ocho episodios completos, hasta 4000 pasos de equilibrio, y solo entonces evalúa, para cada acción, si el resto del episodio salió mejor de lo esperado. El agente de Q-learning de la :numref:`sec_qlearning` no necesitaba tanta paciencia: modificaba un elemento de la tabla tras cada transición y empleaba su propia estimación de lo que seguía en lugar del resto del episodio. ¿Puede un agente de gradiente de política aprender del mismo modo?
 
 <!--en:4943fe0b-->
-Sí puede, y la pieza que necesita ya está disponible. El nivel de referencia (baseline) aprendido $\hat{V}$ de la :numref:`sec_deeprl` se entrena para predecir la recompensa futura acumulada (reward-to-go), es decir, la suma descontada de las recompensas posteriores a un estado. Si logra predecir el resto del episodio, el agente no tiene que esperar a que termine: una sola recompensa más la predicción en el estado siguiente pueden sustituir la cola muestreada. La política pasa a ser el *actor* y la estimación de valor, su *crítico*. :citet:`Barto.Sutton.Anderson.1983` construyeron el primer par de este tipo precisamente para este problema del carro y el péndulo, y el «elemento crítico adaptativo» de su artículo dio nombre al crítico.
+Sí puede, y la pieza que necesita ya está disponible. El nivel de referencia (baseline) aprendido $\hat{V}$ de la :numref:`sec_deeprl` se entrena para predecir la recompensa futura acumulada (reward-to-go), es decir, la suma descontada de las recompensas posteriores a un estado. Si logra predecir el resto del episodio, el agente no tiene que esperar a que termine: una sola recompensa más la predicción en el estado siguiente pueden sustituir la cola muestreada. La política pasa a ser el *actor* y la estimación de valor, su *crítico*. :citet:`Barto.Sutton.Anderson.1983` construyeron el primer par de este tipo precisamente para este problema del carro y la barra, y el «elemento crítico adaptativo» de su artículo dio nombre al crítico.
 
 <!--en:5053891f-->
 Esta sustitución intercambia la aleatoriedad del futuro por el error del crítico. En esta sección analizamos ese compromiso: qué puede indicar al actor una sola transición, qué parte de la cola muestreada conviene conservar y cómo resulta ese equilibrio en CartPole, donde el error del crítico acaba pesando más que la varianza que elimina. La mayoría de los métodos del resto del capítulo incorporan algún tipo de crítico, y el estimador que construimos aquí, una mezcla geométrica de objetivos de un paso y de muchos pasos, es el que utiliza PPO.
 
 <!--en:1561e3e6-->
-Mantenemos la tarea y el agente de la :numref:`sec_deeprl`. El estado de CartPole consta de cuatro números: la posición y la velocidad del carro, junto con el ángulo y la velocidad angular del péndulo. Sus dos acciones empujan el carro hacia la izquierda o hacia la derecha; cada paso con el péndulo erguido otorga una recompensa de $1$, y el episodio se interrumpe a los 500 pasos, de modo que el mayor retorno posible es 500. El factor de descuento es $\gamma = 0.99$. El agente es `ActorCritic.mlp`, formado por una red de política y una red de valor con una capa oculta de 64 unidades cada una, y cada red con su propio optimizador Adam. Las ejecuciones de entrenamiento principales de esta sección constan de 150 actualizaciones de ocho episodios cada una, hasta 600 000 pasos de interacción con el entorno. El nuevo hiperparámetro `critic_steps` fija el número de pasadas de regresión del crítico por lote, y `grad_clip` acota la norma del gradiente del actor; ambos se explican junto con el bucle de entrenamiento.
+Mantenemos la tarea y el agente de la :numref:`sec_deeprl`. El estado de CartPole consta de cuatro números: la posición y la velocidad del carro, junto con el ángulo y la velocidad angular de la barra. Sus dos acciones empujan el carro hacia la izquierda o hacia la derecha; cada paso con la barra erguida otorga una recompensa de $1$, y el episodio se interrumpe a los 500 pasos, de modo que el mayor retorno posible es 500. El factor de descuento es $\gamma = 0.99$. El agente es `ActorCritic.mlp`, formado por una red de política y una red de valor con una capa oculta de 64 unidades cada una, y cada red con su propio optimizador Adam. Las ejecuciones de entrenamiento principales de esta sección constan de 150 actualizaciones de ocho episodios cada una, hasta 600 000 pasos de interacción con el entorno. El nuevo hiperparámetro `critic_steps` fija el número de pasadas de regresión del crítico por lote, y `grad_clip` acota la norma del gradiente del actor; ambos se explican junto con el bucle de entrenamiento.
 
 <!--en:43e6495a-->
 ## La ventaja de diferencia temporal
@@ -38,10 +38,10 @@ Al igual que en el estimador de recompensa futura acumulada de la :numref:`sec_b
 ### Una transición a mano
 
 <!--en:4f71f245-->
-Tres números bastan para ver qué indica el nuevo peso. Supongamos que el crítico predice $100$ en todos los estados, es decir, el valor $1/(1-\gamma)$ de mantener el equilibrio indefinidamente con $\gamma = 0.99$. En un paso en el que el péndulo sigue erguido, $\delta_t = 1 + 0.99 \cdot 100 - 100 = 0$: el paso resultó tal como se predijo y la acción elegida ni se refuerza ni se penaliza. En el paso en el que el péndulo cae, el episodio termina, el bootstrap se enmascara y $\delta_t = 1 - 100 = -99$: la acción que provocó el final del episodio se penaliza con fuerza.
+Tres números bastan para ver qué indica el nuevo peso. Supongamos que el crítico predice $100$ en todos los estados, es decir, el valor $1/(1-\gamma)$ de mantener el equilibrio indefinidamente con $\gamma = 0.99$. En un paso en el que la barra sigue erguida, $\delta_t = 1 + 0.99 \cdot 100 - 100 = 0$: el paso resultó tal como se predijo y la acción elegida ni se refuerza ni se penaliza. En el paso en el que la barra cae, el episodio termina, el bootstrap se enmascara y $\delta_t = 1 - 100 = -99$: la acción que provocó el final del episodio se penaliza con fuerza.
 
 <!--en:0fd3af25-->
-Un crítico recién inicializado predice valores cercanos a $0$ en todos los estados. En ese caso, cada paso produce $\delta_t \approx 1$, tanto si la acción mantuvo el péndulo erguido como si lo dejó caer. Todas las acciones elegidas se refuerzan en la misma medida, y el actor apenas aprende hasta que el crítico logra distinguir ambos casos.
+Un crítico recién inicializado predice valores cercanos a $0$ en todos los estados. En ese caso, cada paso produce $\delta_t \approx 1$, tanto si la acción mantuvo la barra erguida como si la dejó caer. Todas las acciones elegidas se refuerzan en la misma medida, y el actor apenas aprende hasta que el crítico logra distinguir ambos casos.
 
 <!--en:9f08753e-->
 ### Un crítico exacto proporciona la ventaja
@@ -161,7 +161,7 @@ En las mismas transiciones, la ventaja de Monte Carlo presenta en las primeras a
 El ahorro de varianza es real, pero en CartPole no es eso lo que limita el aprendizaje. REINFORCE promedia ocho episodios por actualización y normaliza sus pesos, y con un nivel de referencia bien ajustado eso basta; el sesgo del crítico, en cambio, frena cada actualización hasta que el crítico se pone al día.
 
 <!--en:ab85078d-->
-La ventaja duradera del bootstrap es estructural: el error TD solo necesita una transición, de modo que la actualización puede producirse antes de que termine el episodio. En una tarea continua el retorno nunca llega, y en una tarea cuyos episodios duran miles de pasos, ocho episodios por actualización exigen decenas de miles de pasos. En esos casos, un crítico es la única opción (el ejercicio :exref:`ex_actor-critic-fully-online` construye la versión completamente en línea). Entre ambos extremos hay un punto intermedio ajustable: aplicar bootstrap tras varios pasos en lugar de uno para conservar gran parte del ahorro de varianza y asumir menos sesgo del crítico.
+La ventaja duradera del bootstrap es estructural: el error TD solo necesita una transición, de modo que la actualización puede producirse antes de que termine el episodio. En una tarea continua el retorno nunca llega, y en una tarea cuyos episodios duran miles de pasos, ocho episodios por actualización exigen decenas de miles de pasos. En esos casos, un crítico es la única opción (el ejercicio :exref:`ex_actor-critic-fully-online` construye la versión completamente en línea). Entre ambos extremos hay un punto intermedio ajustable: aplicar bootstrap tras varios pasos en lugar de uno para conservar gran parte del ahorro de varianza e incurrir en menos sesgo del crítico.
 
 <!--en:edef40c8-->
 ## Retornos multipaso y GAE
@@ -203,7 +203,7 @@ La suma de la :eqref:`eq_gae_deltas` define un algoritmo de *estimación general
 Ambos extremos son identidades que podemos comprobar en un lote. En $\lambda = 0$, el recorrido devuelve los propios errores TD. En $\lambda = 1$, en episodios que terminan, la suma telescópica llega hasta la terminación y devuelve la recompensa futura acumulada menos el nivel de referencia, es decir, la ventaja de Monte Carlo de la :numref:`sec_baselines`.
 
 <!--en:2544e4b6-->
-La identidad para $\lambda = 1$ requiere episodios que terminen. En un episodio interrumpido por el límite de tiempo, `gae` aplica bootstrap al futuro faltante mediante su último error TD, mientras que `reward_to_go` trata ese futuro como vacío hasta que `truncation_bootstrap` vuelve a añadirlo; la política sin entrenar anterior deja caer el péndulo mucho antes del corte, por lo que la aserción se cumple. La misma suma hacia atrás tiene una forma en línea, TD($\lambda$), que mantiene una *traza de elegibilidad* (eligibility trace) decreciente por cada parámetro del crítico y resulta adecuada para agentes que aprenden de un flujo continuo sin almacenar episodios :cite:`Sutton.1988,Elsayed.Vasan.Mahmood.2024`.
+La identidad para $\lambda = 1$ requiere episodios que terminen. En un episodio interrumpido por el límite de tiempo, `gae` aplica bootstrap al futuro faltante mediante su último error TD, mientras que `reward_to_go` trata ese futuro como vacío hasta que `truncation_bootstrap` vuelve a añadirlo; la política sin entrenar anterior deja caer la barra mucho antes del corte, por lo que la aserción se cumple. La misma suma hacia atrás tiene una forma en línea, TD($\lambda$), que mantiene una *traza de elegibilidad* (eligibility trace) decreciente por cada parámetro del crítico y resulta adecuada para agentes que aprenden de un flujo continuo sin almacenar episodios :cite:`Sutton.1988,Elsayed.Vasan.Mahmood.2024`.
 
 <!--en:91dc9a94-->
 ## Sesgo y varianza del retorno $\lambda$
@@ -414,7 +414,7 @@ Un método actor-crítico pondera el gradiente de política con el error TD de u
        transiciones repetidas?
     1. Los entornos en paralelo descorrelacionan los datos sin un búfer de
        repetición :cite:`Mnih.Badia.Mirza.ea.2016`. Haga avanzar ocho entornos
-       de CartPole de forma sincronizada y actualice en cada grupo de ocho
+       de CartPole de forma sincronizada y actualice en cada rebanada de ocho
        transiciones, una de cada entorno. ¿Cuál de los fallos corrige esto y
        cuál mantiene?
    :exlabel:`ex_actor-critic-fully-online`
@@ -524,7 +524,7 @@ Métodos actor-crítico y estimación generalizada de ventaja<br>**Error TD como
 Desenrollar un paso de la recurrencia de la recompensa futura acumulada $\hat{G}_t = r_t + \gamma \hat{G}_{t+1}$ y sustituir $\hat{G}_{t+1}$ por $\hat{V}(s_{t+1})$ transforma el peso centrado con el nivel de referencia $\hat{G}_t - \hat{V}(s_t)$ en el **error de diferencia temporal (TD)**:
 
 <!--en:3b4151fc-->
-**Terminación frente a truncamiento:** El bootstrap solo se anula cuando `terminated` es verdadero ($\hat{V}(s_{\textrm{term}}) = 0$); en un corte por límite de tiempo (`truncated`) a los 500 pasos, el péndulo no ha caído y el valor futuro es distinto de cero.
+**Terminación frente a truncamiento:** El bootstrap solo se anula cuando `terminated` es verdadero ($\hat{V}(s_{\textrm{term}}) = 0$); en un corte por límite de tiempo (`truncated`) a los 500 pasos, la barra no ha caído y el valor futuro es distinto de cero.
 
 <!--en:b86ae5e7-->
 ::: {.slide title="Cálculo a mano de una transición en CartPole"}
@@ -533,7 +533,7 @@ Desenrollar un paso de la recurrencia de la recompensa futura acumulada $\hat{G}
 [Intuición concreta]{.kicker}
 
 <!--en:afbbe55f-->
-- **Crítico calibrado ($\hat{V}(s) = 100$):** Mantener el péndulo erguido da $\delta_t = 1 + 0.99(100) - 100 = 0$; dejarlo caer (`terminated`) da $\delta_t = 1 + 0 - 100 = -99$.
+- **Crítico calibrado ($\hat{V}(s) = 100$):** Mantener la barra erguida da $\delta_t = 1 + 0.99(100) - 100 = 0$; dejarla caer (`terminated`) da $\delta_t = 1 + 0 - 100 = -99$.
 
 <!--en:bfd3b994-->
 - **Crítico recién inicializado ($\hat{V}(s) \approx 0$):** Tanto mantener el equilibrio como caer producen exactamente el mismo error TD positivo $\delta_t \approx +1$, de modo que el actor no aprende nada hasta que el crítico se pone al día.
@@ -766,7 +766,7 @@ Entre los 8 agentes congelados, aumentar $\lambda$ de $0$ a $1$ lleva el sesgo a
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:6ad34534-->
-Resolver estas tres preguntas de diagnóstico:
+Tres preguntas de diagnóstico:
 
 <!--en:b60050df-->
 1. **Horizonte efectivo:** Con $\gamma = 0.99$, ¿al cabo de cuántos pasos $l$ decae a $0.5$ el peso de GAE $(\gamma\lambda)^l$ cuando $\lambda = 0.95$ frente a cuando $\lambda = 1.0$?

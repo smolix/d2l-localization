@@ -2,7 +2,7 @@
 # Niveles de referencia y reducción de varianza
 
 <!--en:33079fe0-->
-En la sección anterior entrenamos una política (policy) al aumentar la log-probabilidad de cada acción muestreada en proporción al retorno (return) de su trayectoria,
+En la sección anterior entrenamos una política al aumentar la log-probabilidad de cada acción muestreada en proporción al retorno de su trayectoria,
 
 <!--en:b28bd62a-->
 En promedio, esta estimación coincide con el gradiente del retorno esperado $J(\theta)$. Una estimación individual puede diferir mucho del gradiente. Con cuatro episodios por actualización y una política parcialmente entrenada, el error de una estimación individual solía superar el triple de la norma del gradiente. Un lote (batch) sin ningún éxito ni siquiera producía una actualización. Los pesos explican buena parte de este comportamiento. En el lago sin deslizamientos, cada retorno vale cero o $\gamma^{T-1}$, de modo que cada acción se ignora o se recompensa. Si un episodio termina con éxito, incluso aumenta la preferencia por una acción que causó un desvío. Si termina en fracaso, nunca disminuye la preferencia por el paso que llevó a un agujero.
@@ -140,7 +140,7 @@ Reconstruimos la política de prueba `probe` exactamente como en la :numref:`sec
 El valor que se muestra, $J(\theta) = 0.313$, frente al máximo posible de $\gamma^5 \approx 0.77$, es el de la política de prueba de la :numref:`sec_policygradient`. Usamos su gradiente exacto como referencia en todas las mediciones que siguen.
 
 <!--en:81cb41df-->
-### Centrado por lote frente a división por la desviación estándar
+### Centrado por lote frente a cambio de escala por la varianza
 
 <!--en:4971e47a-->
 Una variante habitual estandariza las recompensas futuras acumuladas de cada lote. Reunimos todos los valores $\hat{G}_t^i$ del lote, calculamos su media $\bar{R}$ y su desviación estándar $\sigma$, y usamos
@@ -158,7 +158,7 @@ Dividir por $\sigma + 10^{-8}$ equivale a multiplicar toda la estimación del lo
 La media del lote incluye la muestra a la que se resta esa media. El centrado con exclusión de la propia trayectoria (leave-one-out centering) elimina esta dependencia. Para cada trayectoria, el nivel de referencia es la media de los retornos de las *demás* trayectorias,
 
 <!--en:6c517835-->
-Las trayectorias se muestrean de forma independiente. Por tanto, $b_i$ es independiente de la trayectoria $i$ y la identidad condicional de media cero se aplica sin corrección. El estimador es insesgado para cualquier lote de al menos dos trayectorias. Sus pesos son los del centrado respecto a $\bar{R}$ multiplicados por un factor de escala,
+Las trayectorias se muestrean de forma independiente. Por tanto, $b_i$ es independiente de la trayectoria $i$ y la identidad condicional de media cero se aplica sin corrección. El estimador es insesgado para cualquier tamaño del lote de al menos dos trayectorias. Sus pesos son los del centrado respecto a $\bar{R}$ multiplicados por un factor de escala,
 
 <!--en:ae166cad-->
 de modo que el centrado por lote con un peso por trayectoria multiplica la media del estimador por $(n-1)/n$, factor que vale un medio cuando $n = 2$. Comprobamos ambas afirmaciones en un problema lo bastante pequeño como para enumerar todos los casos. Se visitan dos estados en orden, hay dos acciones posibles en cada uno y las recompensas se obtienen de una tabla. La función `leave_one_out` calcula los pesos $R_i - b_i$ de un lote:
@@ -441,13 +441,13 @@ En la estimación de Monte Carlo de $\mathbb{E}[X]$, restar el término correlac
   $$\hat{u} = \frac{1}{n}\sum_{i=1}^n \sum_{t=0}^{T_i-1} \big(\hat{G}_t^i - b(s_t^i)\big)\,\nabla_\theta \log \pi_\theta(a_t^i \mid s_t^i)$$
 
 <!--en:67492c16-->
-::: {.slide title="Visualización de la reducción de varianza en una tarea de un paso"}
+::: {.slide title="Visualización de la reducción de varianza en una tarea de 1 paso"}
 
 <!--en:4e7c7a19-->
 [Causalidad y parábola de la varianza]{.kicker}
 
 <!--en:675ba320-->
-En el problema gaussiano de un paso, con $a \sim \mathcal{N}(\mu, 1)$ para $\mu = 0$ y recompensa $R(a) = 0.4 + 2e^{-(a-2)^2/2}$ ($\mathbb{E}[R] = 0.92$, gradiente exacto $0.52$), restar un nivel de referencia constante $b$ reduce mucho la dispersión del estimador:
+En el problema gaussiano de 1 paso, con $a \sim \mathcal{N}(\mu, 1)$ para $\mu = 0$ y recompensa $R(a) = 0.4 + 2e^{-(a-2)^2/2}$ ($\mathbb{E}[R] = 0.92$, gradiente exacto $0.52$), restar un nivel de referencia constante $b$ reduce mucho la dispersión del estimador:
 
 <!--en:22c29961-->
 - **Reducción de la varianza de más de $4\times$:** Sin nivel de referencia, $R(a)\,a$ tiene una desviación estándar de $1.34$. Restar la recompensa media $b = 0.92$ la reduce casi a la mitad, hasta $0.69$. El nivel de referencia óptimo, $b^* = \mathbb{E}[R(a)a^2]/\mathbb{E}[a^2] = 1.18$, pondera la recompensa por el cuadrado del score y deja solo el $23\%$ de la varianza original.
@@ -588,7 +588,7 @@ La evolución de la entropía de Shannon $\mathcal{H}(\pi_\theta(\cdot \mid s)) 
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:90f1de82-->
-Comprobar lo aprendido sobre los niveles de referencia admisibles, RLOO y el tamaño de paso como factor de confusión:
+Preguntas sobre niveles de referencia admisibles, RLOO y tamaño de paso:
 
 <!--en:44a4199d-->
 1. **Niveles de referencia admisibles:** ¿Cuál de estas cantidades se puede restar de $\hat{G}_t$ en el paso $t$ sin sesgar el estimador del gradiente: (a) el índice del paso $t$, (b) el número de pasos restantes del episodio $T - t$ o (c) una estimación del valor de acción $\hat{Q}(s_t, a_t)$?

@@ -392,7 +392,7 @@ Cuando se conocen ambos scores, la :eqref:`eq_mdl-ksd-score-diff` permite predec
 El tercer candidato es la densidad cuártica no normalizada $\tilde{q}(x) = e^{-x^4/4}$ de la :numref:`sec_mdl-fisher-divergence`, cuya constante de normalización nunca necesitamos. Su score es $-x^3$, por lo que la diferencia de scores es $x - x^3$; la integral doble resultante en la :eqref:`eq_mdl-ksd-score-diff` no tiene forma cerrada elemental, así que `ksd2_population` la evalúa a continuación por cuadratura sobre una cuadrícula (algo que aquí podemos hacer solo porque conocemos la densidad real de los datos en este benchmark sintético).
 
 <!--en:b5a7cbf1-->
-Para el núcleo RBF unidimensional, las derivadas de la :eqref:`eq_mdl-stein-kernel` son $\partial_{x'} k = \frac{x - x'}{\ell^2}\, k$, $\partial_x k = -\frac{x - x'}{\ell^2}\, k$ y $\partial_x \partial_{x'} k = \big(\frac{1}{\ell^2} - \frac{(x - x')^2}{\ell^4}\big)\, k$. En el código siguiente, `dk_dy` es la derivada respecto al segundo argumento y `kappa` almacena la matriz de valores $k_Q(x_i, x_j)$. Probamos una única muestra de $2{,}000$ puntos de $\mathcal{N}(0, 1)$ frente a los tres modelos, pasando a `ksd2_ustat` únicamente la función score de cada modelo.
+Para el núcleo RBF unidimensional, las derivadas de la :eqref:`eq_mdl-stein-kernel` son $\partial_{x'} k = \frac{x - x'}{\ell^2}\, k$, $\partial_x k = -\frac{x - x'}{\ell^2}\, k$ y $\partial_x \partial_{x'} k = \big(\frac{1}{\ell^2} - \frac{(x - x')^2}{\ell^4}\big)\, k$. En el código siguiente, `dk_dy` es la derivada respecto al segundo argumento y `kappa` almacena la matriz de valores $k_Q(x_i, x_j)$. Probamos una única muestra de $2{,}000$ puntos de $\mathcal{N}(0, 1)$ frente a los tres modelos y pasamos a `ksd2_ustat` únicamente la función score de cada modelo.
 
 <!--en:a1b6bdd1-->
 Frente al modelo verdadero, la estimación queda a unas pocas milésimas de cero (e incluso puede ser ligeramente negativa, como ocurre con cualquier estimador insesgado de cero). Frente al modelo desplazado, se sitúa cerca del valor predicho $1/\sqrt{3} \approx 0.58$, por lo general con una desviación de alrededor de $0.1$. Frente a la cuártica, alcanza varias décimas, claramente lejos de cero. Aquí el valor poblacional es $0.32$, aunque una sola muestra puede desviarse fácilmente en $0.1$ o más porque el score cúbico $-x^3$ crece rápidamente en las colas, de modo que unos pocos puntos extremos pueden dominar el promedio.
@@ -410,10 +410,10 @@ Extender la KSD a $\mathbb{R}^n$ solo cambia la notación: $g$ pasa a ser un cam
 ## Objetivos de entrenamiento y sus divergencias
 
 <!--en:0e658cf2-->
-En las dos secciones anteriores construimos tres grandes familias de comparaciones entre distribuciones, y esta sección añadió dos comparaciones basadas en el score. La :numref:`fig_mdl-divergence-taxonomy` presenta las tres familias y las divergencias que comparten. Omite la divergencia de Fisher, que queda fuera de las tres familias, así como la KSD: aunque la KSD tiene la forma de una métrica integral de probabilidad (un supremo sobre funciones de prueba), su clase de funciones de prueba depende del score del modelo y, por tanto, cambia con $Q$.
+En las dos secciones anteriores construimos tres grandes familias de comparaciones entre distribuciones, y esta sección añadió dos comparaciones basadas en scores. La :numref:`fig_mdl-divergence-taxonomy` presenta las tres familias y las divergencias que comparten. Omite la divergencia de Fisher, que queda fuera de las tres familias, así como la KSD: aunque la KSD tiene la forma de una métrica integral de probabilidad (un supremo sobre funciones de prueba), su clase de funciones de prueba depende del score del modelo y, por tanto, cambia con $Q$.
 
 <!--en:4a9da3c7-->
-![Las familias basadas en razones, funciones de prueba y transporte, junto con sus miembros compartidos. Las f-divergencias promedian una función convexa de la razón de densidades, las métricas integrales de probabilidad maximizan las diferencias de medias sobre una clase de funciones de prueba y las distancias de transporte óptimo miden el costo mínimo de desplazar masa. La variación total pertenece a las dos primeras familias y Wasserstein-1, a las dos últimas. (La variación total es también un costo de transporte que asigna un costo de 1 al desplazamiento de masa a cualquier distancia distinta de cero, omitido en el diagrama por claridad.) Los nombres recuadrados son métricas; JS y la divergencia de Hellinger al cuadrado $d_{\mathrm{H}}^2$ son cuadrados de métricas.](../img/mdl-it-divergence-taxonomy.svg)
+![Las familias basadas en razones, funciones de prueba y transporte, junto con sus miembros compartidos. Las f-divergencias promedian una función convexa de la razón de densidades, las métricas integrales de probabilidad maximizan las diferencias de medias sobre una clase de funciones de prueba y las distancias de transporte óptimo miden el costo mínimo de desplazar masa. La variación total pertenece a las dos primeras familias y Wasserstein-1, a las dos últimas. (La variación total es también un costo de transporte que cobra 1 por desplazar masa a cualquier distancia distinta de cero, omitido en el diagrama por claridad). Los nombres recuadrados son métricas; JS y la divergencia de Hellinger al cuadrado $d_{\mathrm{H}}^2$ son cuadrados de métricas.](../img/mdl-it-divergence-taxonomy.svg)
 
 <!--en:e829a530-->
 La :numref:`tab_mdl-divergence-objectives` organiza los objetivos de entrenamiento construidos a partir de estas comparaciones. Para cada objetivo, la tabla indica qué requiere del modelo y de los datos, junto con la divergencia que minimiza en el límite ideal de esperanzas exactas y, para los objetivos adversariales, con un crítico óptimo (la red auxiliar entrenada para distinguir muestras reales de muestras generadas en la :numref:`sec_mdl-f-gan-dual`). La cuarta columna retoma el caso de prueba diagnóstico que abrió la :numref:`sec_mdl-divergences-distances`: datos concentrados en un único punto $P = \delta_0$ y muestras del modelo en $Q = \delta_d$ a una distancia $d$. Cualquier comparación que permanezca constante al variar $d$ deja a ese modelo sin gradiente que apunte hacia los datos.
@@ -624,7 +624,7 @@ score.
        mismo límite como el cuadrado de $\mathbb{E}_P[g' + g\, s_Q]$?
     1. Para el modelo $\mathcal{N}(0, 4)$, cuyo score es $-x/4$, demuestre que
        $\mathrm{KSD}^2 = \tfrac{9}{16}\, \ell\, (\ell^2 + 2)^{-3/2}$.
-       (Indicación: reescriba $X X'$ en función de las variables independientes
+       (Sugerencia: reescriba $X X'$ en función de las variables independientes
        $X + X'$ y $X - X'$). Demuestre que este valor se maximiza en $\ell = 1$,
        la desviación estándar de los datos, y tiende a cero cuando
        $\ell \to \infty$. Explique este límite a partir de su respuesta a (a).
@@ -881,7 +881,7 @@ En §§{sec_mdl-divergences-distances}–§{num:sec_mdl-scores} se construyeron 
 - **Transporte óptimo ($\inf_\gamma \mathbb{E}_\gamma[c(x, y)]$):** $W_1$, $W_2$ (FID), Sinkhorn. Sensible a la geometría a cualquier distancia.
 
 <!--en:d214fa49-->
-- **Basadas en el score ($D_{\textrm{F}}, \mathrm{KSD}$):** Comparan $\nabla_{\mathbf{x}} \log q$ sin la constante de normalización $Z$, pero son ciegas a los pesos de modos distantes.
+- **Basadas en scores ($D_{\textrm{F}}, \mathrm{KSD}$):** Comparan $\nabla_{\mathbf{x}} \log q$ sin la constante de normalización $Z$, pero son ciegas a los pesos de modos distantes.
 
 <!--en:6b738290-->
 ::: {.slide title="Guía general de decisión: elección de una pérdida de entrenamiento"}
@@ -905,7 +905,7 @@ En §§{sec_mdl-divergences-distances}–§{num:sec_mdl-scores} se construyeron 
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:02ff1e8c-->
-Preguntas de repaso sobre las comparaciones basadas en el score:
+Comprobar la comprensión de las comparaciones basadas en scores:
 
 <!--en:5ce00f2a-->
 1. **Cambio de escala de coordenadas ($D_{\textrm{F}}$ frente a $D_{\textrm{KL}}$):** Calcular $D_{\textrm{F}}(P \| Q) = \frac{\Delta^2}{2\sigma^4}$ y $D_{\textrm{KL}}(P \| Q) = \frac{\Delta^2}{2\sigma^2}$ para $P = \mathcal{N}(0, 1)$ frente a $Q = \mathcal{N}(1, 1)$, y luego para el par con coordenadas duplicadas $P = \mathcal{N}(0, 4)$ frente a $Q = \mathcal{N}(2, 4)$. ¿Por qué cambia una y no la otra?
@@ -935,7 +935,7 @@ Preguntas de repaso sobre las comparaciones basadas en el score:
 3. **Auditoría del EBM:** $\mathrm{KSD}^2(P, Q)$ se puede calcular directamente y $D_{\textrm{F}}(P \| Q)$ se puede optimizar salvo la constante de los datos $\tfrac12\mathbb{E}_P[s_P^2]$ mediante el score matching de Hyvärinen. La KL directa requiere $Z$, mientras que JS, MMD y $W_1$ requieren muestras de $Q$.
 
 <!--en:00ef99f1-->
-::: {.slide title="Resumen: comparaciones y objetivos basados en el score"}
+::: {.slide title="Resumen: comparaciones y objetivos basados en scores"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}

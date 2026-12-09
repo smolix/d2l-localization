@@ -312,7 +312,7 @@ Para una misma fila de valores estimados $\hat{Q}(s, \cdot) = (0.20, 0.90, 0.55,
 - **Boltzmann (función softmax) $\propto \exp(\hat{Q}/\beta)$:** La probabilidad de elegir una acción aumenta de forma suave con su valor estimado. Así se prueban las acciones casi óptimas con más frecuencia que las muy malas.
 
 <!--en:d4237843-->
-::: {.slide title="Por qué la regla voraz pura se queda con el primer brazo que da una recompensa positiva"}
+::: {.slide title="Por qué la regla voraz pura se fija en el primer brazo rentable"}
 
 <!--en:7053aee4-->
 [Por qué falla la regla sin exploración]{.kicker}
@@ -381,7 +381,7 @@ Tras probar cada brazo una vez para que $n(a) \geq 1$, UCB concentra en esta sim
 - **Correspondencia de probabilidades sin ajustes:** Extraer una muestra $\tilde{\mu}_a$ por brazo y accionar el que maximiza la media muestreada, $\mathrm{argmax}_a \tilde{\mu}_a$. Así, la probabilidad de elegir cada brazo coincide con la probabilidad a posteriori de que sea óptimo.
 
 <!--en:fa54714e-->
-::: {.slide title="Comparación de las cinco reglas de selección de brazos en escala logarítmica en ambos ejes" layout="tight"}
+::: {.slide title="Comparación de las cinco reglas de bandidos en ejes log-log" layout="tight"}
 
 <!--en:c9aa3a51-->
 [Curvas empíricas de arrepentimiento]{.kicker}
@@ -435,7 +435,7 @@ Lai y Robbins (1985) demostraron que, para todo algoritmo consistente de selecci
 - **Q-learning con la tabla inicializada en cero:** Hasta que el agente obtiene por primera vez la recompensa de la meta, todos los elementos de la tabla valen $0$ y la regla $\epsilon$-voraz produce un paseo aleatorio a ciegas.
 
 <!--en:c92ffa15-->
-::: {.slide title="Crecimiento del número de episodios con inicialización optimista y con paseo aleatorio"}
+::: {.slide title="Inicialización optimista frente a escala del paseo aleatorio"}
 
 <!--en:d056bd1d-->
 [Exploración polinómica frente a exponencial]{.kicker}
@@ -480,7 +480,7 @@ En la optimización de políticas por grupos (como GRPO en §{sec_baselines}), s
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:94f0b26a-->
-Resolver estos tres problemas cuantitativos sobre exploración:
+Tres problemas cuantitativos sobre exploración:
 
 <!--en:81b4334f-->
 1. **Brazos subóptimos con brecha pequeña o grande:** Según la cota de Lai y Robbins para $t = 2000$ ($\ln 2000 \approx 7.6$), el brazo de media $0.60$ ($D = 0.31$) requiere $\approx 24$ tiradas. Para el brazo de media $0.25$ se tiene $D(0.25 \,\|\, 0.90) \approx 1.19$. ¿Cuántas tiradas requiere y cuál de los dos brazos contribuye más al arrepentimiento acumulado?

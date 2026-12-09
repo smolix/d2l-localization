@@ -72,7 +72,7 @@ Perceptrones multicapa: cómo superar los límites de los modelos lineales<br>
 - **Optimización y estabilidad:** Las tres reglas locales del producto vector-jacobiana (VJP) ($\mathbf{X}^\top\mathbf{G}$, $\mathbf{G}\mathbf{W}^\top$, $\odot\,\phi'$) requieren $\sim 2\times$ el número de operaciones de punto flotante de la pasada hacia adelante. La condición $h\tau^2\mathbb{E}[\phi'(z)^2] = 1$ evita que los productos tiendan a cero o crezcan sin control.
 
 <!--en:f146a231-->
-- **Generalización y aprendizaje automático con datos tabulares:** Doble descenso, sesgo implícito hacia soluciones de norma mínima, dropout invertido $h' = \xi h / (1 - p)$ y validación cruzada de 5 pliegues sin fuga de datos en Kaggle
+- **Generalización y aprendizaje automático con datos tabulares:** Doble descenso, sesgo implícito hacia soluciones de norma mínima, dropout invertido $h' = \xi h / (1 - p)$ y validación cruzada de 5 pliegues sin fuga de datos en Kaggle.
 
 <!--en:380a87fc-->
 ::: {.slide title="Repaso de conceptos y guía de estudio del capítulo"}

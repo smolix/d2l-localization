@@ -5,7 +5,7 @@
 Al ejecutar un modelo de difusión directamente en el espacio de píxeles, la red de eliminación de ruido se evalúa en cada píxel en cada paso de muestreo. Mientras que las imágenes en escala de grises de $28 \times 28$ contienen solo $784$ valores, una fotografía RGB de $512 \times 512$ contiene $786{,}432$ y, como mostró la :numref:`subsec_diffusion-design-space-scales`, la mayoría de estas dimensiones de alta frecuencia recogen texturas finas imperceptibles. La *difusión latente* :cite:`Rombach.Blattmann.Lorenz.ea.2022` separa la compresión perceptual de la generación semántica: un autocodificador variacional comprime primero cada imagen en una cuadrícula espacial de *latentes* de menor dimensión, y el modelo de difusión se entrena y muestrea en este espacio latente con una fracción de las operaciones de punto flotante por paso; el decodificador solo se ejecuta una vez por muestra generada.
 
 <!--en:7c154fd2-->
-Un segundo cambio arquitectónico sustituye la U-Net convolucional por un *Diffusion Transformer* (DiT) :cite:`Peebles.Xie.2023` que procesa la imagen o la cuadrícula latente como una secuencia de tokens de parches (patches) modulados mediante normalización adaptativa de capa (`adaLN-Zero`). En esta sección entrenamos un autocodificador convolucional con regularización KL en Fashion-MNIST, ejecutamos flow matching de velocidad sobre sus latentes de $7 \times 7 \times 4$, diagnosticamos el compromiso entre la distorsión del decodificador y la modelabilidad de los latentes :cite:`Dieleman.2025` y comparamos las redes troncales (backbones) U-Net y DiT a distintas escalas de cómputo.
+Un segundo cambio arquitectónico sustituye la U-Net convolucional por un *Diffusion Transformer* (DiT) :cite:`Peebles.Xie.2023` que procesa la imagen o la cuadrícula latente como una secuencia de tokens de parches modulados mediante normalización por capas adaptativa (`adaLN-Zero`). En esta sección entrenamos un autocodificador convolucional con regularización KL en Fashion-MNIST, ejecutamos flow matching de velocidad sobre sus latentes de $7 \times 7 \times 4$, diagnosticamos el compromiso entre la distorsión del decodificador y la modelabilidad de los latentes :cite:`Dieleman.2025` y comparamos las redes troncales U-Net y DiT a distintas escalas de cómputo.
 
 <!--en:6a9d3aa9-->
 ## Compresión perceptual
@@ -14,7 +14,7 @@ Un segundo cambio arquitectónico sustituye la U-Net convolucional por un *Diffu
 ### El costo de los píxeles
 
 <!--en:90d14b59-->
-Cada paso de muestreo evalúa la red sobre la imagen completa. Una convolución aplica su núcleo (kernel) en cada píxel, por lo que el costo de una U-Net crece con el número de píxeles; la atención compara cada posición con todas las demás, de modo que su costo crece con el cuadrado de ese número. Una imagen en color de $512 \times 512$ contiene $512 \cdot 512 \cdot 3 = 786{,}432$ números, y un muestreador de cincuenta pasos pasa por cada uno de ellos cincuenta veces. La mayoría de estos números describen detalles. Escribamos una imagen en una base de Fourier: el número de frecuencias hasta $k$ ciclos por imagen crece como $k^2$, por lo que la mayoría de las coordenadas corresponden a frecuencias finas; además, en la :numref:`subsec_diffusion-design-space-scales` la potencia de las imágenes de Fashion-MNIST cayó tres órdenes de magnitud al pasar de uno a catorce ciclos por imagen. Esas numerosas coordenadas finas concentran muy poca potencia de la imagen.
+Cada paso de muestreo evalúa la red sobre la imagen completa. Una convolución aplica su núcleo en cada píxel, por lo que el costo de una U-Net crece con el número de píxeles; la atención compara cada posición con todas las demás, de modo que su costo crece con el cuadrado de ese número. Una imagen en color de $512 \times 512$ contiene $512 \cdot 512 \cdot 3 = 786{,}432$ números, y un muestreador de cincuenta pasos pasa por cada uno de ellos cincuenta veces. La mayoría de estos números describen detalles. Escribamos una imagen en una base de Fourier: el número de frecuencias hasta $k$ ciclos por imagen crece como $k^2$, por lo que la mayoría de las coordenadas corresponden a frecuencias finas; además, en la :numref:`subsec_diffusion-design-space-scales` la potencia de las imágenes de Fashion-MNIST cayó tres órdenes de magnitud al pasar de uno a catorce ciclos por imagen. Esas numerosas coordenadas finas concentran muy poca potencia de la imagen.
 
 <!--en:eab3eae3-->
 La teoría de tasa-distorsión nos da el vocabulario para decidir qué descartar: para cada nivel de distorsión, la función de tasa-distorsión indica el menor número de bits por imagen que necesita un código (:numref:`subsec_mdl-rate-distortion`). Qué bits echa en falta un observador es una cuestión sobre las personas, no sobre el error cuadrático, y :citet:`Rombach.Blattmann.Lorenz.ea.2022` la respondieron mediante la observación: un modelo de verosimilitud de imágenes naturales gasta la mayor parte de sus bits en el extremo de baja distorsión de la curva, en detalles que nadie percibe. Por eso dejan esta *compresión perceptual* en manos de un autocodificador y reservan la *compresión semántica*, el modelado de lo que muestra la imagen, para el modelo de difusión. El autocodificador de Stable Diffusion lleva una imagen de $512 \times 512 \times 3$ a un latente de $64 \times 64 \times 4$, es decir, 48 veces menos números. Cada paso de difusión opera sobre el latente, y el decodificador se ejecuta una sola vez por muestra.
@@ -53,10 +53,10 @@ Lo entrenamos durante 20 000 actualizaciones con `d2l.train_regression` de la :n
 La primera fila muestra ocho imágenes de prueba y la segunda, la salida del decodificador para sus medias latentes.
 
 <!--en:97f0e3e5-->
-Las reconstrucciones apenas se distinguen de las originales. Para medirlas usamos la distancia de Fréchet (FD) de la :numref:`sec_diffusion-images`, es decir, la distancia entre distribuciones gaussianas ajustadas a las características que un pequeño clasificador, `d2l.FeatureCNN`, extrae de dos conjuntos de imágenes. Dos conjuntos de imágenes reales también difieren por azar, así que imprimimos la FD entre dos conjuntos disjuntos de 5000 imágenes de prueba como *suelo* (floor). Todas las FD de esta sección usan 5000 imágenes; con 1000, el suelo es unas cinco veces mayor (:numref:`subsec_diffusion-fd-reference`).
+Las reconstrucciones apenas se distinguen de las originales. Para medirlas usamos la distancia de Fréchet (FD) de la :numref:`sec_diffusion-images`, es decir, la distancia entre distribuciones gaussianas ajustadas a las características que un pequeño clasificador, `d2l.FeatureCNN`, extrae de dos conjuntos de imágenes. Dos conjuntos de imágenes reales también difieren por azar, así que imprimimos la FD entre dos conjuntos disjuntos de 5000 imágenes de prueba como *suelo*. Todas las FD de esta sección usan 5000 imágenes; con 1000, el suelo es unas cinco veces mayor (:numref:`subsec_diffusion-fd-reference`).
 
 <!--en:1e0ba686-->
-Con `fd`, codificamos y decodificamos ahora por lotes (batches) las 5000 imágenes de prueba restantes `X_test[5000:]` para medir tanto el error cuadrático de reconstrucción por píxel como la distancia de Fréchet de reconstrucción `fd_rec`:
+Con `fd`, codificamos y decodificamos ahora por lotes las 5000 imágenes de prueba restantes `X_test[5000:]` para medir tanto el error cuadrático de reconstrucción por píxel como la distancia de Fréchet de reconstrucción `fd_rec`:
 
 <!--en:03882441-->
 Las reconstrucciones obtienen una FD de 0.6 a 0.8 frente al suelo de 0.17, con un error cuadrático de aproximadamente 0.004 por píxel. Esta es la distorsión del autocodificador, y es también la puntuación de un modelo latente perfecto: si el modelo de difusión muestreara latentes exactamente tal como los produce el codificador, el decodificador los convertiría en reconstrucciones, salvo por el pequeño ruido del codificador. Cada modelo latente que veremos a continuación se interpreta frente a esta cifra. Se trata de una referencia y no de una cota inferior, por un motivo que mostrará la prueba de perturbación más adelante.
@@ -282,19 +282,19 @@ token por píxel, la imagen tendría 16 veces más tokens y la atención costar�
 256 veces más.
 
 <!--en:e09b131b-->
-### Normalización adaptativa de capa
+### Normalización por capas adaptativa
 
 <!--en:750ea5db-->
 El Transformer también necesita el instante $t$ y, en su caso, una etiqueta.
 La U-Net de la :numref:`sec_diffusion-images` resolvía esto sumando una
 proyección aprendida de los embeddings del tiempo y la etiqueta a los mapas de
 características de cada bloque, con un desplazamiento por canal. La
-normalización adaptativa de capa conserva ese desplazamiento y añade una
+normalización por capas adaptativa conserva ese desplazamiento y añade una
 escala y una puerta.
 
 <!--en:fa367693-->
 La normalización por capas estandariza cada token y aplica una escala y un
-desplazamiento aprendidos. En la *normalización adaptativa de capa*, la escala
+desplazamiento aprendidos. En la *normalización por capas adaptativa*, la escala
 $\mathbf{a}$ y el desplazamiento $\mathbf{b}$ se calculan a partir de la
 condición $\mathbf{c}$ (la suma de un embedding temporal y un embedding de
 etiqueta), y esta condición fija además una *puerta* $\mathbf{g}$ (gate) sobre la salida de cada subcapa. Un bloque calcula
@@ -315,13 +315,13 @@ a medida que crecen sus puertas (:numref:`fig_diffusion-dit-block`). De todo
 el bloque, el detalle clave son estas puertas inicializadas a cero.
 :citet:`Peebles.Xie.2023` compararon este diseño con añadir la condición como
 tokens adicionales, con aplicar atención cruzada sobre ella y con usar
-normalización adaptativa de capa sin puertas; adaLN-Zero produjo las mejores
+normalización por capas adaptativa sin puertas; adaLN-Zero produjo las mejores
 muestras de los cuatro. El ejercicio :exref:`ex_latent-zero-gate` muestra el
 efecto de este arranque desde cero en las primeras dos mil actualizaciones.
 
 <!--en:8fce95cf-->
 Un instante o una etiqueta se representan con un solo vector por imagen, lo
-que encaja bien con la normalización adaptativa de capa. Una descripción
+que encaja bien con la normalización por capas adaptativa. Una descripción
 textual, en cambio, es una secuencia de vectores (uno por token procedente de
 un codificador de texto congelado), para la cual la atención cruzada es la vía
 natural. En la *atención cruzada*, los $m$ tokens de imagen aportan las
@@ -334,7 +334,7 @@ azar durante el entrenamiento, la descripción vacía actúa como la etiqueta
 nula del guiado sin clasificador (:numref:`subsec_diffusion-images-guided`).
 
 <!--en:b5a2fb8a-->
-![El Diffusion Transformer. Izquierda: los parches de $4 \times 4$ se convierten en 49 tokens con posiciones aprendidas. Centro: un bloque DiT; la condición $\mathbf{c}$, suma de los embeddings de tiempo y etiqueta, fija un desplazamiento, una escala y una puerta para cada subcapa, y las puertas comienzan en cero. Derecha: una normalización adaptativa de capa final y una capa lineal inicializada a cero proyectan cada token a su parche.](../img/mdl-diffusion-dit-block.svg)
+![El Diffusion Transformer. Izquierda: los parches de $4 \times 4$ se convierten en 49 tokens con posiciones aprendidas. Centro: un bloque DiT; la condición $\mathbf{c}$, suma de los embeddings de tiempo y etiqueta, fija un desplazamiento, una escala y una puerta para cada subcapa, y las puertas comienzan en cero. Derecha: una normalización por capas adaptativa final y una capa lineal inicializada a cero proyectan cada token a su parche.](../img/mdl-diffusion-dit-block.svg)
 
 <!--en:1a2041f2-->
 `DiTBlock` construye el bloque a partir del `ViTBlock` de la
@@ -342,7 +342,7 @@ nula del guiado sin clasificador (:numref:`subsec_diffusion-images-guided`).
 
 <!--en:acf5df53-->
 `DiT` añade el embedding de parches, las posiciones aprendidas, los embeddings
-de tiempo y etiqueta, y la normalización adaptativa de capa y la capa lineal
+de tiempo y etiqueta, y la normalización por capas adaptativa y la capa lineal
 finales.
 
 <!--en:d3e06193-->
@@ -482,7 +482,7 @@ En resumen: para imágenes de baja resolución en las que la difusión en el esp
 ## Resumen
 
 <!--en:df3b398f-->
-La difusión latente comprime las imágenes mediante un autocodificador con regularización KL en una cuadrícula espacial de menor dimensión, cambia la escala de los latentes para que tengan desviación estándar unitaria y aplica la regresión estándar de difusión o de flow matching en el espacio latente. El autocodificador equilibra la tasa (dimensión latente), la distorsión (FD de reconstrucción) y la modelabilidad (la facilidad con que el modelo de difusión aprende la distribución latente): aumentar el peso KL $\beta$ hace que el decodificador tolere mejor las perturbaciones latentes aleatorias, pero empeora tanto la calidad de reconstrucción como la FD de las muestras generadas. En cuanto a la propia red troncal de eliminación de ruido, un Diffusion Transformer (DiT) tokeniza la imagen o la cuadrícula latente en parches e inyecta el condicionamiento mediante `adaLN-Zero`, una normalización adaptativa de capa con puertas residuales inicializadas a cero. Con presupuestos de cómputo pequeños en imágenes de $28 \times 28$, la U-Net convolucional supera a DiT con igual número de operaciones de punto flotante, mientras que DiT muestra una pendiente de mejora más pronunciada a medida que escala el cómputo por paso.
+La difusión latente comprime las imágenes mediante un autocodificador con regularización KL en una cuadrícula espacial de menor dimensión, cambia la escala de los latentes para que tengan desviación estándar unitaria y aplica la regresión estándar de difusión o de flow matching en el espacio latente. El autocodificador equilibra la tasa (dimensión latente), la distorsión (FD de reconstrucción) y la modelabilidad (la facilidad con que el modelo de difusión aprende la distribución latente): aumentar el peso KL $\beta$ hace que el decodificador tolere mejor las perturbaciones latentes aleatorias, pero empeora tanto la calidad de reconstrucción como la FD de las muestras generadas. En cuanto a la propia red troncal de eliminación de ruido, un Diffusion Transformer (DiT) tokeniza la imagen o la cuadrícula latente en parches e inyecta el condicionamiento mediante `adaLN-Zero`, una normalización por capas adaptativa con puertas residuales inicializadas a cero. Con presupuestos de cómputo pequeños en imágenes de $28 \times 28$, la U-Net convolucional supera a DiT con igual número de operaciones de punto flotante, mientras que DiT muestra una pendiente de mejora más pronunciada a medida que escala el cómputo por paso.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -500,8 +500,8 @@ La difusión latente comprime las imágenes mediante un autocodificador con regu
        uniforme cae entonces donde la señal todavía domina al ruido?
     1. [code] Entrene la U-Net latente sobre latentes multiplicados por $5c$ en
        lugar de $c$ y compare la FD decodificada. Relacione el resultado con la
-       forma en que la programación del ruido se desplaza con la resolución
-       (:numref:`subsec_diffusion-design-space-scales`).
+       forma en que la programación del ruido se desplaza
+       con la resolución (:numref:`subsec_diffusion-design-space-scales`).
    :exlabel:`ex_latent-scale-factor`
 
 <!--en:cf232065-->
@@ -576,9 +576,9 @@ La difusión latente comprime las imágenes mediante un autocodificador con regu
        los cálculos sobre tokens de un DiT multimodal corresponde a la
        descripción?
 
-    *La parte (b) está adaptada de CMU 10-423/623,
+    *El apartado (b) está adaptado de CMU 10-423/623,
     [Generative AI](https://www.cs.cmu.edu/~mgormley/courses/10423/),
-    Homework 4, Question 2.3 (Spring 2026).*
+    Homework 4, pregunta 2.3 (primavera de 2026).*
    :exlabel:`ex_latent-cross-attention`
 
 <!--en:52bc1f44-->
@@ -594,8 +594,8 @@ La difusión latente comprime las imágenes mediante un autocodificador con regu
     1. ¿Ayuda la salida de imagen limpia con anchura 32, donde un token contiene
        más valores que canales tiene la red, y se cierra la brecha con anchura
        256?
-    1. Explique el resultado con el argumento de la
-       :numref:`sec_diffusion-design-space`: una imagen reside cerca de un
+    1. Explique el resultado con el argumento
+       de la :numref:`sec_diffusion-design-space`: una imagen reside cerca de un
        conjunto de dimensión mucho menor que su recuento de píxeles, mientras
        que el ruido llena todas las dimensiones. Compare con el hallazgo de
        :citet:`Li.He.2026`.
@@ -608,7 +608,7 @@ La difusión latente comprime las imágenes mediante un autocodificador con regu
 Difusión latente y Diffusion Transformers (DiT)<br>**compresión perceptual (VAE) · tasa-distorsión-modelabilidad · cambio de escala de latentes · tokens de parches y adaLN-Zero · escalado de U-Net frente a DiT**
 
 <!--en:06d6c5fe-->
-::: {.slide title="Por qué la difusión en el espacio de píxeles choca con un muro de cómputo"}
+::: {.slide title="Por qué la difusión en píxeles choca con un límite de cómputo"}
 
 <!--en:e02fdbdc-->
 [Motivación]{.kicker}
@@ -712,7 +712,7 @@ Con los latentes reescalados $\mathbf{z}_0 = c\,(\boldsymbol\mu + \mathbf{s} \od
 - **Brecha de modelabilidad a $28 \times 28$:** Las muestras latentes decodificadas obtienen $\mathrm{FD} \approx 2.0$-$2.2$ frente a $\approx 1.5$ en la U-Net de píxeles y $\approx 0.7$ en las reconstrucciones del autocodificador.
 
 <!--en:bbed38e7-->
-::: {.slide title="Diagnóstico de la brecha latente: error del decodificador frente al de difusión"}
+::: {.slide title="Diagnóstico de la brecha latente: decodificador frente a difusión"}
 
 <!--en:61ec7853-->
 [Prueba de un peso KL 10× mayor (β = 10⁻³)]{.kicker}
@@ -727,7 +727,7 @@ Con los latentes reescalados $\mathbf{z}_0 = c\,(\boldsymbol\mu + \mathbf{s} \od
 - **Hipótesis B: Error de modelado de la difusión latente:** La propia U-Net de difusión comete grandes errores de distribución sobre el código latente comprimido de $7 \times 7 \times 4$.
 
 <!--en:f248b576-->
-::: {.slide title="Tolerancia a perturbaciones frente a calidad de las muestras de extremo a extremo"}
+::: {.slide title="Tolerancia a perturbaciones frente a calidad final de las muestras"}
 
 <!--en:822f9bb4-->
 [El compromiso de modelabilidad de Dieleman en acción]{.kicker}
@@ -763,10 +763,10 @@ Entrenar dos U-Net latentes (semillas 10 y 11) sobre los latentes de cada autoco
 ::: {.slide title="Condicionamiento de Transformers mediante adaLN-Zero"}
 
 <!--en:e48edd75-->
-[Normalización adaptativa de capa con puertas inicializadas a cero]{.kicker}
+[Normalización por capas adaptativa con puertas inicializadas a cero]{.kicker}
 
 <!--en:3532f00a-->
-¿Cómo deben dirigir el tiempo $t$ y la etiqueta de clase $y$ cada bloque Transformer? Peebles y Xie (2023) hallaron que la **normalización adaptativa de capa con puertas inicializadas a cero (`adaLN-Zero`)** supera a la atención cruzada y a la concatenación de tokens:
+¿Cómo deben dirigir el tiempo $t$ y la etiqueta de clase $y$ cada bloque Transformer? Peebles y Xie (2023) hallaron que la **normalización por capas adaptativa con puertas inicializadas a cero (`adaLN-Zero`)** supera a la atención cruzada y a la concatenación de tokens:
 
 <!--en:423d4fee-->
 - **Seis vectores de modulación por bloque:** Una capa lineal sobre $\mathrm{SiLU}(\mathbf{c})$ produce $(\mathbf{b}_1, \mathbf{a}_1, \mathbf{g}_1, \mathbf{b}_2, \mathbf{a}_2, \mathbf{g}_2) \in \mathbb{R}^{6d}$ compartidos por los $L$ tokens.
@@ -838,7 +838,7 @@ Ocho muestras generadas desde el mismo ruido inicial en los cuatro modelos en p�
 - **Por qué el ojo humano necesita la FD:** Aunque 8 miniaturas parecen visualmente comparables entre la fila 1 (`DiT-S`, $\mathrm{FD} \approx 4.7$) y la fila 4 (`U-Net 64`, $\mathrm{FD} \approx 1.5$), la FD sobre $5{,}000$ muestras detecta distorsiones sutiles de bordes y deriva de la covarianza.
 
 <!--en:6845be1f-->
-::: {.slide title="Combinación de latentes y Transformers: cuándo conviene cada uno" layout="tight"}
+::: {.slide title="Latentes y Transformers: cuándo conviene cada arquitectura" layout="tight"}
 
 <!--en:f15aef4a-->
 [Matriz de decisión arquitectónica]{.kicker}
@@ -853,19 +853,19 @@ Ocho muestras generadas desde el mismo ruido inicial en los cuatro modelos en p�
 - **DiT en píxeles con parches grandes (Li y He, 2026):** Predecir $\hat{\mathbf{x}}_0$ limpio para eliminar por proyección el ruido ortogonal de alta dimensión.
 
 <!--en:8c44d4c2-->
-::: {.slide title="Combinación de latentes y Transformers: cuándo conviene cada uno (código)" layout="tight"}
+::: {.slide title="Latentes y Transformers: cuándo conviene cada arquitectura (código)" layout="tight"}
 
 <!--en:f15aef4a-2-->
 [Matriz de decisión arquitectónica]{.kicker}
 
 <!--en:0d017295-->
-::: {.slide title="Repaso de conceptos: cambio de escala latente, adaLN-Zero y tokens"}
+::: {.slide title="Repaso de conceptos: escala latente, adaLN-Zero y tokens"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:560552b6-->
-Comprobar la comprensión de los autocodificadores de difusión latente y los Diffusion Transformers:
+Preguntas de repaso sobre los autocodificadores de difusión latente y los Diffusion Transformers:
 
 <!--en:14ca7d79-->
 1. **Factor de escala $0.18215$ de Stable Diffusion:** Stable Diffusion multiplica los latentes de su autocodificador por $c = 0.18215$ antes de sumar ruido gaussiano de varianza unitaria. ¿Cuál era la desviación estándar sin escalar $\varsigma$ de los latentes y en cuántos nats desplazaría la log-SNR $\lambda_t$ omitir $c$?
@@ -883,7 +883,7 @@ Comprobar la comprensión de los autocodificadores de difusión latente y los Di
 2. Cada `DiTBlock` calcula la identidad exacta ($\mathbf{g}_1 = \mathbf{g}_2 = \mathbf{0}$), por lo que la red devuelve `self.out(self.ln(patch(x) + pos))`: una proyección lineal **distinta de cero** de los parches de entrada normalizados que es completamente **independiente del tiempo $t$**.
 
 <!--en:a993a288-->
-::: {.slide title="Repaso de conceptos: cambio de escala latente, adaLN-Zero y tokens (cont.)"}
+::: {.slide title="Repaso de conceptos: escala latente, adaLN-Zero y tokens (cont.)"}
 
 <!--en:929b7671-2-->
 [Comprobación de lo aprendido]{.kicker}

@@ -14,7 +14,7 @@ En esta sección examinamos qué cambió entre 2015 y 2022 e implementamos cada 
 ## Recetas de entrenamiento de 2015 a 2022
 
 <!--en:8981fbca-->
-La receta original de ResNet de 2015 ya se había ajustado con cuidado. Combinaba descenso de gradiente estocástico (stochastic gradient descent, SGD) con momentum (:numref:`sec_efficient_cnns`), decaimiento de pesos (weight decay), decaimiento escalonado de la tasa de aprendizaje (se dividía por 10 en dos ocasiones) y recortes aleatorios con volteos horizontales :cite:`He.Zhang.Ren.ea.2016`. En los años siguientes, la comunidad investigadora volvió a estudiar cada componente del pipeline, primero por separado y luego en combinaciones que se evaluaron sistemáticamente a gran escala :cite:`He.Zhang.Zhang.ea.2019,wightman2021resnet`. La :numref:`tab_recipe_2015_2022` compara la receta de referencia de 2015 con una representativa de principios de la década de 2020. A continuación explicamos e implementamos cada componente nuevo.
+La receta original de ResNet de 2015 ya se había ajustado con cuidado. Combinaba SGD con momentum (:numref:`sec_efficient_cnns`), decaimiento de pesos, decaimiento escalonado de la tasa de aprendizaje (se dividía por 10 en dos ocasiones) y recortes aleatorios con volteos horizontales :cite:`He.Zhang.Ren.ea.2016`. En los años siguientes, la comunidad investigadora volvió a estudiar cada componente del pipeline, primero por separado y luego en combinaciones que se evaluaron sistemáticamente a gran escala :cite:`He.Zhang.Zhang.ea.2019,wightman2021resnet`. La :numref:`tab_recipe_2015_2022` compara la receta de referencia de 2015 con una representativa de principios de la década de 2020. A continuación explicamos e implementamos cada componente nuevo.
 
 <!--en:a9e73cbd-->
 :Una receta de 2015 para ImageNet y una receta representativa de principios de la década de 2020 que alcanza una exactitud alta. La última columna no constituye un estándar universal. Las recetas que dan buenos resultados siguen variando según el modelo y el presupuesto de cómputo.
@@ -50,7 +50,7 @@ En segundo lugar, la fila del optimizador muestra que ahora hay más opciones, s
 ## Implementación de los ingredientes
 
 <!--en:98edfcd0-->
-Cada ingrediente de las recetas modernas requiere solo unas líneas de código. A continuación implementamos el suavizado de etiquetas (label smoothing), la programación cosenoidal de la tasa de aprendizaje con calentamiento (warmup), Mixup, la profundidad estocástica y el promedio exponencial de los pesos. (Omitimos RandAugment :cite:`cubuk2020randaugment`, que aplica secuencias aleatorias de transformaciones habituales de imágenes con una intensidad ajustable. En la práctica basta con llamar a una función de una biblioteca de preprocesamiento. Lo importante es ajustar la intensidad).
+Cada ingrediente de las recetas modernas requiere solo unas líneas de código. A continuación implementamos el suavizado de etiquetas, la programación cosenoidal de la tasa de aprendizaje con calentamiento, Mixup, la profundidad estocástica y el promedio exponencial de los pesos. (Omitimos RandAugment :cite:`cubuk2020randaugment`, que aplica secuencias aleatorias de transformaciones habituales de imágenes con una intensidad ajustable. En la práctica basta con llamar a una función de una biblioteca de preprocesamiento. Lo importante es ajustar la intensidad).
 
 <!--en:b3b9e624-->
 ### Suavizado de etiquetas
@@ -119,7 +119,7 @@ Con $\rho = 0.9$ (un horizonte de unos 10 pasos), el peso de la copia auxiliar s
 Combinemos ahora estos ingredientes y comparemos las dos recetas en una misma arquitectura. Usamos la ResNet-18 de la :numref:`sec_resnet`, que reconstruimos a partir de `d2l.Residual` con la inicialización de He (:numref:`sec_numerical_stability`). Para el entrenamiento elegimos al azar un subconjunto de 10 000 imágenes de Fashion-MNIST y cambiamos su tamaño a $96 \times 96$. En cada ejecución usamos el mismo subconjunto para ambas recetas. Con menos ejemplos de entrenamiento, la regularización tiene mayor efecto y podemos repetir el experimento en poco tiempo. Ambas recetas calculan la tasa de aprendizaje de cada paso directamente a partir de `lr` y `num_steps`.
 
 <!--en:fea68a3a-->
-Los dos modelos comparten la arquitectura y la partición de entrenamiento, pero sus recetas de optimización y regularización son completamente distintas. La *receta A* sigue la práctica de 2015. Durante 30 épocas usa SGD con momentum de 0.9, decaimiento acoplado de pesos de $5 \times 10^{-4}$ y la pérdida de entropía cruzada habitual. La tasa de aprendizaje alcanza su máximo de 0.05 tras dos épocas de calentamiento lineal y se divide por 10 al llegar al 60 % y al 85 % del entrenamiento. (El breve calentamiento de dos épocas es un pequeño ajuste moderno para estabilizar el entrenamiento. :citet:`Goyal.Dollar.Girshick.ea.2017` introdujeron el calentamiento para SGD con minilotes grandes. Sin él, SGD con normalización por lotes y una tasa de aprendizaje de 0.05 divergió en la época 1 en aproximadamente un tercio de las ejecuciones). La *receta moderna compacta* usa AdamW con un decaimiento de pesos de 0.05 y una tasa de aprendizaje máxima de 0.002, con tres épocas de calentamiento seguidas de un decaimiento cosenoidal. Combina el suavizado de etiquetas ($\epsilon = 0.1$) con Mixup ($\alpha = 0.2$) y prolonga el entrenamiento a 45 épocas porque la regularización moderna requiere más tiempo. Para limitar el tiempo de ejecución, probamos solo parte de los ingredientes y prescindimos de RandAugment, CutMix, la profundidad estocástica y la EMA.
+Los dos modelos comparten la arquitectura y la partición de entrenamiento, pero sus recetas de optimización y regularización son completamente distintas. La *receta A* sigue la práctica de 2015. Durante 30 épocas usa SGD con momentum de 0.9, decaimiento de pesos acoplado de $5 \times 10^{-4}$ y la pérdida de entropía cruzada habitual. La tasa de aprendizaje alcanza su máximo de 0.05 tras dos épocas de calentamiento lineal y se divide por 10 al llegar al 60 % y al 85 % del entrenamiento. (El breve calentamiento de dos épocas es un pequeño ajuste moderno para estabilizar el entrenamiento. :citet:`Goyal.Dollar.Girshick.ea.2017` introdujeron el calentamiento para SGD con minilotes grandes. Sin él, SGD con normalización por lotes y una tasa de aprendizaje de 0.05 divergió en la época 1 en aproximadamente un tercio de las ejecuciones). La *receta moderna compacta* usa AdamW con un decaimiento de pesos de 0.05 y una tasa de aprendizaje máxima de 0.002, con tres épocas de calentamiento seguidas de un decaimiento cosenoidal. Combina el suavizado de etiquetas ($\epsilon = 0.1$) con Mixup ($\alpha = 0.2$) y prolonga el entrenamiento a 45 épocas porque la regularización moderna requiere más tiempo. Para limitar el tiempo de ejecución, probamos solo parte de los ingredientes y prescindimos de RandAugment, CutMix, la profundidad estocástica y la EMA.
 
 <!--en:f5fb9f2a-->
 La diferencia de un factor de 100 entre los dos valores de decaimiento de pesos (0.05 frente a $5 \times 10^{-4}$) puede llevar a engaño. La contracción por paso, expresada como fracción de cada peso, es el producto de la tasa de aprendizaje por el decaimiento de pesos. Con la tasa máxima, esa fracción vale $0.002 \times 0.05 = 10^{-4}$ para AdamW y $0.05 \times 5 \times 10^{-4} = 2.5 \times 10^{-5}$ para SGD. El momentum puede multiplicar hasta por diez el efecto en SGD, de modo que su decaimiento efectivo resulta mayor. Por último, ambas recetas calculan la pérdida de validación con la entropía cruzada habitual sobre imágenes de validación sin mezclar. El suavizado de etiquetas y Mixup solo modifican la función objetivo del entrenamiento.
@@ -155,13 +155,13 @@ En cada par de ejecuciones con el mismo subconjunto de 10 000 imágenes, `Modern
 2. **Nunca compare directamente las pérdidas de entrenamiento de distintas recetas:** Con `ClassicRecipe`, la pérdida de entrenamiento cae rápidamente hacia cero. A medida que los logits reflejan un exceso de confianza, la pérdida de validación vuelve a subir hasta situarse entre 0.4 y 0.5. Con `ModernRecipe`, la pérdida de validación baja de 0.4, mientras que la pérdida de entrenamiento se mantiene *por encima* de la de validación porque Mixup y el suavizado de etiquetas hacen que la función objetivo del entrenamiento se evalúe con ejemplos mezclados y valores objetivo suavizados.
 
 <!--en:fc4d6290-->
-3. **Interpretación de las tablas de clasificación publicadas:** Cambiar solo la receta de entrenamiento puede variar en $>4$ puntos la exactitud en ImageNet de una misma ResNet-50 :cite:`wightman2021resnet`. Por eso, atribuir a la arquitectura una mejora de 1 punto respecto al resultado de un modelo de referencia tomado de un artículo anterior confunde el efecto de la receta con el de la arquitectura. Incluso con recetas idénticas, influyen el ruido del conjunto de prueba y la ambigüedad de las imágenes de ImageNet que contienen varios objetos :cite:`Recht.Roelofs.Schmidt.ea.2019,beyer2020imagenetreal`. Por ello, transferir la red troncal (backbone) a tareas de detección o segmentación suele revelar mejor su calidad que las diferencias de menos de un punto en la exactitud top-1 de ImageNet.
+3. **Interpretación de las tablas de clasificación publicadas:** Cambiar solo la receta de entrenamiento puede variar en $>4$ puntos la exactitud en ImageNet de una misma ResNet-50 :cite:`wightman2021resnet`. Por eso, atribuir a la arquitectura una mejora de 1 punto respecto al resultado de un modelo de referencia tomado de un artículo anterior confunde el efecto de la receta con el de la arquitectura. Incluso con recetas idénticas, influyen el ruido del conjunto de prueba y la ambigüedad de las imágenes de ImageNet que contienen varios objetos :cite:`Recht.Roelofs.Schmidt.ea.2019,beyer2020imagenetreal`. Por ello, transferir la red troncal a tareas de detección o segmentación suele revelar mejor su calidad que las diferencias de menos de un punto en la exactitud top-1 de ImageNet.
 
 <!--en:30ac03ff-->
 ## Resumen
 
 <!--en:9f75b629-->
-Entre 2015 y los primeros años de la década de 2020, las recetas de entrenamiento para redes convolucionales cambiaron en todos sus aspectos. Incorporaron optimizadores adaptativos con decaimiento desacoplado de pesos (AdamW, LAMB), programación cosenoidal de la tasa de aprendizaje con calentamiento, RandAugment, Mixup y CutMix, suavizado de etiquetas, profundidad estocástica, entrenamientos más largos y una media móvil exponencial (EMA) de los pesos. Una de estas recetas combinó LAMB, una programación cosenoidal de la tasa de aprendizaje, RandAugment con Mixup y CutMix y profundidad estocástica durante 600 épocas, sin promedio de pesos. Con ella, la exactitud de una ResNet-50 sin modificar pasó del 76.1 % al 80.4 % en ImageNet. Cada ingrediente requiere pocas líneas de código. Una receta compacta que combina algunos de ellos mejora de forma sistemática la exactitud de ResNet-18 en `FashionMNIST10k`. En la :numref:`sec_convnext` mantendremos fija la receta moderna y modificaremos paso a paso la arquitectura de ResNet.
+Entre 2015 y los primeros años de la década de 2020, las recetas de entrenamiento para redes convolucionales cambiaron en todos sus aspectos. Incorporaron optimizadores adaptativos con decaimiento de pesos desacoplado (AdamW, LAMB), programación cosenoidal de la tasa de aprendizaje con calentamiento, RandAugment, Mixup y CutMix, suavizado de etiquetas, profundidad estocástica, entrenamientos más largos y una media móvil exponencial (EMA) de los pesos. Una de estas recetas combinó LAMB, una programación cosenoidal de la tasa de aprendizaje, RandAugment con Mixup y CutMix y profundidad estocástica durante 600 épocas, sin promedio de pesos. Con ella, la exactitud de una ResNet-50 sin modificar pasó del 76.1 % al 80.4 % en ImageNet. Cada ingrediente requiere pocas líneas de código. Una receta compacta que combina algunos de ellos mejora de forma sistemática la exactitud de ResNet-18 en `FashionMNIST10k`. En la :numref:`sec_convnext` mantendremos fija la receta moderna y modificaremos paso a paso la arquitectura de ResNet.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -213,16 +213,16 @@ Recetas modernas de entrenamiento para redes convolucionales<br>**AdamW · calen
 [Ingredientes de la receta moderna]{.kicker}
 
 <!--en:620a13b1-->
-- **Datos y pasada hacia adelante:** RandAugment + Mixup + CutMix + profundidad estocástica (`drop_path`)
+- **Datos y pasada hacia adelante:** RandAugment + Mixup + CutMix + profundidad estocástica (`drop_path`).
 
 <!--en:c48ef72c-->
-- **Función objetivo y optimizador:** Suavizado de etiquetas ($\epsilon = 0.1$) + AdamW o LAMB (decaimiento desacoplado de pesos) + calentamiento lineal seguido de un decaimiento cosenoidal de medio período durante un total de 300-600 épocas
+- **Función objetivo y optimizador:** Suavizado de etiquetas ($\epsilon = 0.1$) + AdamW o LAMB (decaimiento de pesos desacoplado) + calentamiento lineal seguido de un decaimiento cosenoidal de medio período durante un total de 300-600 épocas.
 
 <!--en:eff40975-->
 - **Checkpoint:** A menudo se usa la copia auxiliar $\bar{\boldsymbol{\theta}}_T$, que contiene la media móvil exponencial (EMA) de los pesos. La ejecución en la que ResNet-50 alcanzó el $80.4\%$ prescindió de la EMA.
 
 <!--en:b09bebf5-->
-::: {.slide title="Decaimiento desacoplado de pesos en AdamW frente al decaimiento acoplado de pesos en SGD"}
+::: {.slide title="Decaimiento de pesos desacoplado en AdamW frente al decaimiento de pesos acoplado en SGD"}
 
 <!--en:9d99e476-->
 [Funcionamiento del optimizador]{.kicker}
@@ -250,7 +250,7 @@ Con la entropía cruzada habitual y valores objetivo one-hot ($-\log p_y$), acer
 - **Margen óptimo finito entre logits:** La pérdida alcanza su mínimo cuando $p_y^* = 1 - \epsilon + \epsilon/K$ y $p_k^* = \epsilon/K$ ($k \neq y$). El margen entre logits vale entonces exactamente $z_y^* - z_k^* = \log\bigl(1 + \frac{K(1-\epsilon)}{\epsilon}\bigr)$ (p. ej., $\approx 3.33$ para $K=3, \epsilon=0.1$).
 
 <!--en:20733a37-->
-- **Penalización del exceso de confianza:** Para los logits $(10, 0, 0)$, el suavizado con $\epsilon=0.1$ eleva la pérdida de $0.0001$ a $0.67$ y favorece una menor separación entre los logits.
+- **Penalización del exceso de confianza:** Para los logits $(10, 0, 0)$, el suavizado con $\epsilon=0.1$ eleva la pérdida de $0.0001$ a $0.67$ y favorece una menor separación entre los logits:
 
 <!--en:a4e33015-->
 ::: {.slide title="Decaimiento escalonado frente a decaimiento cosenoidal con calentamiento lineal"}
@@ -361,7 +361,7 @@ Cerca de la convergencia, el ruido de minilote hace que los parámetros del mode
 `ClassicRecipe` y `ModernRecipe` comparten `ResNet18` y solo difieren en dos métodos:
 
 <!--en:34f62700-->
-::: {.slide title="Implementación de las recetas: programación de la tasa de aprendizaje y decaimiento acoplado de pesos" only="tensorflow"}
+::: {.slide title="Implementación de las recetas: programación de la tasa de aprendizaje y decaimiento de pesos acoplado" only="tensorflow"}
 
 <!--en:bf90e49c-2-->
 [Implementación de las recetas]{.kicker}
@@ -442,7 +442,7 @@ Tres cálculos para comprobar la comprensión de las recetas modernas de entrena
 3. BatchNorm acumuló `moving_mean` y `moving_var` a partir de los pesos que actualizaba el optimizador, $\boldsymbol{\theta}_t$, con $\rho_{\text{BN}} = 0.9$ (ventana de 10 pasos). Al evaluar se usan otros pesos, los suavizados $\bar{\boldsymbol{\theta}}_t$. Se pueden mantener copias auxiliares de los búferes de BatchNorm con la EMA o hacer una pasada hacia adelante por los lotes de entrenamiento con $\bar{\boldsymbol{\theta}}$ fijo para recalcular las estadísticas de BatchNorm.
 
 <!--en:489f0ab3-->
-::: {.slide title="Resumen: puntos clave sobre las recetas modernas de entrenamiento"}
+::: {.slide title="Resumen: ideas clave sobre las recetas modernas de entrenamiento"}
 
 <!--en:d018528e-->
 [Resumen]{.kicker}

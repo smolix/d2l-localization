@@ -2,7 +2,7 @@
 # Aprendizaje a partir de demostraciones
 
 <!--en:6b6b50e3-->
-Todos los modelos de la parte Fundamentos aprendieron a partir de ejemplos etiquetados, como una imagen con su clase o una oración con la palabra que le sigue. En la sección anterior vimos cuánto pierde un agente cuando nadie le proporciona etiquetas y tiene que probar acciones que dan malos resultados para descubrir cuáles funcionan bien. A menudo, alguien puede mostrarnos qué hacer. Supongamos que registramos lo que ve y hace un conductor experto. En cada instante guardamos la imagen de la cámara y el ángulo de dirección que elige en respuesta. ¿Podríamos entrenar una política (policy) de conducción con estos pares del mismo modo que entrenamos un clasificador con Fashion-MNIST, con la imagen como entrada y el ángulo de dirección como etiqueta?
+Todos los modelos de la parte Fundamentos aprendieron a partir de ejemplos etiquetados, como una imagen con su clase o una oración con la palabra que le sigue. En la sección anterior vimos cuánto pierde un agente cuando nadie le proporciona etiquetas y tiene que probar acciones que dan malos resultados para descubrir cuáles funcionan bien. A menudo, alguien puede mostrarnos qué hacer. Supongamos que registramos lo que ve y hace un conductor experto. En cada instante guardamos la imagen de la cámara y el ángulo de dirección que elige en respuesta. ¿Podríamos entrenar una política de conducción con estos pares del mismo modo que entrenamos un clasificador con Fashion-MNIST, con la imagen como entrada y el ángulo de dirección como etiqueta?
 
 <!--en:9d6af0a1-->
 Dean Pomerleau construyó una red de este tipo en Carnegie Mellon a finales de la década de 1980. Su red ALVINN, con una sola capa oculta, determinaba en qué dirección girar a partir de imágenes de la carretera y condujo una furgoneta por una de esas carreteras :cite:`Pomerleau.1989`. Una versión posterior aprendió a conducir en unos minutos al observar cómo lo hacía una persona :cite:`Pomerleau.1991`. Hoy llamamos *clonación de comportamiento* (behavior cloning) a este método. Basta con poder registrar las decisiones de un experto. El método prescinde de un modelo del entorno y de una recompensa, y es la forma más común de aprender de un experto. El ajuste fino (fine-tuning) de un modelo de lenguaje con respuestas seleccionadas es un caso de clonación de comportamiento. El texto generado hasta el momento es el estado y el siguiente token es la acción.
@@ -104,7 +104,7 @@ La falta de cobertura es un problema distinto. En hielo resbaladizo, hasta el ex
 Con un solo episodio, aproximadamente uno de cada tres conjuntos de datos produce un clon cuya tasa de éxito es inferior a la mitad de la del experto. Con tres episodios, esto ocurre en uno o dos de cada cien conjuntos y, con diez episodios, en ninguno de los 200. La falta de cobertura desaparece a medida que se acumulan datos del experto. El cambio de distribución persiste porque los errores del clon lo llevan a estados que el experto nunca visita.
 
 <!--en:97eac60b-->
-## Error acumulado
+## Acumulación del error
 
 <!--en:e48dbf40-->
 ### Crecimiento cuadrático y lineal del error
@@ -113,7 +113,7 @@ Con un solo episodio, aproximadamente uno de cada tres conjuntos de datos produc
 En el lago sin deslizamientos, el camino del experto consta de seis movimientos. ¿Cómo crece el costo de un error por paso cuando la tarea es más larga? El aprendizaje supervisado acota la probabilidad de equivocarse en una decisión. En una tarea secuencial, un error temprano cambia todos los estados posteriores y puede hacer que se pierdan todas las recompensas restantes. Las demostraciones aportan muestras de estados de las distribuciones del experto $d^{\pi^*}_t$, de modo que la clonación de comportamiento solo controla la tasa de error del clon en esas distribuciones.
 
 <!--en:f6d9ac75-->
-**Proposición (error acumulado).** *Consideremos una tarea episódica de $T$ pasos con recompensas en $[0, 1]$ en cada paso. Sea $\hat\pi$ una política que, en cada paso $t$, discrepa del experto con probabilidad a lo sumo $\varepsilon$ cuando el estado se extrae de la distribución del experto $d^{\pi^*}_t$. (i) El retorno esperado del experto supera al de $\hat\pi$ en como máximo $\varepsilon T(T+1)/2 \leq \varepsilon T^2$. Existen tareas en las que la pérdida de retorno es de este orden siempre que $\varepsilon T \leq 1$. (ii) Supongamos ahora que $\hat\pi$ discrepa del experto con probabilidad a lo sumo $\varepsilon$ cuando el estado se extrae de su propia distribución $d^{\hat\pi}_t$. Si tomar una acción equivocada y seguir después la política del experto cuesta como máximo $u$, la pérdida de retorno es como máximo $u \varepsilon T$* :cite:`Ross.Bagnell.2010`.
+**Proposición (acumulación del error).** *Consideremos una tarea episódica de $T$ pasos con recompensas en $[0, 1]$ en cada paso. Sea $\hat\pi$ una política que, en cada paso $t$, discrepa del experto con probabilidad a lo sumo $\varepsilon$ cuando el estado se extrae de la distribución del experto $d^{\pi^*}_t$. (i) El retorno esperado del experto supera al de $\hat\pi$ en como máximo $\varepsilon T(T+1)/2 \leq \varepsilon T^2$. Existen tareas en las que la pérdida de retorno es de este orden siempre que $\varepsilon T \leq 1$. (ii) Supongamos ahora que $\hat\pi$ discrepa del experto con probabilidad a lo sumo $\varepsilon$ cuando el estado se extrae de su propia distribución $d^{\hat\pi}_t$. Si tomar una acción equivocada y seguir después la política del experto cuesta como máximo $u$, la pérdida de retorno es como máximo $u \varepsilon T$* :cite:`Ross.Bagnell.2010`.
 
 <!--en:e717e562-->
 **Demostración.** (i) Ejecutemos $\hat\pi$ y la política del experto desde el mismo estado inicial y con la misma realización del azar del entorno. Así, las trayectorias coinciden hasta que $\hat\pi$ elige por primera vez una acción que el experto no elegiría. El estado del experto en el paso $t$ sigue la distribución $d^{\pi^*}_t$. El primer desacuerdo puede ocurrir en el paso $t$ solo si $\hat\pi$ discrepa del experto en ese estado, lo que ocurre con probabilidad a lo sumo $\varepsilon$. A partir de entonces, $\hat\pi$ puede perder como máximo las recompensas de los pasos $t, \ldots, T$, que son $T-t+1$ en total. Al sumar sobre $t$, obtenemos una diferencia de retorno de a lo sumo $\sum_{t=1}^{T} \varepsilon (T-t+1) = \varepsilon T(T+1)/2$. (ii) Sea $\pi_k$ la política que sigue a $\hat\pi$ durante los primeros $k$ pasos y al experto a partir de entonces. Así, $\pi_0$ es la política del experto y $\pi_T$ es $\hat\pi$. Dos políticas híbridas consecutivas, $\pi_{k-1}$ y $\pi_k$, solo difieren en la elección de la acción del paso $k$, cuyo estado sigue la distribución $d^{\hat\pi}_k$. La probabilidad de que esa acción difiera de la del experto es a lo sumo $\varepsilon$. Si se sigue después la política del experto, el desacuerdo cuesta a lo sumo $u$. El retorno del experto menos el de $\hat\pi$ es la suma de las $T$ diferencias de retorno entre políticas híbridas consecutivas. Por tanto, esa diferencia total es a lo sumo $u \varepsilon T$. $\blacksquare$
@@ -232,10 +232,10 @@ La clonación de comportamiento ajusta una política $\pi_\theta(a \mid s)$ a lo
 [Discusiones](https://d2l.discourse.group/t/36796)
 
 <!--en:2c4e9eab-->
-Aprendizaje a partir de demostraciones<br>**clonación de comportamiento · cambio en la distribución de las covariables y cambio de distribución · crecimiento cuadrático del error acumulado · DAgger · ajuste fino supervisado y destilación**
+Aprendizaje a partir de demostraciones<br>**clonación de comportamiento · cambio en la distribución de las covariables y cambio de distribución · acumulación cuadrática del error · DAgger · ajuste fino supervisado y destilación**
 
 <!--en:61882b83-->
-::: {.slide title="Por qué un clon con un 82 % de exactitud solo alcanza la meta en el 66 % de los episodios"}
+::: {.slide title="Por qué un clon con 82 % de exactitud acierta solo el 66 %"}
 
 <!--en:b0445376-->
 [Motivación y modelo mental]{.kicker}
@@ -286,7 +286,7 @@ Una **demostración** es una trayectoria del experto $(s_0, a_0^*, s_1, a_1^*, \
 ::: {.slide title="Paso de ascenso en la log-verosimilitud ponderada"}
 
 <!--en:cbdfc1b3-->
-[Operación básica común para optimizar la política]{.kicker}
+[Primitiva común de optimización de políticas]{.kicker}
 
 <!--en:628ece46-->
 Tanto la clonación de comportamiento como los métodos de gradiente de política (§{sec_policygradient}–§{sec_deeprl}) usan `policy_step` para dar un paso de ascenso que maximiza la función objetivo $\frac{1}{n}\sum_{i=1}^n w_i \log \pi_\theta(a_i \mid s_i)$:
@@ -301,7 +301,7 @@ Tanto la clonación de comportamiento como los métodos de gradiente de polític
 [Control del error de clasificación en el conjunto de entrenamiento]{.kicker}
 
 <!--en:963d33d3-->
-Para reproducir errores propios de los clasificadores reales (capacidad limitada, estados indistinguibles por sus características o ruido en las etiquetas asignadas por personas), `clone` se detiene cuando la tasa media de desacuerdo en el conjunto de entrenamiento es menor o igual que $\varepsilon = 0.20$:
+Para reproducir errores propios de los clasificadores reales (capacidad limitada, aliasing de características o ruido en las etiquetas asignadas por personas), `clone` se detiene cuando la tasa media de desacuerdo en el conjunto de entrenamiento es menor o igual que $\varepsilon = 0.20$:
 
 <!--en:77dca41a-->
 - **Filas con y sin demostraciones:** Tras catorce pasos de Adam, en cada casilla con demostraciones (como $s = 9$) se obtiene $\pi_{\textrm{bc}}(a^* \mid s) = 0.818$ ($\varepsilon = 0.182$). En la casilla sin demostraciones $s = 10$, el gradiente es cero y la distribución sigue siendo uniforme ($0.250$ por acción). Allí, el clon elige una acción distinta de la de $\pi^*$ en $3/4$ de los casos.
@@ -361,7 +361,7 @@ Sobre hielo *resbaladizo*, el propio experto se desliza hasta casillas distintas
 - **El cambio de distribución persiste para todo $n$:** Incluso con infinitos datos del experto ($n \to \infty$), los estados fuera del soporte de su distribución ($d^{\pi^*}(s) = 0$) nunca reciben etiquetas.
 
 <!--en:a36a2b43-->
-::: {.slide title="Teorema del error acumulado"}
+::: {.slide title="Teorema de acumulación del error"}
 
 <!--en:4d30d636-->
 [Crecimiento cuadrático o lineal de la pérdida de retorno con el horizonte]{.kicker}
@@ -430,7 +430,7 @@ Al convertir en absorbentes las casillas no terminales fuera del camino, se iden
 - **Datos acumulados de todas las rondas:** Incorporar los pares reetiquetados al conjunto acumulado $\mathcal{D}_k = \mathcal{D}_{k-1} \cup \mathcal{D}_{\textrm{new}}$ y volver a ajustar $\hat{\pi}_{k+1}$ con los datos de todas las rondas.
 
 <!--en:d985e8e8-->
-::: {.slide title="Cuatro rondas de DAgger compensan la caída de la tasa de éxito por los desvíos del camino"}
+::: {.slide title="Cuatro rondas de DAgger recuperan la pérdida fuera del camino"}
 
 <!--en:fbcd4abc-->
 [Convergencia empírica a la tasa máxima de éxito con cobertura completa]{.kicker}
@@ -475,13 +475,13 @@ En el MDP de §{sec_mdp}, donde cada acción es un token, las etapas habituales 
 [Comprobación de lo aprendido]{.kicker}
 
 <!--en:7a1a4355-->
-Preguntas para comprobar lo aprendido sobre el cambio de distribución, el error acumulado y DAgger:
+Preguntas sobre el cambio de distribución, la acumulación del error y DAgger:
 
 <!--en:2ca377af-->
 1. **Aumento del conjunto de datos:** En FrozenLake sin deslizamientos, ¿por qué al ampliar de $3$ a $1{,}000$ episodios del experto el conjunto de datos de la clonación de comportamiento, la tasa de éxito del clon que muestrea sus acciones sigue siendo exactamente $0.660$?
 
 <!--en:5eb90420-->
-2. **Cota cuadrática frente a cota lineal:** ¿En qué condiciones de la tarea la cota de la parte (ii) de la proposición sobre el error acumulado ($u\,\varepsilon\,T$) vuelve a ser de orden cuadrático $O(\varepsilon\,T^2)$, incluso si la tasa de error $\varepsilon$ es baja bajo la distribución $d_t^{\hat{\pi}}$?
+2. **Cota cuadrática frente a cota lineal:** ¿En qué condiciones de la tarea la cota de la parte (ii) de la proposición de acumulación del error ($u\,\varepsilon\,T$) vuelve a ser de orden cuadrático $O(\varepsilon\,T^2)$, incluso si la tasa de error $\varepsilon$ es baja bajo la distribución $d_t^{\hat{\pi}}$?
 
 <!--en:1bf2b8bd-->
 3. **Cómo reducir la diferencia restante:** Tras 4 rondas de DAgger en FrozenLake sin deslizamientos, la tasa de éxito del aprendiz se estabiliza en $0.735$. ¿Qué debe cambiar para que la tasa de éxito pase de $0.735$ a un valor más cercano a $1.000$?

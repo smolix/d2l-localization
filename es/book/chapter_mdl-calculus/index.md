@@ -49,8 +49,8 @@ lineales y cuadráticas de una función, en una variable
 (:numref:`sec_mdl-single_variable_calculus`) y luego en varias
 (:numref:`sec_mdl-multivariable_calculus`), para poder acotar los tamaños de
 paso seguros y distinguir un mínimo de un punto de silla. A continuación,
-seguimos la regla de la cadena desde una suma sobre caminos en un grafo de
-cálculo (:numref:`sec_mdl-chain-rule-graphs`) hasta los productos de las
+seguimos la regla de la cadena desde una suma sobre caminos en un grafo
+computacional (:numref:`sec_mdl-chain-rule-graphs`) hasta los productos de las
 matrices jacobianas de cada capa (:numref:`sec_mdl-matrix-calculus`) y, por
 último, hasta los algoritmos que las multiplican de forma automática
 (:numref:`sec_mdl-matrix-calculus-autodiff`). La última parte introduce la
@@ -65,7 +65,7 @@ abren varias secciones. Omitimos el cálculo vectorial más allá del gradiente
 para las ecuaciones diferenciales, véase el :numref:`chap_mdl-dynamics`.
 
 <!--en:fe9487c3-->
-Cálculo y diferenciación automática: de los modelos locales a la retropropagación<br>**Aproximaciones de Taylor · lema de descenso · gradientes y hessianas · grafos de cálculo · cálculo matricial · diferenciación automática · gradientes de esperanzas**
+Cálculo y diferenciación automática: de los modelos locales a la retropropagación<br>**aproximaciones de Taylor · lema de descenso · gradientes y hessianas · grafos computacionales · cálculo matricial · diferenciación automática · gradientes de esperanzas**
 
 <!--en:e98fefaa-->
 ::: {.slide title="Dos preguntas clave detrás de cada paso de entrenamiento"}
@@ -92,13 +92,13 @@ Cálculo y diferenciación automática: de los modelos locales a la retropropaga
 - **Pilar 2: productos de matrices jacobianas en modo inverso (§§{sec_mdl-chain-rule-graphs}–§{num:sec_mdl-matrix-calculus-autodiff}):** Asociar $((\mathbf{u}^\top\mathbf{J}_K)\mathbf{J}_{K-1})\cdots\mathbf{J}_1$ desde la salida hacia atrás calcula todos los gradientes en $O(1)$ barridos.
 
 <!--en:3893726c-->
-- **Pilar 3: derivación de esperanzas (§§{sec_mdl-integral_calculus}–§{num:sec_mdl-expectation-gradients}):** Función score (REINFORCE) frente a reparametrización por trayectoria: compromiso entre generalidad y varianza de Monte Carlo.
+- **Pilar 3: derivación de esperanzas (§§{sec_mdl-integral_calculus}–§{num:sec_mdl-expectation-gradients}):** Función score (REINFORCE) frente a reparametrización: compromiso entre generalidad y varianza de Monte Carlo.
 
 <!--en:45784cea-->
 ::: {.slide title="Recorrido del capítulo §{num:chap_mdl-calculus}: de los cortes 1D al muestreo"}
 
 <!--en:b514d0e1-->
-[Progresión estructural]{.kicker}
+[Evolución de las arquitecturas]{.kicker}
 
 <!--en:e8b513fb-->
 - **Parte I: modelos locales (§§{sec_mdl-single_variable_calculus}–§{num:sec_mdl-multivariable_calculus}):** Polinomios de Taylor, restos de Lagrange, lema de descenso, gradientes $\nabla f \perp$ conjuntos de nivel y hessianas simétricas $\mathbf{H}_f$.
@@ -107,7 +107,7 @@ Cálculo y diferenciación automática: de los modelos locales a la retropropaga
 - **Parte II: regla de la cadena y diferenciación automática (§§{sec_mdl-chain-rule-graphs}–§{num:sec_mdl-matrix-calculus-autodiff}):** Sumas sobre caminos en DAG, método diferencial $df = \langle \nabla f, d\mathbf{X}\rangle$, números duales, cinta de Wengert, guardado selectivo de activaciones en $2\sqrt{T}$, HVP y diferenciación implícita.
 
 <!--en:dafbee57-->
-- **Parte III: integrales y esperanzas (§§{sec_mdl-integral_calculus}–§{num:sec_mdl-expectation-gradients}):** Sumas de Riemann, teorema fundamental del cálculo, teorema de Fubini, $|\det\mathbf{J}_{\boldsymbol{\phi}}|$ en flujos, regla de Leibniz, REINFORCE y gradientes por trayectoria.
+- **Parte III: integrales y esperanzas (§§{sec_mdl-integral_calculus}–§{num:sec_mdl-expectation-gradients}):** Sumas de Riemann, teorema fundamental del cálculo, teorema de Fubini, $|\det\mathbf{J}_{\boldsymbol{\phi}}|$ en flujos, regla de Leibniz, REINFORCE y gradientes por reparametrización.
 
 <!--en:742191d0-->
 ::: {.slide title="Benchmarks de referencia en cada sección"}

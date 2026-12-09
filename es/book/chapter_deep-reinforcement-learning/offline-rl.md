@@ -5,7 +5,7 @@
 Todos los métodos vistos hasta ahora en este capítulo podían poner a prueba sus decisiones. Cuando Q-learning sobreestimaba una acción, el agente acababa eligiéndola, veía qué ocurría y corregía su tabla; el planificador de la :numref:`sec_model_based` confiaba en su modelo aprendido solo cerca de los estados que sus propios episodios habían visitado, y recopilaba más episodios cuando los necesitaba. Supongamos ahora que no hay más episodios. Un hospital dispone de años de historiales de tratamientos, pero no experimentará con sus pacientes. Una empresa tiene los registros del sistema de recomendación que desplegó el año pasado. Un laboratorio de robótica cuenta con horas de demostraciones teleoperadas. ¿Se puede aprender una política únicamente a partir de un registro fijo como este, y qué tan buena puede llegar a ser?
 
 <!--en:ef2bae7f-->
-El registro fue recopilado por alguna *política de comportamiento* (behavior policy) $\pi_e$, y el objetivo de Q-learning no depende de quién eligió la acción, por lo que podemos ejecutar Q-learning sobre las transiciones registradas. La dificultad llega después. Para superar a la política de comportamiento, la política aprendida debe preferir acciones que esta tomó pocas veces, y esas son precisamente las acciones cuyos valores descansan sobre menos muestras. El máximo en el objetivo elige las estimaciones más altas, que suelen ser las más afortunadas, y ningún ensayo nuevo las pondrá jamás a prueba. El remedio, llamado *pesimismo*, desconfía de una estimación en proporción a lo escasos que sean los datos en los que se apoya. Es la imagen especular del optimismo que impulsaba la exploración en la :numref:`sec_exploration`.
+Alguna *política de comportamiento* (behavior policy) $\pi_e$ recopiló el registro, y el objetivo de Q-learning no depende de quién eligió la acción, por lo que podemos ejecutar Q-learning sobre las transiciones registradas. La dificultad llega después. Para superar a la política de comportamiento, la política aprendida debe preferir acciones que esta tomó pocas veces, y esas son precisamente las acciones cuyos valores descansan sobre menos muestras. El máximo en el objetivo elige las estimaciones más altas, que suelen ser las más afortunadas, y ningún ensayo nuevo las pondrá jamás a prueba. El remedio, llamado *pesimismo*, desconfía de una estimación en proporción a lo escasos que sean los datos en los que se apoya. Es la imagen especular del optimismo que impulsaba la exploración en la :numref:`sec_exploration`.
 
 <!--en:63bd9e2f-->
 Trabajamos en el lago resbaladizo de la :numref:`sec_valueiter`, donde se conoce el óptimo exacto, de modo que cada valor que predice una tabla aprendida se puede comprobar frente al valor verdadero. Primero nos preguntamos qué reglas de actualización pueden utilizar los datos de otra política. Después aprendemos a partir de dos registros fijos, medimos hasta qué punto las predicciones superan lo que cualquier política puede obtener y vemos qué corrige el pesimismo y cuándo resulta innecesario.
@@ -182,7 +182,7 @@ La segunda respuesta sustituye $\kappa/\sqrt{n}$, que requiere recuentos, por un
 | penalización de valores | se reducen los valores de las acciones sin respaldo | $\kappa/\sqrt{n}$ en `offline_q` | CQL |
 
 <!--en:eb2221b0-->
-Una regla estricta que solo admitiera acciones registradas dentro del máximo no cambiaría nada en el lago: un par nunca probado ya tiene valor cero, el límite inferior, por lo que nunca gana un máximo. La dificultad allí era el escaso soporte, no la falta de soporte. Las lecturas adicionales de este capítulo (:numref:`sec_deep_rl-further-reading`) comparan los métodos profundos construidos sobre estas dos ideas.
+Una regla estricta que solo admitiera acciones registradas dentro del máximo no cambiaría nada en el lago: un par nunca probado ya tiene valor cero, el límite inferior, por lo que nunca gana un máximo. La dificultad allí era el escaso soporte, no la falta de soporte. Las lecturas complementarias de este capítulo (:numref:`sec_deep_rl-further-reading`) comparan los métodos profundos construidos sobre estas dos ideas.
 
 <!--en:b381d1ed-->
 ### Condicionamiento por el retorno
@@ -546,7 +546,7 @@ Al ejecutar la iteración de valores pesimista con $\kappa = 0.1$ en los 40 regi
 - **Por qué es difícil ajustar $\kappa$ fuera de línea:** Sin un simulador, la evaluación off-policy mediante pesos de importancia de trayectoria $\prod_t \frac{\pi(a_t \mid s_t)}{\pi_e(a_t \mid s_t)}$ asigna peso $0$ a la mayoría de los episodios bajo una política determinista y dispara la varianza en el resto.
 
 <!--en:f6e78aab-->
-::: {.slide title="RL profundo fuera de línea: restricciones de política y penalizaciones de valor"}
+::: {.slide title="RL profundo fuera de línea: restricciones de política y de valor"}
 
 <!--en:0c75face-->
 [Más allá de los recuentos tabulares]{.kicker}
