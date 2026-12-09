@@ -20,3 +20,8 @@
 - 79e8791c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - fd8ab646: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 094c384d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `2f2b808e`: §5.1/decisions.md: 'correlated' -> 'कोरिलेटेड' (never CSTT 'सहसंबंधित')
+- `3bbdd245`: §6/§9.2: duration 'for N steps/episodes/epochs' -> 'तक' (never 'के लिए')
+- `c5068294`: §9.2: replace translationese 'का उपयोग करके' with natural 'से' / 'की सहायता से'
+- `d38551fc`: §8: replace '&' with 'और' in Hindi slide prose/citations
+- `4c82cfe3`: §8: replace '&' with 'और' in Hindi slide prose/citations

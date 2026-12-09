@@ -14,3 +14,9 @@
 - 8ffee643: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 9642aee8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 51505bcf: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `f4b5f9c3`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `e8e0fe5e`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `b092719b`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `6a7b0bff`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `a6e0e4cb`: §5.4/§8: canonical Hindi verbs ('प्रशिक्षित करना', 'लागू करना', 'गणना करना/निकालना', 'पैडिंग लगाना') and 'कार्यान्वयन'/'प्रशिक्षण लूप'
+- `5f53ab89`: §5.1: replace CSTT 'अधिगम' with 'लर्निंग'

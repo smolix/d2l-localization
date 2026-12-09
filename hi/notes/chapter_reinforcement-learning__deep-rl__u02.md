@@ -31,3 +31,5 @@
 - f8c4990f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - d3fbf1b9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 5f909a7c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `9b1bb91c`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `3e5e5320`: §8: replace '&' with 'और' in Hindi slide prose/citations

@@ -8,3 +8,4 @@
 - 405ad163: Hindi SOV syntax reorders inline tokens.
 - e63e70cc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 405ad163: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `fa7c97df`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')

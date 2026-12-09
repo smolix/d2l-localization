@@ -117,7 +117,7 @@
 - **§§{sec_diffusion-denoising}–§{num:sec_diffusion-integration} मूल सिद्धांत:** डीनॉइज़िंग स्कोर मैचिंग, Tweedie का सूत्र, गाउसियन पथ ($\lambda_t$), और उत्क्रम ODE/SDE परिवहन (प्रशिक्षित MLP $0.004$ के भीतर सटीक 2D ऑरेकल वेटों से मेल खाता है)।
 
 <!--en:a2ad194e-->
-- **§§{sec_diffusion-images}–§{num:sec_diffusion-design-space} इमेजें, तेज़ सॉल्वर और डिज़ाइन स्पेस:** U-Net + CFG ($\approx 90\%$ वर्ग सहमति), 20-NFE ह्यून और बहु-कदम सॉल्वर, सतत ELBO ($w(\lambda) \equiv 1$), तथा EDM प्रीकंडीशनिंग।
+- **§§{sec_diffusion-images}–§{num:sec_diffusion-design-space} इमेजें, तेज़ सॉल्वर और डिज़ाइन स्पेस:** U-Net + CFG ($\approx 90\%$ वर्ग सहमति), 20-NFE Heun और बहु-कदम सॉल्वर, सतत ELBO ($w(\lambda) \equiv 1$), तथा EDM प्रीकंडीशनिंग।
 
 <!--en:1d327088-->
 - **§§{sec_diffusion-latent}–§{num:sec_diffusion-discrete} लेटेंट, अल्प-चरणीय और असतत टोकन:** KL-ऑटोएन्कोडर + `adaLN-Zero` DiT ($>10\times$ कम FLOPs), द्वि-समय फ़्लो-मैप डिस्टिलेशन ($2$ छलाँगें $15$ ऑयलर कदमों की बराबरी करती हैं), और अवशोषी मास्क्ड डिफ़्यूज़न ($0.17$ bpp)।

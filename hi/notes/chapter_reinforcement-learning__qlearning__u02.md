@@ -21,3 +21,10 @@
 - 2ae3818e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - f5b9cabf: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - f553becf: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `f0852b4a`: §5.1: replace CSTT 'अधिगम लूप' with 'लर्निंग लूप'
+- `038b30e9`: §5.2/decisions.md: 'step-size schedules' -> 'स्टेप-साइज़ शेड्यूल' (masculine)
+- `3b3678ee`: §5.1: replace CSTT 'अधिगम नियम' with 'लर्निंग नियम'; §5.2: 'schedules' -> 'शेड्यूलों'
+- `d6f1a061`: §5.2: masculine agreement for 'शेड्यूल'; §5.2: 'schedule' -> 'शेड्यूल'
+- `cf3e4aa1`: hi.jsonl/decisions.md: canonical 'ऑप्टिमैलिटी समीकरण'
+- `2ec0fa29`: §5.2/§5.3: masculine direct plural 'स्टेप-साइज़ शेड्यूल'
+- `d0e3f35c`: §2: add फ़ nukta in 'फ़िलहाल'; decisions.md/§5.1: never CSTT 'अभिनत' for statistical bias

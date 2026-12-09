@@ -302,7 +302,9 @@ an earlier unit on the same page already introduced the gloss, do not repeat it.
   `hi.jsonl` (`स्टोकेस्टिक ग्रेडिएंट डिसेंट (SGD)`, `सिंगुलर वैल्यू डीकंपोज़िशन (SVD)`),
   and afterwards follow the English source (`SGD`, `SVD`).
 - **Never** add `(english)` glosses in headings, captions, slide titles, slide
-  bullets or table cells.
+  kickers, slide bullets, table cells or exercises, and keep common nouns inside
+  parenthetical glosses lowercase (`क्रॉस-कोरिलेशन (cross-correlation)`,
+  `गाउसियन प्रोसेस (Gaussian process)`).
 
 ## 6. Numbers and units
 
@@ -334,9 +336,11 @@ decimal point and the thousands comma exactly as in the English.**
 - **Structure words:** भाग (part), अध्याय (chapter), अनुभाग (section),
   उप-अनुभाग (subsection), परिशिष्ट (appendix), चित्र (figure), तालिका (table),
   समीकरण (equation); Summary → सारांश, Exercises → अभ्यास, Discussions → चर्चा,
-  References → संदर्भ; Theorem → प्रमेय, Proposition → साध्य, Lemma → लेम्मा,
+  References → संदर्भ; Theorem → प्रमेय, Proposition → प्रतिज्ञप्ति, Lemma → लेम्मा,
   Corollary → उपप्रमेय, Definition → परिभाषा, Proof → उपपत्ति, Remark → टिप्पणी,
-  Example → उदाहरण.
+  Example → उदाहरण (with the danda `।` or colon `:` placed inside closing bold
+  markers: `**प्रमेय 3.2.1।**`, `**प्रतिज्ञप्ति।**`, `**लेम्मा।**`, `**उपप्रमेय।**`,
+  `**परिभाषा।**`, `**उपपत्ति।**`).
 
 ## 8. Headings, captions, slides, exercises, notes
 
@@ -421,8 +425,8 @@ all models automatically:
 
 ## 11. Settings
 
-- `languages.yml`: `code: hi`, `locale: hi`, `name: हिन्दी`, `dir: ltr`, `forum: english`, `check.thousands: keep` (default).
-- `hi/strings.yml`: complete Hindi UI string catalog with `fonts.html.google: ["Noto Sans Devanagari:wght@400;500;700"]`, `fonts.emphasis: "bold"` (since Devanagari has no italic), and full `quarto.*` cross-reference and callout overrides (`अध्याय`, `अनुभाग`, `चित्र`, `तालिका`, `समीकरण`, `परिशिष्ट`, `संदर्भ`, `अभ्यास`).
+- `languages.yml`: `code: hi`, `locale: hi`, `name: हिन्दी`, `dir: ltr`, `forum: english`, `check: {nfc: error}` (`decimal: keep`, `thousands: keep` by default).
+- `hi/strings.yml`: complete 100% localized Hindi UI string catalog (`0 to translate`, including Beamer/notebook READMEs and all 70 `l10n.landing.country.*` country names) with `fonts.html.google: ["Noto Sans Devanagari:wght@400;500;700"]`, `fonts.emphasis: "bold"` (since Devanagari has no italic), and full `quarto.*` cross-reference and callout overrides (`अध्याय`, `अनुभाग`, `चित्र`, `तालिका`, `समीकरण`, `परिशिष्ट`, `संदर्भ`, `अभ्यास`, `प्रमेय`, `प्रतिज्ञप्ति`, `लेम्मा`, `उपप्रमेय`, `परिभाषा`, `उपपत्ति`).
 
 ## 12. Resolved confirmation items
 
@@ -468,3 +472,17 @@ curricula, and IIT Kanpur SATHEE notes (`author-ruling-hi-2026-12-02`):
 7. **`Learning a Kernel` → `कर्नेल को सीखना` (`को` with `सीखना`):** Bare `कर्नेल सीखना` sounds like studying a subject; mark concrete mathematical/model objects of `सीखना` with `को` (`कर्नेल को सीखना`, `वेट्स को सीखना`).
 8. **`deep network` → `डीप नेटवर्क`:** Replace hybrid `गहरे नेटवर्क` / `गहरे CNN` with `डीप नेटवर्क` / `डीप CNN` / `डीप मॉडल`; keep `गहराई` for the standalone noun *depth*.
 9. **`random` → `रैंडम`:** Replace `यादृच्छिक` with `रैंडम` (`रैंडम कर्नेल`, `रैंडम वेरिएबल`, `रैंडम इनिशियलाइज़ेशन`, `रैंडम सर्च`, `रैंडम क्रॉप`, `रैंडम वॉक`).
+
+## 16. Post-translation 9-gate Carbon editorial QA specification
+
+Every file in `hi/book/` must satisfy all nine automated and editorial gates (`0` errors on `l10n check hi --complete` and `0` `_qa_lint_hi` violations):
+
+1. **Protected-token & structural parity:** Every `$...$`, `$$...$$`, `` `code` ``, `:numref:`, `:eqref:`, `:exref:`, `:cite:`, `:citet:`, `:label:`, `:exlabel:`, `[code]`, `[extended]`, `●`, and Markdown link target matches the English source 1-to-1.
+2. **Unicode NFC & clean Devanagari orthography (§2):** Strict Unicode NFC everywhere (`check: {nfc: error}`); zero invisible characters (`ZWJ`, `ZWNJ`, `NBSP`, `SHY`, `BOM`); mandatory `ज़` and `फ़` nuktas in English and Perso-Arabic loans (`फ़ंक्शन`, `फ़ीचर`, `ऑप्टिमाइज़र`, `ज़रूरी`, `सिर्फ़`, `तेज़`) and zero `क़`, `ख़`, `ग़` or precomposed `U+0958–U+095F`; anusvara `ं` before stops in loans (`टेंसर`, `एंबेडिंग`, `सैंपलिंग`, `रैंडम`) with half-nasal preserved in `कन्वोल्यूशन`, `कॉन्वेक्स`, `एन्कोडर`, `इन्फ़रेंस`; `ए` endings (`गए`, `लिए`, `चाहिए`, `नई`, `नए`).
+3. **Numbers, units & cross-references (§4, §6):** Western digits `0–9` everywhere (zero Devanagari `०–९`), English decimal `.` and thousands `,` unchanged (`10,000`, `100,000`), `मिलियन / बिलियन / ट्रिलियन` (never `लाख / करोड़`), zero doubled prefixes before `:numref:` / `:eqref:` (`✗ चित्र :numref:\`fig_x\``), and a space separating every MyST role from Devanagari letters.
+4. **IIT/NPTEL terminology & Compound Cohesion (§5.1, §9.1):** Zero banned CSTT Sanskritisms (`आव्यूह`, `सदिश`, `अदिश`, `फलन`, `सारणिक`, `अभिलक्षणिक मान`, `इष्टतमीकरण`, `संभाविता`, `प्रतिगमन`, `समष्टि`, `यादृच्छिक`, `छवि`, `आयाम` for dimension) and zero translation–transliteration hybrids (`क्रॉस-सहसंबंध`, `खिसकती विंडो`, `गहरे नेटवर्क`, `बड़ा भाषा मॉडल`, `मास्क्ड भाषा मॉडल`), plus Hindi plural inflection without English `-s` (`✗ लेयर्स`, `✗ पैरामीटर्स`, `✗ टोकन्स` → `✓ लेयरें / लेयरों`, `✓ पैरामीटर / पैरामीटरों`, `✓ टोकन / टोकनों`).
+5. **Natural academic register & `-एँ` imperative (§1, §9.2):** Collaborative `हम` and polite `आप` in body prose; uniform `-एँ` imperatives (`करें`, `दिखाएँ`, `मान लें` — never `कीजिए`, `तुम`, `करो`); everyday connectives (`और`, `लेकिन`, `इसलिए`, `यानी`, `से` — never officialese `किंतु`, `परंतु`, `एवं`, `अर्थात्`, `अतएव`, `के द्वारा`, `उपरोक्त`, `तत्पश्चात्`).
+6. **Telegraphic slide & caption register (§8):** Zero first- or second-person pronouns/hortatives (`हम`, `हमने`, `हमारा`, `हमारे`, `हमें`, `आप`, `आपका`, `आपके`, `आपको`, `आइए`) inside `slide_title`, `kicker`, `slide_text`, or `caption`; recast conversational slide/caption clauses into concise impersonal noun phrases or `-एँ` imperatives.
+7. **English gloss discipline (§5.5):** At most one `(english term)` gloss per technical concept per `.md` file in body prose (`paragraph`, `list_item`, `note`, `tab_note`), placed outside `*...*` / `**...**` with lowercase common nouns (preserving uppercase only on proper eponyms and acronyms), and **zero** added `(english)` glosses in `heading`, `slide_title`, `kicker`, `slide_text`, `caption`, `table_row`, or `exercise`.
+8. **Danda & bold mathematical environments (§3, §7):** Body sentences end with danda `।` (`U+0964`, never ASCII `.` after Devanagari); zero dandas in headings, slide titles, or kickers; canonical bold headers `**प्रमेय …।**`, `**प्रतिज्ञप्ति …।**`, `**लेम्मा …।**`, `**उपप्रमेय …।**`, `**परिभाषा …।**`, and `**उपपत्ति।**` (with `।` or `:` inside `**...**`).
+9. **Cross-chapter heading, kicker & slide-title uniformity (§8):** Recurring structural headings (`सारांश`, `अभ्यास`, `आगे का अध्ययन`, `संसाधन और आगे का अध्ययन`, `कार्यान्वयन`, `शुरू से कार्यान्वयन`, `संक्षिप्त कार्यान्वयन`, `प्रशिक्षण`, `लेयर`, `हल किया गया उदाहरण`, `प्रशिक्षण मेमोरी`, `संचयी त्रुटि`), slide kickers (`समझ की जाँच`, `अवधारणा जाँच`, `मुख्य बिंदु`, `अनुभवजन्य सत्यापन`, `अध्ययन मार्गदर्शिका`, `शुरू से कार्यान्वयन`, `सरसरी जाँच`), and slide titles (`सारांश और मुख्य बिंदु`, `अवधारणा जाँच: …`, `… (जारी)`, `… (उत्तर)`) use one canonical phrasing book-wide.

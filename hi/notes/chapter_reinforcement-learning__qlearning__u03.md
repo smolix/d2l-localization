@@ -13,3 +13,8 @@
 - 3364ec8f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 5cac4c79: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 1868d39f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `453a9043`: §5.1 Compound Cohesion: 'Off-Policy Learning' -> 'ऑफ़-पॉलिसी लर्निंग'
+- `5290c04b`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `9da0f1b0`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `7f8b737e`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `c37e56e5`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'

@@ -28,3 +28,5 @@
 - 0b819fe4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 8e9c777e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - dbde9acd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `97eac60b`: §8/§16.9: canonical heading 'संचयी त्रुटि' for 'Compounding Error'
+- `a36a2b43`: Layer 2/3 consistency: harmonize 'Compounding Error' to 'संचयी त्रुटि' across Ch 14–15

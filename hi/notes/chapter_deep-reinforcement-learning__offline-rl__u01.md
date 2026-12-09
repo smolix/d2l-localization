@@ -8,3 +8,14 @@
 - c67f6ffc: Hindi SOV syntax reorders inline tokens.
 - 25b030e0: Hindi SOV syntax reorders inline tokens.
 - ec50538d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `1de5e643`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `5563fa44`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `634596ab`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `8db10f11`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `a0b2de32`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `634596ab-2`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `deba1571`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `343fa0a9`: §8/§16.9: canonical kicker 'अनुभवजन्य तुलना' for 'Empirical Comparison'
+- `d23c2d9c`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `709237c1`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `18af06c9`: §8: replace '&' with 'और' in Hindi slide prose/citations

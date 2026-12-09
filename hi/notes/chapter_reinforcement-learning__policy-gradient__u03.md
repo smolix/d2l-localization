@@ -22,3 +22,5 @@
 - dabb4fd1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - c2aae91d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 1222f89c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `b436f8f8`: Glossary/decisions.md: 'batch sizes' -> 'बैच साइज़'; §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `2741072b`: Glossary/decisions.md: 'Batch size' -> 'बैच साइज़'

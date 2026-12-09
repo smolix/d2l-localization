@@ -8,3 +8,10 @@
 - 0ff26c1e: Hindi SOV syntax reorders inline tokens.
 - b1b9095f: Hindi SOV syntax reorders inline tokens.
 - 0ff26c1e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `a8864dce`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `cc4828e8`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `878254ba`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `75a22ff4`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'; §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `a4167b05`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `c5a222f8`: §8/§16.9: canonical kicker 'मुख्य बिंदु' for 'Key Takeaways'
+- `da9fc920`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'

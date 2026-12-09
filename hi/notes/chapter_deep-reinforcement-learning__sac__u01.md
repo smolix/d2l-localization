@@ -23,3 +23,5 @@
 - df56e321: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - b48f45ca: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - a4494992: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `bb369864`: §5.4/§8: canonical Hindi verbs ('प्रशिक्षित करना', 'लागू करना', 'गणना करना/निकालना', 'पैडिंग लगाना') and 'कार्यान्वयन'/'प्रशिक्षण लूप'
+- `496c6d05`: §5.4/§8: canonical Hindi verbs ('प्रशिक्षित करना', 'लागू करना', 'गणना करना/निकालना', 'पैडिंग लगाना') and 'कार्यान्वयन'/'प्रशिक्षण लूप'

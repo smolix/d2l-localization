@@ -16,3 +16,6 @@
 - b4a3d415: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - d024bb90: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 36e7595e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `4eda153a`: Glossary/§5.1: 'large language model' -> 'लार्ज लैंग्वेज मॉडल (LLM)'
+- `bfd12af4`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `0c36e786`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')

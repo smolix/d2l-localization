@@ -11,3 +11,8 @@
 - 6235286f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - c1c97352: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 4da0c222: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `ef2970b1`: §5.1 Compound Cohesion: 'Imitation Learning' -> 'इमिटेशन लर्निंग'
+- `caa2f926`: §5.1 Compound Cohesion: 'Imitation learning' -> 'इमिटेशन लर्निंग'
+- `2c49e808`: §5.1 Compound Cohesion: 'Imitation Learning' -> 'इमिटेशन लर्निंग'
+- `7a1a4355`: Layer 2/3 consistency: harmonize 'Compounding Error' to 'संचयी त्रुटि' across Ch 14–15
+- `0e99ede7`: §5.1 Compound Cohesion: 'Imitation Learning' -> 'इमिटेशन लर्निंग'

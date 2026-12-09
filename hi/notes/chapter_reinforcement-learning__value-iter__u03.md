@@ -11,3 +11,8 @@
 - a225ecce: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 8f359bfc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 67311b3f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `5f4d239c`: §5.1/§5.4: 'generalized policy iteration' -> 'जनरलाइज़्ड पॉलिसी इटरेशन'
+- `9f69dd47`: hi.jsonl/decisions.md: canonical 'ऑप्टिमैलिटी समीकरण'; §5.2: feminine verb agreement for 'सीक्वेंस'
+- `ea16b9c7`: §5.1/§5.4: 'generalized policy iteration' -> 'जनरलाइज़्ड पॉलिसी इटरेशन'
+- `089ab257`: §5.1/§5.4: 'generalized policy iteration' -> 'जनरलाइज़्ड पॉलिसी इटरेशन'
+- `e8e7fa98`: §5.1/§5.4: 'generalized policy iteration' -> 'जनरलाइज़्ड पॉलिसी इटरेशन'

@@ -28,3 +28,5 @@
 - b47186a7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 854a8a69: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - e6c17e94: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `4408ef86`: §5.1 Compound Cohesion: 'policy gradient learning' -> 'पॉलिसी ग्रेडिएंट लर्निंग'
+- `343ca8de`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')

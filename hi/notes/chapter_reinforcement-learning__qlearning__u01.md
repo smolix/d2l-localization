@@ -27,3 +27,6 @@
 - 6f880448: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 1f050bb8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 9733aff9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `0ab460ad`: §9.2: replace translationese 'का उपयोग करके' with natural 'से' / 'की सहायता से'
+- `9bf2ec86`: §8: replace '&' with 'और' in Hindi slide prose/citations; §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `debee8b2`: §5.2: 'schedule' -> 'शेड्यूल'; §5.2/§14.6: masculine agreement for 'शेड्यूल' + 'वेट'; §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')

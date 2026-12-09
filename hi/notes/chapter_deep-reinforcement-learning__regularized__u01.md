@@ -14,3 +14,4 @@
 - 74c5a004: Hindi SOV syntax reorders inline tokens.
 - 4b24691b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - c2b6e132: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `ba42d842`: §5.4/§8: canonical Hindi verbs ('प्रशिक्षित करना', 'लागू करना', 'गणना करना/निकालना', 'पैडिंग लगाना') and 'कार्यान्वयन'/'प्रशिक्षण लूप'

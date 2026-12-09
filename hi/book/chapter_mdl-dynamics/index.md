@@ -8,7 +8,7 @@
 प्रशिक्षण इमेजों में धीरे-धीरे शोर जोड़ने से उल्टे सिरे से दूसरे प्रश्न का उत्तर मिल जाता है। यद्यपि प्रत्येक शोरयुक्त कण अनिश्चित रूप से भटकता है, फिर भी पूरे बादल का घनत्व नियतात्मक रूप से विकसित होता है, और उस विकास को उलटने से गाउसियन शोर वापस डेटा में बदल जाता है। पिछले अध्याय इस तंत्र से पहले ही रुक जाते हैं: बैकप्रॉपैगेशन ODE हल के बजाय एक स्थिर कंप्यूटेशनल ग्राफ़ का डिफ़रेंशिएशन करता है, स्थैतिक प्रायिकता गतिशील घनत्वों का पीछा नहीं करती, और $\sqrt{\Delta t}$ कोटि की ब्राउनी वृद्धियाँ साधारण शृंखला नियम को तोड़ देती हैं।
 
 <!--en:67dc6f1b-->
-यह अध्याय तीन चरणों में खुलता है। पहला, नियतात्मक ODE एकल अवस्थाओं को सटीक और संख्यात्मक रूप से आगे बढ़ाते हैं: सबसे तेज़ी से क्षय होने वाला मोड ग्रेडिएंट डिसेंट और प्रत्येक स्पष्ट रुंगे-कुट्टा सॉल्वर के स्टेप साइज़ को सीमित कर देता है (:numref:`sec_mdl-euler-runge-kutta`), जबकि सीधे ट्रांसपोर्ट पथ अल्प-चरणीय जनरेशन को संभव बनाते हैं (:numref:`sec_mdl-rectified-flow`)। इसी क्रम में चालित रैखिक ODE स्टेट स्पेस मॉडलों की पुनरावृत्ति देते हैं (:numref:`subsec_mdl-ode-driven-linear`, :numref:`sec_ssm`), और डीप रेज़िडुअल नेटवर्क (:numref:`sec_resnet`) आगे बढ़कर न्यूरल ODE तथा कंटीन्यूअस नॉर्मलाइज़िंग फ़्लो तक जाते हैं (:numref:`sec_mdl-neural-odes-cnf`)। दूसरा, स्टोकेस्टिक कैलकुलस शृंखला नियम की मरम्मत करता है (:numref:`sec_mdl-sdes`) और फ़ोकर-प्लांक समीकरण के माध्यम से बादल घनत्वों पर नज़र रखता है, तथा दिखाता है कि समय-उत्क्रमण के लिए केवल *स्कोर* $\nabla \log p_t$ की आवश्यकता होती है (:numref:`sec_mdl-fokker-planck-probability-flow`)। तीसरा, शोरयुक्त या अंतर्वेशित युग्मों पर लीस्ट-स्क्वेयर्स रिग्रेशन बिना ग्राउंड ट्रुथ क्षेत्र लेबलों के सीधे स्कोर या सीमांत वेग को सीख लेता है (:numref:`sec_mdl-score-matching-diffusion-flow`, :numref:`sec_mdl-flow-matching-transport`)।
+यह अध्याय तीन चरणों में खुलता है। पहला, नियतात्मक ODE एकल अवस्थाओं को सटीक और संख्यात्मक रूप से आगे बढ़ाते हैं: सबसे तेज़ी से क्षय होने वाला मोड ग्रेडिएंट डिसेंट और प्रत्येक एक्सप्लिसिट रुंगे-कुट्टा सॉल्वर के स्टेप साइज़ को सीमित कर देता है (:numref:`sec_mdl-euler-runge-kutta`), जबकि सीधे ट्रांसपोर्ट पथ अल्प-चरणीय जनरेशन को संभव बनाते हैं (:numref:`sec_mdl-rectified-flow`)। इसी क्रम में चालित रैखिक ODE स्टेट स्पेस मॉडलों की पुनरावृत्ति देते हैं (:numref:`subsec_mdl-ode-driven-linear`, :numref:`sec_ssm`), और डीप रेज़िडुअल नेटवर्क (:numref:`sec_resnet`) आगे बढ़कर Neural ODE तथा कंटीन्यूअस नॉर्मलाइज़िंग फ़्लो तक जाते हैं (:numref:`sec_mdl-neural-odes-cnf`)। दूसरा, स्टोकेस्टिक कैलकुलस शृंखला नियम की मरम्मत करता है (:numref:`sec_mdl-sdes`) और फ़ोकर-प्लांक समीकरण से बादल घनत्वों पर नज़र रखता है, तथा दिखाता है कि समय-उत्क्रमण के लिए केवल *स्कोर* $\nabla \log p_t$ की आवश्यकता होती है (:numref:`sec_mdl-fokker-planck-probability-flow`)। तीसरा, शोरयुक्त या अंतर्वेशित युग्मों पर लीस्ट-स्क्वेयर्स रिग्रेशन बिना ग्राउंड ट्रुथ क्षेत्र लेबलों के सीधे स्कोर या सीमांत वेग को सीख लेता है (:numref:`sec_mdl-score-matching-diffusion-flow`, :numref:`sec_mdl-flow-matching-transport`)।
 
 <!--en:518ab661-->
 सीधे :numref:`chap_diffusion` की ओर जाने वाले पाठक पहली बार पढ़ते समय सतत एडजॉइंट मेथड (:numref:`sec_mdl-adjoint-method`) और ऑप्टिमल ट्रांसपोर्ट (:numref:`sec_mdl-ot-connection`) को छोड़ सकते हैं। यहाँ के अधिकांश प्रयोग बंद-रूप वेक्टर फ़ील्डों पर सैंपलर परखते हैं ताकि डिस्क्रीटाइज़ेशन त्रुटियों को साफ़ तौर पर अलग किया जा सके। हम माप सिद्धांत (measure theory) के बिना आइगेन-डीकंपोज़िशन (:numref:`sec_mdl-eigendecompositions`), जैकोबियन (:numref:`subsec_mdl-jacobian`) और गाउसियन कंडीशनिंग की पूर्व-जानकारी मानकर चलते हैं।
@@ -44,10 +44,10 @@
 | $T$ | अंतिम समय (क्षितिज) | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:1d00be30-->
-| $\mathbf A$; $\lambda_j=a_j+\mathrm i\,b_j$; $\mathbf V$, $\boldsymbol\Lambda$ | रैखिक क्षेत्र $\dot{\mathbf x}=\mathbf A\mathbf x$ का मैट्रिक्स; उसके आइगेनवैल्यू; आइगेनवेक्टरों का मैट्रिक्स, आइगेनवैल्यू का डायगोनल मैट्रिक्स | :numref:`sec_mdl-odes-solvers` |
+| $\mathbf A$; $\lambda_j=a_j+\mathrm i\,b_j$; $\mathbf V$, $\boldsymbol\Lambda$ | रैखिक क्षेत्र $\dot{\mathbf x}=\mathbf A\mathbf x$ का मैट्रिक्स; उसकी आइगेनवैल्यू; आइगेनवेक्टरों का मैट्रिक्स, आइगेनवैल्यू का डायगोनल मैट्रिक्स | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:4fe1fce3-->
-| $\lambda$ | $\mathbf A$ या किसी जैकोबियन का आइगेनवैल्यू; रिवर्स-टाइम सैंपलर के लिए उनसे डाले गए शोर आयाम का गुणज $\lambda g$ | :numref:`sec_mdl-odes-solvers`; :numref:`sec_mdl-fokker-planck-probability-flow` |
+| $\lambda$ | $\mathbf A$ या किसी जैकोबियन की आइगेनवैल्यू; रिवर्स-टाइम सैंपलर के लिए उनसे डाले गए शोर आयाम का गुणज $\lambda g$ | :numref:`sec_mdl-odes-solvers`; :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:6d5a6d1a-->
 | $\mathbf K$ | घूर्णन $\dot{\mathbf x}=\mathbf K\mathbf x$ का मैट्रिक्स $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ | :numref:`sec_mdl-odes-solvers` |
@@ -101,7 +101,7 @@
 | $g$, $g(t)$; $\mathbf G$ | किसी SDE का शोर आयाम (उसका डिफ़्यूज़न गुणांक), अचर या समय के साथ परिवर्ती; शोर मैट्रिक्स | :numref:`sec_mdl-sdes` |
 
 <!--en:7745aba9-->
-| $\theta$ | OU प्रक्रिया $dX=-\theta X\,dt+g\,dW$ की दर; :numref:`sec_mdl-neural-odes-cnf` के स्केलर उदाहरण में $\dot x=\theta x$ का पैरामीटर | :numref:`sec_mdl-neural-odes-cnf`; :numref:`sec_mdl-sdes` |
+| $\theta$ | OU प्रोसेस $dX=-\theta X\,dt+g\,dW$ की दर; :numref:`sec_mdl-neural-odes-cnf` के स्केलर उदाहरण में $\dot x=\theta x$ का पैरामीटर | :numref:`sec_mdl-neural-odes-cnf`; :numref:`sec_mdl-sdes` |
 
 <!--en:b708859e-->
 | $\alpha_t$, $\sigma_t$ | $\mathbf X_0$ दिए होने पर $\mathbf X_t$ का माध्य गुणक और मानक विचलन; $\sigma_t$ शोर स्तर है | :numref:`sec_mdl-sdes` |
@@ -116,7 +116,7 @@
 | $\mathbf s_t=\nabla\log p_t$; $\mathbf s_{\boldsymbol\theta}$ | स्कोर; सीखा गया स्कोर | :numref:`sec_mdl-fokker-planck-probability-flow`; :numref:`sec_mdl-score-matching-diffusion-flow` |
 
 <!--en:0d1ec1c3-->
-| $\mathbf u_t$; $\mathbf u_{\boldsymbol\theta}$ | $p_t$ को ट्रांसपोर्ट करने वाला वेग (प्रायिकता-फ़्लो वेग), इनपुट $\mathbf u(t)$ से असंबंधित; सीखा गया वेग | :numref:`sec_mdl-fokker-planck-probability-flow`; :numref:`sec_mdl-flow-matching-transport` |
+| $\mathbf u_t$; $\mathbf u_{\boldsymbol\theta}$ | $p_t$ को ट्रांसपोर्ट करने वाला वेग (प्रोबेबिलिटी-फ़्लो वेग), इनपुट $\mathbf u(t)$ से असंबंधित; सीखा गया वेग | :numref:`sec_mdl-fokker-planck-probability-flow`; :numref:`sec_mdl-flow-matching-transport` |
 
 <!--en:89139d0b-->
 | $\mathbf j$ | प्रायिकता धारा | :numref:`sec_mdl-fokker-planck-probability-flow` |
@@ -143,7 +143,7 @@
 | $\mathrm i$, $\mathbf I$ | काल्पनिक इकाई (सीधी), आइडेंटिटी मैट्रिक्स | सर्वत्र |
 
 <!--en:109c4cb5-->
-गतिकी: डिफ़रेंशियल समीकरण, स्टोकेस्टिक फ़्लो और ट्रांसपोर्ट<br>**ODE व सॉल्वर · न्यूरल ODE · इतो SDE · फ़ोकर-प्लांक PDE · स्कोर मैचिंग · फ़्लो मैचिंग**
+गतिकी: डिफ़रेंशियल समीकरण, स्टोकेस्टिक फ़्लो और ट्रांसपोर्ट<br>**ODE व सॉल्वर · Neural ODE · इतो SDE · फ़ोकर-प्लांक PDE · स्कोर मैचिंग · फ़्लो मैचिंग**
 
 <!--en:525812b2-->
 ::: {.slide title="डीप लर्निंग को सतत-समय गतिकी की ज़रूरत क्यों है"}
@@ -167,7 +167,7 @@
 - **चरण 1: नियतात्मक ODE और फ़्लो (§§{sec_mdl-odes-solvers}–§{num:sec_mdl-neural-odes-cnf}):** पिकार्ड-लिंडेलोफ़ अद्वितीयता, मैट्रिक्स एक्सपोनेंशियल $e^{\mathbf{A}t}$, रुंगे-कुट्टा स्थिरता $R(h\lambda)$, सतत एडजॉइंट ODE, और लिउविल का ट्रेस नियम $\frac{d}{dt}\log p_t = -\operatorname{tr}\mathbf{J}$।
 
 <!--en:fd6d1ff6-->
-- **चरण 2: स्टोकेस्टिक कैलकुलस और घनत्व फ़्लो (§§{sec_mdl-sdes}–§{num:sec_mdl-fokker-planck-probability-flow}):** द्विघात विचरण $(dW)^2 = dt$, इतो लेम्मा, OU गाउसियन कर्नेल, फ़ोकर-प्लांक PDE, एंडरसन का रिवर्स SDE, और प्रायिकता-फ़्लो ODE।
+- **चरण 2: स्टोकेस्टिक कैलकुलस और घनत्व फ़्लो (§§{sec_mdl-sdes}–§{num:sec_mdl-fokker-planck-probability-flow}):** द्विघात विचरण $(dW)^2 = dt$, इतो लेम्मा, OU गाउसियन कर्नेल, फ़ोकर-प्लांक PDE, एंडरसन का रिवर्स SDE, और प्रोबेबिलिटी-फ़्लो ODE।
 
 <!--en:6aa66c40-->
 - **चरण 3: जनरेटिव क्षेत्रों को सीखना (§§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}):** विन्सेंट की डीनॉइज़िंग स्कोर मैचिंग, ट्वीडी का सूत्र, DDPM/DDIM, कंडीशनल फ़्लो मैचिंग, और रीफ़्लो।
@@ -179,7 +179,7 @@
 [शैक्षणिक सूत्र]{.kicker}
 
 <!--en:eee4fa07-->
-- **रैखिक और कठोर ODE:** समतलीय सर्पिल सिंक ($\lambda = -0.5 \pm \mathrm{i}$) और कठोर द्वि-मोड क्षय ($\mathrm{diag}(-50, -1)$) द्वारा $e^{\mathbf{A}t}$, RK4 कोटि, एडजॉइंट और स्पष्ट चरण सीमाओं का परीक्षण।
+- **रैखिक और स्टिफ़ ODE:** समतलीय सर्पिल सिंक ($\lambda = -0.5 \pm \mathrm{i}$) और स्टिफ़ द्वि-मोड क्षय ($\mathrm{diag}(-50, -1)$) द्वारा $e^{\mathbf{A}t}$, RK4 कोटि, एडजॉइंट और एक्सप्लिसिट स्टेप सीमाओं का परीक्षण।
 
 <!--en:0f0792e5-->
 - **स्टोकेस्टिक और बहुमोडल बेंचमार्क:** ऑर्नस्टीन-उलेनबेक SDE ($dX = -\theta X\,dt + g\,dW$) और द्विमोडल गाउसियन मिश्रण द्वारा सटीक संक्रमण कर्नेलों, स्कोरों, रिवर्स SDE और DDIM स्ट्राइडों का परीक्षण।
@@ -197,7 +197,7 @@
 - **फ़ॉरवर्ड और रिवर्स SDE:** $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$ का उत्क्रमण $d\mathbf{X} = [\mathbf{f} - g^2\nabla\log p_t]\,dt + g\,d\bar{\mathbf{W}}$ द्वारा होता है।
 
 <!--en:30d78ab6-->
-- **नियतात्मक प्रायिकता-फ़्लो ODE:** $\dot{\mathbf{x}} = \mathbf{u}_t(\mathbf{x}) = \mathbf{f}(\mathbf{x}, t) - \tfrac12 g(t)^2\nabla\log p_t(\mathbf{x})$ सभी सीमांत $p_t(\mathbf{x})$ साझा करता है।
+- **नियतात्मक प्रोबेबिलिटी-फ़्लो ODE:** $\dot{\mathbf{x}} = \mathbf{u}_t(\mathbf{x}) = \mathbf{f}(\mathbf{x}, t) - \tfrac12 g(t)^2\nabla\log p_t(\mathbf{x})$ सभी सीमांत $p_t(\mathbf{x})$ साझा करता है।
 
 <!--en:ea5f1305-->
 - **मुख्य सर्वसमिका:** $\tfrac12 g^2\Delta p_t = \nabla\cdot(p_t \cdot \tfrac12 g^2\nabla\log p_t)$ लिखने से लाप्लासियन डिफ़्यूज़न स्कोर क्षेत्र के अनुदिश नियतात्मक ट्रांसपोर्ट में बदल जाता है।
@@ -212,10 +212,10 @@
 - **गणितीय पूर्व-आधार:** आइगेन-डीकंपोज़िशन और स्पेक्ट्रल नॉर्म (§{chap_mdl-linear-algebra}), बहुचर जैकोबियन, डाइवर्जेंस और खंडशः समाकलन (§{chap_mdl-calculus}), तथा गाउसियन सशर्त प्रत्याशाएँ (§{chap_mdl-probability-statistics})। माप सिद्धांत आवश्यक नहीं है।
 
 <!--en:f4de0fea-->
-- **ऑप्टिमाइज़ेशन और SSM पथ (§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}):** स्टेट स्पेस मॉडलों (Mamba/S4) के लिए सटीक शून्य-कोटि होल्ड डिस्क्रीटाइज़ेशन, मोमेंटम में गैर-नॉर्मल क्षणिक वृद्धि, और ग्रेडिएंट डिसेंट में संख्यात्मक कठोरता को कवर करता है।
+- **ऑप्टिमाइज़ेशन और SSM पथ (§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}):** स्टेट स्पेस मॉडलों (Mamba/S4) के लिए सटीक ज़ीरो-ऑर्डर होल्ड डिस्क्रीटाइज़ेशन, मोमेंटम में गैर-नॉर्मल क्षणिक वृद्धि, और ग्रेडिएंट डिसेंट में संख्यात्मक स्टिफ़नेस को कवर करता है।
 
 <!--en:07b6eb34-->
-- **डिफ़्यूज़न और फ़्लो मॉडलों तक त्वरित पथ:** फ़्लो और रुंगे-कुट्टा सॉल्वरों के लिए **§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}**, इतो लेम्मा और ऑर्नस्टीन-उलेनबेक कर्नेल के लिए **§{sec_mdl-sdes}**, रिवर्स-टाइम SDE और प्रायिकता-फ़्लो ODE के लिए **§{sec_mdl-fokker-planck-probability-flow}**, तथा स्कोर और फ़्लो मैचिंग के लिए **§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}** पढ़ें।
+- **डिफ़्यूज़न और फ़्लो मॉडलों तक त्वरित पथ:** फ़्लो और रुंगे-कुट्टा सॉल्वरों के लिए **§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}**, इतो लेम्मा और ऑर्नस्टीन-उलेनबेक कर्नेल के लिए **§{sec_mdl-sdes}**, रिवर्स-टाइम SDE और प्रोबेबिलिटी-फ़्लो ODE के लिए **§{sec_mdl-fokker-planck-probability-flow}**, तथा स्कोर और फ़्लो मैचिंग के लिए **§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}** पढ़ें।
 
 <!--en:6fc2ec71-->
-- **वैकल्पिक गहन अध्ययन:** इमेज जनरेशन की ओर पहली बार पढ़ते समय सतत एडजॉइंट मेथड (**§{sec_mdl-neural-odes-cnf}**) और वासरस्टीन ऑप्टिमल ट्रांसपोर्ट सिद्धांत (**§{sec_mdl-flow-matching-transport}**) को छोड़ा जा सकता है।
+- **वैकल्पिक गहन अध्ययन:** इमेज जनरेशन की ओर पहली बार पढ़ते समय सतत एडजॉइंट मेथड (**§{sec_mdl-neural-odes-cnf}**) और Wasserstein ऑप्टिमल ट्रांसपोर्ट सिद्धांत (**§{sec_mdl-flow-matching-transport}**) को छोड़ा जा सकता है।

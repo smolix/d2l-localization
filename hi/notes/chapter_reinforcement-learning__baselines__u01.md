@@ -47,3 +47,13 @@
 - 22c29961: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - deb2152a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 2269b0a4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `7ac04572`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `e462f16d`: §7: harmonize 'प्रमेयिका' -> 'लेम्मा' across baselines.md
+- `9e9cc77a`: §7/§16.8: canonical 'लेम्मा' for Lemma
+- `f39b095f`: §5.1/decisions.md: 'correlated' -> 'कोरिलेटेड' (never CSTT 'सहसंबंधित')
+- `60c07ccb`: §7: harmonize 'प्रमेयिका' -> 'लेम्मा' across baselines.md
+- `eb12b62b`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `533ae521`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `b0445376`: §8/§16.9: canonical kicker 'प्रेरणा और मानसिक मॉडल' for 'Motivation & Mental Model'
+- `97f9f7a7`: §7: harmonize 'प्रमेयिका' -> 'लेम्मा' across baselines.md
+- `ee75705f`: §5.1/decisions.md: 'correlated' -> 'कोरिलेटेड' (never CSTT 'सहसंबंधित')

@@ -21,3 +21,4 @@
 - ef6cc582: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - c9c052eb: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - d364c075: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `527fd6a1`: §8: replace '&' with 'और' in Hindi slide prose/citations

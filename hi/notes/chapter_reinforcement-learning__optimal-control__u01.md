@@ -18,3 +18,5 @@
 - 347d1d6a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - fc623c45: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 964cfee6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `f01a288f`: Glossary: 'State-Space' -> 'स्टेट स्पेस'
+- `f853f082`: hi.jsonl/decisions.md: canonical 'ऑप्टिमैलिटी समीकरण'

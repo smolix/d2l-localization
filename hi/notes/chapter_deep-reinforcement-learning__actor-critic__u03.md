@@ -16,3 +16,11 @@
 - 0939109b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 6408d0dd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 568b29ad: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `16327494`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `c7187455`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `486bd1cc`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `3c5c641a`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `e7d3026d`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `61fca2e0`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'
+- `3264577c`: §14.6: 'downweighting' -> 'वेट घटाना'
+- `c5a222f8`: §8/§16.9: canonical kicker 'मुख्य बिंदु' for 'Key Takeaways'

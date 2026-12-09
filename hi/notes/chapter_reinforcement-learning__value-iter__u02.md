@@ -28,3 +28,7 @@
 - 67832d9a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 227b84e0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - bd399c64: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `a4600db9`: hi.jsonl/decisions.md: canonical 'बेलमैन ऑप्टिमैलिटी ऑपरेटर'; hi.jsonl/decisions.md: canonical 'ऑप्टिमैलिटी समीकरण'
+- `29325f5a`: hi.jsonl/decisions.md: canonical 'ऑप्टिमैलिटी समीकरण'
+- `b0df4595`: hi.jsonl/decisions.md: canonical 'ऑप्टिमैलिटी समीकरण'
+- `91639a44`: Layer 2/3 consistency: harmonize 'आनुभविक' -> 'अनुभवजन्य' for 'empirical'

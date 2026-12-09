@@ -33,3 +33,6 @@
 - f90d4612: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - ce0bf540: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 27adba86: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `c8732a52`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `ef73bc8a`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `8c5d4127`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')

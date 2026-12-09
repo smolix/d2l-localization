@@ -7,3 +7,15 @@
 - c095ae31: Hindi SOV syntax reorders inline tokens.
 - 33cd0acb: Hindi SOV syntax reorders inline tokens.
 - 4871c124: Hindi SOV syntax reorders inline tokens.
+- `8c8a5af5`: Layer 2/3 consistency: harmonize 'बल-आघूर्ण' -> 'टॉर्क' across Ch 14–15
+- `7dc05427`: §5.5/§16.7: lowercase common nouns in parenthetical gloss; Glossary/§5.1: 'neural-network' -> 'न्यूरल नेटवर्क'; §5.2–5.3: feminine plural/singular agreement for 'सीक्वेंस' + 'टॉर्क'; Layer 2/3 consistency: harmonize 'बल-आघूर्ण' -> 'टॉर्क' across Ch 14–15; §5.1 Compound Cohesion: 'receding-horizon' -> 'रिसीडिंग-होराइज़न'
+- `5624b82a`: Layer 2/3 consistency: harmonize 'बल-आघूर्ण' -> 'टॉर्क' across Ch 14–15
+- `e857c11e`: §6/§9.2: duration 'for N steps/episodes/epochs' -> 'तक' (never 'के लिए'); Layer 2/3 consistency: harmonize 'बल-आघूर्ण' -> 'टॉर्क' across Ch 14–15
+- `e7b6e9e3`: Layer 2/3 consistency: harmonize 'बल-आघूर्ण' -> 'टॉर्क' across Ch 14–15
+- `ff6286ea`: §5.2: feminine agreement for 'सीक्वेंस'
+- `035c72d7`: Layer 2/3 consistency: harmonize 'बल-आघूर्ण' -> 'टॉर्क' across Ch 14–15
+- `65586f12`: §5.2: feminine agreement for 'सीक्वेंस' + 'टॉर्क'; Layer 2/3 consistency: harmonize 'बल-आघूर्ण' -> 'टॉर्क' across Ch 14–15
+- `fc41ee12`: Layer 2/3 consistency: harmonize 'बल-आघूर्ण' -> 'टॉर्क' across Ch 14–15
+- `65d58b37`: §5.2: feminine agreement for 'सीक्वेंस'; Layer 2/3 consistency: harmonize 'बल-आघूर्ण' -> 'टॉर्क' across Ch 14–15
+- `83b7e4fc`: §5.2: feminine agreement for 'सीक्वेंस' + 'टॉर्क'
+- `2312bad6`: Layer 2/3 consistency: harmonize 'बल-आघूर्ण' -> 'टॉर्क' across Ch 14–15

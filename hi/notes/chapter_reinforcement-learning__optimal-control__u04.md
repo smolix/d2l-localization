@@ -10,3 +10,4 @@
 - 62e380fc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 3ae20b74: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - b2493278: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `dc95d141`: §5.5/§16.7: remove unprompted English gloss in exercise; §9.2: replace translationese 'का उपयोग करके' with natural 'से' / 'की सहायता से'

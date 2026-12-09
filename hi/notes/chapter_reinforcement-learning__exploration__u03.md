@@ -15,3 +15,4 @@
 - 5db5942b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - f4bdcad1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 2d72f2bc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `a0a27bdb`: §5.2: feminine agreement for 'सीक्वेंस'; §5.2: feminine subject-verb agreement for 'सीक्वेंस'

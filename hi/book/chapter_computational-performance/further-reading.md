@@ -101,7 +101,7 @@
 ### क्या पुनःगणित करें, इसका चयन
 
 <!--en:33201ec9-->
-केवल ब्लॉक इनपुट संग्रहीत करना (:numref:`subsec_mp-checkpointing`, :cite:`Chen.Xu.Zhang.ea.2016`) ट्रेड-ऑफ़ वक्र का एक बिंदु मात्र है। बाइनोमियल चेकपॉइंटिंग :cite:`Griewank.Walther.2008` किसी शृंखला में संग्रहीत अवस्थाओं की निश्चित संख्या के लिए पुनःगणना को न्यूनतम करती है, और Checkmate :cite:`Jain.Jain.Nrusimha.ea.2020` इंटीजर लीनियर प्रोग्रामिंग द्वारा सामान्य कंप्यूटेशन ग्राफ़ों को हल करता है। आधुनिक कंपाइलर भी स्वचालित रूप से (PyTorch में AOTAutograd का min-cut पार्टीशनर) या स्पष्ट पॉलिसियों के माध्यम से (JAX में `jax.checkpoint_policies`) चयनात्मक पुनःगणना लागू करते हैं।
+केवल ब्लॉक इनपुट संग्रहीत करना (:numref:`subsec_mp-checkpointing`, :cite:`Chen.Xu.Zhang.ea.2016`) ट्रेड-ऑफ़ वक्र का एक बिंदु मात्र है। बाइनोमियल चेकपॉइंटिंग :cite:`Griewank.Walther.2008` किसी शृंखला में संग्रहीत अवस्थाओं की निश्चित संख्या के लिए पुनःगणना को न्यूनतम करती है, और Checkmate :cite:`Jain.Jain.Nrusimha.ea.2020` इंटीजर लीनियर प्रोग्रामिंग द्वारा सामान्य कंप्यूटेशन ग्राफ़ों को हल करता है। आधुनिक कंपाइलर भी स्वचालित रूप से (PyTorch में AOTAutograd का min-cut पार्टीशनर) या स्पष्ट पॉलिसियों द्वारा (JAX में `jax.checkpoint_policies`) चयनात्मक पुनःगणना लागू करते हैं।
 
 <!--en:3062a30b-->
 ### फ़्रैगमेंटेशन और पूर्व-आवंटन
@@ -119,16 +119,16 @@
 रिंग ऑलरिड्यूस (:numref:`subsec_mg-ring`) स्थानांतरित कुल बाइटों को न्यूनतम करता है लेकिन $2(k-1)$ क्रमिक हॉप लेता है। ट्री एल्गोरिदम अपनी हॉप संख्या को $\log_2 k$ के अनुसार स्केल करते हैं, और NCCL दो पूरक बाइनरी ट्री को इस प्रकार जोड़ता है कि प्रत्येक डिवाइस एक में लीफ़ और दूसरे में आंतरिक नोड होता है। जब $k$ दो की घात होता है, तो रिकर्सिव हाविंग और डबलिंग $2\log_2 k$ चरणों में रिंग जितना ही बाइट आयतन प्राप्त कर लेती है :cite:`Thakur.Rabenseifner.Gropp.2005`।
 
 <!--en:5f7128b4-->
-### पैरामीटर सर्वर और एसिंक्रोनस अपडेट
+### पैरामीटर सर्वर और असिंक्रोनस अपडेट
 
 <!--en:20c318c1-->
-कलेक्टिव लाइब्रेरियाँ मानक बनने से पहले, वितरित प्रशिक्षण पैरामीटर सर्वरों पर ग्रेडिएंट एकत्र करता था :cite:`Dean.Corrado.Monga.ea.2012,Li.Andersen.Park.ea.2014`, और एसिंक्रोनस अपडेट तथा लोकल SGD का समर्थन करता था :cite:`Stich.2019`। क्योंकि पुराने (stale) ग्रेडिएंट ऑप्टिमाइज़ेशन गतिकी को बदल देते हैं, इसलिए सघन मॉडलों के लिए अब सिंक्रोनस ऑलरिड्यूस/ZeRO (:cite:`Li.Zhao.Varma.ea.2020,Rajbhandari.Rasley.Ruwase.ea.2020`) मानक है, जबकि विशाल विरल रेकमेंडर तालिकाओं (:numref:`chap_recsys`) के लिए पैरामीटर सर्वर अब भी प्रचलित हैं।
+कलेक्टिव लाइब्रेरियाँ मानक बनने से पहले, वितरित प्रशिक्षण पैरामीटर सर्वरों पर ग्रेडिएंट एकत्र करता था :cite:`Dean.Corrado.Monga.ea.2012,Li.Andersen.Park.ea.2014`, और असिंक्रोनस अपडेट तथा लोकल SGD का समर्थन करता था :cite:`Stich.2019`। क्योंकि पुराने (stale) ग्रेडिएंट ऑप्टिमाइज़ेशन गतिकी को बदल देते हैं, इसलिए सघन मॉडलों के लिए अब सिंक्रोनस ऑलरिड्यूस/ZeRO (:cite:`Li.Zhao.Varma.ea.2020,Rajbhandari.Rasley.Ruwase.ea.2020`) मानक है, जबकि विशाल विरल रेकमेंडर तालिकाओं (:numref:`chap_recsys`) के लिए पैरामीटर सर्वर अब भी प्रचलित हैं।
 
 <!--en:8defd137-->
 ### पैरेललिज़्म इंटरफ़ेस और एक मशीन से परे
 
 <!--en:186506b2-->
-PyTorch डिवाइस मेश पर कंपोज़ेबल API (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`) के माध्यम से प्रत्येक पैरेललिज़्म रणनीति उपलब्ध कराता है, जबकि JAX उन सभी को GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021` के साथ कंपाइल किए गए नामित मेश पर एरे प्लेसमेंट द्वारा घोषणात्मक रूप से व्यक्त करता है। मल्टी-नोड टेंसर, पाइपलाइन और एक्सपर्ट पैरेललिज़्म [(:numref:`chap_lm_parallelism`)]{.content-visible when-profile="staging"} :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`, fp8 प्रशिक्षण [(:numref:`sec_lm_low_precision`)]{.content-visible when-profile="staging"} :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`, सतत बैचिंग और PagedAttention [(:numref:`chap_lm_serving`)]{.content-visible when-profile="staging"} :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023`, तथा वेट क्वांटाइज़ेशन [(:numref:`chap_lm_compression`)]{.content-visible when-profile="staging"} [लैंग्वेज मॉडल भाग का विषय हैं, जो अभी तैयारी में है]{.content-hidden when-profile="staging"}[लैंग्वेज मॉडल भाग में विकसित किए गए हैं]{.content-visible when-profile="staging"}।
+PyTorch डिवाइस मेश पर कंपोज़ेबल API (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`) द्वारा प्रत्येक पैरेललिज़्म रणनीति उपलब्ध कराता है, जबकि JAX उन सभी को GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021` के साथ कंपाइल किए गए नामित मेश पर एरे प्लेसमेंट द्वारा घोषणात्मक रूप से व्यक्त करता है। मल्टी-नोड टेंसर, पाइपलाइन और एक्सपर्ट पैरेललिज़्म [(:numref:`chap_lm_parallelism`)]{.content-visible when-profile="staging"} :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`, fp8 प्रशिक्षण [(:numref:`sec_lm_low_precision`)]{.content-visible when-profile="staging"} :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`, सतत बैचिंग और PagedAttention [(:numref:`chap_lm_serving`)]{.content-visible when-profile="staging"} :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023`, तथा वेट क्वांटाइज़ेशन [(:numref:`chap_lm_compression`)]{.content-visible when-profile="staging"} [लैंग्वेज मॉडल भाग का विषय हैं, जो अभी तैयारी में है]{.content-hidden when-profile="staging"}[लैंग्वेज मॉडल भाग में विकसित किए गए हैं]{.content-visible when-profile="staging"}।
 
 <!--en:191246a0-->
 [चर्चा](https://d2l.discourse.group/t/36854)

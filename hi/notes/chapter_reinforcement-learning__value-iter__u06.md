@@ -13,3 +13,4 @@
 - 2c72df1b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - bbfc3b9e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 9a9f64f2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `0ef2dd89`: §5.5/§16.7: remove unprompted English gloss in exercise

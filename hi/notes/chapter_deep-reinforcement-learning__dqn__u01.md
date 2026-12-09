@@ -9,3 +9,14 @@
 - 800afc5b: Harmonized book-wide Hindi orthography/headings/page-glosses.
 - e9c6b82f: Harmonized book-wide Hindi orthography/headings/page-glosses.
 - b7a799b3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `c4c3377b`: §5.5/§16.7: lowercase common noun in parenthetical gloss; §6/§9.2: duration 'for N steps/episodes/epochs' -> 'तक' (never 'के लिए')
+- `a77af6e1`: §5.2: feminine agreement for 'सीक्वेंस'
+- `c48b5ef8`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `1f9d0f60`: §5.1/decisions.md: 'correlated' -> 'कोरिलेटेड' (never CSTT 'सहसंबंधित')
+- `cf009db2`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `9265af0e`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `6458e095`: §5.1/§15.7: 'off-policy value learning' -> 'ऑफ़-पॉलिसी वैल्यू लर्निंग'
+- `fa09cfc0`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `bc6dbafd`: §8: replace '&' with 'और' in Hindi slide prose/citations
+- `824ae128`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `1092ca7e`: §8: replace '&' with 'और' in Hindi slide prose/citations

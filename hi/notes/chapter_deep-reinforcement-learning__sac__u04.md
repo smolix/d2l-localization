@@ -38,3 +38,4 @@
 - b0e32c95: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 1fe5cca1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 946fa5b5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `aad6789f`: §8/§16.6: eliminate pronoun leak 'आप' inside 'अपने-आप' on slide

@@ -8,3 +8,7 @@
 - a48e41d5: Hindi SOV syntax reorders inline tokens.
 - 1db3b538: Hindi SOV syntax reorders inline tokens.
 - 9592a239: Hindi SOV syntax reorders inline tokens.
+- `c14d7554`: §5.5/§16.7: lowercase common nouns in parenthetical gloss
+- `76377c36`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `501820c4`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `f6625ee6`: §8: replace '&' with 'और' in Hindi slide prose/citations

@@ -26,3 +26,7 @@
 - eb24e44e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - fe1ab023: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 698f5425: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `e10976f8`: §9.2: replace translationese 'का उपयोग करके' with natural 'से' / 'की सहायता से'
+- `96072dab`: §5.1/§5.4: 'generalized policy iteration' -> 'जनरलाइज़्ड पॉलिसी इटरेशन'
+- `2f0fa2b9`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `d4471ad1`: §8: replace '&' with 'और' in Hindi slide prose/citations

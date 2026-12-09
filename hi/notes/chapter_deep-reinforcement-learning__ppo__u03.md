@@ -19,3 +19,7 @@
 - 7a4ebd2a: Hindi SOV syntax reorders inline tokens.
 - 32c47d5b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - d1d23f16: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `cbb82714`: §5.4/§8: canonical Hindi verbs ('प्रशिक्षित करना', 'लागू करना', 'गणना करना/निकालना', 'पैडिंग लगाना') and 'कार्यान्वयन'/'प्रशिक्षण लूप'
+- `922a4952`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `3c0edbb7`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `c5a222f8`: §8/§16.9: canonical kicker 'मुख्य बिंदु' for 'Key Takeaways'

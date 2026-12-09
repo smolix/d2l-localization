@@ -29,3 +29,6 @@
 - 3bb12176: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - cde3de2b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - d7967fea: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `975432be`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `2e4fbddf`: hi.jsonl/decisions.md: canonical 'ऑप्टिमैलिटी समीकरण'
+- `f651b358`: hi.jsonl/decisions.md: canonical 'बेलमैन ऑप्टिमैलिटी समीकरण'

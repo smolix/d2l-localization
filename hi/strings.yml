@@ -1,4 +1,20 @@
-# UI strings and settings for हिन्दी (hi): the D2L_LOCALE_FILE of l10n build hi.
+# UI strings and settings for हिन्दी (hi): the D2L_LOCALE_FILE of `l10n build hi`.
+# Generated from d2l-neu i18n/en.yml by `l10n strings hi`; edit the values. Keys marked "# TODO translate" still hold the English text.
+
+# UI string catalog of the book: every piece of text the build emits outside
+# the chapter sources (navbar, injected HTML/JS, slide index and templates,
+# PDF front matter, notebook downloads), plus the per-language settings.
+#
+# Read by tools/i18n.py. A localized build sets
+#   D2L_LANG=<code>            ISO 639-1 code of the language (default: en)
+#   D2L_LOCALE_FILE=<path>     YAML file with the same schema; its keys override
+#                              these key by key, a missing key stays English
+# (docs/build-guide.md §4.14). Keys are flat and dotted; a locale file may also
+# nest them (`nav: {slides: スライド}` is `nav.slides`). `{name}` marks a value
+# the emitter fills in; keep every placeholder a key has here. A key ending in
+# `.one` / `.other` is a count (`.one` for n = 1).
+#
+# `python3 tools/i18n.py check FILE` validates a locale file against this one.
 
 # ── Language settings (not strings) ─────────────────────────────────────────
 code: "hi"
@@ -9,26 +25,46 @@ site.languages_url: "https://d2l-data.smola.org/site/languages.json"
 forum.mode: "english"
 forum.category: 5
 forum.url: "https://d2l.discourse.group"
+# HTML fonts: CSS font-family stacks. A locale that changes one gets a style
+# override; fonts.html.google lists extra Google Fonts css2 families to load
+# (e.g. "Noto Sans JP:wght@400;500;700").
 fonts.html.sans: "'Source Sans 3', 'Noto Sans Devanagari', sans-serif"
 fonts.html.mono: "'JetBrains Mono', ui-monospace, monospace"
 fonts.html.google: ["Noto Sans Devanagari:wght@400;500;700"]
+# PDF fonts (XeLaTeX). The English ones ship in static/fonts/; any other name
+# must be installed on the build host (fc-list). fonts.pdf.cjk (and _sans,
+# _mono) load xeCJK with that font for CJK text in the PDFs and Beamer decks.
 fonts.pdf.main: "SourceSerif4"
 fonts.pdf.sans: "SourceSans3"
 fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: null
 fonts.pdf.cjk_sans: null
 fonts.pdf.cjk_mono: null
+# Arabic-script fonts (system fonts, fc-list): set for a right-to-left locale
+# (ar, fa, ur); its PDFs and Beamer decks then build with LuaLaTeX and babel
+# (tools/rtl.py). fonts.pdf.arabic sets the body text, fonts.pdf.arabic_sans
+# headings, decks and code comments; either one alone serves for both.
 fonts.pdf.arabic: null
 fonts.pdf.arabic_sans: null
+# How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
+# italic, or bold for scripts whose fonts have no italic (Japanese).
 fonts.emphasis: "bold"
+# Pandoc/Quarto `lang` for the PDFs (babel hyphenation and LaTeX names).
+# null: not set. Set it only for languages whose babel module works with
+# XeLaTeX (de, fr, es, pt, ...).
 pdf.lang: null
+# Overrides of Quarto's own language strings (keys of Quarto's
+# share/language/_language.yml), e.g. quarto.crossref-ch-prefix: 第
+# English needs none.
 
 # ── Book ─────────────────────────────────────────────────────────────────────
 book.title: "Dive into Deep Learning"
+# Headings and link texts the build finds in the chapter sources. A translated
+# source may use the English text or this one.
 book.exercises_heading: "अभ्यास"
 book.discussions_link: "चर्चा"
 
-# ── Navbar ───────────────────────────────────────────────────────────────────
+# ── Navbar (_quarto.yml) ─────────────────────────────────────────────────────
 nav.slides: "स्लाइड"
 nav.courses: "पाठ्यक्रम"
 nav.github: "GitHub"
@@ -42,7 +78,7 @@ nav.part_mathematics: "डीप लर्निंग के लिए गण�
 nav.notebooks: "नोटबुक"
 nav.language: "भाषा"
 
-# ── Right-sidebar Slides block ───────────────────────────────────────────────
+# ── Right-sidebar Slides block (_d2l-tabs.html) ──────────────────────────────
 toc_slides.label: "स्लाइड · {fw}"
 toc_slides.label_missing: "स्लाइड · {fw} अनुपलब्ध"
 toc_slides.html: "HTML"
@@ -57,14 +93,14 @@ toc_slides.export_missing: "इन स्लाइड के लिए अभी
 toc_slides.deck_missing: "{fw} डेक उपलब्ध नहीं है। उपलब्ध: {list}"
 toc_slides.none: "इस अनुभाग के लिए कोई स्लाइड नहीं है"
 
-# ── Share buttons ────────────────────────────────────────────────────────────
+# ── Share buttons (_d2l-tabs.html) ───────────────────────────────────────────
 share.label: "शेयर करें"
 share.x: "X (Twitter) पर शेयर करें"
 share.facebook: "Facebook पर शेयर करें"
 share.threads: "Threads पर शेयर करें"
 share.linkedin: "LinkedIn पर शेयर करें"
 
-# ── Run-notebook block ───────────────────────────────────────────────────────
+# ── Run-notebook block (_d2l-notebooks.html) ─────────────────────────────────
 notebook.label: "नोटबुक चलाएँ · {fw}"
 notebook.colab: "Colab"
 notebook.kaggle: "Kaggle"
@@ -76,7 +112,7 @@ notebook.open_kaggle: "Kaggle में {fw} नोटबुक इम्पो�
 notebook.kaggle_missing: "इस नोटबुक के लिए Kaggle इम्पोर्ट उपलब्ध नहीं है"
 notebook.open_download: "{fw} नोटबुक डाउनलोड करें"
 
-# ── Mobile navigation drawer ─────────────────────────────────────────────────
+# ── Mobile navigation drawer (_d2l-mobilenav.html) ───────────────────────────
 mobilenav.open: "मेनू खोलें"
 mobilenav.home: "होम"
 mobilenav.home_alt: "Dive into Deep Learning — होम"
@@ -84,13 +120,13 @@ mobilenav.close: "बंद करें"
 mobilenav.contents: "विषय-सूची"
 mobilenav.menu: "मेनू"
 
-# ── Language menu and 404 page ───────────────────────────────────────────────
+# ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
 languages.current: "वर्तमान भाषा"
 notfound.title: "पृष्ठ नहीं मिला"
 notfound.text: "पुस्तक के इस संस्करण में यह पृष्ठ मौजूद नहीं है। आपको होम पेज पर ले जाया जा रहा है।"
 notfound.link: "होम पेज पर जाएँ"
 
-# ── Slide decks: chrome and code cells ───────────────────────────────────────
+# ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
 deck.home_title: "Dive into Deep Learning — पुस्तक होम"
 deck.book_chapter: "पुस्तक का अध्याय"
 deck.fullscreen: "फ़ुलस्क्रीन"
@@ -101,12 +137,26 @@ deck.fullscreen_mobile_title: "मोबाइल, iPad या प्रोज�
 deck.fullscreen_mobile_aria: "फ़ुलस्क्रीन दृश्य बदलें"
 deck.presenter_title: "दूसरी विंडो में प्रेज़ेंटर दृश्य खोलें (शॉर्टकट: S)"
 deck.presenter_aria: "प्रेज़ेंटर दृश्य"
+# The tags on code cells and their outputs (web decks).
 slides.code_label: "इनपुट"
 slides.output_label: "आउटपुट"
+# PowerPoint / Beamer: cover line, footer, LaTeX-bundle README.
 slides.cover: "{book}  ·  {sec}"
 slides.footer: "{sec} {title}  ·  {host}"
+slides.beamer_readme: |2
+  {title} ({sec}), {book}, https://{host}
+  स्लाइड डेक का Beamer स्रोत; XeLaTeX (TeX Live 2022 या बाद के संस्करण) से बिल्ड होता है:
 
-# ── Slides landing page ──────────────────────────────────────────────────────
+      xelatex {stem}.tex
+
+  फ़ाइलें: {stem}.tex (डेक), d2l-beamer.tex (D2L थीम), sizes.tex
+  (प्रति-फ़्रेम फ़ॉन्ट आकार ताकि कोई भी फ़्रेम बाहर न निकले), figures/, d2l-logo.png।
+  फ़ॉन्ट: यदि इंस्टॉल हों तो Source Sans 3 और Inconsolata (Google Fonts से निःशुल्क),
+  अन्यथा TeX Live के Source Sans Pro और Inconsolata (zi4), अन्यथा डिफ़ॉल्ट फ़ॉन्ट।
+  किसी फ़्रेम को अपने Beamer डेक में पुनः उपयोग करने के लिए उसे \input{d2l-beamer}
+  प्रस्तावना पंक्तियों के साथ कॉपी करें; \dtlstart/\dtlend केवल उसका आकार सेट करते हैं।
+
+# ── Slides landing page (tools/build_slides_index.py) ────────────────────────
 slides_index.title: "स्लाइड"
 slides_index.page_title: "स्लाइड – {book}"
 slides_index.lead: "पुस्तक के प्रत्येक अनुभाग के साथ व्याख्यान और स्वाध्याय के लिए एक स्लाइड डेक उपलब्ध है — कुल {n} डेक। प्रत्येक डेक नीचे चुने गए फ़्रेमवर्क के कोड और आउटपुट के साथ सीधे ब्राउज़र में चलता है। आप इसे PDF, संपादन योग्य PowerPoint फ़ाइल या अपने पाठ्यक्रम के लिए Beamer LaTeX स्रोत के रूप में भी डाउनलोड कर सकते हैं।"
@@ -131,16 +181,64 @@ slides_index.list_and: "{head} और {last}"
 slides_index.list_sep: ", "
 slides_index.part_fallback: "इस भाग में {fw} डेक नहीं हैं; इसके डेक {first} में खुलते हैं।"
 
-# ── PDF books ────────────────────────────────────────────────────────────────
+# ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "{fw} संस्करण"
 pdf.blurb: "कोड, गणित और चर्चाओं के साथ एक इंटरैक्टिव डीप लर्निंग पुस्तक।"
+# The bibliography's title in the PDFs and the HTML book (references.qmd).
 pdf.references: "संदर्भ"
 pdf.chapter: "अध्याय"
 pdf.section: "अनुभाग"
 pdf.online_appendix: "ऑनलाइन परिशिष्ट \"{title}\""
+# The back of the cover; {book} comes in italics.
 pdf.version: "{book}, संस्करण {date}।"
 
-# ── Localization landing & out-of-scope placeholders ─────────────────────────
+# ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
+notebooks.readme: |2
+  # {book} — {fw} नोटबुक
+
+  ये पुस्तक की निष्पादित {fw} नोटबुक हैं। इनमें गणना किए गए आउटपुट और नोटबुक में
+  संदर्भित चित्र शामिल हैं। साथ ही संबंधित `d2l` स्रोत कोड और पिन किए गए
+  एनवायरनमेंट भी शामिल हैं।
+
+  नवीनतम स्रोत कोड <https://github.com/smolix/d2l-neu> पर उपलब्ध है।
+
+  ## CPU सेटअप (पहले अनुशंसित)
+
+  [uv](https://docs.astral.sh/uv/getting-started/installation/) इंस्टॉल करें, फिर चलाएँ:
+
+      uv venv --python 3.12
+      uv pip sync pylock.cpu.toml
+      uv run --no-sync jupyter lab
+
+  {cpu_note}## NVIDIA GPU सेटअप
+
+  संगत NVIDIA ड्राइवर वाले Linux/x86-64 पर ऊपर दी गई CPU लॉक फ़ाइल के स्थान पर यह चलाएँ:
+
+      uv pip sync pylock.gpu.toml
+      uv run --no-sync jupyter lab
+
+  GPU लॉक फ़ाइल फ़्रेमवर्क-विशिष्ट है; उपयोग करने से पहले जाँच लें कि `nvidia-smi`
+  काम कर रहा है। नोटबुक बैकएंड को इस प्रकार इम्पोर्ट करती हैं, जैसे:
+
+      from d2l import {mod} as d2l
+
+  नोटबुक के आउटपुट ऑफ़लाइन पढ़े जा सकते हैं। डेटासेट या प्री-ट्रेन किए हुए मॉडल
+  उपयोग करने वाली नोटबुक को चलाने पर वे संसाधन पहली बार उपयोग के समय डाउनलोड होते
+  हैं, इसलिए इसके लिए इंटरनेट कनेक्शन और अतिरिक्त डिस्क स्पेस आवश्यक है।
+notebooks.cpu_note_pytorch: |2+
+  लैंग्वेज मॉडल अध्यायों (`chapter_lm-*`) के लिए PyTorch के अलावा Transformers और
+  OpenAI क्लाइंट आवश्यक हैं: उनके लिए एक अलग venv में `pylock.lm-cpu.toml` (या
+  `pylock.lm-gpu.toml`) का उपयोग करें, जैसे `uv venv --python 3.12 .venv-lm`, फिर
+  `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`।
+
+
+
+
+notebooks.cpu_note_mxnet: |2+
+  Apple Silicon पर `pylock.cpu.toml` के बजाय `pylock.cpu-macos.toml` का उपयोग करें।
+
+# Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
+# the placeholder pages of chapters outside the translation scope and the "(English)" marker.
 l10n.landing.cover: "Dive into Deep Learning द्वितीय संस्करण का आवरण"
 l10n.landing.basics_cover: "बुनियादी बातें PDF आवरण"
 l10n.landing.advanced_cover: "उन्नत विषय PDF आवरण"
@@ -154,11 +252,81 @@ l10n.landing.colab: "Colab में खोलें"
 l10n.landing.copied: "कॉपी हो गया"
 l10n.landing.confirmed: "{countries} देशों के {n} विश्वविद्यालयों में पाठ्यक्रम पृष्ठ इस पुस्तक को संदर्भित करते हैं:"
 l10n.landing.directory: "सभी {n} विश्वविद्यालय (देश के अनुसार)"
+l10n.landing.country.DZ: "अल्जीरिया"
+l10n.landing.country.AR: "अर्जेंटीना"
+l10n.landing.country.AU: "ऑस्ट्रेलिया"
+l10n.landing.country.AT: "ऑस्ट्रिया"
+l10n.landing.country.BD: "बांग्लादेश"
+l10n.landing.country.BE: "बेल्जियम"
+l10n.landing.country.BR: "ब्राज़ील"
+l10n.landing.country.CA: "कनाडा"
+l10n.landing.country.CL: "चिली"
+l10n.landing.country.CN: "चीन"
+l10n.landing.country.CO: "कोलंबिया"
+l10n.landing.country.CY: "साइप्रस"
+l10n.landing.country.CZ: "चेक गणराज्य"
+l10n.landing.country.DK: "डेनमार्क"
+l10n.landing.country.EC: "इक्वाडोर"
+l10n.landing.country.EG: "मिस्र"
+l10n.landing.country.FI: "फ़िनलैंड"
+l10n.landing.country.FR: "फ़्रांस"
+l10n.landing.country.DE: "जर्मनी"
+l10n.landing.country.GH: "घाना"
+l10n.landing.country.GR: "यूनान"
+l10n.landing.country.GT: "ग्वाटेमाला"
+l10n.landing.country.HK: "हांगकांग"
+l10n.landing.country.HU: "हंगरी"
+l10n.landing.country.IS: "आइसलैंड"
+l10n.landing.country.IN: "भारत"
+l10n.landing.country.ID: "इंडोनेशिया"
+l10n.landing.country.IR: "ईरान"
+l10n.landing.country.IQ: "इराक"
+l10n.landing.country.IE: "आयरलैंड"
+l10n.landing.country.IL: "इज़राइल"
+l10n.landing.country.IT: "इटली"
+l10n.landing.country.JP: "जापान"
+l10n.landing.country.KZ: "कज़ाकिस्तान"
+l10n.landing.country.LU: "लक्ज़मबर्ग"
+l10n.landing.country.MY: "मलेशिया"
+l10n.landing.country.MX: "मेक्सिको"
+l10n.landing.country.MA: "मोरक्को"
+l10n.landing.country.NL: "नीदरलैंड"
+l10n.landing.country.NG: "नाइजीरिया"
+l10n.landing.country.NO: "नॉर्वे"
+l10n.landing.country.PK: "पाकिस्तान"
+l10n.landing.country.PE: "पेरू"
+l10n.landing.country.PH: "फ़िलीपींस"
+l10n.landing.country.PL: "पोलैंड"
+l10n.landing.country.PT: "पुर्तगाल"
+l10n.landing.country.QA: "कतर"
+l10n.landing.country.RO: "रोमानिया"
+l10n.landing.country.RU: "रूस"
+l10n.landing.country.RW: "रवांडा"
+l10n.landing.country.SA: "सऊदी अरब"
+l10n.landing.country.SG: "सिंगापुर"
+l10n.landing.country.SK: "स्लोवाकिया"
+l10n.landing.country.SI: "स्लोवेनिया"
+l10n.landing.country.ZA: "दक्षिण अफ़्रीका"
+l10n.landing.country.KR: "दक्षिण कोरिया"
+l10n.landing.country.SS: "दक्षिण सूडान"
+l10n.landing.country.ES: "स्पेन"
+l10n.landing.country.LK: "श्रीलंका"
+l10n.landing.country.SE: "स्वीडन"
+l10n.landing.country.CH: "स्विट्ज़रलैंड"
+l10n.landing.country.TW: "ताइवान"
+l10n.landing.country.TH: "थाईलैंड"
+l10n.landing.country.TN: "ट्यूनीशिया"
+l10n.landing.country.TR: "तुर्की"
+l10n.landing.country.UA: "यूक्रेन"
+l10n.landing.country.GB: "यूनाइटेड किंगडम"
+l10n.landing.country.US: "संयुक्त राज्य अमेरिका"
+l10n.landing.country.VN: "वियतनाम"
+l10n.landing.country.ZW: "ज़िम्बाब्वे"
 l10n.english_marker: "(अंग्रेज़ी)"
 l10n.chapter_not_translated: "यह अध्याय अभी हिंदी में अनूदित नहीं हुआ है। यह अंग्रेज़ी में उपलब्ध है:"
 l10n.part_not_translated: "यह भाग अभी हिंदी में अनूदित नहीं हुआ है। इसके अध्याय अंग्रेज़ी में उपलब्ध हैं:"
 
-# ── Quarto language overrides ────────────────────────────────────────────────
+# Quarto language overrides (keys of Quarto share/language/_language.yml)
 quarto.crossref-ch-prefix: "अध्याय"
 quarto.crossref-sec-prefix: "अनुभाग"
 quarto.crossref-fig-title: "चित्र"
@@ -170,7 +338,7 @@ quarto.crossref-apx-prefix: "परिशिष्ट"
 quarto.crossref-thm-title: "प्रमेय"
 quarto.crossref-lem-title: "लेम्मा"
 quarto.crossref-cor-title: "उपप्रमेय"
-quarto.crossref-prp-title: "साध्य"
+quarto.crossref-prp-title: "प्रतिज्ञप्ति"
 quarto.crossref-def-title: "परिभाषा"
 quarto.crossref-exm-title: "उदाहरण"
 quarto.crossref-exr-title: "अभ्यास"
@@ -205,5 +373,13 @@ quarto.toggle-dark-mode: "डार्क मोड बदलें"
 quarto.toggle-reader-mode: "रीडर मोड बदलें"
 quarto.toggle-navigation: "नेविगेशन दिखाएँ या छिपाएँ"
 
+# Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
+# writes word + number ("Section 2.1.3"); a language that puts the word after or
+# around the number sets templates, {n} the number, a space a no-break space:
+#   ja  xref.sec: "{n} 節"    xref.ch: "第 {n} 章"
+#   zh  xref.sec: "{n} 节"    xref.ch: "第 {n} 章"
+#   ko  xref.sec: "{n}절"     xref.ch: "{n}장"
+# Unset: Quarto's form. Applied to the HTML book, search, the PDFs and the
+# links to English chapters; slides keep their "§9.3".
 xref.sec: "अनुभाग {n}"
 xref.ch: "अध्याय {n}"

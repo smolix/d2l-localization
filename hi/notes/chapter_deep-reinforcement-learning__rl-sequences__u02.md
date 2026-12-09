@@ -13,3 +13,8 @@
 - 9a272665: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 890bce52: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - d441b4a8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `fb052f1e`: §14.6/decisions.md: mathematical/algorithmic 'weight' -> 'वेट' (never 'भार')
+- `808d8e58`: §5.4/§8: canonical Hindi verbs ('प्रशिक्षित करना', 'लागू करना', 'गणना करना/निकालना', 'पैडिंग लगाना') and 'कार्यान्वयन'/'प्रशिक्षण लूप'
+- `ef72f53f`: §5.2/§8: feminine agreement for 'सीक्वेंस' + 'प्रशिक्षण लूप'; §5.4/§8: canonical Hindi verbs ('प्रशिक्षित करना', 'लागू करना', 'गणना करना/निकालना', 'पैडिंग लगाना') and 'कार्यान्वयन'/'प्रशिक्षण लूप'
+- `fd565608`: §8: replace '&' with 'और' in Hindi slide prose/citations
+- `308136cc`: §5.4/§8: canonical Hindi verbs ('प्रशिक्षित करना', 'लागू करना', 'गणना करना/निकालना', 'पैडिंग लगाना') and 'कार्यान्वयन'/'प्रशिक्षण लूप'

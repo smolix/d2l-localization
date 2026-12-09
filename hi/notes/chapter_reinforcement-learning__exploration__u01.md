@@ -25,3 +25,4 @@
 - d4237843: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - 332329d4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
 - cb544925: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- `46c260f0`: §5.2: feminine agreement for 'सीक्वेंस'

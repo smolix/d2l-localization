@@ -41,7 +41,7 @@
 | $\kappa = L/\mu$; $\kappa(\mathbf{A})$ | समस्या का कंडीशन नंबर; किसी मैट्रिक्स का, $\sigma_{\max}(\mathbf{A})/\sigma_{\min}(\mathbf{A})$ |
 
 <!--en:ed4d4734-->
-| $\lambda_i$, $\lambda_{\max}(\mathbf{A})$ | किसी हेसियन या द्विघात के मैट्रिक्स $\mathbf{A}$ के आइगेनवैल्यू |
+| $\lambda_i$, $\lambda_{\max}(\mathbf{A})$ | किसी हेसियन या द्विघात के मैट्रिक्स $\mathbf{A}$ की आइगेनवैल्यू |
 
 <!--en:e8b62e6e-->
 | $\eta$, $\beta$ | स्टेप साइज़ (लर्निंग रेट); मोमेंटम गुणांक |
@@ -113,7 +113,7 @@
 प्रत्येक प्रमेय का परीक्षण $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ ($\mu = 1, L = 1000, \kappa = 1000$) पर किया जाता है:
 
 <!--en:278d6061-->
-- **प्रथम-क्रम स्केलिंग:** स्थिर-कदम GD को $6{,}908$ कदम ($O(\kappa)$) लगते हैं, जबकि हेवी-बॉल और Nesterov मोमेंटम को $315$–$508$ कदम ($O(\sqrt{\kappa})$) लगते हैं।
+- **प्रथम-कोटि स्केलिंग:** स्थिर-कदम GD को $6{,}908$ कदम ($O(\kappa)$) लगते हैं, जबकि हेवी-बॉल और Nesterov मोमेंटम को $315$–$508$ कदम ($O(\sqrt{\kappa})$) लगते हैं।
 
 <!--en:c7a78c17-->
 - **प्रीकंडीशनिंग बनाम घूर्णन:** सटीक न्यूटन मेथड $1$ कदम में समाप्त होता है। संरेखित Adam $22$–$48$ कदमों में $f < 10^{-8}$ तक पहुँच जाता है, जिस परीक्षण में GD को $6{,}160$ कदम लगते हैं, लेकिन $45^\circ$ घूर्णन विकर्ण स्केलिंग को तोड़ देता है।
@@ -125,16 +125,16 @@
 ::: {.slide title="अध्याय §{num:chap_mdl-optimization} की संरचना: तीन मुख्य भाग"}
 
 <!--en:99e0030a-->
-[अध्याय रूपरेखा]{.kicker}
+[अध्याय की रूपरेखा]{.kicker}
 
 <!--en:e26d048f-->
 - **भाग I: सटीक ग्रेडिएंट और ज्यामिति ( §§{sec_mdl-gradient-based-optimization} – §{num:sec_mdl-convexity} ):** $L$-स्मूदनेस डिसेंट लेम्मा, $\kappa$ बनाम $\sqrt{\kappa}$ मोमेंटम नियम, न्यूटन/BFGS/ट्रस्ट रीजन, और कॉन्वेक्सिटी गारंटियाँ।
 
 <!--en:f19071c4-->
-- **भाग II: स्टोकेस्टिक और एडैप्टिव विधियाँ ( §§{sec_mdl-stochastic-gradient-methods} – §{num:sec_mdl-adaptive-stochastic-methods} ):** $1/b$ वेरिएंस नियम, स्थिर नॉइज़ फ़्लोर, रॉबिन्स–मोनरो शेड्यूल, AdamW, और मैट्रिक्स प्रीकंडीशनिंग (K-FAC, Muon)।
+- **भाग II: स्टोकेस्टिक और एडैप्टिव विधियाँ ( §§{sec_mdl-stochastic-gradient-methods} – §{num:sec_mdl-adaptive-stochastic-methods} ):** $1/b$ वेरिएंस नियम, स्थिर नॉइज़ फ़्लोर, Robbins–Monro शेड्यूल, AdamW, और मैट्रिक्स प्रीकंडीशनिंग (K-FAC, Muon)।
 
 <!--en:d86b44fa-->
-- **भाग III: व्यवरोध, ड्युअलिटी और संख्यात्मक स्थिरता ( §§{sec_mdl-constrained-optimization-duality} – §{num:sec_mdl-numerical-stability-conditioning} ):** KKT शर्तें, प्रोजेक्शन, प्रॉक्सिमल ISTA, फ़ेंशेल ड्युअलिटी, और फ़्लोटिंग-पॉइंट कंडीशनिंग।
+- **भाग III: व्यवरोध, ड्युअलिटी और संख्यात्मक स्थिरता ( §§{sec_mdl-constrained-optimization-duality} – §{num:sec_mdl-numerical-stability-conditioning} ):** KKT शर्तें, प्रोजेक्शन, प्रॉक्सिमल ISTA, Fenchel ड्युअलिटी, और फ़्लोटिंग-पॉइंट कंडीशनिंग।
 
 <!--en:8a49cc84-->
 ::: {.slide title="मुख्य गणितीय राशियाँ और संकेतन"}
@@ -176,4 +176,4 @@
 - **डीप लर्निंग के मुख्य औज़ार ( §{sec_mdl-stochastic-gradient-methods} और §{sec_mdl-adaptive-stochastic-methods} ):** इसके बाद SGD नॉइज़ फ़्लोर, कोसाइन/WSD शेड्यूल, Adam स्केल इनवेरिएंस, डीकपल्ड AdamW, और Muon के लिए पढ़ें।
 
 <!--en:a87c8e25-->
-- **आवश्यकतानुसार गहन अध्ययन ( §{sec_mdl-curvature-methods}, §§{sec_mdl-constrained-optimization-duality} – §{num:sec_mdl-numerical-stability-conditioning} ):** L-BFGS/ट्रस्ट रीजन, KKT/प्रोजेक्शन/ISTA, फ़ेंशेल ड्युअलिटी, और `bf16` संख्यात्मक स्थिरता के लिए देखें।
+- **आवश्यकतानुसार गहन अध्ययन ( §{sec_mdl-curvature-methods}, §§{sec_mdl-constrained-optimization-duality} – §{num:sec_mdl-numerical-stability-conditioning} ):** L-BFGS/ट्रस्ट रीजन, KKT/प्रोजेक्शन/ISTA, Fenchel ड्युअलिटी, और `bf16` संख्यात्मक स्थिरता के लिए देखें।
