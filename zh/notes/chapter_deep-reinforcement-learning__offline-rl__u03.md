@@ -1,0 +1,5 @@
+- `9595701d`: Quarto 表格标题冒号后必须保留单个 ASCII 空格 ': '（§6/§12.2）
+- `acb0f7d6`: 跨章统一 slippery lake 译法为“湿滑冰湖”
+- `ddbfa5ec`: 跨章统一 slippery lake 译法为“湿滑冰湖”
+- `b4fba1bc`: 练习采用直陈祈使语气，去除“请”（§6）
+- `3ef72739`: 跨章统一 bandit 译法为“老虎机”

@@ -1,0 +1,8 @@
+- `6511f9b5`: Remove spurious ASCII space between Chinese characters (§2.3)
+- `34dee076`: Remove empty '进行' (§1.2)
+- `bd444773`: Quarto table caption ': ' space (§6/§12.2)
+- `600f94af`: Remove expository '我们' on slide (§6/§7.2)
+- `01cfc43f`: Canonical Concept Check slide title '概念自测：' (§9.2)
+- `d36b3183`: Canonical Concept Check slide title '概念自测：' (§9.2)
+- `557b98b6`: Canonical '**答案**：' for '**Answers:**' (§6)
+- `37f7cd04`: Canonical '核化 Stein 差异' (§5 & decisions.md)

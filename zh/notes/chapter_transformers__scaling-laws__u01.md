@@ -1,0 +1,14 @@
+- `b7e6a72e`: Harmonize Scaling Laws -> 缩放定律 per zh/decisions.md
+- `71ccda42`: Harmonize neural scaling laws -> 神经缩放定律 per zh/decisions.md; acknowledge math order
+- `fa3d0698`: Harmonize scaling law -> 缩放定律 per zh/decisions.md
+- `3c95af28`: Harmonize Chinchilla law -> Chinchilla 缩放定律 per zh/decisions.md
+- `c3d85ec4`: Replace 上面我们的网格 -> 上文网格 per zh/style.md §1
+- `5168d889`: Remove awkward 为...而...进行训练 in heading per zh/style.md §1
+- `e771fb7a`: Harmonize Neural Scaling Laws -> 神经缩放定律 per zh/decisions.md
+- `445b2c32`: Tighten slide_title to 17 CJK chars per zh/style.md §6
+- `43d4b08f`: Harmonize 神经缩放定律 and remove 我们 from slide_text per zh/style.md §6; acknowledge math order
+- `aa7ee6b2`: Harmonize Scaling Law -> 缩放定律 per zh/decisions.md
+- `3fd13d7a`: Canonical Concept Check slide title 概念自测：X per zh/style.md §9.2
+- `025f4585`: Harmonize scaling laws -> 缩放定律 per zh/decisions.md
+- `055a1c49`: Harmonize GPU activation memory -> 激活显存 per zh/style.md §7.1; acknowledge math order
+- `e3222d32`: Harmonize Scaling Laws -> 缩放定律 per zh/decisions.md

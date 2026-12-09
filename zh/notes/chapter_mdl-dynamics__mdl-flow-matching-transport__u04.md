@@ -1,0 +1,8 @@
+- `687e3afa`: §6 Replace 'vs.' with '与' in slide_title
+- `f1752f58`: §6 Replace 'vs.' with '与' in kicker
+- `774f5804`: §9.2 Canonical slide title '概念自测：'
+- `26a317d8`: §9.2 Canonical kicker '[概念自测]{.kicker}' for '[Concept Check]'
+- `250ced7e`: §6 Drop second-person pronoun 你 on slide
+- `fa6dac62`: §9.2 Canonical slide title '概念自测：'
+- `26a317d8-2`: §9.2 Canonical kicker '[概念自测]{.kicker}' for '[Concept Check]'
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'

@@ -1,0 +1,8 @@
+- `9f2c41b3`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `035c2353`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `3134804e`: Match glossary 凸函数 and 初始化
+- `87987171`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `feabfc93`: Canonical slide title Concept Check -> 概念自测： (§9.2)
+- `26a317d8`: Canonical kicker Concept Check -> 概念自测 (§9.2)
+- `3abbe8ed`: Fix mathematical mistranslation 缩小 10^{-6} 倍 -> 缩至原来的 10^{-6} (§4)
+- `fa08144f`: Canonical **Answers:** -> **答案**： (§6)

@@ -1,0 +1,8 @@
+- `70d88e79`: Remove unprompted English glosses in caption and match EN Peri-LN (Sandwich-LN, Gemma 3) per zh/style.md §3.3
+- `98fd5eb8`: Use en dash – in 查询–键规范化 and 柯西–施瓦茨不等式, move（QK-Norm）outside bold, and use logit
+- `e0c720ff`: Harmonize logits -> logit per zh/style.md §3.1 & §7.3 #5
+- `f2465935`: Harmonize GPU HBM memory-bandwidth bound -> 受限于访存带宽 per zh/style.md §7.1
+- `bfef77ed`: Add required space before :cite: and render rotary position encodings as 旋转位置编码
+- `776959da`: Harmonize speculative decoding -> 投机解码 and memory-bandwidth -> 访存带宽 per zh/style.md §7.1
+- `66531f99`: Harmonize scaling laws -> 缩放定律 per zh/decisions.md
+- `bca33215`: Fix CommonMark flanking break and missing space before :cite: on **稀疏升级**（sparse upcycling） :cite: per zh/style.md §2.2–§2.3

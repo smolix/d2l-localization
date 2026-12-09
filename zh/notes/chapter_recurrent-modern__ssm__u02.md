@@ -1,0 +1,11 @@
+- `e7479483`: glossary alignment: token -> 词元
+- `c35c7df7`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `92b9e130`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `f23f14ba`: glossary alignment: padding -> 填充
+- `15c10c38`: §9.1 concise impersonal slide register (omit 我们/你)
+- `27b81d22`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `a5233211`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `f90ef5bc`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `2a010b17`: §9.1 concise impersonal slide register (omit 我们/你)
+- `c0622270`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `557b98b6`: §6 canonical Answers label on Concept Check slides -> **答案**：

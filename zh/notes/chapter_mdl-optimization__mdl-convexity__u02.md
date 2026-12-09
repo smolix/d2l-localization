@@ -1,0 +1,22 @@
+- `f9e4bff9`: Replace 请记住 with 不妨记住 (§7.2)
+- `4d0516ac`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `14171149`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `f62d9851`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `46aa4227`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `237024ae`: Match glossary positive semidefinite -> 半正定的
+- `986a4d51`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `e4bcfe29`: Place full-width parentheses outside *...* (§2.3)
+- `e0c7e4fb`: Place full-width parentheses outside *...* (§2.3)
+- `477e3ca3`: Place full-width parentheses outside *...* (§2.3)
+- `9e1372f8`: Place full-width parentheses outside *...* (§2.3) and match glossary contradiction -> 矛盾
+- `a585a5b1`: Use canonical 单位矩阵 per glossary
+- `46e4a657`: Match glossary vector -> 向量
+- `4db7a88a`: Replace 请记住 with 要记住 (§7.2)
+- `40b9f993`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `e89c6ac0`: Match glossary positive semidefinite -> 半正定的
+- `cd37f07f`: Match glossary convexity -> 凸性
+- `92cbef3c`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `8dd0cb9b`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `284e65a3`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `3bf2bb19`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `582a684b`: Place parenthetical outside bold slide lead-in (§2.3, §6)

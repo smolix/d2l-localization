@@ -1,0 +1,4 @@
+- `e7113128`: §1.1: remove empty 加以 wrapper
+- `a759f42e`: §3.2: reserve 连结/拼接 ambiguity by rendering 'arranges ... into a grid' as 拼排
+- `32e84cac`: §6: concise impersonal slide register (drop 我们)
+- `54199155`: §6: concise impersonal slide register (drop 我们)

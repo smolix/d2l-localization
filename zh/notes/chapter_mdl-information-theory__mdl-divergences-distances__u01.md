@@ -1,0 +1,12 @@
+- `bc775f45`: Quarto table caption ': ' space (§6/§12.2)
+- `8e09e209`: Remove spurious space after full-width punctuation (§2.3)
+- `cf32a969`: Remove spurious space after full-width punctuation (§2.3)
+- `707a8742`: Quarto table caption ': ' space (§6/§12.2)
+- `ac01e00d`: Remove spurious space after full-width punctuation (§2.3)
+- `232b9793`: Remove spurious ASCII space between Chinese characters (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `a96be2ff`: Align 'scalar multiples' -> '标量倍'
+- `76c088bc`: Canonical '费希尔信息矩阵' (§5 & decisions.md); Remove spurious ASCII space between Chinese characters (§2.3)
+- `6c3c1492`: Compact slide_title <= 18 CJK chars (§6)
+- `4e7b57e6`: Remove spurious ASCII space between Chinese characters (§2.3)
+- `ced83017`: Canonical '费希尔信息度量' (§5)
+- `bfded807`: Compact slide_title and render 'vs.' as '与' (§6)

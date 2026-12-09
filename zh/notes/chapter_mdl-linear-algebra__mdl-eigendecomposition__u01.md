@@ -1,0 +1,18 @@
+- `3fb5db39`: §1.1 replace calqued 被缩放 passive
+- `21f79e0e`: §1.1 replace calqued 被旋转 passive
+- `4c5c9a7c`: §1.1/§7.2 replace 请记住 with direct academic imperative 注意
+- `2bf48901`: §4 & cross-section alignment with further-reading.md#5fbf65b9 (1/4); clears l10n number advisory
+- `1b5c7c3c`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `eee4e989`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `16d1c86a`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `66b1f7ef`: §1.1 align with #21f79e0e natural active phrasing
+- `827cdce7`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `75bae96a`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `e940118e`: decisions.md: avoid calqued 配方 for recipe outside algebraic completing the square
+- `76573358`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `4f08bac6`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `78bf7c71`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `abd93422`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `934f22cc`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `2831ea0a`: §2.3 avoid leading fullwidth paren inside **...**; parallel with #061efea5
+- `c65b9c45`: §2.3 avoid leading fullwidth paren inside **...**; parallel with #061efea5

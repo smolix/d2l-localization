@@ -1,0 +1,8 @@
+- `9cc971e5`: §7.3 #2: binary classifier -> 二元分类器
+- `bdf56af1`: §6/§12.2: table caption must begin with ASCII ': '
+- `7d022792`: §2.3: parens outside **...**; §7.3 #2: binary classification -> 二元分类
+- `f1fa3993`: Align 'Label real draws' with 标签
+- `5dfbaa42`: Layer 2: unify witness function T as 见证函数 T across Ch 16
+- `e9d832ba`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `97370dc0`: §6: concise impersonal slide register (drop 你)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：

@@ -1,0 +1,4 @@
+- `149affee`: decisions.md: total variation -> 全变差
+- `cca70f0f`: §3.2/§12.7: masked language model -> 掩蔽语言模型
+- `833e0253`: §1.1: remove empty 加以 wrapper
+- `330b9b57`: §1.1: replace empty 进行 wrappers with direct Chinese verbs; decisions.md: training/design recipe -> 方案 (avoid 配方)

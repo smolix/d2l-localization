@@ -1,0 +1,9 @@
+- `30837a6e`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `e8888092`: Match glossary positive semidefinite -> 半正定的
+- `e254b72c`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `88b4d0f1`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `8d156676`: Drop 我们 on slide_text (§6)
+- `a4e42d60`: Canonical slide title Concept Check -> 概念自测： (§9.2)
+- `26a317d8`: Canonical kicker Concept Check -> 概念自测 (§9.2)
+- `ab3740d8`: Drop 你 on slide_text (§6)
+- `a1c61764`: Canonical **Answers:** -> **答案**： (§6)

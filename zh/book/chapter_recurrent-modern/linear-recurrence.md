@@ -68,7 +68,7 @@
 ![八步上的并行扫描。每个方框标明其值合并了哪些步骤，$(1{:}4)$ 表示第 1 至 4 步。每轮中每个位置都与固定步幅之前的位置合并（蓝色箭头），步幅逐轮翻倍；虚线箭头原样复制数值。青色方框持有完整前缀。经过 $\log_2 8 = 3$ 轮后所有位置均完成。](../img/mdl-modernrnn-scan-tree.svg)
 
 <!--en:c677c2e4-->
-Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 $O(T \log_2 T)$ 次合并，而 :citet:`Blelloch.1990` 的*工作高效*上扫/下扫树调度在 $2\lceil \log_2 T \rceil$ 轮收缩计算中仅执行 $\sim 2T$ 次合并。
+Hillis–Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 $O(T \log_2 T)$ 次合并，而 :citet:`Blelloch.1990` 的*工作高效*上扫/下扫树调度在 $2\lceil \log_2 T \rceil$ 轮收缩计算中仅执行 $\sim 2T$ 次合并。
 
 <!--en:507bf689-->
 我们将简洁的倍增调度写作 `associative_scan`。
@@ -134,7 +134,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 :numref:`tab_linear-recurrence-cost` 对比了宽度为 $d$ 的单层在 $T$ 个词元上的渐近训练工作量、顺序深度以及自回归生成状态。
 
 <!--en:c098b47f-->
-:宽度为 $d$ 的单层在 $T$ 个词元上的开销（忽略常数因子）。
+: 宽度为 $d$ 的单层在 $T$ 个词元上的开销（忽略常数因子）。
 
 <!--en:ab2e7ff7-->
 | 层类型 | 训练工作量 | 顺序步数 | 生成时内存 |
@@ -152,7 +152,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 | 因果注意力 | $T d^2 + T^2 d$ | 少数几次矩阵乘法 | $2 T d$ |
 
 <!--en:65d996a9-->
-`GRU` 与 `minGRU` 都执行 $O(Td^2)$ 投影工作量并在解码时携带 $O(d)$ 状态向量，但 `minGRU` 将训练顺序深度从 $T$ 次矩阵-向量步降至 $O(\log_2 T)$ 轮按元素扫描。因果注意力在训练时顺序深度为 $O(1)$，但其注意力打分与混合工作量按 $O(T^2 d)$ 二次增长（在 $T \approx 4d$ 附近超过 $8Td^2$ 投影 FLOPs），推理 KV 缓存则按 $2Td$ 线性增长。
+`GRU` 与 `minGRU` 都执行 $O(Td^2)$ 投影工作量并在解码时携带 $O(d)$ 状态向量，但 `minGRU` 将训练顺序深度从 $T$ 次矩阵–向量步降至 $O(\log_2 T)$ 轮按元素扫描。因果注意力在训练时顺序深度为 $O(1)$，但其注意力评分与混合工作量按 $O(T^2 d)$ 二次增长（在 $T \approx 4d$ 附近超过 $8Td^2$ 投影 FLOPs），推理 KV 缓存则按 $2Td$ 线性增长。
 
 <!--en:709e074b-->
 ### 实测开销
@@ -161,7 +161,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 为了观察这些缩放律在真实硬件上何处交叉，我们在宽度 $d = 256$、float16 下对一次前向加反向传播计时：令序列长度 $T$ 从 $512$ 扫描至 $16{,}384$，同时保持每批总词元数恒定为 $B \times T = 65{,}536$。总词元数固定时，任何开销严格线性于 $T$ 的层都会呈平坦曲线，而受 $O(T)$ 顺序步数或 $O(T^2)$ 两两工作量主导的层，每次 $T$ 翻倍都会令运行时间翻倍。
 
 <!--en:83efca2c-->
-在序列长度 $T \in \{512, 1024, 2048, 4096, 8192, 16384\}$ 上扫描 `time_call`，在对数-对数坐标下对比 `GRU`、`minGRU` 与 `attention` 的挂钟运行时间：
+在序列长度 $T \in \{512, 1024, 2048, 4096, 8192, 16384\}$ 上扫描 `time_call`，在对数–对数坐标下对比 `GRU`、`minGRU` 与 `attention` 的挂钟运行时间：
 
 <!--en:3024f70d-->
 实测缩放曲线与 :numref:`tab_linear-recurrence-cost` 高度吻合：
@@ -249,7 +249,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 - **冲激响应**：$s=1$ 处的单位脉冲按 $a^{t-1}$ 几何衰减，半衰期 $\tau_{1/2} = \ln 2 / \ln(1/a)$。
 
 <!--en:37c7dca9-->
-- **前向-反向对称性**：反向灵敏度 $\partial h_t / \partial x_s = a^{t-s}$ 与前向保持权重完全一致。
+- **前向–反向对称性**：反向灵敏度 $\partial h_t / \partial x_s = a^{t-s}$ 与前向保持权重完全一致。
 
 <!--en:da9ffc0e-->
 ::: {.slide title="输入相关的仿射向量循环"}
@@ -264,7 +264,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 - **选择性时钟门控**：显著词元令 $a_{t,i} \approx 0$ 写入新事实；填充词元令 $a_{t,i} \approx 1$ 无衰减冻结记忆。
 
 <!--en:c6648962-->
-::: {.slide title="从标准 GRU 导出极简 GRU（minGRU）"}
+::: {.slide title="从 GRU 导出极简 minGRU"}
 
 <!--en:aa03a86b-->
 [minGRU 架构]{.kicker}
@@ -300,7 +300,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 - **结合律（非交换律）**：分组顺序无关，从而解锁跨时间的并行树归约。
 
 <!--en:62fe75bb-->
-::: {.slide title="Hillis-Steele 并行倍增扫描调度"}
+::: {.slide title="Hillis–Steele 倍增扫描"}
 
 <!--en:20cd62bf-->
 [并行前缀扫描]{.kicker}
@@ -310,10 +310,10 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
   $$\text{stride } s = 1 \to 2 \to 4 \to \cdots \to 2^{\lceil\log_2 T\rceil - 1}$$
 
 <!--en:d4230553-->
-- **倍增对比工作高效树**：Hillis-Steele 在 $\lceil \log_2 T \rceil$ 轮执行 $O(T \log_2 T)$ 次合并，而 Blelloch 上扫/下扫树（Blelloch，1990）在 $2\lceil \log_2 T \rceil$ 轮仅执行 $\sim 2T$ 次合并。
+- **倍增对比工作高效树**：Hillis–Steele 在 $\lceil \log_2 T \rceil$ 轮执行 $O(T \log_2 T)$ 次合并，而 Blelloch 上扫/下扫树（Blelloch，1990）在 $2\lceil \log_2 T \rceil$ 轮仅执行 $\sim 2T$ 次合并。
 
 <!--en:5f503ad5-->
-::: {.slide title="实现 associative_scan 与 linear_scan" only="pytorch"}
+::: {.slide title="实现并行结合扫描与线性扫描" only="pytorch"}
 
 <!--en:48bd9be4-->
 [扫描代码架构]{.kicker}
@@ -325,7 +325,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 - **处理初始状态（`h0`）**：`linear_scan(a, b, h0)` 在启动前缀扫描前将非零初始状态 $\mathbf{h}_0$ 折入第一步写入（$\mathbf{b}_1 \leftarrow \mathbf{a}_1 \odot \mathbf{h}_0 + \mathbf{b}_1$），从而支持分块状态传递。
 
 <!--en:858f2de0-->
-::: {.slide title="用 jax.lax.associative_scan 实现 linear_scan" only="jax"}
+::: {.slide title="用 JAX 结合扫描实现线性扫描" only="jax"}
 
 <!--en:48bd9be4-2-->
 [扫描代码架构]{.kicker}
@@ -349,13 +349,13 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 即使在非 2 的幂长度（$T = 100$）上，并行扫描与顺序循环也在 `float32` 舍入误差（$\sim 10^{-7}$）内完全吻合。
 
 <!--en:4f904f63-->
-::: {.slide title="在字节级 WikiText-103 上评估 minGRU"}
+::: {.slide title="WikiText-103：minGRU"}
 
 <!--en:a94e4287-->
 [语言建模基准]{.kicker}
 
 <!--en:794a17d9-->
-使用 4 块 `SeqLM` 基准（$128$ 字节窗口、$1{,}000$ 步 AdamW），我们对比 `GRU`（$d = 256$）、`minGRU`（$d = 256$）与参数量匹配的 `minGRU, d=302`（$3.81\text{M}$ 参数）：
+使用 4 块 `SeqLM` 基准（$128$ 字节窗口、$1{,}000$ 步 AdamW），对比 `GRU`（$d = 256$）、`minGRU`（$d = 256$）与参数量匹配的 `minGRU, d=302`（$3.81\text{M}$ 参数）：
 
 <!--en:0b15c636-->
 在等宽（$2.76\text{M}$ 对比 $3.81\text{M}$ 参数）下，`minGRU` 落后 `GRU` $\sim 0.05$ 奈特/字节（$1.35$ 对比 $1.30$）；匹配参数量（`minGRU, d=302`）将差距缩至 $\sim 0.03$ 奈特/字节，同时胜过注意力基线（$1.38$）。
@@ -367,7 +367,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 [深入已训练模型]{.kicker}
 
 <!--en:161af61f-->
-`minGRU` 的预测质量有多少来自 $\mathbf{h}_{t-1}$ 携带的上下文，又有多少来自残差流中的当前词元特征？我们在每步强制 $\mathbf{h}_{t-1} = \mathbf{0}$ 下评估已训练模型（`StateReset`，使 $\mathbf{h}_t = \mathbf{b}_t$）：
+`minGRU` 的预测质量有多少来自 $\mathbf{h}_{t-1}$ 携带的上下文，又有多少来自残差流中的当前词元特征？在每步强制 $\mathbf{h}_{t-1} = \mathbf{0}$ 下评估已训练模型（`StateReset`，使 $\mathbf{h}_t = \mathbf{b}_t$）：
 
 <!--en:6f59a5a9-->
 - **超过 1.1 奈特/字节来自循环记忆**：清零状态使验证损失从 **$1.35$** 恶化至 **$2.48$ 奈特/字节**——一路跌回经验字节二元基线（$2.45$ 奈特/字节）。
@@ -382,10 +382,10 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 在验证批量上观察首个 `minGRU` 块的更新门 $\mathbf{z}_t \in (0, 1)^d$ 在 $1{,}000$ 步训练前后的变化：
 
 <!--en:52dd5563-->
-- **词级记忆涌现**：初始化时（$\mathbf{b}_\textrm{z} = \mathbf{0}$）仅有 $1\%$–$2\%$ 的门超过 $0.9$（半衰期 $\ge 7$ 字节）；训练后这一比例增至十倍以上，达 $\sim 18\%$。
+- **词级记忆涌现**：初始化时（$\mathbf{b}_\textrm{z} = \mathbf{0}$）仅有 $1\%$～$2\%$ 的门超过 $0.9$（半衰期 $\ge 7$ 字节）；训练后这一比例增至十倍以上，达 $\sim 18\%$。
 
 <!--en:e22d508e-->
-- **为何几乎没有门超过 $0.99$（半衰期 $69$ 字节）**：在 128 字节窗口上局部词与短语上下文主导损失，且零偏置初始化离 $0.99$–$0.999$ 区间太远——§{sec_ssm} 将直接解决这一局限。
+- **为何几乎没有门超过 $0.99$（半衰期 $69$ 字节）**：在 128 字节窗口上局部词与短语上下文主导损失，且零偏置初始化离 $0.99$～$0.999$ 区间太远——§{sec_ssm} 将直接解决这一局限。
 
 <!--en:2eadb055-->
 ::: {.slide title="渐近复杂度：GRU 对比扫描对比注意力"}
@@ -421,7 +421,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 在每批总词元固定为 $B \times T = 65{,}536$ 时，理想线性时间层的曲线应完全水平：
 
 <!--en:437c2a0c-->
-- **顺序 `GRU`（$O(T)$ 深度）**：每个长度下都最慢，从 $T = 512$ 到 $16{,}384$ 增长 $>15\times$，因为 $T$ 翻倍既使串行核步数翻倍，又将批量并行度 $B$ 减半。
+- **顺序 `GRU`（$O(T)$ 深度）**：每个长度下都最慢，从 $T = 512$ 到 $16{,}384$ 增长 $>15\times$，因为 $T$ 翻倍既使串行内核步数翻倍，又将批量并行度 $B$ 减半。
 
 <!--en:b207bae8-->
 - **编译 `minGRU`（倍增扫描）**：执行 $\lceil \log_2 T \rceil$ 趟内存遍历（从 $T = 512$ 的 $9$ 轮到 $T = 16{,}384$ 的 $14$ 轮），序列长度扩大 $32\times$ 仅增时不到 $50\%$。
@@ -430,7 +430,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 - **因果 `attention`（$O(T^2 d)$ 工作量）**：$T = 2{,}048$ 以内投影与固定开销占主导而保持平坦，在 $T = 4{,}096$ 附近与倍增扫描交叉，随后趋向每次翻倍增时 $2\times$——在 **$T = 16{,}384$ 处落后 `minGRU` $2.5\times$**。
 
 <!--en:aa6883e8-->
-::: {.slide title="工作高效 XLA 扫描对比融合 cuDNN 注意力" only="jax"}
+::: {.slide title="工作高效扫描与融合注意力对比" only="jax"}
 
 <!--en:bb24bb81-->
 [JAX 缩放分析]{.kicker}
@@ -448,7 +448,7 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 - **cuDNN `FusedAttention`（$O(T^2 d)$ 工作量）**：$T = 2{,}048$ 以内平坦，一旦二次两两混合占主导便向上弯折趋近每翻倍 $2\times$——在 **$T = 16{,}384$ 处落后 `minGRU` 约 $14\times$**。
 
 <!--en:54e3744e-->
-::: {.slide title="概念检验：扫描深度、封闭性与交叉点"}
+::: {.slide title="概念自测：扫描深度、封闭性与交叉点"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -457,25 +457,25 @@ Hillis-Steele 倍增调度在 $\lceil \log_2 T \rceil$ 轮并行计算中执行 
 回答以下三道关于线性循环与并行扫描的问题：
 
 <!--en:403d9a05-->
-1. 对长度为 $T = 16{,}384$ 的序列，Hillis-Steele 倍增扫描相比顺序循环需要多少轮并行计算？二元合并 $(0.5, 1) \bullet (0.5, 2)$ 的结果是什么？
+1. 对长度为 $T = 16{,}384$ 的序列，Hillis–Steele 倍增扫描相比顺序循环需要多少轮并行计算？二元合并 $(0.5, 1) \bullet (0.5, 2)$ 的结果是什么？
 
 <!--en:dfa67805-->
 2. 尽管矩阵乘法满足结合律，为何带稠密矩阵转移 $\mathbf{h}_t = \mathbf{A}_t \mathbf{h}_{t-1} + \mathbf{b}_t$（$\mathbf{A}_t \in \mathbb{R}^{d \times d}$）在 $d = 256$ 时扫描开销会高得令人望而却步？
 
 <!--en:5918dffe-->
-3. 在我们的恒定词元基准（$B \times T = 65{,}536$，$d = 256$）中，尽管总浮点运算量 $B T d^2$ 恒定，为何 `GRU` 的运行时间每次 $T$ 翻倍都会翻倍？
+3. 在恒定词元基准（$B \times T = 65{,}536$，$d = 256$）中，尽管总浮点运算量 $B T d^2$ 恒定，为何 `GRU` 的运行时间每次 $T$ 翻倍都会翻倍？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:efc0d2c6-->
 1. $\log_2 16{,}384 = \mathbf{14\text{ rounds}}$（对比 $16{,}383$ 个顺序步）；$(0.5, 1) \bullet (0.5, 2) = (0.5 \times 0.5,\; 0.5 \times 1 + 2) = \mathbf{(0.25, 2.5)}$。
 
 <!--en:42982fcb-->
-2. 复合两个稠密转移需要矩阵-矩阵乘法 $\mathbf{A}_2 \mathbf{A}_1$，耗费 $O(d^3)$ FLOPs 而非 $O(d)$ 次按元素乘法（每次合并工作量多出 $d^2 = 65{,}536\times$）。
+2. 复合两个稠密转移需要矩阵–矩阵乘法 $\mathbf{A}_2 \mathbf{A}_1$，耗费 $O(d^3)$ FLOPs 而非 $O(d)$ 次按元素乘法（每次合并工作量多出 $d^2 = 65{,}536\times$）。
 
 <!--en:86ea1fb2-->
-3. `GRU` 的每一步都要等待 $\mathbf{h}_{t-1}$ 并付出固定的核/同步延迟，因此 $T$ 翻倍会使顺序关键路径延迟直接翻倍。
+3. `GRU` 的每一步都要等待 $\mathbf{h}_{t-1}$ 并付出固定的内核/同步延迟，因此 $T$ 翻倍会使顺序关键路径延迟直接翻倍。
 
 <!--en:a87e6336-->
 ::: {.slide title="小结：线性循环与结合扫描"}

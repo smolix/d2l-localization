@@ -1,0 +1,3 @@
+- `9843fc77`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `f06790ef`: Match glossary linear map -> 线性变换
+- `1194be41`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter

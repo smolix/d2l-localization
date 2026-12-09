@@ -1,0 +1,4 @@
+- `d5436961`: Layer 2: align 模型构造 with §5.1 H1 # 模块与模型构造; 80亿 numeral conversion (§4)
+- `392bb4e2`: Layer 2: unify 五部分原子检查点 with prose #9959aaf9 and saving-loading.md (§4)
+- `18c93e45`: Layer 2: unify 五部分检查点 phrasing across index.md and saving-loading.md (§4)
+- `5ba38583`: Layer 1: restore omitted 训练 (prevent silent training failures) and satisfy glossary check

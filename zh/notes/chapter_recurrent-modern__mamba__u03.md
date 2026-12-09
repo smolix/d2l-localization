@@ -1,0 +1,6 @@
+- `a04cb1a8`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `bc69a30c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `690e2632`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `1c64297d`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `81b109d3`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `c8772a6f`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

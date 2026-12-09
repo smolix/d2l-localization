@@ -81,7 +81,7 @@
 最优参数 :eqref:`eq_momentum-optimal` 令最平缓与最陡峭特征值的临界阻尼阈值相等，即 $(1 - \sqrt{\eta^\star\lambda_{\min}})^2 = (\sqrt{\eta^\star\lambda_{\max}} - 1)^2 = \beta^\star$，在使两个极端模态同时临界阻尼的同时，保证全部中间特征值 $\lambda \in [\lambda_{\min}, \lambda_{\max}]$ 均处于欠阻尼复根区间并以 $\sqrt{\beta^\star}$ 速率收缩。
 
 <!--en:204174d9-->
-在我们的山谷（$\kappa = 20$）上，:eqref:`eq_momentum-optimal` 给出 $\eta^\star \approx 0.668, \beta^\star \approx 0.403$，将渐近收缩因子从 $0.905$ 压低至 $\sqrt{\beta^\star} \approx 0.635$，把达到 $10^{-6}$ 相对误差的步数从 $139$ 步削减至 $40$ 步：
+在该山谷（$\kappa = 20$）上，:eqref:`eq_momentum-optimal` 给出 $\eta^\star \approx 0.668, \beta^\star \approx 0.403$，将渐近收缩因子从 $0.905$ 压低至 $\sqrt{\beta^\star} \approx 0.635$，把达到 $10^{-6}$ 相对误差的步数从 $139$ 步削减至 $40$ 步：
 
 <!--en:9245e22c-->
 留意第四行（$\eta = 0.3, \beta = 0.8$）：将 $\beta$ 设得远高于临界阈值 $\beta_{\text{c}}$ 会使两个坐标都处于欠阻尼状态，模长 $\sqrt{0.8} \approx 0.894$，导致轨迹越过原点并在其周围往复振铃：
@@ -346,7 +346,7 @@
 [40 步对比 139 步]{.kicker}
 
 <!--en:64d83061-->
-- 在我们的山谷（$\lambda_1 = 0.2, \lambda_2 = 4.0, \kappa = 20$）上：
+- 在二次山谷（$\lambda_1 = 0.2, \lambda_2 = 4.0, \kappa = 20$）上：
   - 最优调参给出 $\eta^\star \approx 0.668$ 与 $\beta^\star \approx 0.403$。
   - 单步收缩因子从 $0.905$（朴素 GD）降至 $\sqrt{\beta^\star} \approx 0.635$。
   - 达到 $10^{-6}$ 相对误差所需步数减少 **$3.5\times$**，从 **$139$ 步降至 $40$ 步**。
@@ -373,7 +373,7 @@
 [Fashion-MNIST 实证检验]{.kicker}
 
 <!--en:5c602bb3-->
-我们的理论预测，在 Fashion-MNIST 上对比 $\beta = 0$ 与 $\beta = 0.9$ 会出现截然相反的两种结果：
+理论预测，在 Fashion-MNIST 上对比 $\beta = 0$ 与 $\beta = 0.9$ 会出现截然相反的两种结果：
 
 <!--en:7e278928-->
 - **1. 曲率受限（全批量 softmax 回归，$b = 60{,}000$）**：精确梯度、病态像素协方差。加入 $\beta = 0.9$ 将最优有效步长放大 $32\times$（$\eta_{\text{eff}}: 0.125 \to 4.0$），达到损失 $0.5$ 的步数缩减 **$6.25\times$**（$625 \to 100$ 步）。
@@ -415,7 +415,7 @@
 ::: {.slide title="概念自测：有效步长、时间尺度与 √κ"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:5cce3512-->
 为以下各动量场景求出定量答案：
@@ -433,7 +433,7 @@
 ::: {.slide title="概念自测：有效步长、时间尺度与 √κ（答案）"}
 
 <!--en:929b7671-2-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:557b98b6-->
 **答案**：
@@ -451,7 +451,7 @@
 ::: {.slide title="小结：重球动量与 Nesterov 动量"}
 
 <!--en:c5a222f8-->
-[本节要点]{.kicker}
+[核心要点]{.kicker}
 
 <!--en:0382e49d-->
 | 概念 / 法则 | 数学表达 | 核心性质 | 实践指南 |

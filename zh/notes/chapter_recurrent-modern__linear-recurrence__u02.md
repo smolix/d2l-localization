@@ -1,0 +1,11 @@
+- `c098b47f`: §6/§12.2 add required ASCII space after leading Quarto table caption colon ': '
+- `65d996a9`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `83efca2c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `437c2a0c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `aa6883e8`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `54e3744e`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `403d9a05`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `5918dffe`: §9.1 concise impersonal slide register (omit 我们/你)
+- `557b98b6`: §6 canonical Answers label on Concept Check slides -> **答案**：
+- `42982fcb`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `86ea1fb2`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

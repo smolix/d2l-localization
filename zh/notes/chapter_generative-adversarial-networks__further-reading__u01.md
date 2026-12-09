@@ -1,0 +1,8 @@
+- `16e9e296`: §2.3: move parenthetical outside **...**
+- `971361fe`: §2.3: move parenthetical outside **...**
+- `0ad069d1`: §2.3: move parenthetical outside **...**
+- `cff84a2d`: §2.3: move parenthetical outside **...**
+- `caecb887`: §1.1: replace 进行 with 执行
+- `d13d9eec`: §7.1: image patch -> 图像块
+- `900beb96`: §7.1: image patch -> 图像块
+- `d598dcf4`: §2.3: move parenthetical outside **...**

@@ -1,0 +1,31 @@
+- `112f3221`: §6/§12.2 Quarto table caption leading ': '
+- `72e8b470`: §3.3 Strip unprompted English gloss in table_row
+- `469cf17d`: §7.1 Disambiguate GPU/CUDA/XLA execution '内核' from math kernel function '核函数'
+- `a5e13069`: §2.3/§3.3 Move parenthetical gloss outside **...** and lowercase common nouns
+- `142f2586`: §2.3/§3.3 Move parenthetical gloss outside **...** and lowercase common nouns
+- `ce8ea209`: §2.3/§3.3 Move parenthetical gloss outside **...** and lowercase common nouns
+- `761e9843`: §2.3/§3.1/§3.3 Move gloss outside **...**, lowercase common nouns, and use 'Tensor Core'
+- `fbd44802`: §6 Replace 'vs.' with '与' on slide cover
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `ce006152`: §6 Replace 'vs.' with '与' in slide_title
+- `0bd5a4e7`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `79e9d361`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `cc5cde65`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `b3ee6d35`: §2.3/§6 Move parenthetical outside **...** and replace 'vs.' with '对比'
+- `240528a6`: §3.1/§7.1 Use canonical 'Roofline' instead of '屋顶线'
+- `9ba668f9`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `fb596ed5`: §3.2 Align 'batch size' to canonical '批量大小'
+- `b040a898`: §7.1 Disambiguate GPU/CUDA/XLA execution '内核' from math kernel function '核函数'
+- `e2374378`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e64996d6`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `065fdfad`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `adcaf5c9`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `ec27b42a`: §6 Replace 请 with 应 on slide
+- `b1542776`: §3.3/§6 Omit unprompted English gloss on slide
+- `d16e92a8`: §9.2 Canonical slide title '概念自测：'
+- `a2fc0fd0`: §6 Drop second-person pronoun 你的 on slide
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `a2cd1cc1`: §9.2 Canonical slide title '概念自测：'
+- `23db34b8`: §6 Canonical '**答案**：' for '**Answers:**'
+- `986a80e3`: §3.1/§6 Replace 'vs.' with '与' and '张量核' with 'Tensor Core'
+- `f5d4a93f`: §7.1 Unify '有效吞吐量' and '原始吞吐量'

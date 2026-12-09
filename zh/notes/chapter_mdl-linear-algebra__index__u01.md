@@ -1,0 +1,8 @@
+- `11da4ad8`: §1.1 replace calqued 被 passive with natural active construction
+- `cde83739`: §5.2 keep Latin surname Gauss in running narrative; §1.3 omit unprompted English parenthetical (Pallas)
+- `a8f4aa03`: §2.3/§6 move parenthetical outside **...**; §4 keep Arabic numeral 1 matching English Stage 1
+- `39983e36`: §2.3/§6 move parenthetical outside **...**; §4 keep Arabic numeral 2 matching English Stage 2
+- `af4f3570`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `5fa31978`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `824da38e`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `43c83f81`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter

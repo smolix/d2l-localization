@@ -1,0 +1,2 @@
+- `009f2a64`: §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'
+- `91a99091`: §5.3/§6 Unify '蒙特卡罗' and remove 请 in exercise

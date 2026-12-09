@@ -1,0 +1,11 @@
+- `86a1bc05`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `4bce203b`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `bb504911`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `4aaa32a2`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `91807bca`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `022fa63b`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `c19c3523`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `7bce3df4`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `ba5609c8`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `446d11f9`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `fd9600fe`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

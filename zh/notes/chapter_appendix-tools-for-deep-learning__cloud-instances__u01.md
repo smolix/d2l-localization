@@ -1,0 +1,28 @@
+- `6c780629`: §2.3/§3.3 Move parenthetical English gloss outside **...** and lowercase common noun
+- `0444c838`: §2.3/§3.3 Move parenthetical English gloss outside **...** and use singular lemma
+- `821cbf86`: §2.3/§3.3 Move parenthetical English gloss outside **...** and lowercase common noun
+- `6a1855b9`: §6/§12.2 Quarto table caption leading ': '
+- `870a1ee4`: §3.3 Lowercase body gloss and restore 'killing its processes' detail
+- `4031bbf8`: §2.3/§3.3 Move parenthetical gloss outside **...** and lowercase common noun
+- `f2f65b97`: §6 Replace Latin 'vs.' on slide cover with Chinese connectors
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `e8ac7f97`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `b59ef5fb`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `6c93e948`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `62986f88`: §2.3/§6 Move parentheticals outside **...** and replace 'vs.' with '对比'
+- `5101a0ef`: §6 Replace 'vs.' with '对比' in slide_title
+- `448750b8`: §3.2/§12.7 Unify '墙钟时间' -> '挂钟时间'
+- `99a068aa`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `ff31fbf0`: §2.3/§6 Move parenthetical outside **...** and replace 'vs.' on slide
+- `7ed72f16`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `8d7bb770`: §3.2/§12.7 Unify '墙钟时间' -> '挂钟时间'; §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `62cdd198`: §3.2/§12.7 Unify '墙钟时间' -> '挂钟时间'
+- `f9c3bf53`: §3.2/§12.7 Unify '墙钟时间' -> '挂钟时间'
+- `ee9f3aaf`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e51e2639`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `bce3864c`: §6 Drop second-person pronoun 你的 on slide
+- `06f5b97a`: §9.2 Canonical slide title '概念自测：'
+- `cd25949f`: §6 Drop second-person pronoun 你的 on slide
+- `7babdaf6`: §9.2 Canonical slide title '概念自测：'
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `15399a0b`: §3.2/§12.7 Unify '墙钟时间' -> '挂钟时间'

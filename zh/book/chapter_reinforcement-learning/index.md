@@ -125,7 +125,7 @@
 [表格型 MDP 基准]{.kicker}
 
 <!--en:a18fa7ed-->
-我们的第一个贯穿基准是 $4 \times 4$ 的 `FrozenLake-v1`，它小到能求解至机器精度，又足够随机以击溃朴素贪心启发式：
+第一个贯穿基准是 $4 \times 4$ 的 `FrozenLake-v1`，它小到能求解至机器精度，又足够随机以击溃朴素贪心启发式：
 
 <!--en:3396d493-->
 - **湿滑转移核**：每条指令以 $1/3$ 概率按预期方向移动，并以各 $1/3$ 概率向两侧垂直打滑。
@@ -161,13 +161,13 @@
 - **从已知到未知物理（§§{sec_mdp}–§{num:sec_exploration}）**：形式化 MDP，求解贝尔曼压缩扫描，从单次样本学习 $Q^*$，并借助 UCB 与汤普森采样界定探索遗憾。
 
 <!--en:20140ac7-->
-- **示教与连续物理（§§{sec_imitation}–§{num:sec_optimal_control}）**：诊断 $O(\varepsilon T^2)$ 克隆偏移（DAgger），并通过 里卡蒂 LQR、iLQR 与滚动时域 MPC 求解连续线性/非线性控制。
+- **示教与连续物理（§§{sec_imitation}–§{num:sec_optimal_control}）**：诊断 $O(\varepsilon T^2)$ 克隆偏移（DAgger），并通过里卡蒂 LQR、iLQR 与滚动时域 MPC 求解连续线性/非线性控制。
 
 <!--en:92eabaa7-->
 - **策略梯度与神经评论员（§§{sec_policygradient}–§{num:sec_deeprl}）**：通过 REINFORCE、基线、RLOO、GRPO 与 `tanh` MLP 评论员对随机策略求微并优化。
 
 <!--en:9d54645d-->
-::: {.slide title="概念检验：刻画序贯决策问题"}
+::: {.slide title="概念自测：刻画序贯决策问题"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -185,7 +185,7 @@
 3. **奖励设定**：为何在 4 提示算术任务上，只检查正确答案是否作为子串出现的宽松验证器会失效？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:045bda33-->
 1. 令 $1/(1-\gamma) = 50$ 得 $\gamma = 0.98$，一个视界之外的奖励权重为 $0.98^{50} \approx e^{-1} \approx 0.368$。

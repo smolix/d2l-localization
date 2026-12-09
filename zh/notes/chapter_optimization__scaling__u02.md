@@ -1,0 +1,9 @@
+- `268db817`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `dce81039`: §6/§12.2 Quarto table caption leading ': '
+- `bacec1e1`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `9233479a`: §7.1 unify attention score to '注意力分数'
+- `dba6e1cd`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `21fa2891`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention); §7.1 unify attention score to '注意力分数'
+- `eb385a8a`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `2edbcc08`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `8547f990`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)

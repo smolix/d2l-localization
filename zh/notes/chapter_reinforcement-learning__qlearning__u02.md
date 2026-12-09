@@ -1,0 +1,4 @@
+- `523fcfc0`: 忠实译出 rewards speed 并对齐术语表 rewards -> 奖励
+- `51a44728`: 忠实译出 a reward of 1 并对齐术语表 reward -> 奖励
+- `fcfdcd06`: 忠实译出 first half of training 并对齐术语表 training -> 训练
+- `d0e3f35c`: 统一 Jensen's inequality 为“Jensen 不等式”（§5/§12.7）

@@ -8,7 +8,7 @@
 最简单的例子就足以揭示症结所在。假设数据集中在单点 $P = \delta_0$，而模型把全部概率质量放在距离 $d$ 之外的单点 $Q = \delta_d$。直观上，位于 $d = 0.01$ 的模型几乎正确，位于 $d = 100$ 的模型相去甚远，因此有用的损失应当能区分两者。:numref:`tab_mdl-point-mass-table` 列出了五种标准比较度量的结果。
 
 <!--en:bc775f45-->
-:点质量 $\delta_0$ 与 $\delta_d$ 上的五种比较度量。MMD 一行采用长度尺度为 $1$ 的 RBF 核。
+: 点质量 $\delta_0$ 与 $\delta_d$ 上的五种比较度量。MMD 一行采用长度尺度为 $1$ 的 RBF 核。
 
 <!--en:6e8a594e-->
 | 比较度量 | $d = 0.01$ | $d = 1$ | $d = 100$ |
@@ -89,13 +89,13 @@
 为了精确刻画散度何时为零，需要对凸性做一点温和加强：若存在过 $(1, 0)$ 的直线在其他各处都严格位于 $f$ 下方——即存在斜率 $c$ 使得对所有 $u \neq 1$ 有 $f(u) > c\,(u - 1)$——则称 $f$ *在 $1$ 处严格凸*。
 
 <!--en:8e09e209-->
-**命题（非负性）**。 *对任意满足 $f(1) = 0$ 的凸函数 $f$ 且 $P \ll Q$，有*
+**命题（非负性）**。*对任意满足 $f(1) = 0$ 的凸函数 $f$ 且 $P \ll Q$，有*
 
 <!--en:1020c70b-->
 *且若 $f$ 在 $1$ 处严格凸，则 $D_f(P\|Q) = 0$ 当且仅当 $P = Q$。*
 
 <!--en:cf32a969-->
-**证明**。 Jensen 不等式（:numref:`subsec_mdl-jensen`）表明对任意凸函数 $f$ 和随机变量 $U$ 有 $\mathbb{E}[f(U)] \geq f(\mathbb{E}[U])$。在 $x \sim Q$ 下对 $U = u(x)$ 应用该不等式。一切归结于一条恒等式：密度比在 $Q$ 下的平均值为 1，因为 $\mathbb{E}_Q[u] = \sum_x q(x)\, p(x)/q(x) = \sum_x p(x) = 1$。因此
+**证明**。Jensen 不等式（:numref:`subsec_mdl-jensen`）表明对任意凸函数 $f$ 和随机变量 $U$ 有 $\mathbb{E}[f(U)] \geq f(\mathbb{E}[U])$。在 $x \sim Q$ 下对 $U = u(x)$ 应用该不等式。一切归结于一条恒等式：密度比在 $Q$ 下的平均值为 1，因为 $\mathbb{E}_Q[u] = \sum_x q(x)\, p(x)/q(x) = \sum_x p(x) = 1$。因此
 
 <!--en:b1486db0-->
 至于等号情形，取在 $1$ 以外严格位于 $f$ 下方的支撑直线 $c\,(u - 1)$。则 $D_f(P\|Q) \geq \mathbb{E}_Q[c\,(u - 1)] = 0$，差距正是 $f(u) - c\,(u - 1)$ 的期望，而该差值在凡 $u \neq 1$ 处均严格为正。因此 $D_f(P\|Q) = 0$ 迫使对每个 $q(x) > 0$ 的 $x$ 都有 $u(x) = 1$，即 $P = Q$。$\blacksquare$
@@ -119,7 +119,7 @@
 :numref:`tab_mdl-f-div-generators` 的每一行对应一种 $f$ 的选择，:numref:`fig_mdl-f-div-generators` 并排画出了其中六条曲线。记录 $u = 1$ 处曲率的列 $f''(1)$ 将在下一小节扮演核心角色。
 
 <!--en:707a8742-->
-:常见散度函数。每一行给出一种散度的函数 $f$、它在 $u = 1$ 处的曲率、散度是否对称，以及它（或其平方根）是否为度量。
+: 常见散度函数。每一行给出一种散度的函数 $f$、它在 $u = 1$ 处的曲率、散度是否对称，以及它（或其平方根）是否为度量。
 
 <!--en:8c37f10f-->
 | 散度 | $f(u)$ | $f''(1)$ | 对称？ | 度量？ |
@@ -188,19 +188,19 @@
 因为加上线性项 $c\,(u - 1)$ 不改变任何散度，无论函数值 $f(1) = 0$ 还是斜率 $f'(1)$ 都不影响 $D_f$。区分不同光滑散度函数的第一个特征是它的曲率 $f''(1)$。在 $u = 1$ 附近，每个光滑 $f$ 都像抛物线 $\tfrac12 f''(1)(u - 1)^2$，而 $(u - 1)^2$ 在 $Q$ 下的期望正是 $\chi^2$ 散度 $\mathbb{E}_Q[(u - 1)^2] = \sum_x (p(x) - q(x))^2/q(x)$。令 $r = \max_x |u(x) - 1|$ 度量密度比偏离 $1$ 的最大程度。
 
 <!--en:ac01e00d-->
-**命题（局部二次近似）**。 *设 $P \ll Q$，$0 < r < 1$，$f$ 在 $[1 - r, 1 + r]$ 上三阶可微且 $|f'''| \leq B$，并且对每个 $q(x) > 0$ 的 $x$ 有 $|u(x) - 1| \leq r$。则*
+**命题（局部二次近似）**。*设 $P \ll Q$，$0 < r < 1$，$f$ 在 $[1 - r, 1 + r]$ 上三阶可微且 $|f'''| \leq B$，并且对每个 $q(x) > 0$ 的 $x$ 有 $|u(x) - 1| \leq r$。则*
 
 <!--en:232b9793-->
-**证明**。 因 $f(1) = 0$，带余项的 泰勒定理给出 $f(u) = f'(1)(u - 1) + \tfrac12 f''(1)(u - 1)^2 + R(u)$，其中 $|R(u)| \leq B |u - 1|^3 / 6$。逐项取 $\mathbb{E}_Q$：线性项因 $\mathbb{E}_Q[u - 1] = 0$ 归零，消除了不同 $f$ 之间唯一的一阶差异；二次项变为 $\tfrac12 f''(1)\, \chi^2(P\|Q)$；余项满足 $\mathbb{E}_Q|R| \leq \tfrac{B}{6}\,\mathbb{E}_Q|u - 1|^3 \leq \tfrac{B r}{6}\, \mathbb{E}_Q(u - 1)^2 = \tfrac{B r}{6}\,\chi^2$。$\blacksquare$
+**证明**。因 $f(1) = 0$，带余项的泰勒定理给出 $f(u) = f'(1)(u - 1) + \tfrac12 f''(1)(u - 1)^2 + R(u)$，其中 $|R(u)| \leq B |u - 1|^3 / 6$。逐项取 $\mathbb{E}_Q$：线性项因 $\mathbb{E}_Q[u - 1] = 0$ 归零，消除了不同 $f$ 之间唯一的一阶差异；二次项变为 $\tfrac12 f''(1)\, \chi^2(P\|Q)$；余项满足 $\mathbb{E}_Q|R| \leq \tfrac{B}{6}\,\mathbb{E}_Q|u - 1|^3 \leq \tfrac{B r}{6}\, \mathbb{E}_Q(u - 1)^2 = \tfrac{B r}{6}\,\chi^2$。$\blacksquare$
 
 <!--en:a96be2ff-->
-简言之，$D_f \approx \tfrac12 f''(1)\, \chi^2$，相对误差正比于 $r$：只要 $P$ 接近 $Q$，所有光滑 f-散度都互为常数倍。我们刚才乘到 KL、平方 Hellinger 和 JS 上的因子 $2$、$4$、$8$ 正是 $2/f''(1)$，而三个乘积共同逼近的目标正是 $\chi^2(P\|Q) = 1.013$。在贯穿分布对上它们仍差了大约四分之一，这毫不意外：最大密度比为 $3$，即 $r = 2$，超出了命题的 $r < 1$ 假设。为了观察二次近似如何收紧，我们将 $P$ 沿线段 $P_t = Q + t\,(P - Q)$ 滑向 $Q$。这把每个 $u - 1$ 缩放 $t$ 倍，使 $r = 2t$。我们对四种光滑散度打印比值 $D_f(P_t\|Q) / \big(\tfrac12 f''(1)\, \chi^2(P_t\|Q)\big)$，它应当以正比于 $t$ 的速率收敛到 $1$。
+简言之，$D_f \approx \tfrac12 f''(1)\, \chi^2$，相对误差正比于 $r$：只要 $P$ 接近 $Q$，所有光滑 f-散度都互为标量倍。我们刚才乘到 KL、平方 Hellinger 和 JS 上的因子 $2$、$4$、$8$ 正是 $2/f''(1)$，而三个乘积共同逼近的目标正是 $\chi^2(P\|Q) = 1.013$。在贯穿分布对上它们仍差了大约四分之一，这毫不意外：最大密度比为 $3$，即 $r = 2$，超出了命题的 $r < 1$ 假设。为了观察二次近似如何收紧，我们将 $P$ 沿线段 $P_t = Q + t\,(P - Q)$ 滑向 $Q$。这把每个 $u - 1$ 缩放 $t$ 倍，使 $r = 2t$。我们对四种光滑散度打印比值 $D_f(P_t\|Q) / \big(\tfrac12 f''(1)\, \chi^2(P_t\|Q)\big)$，它应当以正比于 $t$ 的速率收敛到 $1$。
 
 <!--en:01412936-->
 在 $t = 0.5$ 时，四种散度大约达到各自二次近似的 $75\%$ 到 $85\%$；在 $t = 0.1$ 时超过 $91\%$；在 $t = 0.01$ 时超过 $99\%$。最后两行间 $t$ 缩小十倍，各项差距也几乎缩小十倍，与命题中的线性因子 $r$ 一致。该界本身较为保守：对 $t = 0.1$ 处的 KL，有 $r = 0.2$ 与 $|f'''(u)| = 1/u^2 \leq 1/0.8^2$，允许约 $10\%$ 的相对误差，而实际差距仅有 $4\%$。对优化的实践启示十分直接：光滑 f-散度只有在分布相距较远时——即训练早期模型仍远离数据时——才会产生实质分歧。
 
 <!--en:76c088bc-->
-在参数族内部，这一共同的局部二次型由 :numref:`sec_mdl-maximum_likelihood` 中的 Fisher 信息矩阵 $\mathbf{I}(\boldsymbol{\theta}) = \mathbb{E}\big[\nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}\, \nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}^\top\big]$ 主导。对微小参数步长 $\mathbf{h}$，$q_{\boldsymbol{\theta} + \mathbf{h}}$ 与 $q_{\boldsymbol{\theta}}$ 的密度比展开为 $u \approx 1 + \mathbf{h}^\top \nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}$。于是 $\chi^2(q_{\boldsymbol{\theta} + \mathbf{h}}\| q_{\boldsymbol{\theta}}) = \mathbb{E}[(u - 1)^2] \approx \mathbf{h}^\top \mathbf{I}(\boldsymbol{\theta})\, \mathbf{h}$，因此每个光滑 $D_f$ 在 $\mathbf{h} = \mathbf{0}$ 处的 海森矩阵都是 $f''(1)\, \mathbf{I}(\boldsymbol{\theta})$。:numref:`sec_mdl-adaptive-stochastic-methods` 中的自然梯度虽常以 KL 散度引出，但在任何光滑 f-散度下都会给出完全相同的更新。全变差是表中唯一例外：其散度函数在 $u = 1$ 处有尖角而无二阶导数，练习 :exref:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`b 将探讨这如何改变 $P$ 趋近 $Q$ 时的行为。
+在参数族内部，这一共同的局部二次型由 :numref:`sec_mdl-maximum_likelihood` 中的费希尔信息矩阵 $\mathbf{I}(\boldsymbol{\theta}) = \mathbb{E}\big[\nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}\, \nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}^\top\big]$ 主导。对微小参数步长 $\mathbf{h}$，$q_{\boldsymbol{\theta} + \mathbf{h}}$ 与 $q_{\boldsymbol{\theta}}$ 的密度比展开为 $u \approx 1 + \mathbf{h}^\top \nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}$。于是 $\chi^2(q_{\boldsymbol{\theta} + \mathbf{h}}\| q_{\boldsymbol{\theta}}) = \mathbb{E}[(u - 1)^2] \approx \mathbf{h}^\top \mathbf{I}(\boldsymbol{\theta})\, \mathbf{h}$，因此每个光滑 $D_f$ 在 $\mathbf{h} = \mathbf{0}$ 处的海森矩阵都是 $f''(1)\, \mathbf{I}(\boldsymbol{\theta})$。:numref:`sec_mdl-adaptive-stochastic-methods` 中的自然梯度虽常以 KL 散度引出，但在任何光滑 f-散度下都会给出完全相同的更新。全变差是表中唯一例外：其散度函数在 $u = 1$ 处有尖角而无二阶导数，练习 :exref:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`b 将探讨这如何改变 $P$ 趋近 $Q$ 时的行为。
 
 <!--en:6e2603a2-->
 ## 前向 KL 与反向 KL
@@ -221,7 +221,7 @@
 然而，当双方都能提供样本与密度时，方向就成了真正的设计选择。从教师网络蒸馏出的学生网络[（:numref:`sec_lm_distillation`）]{.content-visible when-profile="staging"}，当教师在前时会铺展开以覆盖教师可能说出的一切，当学生在前时则会聚焦于教师最可能的输出。类似地，:numref:`sec_regularized` 中的 KL 惩罚将所学策略放在第一位，防止它涉足参考策略从不采取的动作。
 
 <!--en:96ffbb83-->
-若模型族包含 $P$，两个方向都会还原出 $P$。当模型*失配*（misspecified）时它们才分道扬镳，最清晰的例证是用单个高斯分布拟合双峰混合分布。对于前向 KL，甚至无需数值优化：由于前向 KL 等于常数减去 $\mathbb{E}_P[\log q(X)]$，其极小点就是用 $P$ 取代经验分布的最大似然高斯，而指数族中的最大似然直接匹配期望充分统计量（:numref:`subsec_mdl-moment-matching`）：只要方差有限，便有 $\mu^* = \mathbb{E}_P[X]$ 与 $(\sigma^*)^2 = \textrm{Var}_P(X)$。反向 KL 则没有这样的闭式解，且可能在每个众数附近各有一个局部极小点。
+若模型族包含 $P$，两个方向都会还原出 $P$。当模型*失配*（misspecified）时它们才分道扬镳，最清晰的例证是用单个高斯分布拟合双峰混合分布。对于前向 KL，甚至无需数值优化：由于前向 KL 等于常数减去 $\mathbb{E}_P[\log q(X)]$，其极小点就是用 $P$ 取代经验分布的最大似然高斯，而指数族中的最大似然直接匹配期望充分统计量（:numref:`subsec_mdl-moment-matching`）：只要方差有限，便有 $\mu^* = \mathbb{E}_P[X]$ 与 $(\sigma^*)^2 = \textrm{Var}_P(X)$。反向 KL 则没有这样的闭式解，且可能在每个众数附近各有一个局部最小值。
 
 <!--en:1fdc9c50-->
 对于双峰混合 $P = 0.7\,\mathcal{N}(-2, 0.6^2) + 0.3\,\mathcal{N}(2, 0.6^2)$，我们可以事先算出前向拟合。其均值为 $0.7(-2) + 0.3(2) = -0.8$；其方差等于分量内方差加上分量间方差（对权重 $w_1$、$w_2$ 及间距 $\Delta$ 等于 $w_1 w_2 \Delta^2$），得 $0.36 + 0.7 \cdot 0.3 \cdot 4^2 = 3.72$。对于反向拟合，我们从两个起点——一次从原点，一次从较小众数附近——出发，对 $\boldsymbol{\theta} = (\mu, \log\sigma)$ 运行无导数优化器，并在网格上用数值求积计算每个 KL 散度。下一个代码单元为每种拟合报告均值、标准差以及两个方向的散度。
@@ -272,16 +272,16 @@
 全变差界定一切统计检验，而 KL 散度通常是我们实践中能够计算或控制的量，因为神经网络损失建立在对数概率之上。Pinsker 不等式架起了两者之间的桥梁：很小的 KL 散度保证了任何检验都无法可靠区分 $P$ 与 $Q$。:numref:`sec_ppo` 中的策略信赖域就是经典例子：单调改进保证是用全变差证明的，实际执行却通过约束 KL 散度来实现。
 
 <!--en:dd4919eb-->
-**命题（Pinsker 不等式）**。 :cite:`Pinsker.1964,Csiszar.1967` *对有限或可数集合上的分布 $P$ 和 $Q$，有*
+**命题（Pinsker 不等式）**。:cite:`Pinsker.1964,Csiszar.1967` *对有限或可数集合上的分布 $P$ 和 $Q$，有*
 
 <!--en:660dbf0f-->
-**证明**。 *步骤 1：两种结果。* 记 $\textrm{Ber}(a)$ 为正面概率为 $a$ 的硬币。对 $a \in [0, 1]$ 与 $b \in (0, 1)$，有 $D_{\textrm{KL}}(\textrm{Ber}(a)\|\textrm{Ber}(b)) = a \log\frac{a}{b} + (1-a) \log\frac{1-a}{1-b}$ 以及 $\textrm{TV}(\textrm{Ber}(a), \textrm{Ber}(b)) = |a - b|$。因此我们只需证明 $\rho(a) = D_{\textrm{KL}}(\textrm{Ber}(a)\|\textrm{Ber}(b)) - 2(a - b)^2$ 非负。固定 $b$：显然 $\rho(b) = 0$，一阶导数 $\rho'(a) = \log\frac{a}{b} - \log\frac{1-a}{1-b} - 4(a - b)$ 在 $a = b$ 处也为零，而对 $0 < a < 1$ 二阶导数为
+**证明**。*步骤 1：两种结果*。记 $\textrm{Ber}(a)$ 为正面概率为 $a$ 的硬币。对 $a \in [0, 1]$ 与 $b \in (0, 1)$，有 $D_{\textrm{KL}}(\textrm{Ber}(a)\|\textrm{Ber}(b)) = a \log\frac{a}{b} + (1-a) \log\frac{1-a}{1-b}$ 以及 $\textrm{TV}(\textrm{Ber}(a), \textrm{Ber}(b)) = |a - b|$。因此我们只需证明 $\rho(a) = D_{\textrm{KL}}(\textrm{Ber}(a)\|\textrm{Ber}(b)) - 2(a - b)^2$ 非负。固定 $b$：显然 $\rho(b) = 0$，一阶导数 $\rho'(a) = \log\frac{a}{b} - \log\frac{1-a}{1-b} - 4(a - b)$ 在 $a = b$ 处也为零，而对 $0 < a < 1$ 二阶导数为
 
 <!--en:b1a61d77-->
 因为 $a(1-a) \leq \tfrac{1}{4}$。在 $a = b$ 处函数值与斜率皆为零的凸函数在 $(0, 1)$ 上处处非负，由连续性（连同 $0 \log 0 = 0$）在端点 $a = 0$ 与 $a = 1$ 处也成立。若 $b$ 为 $0$ 或 $1$，除非 $a = b$ 否则 KL 散度为无穷大，不等式显然成立。
 
 <!--en:c929925d-->
-*步骤 2：归约到两种结果。* 令 $A^\star = \{p > q\}$，记 $a = P(A^\star)$、$b = Q(A^\star)$，从而 $\textrm{TV}(P, Q) = a - b$。把 $A^\star$ 内的所有结果合并为一个桶、把 $A^\star$ 外的所有结果合并为另一个桶来粗化空间，只会*减小* KL 散度。这源于对数和不等式（log-sum inequality）：对非负数 $v_i$ 和 $w_i$，有
+*步骤 2：归约到两种结果*。令 $A^\star = \{p > q\}$，记 $a = P(A^\star)$、$b = Q(A^\star)$，从而 $\textrm{TV}(P, Q) = a - b$。把 $A^\star$ 内的所有结果合并为一个桶、把 $A^\star$ 外的所有结果合并为另一个桶来粗化空间，只会*减小* KL 散度。这源于对数和不等式（log-sum inequality）：对非负数 $v_i$ 和 $w_i$，有
 
 <!--en:08b6b7ed-->
 它本身只需对 $t \mapsto t\log t$ 应用一次 Jensen 不等式即可得到。分别对 $A^\star$ 与其补集应用该不等式，得
@@ -308,10 +308,10 @@ Pinsker 界在典型分布上有多紧？常数 $\tfrac12$ 还能再改进吗？
 特征提取器、量化器或任何其他后处理步骤，能否让两个分布更容易区分？在 Pinsker 的证明中，合并结果只会减小 KL，而 :numref:`subsec_mdl-kl-chain-rule` 的链式法则对丢弃变量对中的一个变量也展示了同样结论。同一原理适用于每一种 f-散度与每一种处理方式。*信道*（channel）$\kappa(y \mid x)$ 是将输入 $x$ 变换为输出 $y$ 的任意确定性或随机规则。让 $P$ 通过该信道产生输出分布 $(P\kappa)(y) = \sum_x \kappa(y \mid x)\, p(x)$，类似地让 $Q$ 通过信道产生 $Q\kappa$。
 
 <!--en:34c174eb-->
-**命题（f-散度的数据处理不等式）**。 *对有限或可数集合上的任意信道 $\kappa$、满足 $f(1) = 0$ 的凸函数 $f$ 以及 $P \ll Q$，有*
+**命题（f-散度的数据处理不等式）**。*对有限或可数集合上的任意信道 $\kappa$、满足 $f(1) = 0$ 的凸函数 $f$ 以及 $P \ll Q$，有*
 
 <!--en:d748665a-->
-**证明**。 因 $\sum_y \kappa(y \mid x) = 1$，可将之展开为 $D_f(P\|Q) = \sum_y \sum_x \kappa(y \mid x)\, q(x)\, f\big(p(x)/q(x)\big)$。固定一个满足 $(Q\kappa)(y) > 0$ 的输出 $y$。归一化权重 $\kappa(y \mid x)\, q(x) / (Q\kappa)(y)$ 对 $x$ 求和为 1，在这些权重下对密度比 $p(x)/q(x)$ 取平均恰好得到 $(P\kappa)(y)/(Q\kappa)(y)$。因此对内层求和应用 Jensen 不等式，便从下方界定为 $(Q\kappa)(y)\, f\big((P\kappa)(y)/(Q\kappa)(y)\big)$，这正是 $D_f(P\kappa\|Q\kappa)$ 的第 $y$ 项。任何满足 $(Q\kappa)(y) = 0$ 的输出 $y$ 必然在凡 $q(x) > 0$ 处有 $\kappa(y \mid x) = 0$，从而 $(P\kappa)(y) = 0$，对两端均无贡献。对 $y$ 求和即证毕。$\blacksquare$
+**证明**。因 $\sum_y \kappa(y \mid x) = 1$，可将之展开为 $D_f(P\|Q) = \sum_y \sum_x \kappa(y \mid x)\, q(x)\, f\big(p(x)/q(x)\big)$。固定一个满足 $(Q\kappa)(y) > 0$ 的输出 $y$。归一化权重 $\kappa(y \mid x)\, q(x) / (Q\kappa)(y)$ 对 $x$ 求和为 1，在这些权重下对密度比 $p(x)/q(x)$ 取平均恰好得到 $(P\kappa)(y)/(Q\kappa)(y)$。因此对内层求和应用 Jensen 不等式，便从下方界定为 $(Q\kappa)(y)\, f\big((P\kappa)(y)/(Q\kappa)(y)\big)$，这正是 $D_f(P\kappa\|Q\kappa)$ 的第 $y$ 项。任何满足 $(Q\kappa)(y) = 0$ 的输出 $y$ 必然在凡 $q(x) > 0$ 处有 $\kappa(y \mid x) = 0$，从而 $(P\kappa)(y) = 0$，对两端均无贡献。对 $y$ 求和即证毕。$\blacksquare$
 
 <!--en:05a11642-->
 无论选取哪种散度函数，处理数据都绝不会让两个分布变得更易区分。在深度学习中，这一不等式常被反过来读：在所学特征、量化输出或数据的任何其他摘要上测得的散度，永远是原始输入之间散度的下界。Pinsker 证明中的合并结果不过是确定性信道 $x \mapsto \mathbf{1}(x \in A^\star)$。在贯穿分布对上，它把 KL 从 $0.396$ 降到 $0.382$，把 $\chi^2$ 从 $1.013$ 降到 $0.16/0.2 + 0.16/0.8 = 1$。KL 特例也是 :numref:`subsec_mdl-dpi` 中互信息数据处理不等式背后的引擎。
@@ -344,13 +344,13 @@ Pinsker 界在典型分布上有多紧？常数 $\tfrac12$ 还能再改进吗？
 现在在散度内部*逐点*应用 :eqref:`eq_mdl-fenchel-young`，让斜率随 $x$ 变化。具体而言，任取函数 $T(x)$（称为**评判器**，critic），并代入 $u = p(x)/q(x)$ 与 $t = T(x)$。
 
 <!--en:432775c7-->
-**命题（评判器界）**。 *设 $f$ 可微且为凸函数并满足 $f(1) = 0$，$P \ll Q$，$T$ 为任意满足 $\mathbb{E}_P|T| < \infty$ 与 $\mathbb{E}_Q|f^*(T)| < \infty$ 的评判器。则*
+**命题（评判器界）**。*设 $f$ 可微且为凸函数并满足 $f(1) = 0$，$P \ll Q$，$T$ 为任意满足 $\mathbb{E}_P|T| < \infty$ 与 $\mathbb{E}_Q|f^*(T)| < \infty$ 的评判器。则*
 
 <!--en:f2057d1b-->
 *此外，右端对所有评判器的上确界等于 $D_f(P\|Q)$，并在 $T^\star$ 有限之处由 $T^\star(x) = f'\big(p(x)/q(x)\big)$ 达到* :cite:`Nguyen.Wainwright.Jordan.2010,Nowozin.Cseke.Tomioka.2016`。
 
 <!--en:95e83cc5-->
-**证明**。 将 :eqref:`eq_mdl-fenchel-young` 在 $u = p(x)/q(x)$、$t = T(x)$ 处两边同乘以 $q(x) \geq 0$：
+**证明**。将 :eqref:`eq_mdl-fenchel-young` 在 $u = p(x)/q(x)$、$t = T(x)$ 处两边同乘以 $q(x) \geq 0$：
 
 <!--en:275c6a9f-->
 对 $x$ 求和（或积分）即得 :eqref:`eq_mdl-f-gan-bound`。由于 Fenchel–Young 不等式在 $t = f'(u)$ 处取等，选取 $T^\star(x) = f'(p(x)/q(x))$ 使不等式在每个 $x$ 处都化为等式，从而在期望意义下也取等。$\blacksquare$
@@ -398,43 +398,43 @@ KL 散度是一个宽广家族中的一员：f-散度在 $Q$ 下对密度比 $p/
 ## 练习
 
 <!--en:27ef4aef-->
-1. **散度函数与参数顺序**。 :numref:`tab_mdl-f-div-generators` 的每一行对应模板 :eqref:`eq_mdl-f-div-def` 中 $f$ 的一种选择。
+1. **散度函数与参数顺序**。:numref:`tab_mdl-f-div-generators` 的每一行对应模板（:eqref:`eq_mdl-f-div-def`） 中 $f$ 的一种选择。
     1. 对散度函数 $f$，定义 $f^\diamond(u) = u\, f(1/u)$。证明 $f^\diamond$ 是凸函数且满足 $f^\diamond(1) = 0$，并且 $D_f(Q\|P) = D_{f^\diamond}(P\|Q)$。计算 KL 函数 $u \log u$ 与 $\chi^2$ 函数 $(u - 1)^2$ 对应的 $f^\diamond$，并将后者定义的散度写成对 $x$ 的求和形式。
-    1. 给 $f$ 加上 $c\,(u - 1)$ 不改变散度。证明只要存在常数 $c$ 使得 $f^\diamond(u) = f(u) + c\,(u - 1)$，$D_f$ 就是对称的。对 :numref:`tab_mdl-f-div-generators` 中标记为对称的各行检验该条件，并证明函数 :eqref:`eq_mdl-alpha-generator` 满足 $D_{f_\alpha}(Q\|P) = D_{f_{1-\alpha}}(P\|Q)$。利用该恒等式确认 $\alpha$-散度一行在“对称？”列中的结论。
+    1. 给 $f$ 加上 $c\,(u - 1)$ 不改变散度。证明只要存在常数 $c$ 使得 $f^\diamond(u) = f(u) + c\,(u - 1)$，$D_f$ 就是对称的。对 :numref:`tab_mdl-f-div-generators` 中标记为对称的各行检验该条件，并证明函数（:eqref:`eq_mdl-alpha-generator`） 满足 $D_{f_\alpha}(Q\|P) = D_{f_{1-\alpha}}(P\|Q)$。利用该恒等式确认 $\alpha$-散度一行在“对称？”列中的结论。
     1. 将 :eqref:`eq_mdl-js-def` 按密度比 $u = p/q$ 展开，还原 :numref:`tab_mdl-f-div-generators` 中的 Jensen–Shannon 函数。
-    1. *Rényi 散度。* 对 $\alpha > 0$ 且 $\alpha \neq 1$，定义 $D_\alpha(P\|Q) = \frac{1}{\alpha - 1} \log \sum_x p(x)^\alpha\, q(x)^{1-\alpha}$ :cite:`Renyi.1961`。证明 $\sum_x p^\alpha q^{1-\alpha} = 1 + \alpha(\alpha - 1)\, D_{f_\alpha}(P\|Q)$，且 $D_\alpha$ 是 $D_{f_\alpha}$ 的递增函数。由此推出 $D_\alpha \geq 0$，且 $D_\alpha$ 满足数据处理不等式（:eqref:`eq_mdl-f-div-dpi`）。求 $\lim_{\alpha \to 0} D_\alpha(P\|Q)$，并解释为何只要 $p$ 与 $q$ 在相同结果上为正它就等于 $0$。为什么 Rényi 家族在 $\alpha \to 0$ 时*没有*趋向反向 KL，而 $D_{f_\alpha}$ 却趋向反向 KL？
+    1. *Rényi 散度*。对 $\alpha > 0$ 且 $\alpha \neq 1$，定义 $D_\alpha(P\|Q) = \frac{1}{\alpha - 1} \log \sum_x p(x)^\alpha\, q(x)^{1-\alpha}$ :cite:`Renyi.1961`。证明 $\sum_x p^\alpha q^{1-\alpha} = 1 + \alpha(\alpha - 1)\, D_{f_\alpha}(P\|Q)$，且 $D_\alpha$ 是 $D_{f_\alpha}$ 的递增函数。由此推出 $D_\alpha \geq 0$，且 $D_\alpha$ 满足数据处理不等式（:eqref:`eq_mdl-f-div-dpi`）。求 $\lim_{\alpha \to 0} D_\alpha(P\|Q)$，并解释为何只要 $p$ 与 $q$ 在相同结果上为正它就等于 $0$。为什么 Rényi 家族在 $\alpha \to 0$ 时*没有*趋向反向 KL，而 $D_{f_\alpha}$ 却趋向反向 KL？
    :exlabel:`ex_mdl-divergences-distances-recover-kl-reverse-kl`
 
 <!--en:92bd821f-->
-1. **散度中的度量**。 :numref:`tab_mdl-f-div-generators` 最后一列记录了哪些散度是度量。
+1. **散度中的度量**。:numref:`tab_mdl-f-div-generators` 最后一列记录了哪些散度是度量。
     1. 从半 $\ell_1$ 形式证明 TV 的三角不等式。
     1. 证明 Hellinger 距离 $d_{\mathrm{H}} = \sqrt{d_{\mathrm{H}}^2}$ 是向量 $\big(\sqrt{p(x)}\big)_x$ 与 $\big(\sqrt{q(x)}\big)_x$ 之间的欧氏距离，从而 $d_{\mathrm{H}}$ 是度量。找出两结果上的三个分布，使 $d_{\mathrm{H}}^2$ 与 JS 同时违反三角不等式。
    :exlabel:`ex_mdl-divergences-distances-prove-that-total-variation`
 
 <!--en:495d33d7-->
-1. **丢弃众数的代价**。 模型 $Q$ 漏掉了数据分布 $P$ 的一部分。
+1. **丢弃众数的代价**。模型 $Q$ 漏掉了数据分布 $P$ 的一部分。
     1. 设 $P = (1 - w)\, Q + w R$（$0 < w < 1$），其中 $R$ 分布在 $Q$ 赋予零概率的集合上。将 $D_{\textrm{KL}}(P\|Q)$、$D_{\textrm{KL}}(Q\|P)$、$\textrm{TV}(P, Q)$ 与 $d_{\mathrm{H}}^2(P, Q)$ 计算为 $w$ 的函数。哪个方向的 KL 惩罚了缺失的质量？当 $w \to 0$ 时，各有限散度如何表现？
     1. 现在设 $P = w_1 \mathcal{N}(m_1, s^2) + w_2 \mathcal{N}(m_2, s^2)$，间距 $\Delta = |m_2 - m_1|$，且模型 $Q = \mathcal{N}(m_1, s^2)$ 只保留第一个分量。证明对一切 $\Delta$ 均有 $D_{\textrm{KL}}(Q\|P) \leq \log(1/w_1)$，在极限 $\Delta \to \infty$ 时取等，并将该极限与 (a) 联系起来。用这一上界解释高斯拟合混合分布实验打印出的两个反向 KL 值 $0.356$ 与 $1.202$ 奈特。
     1. 假定两个分量相距甚远，以致几乎每个 $x$ 在至多一个分量下具有不可忽略的密度。证明 $D_{\textrm{KL}}(P\|Q) \approx w_2 \Delta^2 / (2 s^2) + w_1 \log w_1 + w_2 \log w_2$。在该实验的混合分布上计算这一近似，并用 `kl(log_p(x), log_q(x, [-2.0, np.log(0.6)]), x)` 检验。实验在前向 KL 列中打印了两个可供对照的值：反向 KL 拟合处的 $5.981$ 奈特（其参数 $(-1.998, 0.603)$ 与 $(-2, 0.6)$ 略有差异）以及前向拟合处的 $0.558$ 奈特。
    :exlabel:`ex_mdl-divergences-distances-mode-dropping`
 
 <!--en:32ff2231-->
-1. **局部二次区域**。 命题 :eqref:`eq_mdl-f-div-local` 界定了 $D_f$ 与 $\tfrac12 f''(1)\, \chi^2$ 之间的差距。
-    1. :numref:`sec_mdl-information_theory` 的练习 :exref:`ex_mdl-information-theory-gaussian-kl`b 找出了高斯 KL 散度两个方向首次出现差异的阶数。KL 与反向 KL 函数的哪项性质解释了这一阶数？将证明中的 泰勒展开多推进一步，证明局部二次实验打印的比值为 $1 + c\, t\, f'''(1)/f''(1) + O(t^2)$，其中 $c = \mathbb{E}_Q[(u - 1)^3] / \big(3 \chi^2(P\|Q)\big)$（对贯穿分布对约为 $0.49$）。计算四个函数的 $f'''(1)/f''(1)$。为什么反向 KL 在 $t = 0.01$ 处的差距是 KL 的两倍？为什么平方 Hellinger 与 JS 在那里打印出相同数值？
+1. **局部二次区域**。命题（:eqref:`eq_mdl-f-div-local`） 界定了 $D_f$ 与 $\tfrac12 f''(1)\, \chi^2$ 之间的差距。
+    1. :numref:`sec_mdl-information_theory` 的练习 :exref:`ex_mdl-information-theory-gaussian-kl`b 找出了高斯 KL 散度两个方向首次出现差异的阶数。KL 与反向 KL 函数的哪项性质解释了这一阶数？将证明中的泰勒展开多推进一步，证明局部二次实验打印的比值为 $1 + c\, t\, f'''(1)/f''(1) + O(t^2)$，其中 $c = \mathbb{E}_Q[(u - 1)^3] / \big(3 \chi^2(P\|Q)\big)$（对贯穿分布对约为 $0.49$）。计算四个函数的 $f'''(1)/f''(1)$。为什么反向 KL 在 $t = 0.01$ 处的差距是 KL 的两倍？为什么平方 Hellinger 与 JS 在那里打印出相同数值？
     1. 全变差函数 $\tfrac{1}{2}|u - 1|$ 在 $1$ 处没有二阶导数。令 $P_t = Q + t\,(P - Q)$（$t \in (0, 1]$）。$\textrm{TV}(P_t, Q)$ 与 $\chi^2(P_t\|Q)$ 分别如何随 $t$ 缩放？据此解释为何 Pinsker 不等式（:eqref:`eq_mdl-pinsker`）用 KL 的平方根而非 KL 的常数倍来界定 TV。
-    1. 设 $P$ 与 $Q$ 是正面概率为 $b$ 与 $b + \delta$ 的硬币。用该命题证明 $D_{\textrm{KL}}(P\|Q) = \delta^2 / \big(2 b (1 - b)\big) + O(\delta^3)$。:numref:`sec_mdl-coding-compression` 的练习 :exref:`ex_mdl-information-theory-two-part-coin`a 直接从 伯努利 KL 散度得到了同一展开。因子 $1/\big(b(1-b)\big)$ 正是硬币的 Fisher 信息（:numref:`sec_mdl-maximum_likelihood`）。求 $\delta \to 0$ 时 $\textrm{TV}/\sqrt{D_{\textrm{KL}}/2}$ 的极限，以及在此极限下使 Pinsker 不等式取紧的 $b$ 值。Pinsker 不等式之后的硬币实验取 $b = \tfrac{1}{2}$，并在 $\delta = 10^{-3}$ 处打印出比值 $0.999999$。为何该比值以 $\delta^2$ 而非 $\delta$ 的速率逼近 $1$？
+    1. 设 $P$ 与 $Q$ 是正面概率为 $b$ 与 $b + \delta$ 的硬币。用该命题证明 $D_{\textrm{KL}}(P\|Q) = \delta^2 / \big(2 b (1 - b)\big) + O(\delta^3)$。:numref:`sec_mdl-coding-compression` 的练习 :exref:`ex_mdl-information-theory-two-part-coin`a 直接从伯努利 KL 散度得到了同一展开。因子 $1/\big(b(1-b)\big)$ 正是硬币的费希尔信息（:numref:`sec_mdl-maximum_likelihood`）。求 $\delta \to 0$ 时 $\textrm{TV}/\sqrt{D_{\textrm{KL}}/2}$ 的极限，以及在此极限下使 Pinsker 不等式取紧的 $b$ 值。Pinsker 不等式之后的硬币实验取 $b = \tfrac{1}{2}$，并在 $\delta = 10^{-3}$ 处打印出比值 $0.999999$。为何该比值以 $\delta^2$ 而非 $\delta$ 的速率逼近 $1$？
    :exlabel:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`
 
 <!--en:16f7f244-->
-1. **Hellinger 界与假设检验**。 ● 一旦 $D_{\textrm{KL}} > 2$，Pinsker 不等式便变得空洞。令 $\textrm{BC}(P, Q) = \sum_x \sqrt{p(x) q(x)} = 1 - \tfrac{1}{2} d_{\mathrm{H}}^2(P, Q)$ 为 Bhattacharyya 系数。
+1. **Hellinger 界与假设检验**。● 一旦 $D_{\textrm{KL}} > 2$，Pinsker 不等式便变得空洞。令 $\textrm{BC}(P, Q) = \sum_x \sqrt{p(x) q(x)} = 1 - \tfrac{1}{2} d_{\mathrm{H}}^2(P, Q)$ 为 Bhattacharyya 系数。
     1. 利用 $|p - q| = |\sqrt{p} - \sqrt{q}|\,(\sqrt{p} + \sqrt{q})$，证明 $\tfrac{1}{2} d_{\mathrm{H}}^2(P, Q) \leq \textrm{TV}(P, Q)$。
-    1. 利用 :numref:`sec_mdl-geometry-linear-algebraic-ops` 的 柯西–施瓦茨不等式，证明 $\textrm{TV}(P, Q) \leq d_{\mathrm{H}}(P, Q) \sqrt{1 - \tfrac{1}{4} d_{\mathrm{H}}^2(P, Q)}$，并将其改写为 $\textrm{TV}^2 \leq 1 - \textrm{BC}^2$。
+    1. 利用 :numref:`sec_mdl-geometry-linear-algebraic-ops` 的柯西–施瓦茨不等式，证明 $\textrm{TV}(P, Q) \leq d_{\mathrm{H}}(P, Q) \sqrt{1 - \tfrac{1}{4} d_{\mathrm{H}}^2(P, Q)}$，并将其改写为 $\textrm{TV}^2 \leq 1 - \textrm{BC}^2$。
     1. 利用 Jensen 不等式证明 $\textrm{BC}(P, Q) \geq e^{-D_{\textrm{KL}}(P\|Q)/2}$，进而推出 Bretagnolle–Huber 不等式 $\textrm{TV}(P, Q) \leq \sqrt{1 - e^{-D_{\textrm{KL}}(P\|Q)}}$ :cite:`Bretagnolle.Huber.1978,Canonne.2022`。在 $D_{\textrm{KL}}$ 取哪些值时，它比 :eqref:`eq_mdl-pinsker` 更紧？
     1. 某检验以各自 $\tfrac{1}{2}$ 的概率看到 $n$ 个全部采自 $P$ 或全部采自 $Q$ 的独立样本。结合 (c) 与 :numref:`subsec_mdl-kl-chain-rule` 中 KL 在独立样本上的可加性，证明任何检验的出错概率至少为 $\tfrac{1}{4} e^{-n D_{\textrm{KL}}(P\|Q)}$。要使出错概率不超过 $\eta$ 至少需要多少样本？为什么 Pinsker 不等式无法给出这种界？
    :exlabel:`ex_mdl-divergences-distances-hellinger-bretagnolle-huber`
 
 <!--en:984b47c7-->
-1. **共轭与评判器**。 评判器界 :eqref:`eq_mdl-f-gan-bound` 需要散度函数的共轭 $f^*$。
+1. **共轭与评判器**。评判器界（:eqref:`eq_mdl-f-gan-bound`） 需要散度函数的共轭 $f^*$。
     1. 在 $u \in \mathbb{R}$ 上取上确界，推导 $\chi^2$ 函数 $f(u) = (u - 1)^2$ 的共轭 $f^*(t) = t + t^2/4$ 及其最优评判器 $T^\star = 2(p/q - 1)$。再在函数定义域 $u \in (0, \infty)$ 上重做计算，证明上确界在 $t \geq -2$ 时为 $t + t^2/4$，在 $t \leq -2$ 时为 $-1$。
     1. 采用 $\mathbb{R}$-共轭。证明对任意评判器 $T$，$\chi^2(P\|Q)$ 与该界之间的差距等于 $\tfrac{1}{4} \mathbb{E}_Q\big[(T - T^\star)^2\big]$。由此推出缩放评判器 $T = c\,T^\star$ 证明的下界为 $\chi^2(P\|Q)\,(2c - c^2)$，从而解释实验为 $2T^\star$ 打印的数值。证明实验中的一步梯度上升将 $T(x) - T^\star(x)$ 乘以 $1 - q(x)/2$。十步之后，贯穿分布对中的哪个结果占了绝大部分差距，原因何在？哪些步长能使上升收敛？
     1. 在 $u \in (0, \infty)$ 上计算全变差函数 $f(u) = \tfrac{1}{2}|u - 1|$ 的共轭。证明取值在 $[-\tfrac{1}{2}, \tfrac{1}{2}]$ 的评判器足以最大化该界，从而得出 $\textrm{TV}(P, Q) = \sup_g \big(\mathbb{E}_P[g] - \mathbb{E}_Q[g]\big)$（上确界遍及所有满足 $|g| \leq \tfrac{1}{2}$ 的函数 $g$），这正是 :numref:`sec_mdl-ipm-mmd` 所研究的一类上确界。哪个 $g$ 达到该上确界？
@@ -535,7 +535,7 @@ f-散度与变分对偶<br>**密度比 · 前向与反向 KL · 全变差 · Pin
 - **$u \to \infty$ 时（$p \gg q$，模型遗漏数据）**：前向 KL（$u \log u$）与 $\chi^2$（$(u-1)^2$）超线性增长，而 TV 与 JS 仅线性增长。
 
 <!--en:6c3c1492-->
-::: {.slide title="边界规则：为何互不相交的支撑集令 D_f 僵住"}
+::: {.slide title="边界规则：不相交支撑集为何令 D_f 僵住"}
 
 <!--en:4b3708f9-->
 [奇异测度与不相交支撑]{.kicker}
@@ -568,7 +568,7 @@ f-散度与变分对偶<br>**密度比 · 前向与反向 KL · 全变差 · Pin
 ::: {.slide title="局部二次定理：所有光滑 D_f 局部一致"}
 
 <!--en:4e7b57e6-->
-[二阶 泰勒展开]{.kicker}
+[二阶泰勒展开]{.kicker}
 
 <!--en:75673fae-->
 在 $u = 1$ 附近展开 $f(u)$ 并取 $\mathbb{E}_Q$，一阶项 $f'(1)\mathbb{E}_Q[u - 1] = 0$ 消去：
@@ -577,7 +577,7 @@ f-散度与变分对偶<br>**密度比 · 前向与反向 KL · 全变差 · Pin
 - **普适局部几何**：在 $P = Q$ 附近，$2\,\textrm{KL} \approx 4\,d_{\mathrm{H}}^2 \approx 8\,\textrm{JS} \approx \chi^2$。
 
 <!--en:ced83017-->
-- **Fisher 信息度量**：对 $q_{\boldsymbol{\theta}+\mathbf{h}}$ 与 $q_{\boldsymbol{\theta}}$，有 $D_f(q_{\boldsymbol{\theta}+\mathbf{h}} \| q_{\boldsymbol{\theta}}) \approx \tfrac12 f''(1)\mathbf{h}^\top\mathbf{I}(\boldsymbol{\theta})\mathbf{h}$。
+- **费希尔信息度量**：对 $q_{\boldsymbol{\theta}+\mathbf{h}}$ 与 $q_{\boldsymbol{\theta}}$，有 $D_f(q_{\boldsymbol{\theta}+\mathbf{h}} \| q_{\boldsymbol{\theta}}) \approx \tfrac12 f''(1)\mathbf{h}^\top\mathbf{I}(\boldsymbol{\theta})\mathbf{h}$。
 
 <!--en:e1a13ee1-->
 ::: {.slide title="在代码中验证局部二次收敛"}
@@ -589,7 +589,7 @@ f-散度与变分对偶<br>**密度比 · 前向与反向 KL · 全变差 · Pin
 将 $P_t = Q + t(P - Q)$ 滑向 $Q$ 会使 $r = 2t$；随着 $t$ 从 $0.1$ 缩小十倍至 $0.01$，$D_f(P_t \| Q)$ 与 $\tfrac12 f''(1)\chi^2(P_t \| Q)$ 的相对差距也缩小十倍至 $< 1\%$：
 
 <!--en:bfded807-->
-::: {.slide title="前向 KL 与反向 KL：覆盖众数对搜寻众数"}
+::: {.slide title="前向与反向 KL：覆盖众数与搜寻众数"}
 
 <!--en:82c756dd-->
 [作为建模选择的非对称性]{.kicker}
@@ -698,7 +698,7 @@ f-散度与变分对偶<br>**密度比 · 前向与反向 KL · 全变差 · Pin
 [凸对偶基础]{.kicker}
 
 <!--en:9bb70ea3-->
-当我们只有来自 $P$ 和 $Q$ 的样本而无法计算 $p(x)/q(x)$ 时，如何估计 $D_f(P \| Q)$？
+仅凭来自 $P$ 和 $Q$ 的样本、无法计算 $p(x)/q(x)$ 时，如何估计 $D_f(P \| Q)$？
 
 <!--en:6e12250f-->
 - **凸共轭**：每个凸函数 $f(u)$ 都是其斜率为 $t$、截距为 $-f^*(t)$ 的所有切线的上包络：
@@ -765,7 +765,7 @@ Goodfellow 等（2014）的原始 GAN 目标是 $f$-GAN 评判器界的特例：
 - **向下偏差与不相交支撑饱和**：任何次优评判器（$T \neq T^\star$，包括 $2T^\star$）都会将 $D_f$ 低估 $\tfrac14\mathbb{E}_Q[(T - T^\star)^2]$；在互不相交的支撑集上，$T^\star$ 为常数（数据处 $f'(\infty)$、模型样本处 $f'(0)$），给生成器的梯度为零。
 
 <!--en:8a0fca79-->
-::: {.slide title="概念检验：f-散度、Pinsker 与评判器"}
+::: {.slide title="概念自测：f-散度、Pinsker 与评判器"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -783,7 +783,7 @@ Goodfellow 等（2014）的原始 GAN 目标是 $f$-GAN 评判器界的特例：
 3. **解读评判器得分**：用 $\chi^2$ 共轭 $f^*(t) = t + t^2/4$ 训练的评判器在全新留出测试集上报告 $\mathbb{E}_P[T] - \mathbb{E}_Q[f^*(T)] = 0.70$。你能对真实的 $\chi^2(P \| Q)$ 得出什么结论？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:74040711-->
 1. **TV 与 $\chi^2$**：$\textrm{TV} = \tfrac12(0.4 + 0.2 + 0.2) = 0.40$（在 $A^\star = \{1\}$ 上达到）。$\chi^2 = \frac{0.4^2}{0.2} + \frac{0.2^2}{0.5} + \frac{0.2^2}{0.3} = 0.80 + 0.08 + 0.133 = 1.0133$；结果 $1$ 贡献了 $0.80$，因为 $\chi^2$ 除以 $q_1 = 0.2$。
@@ -792,7 +792,7 @@ Goodfellow 等（2014）的原始 GAN 目标是 $f$-GAN 评判器界的特例：
 2. **检测器上限**：由 Pinsker 不等式，$\textrm{TV}(P, Q) \le \sqrt{0.02/2} = 0.10$，因此最高准确率为 $\tfrac12(1 + \textrm{TV}) \le 55\%$。由数据处理不等式，任何特征提取器都不能增大 $D_{\textrm{KL}}$ 或 $\textrm{TV}$。
 
 <!--en:6b89d838-->
-3. **评判器界**：在新样本上，期望意义下 $\chi^2(P \| Q) \ge 0.70$——这是一个经证明的下界，但如果 $T \neq T^\star$，真实值可能大得多（正如我们上升第 5 步时真实值为 $1.0133$）。
+3. **评判器界**：在新样本上，期望意义下 $\chi^2(P \| Q) \ge 0.70$——这是一个经证明的下界，但如果 $T \neq T^\star$，真实值可能大得多（如梯度上升第 5 步时真实值为 $1.0133$）。
 
 <!--en:9bc079c4-->
 ::: {.slide title="小结：f-散度家族与对偶"}

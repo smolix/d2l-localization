@@ -1,0 +1,4 @@
+- `a38a4d0f`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `32df9b25`: §3.1 lowercase softmax
+- `d9a976bb`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `c83eee72`: glossary alignment: standard normal -> 标准正态分布; trim 加以

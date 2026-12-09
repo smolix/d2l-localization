@@ -1,0 +1,1 @@
+- `2ba63d7a`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)

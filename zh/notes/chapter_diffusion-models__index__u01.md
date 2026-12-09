@@ -1,0 +1,3 @@
+- `d29c91cc`: §1.1: trim calqued possessive 我们的
+- `e8d2cc35`: decisions.md: reverse-time integration -> 反向时间积分
+- `a2ad194e`: §7.1/§7.3 #17: EDM preconditioning -> EDM 预条件

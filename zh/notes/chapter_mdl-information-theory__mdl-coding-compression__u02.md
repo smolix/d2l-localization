@@ -1,0 +1,8 @@
+- `2c139e91`: Crisp noun phrase matching EN caption without '进行' (§1.2)
+- `e394b247`: Use canonical '编码器与解码器' for 'encoder and decoder'
+- `b6ea2d63`: Idiomatic slide_title for 'Arithmetic Coding in Code' (§6)
+- `0002b5ce`: Canonical glossary term 'n 元语法'
+- `34ccdfa8`: Canonical '实验' for 'Empirical' in kicker (§9.2)
+- `1e616775`: Canonical glossary term '预热' for warmup
+- `8d8779eb`: Remove unprompted English gloss in slide_text (§3.3)
+- `2858e40b`: Remove duplicate English gloss on slide (§3.3)

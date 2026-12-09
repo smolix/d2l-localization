@@ -41,7 +41,7 @@
 对一般的非二次目标，泰勒模型只是局部近似，因此一步已不足以到达终点，但保留下来的是惊人的收敛速度。一旦迭代点进入最小值点的某个邻域，牛顿法的收敛速度远超几何收敛，而证明几乎只需用到微积分基本定理。记第 $k$ 步误差为 $\mathbf{e}_k = \mathbf{x}_k - \mathbf{x}^\star$。
 
 <!--en:6e300e8f-->
-**命题（二次收敛）**。*设 $\nabla f(\mathbf{x}^\star) = \mathbf{0}$，并假设在 $\mathbf{x}^\star$ 的某个球邻域内，Hessian 矩阵满足 $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$ 且 $\|\nabla^2 f(\mathbf{x}) - \nabla^2 f(\mathbf{y})\| \le L_2\|\mathbf{x} - \mathbf{y}\|$。若 $\mathbf{x}_k$ 落在该球内，则*
+**命题**（二次收敛）。*设 $\nabla f(\mathbf{x}^\star) = \mathbf{0}$，并假设在 $\mathbf{x}^\star$ 的某个球邻域内，Hessian 矩阵满足 $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$ 且 $\|\nabla^2 f(\mathbf{x}) - \nabla^2 f(\mathbf{y})\| \le L_2\|\mathbf{x} - \mathbf{y}\|$。若 $\mathbf{x}_k$ 落在该球内，则*
 
 <!--en:191178d2-->
 **证明**。简记 $\nabla^2 f_k = \nabla^2 f(\mathbf{x}_k)$。因为 $\nabla f(\mathbf{x}^\star) = \mathbf{0}$，从牛顿更新中减去 $\mathbf{x}^\star$ 得 $\mathbf{e}_{k+1} = \mathbf{e}_k - (\nabla^2 f_k)^{-1}\mathbf{g}_k = (\nabla^2 f_k)^{-1}\big[\nabla^2 f_k\,\mathbf{e}_k - (\nabla f(\mathbf{x}_k) - \nabla f(\mathbf{x}^\star))\big]$。沿从 $\mathbf{x}^\star$ 到 $\mathbf{x}_k$ 的线段应用微积分基本定理，将梯度差写作 $\int_0^1 \nabla^2 f(\mathbf{x}^\star + t\mathbf{e}_k)\,\mathbf{e}_k\,dt$，于是方括号内化为 $\int_0^1 \big[\nabla^2 f_k - \nabla^2 f(\mathbf{x}^\star + t\mathbf{e}_k)\big]\mathbf{e}_k\,dt$。由于 $\mathbf{x}_k$ 与 $\mathbf{x}^\star + t\mathbf{e}_k$ 相距 $(1 - t)\mathbf{e}_k$，Hessian 的 Lipschitz 条件使该积分的范数不超过 $\int_0^1 L_2(1 - t)\|\mathbf{e}_k\|^2\,dt = \tfrac{L_2}{2}\|\mathbf{e}_k\|^2$。结合 $\|(\nabla^2 f_k)^{-1}\| \le 1/\mu$ 即证毕。$\blacksquare$
@@ -140,7 +140,7 @@
 这里 $\mathbf{B}_k$ 既可以是精确 Hessian，也可以是其对称近似。将 $\mathbf{p}$ 限制在闭球内保证了即便 $\mathbf{B}_k$ 存在负特征值，最小值点也必然存在——因为连续函数在紧集上必取最小值。更妙的是，这一约束问题的精确解拥有简洁的刻画。
 
 <!--en:30837a6e-->
-**命题（子问题的解）**。*满足 $\|\mathbf{p}\| \le \Delta$ 的步长 $\mathbf{p}$ 求解 :eqref:`eq_mdl-opt-trust-region` 当且仅当存在 $\tau \ge 0$ 使得*
+**命题**（子问题的解）。*满足 $\|\mathbf{p}\| \le \Delta$ 的步长 $\mathbf{p}$ 求解 :eqref:`eq_mdl-opt-trust-region` 当且仅当存在 $\tau \ge 0$ 使得*
 
 <!--en:ec7fd0da-->
 该结论即 :citet:`Nocedal.Wright.2006` 的定理 4.1；练习 :exref:`ex_mdl-gradient-based-optimization-trust-region-saddle` 证明了这些条件的充分性。从几何上看，信赖域给 $\mathbf{B}$ 的每个特征值加上统一的平移 $\tau$，恰好足以使平移后的二次模型变为凸函数。由此出现两种情况：当 $\mathbf{B}$ 正定且无约束牛顿步已经落在球内时，取 $\tau = 0$ 并直接走牛顿步；否则解必落在球面边界 $\|\mathbf{p}\| = \Delta$ 上，且 $\tau$ 是标量方程 $\|(\mathbf{B} + \tau\mathbf{I})^{-1}\mathbf{g}\| = \Delta$ 在 $\tau > -\lambda_{\min}(\mathbf{B})$ 上的根——在该区间内左端随 $\tau$ 增大而严格递减。
@@ -158,7 +158,7 @@
 ### 鞍点处的信赖域步
 
 <!--en:e8888092-->
-我们在 $(0.5, 0.3)$ 处取 $\Delta = 0.5$ 手工算一步信赖域更新。此处 $\mathbf{g} = (0.5, -0.296)$，$\mathbf{B} = \mathrm{diag}(1, -0.955)$。使 $\mathbf{B} + \tau\mathbf{I}$ 半正定要求 $\tau \ge 0.955$，因此不可能取 $\tau = 0$，步长必落在球边界上。最优性方程组给出 $(1 + \tau)p_1 = -0.5$ 与 $(\tau - 0.955)p_2 = 0.296$，附带约束 $p_1^2 + p_2^2 = 0.25$，解得 $\tau \approx 1.60$、$\mathbf{p} \approx (-0.19, 0.46)$。移至 $(0.31, 0.76)$ 后，$f$ 从 $1.080$ 降至 $0.771$。因为模型预测下降 $0.316$ 而实际下降 $0.309$，比值 $r = 0.98$，于是接受该步并将半径翻倍。关键在于，信赖域步沿着模型下降的负曲率方向*远离*鞍点，而无约束牛顿步 $(-0.5, -0.31)$ 却径直冲向鞍点。
+我们在 $(0.5, 0.3)$ 处取 $\Delta = 0.5$ 手工算一步信赖域更新。此处 $\mathbf{g} = (0.5, -0.296)$，$\mathbf{B} = \mathrm{diag}(1, -0.955)$。要使 $\mathbf{B} + \tau\mathbf{I}$ 成为半正定的，要求 $\tau \ge 0.955$，因此不可能取 $\tau = 0$，步长必落在球边界上。最优性方程组给出 $(1 + \tau)p_1 = -0.5$ 与 $(\tau - 0.955)p_2 = 0.296$，附带约束 $p_1^2 + p_2^2 = 0.25$，解得 $\tau \approx 1.60$、$\mathbf{p} \approx (-0.19, 0.46)$。移至 $(0.31, 0.76)$ 后，$f$ 从 $1.080$ 降至 $0.771$。因为模型预测下降 $0.316$ 而实际下降 $0.309$，比值 $r = 0.98$，于是接受该步并将半径翻倍。关键在于，信赖域步沿着模型下降的负曲率方向*远离*鞍点，而无约束牛顿步 $(-0.5, -0.31)$ 却径直冲向鞍点。
 
 <!--en:c3ed8ad5-->
 为了观察该子问题在多步迭代中的走势，我们先实现 `tr_step(g, B, Delta)`：当 $\mathbf{B} \succ \mathbf{0}$ 且 $\|\mathbf{B}^{-1}\mathbf{g}\| \le \Delta$ 时直接返回无约束牛顿步，否则对 $\tau$ 二分查找直至 $\|(\mathbf{B} + \tau\mathbf{I})^{-1}\mathbf{g}\| = \Delta$：
@@ -226,13 +226,13 @@ $\tfrac12 x^2 + \cos y$ 的鞍点已经绊倒了两种优化器：梯度下降�
 在 $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ 上从 $(1, 1)$ 出发，建模曲率彻底改写了迭代步数：
 
 <!--en:46a3c113-->
-- **梯度下降（$6{,}908$ 步）**：只使用单一标量上限 $L = 1000$，陡峭轴锁死 $\eta < 2/L$，平缓轴缓慢爬行。
+- **梯度下降**（$6{,}908$ 步）：只使用单一标量上限 $L = 1000$，陡峭轴锁死 $\eta < 2/L$，平缓轴缓慢爬行。
 
 <!--en:0db2f273-->
-- **重球动量（$315$ 步）**：利用 $\mu = 1, L = 1000$ 将各模态衰减率齐平至 $\sqrt{\kappa}$。
+- **重球动量**（$315$ 步）：利用 $\mu = 1, L = 1000$ 将各模态衰减率齐平至 $\sqrt{\kappa}$。
 
 <!--en:ead6e19d-->
-- **牛顿法（$1$ 步）**：利用完整 Hessian $\nabla^2 f = \mathrm{diag}(1, 1000)$ 按精确曲率缩放每个坐标。
+- **牛顿法**（$1$ 步）：利用完整 Hessian $\nabla^2 f = \mathrm{diag}(1, 1000)$ 按精确曲率缩放每个坐标。
 
 <!--en:b06b5fe4-->
 ::: {.slide title="二阶泰勒模型与牛顿步"}
@@ -315,7 +315,7 @@ $\tfrac12 x^2 + \cos y$ 的鞍点已经绊倒了两种优化器：梯度下降�
 [实验验证]{.kicker}
 
 <!--en:0451e1a4-->
-我们在 $\kappa = 1000$ 的二次函数 $\mathrm{diag}(1, 1000)$ 与 $\ell_2$ 正则化逻辑回归（$n = 200$ 样本，$d = 5$ 权重，$\nu = 0.1$）上测试牛顿法：
+在 $\kappa = 1000$ 的二次函数 $\mathrm{diag}(1, 1000)$ 与 $\ell_2$ 正则化逻辑回归（$n = 200$ 样本，$d = 5$ 权重，$\nu = 0.1$）上测试牛顿法：
 
 <!--en:09fd8e35-->
 - 在 $\kappa = 1000$ 狭谷上，$1$ 步牛顿法替代了 $6{,}908$ 步梯度下降。
@@ -345,7 +345,7 @@ $\tfrac12 x^2 + \cos y$ 的鞍点已经绊倒了两种优化器：梯度下降�
 [非凸陷阱]{.kicker}
 
 <!--en:c1828f25-->
-因为牛顿法直接跳向 $\nabla m_k(\mathbf{p}) = \mathbf{0}$，只要 $\nabla^2 f$ 含负特征值，它就会被鞍点和极大值吸引：
+因为牛顿法直接跳向 $\nabla m_k(\mathbf{p}) = \mathbf{0}$，只要 $\nabla^2 f$ 含负特征值，它就会被鞍点和最大值吸引：
 
 <!--en:9852ee79-->
 - **反向更新**：在 $f(x,y) = \tfrac12 x^2 + \cos y$ 的 $(0.5, 0.3)$ 处，用 $f_{yy} = -\cos y < 0$ 去除 $-\sin y$ 翻转了更新符号，把牛顿法拉上坡进入鞍点 $(0, 0)$。
@@ -443,10 +443,10 @@ $\tfrac12 x^2 + \cos y$ 的鞍点已经绊倒了两种优化器：梯度下降�
 向量 $\|\mathbf{p}\| \le \Delta$ 在球内全局最小化 $m_k(\mathbf{p})$ 当且仅当存在 $\tau \ge 0$ 满足：
 
 <!--en:e254b72c-->
-- **球内解（$\tau = 0$）**：当 $\mathbf{B} \succ \mathbf{0}$ 且 $\|\mathbf{B}^{-1}\mathbf{g}\| \le \Delta$ 时，直接走纯牛顿步。
+- **球内解**（$\tau = 0$）：当 $\mathbf{B} \succ \mathbf{0}$ 且 $\|\mathbf{B}^{-1}\mathbf{g}\| \le \Delta$ 时，直接走纯牛顿步。
 
 <!--en:88b4d0f1-->
-- **边界解（$\tau > -\lambda_{\min}(\mathbf{B})$）**：将所有特征值上移直至 $\mathbf{B} + \tau\mathbf{I} \succ \mathbf{0}$ 且 $\|(\mathbf{B} + \tau\mathbf{I})^{-1}\mathbf{g}\| = \Delta$，翻转负曲率方向以逃离鞍点。
+- **边界解**（$\tau > -\lambda_{\min}(\mathbf{B})$）：将所有特征值上移直至 $\mathbf{B} + \tau\mathbf{I} \succ \mathbf{0}$ 且 $\|(\mathbf{B} + \tau\mathbf{I})^{-1}\mathbf{g}\| = \Delta$，翻转负曲率方向以逃离鞍点。
 
 <!--en:2b44a7b4-->
 ::: {.slide title="用信赖域步逃离鞍点"}
@@ -455,7 +455,7 @@ $\tfrac12 x^2 + \cos y$ 的鞍点已经绊倒了两种优化器：梯度下降�
 [信赖域]{.kicker}
 
 <!--en:8d156676-->
-我们在 $f(x,y) = \tfrac12 x^2 + \cos y$ 的 $\mathbf{x}_0 = (0.5, 0.3)$ 处取半径 $\Delta = 0.5$ 手工求解信赖域子问题：
+在 $f(x,y) = \tfrac12 x^2 + \cos y$ 的 $\mathbf{x}_0 = (0.5, 0.3)$ 处取半径 $\Delta = 0.5$ 手工求解信赖域子问题：
 
 <!--en:d5e5b3dc-->
 - **局部导数**：$\mathbf{g} = (0.5, -0.296)$，$\mathbf{B} = \mathrm{diag}(1, -0.955)$。
@@ -495,13 +495,13 @@ $\tfrac12 x^2 + \cos y$ 的鞍点已经绊倒了两种优化器：梯度下降�
 - **图 (b)：全局轨迹**：信赖域两步逃出不定区，随后扩大 $\Delta$，从第四步起走纯牛顿步（$\tau = 0$），二次收敛至全局最小值 $(0, \pi)$。
 
 <!--en:a4e42d60-->
-::: {.slide title="概念检验：曲率、代价与阻尼"}
+::: {.slide title="概念自测：曲率、代价与阻尼"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:ab3740d8-->
-检验你对二阶与拟牛顿方法的理解：
+检验对二阶与拟牛顿方法的理解：
 
 <!--en:e7825b8e-->
 1. 假设牛顿法已进入二次收敛盆地，且缩放误差为 $\frac{L_2}{2\mu}\|\mathbf{e}_k\| = 10^{-1}$。达到 $10^{-8}$ 需要多少步牛顿法？相比之下，$\kappa = 10^3$ 时的梯度下降需要多少步？
@@ -513,7 +513,7 @@ $\tfrac12 x^2 + \cos y$ 的鞍点已经绊倒了两种优化器：梯度下降�
 3. 为什么 BFGS 要求曲率条件 $\mathbf{y}_k^\top \mathbf{s}_k > 0$？
 
 <!--en:a1c61764-->
-**解答**：**(1) 3 步牛顿法**：缩放误差每步平方（$10^{-1}$ $\to$ $10^{-2}$ $\to$ $10^{-4}$ $\to$ $10^{-8}$）。$\kappa = 10^3$ 的梯度下降每增加一位精度需 $\approx 1{,}150$ 步，七位精度大约需要 **$8{,}050$ 步**。**(2) $\tau = 0$ 且 $\mathbf{p} = (-1, -1)$**：此处 $\mathbf{B} \succ \mathbf{0}$，无约束牛顿步 $-\mathbf{B}^{-1}\mathbf{g} = (-1, -1)$ 的范数为 $\sqrt{2} \approx 1.414 < \Delta = 2$，严格落在球内。**(3) 为保持 $\mathbf{M}_{k+1} \succ \mathbf{0}$**：在二次型 $\mathbf{z}^\top\mathbf{M}_{k+1}\mathbf{z} = \mathbf{w}^\top\mathbf{M}_k\mathbf{w} + (\mathbf{s}_k^\top\mathbf{z})^2 / (\mathbf{y}_k^\top\mathbf{s}_k)$ 中，保持正定当且仅当 $\mathbf{y}_k^\top\mathbf{s}_k > 0$。
+**答案**：**(1) 3 步牛顿法**：缩放误差每步平方（$10^{-1}$ $\to$ $10^{-2}$ $\to$ $10^{-4}$ $\to$ $10^{-8}$）。$\kappa = 10^3$ 的梯度下降每增加一位精度需 $\approx 1{,}150$ 步，七位精度大约需要 **$8{,}050$ 步**。**(2) $\tau = 0$ 且 $\mathbf{p} = (-1, -1)$**：此处 $\mathbf{B} \succ \mathbf{0}$，无约束牛顿步 $-\mathbf{B}^{-1}\mathbf{g} = (-1, -1)$ 的范数为 $\sqrt{2} \approx 1.414 < \Delta = 2$，严格落在球内。**(3) 为保持 $\mathbf{M}_{k+1} \succ \mathbf{0}$**：在二次型 $\mathbf{z}^\top\mathbf{M}_{k+1}\mathbf{z} = \mathbf{w}^\top\mathbf{M}_k\mathbf{w} + (\mathbf{s}_k^\top\mathbf{z})^2 / (\mathbf{y}_k^\top\mathbf{s}_k)$ 中，保持正定当且仅当 $\mathbf{y}_k^\top\mathbf{s}_k > 0$。
 
 <!--en:9526d5ca-->
 ::: {.slide title="小结：二阶与曲率方法"}

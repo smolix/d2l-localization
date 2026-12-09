@@ -1,0 +1,8 @@
+- `df442b4c`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `130d0530`: Replace 请记住 with 需记住 (§7.2)
+- `5b958b5c`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `c11bcb6d`: Tier-1 eponym Shannon -> 香农容量 (§5.3)
+- `72a18dda`: Canonical slide title Concept Check -> 概念自测： (§9.2)
+- `26a317d8`: Canonical kicker Concept Check -> 概念自测 (§9.2)
+- `aad51b96`: Drop 你 on slide_text (§6)
+- `e41de942`: Canonical **Answers:** -> **答案**： (§6)

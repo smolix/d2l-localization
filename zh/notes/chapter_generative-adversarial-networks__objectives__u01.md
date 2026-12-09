@@ -1,0 +1,6 @@
+- `8659ed60`: §6/§12.2: table caption must begin with ASCII ': '
+- `ebfced29`: §12.7: canonicalize Jensen's inequality as Jensen 不等式
+- `23e6a157`: §2.3: place Chinese full stop outside *...*
+- `aa607e3f`: §6/§12.2: table caption must begin with ASCII ': '
+- `2906fe06`: Layer 2: unify product-space JS as 乘积空间 JS matching relativistic.md
+- `2367903b`: §6: concise impersonal slide register (drop 我们)

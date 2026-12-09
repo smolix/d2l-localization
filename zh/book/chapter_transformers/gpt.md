@@ -2,25 +2,25 @@
 # 仅解码器语言模型（GPT）
 
 <!--en:944e72b3-->
-单个 `TransformerBlock`（:numref:`sec_transformer-block`）将一串 $d$ 维词元表示映射为相同形状 $(B, T, d)$ 的序列。要把一叠因果 Transformer 块变成自回归的**生成式预训练 Transformer（GPT）** :cite:`Radford.Narasimhan.Salimans.ea.2018,Radford.Wu.Child.ea.2019,brown2020language`，我们在 $L$ 个块的首尾各加一层边界层（:numref:`fig_gpt-stack`）：
+单个 `TransformerBlock`（:numref:`sec_transformer-block`）将一串 $d$ 维词元表示映射为相同形状 $(B, T, d)$ 的序列。要把一叠因果 Transformer 块变成自回归的**生成式预训练 Transformer**（GPT） :cite:`Radford.Narasimhan.Salimans.ea.2018,Radford.Wu.Child.ea.2019,brown2020language`，我们在 $L$ 个块的首尾各加一层边界层（:numref:`fig_gpt-stack`）：
 
 <!--en:262e4135-->
 1. **输入嵌入**：词元嵌入表 $\mathbf{E} \in \mathbb{R}^{V \times d}$ 将离散词元编号 $x_1, \dots, x_T \in \{0, \dots, V-1\}$ 映射为 $\mathbb{R}^d$ 中的向量（当注意力内部未使用旋转位置编码时，还可加上学习得到的绝对位置嵌入 $\mathbf{P} \in \mathbb{R}^{T_{\max} \times d}$）。
 
 <!--en:d5a9b5f5-->
-2. **最终规范化与语言建模头**：经过 $L$ 层因果 `TransformerBlock` 后，一层最终规范化稳定残差流 $\mathbf{H}^{(L)}$，再由线性头将每个位置 $t$ 投影为下一词元对数几率 $\mathbf{Z} = \textrm{Norm}(\mathbf{H}^{(L)})\mathbf{E}^\top \in \mathbb{R}^{B \times T \times V}$，并将输出投影权重与输入嵌入表 $\mathbf{E}$ **绑定** :cite:`Press.Wolf.2017,Inan.Khosravi.Socher.2017`。
+2. **最终规范化与语言建模头**：经过 $L$ 层因果 `TransformerBlock` 后，一层最终规范化稳定残差流 $\mathbf{H}^{(L)}$，再由线性头将每个位置 $t$ 投影为下一词元 logit（对数几率，即未规范化的预测分数）$\mathbf{Z} = \textrm{Norm}(\mathbf{H}^{(L)})\mathbf{E}^\top \in \mathbb{R}^{B \times T \times V}$，并将输出投影权重与输入嵌入表 $\mathbf{E}$ **绑定** :cite:`Press.Wolf.2017,Inan.Khosravi.Socher.2017`。
 
 <!--en:81ff1f71-->
 ## 从模块到语言模型
 
 <!--en:fd61d568-->
-![自底向上的 GPT 结构。表 $\mathbf{E}$ 将词元编号嵌入残差流；$L$ 层因果 `TransformerBlock` 从残差流读取并写回；最终规范化与转置表 $\mathbf{E}^\top$ 将每个位置的向量转为词表上的对数几率。图中展示的现代配置在每个注意力层内通过 RoPE 旋转查询和键；而 GPT-2 是在最底层一次性加上学习得到的位置向量。](../img/mdl-transformers-gpt-stack.svg)
+![自底向上的 GPT 结构。表 $\mathbf{E}$ 将词元编号嵌入残差流；$L$ 层因果 `TransformerBlock` 从残差流读取并写回；最终规范化与转置表 $\mathbf{E}^\top$ 将每个位置的向量转为词表上的 logit。图中展示的现代配置在每个注意力层内通过 RoPE 旋转查询和键；而 GPT-2 是在最底层一次性加上学习得到的位置向量。](../img/mdl-transformers-gpt-stack.svg)
 
 <!--en:b237ddab-->
 在每个块内部，`CausalAttention` 融合了查询、键和值的投影，支持**分组查询注意力**（`num_kv_heads` $\le$ `num_heads`，:numref:`sec_multihead-attention`），可选通过 **RoPE** 旋转查询和键（`rope=True`，:numref:`sec_positional-information`），并施加因果掩码使位置 $t$ 仅关注位置 $s \le t$：
 
 <!--en:e7d6e73a-->
-我们的 `GPT` 类堆叠 `num_blks` 个可配置的 `TransformerBlock` 模块（默认 `norm='rms'`、`act='swiglu'`、`pos='rope'`、`pre_norm=True`，同时也支持 GPT-2 的 `norm='layer'`、`act='gelu'`、`pos='learned'`、`bias=True`），并将输出投影绑定到词元嵌入表 `token_emb`：
+`GPT` 类堆叠 `num_blks` 个可配置的 `TransformerBlock` 模块（默认 `norm='rms'`、`act='swiglu'`、`pos='rope'`、`pre_norm=True`，同时也支持 GPT-2 的 `norm='layer'`、`act='gelu'`、`pos='learned'`、`bias=True`），并将输出投影绑定到词元嵌入表 `token_emb`：
 
 <!--en:84d78175-->
 遵循 GPT-2 :cite:`Radford.Wu.Child.ea.2019` 和 :numref:`subsec_signal-propagation`，`init_weights` 从 $\mathcal{N}(0, 0.02^2)$ 中采样线性层与嵌入权重，同时将每个块中两个残差输出投影（`attention.W_o` 和 `ffn.W_2`）按 $1 / \sqrt{2L}$ 缩放：
@@ -35,7 +35,7 @@
 我们还定义了一个便捷构造函数 `gpt(...)`，用于构建全新初始化、可直接训练的 `GPT`：
 
 <!--en:866ed5c7-->
-`gpt` 将模型移至 GPU，用 `torch.compile` 编译，并允许 fp32 矩阵乘法使用 tf32 张量核。
+`gpt` 将模型移至 GPU，用 `torch.compile` 编译，并允许 fp32 矩阵乘法使用 tf32 Tensor Core（张量核心）。
 
 <!--en:5817e1c3-->
 `gpt` 为每个模型从 `d2l.get_key()` 抽取全新的随机权重。
@@ -44,10 +44,10 @@
 ### 自回归目标
 
 <!--en:95a106fa-->
-给定输入窗口 $\mathbf{x} = (x_1, \dots, x_T)$ 和移位后的目标窗口 $\mathbf{y} = (x_2, \dots, x_{T+1})$，因果掩码保证输出对数几率 $\mathbf{z}_t \in \mathbb{R}^V$ 的第 $t$ 行仅依赖于 $(x_1, \dots, x_t)$。训练并行地最小化所有 $T$ 个位置的平均交叉熵损失：
+给定输入窗口 $\mathbf{x} = (x_1, \dots, x_T)$ 和移位后的目标窗口 $\mathbf{y} = (x_2, \dots, x_{T+1})$，因果掩码保证输出 logit $\mathbf{z}_t \in \mathbb{R}^V$ 的第 $t$ 行仅依赖于 $(x_1, \dots, x_t)$。训练并行地最小化所有 $T$ 个位置的平均交叉熵损失：
 
 <!--en:c6c365dc-->
-在初始化阶段、尚未开始学习时，模型对每个字节赋予近似均匀的概率 $1/V$，因此初始交叉熵损失接近 $\ln V = \ln 256 \approx 5.55$ 奈特/字节。我们首先查看一对移位后的输入-目标窗口 `(X[0], Y[0])` 以及一个 $5 \times 5$ 下三角因果掩码：
+在初始化阶段、尚未开始学习时，模型对每个字节赋予近似均匀的概率 $1/V$，因此初始交叉熵损失接近 $\ln V = \ln 256 \approx 5.55$ 奈特/字节。我们首先查看一对移位后的输入–目标窗口 `(X[0], Y[0])` 以及一个 $5 \times 5$ 下三角因果掩码：
 
 <!--en:9498ccb7-->
 在一个验证小批量上评估刚刚初始化的 6 块 `GPT`（$\approx 4.79\textrm{M}$ 个参数），可以确认其未训练时的交叉熵接近 $\ln 256 \approx 5.55$ 奈特/字节：
@@ -59,7 +59,7 @@
 现代大语言模型预训练将 **AdamW**（:numref:`sec_adam`，默认使用标准动量参数 $\beta_1 = 0.9, \beta_2 = 0.999$，或在大批量训练中用 $\beta_2 = 0.95$）与**选择性权重衰减**（仅对二维线性投影矩阵施加权重衰减 $\lambda = 0.1$，豁免嵌入、偏置和一维规范化缩放参数）、**线性预热加余弦学习率衰减**（:numref:`sec_scheduler`）以及**全局梯度范数裁剪**（$\|\nabla \mathcal{L}\|_2 \le 1.0$）结合在一起：
 
 <!--en:eaaa29d2-->
-将我们的 6 块字节级 `GPT`（$d = 256, H = 8, L = 6$，$\approx 4.8\textrm{M}$ 个参数）训练 1,000 步（$\approx 8.2\textrm{M}$ 字节），即可使验证交叉熵远低于英文维基百科文本的经验一元熵（$3.17$ 奈特/字节）和经验二元熵（$2.45$ 奈特/字节）：
+将 6 块字节级 `GPT`（$d = 256, H = 8, L = 6$，$\approx 4.8\textrm{M}$ 个参数）训练 1,000 步（$\approx 8.2\textrm{M}$ 字节），即可使验证交叉熵远低于英文维基百科文本的经验一元熵（$3.17$ 奈特/字节）和经验二元熵（$2.45$ 奈特/字节）：
 
 <!--en:43e6d2c9-->
 作为参考，我们直接从训练语料的前 $10\textrm{M}$ 字节计算经验一元和二元字节熵，以验证 6 块 Transformer 超越局部字符统计的程度：
@@ -89,10 +89,10 @@
 ### 与参数量匹配的循环基线对比
 
 <!--en:b3e05a88-->
-在**相同参数量**（$d_{\textrm{rnn}} = 1920$，$\approx 4.7\textrm{M}$ 个参数）和相同训练步数下，我们的 6 块 `GPT` 与循环语言模型（`d2l.RNNLM`，:numref:`sec_rnn-scratch`）相比如何？我们在 $\{10^{-3}, 2\times 10^{-3}, 4\times 10^{-3}\}$ 上扫描 RNN 的学习率，并比较验证损失随窗口位置 $t \in \{0, \dots, 127\}$ 的变化（`loss_by_position`）：
+在**相同参数量**（$d_{\textrm{rnn}} = 1920$，$\approx 4.7\textrm{M}$ 个参数）和相同训练步数下，6 块 `GPT` 与循环语言模型（`d2l.RNNLM`，:numref:`sec_rnn-scratch`）相比表现如何？我们在 $\{10^{-3}, 2\times 10^{-3}, 4\times 10^{-3}\}$ 上扫描 RNN 的学习率，并比较验证损失随窗口位置 $t \in \{0, \dots, 127\}$ 的变化（`loss_by_position`）：
 
 <!--en:ce65c29b-->
-现在我们在每个候选峰值学习率 $\{10^{-3}, 2\times 10^{-3}, 4\times 10^{-3}\}$ 下训练两个 `RNNLM` 随机种子，并将最佳循环模型与 `GPT` 在窗口位置 $t \in \{0, 1, 4, 16, 64, 127\}$ 上进行对比：
+现在我们在每个候选峰值学习率 $\{10^{-3}, 2\times 10^{-3}, 4\times 10^{-3}\}$ 下训练两个 `RNNLM` 随机种子，并在窗口位置 $t \in \{0, 1, 4, 16, 64, 127\}$ 上比较最佳循环模型与 `GPT`：
 
 <!--en:ff339a19-->
 在位置 $t = 0$（仅有一个字节上下文可用）处，`GPT` 与 `RNNLM` 的损失几乎相同。随着可用前缀上下文增多（$t \to 127$），Transformer 的验证损失下降得比 RNN 更陡峭，因为自注意力只需 $O(1)$ 跳即可读取任意先前字节，而不必将历史压缩到 $t$ 步顺序循环之中。
@@ -101,19 +101,19 @@
 ## 从模型采样
 
 <!--en:0adf0f45-->
-自回归生成（`GPT.generate`）每次追加一个词元：每一步将当前前缀输入模型，用**温度** $\tau > 0$ 除以最后一个位置的对数几率 $\mathbf{z}_t$，可选地将除 **top-$k$** 最高值以外的所有对数几率掩蔽为 $-\infty$ :cite:`Fan.Lewis.Dauphin.2018`，再从 $\textrm{softmax}(\mathbf{z}_t / \tau)$ 中采样下一个词元（贪婪解码即 $\tau \to 0$ 的极限，对应 `top_k=1`）：
+自回归生成（`GPT.generate`）每次追加一个词元：每一步将当前前缀输入模型，用**温度** $\tau > 0$ 缩放最后一个位置的 logit $\mathbf{z}_t$，可选地将除 **top-$k$** 最高值以外的所有 logit 掩蔽为 $-\infty$ :cite:`Fan.Lewis.Dauphin.2018`，再从 $\textrm{softmax}(\mathbf{z}_t / \tau)$ 中采样下一个词元（贪婪解码即 $\tau \to 0$ 的极限，对应 `top_k=1`）：
 
 <!--en:1411ac05-->
-在三种 `(temperature, top_k)` 设置下从 `'The history of the '` 续写 120 字节，可以看到更低的温度与 top-$k$ 过滤如何在多样性与局部连贯性之间权衡：
+在三种 `(temperature, top_k)` 设置下从 `'The history of the '` 采样 120 字节的续写，可以看到更低的温度与 top-$k$ 过滤如何在多样性与局部连贯性之间权衡：
 
 <!--en:55654c67-->
 ## 加载预训练 GPT-2（`124M`）
 
 <!--en:f0f02b4c-->
-由于我们的 `GPT` 类支持 `norm='layer'`、`act='gelu'`、`pos='learned'` 和 `bias=True`，它可以直接实例化 OpenAI 拥有 124M 参数的 **GPT-2 Small** 架构（$V = 50{,}257, d = 768, H = 12, L = 12, T_{\max} = 1024$），并加载官方的 `model.safetensors` 权重与字节级 BPE 分词器（`gpt2_tokenizer`）：
+由于 `GPT` 类支持 `norm='layer'`、`act='gelu'`、`pos='learned'` 和 `bias=True`，它可以直接实例化 OpenAI 拥有 124M 参数的 **GPT-2 Small** 架构（$V = 50{,}257, d = 768, H = 12, L = 12, T_{\max} = 1024$），并加载官方的 `model.safetensors` 权重与字节级 BPE 分词器（`gpt2_tokenizer`）：
 
 <!--en:7b9fd19b-->
-:OpenAI GPT-2 `safetensors` 检查点键名与我们的 `GPT` 模块属性之间的映射（`Conv1D` 权重形状为 `(in, out)`）。
+: OpenAI GPT-2 `safetensors` 检查点键名与 `GPT` 模块属性之间的映射（`Conv1D` 权重形状为 `(in, out)`）。
 
 <!--en:c5fb60ea-->
 | 检查点张量 | `GPT` 属性 | 说明 |
@@ -158,22 +158,22 @@
 ## 现代配方
 
 <!--en:2b297386-->
-将 2019 年的 `load_gpt2()` 配置与我们的默认 `GPT` 对比，可以清晰看到定义现代开源权重仅解码器语言模型的四项核心升级（:numref:`tab_modern-recipe`）：
+将 2019 年的 `load_gpt2()` 配置与默认 `GPT` 对比，可以清晰看到定义现代开源权重仅解码器语言模型的四项核心升级（:numref:`tab_modern-recipe`）：
 
 <!--en:1a5e47de-->
 1. **规范化**：使用无偏置的前置规范化 `RMSNorm`（:numref:`subsec_rmsnorm`）替代 `LayerNorm`，并常搭配逐头 **QK-Norm**（:numref:`subsec_qk-norm`）或子层输出规范化（OLMo 2、Gemma 3）。
 
 <!--en:db5a8885-->
-2. **位置**：在每个注意力层内部使用**旋转位置编码（RoPE）**（:numref:`sec_positional-information`），而非固定的学习位置表 `wpe`。
+2. **位置**：在每个注意力层内部使用**旋转位置编码**（RoPE）（:numref:`sec_positional-information`），而非固定的学习位置表 `wpe`。
 
 <!--en:14c0d153-->
 3. **前馈网络**：使用无偏置的门控 **`SwiGLU`**（或 `GeGLU`），而非两层 `GELU` MLP。
 
 <!--en:13a78e81-->
-4. **推理缓存与容量扩展**：使用**分组查询注意力（GQA）**、**滑动窗口注意力**或**低秩潜在压缩**（MLA）来压缩 KV 缓存（:numref:`sec_kv-cache`），并使用**混合专家**（MoE）层（:numref:`sec_moe`）在不增加单词元浮点运算量的前提下扩展总参数量。
+4. **推理缓存与容量扩展**：使用**分组查询注意力**（GQA）、**滑动窗口注意力**或**低秩潜在压缩**（MLA）压缩 KV 缓存（:numref:`sec_kv-cache`），并使用**混合专家**（MoE）层（:numref:`sec_moe`）在不增加单词元浮点运算量的前提下扩展总参数量。
 
 <!--en:6e007488-->
-:2023 至 2025 年间七个开源权重模型家族的架构配置（据各自技术报告）。注意力与缓存见 :numref:`sec_kv-cache-reduction`，规范化见 :numref:`sec_transformer-block`，位置见 :numref:`sec_positional-information`，混合专家见 :numref:`sec_moe`。
+: 2023–2025 年间七个开源权重模型家族的架构配置（据各自技术报告）。注意力与缓存见 :numref:`sec_kv-cache-reduction`，规范化见 :numref:`sec_transformer-block`，位置见 :numref:`sec_positional-information`，混合专家见 :numref:`sec_moe`。
 
 <!--en:ccbb7ecb-->
 | 模型 | 注意力与缓存 | 规范化 | 位置 | FFN | 稠密或 MoE |
@@ -203,13 +203,13 @@
 ## 小结
 
 <!--en:db030636-->
-**仅解码器 GPT** 将 $L$ 层因果 `TransformerBlock` 置于词元嵌入表 $\mathbf{E} \in \mathbb{R}^{V \times d}$ 与最终规范化加权重绑定输出投影 $\mathbf{E}^\top$ 之间，在单次并行前向传播中同时预测全部 $T$ 个序列位置的下一词元对数几率（:eqref:`eq_gpt-loss`）。使用 **AdamW**（仅对二维矩阵选择性施加权重衰减）、线性预热、余弦衰减与梯度裁剪（`LMOptimizer`）进行训练，可在 1,000 步内将 4.8M 参数的字节级 `GPT` 压至远低于英文文本二元熵的水平。在参数量与计算量匹配的对照实验中，`SwiGLU` 以约 $0.06$ 奈特/字节的优势战胜 `GELU`（而种子波动仅 $0.01$ 奈特），且 `GPT` 在更深的上下文位置 $t$ 上相对匹配的 `RNNLM` 持续扩大优势。当代开源权重 LLM（:numref:`tab_modern-recipe`）均共享这一前置 `RMSNorm` + `RoPE` + `SwiGLU`/`GeGLU` 配方，主要差异在于如何压缩 KV 缓存（:numref:`sec_kv-cache`）以及是否用混合专家替换稠密 FFN（:numref:`sec_moe`）。
+**仅解码器 GPT** 将 $L$ 层因果 `TransformerBlock` 置于词元嵌入表 $\mathbf{E} \in \mathbb{R}^{V \times d}$ 与最终规范化加权重绑定输出投影 $\mathbf{E}^\top$ 之间，在单次并行前向传播中同时预测全部 $T$ 个序列位置的下一词元 logit（:eqref:`eq_gpt-loss`）。使用 **AdamW**（仅对二维矩阵选择性施加权重衰减）、线性预热、余弦衰减与梯度裁剪（`LMOptimizer`）训练，可在 1,000 步内将 4.8M 参数的字节级 `GPT` 压至远低于英文文本二元熵的水平。在参数量与计算量匹配的对照实验中，`SwiGLU` 以约 $0.06$ 奈特/字节的优势胜过 `GELU`（而种子波动仅 $0.01$ 奈特），且 `GPT` 在更深的上下文位置 $t$ 上相对匹配的 `RNNLM` 持续扩大优势。当代开源权重 LLM（:numref:`tab_modern-recipe`）均共享这一前置 `RMSNorm` + `RoPE` + `SwiGLU`/`GeGLU` 配方，主要差异在于如何压缩 KV 缓存（:numref:`sec_kv-cache`）以及是否用混合专家替换稠密 FFN（:numref:`sec_moe`）。
 
 <!--en:2294243a-->
 ## 练习
 
 <!--en:57d0fb9f-->
-1. **对训练配方（`LMOptimizer`）做消融实验**。`LMOptimizer` 结合了四个要素：选择性权重衰减（仅对二维权重矩阵施加 $\lambda = 0.1$）、线性预热（100 步）、余弦衰减以及全局梯度裁剪（$\|\nabla \mathcal{L}\|_2 \le 1.0$）。将我们的 6 块字节级 `GPT` 训练 1,000 步，每次禁用其中一个要素：（a）对*所有*参数（包括嵌入与 RMSNorm 增益）施加权重衰减，（b）无预热（`warmup=0`），（c）恒定学习率（全程 `lr=2e-3`），以及（d）无梯度裁剪。哪一项改动对验证损失伤害最大？
+1. **训练配方（`LMOptimizer`）消融实验**。`LMOptimizer` 结合了四个要素：选择性权重衰减（仅对二维权重矩阵施加 $\lambda = 0.1$）、线性预热（100 步）、余弦衰减以及全局梯度裁剪（$\|\nabla \mathcal{L}\|_2 \le 1.0$）。将 6 块字节级 `GPT` 训练 1,000 步，每次禁用其中一个要素：（a）对*所有*参数（包括嵌入与 RMSNorm 增益）施加权重衰减，（b）无预热（`warmup=0`），（c）恒定学习率（全程 `lr=2e-3`），以及（d）无梯度裁剪。哪一项改动对验证损失伤害最大？
    :exlabel:`ex_gpt-recipe`
 
 <!--en:15ac0867-->
@@ -217,8 +217,8 @@
    :exlabel:`ex_gpt-checkpoint-mismatches`
 
 <!--en:99c816e7-->
-3. **零层绑定嵌入基线（$L = 0$）**。考虑 `num_blks=0` 的 `GPT`：输入词元 $x_t$ 经嵌入得到 $\mathbf{e}_{x_t}$，经 `RMSNorm` 规范化后与 $\mathbf{E}^\top$ 点积得到对数几率 $\mathbf{z}_t \propto \mathbf{e}_{x_t} \mathbf{E}^\top$。
-   1. 零块模型能表示哪一类统计语言模型（$n$-gram 阶数）？
+3. **零层绑定嵌入基线（$L = 0$）**。考虑 `num_blks=0` 的 `GPT`：输入词元 $x_t$ 经嵌入得到 $\mathbf{e}_{x_t}$，经 `RMSNorm` 规范化后与 $\mathbf{E}^\top$ 点积得到 logit $\mathbf{z}_t \propto \mathbf{e}_{x_t} \mathbf{E}^\top$。
+   1. 0 块模型能表示哪一类统计语言模型（$n$-gram 阶数）？
    2. 若 $\mathbf{E}$ 的所有行具有相同范数，为何绑定输入与输出嵌入（$\mathbf{W}_{\textrm{LM}} = \mathbf{E}^\top$）会迫使对称矩阵 $\mathbf{E}\mathbf{E}^\top$ 将最大对角元素赋予 $x_{t+1} = x_t$？解绑嵌入或加入 1 个块如何打破这种对称性？
    :exlabel:`ex_gpt-tied-head`
 
@@ -266,7 +266,7 @@
 - **因果 Transformer 堆叠（$L$ 个块）**：每个 `TransformerBlock` 对残差流依次施加因果自注意力与逐位置 FFN。
 
 <!--en:29167e93-->
-- **最终规范化与权重绑定输出头（$\mathbf{E}^\top$）**：将规范化后的残差流向量投影为词表对数几率 $\mathbf{Z} = \mathrm{Norm}(\mathbf{H}^{(L)})\mathbf{E}^\top \in \mathbb{R}^{B \times T \times V}$，复用 $\mathbf{E}$ 可节省 $V d$ 个参数（在 GPT-2 Small 中为 $38.6\text{M}$）。
+- **最终规范化与权重绑定输出头（$\mathbf{E}^\top$）**：将规范化后的残差流向量投影为词表 logit $\mathbf{Z} = \mathrm{Norm}(\mathbf{H}^{(L)})\mathbf{E}^\top \in \mathbb{R}^{B \times T \times V}$，复用 $\mathbf{E}$ 可节省 $V d$ 个参数（在 GPT-2 Small 中为 $38.6\text{M}$）。
 
 <!--en:f6e0f154-->
 ::: {.slide title="带 RoPE 与 GQA 的融合因果自注意力"}
@@ -299,7 +299,7 @@
 [前向实现]{.kicker}
 
 <!--en:3194b30b-->
-给定形状为 `(batch, T)` 的词元编号 `X`，`GPT.forward` 同时返回每个位置形状为 `(batch, T, V)` 的下一词元对数几率：
+给定形状为 `(batch, T)` 的词元编号 `X`，`GPT.forward` 同时返回每个位置形状为 `(batch, T, V)` 的下一词元 logit：
 
 <!--en:d104e599-->
 将输出投影绑定到 `self.token_emb.weight`，意味着罕见词元无论出现在输入前缀中，还是作为 softmax 分母中的对比项，都能获得梯度更新。
@@ -311,7 +311,7 @@
 [前向实现]{.kicker}
 
 <!--en:4f084454-->
-给定形状为 `(batch, T)` 的词元编号 `X`，`GPT.__call__` 同时返回每个位置形状为 `(batch, T, V)` 的下一词元对数几率：
+给定形状为 `(batch, T)` 的词元编号 `X`，`GPT.__call__` 同时返回每个位置形状为 `(batch, T, V)` 的下一词元 logit：
 
 <!--en:4b3ce629-->
 通过 `self.token_emb.attend` 绑定输出投影，意味着罕见词元无论出现在输入前缀中，还是作为 softmax 分母中的对比项，都能获得梯度更新。
@@ -338,16 +338,16 @@
 给定输入窗口 $\mathbf{x} = (x_1, \dots, x_T)$ 和移位目标 $\mathbf{y} = (x_2, \dots, x_{T+1})$，训练最小化全部 $B \times T$ 个位置上的平均负对数似然：
 
 <!--en:d40cd8f4-->
-::: {.slide title="在 WikiText-103 上进行字节级语言建模"}
+::: {.slide title="WikiText-103 字节级语言建模"}
 
 <!--en:327a54bd-->
 [语料与初始化检验]{.kicker}
 
 <!--en:5174a181-->
-我们在 **WikiText-103** 的 $270\text{M}$ 原始 UTF-8 字节上训练一个 6 块字节级 `GPT`（$V = 256, d = 256, H = 8, L = 6, T = 128$，$4.79\text{M}$ 参数）：
+在 **WikiText-103** 的 $270\text{M}$ 原始 UTF-8 字节上训练 6 块字节级 `GPT`（$V = 256, d = 256, H = 8, L = 6, T = 128$，$4.79\text{M}$ 参数）：
 
 <!--en:279360d5-->
-**训练前合理性检验**：在第 $0$ 步，随机对数几率给每个字节赋予近似均匀的概率 $1/256$，因此初始损失（$5.5\text{--}5.7\text{ nats/byte}$）接近 $\ln 256 \approx 5.55\text{ nats/byte}$。
+**训练前合理性检验**：在第 $0$ 步，随机 logit 给每个字节赋予近似均匀的概率 $1/256$，因此初始损失（$5.5\text{--}5.7\text{ nats/byte}$）接近 $\ln 256 \approx 5.55\text{ nats/byte}$。
 
 <!--en:6116d67d-->
 ::: {.slide title="现代预训练优化器（LMOptimizer）"}
@@ -393,7 +393,7 @@
 [实验严谨性]{.kicker}
 
 <!--en:7f34a42f-->
-为了区分真正的架构改进与随机初始化噪声，我们用三个独立随机种子训练 `act='swiglu'`，并用三个种子训练参数量匹配的 `act='gelu'`：
+为区分真正的架构改进与随机初始化噪声，分别用三个独立随机种子训练 `act='swiglu'` 与参数量匹配的 `act='gelu'`：
 
 <!--en:3accbf68-->
 - **高度可重复性**：三个随机种子之间的验证损失差异**小于 $0.01\text{ nats/byte}$**。
@@ -411,7 +411,7 @@
 [Transformer 对比 RNNLM]{.kicker}
 
 <!--en:d5a89296-->
-我们在三个学习率下训练参数量匹配的 `d2l.RNNLM`（$d_{\text{rnn}} = 1{,}920$，$4.74\text{M}$ 参数），并观察窗口位置 $t \in \{0, 1, 4, 16, 64, 127\}$ 处的验证损失：
+在三个学习率下训练参数量匹配的 `d2l.RNNLM`（$d_{\text{rnn}} = 1{,}920$，$4.74\text{M}$ 参数），观察窗口位置 $t \in \{0, 1, 4, 16, 64, 127\}$ 处的验证损失：
 
 <!--en:2416d618-->
 **为何差距随上下文位置 $t$ 拉大**：在 $t = 0$（1 字节上下文）处，两个模型均约为 $2.5\text{ nats}$（二元下界为 $2.45$）。到 $t = 16 \dots 127$ 时，RNN 停在约 $1.4\text{ nats}$，因为历史必须挤过 $t$ 步顺序 $\tanh$ 变换；而 `GPT` 以 $O(1)$ 跳直接关注任意先前字节，达到约 $1.3\text{ nats}$。
@@ -423,7 +423,7 @@
 [采样机制]{.kicker}
 
 <!--en:4a09287d-->
-- 每一步解码中，`GPT.generate` 用**温度 $\tau > 0$** 缩放对数几率 $\mathbf{z}_t \in \mathbb{R}^V$，并截断至 **top-$k$** 候选：
+- 每一步解码中，`GPT.generate` 用**温度 $\tau > 0$** 缩放 logit $\mathbf{z}_t \in \mathbb{R}^V$，并截断至 **top-$k$** 候选：
   $$p_v = \frac{\exp(z_{t,v} / \tau)}{\sum_{u \in \mathcal{V}_k} \exp(z_{t,u} / \tau)}$$
 
 <!--en:c56ebfd4-->
@@ -490,15 +490,15 @@ OpenAI 最初的 TensorFlow GPT-2 代码使用 `Conv1D` 层，按 `(in_features,
 [前沿对比]{.kicker}
 
 <!--en:7901b569-->
-- 2023–2025 年间各大开源权重仅解码器模型家族均共享我们的默认 `GPT` 骨干（`RMSNorm`、`RoPE`、`SwiGLU`）。
+- 2023–2025 年间各大开源权重仅解码器模型家族均共享默认 `GPT` 骨干（`RMSNorm`、`RoPE`、`SwiGLU`）。
 
 <!--en:2320b78c-->
 - **两条前沿分化轴**：
   1. **KV 缓存压缩（§{sec_kv-cache}）**：GQA（$32{:}8$ 或 $64{:}8$）、$5{:}1$ 局部/全局窗口（Gemma 3）或低秩 MLA（DeepSeek-V3）。
-  2. **FFN 稀疏化（§{sec_moe}）**：稠密 `SwiGLU` 对比细粒度 MoE（$128$–$256$ 个专家）。
+  2. **FFN 稀疏性（§{sec_moe}）**：稠密 `SwiGLU` 对比细粒度 MoE（$128$–$256$ 个专家）。
 
 <!--en:fa3aece6-->
-::: {.slide title="概念检验：参数量、困惑度与对称性"}
+::: {.slide title="概念自测：参数量、困惑度与对称性"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -510,10 +510,10 @@ OpenAI 最初的 TensorFlow GPT-2 代码使用 `Conv1D` 层，按 `(in_features,
 1. **估算 GPT-2 Medium 参数量**：GPT-2 Medium 有 $L = 24$ 个块、宽度 $d = 1024$、词表 $V = 50{,}257$、$T_{\max} = 1024$ 个学习位置以及权重绑定输出头。估算其总参数量。
 
 <!--en:eaf8bb5f-->
-2. **作为有效分支因子的困惑度**：我们的字节级 GPT 达到 $1.35\text{ nats/byte}$，而 GPT-2 Small 在《时光机器》上达到 $3.89\text{ nats/token}$。这两种损失分别对应多少个等概率选项？
+2. **作为有效分支因子的困惑度**：字节级 GPT 达到 $1.35\text{ nats/byte}$，而 GPT-2 Small 在《时光机器》上达到 $3.89\text{ nats/token}$。这两种损失分别对应多少个等概率选项？
 
 <!--en:845adf55-->
-3. **零层权重绑定陷阱**：若 `num_blks=0` 且 $\mathbf{E}$ 的所有行均为单位范数，在 $\mathbf{z}_t = \mathbf{e}_{x_t}\mathbf{E}^\top$ 中，哪个下一词元 $x_{t+1}$ 总是获得最高对数几率？
+3. **零层权重绑定陷阱**：若 `num_blks=0` 且 $\mathbf{E}$ 的所有行均为单位范数，在 $\mathbf{z}_t = \mathbf{e}_{x_t}\mathbf{E}^\top$ 中，哪个下一词元 $x_{t+1}$ 总是获得最高 logit？
 
 <!--en:557b98b6-->
 **答案**：

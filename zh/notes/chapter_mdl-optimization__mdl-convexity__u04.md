@@ -1,0 +1,1 @@
+- `433510e8`: Move parenthetical outside bold theorem header (§2.3, §5.4)

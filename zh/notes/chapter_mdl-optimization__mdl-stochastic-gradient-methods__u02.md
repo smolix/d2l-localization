@@ -1,0 +1,9 @@
+- `3f79e238`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `b3e3f3b7`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `bdf5ba8a`: Fix 压低 14.4 倍 / 低大约三到四倍 per §4 while preserving $14.4$ math token
+- `774ed9a5`: Replace 请记住 with 需要注意 (§7.2)
+- `042f1b7d`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `7270ed55`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `565d2ec2`: Fix 偏小四倍 -> 偏小至四分之一 (§4)
+- `175ff53d`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `8e43cead`: Drop 我们 on slide_text (§6) and tighten 逐步行之有效 -> 逐步成立

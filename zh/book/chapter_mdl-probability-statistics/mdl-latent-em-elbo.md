@@ -32,7 +32,7 @@
 全部麻烦都源于坐在对数*里面*的那个求和号。对数止步于混合之外，无法触及各个高斯密度——否则它本可以抵消指数，留下简单的二次式。将它与*完整数据*问题对比：如果神谕把每个标签 $z_i$ 都交给我们，似然就会按分量干净分离，最大似然退化为我们早已熟知的估计量——每个混合权重 $\pi_k$ 就是属于第 $k$ 分量的点数比例（如同 :numref:`sec_mdl-maximum_likelihood` 中的硬币偏置估计 $\hat\theta = n_H/n$），而 $\mu_k$ 与 $\sigma_k^2$ 就是这些点的普通样本均值和方差。既然问题只在标签缺失时才棘手，一个自然策略油然而生：以概率形式估计缺失标签，再去求解简单的完整数据问题。
 
 <!--en:b828adc4-->
-对单个点而言，这样的概率猜测长什么样？考虑两个等权分量 $\mathcal{N}(-1, 1)$ 与 $\mathcal{N}(1, 1)$ 下位于 $x = 0.5$ 的一个观测。两者在 $x = 0.5$ 处的密度分别正比于 $e^{-(1.5)^2/2} = e^{-1.125}$ 与 $e^{-(0.5)^2/2} = e^{-0.125}$，因此 贝叶斯法则赋予左侧分量的后验概率为
+对单个点而言，这样的概率猜测长什么样？考虑两个等权分量 $\mathcal{N}(-1, 1)$ 与 $\mathcal{N}(1, 1)$ 下位于 $x = 0.5$ 的一个观测。两者在 $x = 0.5$ 处的密度分别正比于 $e^{-(1.5)^2/2} = e^{-1.125}$ 与 $e^{-(0.5)^2/2} = e^{-0.125}$，因此贝叶斯法则赋予左侧分量的后验概率为
 
 <!--en:8a5b272b-->
 贝叶斯法则并未强行硬选，而是按 $27\%$ 对 $73\%$ 把该点分摊给两个分量。把观测向右推远（比如到 $x = 3$），后验以 $99.8\%$ 的把握判定它属于右侧分量；把它放在中点 $x = 0$，则平分为 $50\%$ 对 $50\%$。软猜测在数据清晰处果断，在分量重叠处恰如其分地保持悬而未决（:numref:`fig_mdl-prob-soft-resp`）。
@@ -47,19 +47,19 @@
 为了把这一直觉策略变成有数学保证的算法，我们为对数似然构造一个下界，把对数重新请进求和号里。设 $q(z)$ 是隐变量上的*任意*概率分布，代表我们的软猜测。在边缘似然内同乘同除 $q(z)$ 并应用 Jensen 不等式：因为对数函数是凹函数，$\log \mathbb{E}[\cdot] \ge \mathbb{E}[\log(\cdot)]$（:numref:`subsec_mdl-jensen`），由此得
 
 <!--en:15a82d7d-->
-这里求和遍及所有满足 $q(z) > 0$ 的 $z$。如果 $q$ 碰巧对联合分布为正的某些 $z$ 赋予了零概率，第一个等号只是变成 $\ge$，下界依然成立。注意边缘概率 $p(x\mid\boldsymbol{\theta})$ 对隐变量 $z$ 所扮演的角色，正如同证据 $P(X)$（:numref:`subsec_mdl-map` 中 贝叶斯法则的分母）对模型参数所扮演的角色：它是把所有未观测量求和消去之后观测数据的概率。因此它也称为*证据*，而右端 $\mathcal{L}(q, \boldsymbol{\theta})$ 称为**证据下界**（**ELBO**）。拆开比值的对数将 ELBO 分为两个一目了然的部分：
+这里求和遍及所有满足 $q(z) > 0$ 的 $z$。如果 $q$ 碰巧对联合分布为正的某些 $z$ 赋予了零概率，第一个等号只是变成 $\ge$，下界依然成立。注意边缘概率 $p(x\mid\boldsymbol{\theta})$ 对隐变量 $z$ 所扮演的角色，正如同证据 $P(X)$（:numref:`subsec_mdl-map` 中贝叶斯法则的分母）对模型参数所扮演的角色：它是把所有未观测量求和消去之后观测数据的概率。因此它也称为*证据*，而右端 $\mathcal{L}(q, \boldsymbol{\theta})$ 称为**证据下界**（**ELBO**）。拆开比值的对数将 ELBO 分为两个一目了然的部分：
 
 <!--en:b7a8d92b-->
 第一项是期望*完整数据*对数似然，即按软猜测 $q$ 加权平均的简易目标；第二项是猜测的熵，完全不依赖于 $\boldsymbol{\theta}$。更妙的是，我们还能精确度量 ELBO 与真实对数似然之间的间隙：它恰好是一个 KL 散度，EM 与变分推断都建立在这条恒等式之上。
 
 <!--en:6d599390-->
-**命题（ELBO 间隙是一个 KL 散度）**。*对每个 $\boldsymbol{\theta}$ 以及不把质量放到后验 $p(z\mid x,\boldsymbol{\theta})$ 支撑集之外的任意分布 $q$，有*
+**命题**（ELBO 间隙是一个 KL 散度）。*对每个 $\boldsymbol{\theta}$ 以及不把质量放到后验 $p(z\mid x,\boldsymbol{\theta})$ 支撑集之外的任意分布 $q$，有*
 
 <!--en:1b8e7035-->
 *因此 $\mathcal{L}(q,\boldsymbol{\theta}) \le \log p(x\mid\boldsymbol{\theta})$，且等号成立当且仅当 $q$ 等于后验 $p(z\mid x,\boldsymbol{\theta})$。*
 
 <!--en:d52523c1-->
-**证明**。将 贝叶斯法则 $p(z\mid x,\boldsymbol{\theta}) = p(x,z\mid\boldsymbol{\theta})/p(x\mid\boldsymbol{\theta})$ 直接代入 KL 散度的定义：
+**证明**。将贝叶斯法则 $p(z\mid x,\boldsymbol{\theta}) = p(x,z\mid\boldsymbol{\theta})/p(x\mid\boldsymbol{\theta})$ 直接代入 KL 散度的定义：
 
 <!--en:42c05bfb-->
 其中 $\log p(x\mid\boldsymbol{\theta})$ 不依赖于 $z$，可直接提到期望之外。移项即得 :eqref:`eq_mdl-elbo-gap`。由 Gibbs 不等式（:numref:`subsec_mdl-max-entropy-derivation`），KL 散度恒非负且当且仅当两个分布一致时为零。$\blacksquare$
@@ -92,7 +92,7 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 为何我们可以信赖这一交替流程？因为 :numref:`fig_mdl-prob-elbo` 中的几何结构保证每一步都会提升（最坏也保持）真实对数似然。
 
 <!--en:8be9f0e1-->
-**命题（EM 永不降低似然）**。*每次 EM 迭代都满足 $\log P(X\mid\boldsymbol{\theta}^{(t+1)}) \ge \log P(X\mid\boldsymbol{\theta}^{(t)})$。*
+**命题**（EM 永不降低似然）。*每次 EM 迭代都满足 $\log P(X\mid\boldsymbol{\theta}^{(t+1)}) \ge \log P(X\mid\boldsymbol{\theta}^{(t)})$。*
 
 <!--en:84ab2315-->
 **证明**。串联三条一行事实：
@@ -146,7 +146,7 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 ## 小结
 
 <!--en:eeae3131-->
-当模型包含隐藏变量时，其边缘似然把一个求和号困在了对数内部，把原本简单的计数和平均变成了没有闭式解的优化问题。在隐藏变量上引入概率猜测 $q$ 便把简易的完整数据目标恢复为一条下界：ELBO 低于对数证据的差额恰好等于从 $q$ 到真实隐变量后验的 KL 散度。EM 在闭合该间隙（E 步）与关于参数最大化所得下界（M 步）之间交替进行。尽管每次迭代都保证永不降低似然，EM 可能停在非最优驻点，在连续混合模型中需要方差下限或先验以防退化尖刺，且必须使用精确后验才能保持单调性保证。
+当模型包含隐藏变量时，其边缘似然把一个求和号困在了对数内部，把原本简单的计数和平均变成了没有闭式解的优化问题。在隐藏变量上引入概率猜测 $q$ 便把简易的完整数据目标恢复为一条下界：ELBO 低于对数证据的差额恰好等于从 $q$ 到真实隐变量后验的 KL 散度。EM 在闭合该间隙（E 步）与关于参数最大化所得下界（M 步）之间交替迭代。尽管每次迭代都保证永不降低似然，EM 可能停在非最优驻点，在连续混合模型中需要方差下限或先验以防退化尖刺，且必须使用精确后验才能保持单调性保证。
 
 <!--en:2294243a-->
 ## 练习
@@ -190,13 +190,13 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 [动机与核心问题]{.kicker}
 
 <!--en:947d039a-->
-- **带观测标签（完整数据）**：拟合 $K$ 个高斯总体只需按簇计算闭式样本比例、均值与方差。
+- **带观测标签**（完整数据）：拟合 $K$ 个高斯总体只需按簇计算闭式样本比例、均值与方差。
 
 <!--en:c2a79c8f-->
-- **缺失标签（隐变量）**：每个观测的概率需要对隐藏总体求和，把求和号困在了似然的对数内部。
+- **缺失标签**（隐变量）：每个观测的概率需要对隐藏总体求和，把求和号困在了似然的对数内部。
 
 <!--en:3063ee5a-->
-- **统一策略**：用软后验概率 $q(z)$ 替代缺失标签，并最大化**证据下界（ELBO）**。
+- **统一策略**：用软后验概率 $q(z)$ 替代缺失标签，并最大化**证据下界**（ELBO）。
 
 <!--en:1a8aa33b-->
 ::: {.slide title="带隐变量的联合似然与边缘似然"}
@@ -205,10 +205,10 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 [生成结构]{.kicker}
 
 <!--en:0aea5f6e-->
-- **生成过程（$z \to x$）**：先采样隐藏原因 $z \sim p(z \mid \boldsymbol{\theta})$，再生成观测 $x \sim p(x \mid z, \boldsymbol{\theta})$。
+- **生成过程**（$z \to x$）：先采样隐藏原因 $z \sim p(z \mid \boldsymbol{\theta})$，再生成观测 $x \sim p(x \mid z, \boldsymbol{\theta})$。
 
 <!--en:b1c517f4-->
-- **边缘似然（证据）**：因仅观测到 $x$，$p(x \mid \boldsymbol{\theta})$ 需对所有可能的隐状态 $z$ 求和或积分。
+- **边缘似然**（证据）：因仅观测到 $x$，$p(x \mid \boldsymbol{\theta})$ 需对所有可能的隐状态 $z$ 求和或积分。
 
 <!--en:9a9fb89b-->
 ::: {.slide title="完整数据神谕与观测混合 NLL 对比"}
@@ -217,13 +217,13 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 [高斯混合模型]{.kicker}
 
 <!--en:e7920b93-->
-- **完整数据神谕（$z_i$ 已知）**：对数直接作用在 $\mathcal{N}(x_i; \mu_{z_i}, \sigma_{z_i}^2)$ 上，解耦为 $K$ 个闭式二次问题。
+- **完整数据神谕**（$z_i$ 已知）：对数直接作用在 $\mathcal{N}(x_i; \mu_{z_i}, \sigma_{z_i}^2)$ 上，解耦为 $K$ 个闭式二次问题。
 
 <!--en:631cc901-->
-- **观测混合（$z_i$ 隐藏）**：求和 $\sum_{k=1}^K$ 困在 $\log(\cdot)$ *内部*，把全部 $3K$ 个参数在每个数据点上耦合在一起。
+- **观测混合**（$z_i$ 隐藏）：求和 $\sum_{k=1}^K$ 困在 $\log(\cdot)$ *内部*，把全部 $3K$ 个参数在每个数据点上耦合在一起。
 
 <!--en:3165b219-->
-::: {.slide title="借由 贝叶斯法则给出软概率猜测"}
+::: {.slide title="借由贝叶斯法则给出软概率猜测"}
 
 <!--en:900d509d-->
 [后验响应度]{.kicker}
@@ -253,10 +253,10 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 [分解下界]{.kicker}
 
 <!--en:e2820c9c-->
-- **期望完整数据对数似然（$\mathbb{E}_q[\log p(x, z \mid \boldsymbol{\theta})]$）**：按软概率 $q(z)$ 加权的可解神谕目标。
+- **期望完整数据对数似然**（$\mathbb{E}_q[\log p(x, z \mid \boldsymbol{\theta})]$）：按软概率 $q(z)$ 加权的可解神谕目标。
 
 <!--en:0c723a23-->
-- **Shannon 熵奖励（$H(q) = -\sum_z q(z)\log q(z)$）**：鼓励分散的猜测 $q(z)$，并在关于 $\boldsymbol{\theta}$ 优化时消去。
+- **香农熵奖励**（$H(q) = -\sum_z q(z)\log q(z)$）：鼓励分散的猜测 $q(z)$，并在关于 $\boldsymbol{\theta}$ 优化时消去。
 
 <!--en:53a4db3c-->
 ::: {.slide title="基本 ELBO–KL 分解"}
@@ -281,7 +281,7 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 [x = 0.5 处的数值验证]{.kicker}
 
 <!--en:056db6a5-->
-- **$x = 0.5$ 处的精确恒等式（$\log p(x) = -1.42$）**：对任意猜测 $q(z)$，恒有 $\mathcal{L}(q) + D_{\mathrm{KL}}(q \,\|\, p(z \mid x)) = -1.42$ 奈特。
+- **$x = 0.5$ 处的精确恒等式**（$\log p(x) = -1.42$）：对任意猜测 $q(z)$，恒有 $\mathcal{L}(q) + D_{\mathrm{KL}}(q \,\|\, p(z \mid x)) = -1.42$ 奈特。
 
 <!--en:fb7e4fa2-->
 - **精确后验 $q = (0.27, 0.73)$**：达到 $\mathcal{L} = -1.42$，KL 间隙为零。
@@ -296,10 +296,10 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 [EM 算法]{.kicker}
 
 <!--en:d3c9beb3-->
-- **E 步（期望）**：固定 $\boldsymbol{\theta}^{(t)}$，令每个 $q_i^{(t)}(z) = p(z \mid x_i, \boldsymbol{\theta}^{(t)})$，将 KL 间隙闭合为零，使 ELBO 触及 $\log P(X \mid \boldsymbol{\theta}^{(t)})$。
+- **E 步**（期望）：固定 $\boldsymbol{\theta}^{(t)}$，令每个 $q_i^{(t)}(z) = p(z \mid x_i, \boldsymbol{\theta}^{(t)})$，将 KL 间隙闭合为零，使 ELBO 触及 $\log P(X \mid \boldsymbol{\theta}^{(t)})$。
 
 <!--en:568ce410-->
-- **M 步（最大化）**：固定响应度 $q_i^{(t)}$，关于 $\boldsymbol{\theta}$ 最大化期望完整数据对数似然：
+- **M 步**（最大化）：固定响应度 $q_i^{(t)}$，关于 $\boldsymbol{\theta}$ 最大化期望完整数据对数似然：
   $$\boldsymbol{\theta}^{(t+1)} = \mathop{\mathrm{argmax}}_{\boldsymbol{\theta}} \sum_{i=1}^n \mathbb{E}_{q_i^{(t)}(z)}\bigl[\log p(x_i, z \mid \boldsymbol{\theta})\bigr]$$
 
 <!--en:e866e8ac-->
@@ -312,13 +312,13 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 为何每一步 EM 都绝不会降低真实观测数据对数似然 $\log P(X \mid \boldsymbol{\theta})$？串联三条关系即可一行证毕单调性：
 
 <!--en:18313e36-->
-1. **全局下界（$\ge$）**：对任意 $q_i^{(t)}$，ELBO 在新参数 $\boldsymbol{\theta}^{(t+1)}$ 处都是 $\log P(X \mid \boldsymbol{\theta})$ 的合法下界。
+1. **全局下界**（$\ge$）：对任意 $q_i^{(t)}$，ELBO 在新参数 $\boldsymbol{\theta}^{(t+1)}$ 处都是 $\log P(X \mid \boldsymbol{\theta})$ 的合法下界。
 
 <!--en:ffae6963-->
-2. **M 步优化（$\ge$）**：选择 $\boldsymbol{\theta}^{(t+1)}$ 最大化该下界保证了 $\sum_i \mathcal{L}(q_i^{(t)}, \boldsymbol{\theta}^{(t+1)}) \ge \sum_i \mathcal{L}(q_i^{(t)}, \boldsymbol{\theta}^{(t)})$。
+2. **M 步优化**（$\ge$）：选择 $\boldsymbol{\theta}^{(t+1)}$ 最大化该下界保证了 $\sum_i \mathcal{L}(q_i^{(t)}, \boldsymbol{\theta}^{(t+1)}) \ge \sum_i \mathcal{L}(q_i^{(t)}, \boldsymbol{\theta}^{(t)})$。
 
 <!--en:8c05bab0-->
-3. **E 步紧性（$=$）**：由于 $q_i^{(t)}$ 取为 $\boldsymbol{\theta}^{(t)}$ 处的精确后验，$\boldsymbol{\theta}^{(t)}$ 处的 KL 间隙为零。
+3. **E 步紧性**（$=$）：由于 $q_i^{(t)}$ 取为 $\boldsymbol{\theta}^{(t)}$ 处的精确后验，$\boldsymbol{\theta}^{(t)}$ 处的 KL 间隙为零。
 
 <!--en:d015de11-->
 **为何精确后验至关重要**：若算法用硬 $0/1$ 分配替代 E 步，它依然单调攀升 ELBO，但第三步不再取等号，因此不再保证真实对数似然 $\log P(X \mid \boldsymbol{\theta})$ 递增。
@@ -333,11 +333,11 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 将 E 步与 M 步应用于 $K$ 分量高斯混合模型，得到简洁的响应度加权样本统计量：
 
 <!--en:1bc5666c-->
-- **E 步（后验响应度 $r_{ik} = q_i(z=k)$）**：
+- **E 步**（后验响应度 $r_{ik} = q_i(z=k)$）：
   $$r_{ik} = \frac{\pi_k\,\mathcal{N}(x_i;\, \mu_k, \sigma_k^2)}{\sum_{j=1}^K \pi_j\,\mathcal{N}(x_i;\, \mu_j, \sigma_j^2)}$$
 
 <!--en:5e80c9b4-->
-- **M 步（以 $n_k = \sum_{i=1}^n r_{ik}$ 为权的加权计数、均值与方差）**：
+- **M 步**（以 $n_k = \sum_{i=1}^n r_{ik}$ 为权的加权计数、均值与方差）：
   $$\pi_k \leftarrow \frac{n_k}{n}, \qquad \mu_k \leftarrow \frac{1}{n_k}\sum_{i=1}^n r_{ik}\,x_i, \qquad \sigma_k^2 \leftarrow \frac{1}{n_k}\sum_{i=1}^n r_{ik}(x_i - \mu_k)^2$$
 
 <!--en:6cbd0af5-->
@@ -365,7 +365,7 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 ::: {.slide title="非对称初始化下的快速收敛"}
 
 <!--en:cebd2814-->
-[经验轨迹]{.kicker}
+[实验轨迹]{.kicker}
 
 <!--en:da7d1025-->
 从中心在 $\mu = (-0.5, 0.5)$、单位方差、等权 $\pi = (0.5, 0.5)$ 的两个高度重叠分量起步，运行 $30$ 次 EM 迭代：
@@ -374,7 +374,7 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 - **单调攀升**：对数似然上升约 $400$ 奈特（从 $\approx -1{,}280$ 升至 $\approx -860$），几乎全部增益在前 $6$ 步内完成。
 
 <!--en:2d60c465-->
-- **缺失信息主宰速度**：在不动点附近，EM 的线性收敛率等于 $1 - I_{\mathrm{obs}}/I_{\mathrm{com}}$——即缺失标签所隐藏的 Fisher 信息比例。分离良好的簇（$I_{\mathrm{obs}} \approx I_{\mathrm{com}}$）寥寥数步即可收敛。
+- **缺失信息主宰速度**：在不动点附近，EM 的线性收敛率等于 $1 - I_{\mathrm{obs}}/I_{\mathrm{com}}$——即缺失标签所隐藏的费希尔信息比例。分离良好的簇（$I_{\mathrm{obs}} \approx I_{\mathrm{com}}$）寥寥数步即可收敛。
 
 <!--en:6eea4939-->
 ::: {.slide title="陷阱 1：标签切换与对称陷阱"}
@@ -437,10 +437,10 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 | **变分自编码器** | 逐样本连续编码 $\mathbf{z}_i \in \mathbb{R}^d$ | 摊销编码器网络 $q_{\boldsymbol{\phi}}(\mathbf{z}_i \mid \mathbf{x}_i)$ | 借重参数化对 $(\boldsymbol{\theta}, \boldsymbol{\phi})$ 联合 SGD | **否**（受限于编码器族的表达能力） |
 
 <!--en:b2661f87-->
-| **贝叶斯 VI（§{sec_mdl-bayesian-computation}）** | 全局模型参数 $\boldsymbol{\theta} \in \mathbb{R}^p$ | 参数化族 $q_{\boldsymbol{\psi}}(\boldsymbol{\theta})$（如高斯） | 关于变分参数 $\boldsymbol{\psi}$ 在 $\mathcal{L}(\boldsymbol{\psi})$ 上梯度上升 | **否**（最小化反向 KL $D_{\mathrm{KL}}(q_{\boldsymbol{\psi}} \,\|\, p(\boldsymbol{\theta}\mid\mathcal{D}))$） |
+| **贝叶斯 VI**（§{sec_mdl-bayesian-computation}） | 全局模型参数 $\boldsymbol{\theta} \in \mathbb{R}^p$ | 参数化族 $q_{\boldsymbol{\psi}}(\boldsymbol{\theta})$（如高斯） | 关于变分参数 $\boldsymbol{\psi}$ 在 $\mathcal{L}(\boldsymbol{\psi})$ 上梯度上升 | **否**（最小化反向 KL $D_{\mathrm{KL}}(q_{\boldsymbol{\psi}} \,\|\, p(\boldsymbol{\theta}\mid\mathcal{D}))$） |
 
 <!--en:8830c36d-->
-::: {.slide title="概念检验：隐变量、EM 与 ELBO"}
+::: {.slide title="概念自测：隐变量、EM 与 ELBO"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -455,7 +455,7 @@ ELBO 恒等式把棘手的优化问题转化为在 $\mathcal{L}(q, \boldsymbol{\
 3. **为何硬 EM 可能降低似然**：若算法用硬分配 $q_i(z) = \mathbf{1}\{z = k^*(x_i)\}$ 替代 E 步，它依然单调提升 ELBO；为何真实对数似然 $\log P(X \mid \boldsymbol{\theta})$ 反而可能下降？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:ea5990ad-->
 1. 硬猜测给分量 $1$ 赋零质量（$H(q) = 0$），招致 $D_{\mathrm{KL}} = 1 \cdot \log\frac{1}{0.73} = 0.31$ 奈特；而 $50/50$ 猜测保留了 $H(q) = \log 2 = 0.69$ 奈特的熵，在 KL 散度意义下更接近 $(0.27, 0.73)$。

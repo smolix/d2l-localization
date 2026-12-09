@@ -1,0 +1,6 @@
+- `d7840a6a`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `e980c79b`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `9b1a240e`: §1.1 remove calqued 我们的
+- `bb2516b3`: §9.2/§12.6 canonical Concept Check slide_title -> 概念自测：...
+- `26a317d8`: §9.2/§12.6 canonical Concept Check kicker -> 概念自测
+- `7cbf5152`: §6 **Answers:** -> **答案**：; §2.3 move period outside **...**

@@ -1,0 +1,9 @@
+- `c74a46d7`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `134ffc29`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理'); d2l-zh glossary alignment: 'local minimum' -> '局部最小值'
+- `ee1ae004`: §1.2 trim calqued '我们的' in technical prose
+- `5c047447`: d2l-zh glossary alignment: 'local minimum' -> '局部最小值'
+- `a7df9d17`: d2l-zh glossary alignment: 'local minimum' -> '局部最小值'
+- `4001df12`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `b528e02e`: d2l-zh glossary alignment: 'local minimum' -> '局部最小值'
+- `7cd7cdfc`: d2l-zh glossary alignment: 'local minimum' -> '局部最小值'
+- `b20f8be8`: glossary alignment: 'convergence' -> '收敛'

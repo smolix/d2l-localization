@@ -1,0 +1,8 @@
+- `11b8af35`: Move full-width punctuation outside *...* and strip spurious space (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `2fb71156`: Wrap appositive :eqref: in full-width parentheses (§2.4); Remove spurious space after full-width punctuation (§2.3)
+- `5e54e335`: Wrap appositive :eqref: in full-width parentheses (§2.4); Remove spurious space after full-width punctuation (§2.3)
+- `87a2d7d2`: Remove spurious space after full-width punctuation (§2.3)
+- `f351d130`: Wrap appositive :eqref: in full-width parentheses (§2.4); Remove spurious space after full-width punctuation (§2.3)
+- `3a1672b5`: Remove spurious space after full-width punctuation (§2.3)
+- `708fe972`: Canonical glossary terms '跳元模型' and '概率'; Remove spurious space after full-width punctuation (§2.3)
+- `472046d9`: Remove spurious space after full-width punctuation (§2.3)

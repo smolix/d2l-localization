@@ -50,7 +50,7 @@
 ### 互信息
 
 <!--en:6b7f5b0a-->
-条件熵刻画了 $Y$ 中 $X$ 无法解释的那部分惊奇度。我们现在想要的是两个变量共享的那部分。若 $X$ 与 $Y$ 独立，它们的联合分布将是边缘分布之积 $P_X \otimes P_Y$，在每个单元格中填入 $p_X(x)\,p_Y(y)$。*互信息*（mutual information）就是从实际联合分布到这一独立乘积分布的 KL 散度：
+条件熵刻画了 $Y$ 中 $X$ 无法解释的那部分惊奇度。我们现在想要的是两个变量共享的那部分。若 $X$ 与 $Y$ 独立，它们的联合分布将是边缘分布之积 $P_X \otimes P_Y$，在每个单元格中填入 $p_X(x)\,p_Y(y)$。*互信息*就是从实际联合分布到这一独立乘积分布的 KL 散度：
 
 <!--en:e68b25e0-->
 对翻转比特，边缘分布之积在四个单元格中都填入 $0.25$。因此联合概率与独立乘积之比在 $X$ 与 $Y$ 一致的对角线上为 $0.45/0.25=1.8$，在不一致的非对角线上为 $0.05/0.25=0.2$。在联合分布下对这些对数比取平均，得
@@ -65,10 +65,10 @@
 在这一形式下，互信息度量观测到 $x$ 平均把 $Y$ 的分布从其边缘分布推开了多远。对翻转比特而言，每个条件行 $(0.9,0.1)$ 或 $(0.1,0.9)$ 都距边缘分布 $(0.5,0.5)$ 有 $0.9\ln1.8+0.1\ln0.2=0.368$ 奈特。当两个变量扮演不同角色（例如输入与噪声编码器的输出）时，这种非对称视角尤为自然，我们将在 :numref:`sec_mdl-information-bottleneck` 回到它。
 
 <!--en:48512817-->
-**命题（互信息的性质）**。 *对任意变量对 $(X,Y)$，有 $I(X;Y)=I(Y;X)\ge0$，等号成立当且仅当 $X$ 与 $Y$ 独立。当所涉及的熵有限时，*
+**命题（互信息的性质）**。*对任意变量对 $(X,Y)$，有 $I(X;Y)=I(Y;X)\ge0$，等号成立当且仅当 $X$ 与 $Y$ 独立。当所涉及的熵有限时，*
 
 <!--en:b650beb7-->
-**证明**。 交换 $X$ 与 $Y$ 不改变 :eqref:`eq_mdl-mut_ent_def` 中的比值，这证明了对称性。非负性与取等条件直接源于对 $P_{X,Y}$ 与 $P_X \otimes P_Y$ 应用 Gibbs 不等式：KL 散度非负，且为零当且仅当处处 $p_{X,Y}(x,y) = p_X(x)\,p_Y(y)$，这正是独立的定义。为得到各熵恒等式，将比值的对数拆为三项并取期望：
+**证明**。交换 $X$ 与 $Y$ 不改变 :eqref:`eq_mdl-mut_ent_def` 中的比值，这证明了对称性。非负性与取等条件直接源于对 $P_{X,Y}$ 与 $P_X \otimes P_Y$ 应用 Gibbs 不等式：KL 散度非负，且为零当且仅当处处 $p_{X,Y}(x,y) = p_X(x)\,p_Y(y)$，这正是独立的定义。为得到各熵恒等式，将比值的对数拆为三项并取期望：
 
 <!--en:cebdd00f-->
 代入两种顺序的链式法则 $H(X,Y) = H(Y) + H(X \mid Y)=H(X)+H(Y\mid X)$，即得其余两种形式。$\blacksquare$
@@ -92,10 +92,10 @@
 至此我们处理的都是离散表，而深度学习中的大多数变量（激活值、梯度与嵌入）都是连续的。有一种连续情形可以完全手算：二维高斯分布。它将作为我们的第二个贯穿算例，并构成后文率失真曲线与信息瓶颈的基石。对连续密度而言，离散熵替换为 :numref:`subsec_mdl-differential-entropy` 中的微分熵 $h$——后者可能为负且依赖于度量单位。互信息的 KL 定义却不带这两项缺陷。由于链式法则的代数运算从未依赖离散性，只要涉及的量有限，依然有 $I(X;Y)=h(X)+h(Y)-h(X,Y)=h(Y)-h(Y\mid X)$，其中 $h(Y\mid X)$ 表示条件密度 $p(y\mid x)$ 的微分熵关于 $x$ 的平均。
 
 <!--en:e8e3b1c9-->
-**命题（高斯互信息）**。 *若 $(X, Y)$ 服从方差 $\sigma_X^2,\sigma_Y^2>0$、相关系数 $\rho$（$\rho^2<1$）的二维高斯分布，则*
+**命题（高斯互信息）**。*若 $(X, Y)$ 服从方差 $\sigma_X^2,\sigma_Y^2>0$、相关系数 $\rho$（$\rho^2<1$）的二维高斯分布，则*
 
 <!--en:66c57ba9-->
-**证明**。 我们使用 $I(X;Y)=h(Y)-h(Y\mid X)$。方差为 $\sigma^2$ 的高斯变量微分熵为 $\tfrac12\log(2\pi e\sigma^2)$（:numref:`subsec_mdl-gaussian-max-entropy`），因此 $h(Y)=\tfrac12\log(2\pi e\sigma_Y^2)$。给定 $X=x$ 后，$Y$ 依然服从方差为 $\sigma_Y^2(1-\rho^2)$ 的高斯分布，与 $x$ 无关。这正是用 $X$ 对 $Y$ 做最优线性预测后剩余残差的方差，且对二维高斯分布该残差与 $X$ 独立（:numref:`subsec_mdl-mvn-conditioning`）。于是 $h(Y\mid X)=\tfrac12\log\big(2\pi e\sigma_Y^2(1-\rho^2)\big)$，两式相减即得 $-\tfrac12\log(1-\rho^2)$。$\blacksquare$
+**证明**。我们使用 $I(X;Y)=h(Y)-h(Y\mid X)$。方差为 $\sigma^2$ 的高斯变量微分熵为 $\tfrac12\log(2\pi e\sigma^2)$（:numref:`subsec_mdl-gaussian-max-entropy`），因此 $h(Y)=\tfrac12\log(2\pi e\sigma_Y^2)$。给定 $X=x$ 后，$Y$ 依然服从方差为 $\sigma_Y^2(1-\rho^2)$ 的高斯分布，与 $x$ 无关。这正是用 $X$ 对 $Y$ 做最优线性预测后剩余残差的方差，且对二维高斯分布该残差与 $X$ 独立（:numref:`subsec_mdl-mvn-conditioning`）。于是 $h(Y\mid X)=\tfrac12\log\big(2\pi e\sigma_Y^2(1-\rho^2)\big)$，两式相减即得 $-\tfrac12\log(1-\rho^2)$。$\blacksquare$
 
 <!--en:dcab4b28-->
 结果仅取决于 $1-\rho^2$，即 $Y$ 的方差中未被 $X$ 解释的比例。注意 $Y$ 的单位已经消去——这是我们第一次瞥见将在 :numref:`sec_mdl-mi-nonlinear-correlation` 中证明的坐标不变性。
@@ -134,7 +134,7 @@
 这里的原始计数极具误导性。“the day”是迄今出现最频繁的词对（$168$ 次，而“new york”只有 $38$ 次），纯粹因为 *the* 和 *day* 本身都是高频词。下面的代码将每个联合频率除以两个边缘词频之积，打印四个词对的 pmi，并报告整张表的互信息。
 
 <!--en:caa3d330-->
-一旦校正了边缘频率，真正的搭配便跃居榜首：“new york”得 $1.52$ 奈特，“machine learning”得 $1.37$ 奈特，而高频词对“the day”仅得 $0.34$。与此同时，“the york”为负值 $-1.11$ 奈特，出现频率比独立预测低约三倍。整张表的互信息为 $0.41$ 奈特，概括了前一个词平均对后一个词的约束强度。同样的边缘校正在词嵌入学习（[:numref:`sec_word2vec`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_word_embeddings`]{.content-visible when-profile="staging"}）中再度现身：训练 skip-gram 模型从 $K$ 个随机词对中分辨出真实的相邻词对，本质上是在分解平移后的点互信息矩阵 $\textrm{pmi}(x,y)-\log K$ :cite:`Levy.Goldberg.2014`，:numref:`sec_mdl-mi-estimation` 的练习 :exref:`ex_mdl-mutual-information-negative-sampling-pmi` 将推导这一点。
+一旦校正了边缘频率，真正的搭配便跃居榜首：“new york”得 $1.52$ 奈特，“machine learning”得 $1.37$ 奈特，而高频词对“the day”仅得 $0.34$。与此同时，“the york”为负值 $-1.11$ 奈特，出现频率比独立预测低约三倍。整张表的互信息为 $0.41$ 奈特，概括了前一个词平均对后一个词的约束强度。同样的边缘校正在词嵌入学习（[:numref:`sec_word2vec`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_word_embeddings`]{.content-visible when-profile="staging"}）中再度现身：训练跳元模型（skip-gram）从 $K$ 个随机词对中分辨出真实的相邻词对，本质上是在分解平移后的点互信息矩阵 $\textrm{pmi}(x,y)-\log K$ :cite:`Levy.Goldberg.2014`，:numref:`sec_mdl-mi-estimation` 的练习 :exref:`ex_mdl-mutual-information-negative-sampling-pmi` 将推导这一点。
 
 <!--en:84bb4f3c-->
 ### 互信息与相关系数
@@ -155,13 +155,13 @@
 相关系数与互信息还有第二项根本差异：它们在坐标变换下的行为。改用华氏度而非摄氏度测温度，或改用对数尺度记录价格，丝毫不会改变该变量对其他事物所含的信息量，因此有原则的相依性度量应当保持不变。
 
 <!--en:c93a9b4c-->
-**命题（重参数化不变性）**。 *设 $\phi$ 与 $\psi$ 分别是 $X$ 与 $Y$ 取值上的可逆映射，则 $I(\phi(X);\psi(Y))=I(X;Y)$。*
+**命题（重参数化不变性）**。*设 $\phi$ 与 $\psi$ 分别是 $X$ 与 $Y$ 取值上的可逆映射，则 $I(\phi(X);\psi(Y))=I(X;Y)$。*
 
 <!--en:23df772b-->
-**证明**。 对离散变量，可逆映射只是重新标记结果：$(\phi(X), \psi(Y))$ 的联合分布给重标记后的结果赋予与 $(X, Y)$ 相同的概率，使 :eqref:`eq_mdl-mut_ent_def` 的求和不变。对连续变量，我们先在此证明光滑情形以展示机制；:numref:`subsec_mdl-dpi` 将去掉光滑性假设。设 $\phi$ 与 $\psi$ 连续可微且其逆也连续可微，作变量替换 $(x, y) \mapsto (\phi(x), \psi(y))$。变换后变量对在 $(\phi(x),\psi(y))$ 处的联合密度为 $p_{X,Y}(x,y)\,|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$，而两个边缘密度分别乘上因子 $|\det D\phi(x)|^{-1}$ 与 $|\det D\psi(y)|^{-1}$。这些 雅可比因子在密度比中恰好抵消，因此 :eqref:`eq_mdl-mut_ent_def` 的被积函数在对应点取值相同，期望不变。概率为零的例外点集（如 $x\mapsto x^3$ 的原点）不影响积分。$\blacksquare$
+**证明**。对离散变量，可逆映射只是重新标记结果：$(\phi(X), \psi(Y))$ 的联合分布给重标记后的结果赋予与 $(X, Y)$ 相同的概率，使 :eqref:`eq_mdl-mut_ent_def` 的求和不变。对连续变量，我们先在此证明光滑情形以展示机制；:numref:`subsec_mdl-dpi` 将去掉光滑性假设。设 $\phi$ 与 $\psi$ 连续可微且其逆也连续可微，作变量替换 $(x, y) \mapsto (\phi(x), \psi(y))$。变换后变量对在 $(\phi(x),\psi(y))$ 处的联合密度为 $p_{X,Y}(x,y)\,|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$，而两个边缘密度分别乘上因子 $|\det D\phi(x)|^{-1}$ 与 $|\det D\psi(y)|^{-1}$。这些雅可比因子在密度比中恰好抵消，因此 :eqref:`eq_mdl-mut_ent_def` 的被积函数在对应点取值相同，期望不变。概率为零的例外点集（如 $x\mapsto x^3$ 的原点）不影响积分。$\blacksquare$
 
 <!--en:94da0b0b-->
-微分熵缺乏这种不变性，因为它的 雅可比因子无物可消，这正是 $h$ 依赖单位的原因。相关系数仅在仿射变换下保持不变（至多差一符号）。例如，对 $\rho=0.9$ 高斯对的第一个坐标施加可逆映射 $x\mapsto x^3$，互信息纹丝不动地保持在 $0.830$ 奈特，而相关系数却从 $0.9$ 跌到 $3\rho/\sqrt{15}=0.697$（因标准正态 $X$ 满足 $\mathbb{E}[X^3Y]=3\rho$ 且 $\textrm{Var}(X^3)=15$）。互信息追问的是两个变量在*任意*坐标下是否彼此携带信息，而非它们是否碰巧排成一条直线。
+微分熵缺乏这种不变性，因为它的雅可比因子无物可消，这正是 $h$ 依赖单位的原因。相关系数仅在仿射变换下保持不变（至多差一符号）。例如，对 $\rho=0.9$ 高斯对的第一个坐标施加可逆映射 $x\mapsto x^3$，互信息纹丝不动地保持在 $0.830$ 奈特，而相关系数却从 $0.9$ 跌到 $3\rho/\sqrt{15}=0.697$（因标准正态 $X$ 满足 $\mathbb{E}[X^3Y]=3\rho$ 且 $\textrm{Var}(X^3)=15$）。互信息追问的是两个变量在*任意*坐标下是否彼此携带信息，而非它们是否碰巧排成一条直线。
 
 <!--en:49768418-->
 ## 处理与预测
@@ -200,13 +200,13 @@
 当 $Z$ 仅通过 $Y$ 依赖于 $(X, Y)$（即 $p(z \mid x, y) = p(z \mid y)$）时，称三个随机变量 $X, Y, Z$ 构成*马尔可夫链*（Markov chain），记作 $X \to Y \to Z$。它精确刻画了顺序处理的结构：$Y$ 由 $X$ 产生（一次观测、特征映射或隐藏层），随后 $Z$ 仅由 $Y$（可能加上新的随机性）算出。等价地，给定 $Y$ 时 $X$ 与 $Z$ 条件独立，即 $I(X; Z \mid Y) = 0$。
 
 <!--en:0280bcdf-->
-**命题（数据处理不等式）**。 *若 $X \to Y \to Z$ 是马尔可夫链且涉及的熵有限，则*
+**命题（数据处理不等式）**。*若 $X \to Y \to Z$ 是马尔可夫链且涉及的熵有限，则*
 
 <!--en:62d792b6-->
 *等号成立当且仅当 $I(X; Y \mid Z) = 0$，即当且仅当 $X \to Z \to Y$ 也是马尔可夫链* :cite:`Cover.Thomas.1999`。
 
 <!--en:29c52487-->
-**证明**。 按两种顺序用链式法则展开 $I(X; Y, Z)$：
+**证明**。按两种顺序用链式法则展开 $I(X; Y, Z)$：
 
 <!--en:cbde2c4e-->
 由马尔可夫性最后一项为零，剩下 $I(X; Z) = I(X; Y) - I(X; Y \mid Z) \leq I(X; Y)$，因为条件互信息非负。等号成立当且仅当 $I(X; Y \mid Z) = 0$。$\blacksquare$
@@ -242,7 +242,7 @@
 准确预测需要互信息。一个在 $1{,}000$ 个类别上达到 $5\%$ 错误率的分类器，其输入必须携带标签熵的绝大部分，而 Fano 不等式精确告诉我们需要多少。
 
 <!--en:cefdef4c-->
-**命题（Fano 不等式）**。 *设 $Y$ 取值于含 $k$ 个元素的集合，$\hat Y=g(X)$ 是由 $X$ 算出的关于 $Y$ 的任意估计（取值于同一集合），记其错误概率为 $P_e=P(\hat Y\ne Y)$。则*
+**命题（Fano 不等式）**。*设 $Y$ 取值于含 $k$ 个元素的集合，$\hat Y=g(X)$ 是由 $X$ 算出的关于 $Y$ 的任意估计（取值于同一集合），记其错误概率为 $P_e=P(\hat Y\ne Y)$。则*
 
 <!--en:37450ab4-->
 左端有一个清晰的编码解释——修复估计 $\hat Y$ 的代价：指明 $\hat Y$ 是否出错需要 $H_b(P_e)$ 奈特，而一旦出错（概率为 $P_e$），指明其余 $k-1$ 个标签中哪一个正确至多需要 $\log(k-1)$ 奈特。同时掌握估计与修复信息的人就精确知道了 $Y$，因此修复代价绝不会低于 $\hat Y$ 对 $Y$ 留下的不确定性——而由数据处理不等式，这又不低于 $X$ 留下的不确定性。
@@ -251,7 +251,7 @@
 证明只需一个工具——指示是否出错的示性变量——就能将这一直觉化为精确不等式，其余全是链式法则。
 
 <!--en:116d0fb8-->
-**证明**。 令 $W = \mathbf{1}\{\hat Y \neq Y\}$ 为错误示性变量。我们以两种方式展开给定估计后关于错误与真实标签的剩余不确定性 $H(W, Y \mid \hat Y)$。第一，$W$ 由 $(Y,\hat Y)$ 完全确定，因此不增加任何熵，因此 $H(W, Y \mid \hat Y) = H(Y \mid \hat Y)$。第二，链式法则给出 $H(W, Y \mid \hat Y) = H(W \mid \hat Y) + H(Y \mid W, \hat Y)$，我们对两项分别求上界：
+**证明**。令 $W = \mathbf{1}\{\hat Y \neq Y\}$ 为错误示性变量。我们以两种方式展开给定估计后关于错误与真实标签的剩余不确定性 $H(W, Y \mid \hat Y)$。第一，$W$ 由 $(Y,\hat Y)$ 完全确定，因此不增加任何熵，因此 $H(W, Y \mid \hat Y) = H(Y \mid \hat Y)$。第二，链式法则给出 $H(W, Y \mid \hat Y) = H(W \mid \hat Y) + H(Y \mid W, \hat Y)$，我们对两项分别求上界：
 
 <!--en:a03058b1-->
 * 条件化不能增大熵，因为 $H(W)-H(W\mid\hat Y)=I(W;\hat Y)\ge0$。因此 $H(W \mid \hat Y) \leq H(W) = H_b(P_e)$。
@@ -281,13 +281,13 @@
 Fano 不等式将分类错误率转化为互信息的下界。然而语言模型并不按硬错误率评估；与几乎所有通过最大似然训练的模型一样，它报告交叉熵损失。这一损失同样给出互信息的下界，且证明仅需三行。
 
 <!--en:e01c2f93-->
-**命题（损失证明信息下界）**。 *设 $q(y\mid x)$ 是给定输入下标签的任意模型，其在 $P_{X,Y}$ 下的交叉熵损失为 $L=\mathbb{E}[-\log q(Y\mid X)]$。则*
+**命题（损失证明信息下界）**。*设 $q(y\mid x)$ 是给定输入下标签的任意模型，其在 $P_{X,Y}$ 下的交叉熵损失为 $L=\mathbb{E}[-\log q(Y\mid X)]$。则*
 
 <!--en:00387ed3-->
 *且对 $k$ 个均衡类别，有 $I(X;Y)\ge\log k-L$。*
 
 <!--en:7d2fe50e-->
-**证明**。 由定义 $I(X;Y)=H(Y)-H(Y\mid X)$。对每个 $x$，$q(\cdot\mid x)$ 在 $p(\cdot\mid x)$ 下的交叉熵超出 $p(\cdot\mid x)$ 的真实条件熵 $D_{\textrm{KL}}(p(\cdot\mid x)\,\|\,q(\cdot\mid x))\ge0$（:numref:`sec_mdl-information_theory`）。对 $x$ 取平均得 $H(Y\mid X)\le L$，从 $H(Y)$ 中减去即证毕。$\blacksquare$
+**证明**。由定义 $I(X;Y)=H(Y)-H(Y\mid X)$。对每个 $x$，$q(\cdot\mid x)$ 在 $p(\cdot\mid x)$ 下的交叉熵超出 $p(\cdot\mid x)$ 的真实条件熵 $D_{\textrm{KL}}(p(\cdot\mid x)\,\|\,q(\cdot\mid x))\ge0$（:numref:`sec_mdl-information_theory`）。对 $x$ 取平均得 $H(Y\mid X)\le L$，从 $H(Y)$ 中减去即证毕。$\blacksquare$
 
 <!--en:407f8237-->
 由于留出测试损失估计 $L$，任何分类器或语言模型的测试损失都直接证明了其输入所携带信息的一个下界。例如，在均衡标签上测试损失为 $0.3$ 奈特的 $10$ 类分类器，证明了其输入至少携带标签 $2.30$ 奈特中的 $\ln10-0.3=2.0$ 奈特。即便模型校准很差或训练欠佳，该界依然成立——较弱的模型只是证明了一个更小的下界。这正是 :citet:`Barber.Agakov.2003` 以分类器充当解码器的变分界，:numref:`sec_mdl-mi-variational-bounds` 将把它发展为更广泛的互信息估计量家族。
@@ -335,16 +335,16 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
 更紧的失真预算需要更多信息。Shannon 的率失真定理与信道编码定理遥相呼应，此处码率衡量编码为每个信源样本花费的奈特数：运行在高于 $R(D)$ 的任意码率上的块编码都能达到平均失真 $D$，而低于 $R(D)$ 的任何编码都做不到 :cite:`Shannon.1959`。
 
 <!--en:ebfc90b1-->
-实践中通常更容易用惩罚项替代硬失真约束，对乘子 $\lambda>0$ 在所有编码器上最小化 $I(X;\hat X)+\lambda\,\mathbb{E}[d(X,\hat X)]$。每个编码器对应失真–码率平面上位于曲线 $R(D)$ 上方或曲线上的一个点，而带惩罚的目标沿斜率为 $-\lambda$ 的直线取常值。由于 $R(D)$ 是凸函数，极小值出现在斜率为 $-\lambda$ 的直线从下方与曲线相切之处：更大的 $\lambda$ 以更高的码率换取更低的失真。:numref:`sec_mdl-information-bottleneck` 中的信息瓶颈正是采用这一 拉格朗日形式表述的。
+实践中通常更容易用惩罚项替代硬失真约束，对乘子 $\lambda>0$ 在所有编码器上最小化 $I(X;\hat X)+\lambda\,\mathbb{E}[d(X,\hat X)]$。每个编码器对应失真–码率平面上位于曲线 $R(D)$ 上方或曲线上的一个点，而带惩罚的目标沿斜率为 $-\lambda$ 的直线取常值。由于 $R(D)$ 是凸函数，极小值出现在斜率为 $-\lambda$ 的直线从下方与曲线相切之处：更大的 $\lambda$ 以更高的码率换取更低的失真。:numref:`sec_mdl-information-bottleneck` 中的信息瓶颈正是采用这一拉格朗日函数形式表述的。
 
 <!--en:db6dcac7-->
-**命题（高斯率失真）**。 *对平方误差 $d(x,\hat x)=(x-\hat x)^2$ 下的信源 $X\sim\mathcal N(0,\sigma_X^2)$，有*
+**命题（高斯率失真）**。*对平方误差 $d(x,\hat x)=(x-\hat x)^2$ 下的信源 $X\sim\mathcal N(0,\sigma_X^2)$，有*
 
 <!--en:32b03cfb-->
 将公式反解出失真得 $D=\sigma_X^2 e^{-2R}$：码率每增加 1 比特（$\ln2$ 奈特），平方误差缩小为四分之一。
 
 <!--en:babea475-->
-**证明**。 下界是核心步骤，它只依赖 :numref:`subsec_mdl-gaussian-max-entropy` 中的一条事实：在所有方差为 $s^2$ 的密度中，高斯分布最大化微分熵并达到 $\tfrac12\log(2\pi e s^2)$，该值随 $s^2$ 递增。任取满足 $\mathbb{E}[(X-\hat X)^2]\le D$ 的编码器，则
+**证明**。下界是核心步骤，它只依赖 :numref:`subsec_mdl-gaussian-max-entropy` 中的一条事实：在所有方差为 $s^2$ 的密度中，高斯分布最大化微分熵并达到 $\tfrac12\log(2\pi e s^2)$，该值随 $s^2$ 递增。任取满足 $\mathbb{E}[(X-\hat X)^2]\le D$ 的编码器，则
 
 <!--en:3fa9d5f6-->
 第二个等号成立是因为减去已知值 $\hat X$ 只是平移条件密度而不改变其熵；第一个不等号利用条件化不增大熵；第二个不等号应用高斯最大熵界，因为重构误差 $X-\hat X$ 的方差不超过 $\mathbb{E}[(X-\hat X)^2]\le D$。当 $D\ge\sigma_X^2$ 时，什么都不传、永远输出均值 $0$ 的常数编码器就已满足预算，因此 $R(D)=0$。
@@ -386,13 +386,13 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
 乘子 $\beta$ 掌控着这一权衡，其两个极端一目了然。只要 $\beta\le1$，什么都不保留就是最优的：由上述不等式，$I(X;Z)-\beta I(Y;Z)\ge(1-\beta)\,I(X;Z)\ge0$，完全无视 $X$ 的常数编码器达到 $I(X;Z)=I(Y;Z)=0$。当常数编码器最优时，我们称瓶颈*坍缩*（collapse）。反之，随着 $\beta$ 增大，标签项占主导，编码器保留一切有助于预测 $Y$ 的信息。在该极限下，$I(Y;Z)$ 逼近上限 $I(X;Y)$，表示逼近*极小充分统计量*（minimal sufficient statistic）：仍能像 $X$ 本身一样准确预测 $Y$ 的关于 $X$ 的最粗糙摘要。当然，当编码器受限于参数族（正如每个神经网络）时，它可能停在该上限下方。
 
 <!--en:b183f06e-->
-**命题（作为率失真问题的信息瓶颈）**。 *若 $Y\to X\to Z$ 是马尔可夫链，则*
+**命题（作为率失真问题的信息瓶颈）**。*若 $Y\to X\to Z$ 是马尔可夫链，则*
 
 <!--en:7ed4580c-->
-**证明**。 按两种顺序用链式法则展开 $I(Y;X,Z)$：$I(Y;Z)+I(Y;X\mid Z)=I(Y;X)+I(Y;Z\mid X)$。由马尔可夫性 $I(Y;Z\mid X)=0$。将剩余条件互信息写成 KL 形式得 $I(Y;X\mid Z)=\mathbb{E}_{(x,z)}\big[D_{\textrm{KL}}(p(y\mid x,z)\,\|\,p(y\mid z))\big]$，再由马尔可夫性将 $p(y\mid x,z)$ 化简为 $p(y\mid x)$。$\blacksquare$
+**证明**。按两种顺序用链式法则展开 $I(Y;X,Z)$：$I(Y;Z)+I(Y;X\mid Z)=I(Y;X)+I(Y;Z\mid X)$。由马尔可夫性 $I(Y;Z\mid X)=0$。将剩余条件互信息写成 KL 形式得 $I(Y;X\mid Z)=\mathbb{E}_{(x,z)}\big[D_{\textrm{KL}}(p(y\mid x,z)\,\|\,p(y\mid z))\big]$，再由马尔可夫性将 $p(y\mid x,z)$ 化简为 $p(y\mid x)$。$\blacksquare$
 
 <!--en:0870d5ca-->
-将 :eqref:`eq_mdl-ib-as-rd` 代入目标把 :eqref:`eq_mdl-ib_lagrangian` 化为 $I(X;Z)+\beta\,\mathbb{E}[d(X,Z)]-\beta I(X;Y)$，其中失真为 $d(x,z)=D_{\textrm{KL}}(p(y\mid x)\,\|\,p(y\mid z))$。由于末尾项 $\beta I(X;Y)$ 不依赖编码器，信息瓶颈正是率失真问题的 拉格朗日形式。它不再要求设计者手工构造失真度量，而是由标签自动提供：只要编码 $z$ 预测 $Y$ 与 $x$ 一样准，它就是 $x$ 的忠实表示。不过不同于普通率失真，此处的失真通过 $p(y\mid z)$ 依赖于编码器本身，使优化困难得多。
+将 :eqref:`eq_mdl-ib-as-rd` 代入目标把 :eqref:`eq_mdl-ib_lagrangian` 化为 $I(X;Z)+\beta\,\mathbb{E}[d(X,Z)]-\beta I(X;Y)$，其中失真为 $d(x,z)=D_{\textrm{KL}}(p(y\mid x)\,\|\,p(y\mid z))$。由于末尾项 $\beta I(X;Y)$ 不依赖编码器，信息瓶颈正是率失真问题的拉格朗日函数形式。它不再要求设计者手工构造失真度量，而是由标签自动提供：只要编码 $z$ 预测 $Y$ 与 $x$ 一样准，它就是 $x$ 的忠实表示。不过不同于普通率失真，此处的失真通过 $p(y\mid z)$ 依赖于编码器本身，使优化困难得多。
 
 <!--en:208ec15c-->
 ### 高斯信息瓶颈
@@ -413,10 +413,10 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
 其导数从 $u=0$ 处的 $\rho^2$ 单调递减趋于 $0$，因此曲线严格凹。曲线以斜率 $\rho^2=0.81$ 离开原点：第 1 奈特输入信息最多换来 $0.81$ 奈特标签信息，随着 $I(Y;Z)$ 逼近 $I(X;Y)$，每多 1 奈特的边际收益递减。:citet:`Chechik.Globerson.Tishby.ea.2005` 证明，对高斯对而言没有任何编码器（无论线性还是非线性）能超越这条曲线，因此它是精确的最优前沿；我们直接采用这一结论而不作证明。对任意选定的 $\beta$，拉格朗日函数的极小点沿该前沿选出一个*工作点*（operating point）。
 
 <!--en:4390507e-->
-**命题（工作点与坍缩）**。 *在 $\rho^2<1$ 的高斯瓶颈中，拉格朗日函数 $u-\beta\,I(Y;Z)$ 关于 $u$ 为凸，在 $u=0$ 处的导数为 $1-\beta\rho^2$。当 $\beta\le1/\rho^2$ 时极小点为 $u=0$（常数编码器）；当 $\beta>1/\rho^2$ 时极小点及其标签信息为*
+**命题（工作点与坍缩）**。*在 $\rho^2<1$ 的高斯瓶颈中，拉格朗日函数 $u-\beta\,I(Y;Z)$ 关于 $u$ 为凸，在 $u=0$ 处的导数为 $1-\beta\rho^2$。当 $\beta\le1/\rho^2$ 时极小点为 $u=0$（常数编码器）；当 $\beta>1/\rho^2$ 时极小点及其标签信息为*
 
 <!--en:bb9b312d-->
-**证明**。 因 $I(Y;Z)$ 关于 $u$ 为凹，拉格朗日函数 $u-\beta I(Y;Z)$ 为凸，其导数为 $1-\beta\rho^2/(\rho^2+(1-\rho^2)e^{2u})$。在 $u=0$ 处该导数等于 $1-\beta\rho^2$。只要 $\beta\rho^2\le1$，导数在 $u=0$ 处非负且严格递增，因此 $u\ge0$ 上的最小值在 $u=0$ 处取得。否则令导数为零得 $\rho^2+(1-\rho^2)e^{2u}=\beta\rho^2$，即 $e^{2u}=\rho^2(\beta-1)/(1-\rho^2)$。将 $\rho^2e^{-2u}=(1-\rho^2)/(\beta-1)$ 代入 $I(Y;Z)=-\tfrac12\log(1-\rho^2+\rho^2e^{-2u})$ 即得第二个表达式。$\blacksquare$
+**证明**。因 $I(Y;Z)$ 关于 $u$ 为凹，拉格朗日函数 $u-\beta I(Y;Z)$ 为凸，其导数为 $1-\beta\rho^2/(\rho^2+(1-\rho^2)e^{2u})$。在 $u=0$ 处该导数等于 $1-\beta\rho^2$。只要 $\beta\rho^2\le1$，导数在 $u=0$ 处非负且严格递增，因此 $u\ge0$ 上的最小值在 $u=0$ 处取得。否则令导数为零得 $\rho^2+(1-\rho^2)e^{2u}=\beta\rho^2$，即 $e^{2u}=\rho^2(\beta-1)/(1-\rho^2)$。将 $\rho^2e^{-2u}=(1-\rho^2)/(\beta-1)$ 代入 $I(Y;Z)=-\tfrac12\log(1-\rho^2+\rho^2e^{-2u})$ 即得第二个表达式。$\blacksquare$
 
 <!--en:1ba7e94f-->
 前面一般性的数据处理论证保证了 $\beta\le1$ 时必然坍缩；而对 $\rho=0.9$ 的高斯对，坍缩实际一直延伸到 $\beta\le1/\rho^2=1.235$。在该阈值以下，每增加 1 奈特码率给目标加上 $1$，却至多减少 $\beta\rho^2\le1$，因为前沿斜率永不超过其初始值 $\rho^2$。超过该阈值后，增大 $\beta$ 将工作点沿前沿推向上限：$\beta=2$ 给出 $u^*=\tfrac12\ln(0.81/0.19)=0.725$ 奈特码率与 $0.484$ 奈特标签信息，而 $\beta=16$ 达到 $2.079$ 与 $0.798$ 奈特。:numref:`fig_mdl-ib-tradeoff` 在*信息平面*（information plane，横轴为码率 $I(X;Z)$、纵轴为标签信息 $I(Y;Z)$）中绘制了这条前沿及其工作点。
@@ -425,7 +425,7 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
 ![$\rho = 0.9$ 高斯瓶颈的信息平面。凹前沿描绘了每个码率 $I(X;Z)$ 下可达的最大 $I(Y;Z)$；其上方阴影区域不可行，虚线上限是数据处理极限 $I(X;Y) = -\tfrac{1}{2}\log(1-\rho^2) \approx 0.830$ 奈特。前沿以斜率 $\rho^2$ 离开原点，乘子选出斜率等于 $1/\beta$ 的点；当 $\beta\le1/\rho^2\approx1.23$ 时该点坍缩到原点。](../img/mdl-it-ib-tradeoff.svg)
 
 <!--en:f205f04a-->
-如此锐利的相变值得做数值检验：命题预测最优编码器在 $\beta=1.2$ 时什么都不留，而在 $\beta=1.25$ 时已开始保留信息。下面我们不调用闭式解，直接在 $4{,}001$ 个噪声尺度的网格上最小化 拉格朗日函数。
+如此锐利的相变值得做数值检验：命题预测最优编码器在 $\beta=1.2$ 时什么都不留，而在 $\beta=1.25$ 时已开始保留信息。下面我们不调用闭式解，直接在 $4{,}001$ 个噪声尺度的网格上最小化拉格朗日函数。
 
 <!--en:2d026be7-->
 网格搜索与闭式解吻合至千分之一奈特，恰好在命题预测的位置证实了坍缩阈值：$\beta=1.2$ 时常数编码器最优，到 $\beta=1.25$ 时编码器已保留 $0.032$ 奈特。注意，同一个噪声尺度为 $\sigma$ 的编码器也在 $D=\sigma^2/(1+\sigma^2)$ 处达到了平方误差的率失真曲线 $R(D)$。率失真按重构 $X$ 的好坏评判编码器，信息瓶颈则按预测 $Y$ 的好坏评判它。
@@ -437,13 +437,13 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
 对高斯对我们可以解析算出瓶颈目标中的两个互信息；在真实数据上两者都算不出来，因为真实联合分布未知——我们只能观测样本 $(x,y)$ 以及自行选定的编码器 $p(z\mid x)$。*变分信息瓶颈*（variational information bottleneck）:cite:`Alemi.Fischer.Dillon.ea.2017` 通过将两个互信息各自替换为可从样本估计的易处理界，使该目标变得可训练。
 
 <!--en:c3497264-->
-对标签项，我们早已握有所需的下界。引入解码器 $q(y\mid z)$（从表示预测标签的分类器），其交叉熵损失为 $L_Z=\mathbb{E}[-\log q(Y\mid Z)]$。对变量对 $(Z,Y)$ 应用损失凭证 :eqref:`eq_mdl-info-certificate` 立刻得 $I(Y;Z)\ge H(Y)-L_Z$。
+对标签项，我们早已握有所需的下界。引入解码器 $q(y\mid z)$（从表示预测标签的分类器），其交叉熵损失为 $L_Z=\mathbb{E}[-\log q(Y\mid Z)]$。对变量对 $(Z,Y)$ 应用损失凭证（:eqref:`eq_mdl-info-certificate`） 立刻得 $I(Y;Z)\ge H(Y)-L_Z$。
 
 <!--en:48219d90-->
 因为我们要*最小化*码率 $I(X;Z)$，所以反过来需要它的一个上界。将码率写成条件形式（:eqref:`eq_mdl-mi-conditional-form`），即 $I(X;Z)=\mathbb{E}_x\big[D_{\textrm{KL}}(p(z\mid x)\,\|\,p(z))\big]$。虽然编码器 $p(z\mid x)$ 已知，但聚合边缘分布 $p(z)$ 未知，因为它是在未知数据分布上对 $p(z\mid x)$ 取平均得到的。将 $p(z)$ 替换为任意选定的固定先验密度 $r(z)$（如标准正态）。利用恒等式 $\log\frac{p(z\mid x)}{r(z)}=\log\frac{p(z\mid x)}{p(z)}+\log\frac{p(z)}{r(z)}$ 并对 $x$ 与 $z$ 取期望，得
 
 <!--en:3b2c638d-->
-所选先验 $r$ 与真实边缘分布 $p(z)$ 之间的任何失配都只会放大码率上界；练习 :exref:`ex_mdl-mutual-information-vae-rate` 对高斯编码器显式算出了这一差距。合并两条界可见，:eqref:`eq_mdl-vib-rate-bound` 左端的 KL 项加上 $\beta L_Z$ 在相差常数 $\beta H(Y)$ 的意义下从上方界定了瓶颈目标 :eqref:`eq_mdl-ib_lagrangian`。由于两项都是训练样本上的简单期望，神经网络可以直接用随机梯度下降最小化这一上界。
+所选先验 $r$ 与真实边缘分布 $p(z)$ 之间的任何失配都只会放大码率上界；练习 :exref:`ex_mdl-mutual-information-vae-rate` 对高斯编码器显式算出了这一差距。合并两条界可见，:eqref:`eq_mdl-vib-rate-bound` 左端的 KL 项加上 $\beta L_Z$ 在相差常数 $\beta H(Y)$ 的意义下从上方界定了瓶颈目标（:eqref:`eq_mdl-ib_lagrangian`）。由于两项都是训练样本上的简单期望，神经网络可以直接用随机梯度下降最小化这一上界。
 
 <!--en:17f259a8-->
 任何训练过变分自编码器的人都会立刻认出 :eqref:`eq_mdl-vib-rate-bound` 的左端。变分自编码器（:numref:`sec_diffusion-latent`）正是输入充当自身标签的同一构造：编码器 $p(z\mid x)$、固定先验 $r(z)$，以及从 $z$ 重构 $x$（而非预测另行给出的类别标签）的解码器。其训练损失是重构误差加上加权 KL 惩罚。透过我们的视角，这一 KL 惩罚正是码率的上界，限制了潜在编码最多能存储多少关于输入的奈特，而重构误差则扮演失真的角色。唯一不同的是权衡权重的摆放位置：:eqref:`eq_mdl-ib_lagrangian` 用 $\beta$ 乘以保留信息项，而变分自编码器把权重放在 KL 码率项上，因此那里较大的 KL 权重对应这里较小的 $\beta$。
@@ -461,14 +461,14 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
 ## 练习
 
 <!--en:b9514c15-->
-1. [code] **罕见词对与 PMI**。 点互信息 :eqref:`eq_mdl-pmi_def` 根据两个词的频率校正共现计数（:numref:`subsec_mdl-pmi`）。
+1. [code] **罕见词对与 PMI**。点互信息（:eqref:`eq_mdl-pmi_def`） 根据两个词的频率校正共现计数（:numref:`subsec_mdl-pmi`）。
     1. 证明 $\textrm{pmi}(x, y) \leq \min\{-\log p_X(x), -\log p_Y(y)\}$。两个上界分别在何时达到？
-    1. 向 `counts` 中加入第四个首词 *sri* 与第四个次词 *lanka*，它们仅在二元词对“sri lanka”中出现，计数为 $2$。重新计算“new york”、“machine learning”、“the day”与“sri lanka”的 pmi，再将计数改为 $1$ 重复计算。零计数会导致 $\textrm{pmi} = -\infty$ 并使 `(p * pmi).sum()` 返回 `nan`，因此请像 `mutual_information` 那样把求和限制在非零单元格上。
+    1. 向 `counts` 中加入第四个首词 *sri* 与第四个次词 *lanka*，它们仅在二元词对“sri lanka”中出现，计数为 $2$。重新计算“new york”、“machine learning”、“the day”与“sri lanka”的 pmi，再将计数改为 $1$ 重复计算。零计数会导致 $\textrm{pmi} = -\infty$ 并使 `(p * pmi).sum()` 返回 `nan`，因此应像 `mutual_information` 那样把求和限制在非零单元格上。
     1. 比较“new york”与“sri lanka”对 $I(X;Y)$ 的贡献 $p_{X,Y}(x, y)\,\textrm{pmi}(x, y)$。随后给每个计数加 $1$ 并重新计算两者的 pmi。你会用哪种得分来给词语搭配排序，为什么？
    :exlabel:`ex_mdl-mutual-information-rare-pairs`
 
 <!--en:967370ca-->
-1. **信息与可用信息**。 标签 $Y$ 是均匀比特。给定 $Y = 0$ 时输入 $X \in \mathbb{R}^2$ 均匀分布在半径为 $1$ 的圆周上；给定 $Y = 1$ 时均匀分布在半径为 $2$ 的圆周上。某表示计算 $Z = \|X\|^2$。
+1. **信息与可用信息**。标签 $Y$ 是均匀比特。给定 $Y = 0$ 时输入 $X \in \mathbb{R}^2$ 均匀分布在半径为 $1$ 的圆周上；给定 $Y = 1$ 时均匀分布在半径为 $2$ 的圆周上。某表示计算 $Z = \|X\|^2$。
     1. 证明尽管 $x \mapsto \|x\|^2$ 不可逆，仍有 $I(Y;Z) = I(Y;X) = \ln 2$。:numref:`subsec_mdl-dpi` 中数据处理不等式的哪条取等条件成立？
     1. 证明没有任何线性分类器 $\hat y = \mathbf{1}(\mathbf{w}^\top \mathbf{x} + b > 0)$ 能正确分类所有输入，而 $Z$ 上的单个阈值可以。
     1. 网络各层构成马尔可夫链 $X \to Z_1 \to Z_2 \to \cdots$。证明读取 $Z_\ell$ 的任意类型最优分类器的错误率不可能随 $\ell$ 增大而下降。然而拟合在 $Z_\ell$ 上的线性分类器准确率却常常随 $\ell$ 上升。为何这里没有矛盾？
@@ -480,7 +480,7 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
    :exlabel:`ex_mdl-mutual-information-usable-information`
 
 <!--en:d6f095fe-->
-1. **协同效应与 Venn 图**。 设 $X$ 与 $Y$ 是独立均匀比特，$Z = X \oplus Y$ 为其异或，本节已算出 $I(X;Y) = 0$ 与 $I(X;Y \mid Z) = \ln 2$。
+1. **协同效应与 Venn 图**。设 $X$ 与 $Y$ 是独立均匀比特，$Z = X \oplus Y$ 为其异或，本节已算出 $I(X;Y) = 0$ 与 $I(X;Y \mid Z) = \ln 2$。
     1. 马尔可夫链 $X \to Z \to Y$、$X \to Y \to Z$ 与 $Y \to X \to Z$ 中哪些成立？因此数据处理不等式对这个三元组说明了什么？
     1. 在 :numref:`fig_mdl-mi-overlap` 的三变量版本中，三个圆盘的公共面积将是*交互信息*（interaction information）$I(X;Y;Z) = I(X;Y) - I(X;Y \mid Z)$。证明 $I(X;Y;Z) = H(X) + H(Y) + H(Z) - H(X,Y) - H(X,Z) - H(Y,Z) + H(X,Y,Z)$，从而推出 $I(X;Y;Z)$ 关于三个参数对称。
     1. 对 (a) 中的三元组以及单个均匀比特的三份副本 $X = Y = Z$ 分别计算 $I(X;Y;Z)$。这两个数值对熵的三圆盘图示意味着什么？
@@ -489,7 +489,7 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
    :exlabel:`ex_mdl-mutual-information-synergy-conditioning-can-create`
 
 <!--en:da4042cd-->
-1. [code] **由 $f$-散度导出数据处理不等式**。 对将输入映射为随机输出的任意信道 $\kappa$ 以及输入的任意两个分布 $P$ 与 $Q$，输出分布对每一种 $f$-散度均满足 $D_f(P\kappa\,\|\,Q\kappa)\le D_f(P\,\|\,Q)$（:numref:`subsec_mdl-f-div-data-processing`）。KL 散度与 $\chi^2(P\|Q)=\sum_x p(x)^2/q(x)-1$ 是其中两种。
+1. [code] **由 $f$-散度导出数据处理不等式**。对将输入映射为随机输出的任意信道 $\kappa$ 以及输入的任意两个分布 $P$ 与 $Q$，输出分布对每一种 $f$-散度均满足 $D_f(P\kappa\,\|\,Q\kappa)\le D_f(P\,\|\,Q)$（:numref:`subsec_mdl-f-div-data-processing`）。KL 散度与 $\chi^2(P\|Q)=\sum_x p(x)^2/q(x)-1$ 是其中两种。
     1. 设 $X\to Y\to Z$ 是马尔可夫链。取 $P=P_{X,Y}$、$Q=P_X\otimes P_Y$，以及将 $(x,y)$ 映射为 $(x,z)$（其中 $z\sim p(z\mid y)$）的信道 $\kappa$。证明 $P\kappa=P_{X,Z}$ 与 $Q\kappa=P_X\otimes P_Z$，从而推出 $I(X;Z)\le I(X;Y)$。
     1. 这条路线没有给出本节数据处理命题的哪一部分？
     1. 对翻转概率分别为 $0.1$ 与 $0.2$ 的串联两次翻转，计算第二次翻转前后每张联合表到其边缘乘积的 KL 散度与 $\chi^2$ 散度。
@@ -497,27 +497,27 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
    :exlabel:`ex_mdl-mutual-information-dpi-from-f-divergence`
 
 <!--en:6c786c14-->
-1. **Fano 不等式及其逆界**。 ● Fano 不等式（:eqref:`eq_mdl-fano`）从下方界定了对取值有 $k$ 种的标签 $Y$ 的任意估计 $\hat Y = g(X)$ 的错误率。
+1. **Fano 不等式及其逆界**。● Fano 不等式（:eqref:`eq_mdl-fano`）从下方界定了对取值有 $k$ 种的标签 $Y$ 的任意估计 $\hat Y = g(X)$ 的错误率。
     1. 令 $\hat Y(x) = \arg\max_y p(y \mid x)$ 为最可能的标签。证明其错误率满足 $P_e \leq 1 - e^{-H(Y \mid X)}$。提示：先用 $\sum_y p(y \mid x)^2=\mathbb{E}[p(Y\mid X)\mid X=x]$ 从下方界定 $\max_y p(y \mid x)$，再对 $\mathbb{E}[p(Y\mid X)]=\mathbb{E}\big[e^{\log p(Y\mid X)}\big]$ 应用一次 Jensen 不等式。
-    1. 某观测 $X$ 携带关于 $10{,}000$ 个均衡类别标签 $Y$ 的 $I(X;Y) = 9$ 奈特信息。结合 :eqref:`eq_mdl-fano` 与 (a) 将最优分类器的错误率夹在一个区间内。不等式（:eqref:`eq_mdl-fano`）对 $P_e$ 没有闭式解，请数值求解。这个区间的宽度对于“仅凭互信息预测下游错误率”说明了什么？
+    1. 某观测 $X$ 携带关于 $10{,}000$ 个均衡类别标签 $Y$ 的 $I(X;Y) = 9$ 奈特信息。结合 :eqref:`eq_mdl-fano` 与 (a) 将最优分类器的错误率夹在一个区间内。不等式（:eqref:`eq_mdl-fano`）对 $P_e$ 没有闭式解，需数值求解。这个区间的宽度对于“仅凭互信息预测下游错误率”说明了什么？
    :exlabel:`ex_mdl-mutual-information-fano-converse`
 
 <!--en:e39471f2-->
-1. **损失凭证与 Fano 不等式**。 某 $k=10$ 均衡类别分类器的测试错误率为 $P_e=0.08$，测试损失为 $L=0.30$ 奈特。
-    1. Fano 不等式（:eqref:`eq_mdl-fano`）与损失凭证 :eqref:`eq_mdl-info-certificate` 各自能证明多少奈特的 $I(X;Y)$？
+1. **损失凭证与 Fano 不等式**。某 $k=10$ 均衡类别分类器的测试错误率为 $P_e=0.08$，测试损失为 $L=0.30$ 奈特。
+    1. Fano 不等式（:eqref:`eq_mdl-fano`）与损失凭证（:eqref:`eq_mdl-info-certificate`） 各自能证明多少奈特的 $I(X;Y)$？
     1. 对错误概率为 $P_e$ 的任意估计 $\hat Y=g(X)$，令模型 $q(y\mid x)$ 把 $1-P_e$ 的概率放在 $y=g(x)$ 上，并将 $P_e$ 均匀分摊到其余 $k-1$ 个标签上。证明其交叉熵损失为 $H_b(P_e)+P_e\log(k-1)$，从而 Fano 不等式正是该模型的损失凭证。它是 :numref:`subsec_mdl-loss-certificate` 中评估的四个模型中的哪一个？
     1. (a) 中的分类器报告的损失小于 (b) 由其硬决策构造出的模型。它的置信度必须怎样表现才能做到这一点？给出一个带二元标签的变量对 $(X,Y)$ 以及错误率为 $P_e$、证明的信息量严格大于 Fano 不等式的模型。
    :exlabel:`ex_mdl-mutual-information-certificate-and-fano`
 
 <!--en:814ffd62-->
-1. **二元信道**。 ● 使用以奈特计的二元熵 $H_b$。
+1. **二元信道**。● 使用以奈特计的二元熵 $H_b$。
     1. *Z 信道*原样通过 $0$，并以概率 $\tfrac12$ 把 $1$ 变成 $0$。将 $I(X;Y)=H(Y)-H(Y\mid X)$ 计算为 $a=P(X=1)$ 的函数，证明它在 $a=\tfrac25$ 处取最大值，等于 $\ln\tfrac54$ 奈特。为什么最优输入发送不可靠符号的频率低于一半，却又不是从不发送？
-    1. 某特征取值 $\pm 1$ 并经过丢弃率为 $\alpha$ 的暂退法（以概率 $\alpha$ 置为 $0$，否则按比例缩放）。证明这条*二元擦除信道*的容量为 $(1 - \alpha)\ln2$ 奈特。
+    1. 某特征取值 $\pm 1$ 并经过暂退概率为 $\alpha$ 的暂退法（以概率 $\alpha$ 置为 $0$，否则按比例缩放）。证明这条*二元擦除信道*的容量为 $(1 - \alpha)\ln2$ 奈特。
     1. 求出使二元对称信道容量与 $\alpha = 0.5$ 暂退法相等的翻转概率 $\delta$。为什么翻转比特比擦除比特消耗更多容量？
    :exlabel:`ex_mdl-information-theory-binary-channels`
 
 <!--en:2eb79670-->
-1. **高斯信道**。 设 $Y=X+N$，其中噪声 $N\sim\mathcal N(0,\sigma_N^2)$ 与 $X$ 独立，且输入满足功率约束 $\mathbb{E}[X^2]\le P$。
+1. **高斯信道**。设 $Y=X+N$，其中噪声 $N\sim\mathcal N(0,\sigma_N^2)$ 与 $X$ 独立，且输入满足功率约束 $\mathbb{E}[X^2]\le P$。
     1. 证明对具有密度的任意输入有 $I(X;Y)=h(Y)-h(N)$。
     1. 在方差为 $s^2$ 的密度中，高斯分布具有最大微分熵 $\tfrac12\log(2\pi e s^2)$。利用此结论证明 $h(Y)\le\tfrac12\log\big(2\pi e(P+\sigma_N^2)\big)$，从而容量为 $C=\tfrac12\log(1+P/\sigma_N^2)$，由高斯输入达到。
     1. 在信噪比 $P/\sigma_N^2=1,10,100$ 处分别以奈特和比特计算 $C$。证明在高信噪比下，$P$ 每翻倍一次约增加 $\tfrac12\ln2$ 奈特（半比特）。
@@ -525,7 +525,7 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
    :exlabel:`ex_mdl-mutual-information-gaussian-channel`
 
 <!--en:5157012c-->
-1. **变分自编码器的码率界**。 设 $X\sim\mathcal N(0,1)$，编码器如 :numref:`subsec_mdl-gaussian-bottleneck` 取 $Z=X+\sigma\epsilon$（即 $p(z\mid x)=\mathcal N(z;x,\sigma^2)$），先验取 $r=\mathcal N(0,1)$。利用 $D_{\textrm{KL}}\big(\mathcal N(\mu,s^2)\,\|\,\mathcal N(0,1)\big)=\tfrac12(\mu^2+s^2-1-\log s^2)$。
+1. **变分自编码器的码率界**。设 $X\sim\mathcal N(0,1)$，编码器如 :numref:`subsec_mdl-gaussian-bottleneck` 取 $Z=X+\sigma\epsilon$（即 $p(z\mid x)=\mathcal N(z;x,\sigma^2)$），先验取 $r=\mathcal N(0,1)$。利用 $D_{\textrm{KL}}\big(\mathcal N(\mu,s^2)\,\|\,\mathcal N(0,1)\big)=\tfrac12(\mu^2+s^2-1-\log s^2)$。
     1. 计算 :eqref:`eq_mdl-vib-rate-bound` 中的三项并核对恒等式。在 $\sigma=1$ 时 KL 惩罚把码率高估了多少奈特？
     1. 将编码缩放为 $Z'=Z/\sqrt{1+\sigma^2}$。证明 $I(X;Z')=I(X;Z)$ 且该界此时取等号。
     1. 码率不依赖于编码的单位，而该界依赖。对给定编码器，哪一个先验 $r$ 使该界取等号？因此最小化 KL 惩罚除了降低码率之外，还对编码施加了什么作用？
@@ -658,7 +658,7 @@ $I(X; Y)$ 在所有结果对上取平均，而单个结果对 $(x, y)$ 的对数
 不同于随单位平移的微分熵 $h(X)$ 或在非线性拉伸下改变的线性相关系数 $\rho(X, Y)$，互信息在变量的任意可逆变换下保持不变：
 
 <!--en:f3dc5902-->
-- **为何 雅可比因子抵消**：对光滑双射 $\tilde{x} = \phi(x)$ 与 $\tilde{y} = \psi(y)$，联合密度变换为 $p_{\tilde{X},\tilde{Y}}(\tilde{x}, \tilde{y}) = p_{X,Y}(x, y)|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$，边缘乘积 $p_{\tilde{X}}(\tilde{x})p_{\tilde{Y}}(\tilde{y})$ 乘上完全相同的两个 雅可比因子，在比值 $\frac{p_{\tilde{X},\tilde{Y}}}{p_{\tilde{X}}p_{\tilde{Y}}}$ 中抵消。
+- **为何雅可比因子抵消**：对光滑双射 $\tilde{x} = \phi(x)$ 与 $\tilde{y} = \psi(y)$，联合密度变换为 $p_{\tilde{X},\tilde{Y}}(\tilde{x}, \tilde{y}) = p_{X,Y}(x, y)|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$，边缘乘积 $p_{\tilde{X}}(\tilde{x})p_{\tilde{Y}}(\tilde{y})$ 乘上完全相同的两个雅可比因子，在比值 $\frac{p_{\tilde{X},\tilde{Y}}}{p_{\tilde{X}}p_{\tilde{Y}}}$ 中抵消。
 
 <!--en:94cb1038-->
 - **$\rho = 0.9$ 高斯对上的具体演示**：施加三次双射 $X \mapsto X^3$ 使 $I(X^3; Y) = I(X; Y) = 0.830\text{ nats}$ 纹丝不动，而线性相关系数从 $\rho = 0.900$ 跌至 $\frac{\mathbb{E}[X^3 Y]}{\sqrt{\textrm{Var}(X^3)\textrm{Var}(Y)}} = \frac{3\rho}{\sqrt{15}} = 0.697$。
@@ -796,7 +796,7 @@ Shannon 关于通信与有损压缩的两条基本操作极限，是互信息上
 对以概率 $\delta \in [0, 1]$ 独立翻转每个传输比特的二元对称信道，$p(y \mid x)$ 每行的熵都是 $H_b(\delta)$，因此 $I(X; Y) = H(Y) - H_b(\delta)$ 在 $Y$（从而 $X$）均匀（$\tfrac12, \tfrac12$）时取最大值：
 
 <!--en:3e0b5023-->
-::: {.slide title="高斯率失真：每多 1 比特将均方根误差减半"}
+::: {.slide title="高斯率失真：每 1 比特将均方根误差减半"}
 
 <!--en:ff022d96-->
 [在有损编码器上最小化]{.kicker}
@@ -856,7 +856,7 @@ Shannon 关于通信与有损压缩的两条基本操作极限，是互信息上
 - **变分信息瓶颈（VIB）与 VAE**：当 $p(z)$ 未知时，用先验 $r(z) = \mathcal{N}(0, I)$ 替换它给出码率上界 $\mathbb{E}_x[D_{\textrm{KL}}(p(z \mid x) \| r(z))] = I(X; Z) + D_{\textrm{KL}}(p(z) \| r(z)) \ge I(X; Z)$——正是变分自编码器的 KL 正则项。
 
 <!--en:ec8af6e0-->
-::: {.slide title="概念检验：级联信道、容量与信息瓶颈"}
+::: {.slide title="概念自测：级联信道、容量与信息瓶颈"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -874,13 +874,13 @@ Shannon 关于通信与有损压缩的两条基本操作极限，是互信息上
 3. **高斯瓶颈工作点**：对 $\rho = 0.9$（$\rho^2 = 0.81$）的高斯对，计算权衡乘子 $\beta = 2$ 时的最优码率 $u^* = I(X; Z)^*$ 与保留的标签信息 $I(Y; Z)^*$。
 
 <!--en:29b5f4fc-->
-::: {.slide title="概念检验：级联信道、容量与信息瓶颈（续）"}
+::: {.slide title="概念自测：级联信道、容量与信息瓶颈（续）"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:61ccedf4-->
 1. **级联翻转**：$I(X; Y) = \ln 2 - H_b(0.1) = 0.368\text{ nats}$。合成翻转概率为 $0.1(0.8) + 0.9(0.2) = 0.26$，因此 $I(X; Z) = \ln 2 - H_b(0.26) = 0.120\text{ nats}$。由马尔可夫链 $X \to Y \to Z$ 有 $I(X; Z \mid Y) = 0$，链式法则给出 $I(X; Y \mid Z) = 0.368 - 0.120 = 0.248\text{ nats}$。

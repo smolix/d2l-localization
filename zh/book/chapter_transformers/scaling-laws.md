@@ -1,11 +1,11 @@
 <!--en:b7e6a72e-->
-# 缩放律
+# 缩放定律
 
 <!--en:c4c0d6c2-->
 在预训练 Transformer 语言模型（:numref:`sec_gpt`）时，有两个宏观量决定了算力账单：$L$ 个 Transformer 块中的**非嵌入参数量 $N$**，以及流经优化器的**训练词元数 $D$**。由于每个词元在每个参数上需要可预测次数的浮点运算（FLOPs），固定的训练算力预算 $C$（单位为 FLOPs）就在模型规模 $N$ 与数据预算 $D$ 之间形成了直接权衡：我们应该用更少步数训练更大的模型，还是在更多词元上训练更小的模型？
 
 <!--en:71ccda42-->
-经验**神经缩放律** :cite:`kaplan2020scaling` 揭示，验证交叉熵损失在横跨多个数量级的 $N$ 与 $D$ 上服从平滑的幂律曲面 $\mathcal{L}(N, D)$。随后 :citet:`hoffmann2022training` 证明，在固定预训练算力 $C \approx 6 N D$ 下最小化损失，需要按**相同比例**缩放模型参数 $N^*(C)$ 与训练词元 $D^*(C)$（$N^* \propto C^{1/2}, D^* \propto C^{1/2}$，每个参数对应 $D^* / N^* \approx 20$ 个词元，:numref:`fig_mdl-transformers-chinchilla`）。本节推导参数盘点公式 $N \approx 12 L d^2$ 与浮点运算规则 $C \approx 6 N D$，用精确算子计数器验证二者，在 WikiText-103 上运行覆盖 5 种规模、3 种词元预算的 15 模型缩放网格，并解释为何将**推理成本**纳入考量会促使现代开源模型把较小模型训练至远超 Chinchilla 比例。
+经验**神经缩放定律** :cite:`kaplan2020scaling` 揭示，验证交叉熵损失在横跨多个数量级的 $N$ 与 $D$ 上服从平滑的幂律曲面 $\mathcal{L}(N, D)$。随后 :citet:`hoffmann2022training` 证明，在固定预训练算力 $C \approx 6 N D$ 下最小化损失，需要按**相同比例**缩放模型参数 $N^*(C)$ 与训练词元 $D^*(C)$（$N^* \propto C^{1/2}, D^* \propto C^{1/2}$，每个参数对应 $D^* / N^* \approx 20$ 个词元，:numref:`fig_mdl-transformers-chinchilla`）。本节推导参数盘点公式 $N \approx 12 L d^2$ 与浮点运算规则 $C \approx 6 N D$，用精确算子计数器验证二者，在 WikiText-103 上运行覆盖 5 种规模、3 种词元预算的 15 模型缩放网格，并解释为何将**推理成本**纳入考量会促使现代开源模型把较小模型训练至远超 Chinchilla 比例。
 
 <!--en:b9a7e99d-->
 ## 计算参数量（$N \approx 12 L d^2$）与浮点运算量（$C \approx 6 N D$）
@@ -99,7 +99,7 @@ XLA 的代价分析会在 CPU 上统计已编译程序的浮点运算次数。
 ## 算力最优分配（Chinchilla 缩放）
 
 <!--en:fa3d0698-->
-### Chinchilla 参数化缩放律
+### Chinchilla 参数化缩放定律
 
 <!--en:dcf8a1fa-->
 :citet:`hoffmann2022training`（以及 :citet:`Besiroglu.Erdil.Barnett.ea.2024` 的重新拟合）将验证损失曲面 $\mathcal{L}(N, D)$ 建模为不可约文本熵下界 $L_\infty$ 与关于 $N$ 和 $D$ 的两项幂律惩罚之和：
@@ -114,13 +114,13 @@ XLA 的代价分析会在 CPU 上统计已编译程序的浮点运算次数。
 其中
 
 <!--en:3c95af28-->
-![采用下文引入的 Besiroglu 等（2024）重新拟合常数的 Chinchilla 缩放律在参数量与训练词元数平面上的损失等高线。虚线：等算力预算 $C = 6ND$；圆点：各预算下的算力最优模型；橙线：算力最优路径。Chinchilla 的方块恰好落在其预算的最优点上（遮住了对应圆点）；而预算与 Chinchilla 相近的 Llama 3 8B 远离该路径，规模仅为最优规模的十分之一。](../img/mdl-transformers-chinchilla.svg)
+![采用下文引入的 Besiroglu 等（2024）重新拟合常数的 Chinchilla 缩放定律在参数量与训练词元数平面上的损失等高线。虚线：等算力预算 $C = 6ND$；圆点：各预算下的算力最优模型；橙线：算力最优路径。Chinchilla 的方块恰好落在其预算的最优点上（遮住了对应圆点）；而预算与 Chinchilla 相近的 Llama 3 8B 远离该路径，规模仅为最优规模的十分之一。](../img/mdl-transformers-chinchilla.svg)
 
 <!--en:fa5e0893-->
 由于 $\alpha \approx \beta \approx 0.34\text{--}0.37$，指数满足 $a \approx b \approx 0.5$：当训练算力 $C$ 增至 $100\times$ 时，模型规模 $N^*$ 与训练词元数 $D^*$ 均增至 $\sim 10\times$，从而使算力最优比例 $D^* / N^* \approx 20$ 词元/参数大致保持不变。
 
 <!--en:c3d85ec4-->
-这并非该问题的首个答案。两年前，:citet:`kaplan2020scaling` 拟合了同类型的幂律，结论却是新增算力应大部分投入模型：$N^* \propto C^{0.73}$，留给数据的只有 $D^* \propto C^{0.27}$（:numref:`fig_mdl-transformers-kaplan-chinchilla`）。两项研究分歧的主因在于学习率调度。Kaplan 等对所有运行使用同一条调度，并从尚未完成衰减的中间检查点读取较小词元预算的损失。这会让较少词元上的训练显得比实际更差，从而显得数据带来的帮助偏小。此外他们的模型也较小，至多 $1.5\textrm{B}$ 参数。Hoffmann 等则训练了高达 $16\textrm{B}$ 参数的模型，并将余弦调度与每次运行的长度相匹配。上面我们的网格也采取了同样做法，因此 15 次运行各自拥有独立的余弦周期（练习 :exref:`ex_scaling-laws-frozen-learning-rate` 测量了不这样做的后果）。
+这并非该问题的首个答案。两年前，:citet:`kaplan2020scaling` 拟合了同类型的幂律，结论却是新增算力应大部分投入模型：$N^* \propto C^{0.73}$，留给数据的只有 $D^* \propto C^{0.27}$（:numref:`fig_mdl-transformers-kaplan-chinchilla`）。两项研究分歧的主因在于学习率调度。Kaplan 等对所有运行使用同一条调度，并从尚未完成衰减的中间检查点读取较小词元预算的损失。这会让较少词元上的训练显得比实际更差，从而显得数据带来的帮助偏小。此外他们的模型也较小，至多 $1.5\textrm{B}$ 参数。Hoffmann 等则训练了高达 $16\textrm{B}$ 参数的模型，并将余弦调度与每次运行的长度相匹配。上文网格也采取了同样做法，因此 15 次运行各自拥有独立的余弦周期（练习 :exref:`ex_scaling-laws-frozen-learning-rate` 测量了不这样做的后果）。
 
 <!--en:6bd3bd5e-->
 ![两种已发表指数 $0.73$（Kaplan 等）与 $0.5$（Hoffmann 等）下算力最优模型规模随训练算力的变化。两条直线在 $10^{18}$ FLOPs 处穿过同一模型，仅斜率取自各自论文。预算扩大 $100\times$ 时，前者要求模型扩大 $29\times$，后者仅要求扩大 $10\times$。方块标记 Chinchilla。](../img/mdl-transformers-kaplan-chinchilla.svg)
@@ -129,7 +129,7 @@ XLA 的代价分析会在 CPU 上统计已编译程序的浮点运算次数。
 下面的函数 `optimum` 在 Chinchilla 的训练预算 $C = 5.76 \times 10^{23}$ FLOPs 处分别用 Hoffmann 等发表的常数与 Besiroglu 等的重新拟合常数评估 :eqref:`eq_chinchilla_optimum`：
 
 <!--en:5168d889-->
-### 为推理而超越 Chinchilla 最优点进行训练
+### 面向推理超越 Chinchilla 最优点训练
 
 <!--en:e7c562b1-->
 为什么 Llama 3 8B（:numref:`fig_mdl-transformers-chinchilla`）在 $15\textrm{T}$ 词元上训练一个 8B 参数模型（$D / N \approx 1{,}875$ 词元/参数，接近 Chinchilla 比例的 $100\times$），而不是用相同的预训练算力 $C \approx 7 \times 10^{23}$ FLOPs 在 $1.4\textrm{T}$ 词元上训练一个 Chinchilla 最优的 $70\textrm{B}$ 模型？
@@ -141,7 +141,7 @@ XLA 的代价分析会在 CPU 上统计已编译程序的浮点运算次数。
 ## 小结
 
 <!--en:ac4cdbb6-->
-采用 SwiGLU（$d_{\textrm{ff}} \approx \frac{8}{3}d$）、宽度为 $d$ 的稠密 $L$ 层 Transformer 包含 **$N \approx 12 L d^2$** 个非嵌入矩阵参数（注意力占 $4 L d^2$，FFN 占 $8 L d^2$），在 $D$ 个词元上消耗 **$C \approx 6 N D$** 次训练浮点运算（前向 $2 N D$，反向 $4 N D$，:eqref:`eq_six_nd`）。在 **Chinchilla 缩放律** $\mathcal{L}(N, D) = L_\infty + A N^{-\alpha} + B D^{-\beta}$（:eqref:`eq_chinchilla_law`）下，固定预训练算力 $C = 6 N D$ 时最小化验证损失需按指数 $a = \beta/(\alpha+\beta) \approx 0.5$ 与 $b = \alpha/(\alpha+\beta) \approx 0.5$ 缩放参数与词元（:eqref:`eq_chinchilla_optimum`--:eqref:`eq_chinchilla_allocation`），对应 $D^* / N^* \approx 20$ 词元/参数。计入**全生命周期推理算力**（$2 N D_{\textrm{inf}}$）与服务延迟后，总算力最优点会沿等损失等高线移向更小的模型 $N$，并在每参数数百乃至数千词元上过训练。
+采用 SwiGLU（$d_{\textrm{ff}} \approx \frac{8}{3}d$）、宽度为 $d$ 的稠密 $L$ 层 Transformer 包含 **$N \approx 12 L d^2$** 个非嵌入矩阵参数（注意力占 $4 L d^2$，FFN 占 $8 L d^2$），在 $D$ 个词元上消耗 **$C \approx 6 N D$** 次训练浮点运算（前向 $2 N D$，反向 $4 N D$，:eqref:`eq_six_nd`）。在 **Chinchilla 缩放定律** $\mathcal{L}(N, D) = L_\infty + A N^{-\alpha} + B D^{-\beta}$（:eqref:`eq_chinchilla_law`）下，固定预训练算力 $C = 6 N D$ 时最小化验证损失需按指数 $a = \beta/(\alpha+\beta) \approx 0.5$ 与 $b = \alpha/(\alpha+\beta) \approx 0.5$ 缩放参数与词元（:eqref:`eq_chinchilla_optimum`--:eqref:`eq_chinchilla_allocation`），对应 $D^* / N^* \approx 20$ 词元/参数。计入**全生命周期推理算力**（$2 N D_{\textrm{inf}}$）与服务延迟后，总算力最优点会沿等损失等高线移向更小的模型 $N$，并在每参数数百乃至数千词元上过训练。
 
 <!--en:2294243a-->
 ## 练习
@@ -156,11 +156,11 @@ XLA 的代价分析会在 CPU 上统计已编译程序的浮点运算次数。
    :exlabel:`ex_scaling-laws-embedding-count`
 
 <!--en:8e91ef28-->
-3. **余弦衰减周期对比固定步数周期**。在我们的 15 次运行缩放研究中，每个预算 $s \in \{500, 1000, 2000\}$ 都运行了各自的余弦调度，在第 $s$ 步将学习率衰减至零（将调度与运行长度匹配是 :citet:`hoffmann2022training` 对 :citet:`kaplan2020scaling` 的关键修正）。对中等模型 `(192, 4, 6)` 在 `LMOptimizer` 内改用单一固定余弦周期 `num_steps=2000`，仅在第 500、1000 和 2000 步读取验证损失。在 $s = 500$ 与 $s = 1000$ 处未将学习率衰减完，会高估短运行损失多少？
+3. **余弦衰减周期对比固定步数周期**。在 15 次运行缩放研究中，每个预算 $s \in \{500, 1000, 2000\}$ 都运行了各自的余弦调度，在第 $s$ 步将学习率衰减至零（将调度与运行长度匹配是 :citet:`hoffmann2022training` 对 :citet:`kaplan2020scaling` 的关键修正）。对中等模型 `(192, 4, 6)` 在 `LMOptimizer` 内改用单一固定余弦周期 `num_steps=2000`，仅在第 500、1000 和 2000 步读取验证损失。在 $s = 500$ 与 $s = 1000$ 处未将学习率衰减完，会高估短运行损失多少？
    :exlabel:`ex_scaling-laws-frozen-learning-rate`
 
 <!--en:a47d04bb-->
-4. **将 Chinchilla 缩放律拟合到我们的 15 点网格**。使用 `scipy.optimize.minimize`（或网格搜索 + 非线性最小二乘），将 :eqref:`eq_chinchilla_law` 的参数 $(L_\infty, A, B, \alpha, \beta)$ 拟合到我们在 WikiText-103 扫描中测得的 15 个 `(N, D, val_loss)` 点上。该字节级 15 点网格得到的缩放指数 $a = \beta/(\alpha+\beta)$ 与 $b = \alpha/(\alpha+\beta)$ 是多少？
+4. **将 Chinchilla 缩放定律拟合到 15 点网格**。使用 `scipy.optimize.minimize`（或网格搜索 + 非线性最小二乘），将 :eqref:`eq_chinchilla_law` 的参数 $(L_\infty, A, B, \alpha, \beta)$ 拟合到 WikiText-103 扫描中测得的 15 个 `(N, D, val_loss)` 点上。该字节级 15 点网格得到的缩放指数 $a = \beta/(\alpha+\beta)$ 与 $b = \alpha/(\alpha+\beta)$ 是多少？
    :exlabel:`ex_scaling-laws-fit-grid`
 
 <!--en:a20fe21b-->
@@ -179,7 +179,7 @@ XLA 的代价分析会在 CPU 上统计已编译程序的浮点运算次数。
 [讨论](https://d2l.discourse.group/t/36780)
 
 <!--en:e771fb7a-->
-神经缩放律与算力最优训练（Chinchilla）<br>**N ≈ 12Ld² 与 C ≈ 6ND · 15 模型缩放网格 · IsoFLOP 等高线 · Chinchilla 最优点 · 面向推理的过训练**
+神经缩放定律与算力最优训练（Chinchilla）<br>**N ≈ 12Ld² 与 C ≈ 6ND · 15 模型缩放网格 · IsoFLOP 等高线 · Chinchilla 最优点 · 面向推理的过训练**
 
 <!--en:01b31777-->
 ::: {.slide title="为何 10²⁵ FLOP 的训练必须在启动前规划妥当"}
@@ -215,7 +215,7 @@ XLA 的代价分析会在 CPU 上统计已编译程序的浮点运算次数。
 [参数核算]{.kicker}
 
 <!--en:445b2c32-->
-::: {.slide title="为何训练每参数每词元消耗六次浮点运算"}
+::: {.slide title="为何每参数每词元训练需六次浮点运算"}
 
 <!--en:65fdc80c-->
 [C ≈ 6ND 法则]{.kicker}
@@ -276,7 +276,7 @@ HLO 代价分析报告 **$1.116 \times 6 N D$**，反向与前向之比为 **$2.
 [缩放网格设计]{.kicker}
 
 <!--en:43d4b08f-->
-为了亲身观察神经缩放律，我们训练了一个由 **15 个字节级 GPT** 组成的 $5 \times 3$ 网格，非嵌入参数量 $N$ 跨越 $43\times$，搭配三种数据预算 $D$：
+为直观观察神经缩放定律，训练由 **15 个字节级 GPT** 组成的 $5 \times 3$ 网格，非嵌入参数量 $N$ 跨越 $43\times$，搭配三种数据预算 $D$：
 
 <!--en:7e8a068b-->
 | 实验维度 | 15 次运行网格中的取值 | 范围与目的 |
@@ -333,7 +333,7 @@ HLO 代价分析报告 **$1.116 \times 6 N D$**，反向与前向之比为 **$2.
   - $N = 1.77\text{M}$ 配 $D = 16.4\text{M}$（$C = 1.7 \times 10^{14}$）：**$1.29\text{ nats}$**（仅用*一半* FLOPs 取得最低损失）。
 
 <!--en:aa7ee6b2-->
-::: {.slide title="Chinchilla 参数化缩放律"}
+::: {.slide title="Chinchilla 参数化缩放定律"}
 
 <!--en:ad7f80de-->
 [参数化损失曲面]{.kicker}
@@ -430,13 +430,13 @@ HLO 代价分析报告 **$1.116 \times 6 N D$**，反向与前向之比为 **$2.
 - **Llama 3 8B（$D = 15\text{T}$）对比等损失 34B Chinchilla 模型的回本阈值**：前期多投入的 $5.9 \times 10^{23}$ 训练 FLOPs 每生成一词元节省 $5.2 \times 10^{10}\text{ FLOPs}$，在 **$D_{\text{inf}} \approx 11.3\text{T}$ 个推理词元**后即可收回成本。
 
 <!--en:3fd13d7a-->
-::: {.slide title="概念检验：FLOP 核算与预算分配"}
+::: {.slide title="概念自测：FLOP 核算与预算分配"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:025f4585-->
-用三道计算检验对缩放律的掌握：
+用三道计算检验对缩放定律的掌握：
 
 <!--en:684dcdda-->
 1. **GPT-2 Small 算力与注意力修正**：GPT-2 Small 总参数量 $N = 124\text{M}$（$d = 768$），在上下文长度 $T = 1{,}024$ 下约训练了 $D = 10\text{B}$ 个词元。估算其 $6ND$ 训练 FLOPs 与相对注意力分数修正 $T / (6d)$。
@@ -457,10 +457,10 @@ HLO 代价分析报告 **$1.116 \times 6 N D$**，反向与前向之比为 **$2.
 2. $N^*$ 与 $D^*$ 均扩大 **$100^{0.5} = \mathbf{10\times}$**，保持 $D^* / N^* \approx 20$ 词元/参数的比例不变。
 
 <!--en:055a1c49-->
-3. 总训练算力从 $C \approx 6 N D$ 增加 $33\%$ 至 **$C \approx (2 + 2 + 4) N D = \mathbf{8 N D}$**，以换取 $O(1)$ 的每层激活内存。
+3. 总训练算力从 $C \approx 6 N D$ 增加 $33\%$ 至 **$C \approx (2 + 2 + 4) N D = \mathbf{8 N D}$**，以换取 $O(1)$ 的每层激活显存。
 
 <!--en:e3222d32-->
-::: {.slide title="小结：参数、FLOP 与 Chinchilla 缩放律"}
+::: {.slide title="小结：参数、FLOP 与 Chinchilla 缩放定律"}
 
 <!--en:c5a222f8-->
 [核心要点]{.kicker}

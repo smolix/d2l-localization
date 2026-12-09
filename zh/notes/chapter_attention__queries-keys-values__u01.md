@@ -1,0 +1,9 @@
+- `af0fe3df`: d2l-zh Tier 1 Stratum A heading: # 查询、键和值
+- `00de58de`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `8f9a1575`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `ba2c0c99`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `50e125bc`: §3.1 lowercase softmax
+- `e5d08fee`: §3.1 lowercase softmax
+- `c1dcc233`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `11a552e8`: glossary alignment: dataset -> 数据集
+- `4a322a49`: §9.1 concise impersonal slide register (omit 我们/你)

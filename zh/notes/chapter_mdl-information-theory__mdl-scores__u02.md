@@ -1,0 +1,5 @@
+- `a09f87b1`: Remove spurious space after full-width punctuation (§2.3)
+- `6c7530d9`: Remove spurious space after full-width punctuation (§2.3)
+- `3aa239e1`: Remove duplicate intra-file gloss and empty '进行' (§1.2/§3.3)
+- `bbe7e83e`: Remove spurious ASCII space between Chinese characters (§2.3)
+- `ecb8b7ed`: Canonical '核化 Stein 差异' (§5 & decisions.md)

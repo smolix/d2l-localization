@@ -1,0 +1,33 @@
+- `c0082157`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `48391ea4`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `ade9406e`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `9e4ecd91`: glossary alignment: numerical-stability -> 数值稳定性
+- `764ff8bd`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `d72194f6`: §2.4 repeat 练习 before paired :exref:; §7.1 memory-bandwidth bound -> 访存带宽受限; harmonize chapter terminology, ranges (～), and prose concision
+- `2713da21`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `65dda751`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `2eb60036`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `68692f2e`: glossary alignment: throughput -> 吞吐量; harmonize chapter terminology, ranges (～), and prose concision
+- `d13ad3d5`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `05c5a477`: §9.2 unify Empirical -> 实验
+- `8f6533fb`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `3fefa837`: §3.1 lowercase softmax
+- `dd7ffd54`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `f8d7fed5`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `7a3f7d8a`: §7.1/decisions Roofline 分析
+- `89f5080f`: §7.1 memory-bound -> 访存受限; ridge point -> 屋脊拐点
+- `35fa42c4`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `fbf0f657`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `e59d5454`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `4bd9411a`: §9.1 concise impersonal slide register (omit 我们/你); harmonize chapter terminology, ranges (～), and prose concision
+- `28347c77`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `5d907989`: §9.1 concise impersonal slide register (omit 我们/你); harmonize chapter terminology, ranges (～), and prose concision
+- `d293a506`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `6d83682e`: glossary alignment: throughput -> 吞吐量
+- `b50ce8b4`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `25efbe7f`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `142a7c07`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `929b7671`: §9.2 canonical kicker Check Your Understanding -> 检验理解
+- `7d30ecd2`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `929b7671-2`: §9.2 canonical kicker Check Your Understanding -> 检验理解
+- `c5a222f8`: §9.2 canonical kicker Key Takeaways -> 核心要点

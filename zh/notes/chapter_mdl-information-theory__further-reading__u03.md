@@ -1,0 +1,2 @@
+- `c8d02af2`: Remove empty '进行' wrapper (§1.2)
+- `6ab2338b`: Remove bureaucratic '予以' (§1.2)

@@ -1,0 +1,4 @@
+- `b2e86ac2`: Layer 1: Quarto table caption must start with ASCII ': ' (§6, §12.2)
+- `eed1a964`: Layer 1: tighten slide_title from 16 to 12 CJK chars (§7.2)
+- `fc97bf03`: Layer 1: remove slide pronoun 我们 and calqued 一个 (§1.2, §7.2)
+- `352f0bd8`: Layer 2: unify running statistics as 滑动统计量 across parameters-state-memory.md

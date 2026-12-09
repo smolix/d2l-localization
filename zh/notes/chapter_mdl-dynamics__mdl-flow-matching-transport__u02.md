@@ -1,0 +1,11 @@
+- `da05c4ed`: §3.3/§12.5 Deduplicate intra-file English gloss '（rectified flow）' (already glossed at #666805ff)
+- `22dfd93f`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `48748b9e`: §6 Drop authorial 我们 on slide
+- `87bead3e`: §6 Drop authorial 我们 on slide
+- `e8475b34`: §3.2 Align 'minibatches' to canonical '小批量'
+- `86481fc6`: §6 Replace 'vs.' with '与' in kicker
+- `8d70307b`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `03452278`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `f84d987b`: §6 Replace 'vs.' with '与' in kicker
+- `1788e907`: §3.3 Strip repeated English gloss '（Reflow）' on slide
+- `af709b4f`: §6 Replace 'vs.' with '对比' on slide

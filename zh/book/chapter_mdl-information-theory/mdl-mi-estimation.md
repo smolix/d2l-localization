@@ -53,7 +53,7 @@
 我们将该估计量实现为 `binned_mi`，并用 $b = 10$、$40$ 和 $160$ 在来自四个分布的 $200{,}000$ 个样本上测试：独立变量对、$\rho = 0.9$ 与 $\rho = 0.99$ 的高斯对，以及 :numref:`sec_mdl-mi-nonlinear-correlation` 中的抛物线对 $Y = X^2 + 0.3\,\epsilon$（线性相关为零却共享 $1.141$ 奈特）。
 
 <!--en:f1c6851c-->
-两股偏差在表中暴露无遗。当 $b = 10$ 时，每对相依变量都明显偏低：$\rho = 0.9$ 处仅约 $0.6$ 而非 $0.83$ 奈特，$\rho = 0.99$ 与抛物线对更是只有真值的一半左右。当 $b = 160$ 时，独立对被平白赋予了百分之几奈特，$\rho = 0.9$ 对甚至超过了真值——单靠粗分箱绝不可能出现过冲。在 $\rho = 0.99$、$b = 160$ 处估计值落在真值 $0.01$ 以内，但这纯粹源于正负两股误差的巧合抵消；正上方那一行已经暴露同一网格正在过冲。当真值未知时，表里没有任何信息能告诉我们该信哪一列。
+两股偏差在表中暴露无遗。当 $b = 10$ 时，每对相依变量都明显偏低：$\rho = 0.9$ 处仅约 $0.6$ 而非 $0.83$ 奈特，$\rho = 0.99$ 与抛物线对更是只有真值的一半左右。当 $b = 160$ 时，独立对凭空多出百分之几奈特，$\rho = 0.9$ 对甚至超过了真值——单靠粗分箱绝不可能出现过冲。在 $\rho = 0.99$、$b = 160$ 处估计值落在真值 $0.01$ 以内，但这纯粹源于正负两股误差的巧合抵消；正上方那一行已经暴露同一网格正在过冲。当真值未知时，表里没有任何信息能告诉我们该信哪一列。
 
 <!--en:5b2eec4f-->
 第三个弱点是对坐标敏感。对任一变量施加可逆变换不改变互信息（:numref:`sec_mdl-mi-nonlinear-correlation`），却会扭曲等宽网格。假设把 $\rho = 0.9$ 高斯对中的 $x$ 换成 $x^3$：$200{,}000$ 个标准正态样本的最大值约为 $\pm 4.5$，于是 $x^3$ 横跨约 $\pm 90$，$40$ 个等宽箱每个宽约 $4.5$，把约十分之九的样本塞进了零附近的两三个箱里。一个干净的修复是对*秩*（rank，即每个值在排序样本中的位置）分箱：任何严格递增映射都保持秩不变，而且每个秩箱自动包含相同数量的样本。
@@ -92,13 +92,13 @@ KSG 用最大坐标差（切比雪夫距离，即 $\ell_\infty$ 距离）度量�
 因为 :eqref:`eq_mdl-ksg` 中的每一项都只依赖于近邻计数，计数本身就给 KSG 的输出设定了一道硬上限。
 
 <!--en:33689d70-->
-**命题（KSG 的样本量上限）**。 *对任意不存在同点出发两个相等联合距离的 $n$ 点样本，有*
+**命题（KSG 的样本量上限）**。*对任意不存在同点出发两个相等联合距离的 $n$ 点样本，有*
 
 <!--en:fbaff4ae-->
 *当 $Y = X$ 时取等号。*
 
 <!--en:3d497165-->
-**证明**。 无距离并列时，严格比第 $m$ 个近邻更靠近点 $i$ 的样本恰好有 $m - 1$ 个。由于联合 切比雪夫距离是两个坐标距离中的较大者，这 $m - 1$ 个点每个都同时满足 $|x_j - x_i| < r_i$ 与 $|y_j - y_i| < r_i$，因而同时落在两条条带内：$n_x^{(i)} \geq m - 1$ 且 $n_y^{(i)} \geq m - 1$。因为 $\psi$ 严格递增，每个被加项至多为 $\psi(m) + \psi(n) - 2\psi(m) = \psi(n) - \psi(m)$。当 $Y = X$ 时，联合距离与边缘距离重合，两条条带都只包含盒内严格的 $m - 1$ 个点，每一项都达到上界。$\blacksquare$
+**证明**。无距离并列时，严格比第 $m$ 个近邻更靠近点 $i$ 的样本恰好有 $m - 1$ 个。由于联合切比雪夫距离是两个坐标距离中的较大者，这 $m - 1$ 个点每个都同时满足 $|x_j - x_i| < r_i$ 与 $|y_j - y_i| < r_i$，因而同时落在两条条带内：$n_x^{(i)} \geq m - 1$ 且 $n_y^{(i)} \geq m - 1$。因为 $\psi$ 严格递增，每个被加项至多为 $\psi(m) + \psi(n) - 2\psi(m) = \psi(n) - \psi(m)$。当 $Y = X$ 时，联合距离与边缘距离重合，两条条带都只包含盒内严格的 $m - 1$ 个点，每一项都达到上界。$\blacksquare$
 
 <!--en:89f60418-->
 对 $n = 2{,}000$ 与 $m = 5$，该上限为 $\psi(2000) - \psi(5) = 6.09$ 奈特，接近 $\log(n/m) = 5.99$。即便对连续 $X$ 取 $Y = X$（真实互信息无穷大），KSG 也只报告 $6.1$ 奈特，而把样本量翻倍只会把上限抬高约 $\log 2$。我们再次看到了直方图的 $\log b$ 上限，只是分箱换成了自适应邻域：近邻计数估计量最多只能报告样本所能支撑的互异邻域个数（约 $n/m$）的对数。
@@ -146,7 +146,7 @@ KSG 依赖联合密度与边缘密度在每个近邻方盒内近似恒定，而�
 :citet:`McAllester.Stratos.2020` 在不限制估计量仅依赖样本类型的情况下证明了一般定理：
 
 <!--en:ef794072-->
-> **定理（McAllester–Stratos，非正式表述）**。 任何基于 $n$ 个样本以固定置信度成立的 $I(X; Y)$ 无分布下界至多为 $O(\log n)$。
+> **定理（McAllester–Stratos，非正式表述）**。任何基于 $n$ 个样本以固定置信度成立的 $I(X; Y)$ 无分布下界至多为 $O(\log n)$。
 
 <!--en:cf8b4c36-->
 互信息的不变性正是这道壁垒背后的推手。由于对 $X$ 或 $Y$ 施加任何可逆重标记都不改变 $I(X; Y)$（:numref:`sec_mdl-mi-nonlinear-correlation`），不对坐标作任何假设的估计量必须在所有可能重标记下保持一致，于是手中只剩下重复模式可用。要突破 $O(\log n)$，估计量必须对数据作出假设。KSG 假设坐标距离有意义且密度光滑，换来一个不带有限样本保证的估计。:numref:`sec_mdl-mi-variational-bounds` 的变分界可以报出大于 $\log n$ 的数字，而我们将在 :numref:`subsec_mdl-exact-critics` 看看此时究竟能信任它们多少。
@@ -176,13 +176,13 @@ KSG 依赖联合密度与边缘密度在每个近邻方盒内近似恒定，而�
 最简单的变分界用可处理的模型 $q(x \mid y)$ 替换未知后验 $p(x \mid y)$。
 
 <!--en:b175d34a-->
-**命题（Barber–Agakov 界）**。 *对任意条件密度 $q(x \mid y)$，有*
+**命题（Barber–Agakov 界）**。*对任意条件密度 $q(x \mid y)$，有*
 
 <!--en:5e9dca84-->
 *等号成立当且仅当 $q(x \mid y) = p(x \mid y)$。对连续变量 $X$，用微分熵 $h(X)$ 替代 $H(X)$。*
 
 <!--en:70e5b252-->
-**证明**。 从 $I(X; Y) = H(X) - H(X \mid Y)$ 出发，减去 :eqref:`eq_mdl-ba_bound` 的右端：
+**证明**。从 $I(X; Y) = H(X) - H(X \mid Y)$ 出发，减去 :eqref:`eq_mdl-ba_bound` 的右端：
 
 <!--en:4442bf1c-->
 不等号来自对每个 $y$ 应用 Gibbs 不等式并关于 $P_Y$ 取平均。等号成立当且仅当对每个 $y$ 该 KL 散度为零，即 $q(x \mid y) = p(x \mid y)$。$\blacksquare$
@@ -206,13 +206,13 @@ Barber–Agakov 界 :cite:`Barber.Agakov.2003` 赋予了编码器–解码器信
 第二条界一举去掉了 Barber–Agakov 的两项要求：既不需要 $H(X)$，也不需要归一化密度 $q$。因为互信息是从联合分布到边缘乘积的 KL 散度（:numref:`sec_mdl-mutual-information`），KL 散度的任何下界都立刻界定 $I(X; Y)$。Donsker–Varadhan 界使用任意打分函数 $T$——称为*评判器*（critic，同 :numref:`sec_mdl-f-gan-dual`）——且不施加任何归一化约束。
 
 <!--en:84d548f5-->
-**命题（Donsker–Varadhan 界）**。 *对分布 $P$、$Q$ 以及任意使 $\mathbb{E}_P[T]$ 有定义且 $\mathbb{E}_Q[e^T] < \infty$ 的函数 $T$，有*
+**命题（Donsker–Varadhan 界）**。*对分布 $P$、$Q$ 以及任意使 $\mathbb{E}_P[T]$ 有定义且 $\mathbb{E}_Q[e^T] < \infty$ 的函数 $T$，有*
 
 <!--en:b82e0765-->
 *等号成立当且仅当存在常数 $c$ 使得 $T = \log \frac{dP}{dQ} + c$。当 $P \ll Q$ 且散度有限时，对 $T$ 取上确界达到 $D_{\textrm{KL}}(P \| Q)$，即 KL 散度的 Donsker–Varadhan 表示* :cite:`Donsker.Varadhan.1983`。
 
 <!--en:d0bcebbb-->
-**证明**。 若 $P$ 不关于 $Q$ 绝对连续，则左端为无穷大，不等式显然成立。否则，用评判器对 $Q$ 重加权：定义*倾斜分布*（tilted distribution）$\tilde{Q}$，其密度为 $\tilde{q}(x) = q(x)\, e^{T(x)} / Z$，其中 $Z = \mathbb{E}_Q[e^T]$ 为归一化常数。则
+**证明**。若 $P$ 不关于 $Q$ 绝对连续，则左端为无穷大，不等式显然成立。否则，用评判器对 $Q$ 重加权：定义*倾斜分布*（tilted distribution）$\tilde{Q}$，其密度为 $\tilde{q}(x) = q(x)\, e^{T(x)} / Z$，其中 $Z = \mathbb{E}_Q[e^T]$ 为归一化常数。则
 
 <!--en:47a0418a-->
 由 Gibbs 不等式成立。等号成立当且仅当 $P = \tilde{Q}$，即 $p/q = e^{T}/Z$，等价于 $T = \log(p/q) + \log Z$。$\blacksquare$
@@ -266,19 +266,19 @@ Barber–Agakov 界 :cite:`Barber.Agakov.2003` 赋予了编码器–解码器信
 下面的命题证实最小化 InfoNCE 损失证明了互信息的一个下界，并揭示 $\log N$ 上限从何而来 :cite:`Poole.Oord.Alemi.ea.2019`。
 
 <!--en:14fcad0d-->
-**命题（InfoNCE 界）**。 *对任意可测评判器 $T$ 与任意 $N \geq 1$，有*
+**命题（InfoNCE 界）**。*对任意可测评判器 $T$ 与任意 $N \geq 1$，有*
 
 <!--en:9a253bce-->
 *此外，右端至多为 $\log N$。*
 
 <!--en:39f46a17-->
-**证明**。 将各候选标记为 $y_1 = y^+, y_2, \ldots, y_N$ 并收集成一个随机候选袋 $V = (Y_1, \ldots, Y_N)$，其中负样本 $Y_{2:N}$ 与 $(X, Y_1)$ 独立。证明策略是用候选袋 $V$ 替代 $Y$，构造给定 $X$ 下候选袋的归一化条件分布，然后调用 Barber–Agakov 界。
+**证明**。将各候选标记为 $y_1 = y^+, y_2, \ldots, y_N$ 并收集成一个随机候选袋 $V = (Y_1, \ldots, Y_N)$，其中负样本 $Y_{2:N}$ 与 $(X, Y_1)$ 独立。证明策略是用候选袋 $V$ 替代 $Y$，构造给定 $X$ 下候选袋的归一化条件分布，然后调用 Barber–Agakov 界。
 
 <!--en:c8aa1ae5-->
-*步骤 1：独立负样本不增加信息。* 由互信息的链式法则（:numref:`sec_mdl-mutual-information`），$I(X; Y_1, Y_{2:N}) = I(X; Y_1) + I(X; Y_{2:N} \mid Y_1)$。因为 $Y_{2:N}$ 与 $(X, Y_1)$ 独立，给定 $Y_1$ 时它仍与 $X$ 独立。因此第二项为 $0$，得 $I(X; V) = I(X; Y)$。
+*步骤 1：独立负样本不增加信息*。由互信息的链式法则（:numref:`sec_mdl-mutual-information`），$I(X; Y_1, Y_{2:N}) = I(X; Y_1) + I(X; Y_{2:N} \mid Y_1)$。因为 $Y_{2:N}$ 与 $(X, Y_1)$ 独立，给定 $Y_1$ 时它仍与 $X$ 独立。因此第二项为 $0$，得 $I(X; V) = I(X; Y)$。
 
 <!--en:74a797fb-->
-*步骤 2：softmax 比值定义一个归一化模型。* 以下是关键计算：定义缩放后的 softmax 得分
+*步骤 2：softmax 比值定义一个归一化模型*。以下是关键计算：定义缩放后的 softmax 得分
 
 <!--en:13f02a28-->
 它取值于 $(0, N]$。记 $p(v)$ 为从 $P_Y$ 独立抽取（包含第一个槽位）的 $N$ 个元素候选袋的分布。由于全部 $N$ 个元素独立同分布，置换它们不改变 $p(v)$。因此，全部 $N$ 个比值 $e^{T(x, Y_i)} / \left(\frac{1}{N}\sum_j e^{T(x, Y_j)}\right)$ 在 $p(v)$ 下具有相同期望，因此对每个固定的 $x$ 有
@@ -287,7 +287,7 @@ Barber–Agakov 界 :cite:`Barber.Agakov.2003` 赋予了编码器–解码器信
 于是 $q(v \mid x) = p(v)\, \gamma(x, v)$ 是候选袋上的合法条件概率分布。
 
 <!--en:0463ecd4-->
-*步骤 3：对候选袋应用 Barber–Agakov 界。* 因为 $Y_1$ 的边缘分布为 $P_Y$ 且与 $Y_{2:N}$ 独立，$V$ 的边缘分布同样是 $p(v)$。将 :eqref:`eq_mdl-ba_bound` 的比值形式（利用 $I$ 的对称性交换两个变量的角色）应用于 $(X, V)$，得
+*步骤 3：对候选袋应用 Barber–Agakov 界*。因为 $Y_1$ 的边缘分布为 $P_Y$ 且与 $Y_{2:N}$ 独立，$V$ 的边缘分布同样是 $p(v)$。将 :eqref:`eq_mdl-ba_bound` 的比值形式（利用 $I$ 的对称性交换两个变量的角色）应用于 $(X, V)$，得
 
 <!--en:e469f5b6-->
 最后一个等号成立是因为 $\log \gamma$ 等于 $\log N$ 加上赋予正样本的 log-softmax 概率。结合步骤 1 即证得该界。最后，由于正样本的 softmax 概率不超过 $1$，有 $\mathcal{L}_{\textrm{NCE}} \geq 0$，从而右端至多为 $\log N$。$\blacksquare$
@@ -308,7 +308,7 @@ Barber–Agakov 界 :cite:`Barber.Agakov.2003` 赋予了编码器–解码器信
 右端是 $I$ 与 $\log N$ 的平滑最小值。当 $e^I \ll N$ 时它紧贴 $I$，当 $e^I \gg N$ 时趋近于 $\log N$，但在过渡区却早早弯折到两者下方：恰好在 $I = \log N$ 处它给出 $\log N - \log 2$，低了 $0.69$ 奈特。我们最初的直觉忘了正样本自己也坐在分母里，旁边是一众平均为 $1$ 的负样本；只有当 $e^I$ 远大于 $N$ 时，正样本才真正主导分母。
 
 <!--en:f3caa92d-->
-由于用均值替换重尾平均只是粗略启发式，我们应当实证检验 :eqref:`eq_mdl-infonce-smooth-min`。对 $N = 128$ 与 $I = 4$，尽管上限 $\ln 128 = 4.85$ 看起来还宽裕得很，它却预测仅得 $3.6$ 奈特。下面我们在一个批次中同时为全部 $N \times N$ 对样本打分：第 $i$ 行将锚点 $x_i$ 与所有 $y_j$ 配对，对角项为正样本，其余 $N - 1$ 个非对角项为负样本。尽管各行共享候选，该界依然有效（练习 :exref:`ex_mdl-mi-estimation-in-batch-negatives`）。我们对 $N = 16$、$128$ 和 $1024$（上限分别为 $2.77$、$4.85$ 和 $6.93$ 奈特）扫描 $I(X; Y)$，并将经验估计与真值对比。
+由于用均值替换重尾平均只是粗略启发式，我们应当通过实验检验 :eqref:`eq_mdl-infonce-smooth-min`。对 $N = 128$ 与 $I = 4$，尽管上限 $\ln 128 = 4.85$ 看起来还宽裕得很，它却预测仅得 $3.6$ 奈特。下面我们在一个批次中同时为全部 $N \times N$ 对样本打分：第 $i$ 行将锚点 $x_i$ 与所有 $y_j$ 配对，对角项为正样本，其余 $N - 1$ 个非对角项为负样本。尽管各行共享候选，该界依然有效（练习 :exref:`ex_mdl-mi-estimation-in-batch-negatives`）。我们对 $N = 16$、$128$ 和 $1024$（上限分别为 $2.77$、$4.85$ 和 $6.93$ 奈特）扫描 $I(X; Y)$，并将经验估计与真值对比。
 
 <!--en:9c31c223-->
 没有哪条曲线出现尖锐拐角。每条曲线都早早脱离对角线，平滑弯向各自上限，打印出的九个数值全部落在 :eqref:`eq_mdl-infonce-smooth-min` 的 $0.1$ 奈特以内。在 $I = 1$ 处，所有批次大小都在真值约 $0.1$ 奈特以内；到了 $I = 4$，批次 $128$ 只报告 $3.7$ 奈特，连 $N = 1024$ 也开始略微落后；到了 $I = 7$（刚过 $6.93$ 上限），$N = 1024$ 只报告 $6.3$。
@@ -392,21 +392,21 @@ SimCLR 等对比系统对评判器作了微调：将嵌入 $z_x$ 与 $z_y$ 归�
 ## 练习
 
 <!--en:11b8af35-->
-1. **指数化 pmi 的重尾**。 ● 设 $(X, Y)$ 为相关系数 $\rho$ 的高斯对，$I = -\tfrac{1}{2}\log(1 - \rho^2)$，$Q = P_X \otimes P_Y$。在 $Q$ 下 $e^{\textrm{pmi}}$ 对每个 $\rho$ 的均值均为 $1$，尽管当 $\rho$ 接近 $1$ 时典型独立样本对的 $e^{\textrm{pmi}}$ 接近 $0$。
-    1. 证明 $\mathbb{E}_Q[e^{2\,\textrm{pmi}}] = \int p^2/q = 1/(1 - \rho^2) = e^{2I}$，从而 $e^{\textrm{pmi}}$ 在 $Q$ 下的方差为 $e^{2I} - 1$。*提示：* 被积函数正比于精度矩阵为 $2\boldsymbol{\Sigma}^{-1} - \mathbf{I}$ 的高斯密度（其中 $\boldsymbol{\Sigma}$ 是该对的协方差矩阵），且 $\det(2\boldsymbol{\Sigma}^{-1} - \mathbf{I}) = 1$。
+1. **指数化 pmi 的重尾**。● 设 $(X, Y)$ 为相关系数 $\rho$ 的高斯对，$I = -\tfrac{1}{2}\log(1 - \rho^2)$，$Q = P_X \otimes P_Y$。在 $Q$ 下 $e^{\textrm{pmi}}$ 对每个 $\rho$ 的均值均为 $1$，尽管当 $\rho$ 接近 $1$ 时典型独立样本对的 $e^{\textrm{pmi}}$ 接近 $0$。
+    1. 证明 $\mathbb{E}_Q[e^{2\,\textrm{pmi}}] = \int p^2/q = 1/(1 - \rho^2) = e^{2I}$，从而 $e^{\textrm{pmi}}$ 在 $Q$ 下的方差为 $e^{2I} - 1$。*提示*：被积函数正比于精度矩阵为 $2\boldsymbol{\Sigma}^{-1} - \mathbf{I}$ 的高斯密度（其中 $\boldsymbol{\Sigma}$ 是该对的协方差矩阵），且 $\det(2\boldsymbol{\Sigma}^{-1} - \mathbf{I}) = 1$。
     1. 对批次作随机置换平均会留下一个仍与自身 $x$ 配对的 $y$。证明这样的不动点会给置换样本对上 $e^{\textrm{pmi}}$ 的批次均值加上 $e^{\textrm{pmi}}/N$，其期望为 $e^{2I}/N$：在 $N = 128$、$I = 2, 4, 6$ 时分别为 $0.43$、$23$ 与 $1270$。为何 `np.roll` 避免了这一问题？
-    1. 对 NWJ 评判器 $T^* = 1 + \textrm{pmi}$，证明当错配样本对为独立抽样时，批次估计的均值为 $I$，且其错配项方差为 $(e^{2I} - 1)/N$（$N = 128$、$I = 2, 4, 6$ 时标准差分别为 $0.65$、$4.8$ 与 $36$ 奈特）。证明尽管相邻项共享一个变量，代码单元中的循环移位配对 $(x_j, y_{j+1})$ 在 $N \geq 3$ 时给出完全相同的方差。*提示：* 以共享样本对为条件。
+    1. 对 NWJ 评判器 $T^* = 1 + \textrm{pmi}$，证明当错配样本对为独立抽样时，批次估计的均值为 $I$，且其错配项方差为 $(e^{2I} - 1)/N$（$N = 128$、$I = 2, 4, 6$ 时标准差分别为 $0.65$、$4.8$ 与 $36$ 奈特）。证明尽管相邻项共享一个变量，代码单元中的循环移位配对 $(x_j, y_{j+1})$ 在 $N \geq 3$ 时给出完全相同的方差。*提示*：以共享样本对为条件。
    :exlabel:`ex_mdl-mi-estimation-heavy-tails`
 
 <!--en:2fb71156-->
-1. **带高斯解码器的 Barber–Agakov 界**。 取相关系数为 $\rho$ 的标准二维高斯对（互信息为 $-\tfrac{1}{2}\log(1 - \rho^2)$）与带参数 $a \in \mathbb{R}$、$s^2 > 0$ 的解码器 $q(x \mid y) = \mathcal{N}(x; a y, s^2)$。在界 :eqref:`eq_mdl-ba_bound` 中使用微分熵 $h(X) = \tfrac{1}{2}\log(2\pi e)$。
+1. **带高斯解码器的 Barber–Agakov 界**。取相关系数为 $\rho$ 的标准二维高斯对（互信息为 $-\tfrac{1}{2}\log(1 - \rho^2)$）与带参数 $a \in \mathbb{R}$、$s^2 > 0$ 的解码器 $q(x \mid y) = \mathcal{N}(x; a y, s^2)$。在界（:eqref:`eq_mdl-ba_bound`）中使用微分熵 $h(X) = \tfrac{1}{2}\log(2\pi e)$。
     1. 将 :eqref:`eq_mdl-ba_bound` 的右端算作 $a$ 与 $s^2$ 的函数。关于两个参数最大化它，证明最大值等于真实互信息。
     1. 正文固定 $s^2 = 1$（相当于仅用平方误差训练），得到最优界 $\rho^2/2$。证明它与真实互信息之差等于 $D_{\textrm{KL}}\big(\mathcal{N}(0, 1 - \rho^2) \,\|\, \mathcal{N}(0, 1)\big)$，正如命题证明所言。当 $\rho \to 1$ 时该差距如何表现？
     1. 设 $\hat{x}(y)$ 是均方误差为 $D$ 的任意 $X$ 预测器。使用解码器 $\mathcal{N}(x; \hat{x}(y), D)$ 证明 $I(X; Y) \geq -\tfrac{1}{2}\log D$。当 $X \sim \mathcal{N}(0, v)$ 时对应的界是什么？将它与 :numref:`subsec_mdl-rate-distortion` 中 $D < v$ 的高斯率失真函数 $R(D) = \tfrac{1}{2}\log(v/D)$（即对 $X$ 的任意描述要达到平方误差 $D$ 所需的最小信息量）对比。
    :exlabel:`ex_mdl-mutual-information-ba-gaussian-decoder`
 
 <!--en:5e54e335-->
-1. **余弦评判器的温度**。 SimCLR 类系统以 $T(x, y) = s(x, y)/\tau$ 给候选打分，其中 $s(x, y) = \textrm{sim}(z_x, z_y) \in [-1, 1]$ 为余弦相似度，$\tau > 0$ 为温度。对单个锚点 $x$，记 $s_j = s(x, y_j)$（$y_1 = y^+$ 为正样本），并令 $\ell$ 为期望 :eqref:`eq_mdl-infonce_def` 内部的损失。
+1. **余弦评判器的温度**。SimCLR 类系统以 $T(x, y) = s(x, y)/\tau$ 给候选打分，其中 $s(x, y) = \textrm{sim}(z_x, z_y) \in [-1, 1]$ 为余弦相似度，$\tau > 0$ 为温度。对单个锚点 $x$，记 $s_j = s(x, y_j)$（$y_1 = y^+$ 为正样本），并令 $\ell$ 为期望（:eqref:`eq_mdl-infonce_def`）内部的损失。
     1. 证明 $\mathcal{L}_{\textrm{NCE}} \geq \log\big(1 + (N-1)e^{-2/\tau}\big)$，从而对任意 $N$ 有 $\hat{I}_{\textrm{NCE}} < 2/\tau$。在 $N = 4096$ 与 $\tau \in \{1, 0.5, 0.1\}$ 处计算上限 $\log N - \log\big(1 + (N-1)e^{-2/\tau}\big)$（应得约 $2.0$、$4.0$ 与 $8.3$ 奈特）。何时是温度而非批次大小限制了该界？
     1. 证明对每个负样本 $j \geq 2$ 有 $\partial \ell / \partial s_j = p_j/\tau$，其中 $p_j$ 是候选 $j$ 的 softmax 概率。用 $p_j$ 表示 $\partial \ell / \partial s_1$。
     1. 证明当 $\tau \to 0$ 时 $\tau \ell \to \max\{0, \max_{j \geq 2} s_j - s_1\}$，且有
@@ -417,13 +417,13 @@ SimCLR 等对比系统对评判器作了微调：将嵌入 $z_x$ 与 $z_y$ 归�
    :exlabel:`ex_mdl-mutual-information-temperature`
 
 <!--en:87a2d7d2-->
-1. **基于样本的熵下界**。 ● :numref:`subsec_mdl-mi-distribution-free` 非正式地陈述了 :citet:`McAllester.Stratos.2020` 的定理并证明了其熵版本；本题将收紧并应用该证明。从离散分布 $p$ 独立同分布抽取 $n$ 个值的样本 $S$。$S$ 的*类型*记录每个 $i \geq 1$ 下恰好在 $S$ 中出现 $i$ 次的互异值个数，而忘掉它们具体是哪些值。设 $B$ 是类型的函数，且对每个离散分布都是置信下界：对所有 $p$ 有 $P_{S \sim p^n}\big(B \leq H(p)\big) \geq 0.95$。记 $\mathcal{T}_0$ 为由 $n$ 个互异值构成的样本类型。
+1. **基于样本的熵下界**。● :numref:`subsec_mdl-mi-distribution-free` 非正式地陈述了 :citet:`McAllester.Stratos.2020` 的定理并证明了其熵版本；本题将收紧并应用该证明。从离散分布 $p$ 独立同分布抽取 $n$ 个值的样本 $S$。$S$ 的*类型*记录每个 $i \geq 1$ 下恰好在 $S$ 中出现 $i$ 次的互异值个数，而忘掉它们具体是哪些值。设 $B$ 是类型的函数，且对每个离散分布都是置信下界：对所有 $p$ 有 $P_{S \sim p^n}\big(B \leq H(p)\big) \geq 0.95$。记 $\mathcal{T}_0$ 为由 $n$ 个互异值构成的样本类型。
     1. 正文将该保证应用于 $n^2$ 个值上的均匀分布。证明任意整数 $M \geq n^2/1.9$ 同样适用，从而 $B(\mathcal{T}_0) \leq \log M$。这比 $2 \log n$ 改进了多少？
     1. 设 $p$ 在 $M = 2^{256}$ 个值上均匀分布。$n$ 至少需要多大，$2 \log n$ 才能触及 $H(p)$？这对仅凭样本测量密码学密钥的熵意味着什么？
    :exlabel:`ex_mdl-mutual-information-entropy-bounds-samples`
 
 <!--en:f351d130-->
-1. **最优 InfoNCE 评判器**。 ● 对单个锚点 $x$ 与单个候选袋 $v = (y_1, \ldots, y_N)$（$y_1 = y^+$），记 $\ell(x, v) = -\log\big(e^{T(x, y_1)} / \sum_{j=1}^N e^{T(x, y_j)}\big)$，使 :eqref:`eq_mdl-infonce_def` 的 $\mathcal{L}_{\textrm{NCE}}$ 为其期望。
+1. **最优 InfoNCE 评判器**。● 对单个锚点 $x$ 与单个候选袋 $v = (y_1, \ldots, y_N)$（$y_1 = y^+$），记 $\ell(x, v) = -\log\big(e^{T(x, y_1)} / \sum_{j=1}^N e^{T(x, y_j)}\big)$，使 :eqref:`eq_mdl-infonce_def` 的 $\mathcal{L}_{\textrm{NCE}}$ 为其期望。
     1. 证明对任意函数 $c$，将 $T(x, y)$ 替换为 $T(x, y) + c(x)$ 不改变 $\mathcal{L}_{\textrm{NCE}}$。
     1. 将候选袋随机打乱，使正样本落在均匀随机位置 $J$，其余 $N - 1$ 个位置放负样本。证明
 
@@ -435,11 +435,11 @@ SimCLR 等对比系统对评判器作了微调：将嵌入 $z_x$ 与 $z_y$ 归�
        $$\hat{I}_{\textrm{NCE}} = I(X;Y) - \mathbb{E}\left[\log \frac{1}{N}\sum_{j=1}^N e^{\textrm{pmi}(x, y_j)}\right].$$
 
        利用大数定律说明当 $I(X;Y)$ 有限时，随 $N \to \infty$ 修正项趋于零。在 $\rho = 0.99$ 与 $N = 8$ 处用蒙特卡洛估计该修正项，并与 :numref:`subsec_mdl-infonce-learned-critic` 中精确评判器值（约 $1.4$）与真值（$1.96$）的差距对比。
-    1. 近似 :eqref:`eq_mdl-infonce-smooth-min` 将负样本在平均中的占比替换为 $1$，并将 $\textrm{pmi}(x, y^+)$ 替换为 $I$。用 Jensen 不等式证明第一次替换拉低估计，第二次替换抬高估计。在 :numref:`subsec_mdl-infonce-ceiling` 的表格中，哪一种效应占了上风？
+    1. 近似（:eqref:`eq_mdl-infonce-smooth-min`） 将负样本在平均中的占比替换为 $1$，并将 $\textrm{pmi}(x, y^+)$ 替换为 $I$。用 Jensen 不等式证明第一次替换拉低估计，第二次替换抬高估计。在 :numref:`subsec_mdl-infonce-ceiling` 的表格中，哪一种效应占了上风？
    :exlabel:`ex_mdl-mutual-information-optimal-critic`
 
 <!--en:3a1672b5-->
-1. **批内负样本与对称损失**。 :numref:`subsec_mdl-infonce-learned-critic` 的代码单元对含 $N$ 对独立样本 $(x_i, y_i)$ 的批次全部 $N \times N$ 对打分，并用第 $i$ 行的非对角项作为锚点 $x_i$ 的负样本。
+1. **批内负样本与对称损失**。:numref:`subsec_mdl-infonce-learned-critic` 的代码单元对含 $N$ 对独立样本 $(x_i, y_i)$ 的批次全部 $N \times N$ 对打分，并用第 $i$ 行的非对角项作为锚点 $x_i$ 的负样本。
     1. 证明每一行都满足 InfoNCE 命题的假设：其候选 $y_j$（$j \neq i$）是从 $P_Y$ 抽取且与 $(x_i, y_i)$ 独立的样本。由此推出平均行损失 $\mathcal{L}$ 在期望上证明 $I(X; Y) \geq \log N - \mathcal{L}$。
     1. 各行共享候选，因此它们的损失彼此相依。这是否影响界的有效性、平均行损失的期望，或其方差？
     1. CLIP 使用对称损失，即按行交叉熵与按列交叉熵的均值。证明它以同样方式界定 $I(X; Y)$，且上限同为 $\log N$。
@@ -447,18 +447,18 @@ SimCLR 等对比系统对评判器作了微调：将嵌入 $z_x$ 与 $z_y$ 归�
    :exlabel:`ex_mdl-mi-estimation-in-batch-negatives`
 
 <!--en:708fe972-->
-1. **作为平移 PMI 的负采样**。 ● 带负采样的 skip-gram（word2vec 的训练方法）用中心词 $w$ 与上下文词 $o$ 的向量内积 $s(w, o) = \mathbf{u}_o^\top \mathbf{v}_w$ 给词对打分，学习将语料中出现的词对与上下文词采自噪声分布 $P$ 的 $K$ 个噪声词对区分开。设 $p(w, o)$ 为该词对在语料全部（中心词，上下文词）对中的频率，边缘分布为 $p(w)$ 与 $p(o)$。在语料上取平均的损失为
+1. **作为平移 PMI 的负采样**。● 带负采样的跳元模型（skip-gram，word2vec 的训练方法）用中心词 $w$ 与上下文词 $o$ 的向量内积 $s(w, o) = \mathbf{u}_o^\top \mathbf{v}_w$ 给词对打分，学习将语料中出现的词对与上下文词采自噪声分布 $P$ 的 $K$ 个噪声词对区分开。设 $p(w, o)$ 为该词对在语料全部（中心词，上下文词）对中的频率，边缘分布为 $p(w)$ 与 $p(o)$。在语料上取平均的损失为
 
    $$\ell = -\sum_{w, o} p(w, o) \log \sigma\big(s(w, o)\big) - K \sum_{w} p(w) \sum_{o} P(o) \log \sigma\big(-s(w, o)\big),$$
 
    其中 $\sigma(s) = 1/(1 + e^{-s})$ 为 sigmoid 函数。假定嵌入维度足够高，使每个得分 $s(w, o)$ 可独立选取。
     1. 证明 $\ell$ 在 $s^*(w, o) = \log \frac{p(w, o)}{p(w)\, P(o)} - \log K$ 处取最小值；当 $P$ 为一元分布 $p(o)$ 时，该值等于 $\textrm{pmi}(w, o) - \log K$ :cite:`Levy.Goldberg.2014`。
-    1. word2vec 按词频的 $0.75$ 次方成比例抽取噪声词。证明此时 $s^*$ 与 $\textrm{pmi}(w, o) - \log K$ 相差一个仅依赖于 $o$ 的项。对哪些上下文词这一项为负？它如何作用于罕见词对（如 :numref:`sec_mdl-mutual-information` 练习 :exref:`ex_mdl-mutual-information-rare-pairs` 中的“sri lanka”）？
+    1. word2vec 以正比于词频 $0.75$ 次方的概率抽取噪声词。证明此时 $s^*$ 与 $\textrm{pmi}(w, o) - \log K$ 相差一个仅依赖于 $o$ 的项。对哪些上下文词这一项为负？它如何作用于罕见词对（如 :numref:`sec_mdl-mutual-information` 练习 :exref:`ex_mdl-mutual-information-rare-pairs` 中的“sri lanka”）？
     1. 将 $s^*$ 与练习 :exref:`ex_mdl-mutual-information-optimal-critic`b 的最优 InfoNCE 评判器对比。为何负采样的二元分类固定住了 InfoNCE 留作自由的加法项？
    :exlabel:`ex_mdl-mutual-information-negative-sampling-pmi`
 
 <!--en:472046d9-->
-1. [extended] **小规模上的压缩阶段**。 ●● :citet:`Shwartz-Ziv.Tishby.2017` 在 $12$ 比特的 $4096$ 种二元输入模式上研究了宽度为 12-10-7-5-4-3-2 的全连接 tanh 网络。他们对每个隐藏层 $Z$ 的每个单元激活值在 $[-1, 1]$ 上均匀分为 $30$ 个区间，并从分箱值计算 $I(X;Z)$ 与 $I(Y;Z)$。:numref:`subsec_mdl-compression-debate` 描述了关于他们所报告的压缩阶段的争论。
+1. [extended] **小规模上的压缩阶段**。●● :citet:`Shwartz-Ziv.Tishby.2017` 在 $12$ 比特的 $4096$ 种二元输入模式上研究了宽度为 12-10-7-5-4-3-2 的全连接 tanh 网络。他们对每个隐藏层 $Z$ 的每个单元激活值在 $[-1, 1]$ 上均匀分为 $30$ 个区间，并从分箱值计算 $I(X;Z)$ 与 $I(Y;Z)$。:numref:`subsec_mdl-compression-debate` 描述了关于他们所报告的压缩阶段的争论。
     1. 设 $X$ 在 $4096$ 种模式上均匀分布，$Z_{\textrm{bin}}$ 是确定性网络的分箱层。证明 $I(X;Z)$ 的分箱估计等于 $H(Z_{\textrm{bin}})$，且永不超过 $\ln 4096 \approx 8.32$ 奈特。训练过程中它何时下降？
     1. 固定随机向量 $\mathbf{w} \in \mathbb{R}^{12}$，当 $\mathbf{w}^\top \mathbf{x}$ 超过其在 $4096$ 种模式上的中位数时置 $Y = 1$。在两个输出单元上加 softmax，用交叉熵损失与 SGD 在随机抽取的 $85\%$ 模式上训练 tanh 网络，并绘制训练全程每个隐藏层在信息平面 $\big(I(X;Z), I(Y;Z)\big)$ 上的轨迹。
     1. 改用 ReLU 隐藏单元重复 (b)，将每个单元在 $0$ 到其运行期最大激活值之间均匀分为 $30$ 个区间。
@@ -495,7 +495,7 @@ SimCLR 等对比系统对评判器作了微调：将嵌入 $z_x$ 与 $z_y$ 归�
 [真值基准与重尾密度比]{.kicker}
 
 <!--en:4f724dbc-->
-为对照精确真值检验估计量，我们使用相关系数为 $\rho$ 的标准二维高斯对 $(X, Y)$，其 $I(X; Y) = -\tfrac12\log(1 - \rho^2)$，且点互信息为二次函数：
+为对照精确真值检验估计量，采用相关系数为 $\rho$ 的标准二维高斯对 $(X, Y)$，其 $I(X; Y) = -\tfrac12\log(1 - \rho^2)$，且点互信息为二次函数：
 
 <!--en:2b0aa803-->
 - **两条基本恒等式**：在联合抽样 $(x, y) \sim P_{X,Y}$ 下，$\mathbb{E}_{P_{X,Y}}[\textrm{pmi}(x, y)] = I(X; Y)$。在独立抽样 $(x, y) \sim P_X \otimes P_Y$（将 $y$ 循环移位一位得到）下，$\mathbb{E}_{P_X \otimes P_Y}[e^{\textrm{pmi}(x, y)}] = 1$，但其方差 $\textrm{Var}_{P_X \otimes P_Y}(e^{\textrm{pmi}}) = e^{2I} - 1$ 随 $I$ 爆炸式增长。
@@ -531,13 +531,13 @@ SimCLR 等对比系统对评判器作了微调：将嵌入 $z_x$ 与 $z_y$ 归�
 ::: {.slide title="KSG 自适应最近邻估计量"}
 
 <!--en:aed88951-->
-[局部 切比雪夫方盒与条带]{.kicker}
+[局部切比雪夫方盒与条带]{.kicker}
 
 <!--en:3bb72e94-->
 **Kraskov–Stögbauer–Grassberger**（KSG）估计量用自适应于样本密度的局部方盒取代固定网格：
 
 <!--en:290afaf8-->
-- **联合 切比雪夫（$\ell_\infty$）方盒**：围绕点 $i$ 在 $\max(\|x - x_i\|_\infty, \|y - y_i\|_\infty)$ 下找到第 $m$ 个最近邻的距离 $r_i$，圈住 $\approx m/n$ 的联合质量。
+- **联合切比雪夫（$\ell_\infty$）方盒**：围绕点 $i$ 在 $\max(\|x - x_i\|_\infty, \|y - y_i\|_\infty)$ 下找到第 $m$ 个最近邻的距离 $r_i$，圈住 $\approx m/n$ 的联合质量。
 
 <!--en:3f2ed7be-->
 - **同半径 $r_i$ 的边缘条带**：统计满足 $\|x_j - x_i\|_\infty < r_i$ 的点数 $n_x^{(i)}$ 与满足 $\|y_j - y_i\|_\infty < r_i$ 的点数 $n_y^{(i)}$。边长 $(2r_i)$ 在比值 $\frac{m/n}{(n_x/n)(n_y/n)}$ 中消去。
@@ -687,7 +687,7 @@ SimCLR 等对比系统对评判器作了微调：将嵌入 $z_x$ 与 $z_y$ 归�
 - **为何成立**：独立负样本不增加互信息（$I(X; V) = I(X; Y_1)$），且由 $p(v) = \prod_j p_Y(y_j)$ 的置换对称性，$q(v \mid x) = p(v)\frac{N e^{T(x,y_1)}}{\sum_j e^{T(x,y_j)}}$ 积分为 $1$。
 
 <!--en:f0e73911-->
-::: {.slide title="为何 InfoNCE 在 ln N 上限下方平滑弯折"}
+::: {.slide title="InfoNCE 为何在 ln N 上限下平滑弯折"}
 
 <!--en:d921038d-->
 [精确评判器松弛分析]{.kicker}
@@ -724,7 +724,7 @@ InfoNCE 由任意评判器 $T^*(x, y) = \textrm{pmi}(x, y) + c(x)$ 最小化。�
 - **饥饿批次对命中批次（$I > \log N \implies N e^{-I} < 1$）**：大多数批次处于*饥饿*状态（$\overline{e^{\textrm{pmi}}} \ll 1$），导致 DV 与 NWJ 大幅高估 $I$，而罕见的*命中*批次以 $\sqrt{(e^{2I}-1)/N}$ 的标准差剧烈爆炸。
 
 <!--en:ac57db4d-->
-::: {.slide title="在精确评判器上对比 DV、NWJ 与 InfoNCE"}
+::: {.slide title="精确评判器下的 DV、NWJ 与 InfoNCE"}
 
 <!--en:acdaadf7-->
 [200 批次四分位数实验]{.kicker}
@@ -733,7 +733,7 @@ InfoNCE 由任意评判器 $T^*(x, y) = \textrm{pmi}(x, y) + c(x)$ 最小化。�
 在 $200$ 个大小为 $N = 128$ 的批次上用精确评判器评估，可见一旦 $I > 3$，DV 与 NWJ 便失稳，而 InfoNCE 始终保持四分位距低于 $0.1\text{ nat}$：
 
 <!--en:eef09ce0-->
-::: {.slide title="在精确评判器上对比 DV、NWJ 与 InfoNCE（续）"}
+::: {.slide title="精确评判器下的 DV、NWJ 与 InfoNCE（续）"}
 
 <!--en:acdaadf7-2-->
 [200 批次四分位数实验]{.kicker}
@@ -796,7 +796,7 @@ InfoNCE 由任意评判器 $T^*(x, y) = \textrm{pmi}(x, y) + c(x)$ 最小化。�
 - **更高互信息未必带来更好表示（Tschannen et al., 2020）**：下游线性探针准确率高度依赖编码器归纳偏置与评判器温度 $\tau$，常在较松的互信息界下达到峰值。
 
 <!--en:1b461429-->
-::: {.slide title="概念检验：KSG、温度与界松弛"}
+::: {.slide title="概念自测：KSG、温度与界松弛"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -814,16 +814,16 @@ InfoNCE 由任意评判器 $T^*(x, y) = \textrm{pmi}(x, y) + c(x)$ 最小化。�
 3. **诊断对比学习缺口**：在真实 $I(X; Y) = 1.96\text{ nats}$ 的数据集上，你在 $N = 8$（$\ln 8 = 2.08\text{ nats}$）下训练的 InfoNCE 评判器报告 $\hat{I}_{\textrm{NCE}} = 1.40\text{ nats}$。尽管 $\ln 8 > 1.96$，为何它仍低了 $0.56\text{ nats}$？
 
 <!--en:bcce5d29-->
-::: {.slide title="概念检验：KSG、温度与界松弛（续）"}
+::: {.slide title="概念自测：KSG、温度与界松弛（续）"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:87a3618e-->
-1. **KSG 上限**：当 $Y = X$ 时，联合 切比雪夫距离等于边缘距离，每条边缘条带只包含盒内严格的 $m - 1 = 4$ 个点，返回 $\psi(2000) - \psi(5) = 6.09\text{ nats} \approx \ln(400)$。
+1. **KSG 上限**：当 $Y = X$ 时，联合切比雪夫距离等于边缘距离，每条边缘条带只包含盒内严格的 $m - 1 = 4$ 个点，返回 $\psi(2000) - \psi(5) = 6.09\text{ nats} \approx \ln(400)$。
 
 <!--en:b6c0abeb-->
 2. **温度对批次上限**：无约束评判器封顶在 $\ln 256 = 5.55\text{ nats}$。当 $\mathrm{sim} \in [-1, 1]$ 且 $\tau = 0.5$ 时，得分差至多为 $2/\tau = 4$，因此 $\mathcal{L}_{\textrm{NCE}} \ge \ln(1 + 255 e^{-4}) = 1.74$，$\hat{I}_{\textrm{NCE}} \le 5.55 - 1.74 = 3.81 < 2/\tau = 4\text{ nats}$（温度先于批次大小生效）。

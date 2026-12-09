@@ -2,10 +2,10 @@
 # 位置信息
 
 <!--en:81c8f7a4-->
-句子“*dog bites man*”与“*man bites dog*”包含完全相同的三个词。经过 :numref:`sec_multihead-attention` 的无掩码自注意力层后，它们只会按置换后的顺序产生完全相同的输出向量，因为注意力权重仅依赖词元内容。为了区分词序，必须向表征或打分规则中注入位置信息。
+句子“*dog bites man*”与“*man bites dog*”包含完全相同的三个词。经过 :numref:`sec_multihead-attention` 的无掩码自注意力层后，它们只会按置换后的顺序产生完全相同的输出向量，因为注意力权重仅依赖词元内容。为了区分词序，必须向表示或打分规则中注入位置信息。
 
 <!--en:9437f17f-->
-位置方案主要分为三大类：向每个词元嵌入加上位置向量 $\mathbf{p}_i$、按位置相关的角度旋转查询与键（*旋转位置嵌入*，RoPE），或从注意力得分中减去距离惩罚（*ALiBi*）。尽管三者在训练上下文长度内都能区分位置，但在要求外推至更长序列时表现大相径庭。我们首先形式化自注意力的置换对称性，随后在一个训练于长度 $128$、评估至长度 $512$ 的两层纯注意力字节语言模型（`TinyCharLM`）上构建并对比五种位置方案。
+位置方案主要分为三大类：向每个词元嵌入加上位置向量 $\mathbf{p}_i$、按位置相关的角度旋转查询与键（*旋转位置编码*，RoPE），或从注意力分数中减去距离惩罚（*ALiBi*）。尽管三者在训练上下文长度内都能区分位置，但在要求外推至更长序列时表现大相径庭。我们首先形式化自注意力的置换对称性，随后在一个训练于长度 $128$、评估至长度 $512$ 的两层纯注意力字节语言模型（`TinyCharLM`）上构建并对比五种位置方案。
 
 <!--en:d55116c7-->
 ## 置换等变性
@@ -14,10 +14,10 @@
 设 $\mathbf{X} \in \mathbb{R}^{n \times d}$ 存有 $n$ 个词元向量，记 $f(\mathbf{X}) = \mathrm{softmax}(\mathbf{S})\,\mathbf{X}\mathbf{W}_v$（其中 $\mathbf{S} = \mathbf{X}\mathbf{W}_q(\mathbf{X}\mathbf{W}_k)^\top/\sqrt{d_h}$）为关闭暂退法的无掩码自注意力（:numref:`sec_multihead-attention`）。重排 $n$ 个词元对应从左侧给 $\mathbf{X}$ 乘上一个 $n \times n$ 置换矩阵 $\boldsymbol{\Pi}$。
 
 <!--en:588907e2-->
-**命题（置换等变性）**：对任意置换矩阵 $\boldsymbol{\Pi}$，均有 $f(\boldsymbol{\Pi} \mathbf{X}) = \boldsymbol{\Pi} f(\mathbf{X})$。
+**命题**（置换等变性）。对任意置换矩阵 $\boldsymbol{\Pi}$，均有 $f(\boldsymbol{\Pi} \mathbf{X}) = \boldsymbol{\Pi} f(\mathbf{X})$。
 
 <!--en:1e186a78-->
-**证明**：由于线性投影逐行作用，对 $\mathbf{W}_q, \mathbf{W}_k, \mathbf{W}_v$ 均有 $(\boldsymbol{\Pi}\mathbf{X})\mathbf{W} = \boldsymbol{\Pi}(\mathbf{X}\mathbf{W})$。得分矩阵变为 $\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top$。因逐行 softmax 与行列置换可交换，$\mathrm{softmax}(\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top) = \boldsymbol{\Pi}\, \mathrm{softmax}(\mathbf{S})\, \boldsymbol{\Pi}^\top$。右乘置换后的值 $\boldsymbol{\Pi}\mathbf{X}\mathbf{W}_v$ 并利用 $\boldsymbol{\Pi}^\top \boldsymbol{\Pi} = \mathbf{I}$，即得 $\boldsymbol{\Pi} f(\mathbf{X})$。连结多头并逐行施加 $\mathbf{W}_o$ 保持等变性。$\blacksquare$
+**证明**。由于线性投影逐行作用，对 $\mathbf{W}_q, \mathbf{W}_k, \mathbf{W}_v$ 均有 $(\boldsymbol{\Pi}\mathbf{X})\mathbf{W} = \boldsymbol{\Pi}(\mathbf{X}\mathbf{W})$。得分矩阵变为 $\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top$。因逐行 softmax 与行列置换可交换，$\mathrm{softmax}(\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top) = \boldsymbol{\Pi}\, \mathrm{softmax}(\mathbf{S})\, \boldsymbol{\Pi}^\top$。右乘置换后的值 $\boldsymbol{\Pi}\mathbf{X}\mathbf{W}_v$ 并利用 $\boldsymbol{\Pi}^\top \boldsymbol{\Pi} = \mathbf{I}$，即得 $\boldsymbol{\Pi} f(\mathbf{X})$。连结多头并逐行施加 $\mathbf{W}_o$ 保持等变性。$\blacksquare$
 
 <!--en:a448c398-->
 下面在四头 `MultiHeadAttention` 层上数值验证置换等变性：
@@ -56,16 +56,16 @@ BERT :cite:`Devlin.Chang.Lee.ea.2018` 与 GPT-2 :cite:`Radford.Wu.Child.ea.2019`
 由三角函数的和角恒等式，将位置 $i$ 平移偏移量 $\delta$ 等价于对每个频率对 $(2m, 2m+1)$ 施加一个仅依赖 $\delta$ 的 $2 \times 2$ 旋转：
 
 <!--en:ff9ec4d9-->
-然而，由于 $\mathbf{p}_i$ 是*加*到 $\mathbf{x}_i$ 上的，记 $\mathbf{A} = \mathbf{W}_q \mathbf{W}_k^\top / \sqrt{d_h}$，双线性注意力得分会展开为四项：
+然而，由于 $\mathbf{p}_i$ 是*加*到 $\mathbf{x}_i$ 上的，记 $\mathbf{A} = \mathbf{W}_q \mathbf{W}_k^\top / \sqrt{d_h}$，双线性注意力分数会展开为四项：
 
 <!--en:cff8dc2e-->
 两个交叉项将内容与*绝对*位置耦合在一起（当 $i$ 与 $j$ 同步平移时会变化），甚至连 $\mathbf{p}_i^\top \mathbf{A}\, \mathbf{p}_j$ 也唯有当 $\mathbf{A}$ 是由 $2 \times 2$ 缩放旋转块构成的块对角矩阵时才纯粹依赖 $j - i$（练习 :exref:`ex_positional-information-additive-codes`）。
 
 <!--en:31aead68-->
-## 旋转位置嵌入
+## 旋转位置编码
 
 <!--en:c5810dcc-->
-*旋转位置嵌入*（RoPE）:cite:`Su.Lu.Pan.ea.2021` 以*乘法*方式对查询与键施加位置变换，使每个得分严格仅依赖相对偏移 $j - i$：
+*旋转位置编码*（RoPE）:cite:`Su.Lu.Pan.ea.2021` 以*乘法*方式对查询与键施加位置变换，使每个得分严格仅依赖相对偏移 $j - i$：
 
 <!--en:5fdb4a90-->
 要求 $\mathbf{R}_i^\top \mathbf{R}_j = \mathbf{R}_{j-i}$ 且 $\mathbf{R}_0$ 满秩会推出：(1) $\mathbf{R}_0 = \mathbf{I}$（由 $\mathbf{R}_0^\top \mathbf{R}_0 = \mathbf{R}_0$）；(2) $\mathbf{R}_i^\top \mathbf{R}_i = \mathbf{I}$，因此每个 $\mathbf{R}_i$ 都是正交且保范数的；(3) $\mathbf{R}_{i+j} = \mathbf{R}_i \mathbf{R}_j$，从而 $\mathbf{R}_i = \mathbf{R}_1^i$。在恰当的标准正交基（可吸收进 $\mathbf{W}_q, \mathbf{W}_k$）下，任意正交矩阵 $\mathbf{R}_1$ 都分解为 $2 \times 2$ 平面旋转。RoPE 将每个查询与键的 $d_h$ 个坐标划分为 $d_h/2$ 对，并在位置 $i$ 处将第 $m$ 对旋转 $i\omega_m$，其中 $\omega_m = 10000^{-2m/d_h}$（:numref:`fig_rope-rotation`）：
@@ -74,7 +74,7 @@ BERT :cite:`Devlin.Chang.Lee.ea.2018` 与 GPT-2 :cite:`Radford.Wu.Child.ea.2019`
 值向量不作旋转，确保层的输出对全局位置平移保持不变。RoPE 已成为现代开源权重语言模型的标准位置编码。
 
 <!--en:71e13ed8-->
-![旋转嵌入将查询与键的每个二维特征对旋转与位置成正比的角度。将两个位置同时平移相同距离（此处为 3）会使两个向量同步旋转，两者夹角（两图中均为 $2\theta + \varphi$）及注意力得分保持不变。其中 $\theta = \omega_m$ 为第 $m$ 对每位置转过的角度，$\varphi$ 为未旋转查询与键之间的夹角。](../img/mdl-attention-rope-rotation.svg)
+![旋转位置编码（旋转嵌入）将查询与键的每个二维特征对旋转与位置成正比的角度。将两个位置同时平移相同距离（此处为 3）会使两个向量同步旋转，两者夹角（两图中均为 $2\theta + \varphi$）及注意力分数保持不变。其中 $\theta = \omega_m$ 为第 $m$ 对每位置转过的角度，$\varphi$ 为未旋转查询与键之间的夹角。](../img/mdl-attention-rope-rotation.svg)
 
 <!--en:ebe96f42-->
 将所有位置平移任意偏移量后，RoPE 得分在 float32 舍入误差内完全不变，而加性正弦得分因 :eqref:`eq_pos-four-terms` 中的内容–位置交叉项而发生 $O(1)$ 变化：
@@ -86,7 +86,7 @@ BERT :cite:`Devlin.Chang.Lee.ea.2018` 与 GPT-2 :cite:`Radford.Wu.Child.ea.2019`
 另外两种方案完全不改动词元、查询与键向量：
 
 <!--en:20be502d-->
-* **ALiBi**（*Attention with Linear Biases*，:cite:`Press.Smith.Lewis.2022`）直接从头 $h \in \{1, \ldots, H\}$ 的因果注意力得分中减去线性距离惩罚：
+* **ALiBi**（*Attention with Linear Biases*，:cite:`Press.Smith.Lewis.2022`）直接从头 $h \in \{1, \ldots, H\}$ 的因果注意力分数中减去线性距离惩罚：
 
   $$
   \mathrm{score}_{ij} = \frac{\mathbf{q}_i^\top \mathbf{k}_j}{\sqrt{d_h}} - m_h\,(i - j), \qquad m_h = 2^{-8h/H}.
@@ -108,10 +108,10 @@ BERT :cite:`Devlin.Chang.Lee.ea.2018` 与 GPT-2 :cite:`Radford.Wu.Child.ea.2019`
 ### 语言模型 TinyCharLM
 
 <!--en:a32739ea-->
-`TinyCharLM` 将 256 个字节值嵌入到宽度 $d = 128$，施加两个因果自注意力块（$H = 4$ 个宽度为 $d_h = 32$ 的头，不含多层感知机或规范化层，使位置信息仅经由 `pos` 进入），再通过绑定嵌入权重投影回字节对数几率 :cite:`Press.Wolf.2017`。
+`TinyCharLM` 将 256 个字节值嵌入到宽度 $d = 128$，施加两个因果自注意力块（$H = 4$ 个宽度为 $d_h = 32$ 的头，不含多层感知机或规范化层，使位置信息仅经由 `pos` 进入），再通过绑定嵌入权重投影回字节 logit（未规范化对数概率） :cite:`Press.Wolf.2017`。
 
 <!--en:bc8f79b0-->
-在 `embed` 中，正弦表按 $1/\sqrt{d}$ 缩放，使其元素尺度与 $\mathcal{N}(0, 0.02^2)$ 词元嵌入匹配，且不改变绑定输出对数几率：
+在 `embed` 中，正弦表按 $1/\sqrt{d}$ 缩放，使其元素尺度与 $\mathcal{N}(0, 0.02^2)$ 词元嵌入匹配，且不改变绑定输出 logit：
 
 <!--en:ad338f01-->
 在 `attend` 中，RoPE 旋转查询与键，而 ALiBi 向 softmax 前得分加上距离偏置 $-m_h(i - j)$：
@@ -129,10 +129,10 @@ BERT :cite:`Devlin.Chang.Lee.ea.2018` 与 GPT-2 :cite:`Radford.Wu.Child.ea.2019`
 为锚定这些数值，我们基于训练语料上经拉普拉斯平滑的经验转移计数，在同一批验证窗口上计算精确的字节级二元语法困惑度：
 
 <!--en:cd2e6a1f-->
-在训练长度（$n = 128$）处，RoPE 取得最低困惑度（$7.3$），领先学得位置（$9.6$）、正弦编码（$9.7$--$9.8$）与 ALiBi（$9.9$--$10.0$），四者均优于字节二元语法基线（$11.6$）；而 NoPE 在这个小型两块模型上停留在二元语法水平。
+在训练长度（$n = 128$）处，RoPE 取得最低困惑度（$7.3$），领先学得位置（$9.6$）、正弦编码（$9.7$～$9.8$）与 ALiBi（$9.9$～$10.0$），四者均优于字节二元语法基线（$11.6$）；而 NoPE 在这个小型两块模型上停留在二元语法水平。
 
 <!--en:4bcb9820-->
-在 $n = 512$ 处，表征遇到越界值的三种方案均急剧退化：学得嵌入命中未训练行（$128$--$511$），正弦慢频列取到未见过的值，RoPE 的低频对旋转到训练中从未见过的角度。ALiBi 的困惑度则平稳保持在 $9.9$。为了查明原因，我们测量 ALiBi 四个头落在距离 $\ge 128$ 的键上的注意力权重占比，并与硬屏蔽所有距离 $\ge 128$ 的键作对比：
+在 $n = 512$ 处，表示遇到越界值的三种方案均急剧退化：学得嵌入命中未训练行（$128$～$511$），正弦慢频列取到未见过的值，RoPE 的低频对旋转到训练中从未见过的角度。ALiBi 的困惑度则平稳保持在 $9.9$。为了查明原因，我们测量 ALiBi 四个头落在距离 $\ge 128$ 的键上的注意力权重占比，并与硬屏蔽所有距离 $\ge 128$ 的键作对比：
 
 <!--en:9876812d-->
 我们通过 `WindowedALiBi` 直接证实这一点：它复制训练好的 ALiBi 权重，并在长度 $T = 512$ 上评估时硬屏蔽所有距离 $\ge 128$ 的键（`window=train_len`）：
@@ -156,7 +156,7 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 ## 小结
 
 <!--en:767d02ff-->
-无掩码自注意力具有置换等变性，对任意词元置换 $\boldsymbol{\Pi}$ 均满足 $f(\boldsymbol{\Pi} \mathbf{X}) = \boldsymbol{\Pi} f(\mathbf{X})$。加性位置嵌入（学得或正弦）在输入端打破了这种对称性，却引入与绝对索引绑定的内容–位置交叉项，且在超出训练长度时退化。要求注意力得分严格仅依赖相对偏移 $j - i$ 迫使查询与键采用正交平面旋转（*RoPE*），而 *ALiBi* 则减去逐头线性距离惩罚 $-m_h(i - j)$。在训练窗口之外，RoPE 的退化专门发生在波长超过训练长度的低频坐标对上；选择性插值这些慢频对同时保持高频对不变，即可恢复长上下文性能。
+无掩码自注意力具有置换等变性，对任意词元置换 $\boldsymbol{\Pi}$ 均满足 $f(\boldsymbol{\Pi} \mathbf{X}) = \boldsymbol{\Pi} f(\mathbf{X})$。加性位置嵌入（学得或正弦）在输入端打破了这种对称性，却引入与绝对索引绑定的内容–位置交叉项，且在超出训练长度时退化。要求注意力分数严格仅依赖相对偏移 $j - i$ 迫使查询与键采用正交平面旋转（*RoPE*），而 *ALiBi* 则减去逐头线性距离惩罚 $-m_h(i - j)$。在训练窗口之外，RoPE 的退化专门发生在波长超过训练长度的低频坐标对上；选择性插值这些慢频对同时保持高频对不变，即可恢复长上下文性能。
 
 <!--en:2294243a-->
 ## 练习
@@ -178,7 +178,7 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 
 <!--en:b50c4679-->
 1. [code] **外推在何处失效**。:numref:`subsec_pos-experiment` 中上下文长度 512 处的困惑度是对每条序列所有位置的损失取平均。
-    1. 数值验证五种模型各自在长度 512 序列的位置 0 到 127 处的对数几率，在浮点舍入误差内与仅由其前 128 个词元算出的对数几率完全一致。`TinyCharLM` 的哪两条性质对每种方案都保证了这一点？
+    1. 数值验证五种模型各自在长度 512 序列的位置 0 到 127 处的 logit，在浮点舍入误差内与仅由其前 128 个词元算出的 logit 完全一致。`TinyCharLM` 的哪两条性质对每种方案都保证了这一点？
     1. 计算五种模型在长度 512 序列每个位置上的验证损失，按每 16 个位置窗口取平均并绘制损失随位置的变化曲线。对每种方案，曲线在何处偏离位置 128 以下的水平？损失是在位置 128 处跳变还是逐步增长？
     1. 通过在重写 `attend` 的子类中为因果掩码添加带状约束，将 `models['rope']` 的每个查询限制在最近的 128 个键（含自身），复制训练好的权重并重复测量。将位置 128 之后的窗口化曲线与 128 之前的无窗口曲线对比。超过 127 的偏移是否解释了 RoPE 在上下文 512 处的退化？
    :exlabel:`ex_positional-information-where-extrapolation-fails`
@@ -195,7 +195,7 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
        $$\sum_{m=0}^{d_h/2-1} \|\mathbf{q}^{(m)}\|\, \|\mathbf{k}^{(m)}\| \cos(\delta\,\omega_m - \psi_m),$$
        其中 $\psi_m$ 为从 $\mathbf{k}^{(m)}$ 到 $\mathbf{q}^{(m)}$ 的夹角（即 :numref:`fig_rope-rotation` 中的 $\varphi$ 取反号）。
     1. 选择角度 $\psi_m$ 使每一对都在偏移 $\delta = -1$（前一词元）处达到最大值。设所有乘积 $\|\mathbf{q}^{(m)}\|\, \|\mathbf{k}^{(m)}\|$ 均等于 $c$，证明作为 $\delta$ 的函数，该得分等于宽度为 $d_h$ 的正弦表在练习 :exref:`ex_positional-information-distinct-positions-distinct-codes` 中的点积 $\mathbf{p}_i^\top \mathbf{p}_{i+\delta}$ 平移后的 $c$ 倍。
-    1. 取 $d_h = 32$ 与位置 127 处的查询（关注偏移 $\delta = -127, \ldots, 0$）。令注意力对数几率等于上述得分（因子 $1/\sqrt{d_h}$ 吸收进 $c$）。找出使偏移 $-1$ 获得一半 softmax 权重的 $c$，并辨明与它竞争最激烈的偏移。哪些频率对决定了 $-1$ 处得分与其近邻得分之间的差距？
+    1. 取 $d_h = 32$ 与位置 127 处的查询（关注偏移 $\delta = -127, \ldots, 0$）。令注意力 logit 等于上述得分（因子 $1/\sqrt{d_h}$ 吸收进 $c$）。找出使偏移 $-1$ 获得一半 softmax 权重的 $c$，并辨明与它竞争最激烈的偏移。哪些频率对决定了 $-1$ 处得分与其近邻得分之间的差距？
    :exlabel:`ex_positional-information-offset-preference-rope`
 
 <!--en:317a171f-->
@@ -209,7 +209,7 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 [讨论](https://d2l.discourse.group/t/36771)
 
 <!--en:5b235496-->
-位置信息：正弦、学得、RoPE 与 ALiBi<br>**置换等变性 · 绝对嵌入 · 旋转嵌入（RoPE）· ALiBi 与 NoPE · 长度外推**
+位置信息：正弦、学得、RoPE 与 ALiBi<br>**置换等变性 · 绝对嵌入 · 旋转位置编码（RoPE）· ALiBi 与 NoPE · 长度外推**
 
 <!--en:7169724b-->
 ::: {.slide title="为何仅靠自注意力对词序盲视"}
@@ -221,7 +221,7 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 - **顺序盲性**：句子“*dog bites man*”与“*man bites dog*”包含相同三个词；经无掩码自注意力处理后，它们只会在置换后的位置上产生完全相同的输出向量。
 
 <!--en:7ffa190c-->
-- **长度外推挑战**：GPT-2 small 等模型学习一张含 $1{,}024$ 个位置向量的固定查找表——第 $1{,}025$ 个词元没有训练过的表征。
+- **长度外推挑战**：GPT-2 small 等模型学习一张含 $1{,}024$ 个位置向量的固定查找表——第 $1{,}025$ 个词元没有训练过的表示。
 
 <!--en:75d51c34-->
 - **目标**：注入能保持相对距离并可泛化至训练上下文长度之外的位置信息。
@@ -246,7 +246,7 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 ::: {.slide title="用代码验证置换等变性"}
 
 <!--en:7484a6ca-->
-[实证检验]{.kicker}
+[实验检验]{.kicker}
 
 <!--en:5b455e43-->
 将 $8$ 个随机词元向量在随机置换前后送入 $4$ 头 `MultiHeadAttention` 层，输出在 `float32` 舍入误差内完全一致：
@@ -329,10 +329,10 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 ::: {.slide title="从相对偏移不变性推导 RoPE"}
 
 <!--en:973e861d-->
-[旋转位置嵌入（RoPE）]{.kicker}
+[旋转位置编码（RoPE）]{.kicker}
 
 <!--en:07b02b83-->
-**旋转位置嵌入**（Su 等，2021）不再向 $\mathbf{x}_i$ 加上 $\mathbf{p}_i$，而是通过矩阵 $\mathbf{R}_i$ 以*乘法*方式变换查询与键，使每个内积仅依赖 $j - i$：
+**旋转位置编码**（Su 等，2021）不再向 $\mathbf{x}_i$ 加上 $\mathbf{p}_i$，而是通过矩阵 $\mathbf{R}_i$ 以*乘法*方式变换查询与键，使每个内积仅依赖 $j - i$：
 
 <!--en:766f7427-->
 - **1. 零点为单位阵（$i = j = 0$）**：$\mathbf{R}_0^\top \mathbf{R}_0 = \mathbf{R}_0$；要求满秩迫使 $\mathbf{R}_0 = \mathbf{I}$。
@@ -375,7 +375,7 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 - 将全部 $32$ 个位置平移 $1$、$17$ 或 $480$ 时，RoPE 得分仅产生 `float32` 舍入误差（$\sim 10^{-6}$ 至 $10^{-5}$），而加性正弦得分变化高达 $2.7$。
 
 <!--en:12c12710-->
-::: {.slide title="距离惩罚（ALiBi）与纯掩码（NoPE）"}
+::: {.slide title="距离惩罚 ALiBi 与无编码 NoPE"}
 
 <!--en:a58c6a2f-->
 [替代方案]{.kicker}
@@ -406,7 +406,7 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 - **注意力层方案（`rope`、`alibi`、`none`）**：保持嵌入不动，作用于每个块的 `attend` 调用中。
 
 <!--en:f19504de-->
-::: {.slide title="实现 embed、alibi 与 attend"}
+::: {.slide title="实现 embed 与 attend"}
 
 <!--en:0b473ed6-->
 [TinyCharLM 实现]{.kicker}
@@ -415,13 +415,13 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 RoPE 在每个块内旋转 `q` 与 `k`；ALiBi 向得分加上偏置 `-m_h * (i - j)`：
 
 <!--en:aebe575f-->
-::: {.slide title="短训（128），长测（128、256、512）"}
+::: {.slide title="短训（128）与长测（至 512）"}
 
 <!--en:4934aaaa-->
 [外推基准]{.kicker}
 
 <!--en:4e1116ab-->
-在上下文 $n = 128$ 处为每种方案训练 $3$ 个种子共 $3{,}000$ 步 AdamW 后，我们在重组为 $n \in \{128, 256, 512\}$ 窗口的相同 WikiText-103 验证字节上评估验证字节困惑度：
+在上下文 $n = 128$ 处为每种方案训练 $3$ 个种子共 $3{,}000$ 步 AdamW 后，在重组为 $n \in \{128, 256, 512\}$ 窗口的相同 WikiText-103 验证字节上评估验证字节困惑度：
 
 <!--en:d504b150-->
 ::: {.slide title="分析域内对比域外困惑度"}
@@ -430,13 +430,13 @@ RoPE 在每个块内旋转 `q` 与 `k`；ALiBi 向得分加上偏置 `-m_h * (i 
 [外推为何失效]{.kicker}
 
 <!--en:f8f859e3-->
-由于因果掩码保证无论总窗口多长，位置 $0 \ldots 127$ 的对数几率完全一致，因此 $n \in \{256, 512\}$ 处的全部困惑度上升都来自位置 $\ge 128$：
+由于因果掩码保证无论总窗口多长，位置 $0 \ldots 127$ 的 logit 完全一致，因此 $n \in \{256, 512\}$ 处的全部困惑度上升都来自位置 $\ge 128$：
 
 <!--en:0f2a51f8-->
 - **RoPE 域内夺冠（$n = 128$ 处 $7.3$）但在 $512$ 处退化（$\approx 27$）**：纯偏移旋转在训练窗口内提供最强归纳偏置，但偏移 $> 127$ 时低频对转入训练未曾见过的角度扇区。
 
 <!--en:041727e7-->
-- **学得（$9.6 \to 20$–$25$）与正弦（$\approx 9.7 \to \approx 15.5$）**：学得嵌入踩中未训练的随机行 $128 \ldots 511$；正弦慢频列取到与内容–位置交叉项冲突的新组合。
+- **学得（$9.6 \to 20$～$25$）与正弦（$\approx 9.7 \to \approx 15.5$）**：学得嵌入踩中未训练的随机行 $128 \ldots 511$；正弦慢频列取到与内容–位置交叉项冲突的新组合。
 
 <!--en:b7f585cf-->
 - **NoPE 停滞在字节二元语法基线（$11.6$）**：缺少显式位置编码时，两块纯注意力模型几乎只依据残差流中的当前字节预测。
@@ -501,10 +501,10 @@ ALiBi 的困惑度从 $n = 128$ 到 $n = 512$ 完全平坦地停在 $\approx 9.9
 ::: {.slide title="概念自测：对称性、RoPE 与外推"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:fbc3c5d2-->
-检验你对位置编码与上下文扩展的掌握：
+检验对位置编码与上下文扩展的掌握：
 
 <!--en:b47fd322-->
 1. **RoPE 中的相对夹角**：第 $m = 0$ 对按 $\omega_0 = 1\text{ rad/token}$ 旋转。若查询与键拥有相同的未旋转第 $0$ 对向量，当查询位于 $i = 3$、键位于 $j = 5$ 时，两者第 $0$ 对向量夹角是多少？若 $i = 1{,}003$、$j = 1{,}005$ 呢？
@@ -531,16 +531,16 @@ ALiBi 的困惑度从 $n = 128$ 到 $n = 512$ 完全平坦地停在 $\approx 9.9
 ::: {.slide title="小结：注意力中的位置信息"}
 
 <!--en:c5a222f8-->
-[本节要点]{.kicker}
+[核心要点]{.kicker}
 
 <!--en:037bce8a-->
-| 方案 | 注入规则 | 相对偏移不变？ | 域内困惑度（$128$） | 外推困惑度（$512$） | 主要优势与局限 |
+| 方案 | 注入规则 | 相对偏移不变？| 域内困惑度（$128$） | 外推困惑度（$512$） | 主要优势与局限 |
 
 <!--en:771888a7-->
 | **NoPE** | 仅因果掩码 $j \le i$ | 不适用 | $\approx 11.7$ | $\approx 11.8$ | 零开销，但浅层模型位置分辨率弱 |
 
 <!--en:037bbfdf-->
-| **学得** | $\mathbf{x}_i + \mathbf{p}_i$（可训练表） | 否 | $9.6$ | $20$–$25$ | 域内简单灵活；行 $\ge L_{\textrm{train}}$ 零梯度 |
+| **学得** | $\mathbf{x}_i + \mathbf{p}_i$（可训练表） | 否 | $9.6$ | $20$～$25$ | 域内简单灵活；行 $\ge L_{\textrm{train}}$ 零梯度 |
 
 <!--en:aa6ceb2c-->
 | **正弦** | $\mathbf{x}_i + \mathbf{p}_i/\sqrt{d}$（固定正弦） | 否（交叉项） | $\approx 9.7$ | $\approx 15.5$ | 无参数计数器；平移时加性交叉项破裂 |

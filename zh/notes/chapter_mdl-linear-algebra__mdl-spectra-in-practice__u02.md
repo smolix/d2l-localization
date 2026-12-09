@@ -1,0 +1,12 @@
+- `709d24c4`: §1.1 replace calqued 我们的
+- `f288ab87`: §1.1 remove calqued 我们的; Layer 2 unify running example/matrix -> 贯穿矩阵
+- `a8f2515a`: §1.1 replace calqued 我们的
+- `fbe5d67d`: §1.1/§7.2 replace 请注意 with direct academic 注意
+- `167805fb`: Layer 2 cross-section consistency: rectangular matrix -> 矩形矩阵 across Ch. 21
+- `f330e47e`: §4 preserve numeral 1 from EN '1-step stretch' (clears l10n number advisory)
+- `bcc5f510`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `5718d64b`: Layer 2 cross-section consistency: rectangular layers -> 矩形层 across Ch. 21
+- `1a3806a6`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `c1b2f971`: §9.2/§12.6 canonical Concept Check slide_title -> 概念自测：...
+- `26a317d8`: §9.2/§12.6 canonical Concept Check kicker -> 概念自测
+- `32f0878e`: §6 **Answers:** -> **答案**：

@@ -1,0 +1,1 @@
+- `04ec64f2`: 统一 Frobenius norm 为“Frobenius 范数”（§5 / decisions.md）

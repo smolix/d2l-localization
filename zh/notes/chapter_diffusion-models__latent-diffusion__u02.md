@@ -1,0 +1,10 @@
+- `8aa0cf44`: §7.1: latent space -> 潜在空间
+- `bae8cb07`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `91ed84dd`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `cb29a3e1`: §7.1: latent space -> 潜在空间
+- `2c554576`: §7.1: latent space -> 潜在空间
+- `e1b3f5d6`: §6: concise impersonal slide register (drop 我们)
+- `aac03969`: Restore 'latent channels remain easy to model' (潜在通道)
+- `57c617a3`: decisions.md: patchify -> 分块词元化
+- `7d317e6c`: §7.1: image patch -> 图像块
+- `41441b5d`: decisions.md: unpatchify -> 反分块

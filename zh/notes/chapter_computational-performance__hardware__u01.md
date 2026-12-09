@@ -1,0 +1,13 @@
+- `8c1d525f`: Retain singular Latin proper noun Tensor Core (§3.1) while preserving 张量.
+- `e523b495`: Replace possessive calque 我们的贯穿实例 with 本章贯穿实例 per zh/style.md §1.1.
+- `3450b9d9`: Remove first-person pronoun 我们 from figure caption per zh/style.md §1.2 & §6.
+- `48e46416`: Replace unmotivated 被…主导 calque with 由…主导 per zh/style.md §1.1.
+- `4eea747b`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `646fa542`: Use canonical glossary term 吞吐量 for 'throughput'. Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `afe26494`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `6096c028`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `f9421e0b`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `2697ce8b`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `48dc42ec`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `ae6ba066`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `b06ec2af`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).

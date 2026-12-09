@@ -1,0 +1,4 @@
+- `b175d34a`: Remove spurious space after full-width punctuation (§2.3)
+- `70e5b252`: Remove spurious space after full-width punctuation (§2.3)
+- `84d548f5`: Remove spurious space after full-width punctuation (§2.3)
+- `d0bcebbb`: Remove spurious space after full-width punctuation (§2.3)

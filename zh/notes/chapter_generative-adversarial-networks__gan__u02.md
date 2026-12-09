@@ -1,0 +1,2 @@
+- `ea30af27`: Align 'unique global minimum' with 全局最小值
+- `245493a6`: Align 'explained variance R^2' with 方差

@@ -1,0 +1,3 @@
+- `0d2fecc1`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `b73440ae`: §3.3 lowercase gloss log-linear attention; §2.2 remove space after full-width ）
+- `471ed40c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

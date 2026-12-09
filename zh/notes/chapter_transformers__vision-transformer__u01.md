@@ -1,0 +1,27 @@
+- `53060e18`: Place（ViT）outside bold delimiters (§2.3) and use 分块化
+- `4bc4497f`: Remove empty 进行 in 进行分类 per zh/style.md §1
+- `ff8ef1e7`: Harmonize epochs -> 轮 per zh/style.md §3.2 & §7.2; acknowledge math order
+- `c6cefe6e`: Harmonize epochs -> 轮 per zh/style.md §3.2 & §7.2; acknowledge token order
+- `bdde23ef`: Harmonize ten epochs -> 十轮训练 per zh/style.md §3.2 & §7.2
+- `ce0809f3`: Harmonize 10 epochs -> 10 轮 per zh/style.md §3.2 & §7.2
+- `5a68eccd`: Harmonize 10 epochs -> 10 轮 per zh/style.md §3.2 & §7.2
+- `bbbe1ed4`: Harmonize 10-epoch -> 10 轮 per zh/style.md §3.2 & §7.2
+- `72ac6143`: Harmonize unaugmented -> 无数据增广 per zh/style.md §3.2
+- `c5de31ae`: Fix ungrammatical 缩小 p^2 倍 / 减少 p^4 倍 -> 按 p^2 / p^4 压缩 per zh/style.md §4
+- `6f578e53`: Harmonize Patchification stem -> 分块化主干 per zh/style.md §7.1; acknowledge math order
+- `36eb8456`: Harmonize Patchifying -> 分块化 per zh/style.md §7.1
+- `fd210403`: Harmonize fused GPU kernel -> 融合 GPU 内核 per zh/style.md §7.1
+- `f3140bb0`: Render patch tokens explicitly as 图像块词元
+- `f3140bb0-2`: Render patch tokens explicitly as 图像块词元
+- `c6a60229`: Harmonize 1-epoch -> 1 轮 per zh/style.md §3.2
+- `f90e7eca`: Harmonize epochs -> 轮 per zh/style.md §3.2; acknowledge math order
+- `45fd7828`: Remove 我们 from slide_text per zh/style.md §6; acknowledge code order
+- `39b3df14`: Harmonize 10 epochs -> 10 轮 per zh/style.md §3.2
+- `a39b3e9f`: Harmonize hundreds of epochs -> 数百轮训练 per zh/style.md §3.2
+- `0c453e25`: Harmonize 10 epochs -> 训练 10 轮 per zh/style.md §3.2
+- `d180e70b`: Harmonize epoch 1 / epoch 10 -> 第 1 轮 / 第 10 轮 per zh/style.md §3.2
+- `058a0b2b`: Harmonize Scaling Laws -> 缩放定律 per zh/decisions.md
+- `7592c382`: Render Dataset explicitly as 数据集
+- `be2dcdbe`: Canonical Concept Check slide title 概念自测：X + 图像块 per zh/style.md §7.1 & §9.2
+- `88c71ef3`: Remove 我们的 from slide_text per zh/style.md §6
+- `09b92175`: Canonical Concept Check slide title 概念自测：X + 图像块 per zh/style.md §7.1 & §9.2

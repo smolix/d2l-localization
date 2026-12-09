@@ -1,0 +1,8 @@
+- `4bf033dd`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `5a7fd894`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `d7067204`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention); glossary alignment: 'of shape (b, T)' -> '形状为 (b, T)'
+- `c9f625f4`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `fcd810ea`: §9.2 omit conversational '我们' on slide
+- `7da81cf4`: glossary alignment: 'exploding gradient' -> '梯度爆炸'
+- `869ade2a`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `e5c35f8b`: §9.2 omit conversational '我们' on slide

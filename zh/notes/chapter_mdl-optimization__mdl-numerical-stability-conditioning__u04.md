@@ -1,0 +1,11 @@
+- `ff31aac7`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `a36ca097`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `67ffd154`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `85d189e6`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `77623d71`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `6070516e`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `74d63f4c`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `c7bfaa81`: Canonical slide title Concept Check -> 概念自测： (§9.2)
+- `26a317d8`: Canonical kicker Concept Check -> 概念自测 (§9.2)
+- `0a026afb`: Drop 你 on slide_text (§6)
+- `334b7de8`: Canonical **Answers:** -> **答案**： (§6)

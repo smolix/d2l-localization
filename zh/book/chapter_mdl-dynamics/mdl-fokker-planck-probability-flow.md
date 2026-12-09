@@ -146,7 +146,7 @@ $\phi$ 的平均值以伊藤引理给出之速率的平均值变化。两端都�
 偏微分方程的未知量是整个函数，通常很难手算求得。这里我们很幸运：对高斯分布而言，这个偏微分方程坍缩为两个常微分方程——一个管均值，一个管方差。
 
 <!--en:cf23432a-->
-**命题（OU 方程的高斯解）**。*设 $p(x, t) = \mathcal{N}(x; m(t), v(t))$ 为具有可微均值 $m(t)$ 与方差 $v(t) > 0$ 的高斯密度。则 $p$ 满足 OU 福克–普朗克方程当且仅当*
+**命题**（OU 方程的高斯解）。*设 $p(x, t) = \mathcal{N}(x; m(t), v(t))$ 为具有可微均值 $m(t)$ 与方差 $v(t) > 0$ 的高斯密度。则 $p$ 满足 OU 福克–普朗克方程当且仅当*
 
 <!--en:4ad842c0-->
 **证明**。对高斯分布有 $\partial_x p = -\frac{x - m}{v}\, p$。直接求导将偏微分方程的两端都化为 $p$ 乘以关于 $(x - m)$ 的二次多项式：
@@ -188,7 +188,7 @@ $\phi$ 的平均值以伊藤引理给出之速率的平均值变化。两端都�
 有了闭式表达的代码，我们就能直接把它代回偏微分方程检验。在 $t=0.25$、$1$ 和 $3$ 处，我们在网格上分别计算方程两端：$\partial_t$ 用时间中心差分，$x$ 导数用 `np.gradient`。即使对精确解，有限差分也会留下残差，因此代码单元使用两套网格，第二套比第一套密一倍：这些二阶差分格式的截断误差必须缩小为原来的四分之一。
 
 <!--en:edc9233c-->
-在每个时刻，残差都比 $\partial_tp$ 小三到五个数量级（$t=0.25$ 时为 $4\times10^{-6}$ 对比 $0.44$；$t=3$ 时密度几乎不再移动，$10^{-6}$ 对比 $3\times10^{-3}$），而且在三个时刻网格加密一倍都将残差缩小了四倍。剩下的纯粹是截断误差。理论推导并不需要这次计算，但这个代码单元确保了后续所有实验依赖的代码没有笔误。
+在每个时刻，残差都比 $\partial_tp$ 小三到五个数量级（$t=0.25$ 时为 $4\times10^{-6}$ 对比 $0.44$；$t=3$ 时密度几乎不再移动，$10^{-6}$ 对比 $3\times10^{-3}$），而且在三个时刻网格加密一倍都将残差缩小为原来的四分之一。剩下的纯粹是截断误差。理论推导并不需要这次计算，但这个代码单元确保了后续所有实验依赖的代码没有笔误。
 
 <!--en:132c8017-->
 ## 分数函数
@@ -287,7 +287,7 @@ $\mathbf s_t$ 的长度等于 $\log p_t$ 的增长速率 $\|\nabla p_t\|/p_t$。
 扩散项本身就是某个概率流密度的散度，即密度乘以 $+\tfrac12 g^2\nabla\log p$。把它移到连续性方程的左端时会带上一个负号，对应速度 $-\tfrac12 g^2\nabla\log p$。
 
 <!--en:4bc28830-->
-**命题（福克–普朗克方程即连续性方程）**。*在一切 $p_t > 0$ 之处，福克–普朗克方程（:eqref:`eq_mdl-dyn-fokker-planck`）等价于*
+**命题**（福克–普朗克方程即连续性方程）。*在一切 $p_t > 0$ 之处，福克–普朗克方程（:eqref:`eq_mdl-dyn-fokker-planck`）等价于*
 
 <!--en:f59a5933-->
 **证明**。将 :eqref:`eq_mdl-dyn-diffusion-as-transport` 代入 :eqref:`eq_mdl-dyn-fokker-planck`，合并两个散度项：
@@ -326,7 +326,7 @@ $\mathbf s_t$ 的长度等于 $\log p_t$ 的增长速率 $\|\nabla p_t\|/p_t$。
 即**概率流 ODE**（probability-flow ODE）:cite:`song2021score`。下一个命题是生成模型从本节汲取的两大核心结论之一。
 
 <!--en:bcbf2838-->
-**命题（确定性孪生）**。*设 $p_t$ 是 $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$（$\mathbf{X}_0 \sim p_0$）的边缘密度，假定其光滑恒正并满足福克–普朗克方程。设 $\mathbf u_t$ 对 $t$ 连续、对 $\mathbf x$ 连续可微，且关于 $\mathbf x$ 利普希茨连续（利普希茨常数与 $t$ 无关）。设 $\mathbf{x}(t)$ 从 $\mathbf{x}(0) \sim p_0$ 出发求解 :eqref:`eq_mdl-dyn-pf-ode`。则对任意 $t$ 都有 $\mathbf{x}(t) \sim p_t$：该 ODE 与原 SDE 共享所有时间边缘分布。*
+**命题**（确定性孪生）。*设 $p_t$ 是 $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$（$\mathbf{X}_0 \sim p_0$）的边缘密度，假定其光滑恒正并满足福克–普朗克方程。设 $\mathbf u_t$ 对 $t$ 连续、对 $\mathbf x$ 连续可微，且关于 $\mathbf x$ 利普希茨连续（利普希茨常数与 $t$ 无关）。设 $\mathbf{x}(t)$ 从 $\mathbf{x}(0) \sim p_0$ 出发求解 :eqref:`eq_mdl-dyn-pf-ode`。则对任意 $t$ 都有 $\mathbf{x}(t) \sim p_t$：该 ODE 与原 SDE 共享所有时间边缘分布。*
 
 <!--en:fa7688b1-->
 **证明**。由 :numref:`sec_mdl-ode-existence-uniqueness` 的存在唯一性定理，利普希茨常数与 $t$ 无关的向量场过每一点在前向和后向都恰有一条轨迹，因此其时间-$t$ 映射是 $\mathbb R^d$ 上的双射。记 $q_t$ 为该 ODE 状态的密度。这里没有循环论证：向量场 $\mathbf{u}_t$ 是由 $p$ 而非 $q$ 构造的已知速度场，因此 $q_t$ 满足连续性方程 $\partial_t q + \nabla \cdot (q \mathbf{u}_t)=0$。由前一条命题，$p_t$ 满足完全相同的方程，且两者初值相同（$q_0 = p_0$）。对数密度法则 :eqref:`eq_mdl-dyn-log-density-rule` 的推导只用到了这个偏微分方程，因此沿每条特征线，$\log q_t$ 与 $\log p_t$ 以相同的速率 $-\nabla\cdot\mathbf u_t$ 变化，且起点相等。由于特征线覆盖全空间，因此处处有 $q_t = p_t$。$\blacksquare$
@@ -398,7 +398,7 @@ $\mathbf s_t$ 的长度等于 $\log p_t$ 的增长速率 $\|\nabla p_t\|/p_t$。
 如果把 $g^2$ 换成 $\tfrac12g^2$，反向漂移就会变成 $x-x=0$，点云将像纯布朗运动一样不断散开而无法维持平稳。可见反向 SDE 必须带上完整的因子 $g^2$，即 ODE 修正量的两倍。下面的一族采样器将彻底阐明这个二倍因子。
 
 <!--en:23970973-->
-**命题（同一族过程，边缘分布不变）**。*在确定性孪生命题的假设下，再设 $\mathbf f$ 关于 $\mathbf x$ 利普希茨连续，记 $p_t$ 为前向 SDE 的边缘密度。对任意 $\lambda \ge 0$，噪声幅度为 $\lambda g$、漂移为*
+**命题**（同一族过程，边缘分布不变）。*在确定性孪生命题的假设下，再设 $\mathbf f$ 关于 $\mathbf x$ 利普希茨连续，记 $p_t$ 为前向 SDE 的边缘密度。对任意 $\lambda \ge 0$，噪声幅度为 $\lambda g$、漂移为*
 
 <!--en:184f6410-->
 *的反向时间 SDE 从 $p_T$ 出发时，在所有时刻都具有边缘分布 $p_t$。取 $\lambda = 1$ 即 Anderson 反向 SDE :eqref:`eq_mdl-dyn-reverse-sde`；取 $\lambda = 0$ 即概率流 ODE :eqref:`eq_mdl-dyn-pf-ode`。*
@@ -443,13 +443,13 @@ $\mathbf s_t$ 的长度等于 $\log p_t$ 的增长速率 $\|\nabla p_t\|/p_t$。
 出发分布并不完全精确，但这几乎没有影响。权重不相等时，$p_T$ 并未彻底忘掉数据：它的均值是 $-1.2\,e^{-3}\approx-0.06$，第一行输出显示它与 $\mathcal N(0,1)$ 的最大密度差达 $0.0145$（相对于 $0.40$ 的峰值）。反向 SDE 的噪声冲刷掉了大部分失配：左峰质量仅损失约 $0.002$，小于打印比例的二项抽样噪声 $0.003$。而什么也不遗忘的概率流 ODE，其损失会大出数倍（练习 :exref:`ex_mdl-fokker-planck-probability-flow-prior-mismatch`）。
 
 <!--en:39077580-->
-采样器并非精确无误，但 KS 距离一行最多只是给出了微弱暗示。两个距离都在 $0.0096$ 阈值带的量级上。采样器的距离通常略大，大约每六次运行会越过阈值一次，而精确样本每二十次越界一次。单凭一次这个规模的运行，无法将这样的采样器与精确采样区分开。除了起点失配外，还有第二个误差来源——离散化。欧拉–丸山法只有一阶弱收敛（:numref:`sec_mdl-euler-maruyama`），因此输出带有与步长成正比的偏差。偏差藏在峰宽里，但单次运行测不出来：由 $M$ 个样本估计标准差的蒙特卡洛误差为标准差除以 $\sqrt{2M}$，对含 $16{,}000$ 个样本的左峰约 $0.003$，对含 $4{,}000$ 个样本的右峰约 $0.006$。
+采样器并非精确无误，但 KS 距离一行最多只是给出了微弱暗示。两个距离都在 $0.0096$ 阈值带的量级上。采样器的距离通常略大，大约每六次运行会越过阈值一次，而精确样本每二十次越界一次。单凭一次这个规模的运行，无法将这样的采样器与精确采样区分开。除了起点失配外，还有第二个误差来源——离散化。欧拉–丸山法只有一阶弱收敛（:numref:`sec_mdl-euler-maruyama`），因此输出带有与步长成正比的偏差。偏差藏在峰宽里，但单次运行测不出来：由 $M$ 个样本估计标准差的蒙特卡罗误差为标准差除以 $\sqrt{2M}$，对含 $16{,}000$ 个样本的左峰约 $0.003$，对含 $4{,}000$ 个样本的右峰约 $0.006$。
 
 <!--en:e4f1abe9-->
 不用采样也能单独分离出这一偏差。对单个高斯数据 $\mathcal N(2,0.25)$（即单独的右峰），边缘分布是高斯分布 $\mathcal N(m_t,v_t)$，分数为 $-(x-m_t)/v_t$，因此每一步反向更新都关于 $x$ 仿射，采样器状态的均值 $m$ 和方差 $V$ 满足精确递推。记反向漂移斜率为 $\kappa_t=\theta-g^2/v_t$，递推写作 $m\leftarrow m+\Delta t\,(\kappa_tm+g^2m_t/v_t)$ 与 $V\leftarrow(1+\kappa_t\Delta t)^2V+g^2\Delta t$。从精确的 $p_T$ 出发，该递推不含任何其他误差，只有离散化误差。下面的代码单元在 $300$ 到 $2{,}400$ 步的均匀网格上求值，随后用两种方式分配 $1{,}500$ 步：一种均匀分配，另一种把其中 $1{,}000$ 步集中在 $t\le0.5$。
 
 <!--en:b707ca9a-->
-在前四组均匀网格上，宽度超出 $0.5$ 的偏差依次为 $0.0096$、$0.0047$、$0.0024$ 和 $0.0012$：步长减半，偏差恰好减半，完全符合一阶偏差规律。在 $600$ 步（也就是前面采样实验所用的网格）上，偏差为 $0.005$。这正好是前面打印峰宽的预期超额量，而它与蒙特卡洛误差同量级：单次采样实验分辨不出它，但精确递推可以。
+在前四组均匀网格上，宽度超出 $0.5$ 的偏差依次为 $0.0096$、$0.0047$、$0.0024$ 和 $0.0012$：步长减半，偏差恰好减半，完全符合一阶偏差规律。在 $600$ 步（也就是前面采样实验所用的网格）上，偏差为 $0.005$。这正好是前面打印峰宽的预期超额量，而它与蒙特卡罗误差同量级：单次采样实验分辨不出它，但精确递推可以。
 
 <!--en:77f9f8fc-->
 最后两行回答了步数应该花在哪里。把 $1{,}500$ 步均匀铺开，只消除了 $600$ 步偏差的十分之六。而仅在 $t\le0.5$ 区间将步长加密十倍（总步数同样是 $1{,}500$），却消除了近十分之九的偏差。加密十倍会把加密区间贡献的偏差除以十，因此偏差从 $0.0047$ 骤降至 $0.0006$ 说明：输出偏差几乎全部来自 $t\le0.5$——即反向运行的最后六分之一时段。
@@ -491,7 +491,7 @@ SDE $d\mathbf X=\mathbf f\,dt+g\,d\mathbf W$ 的密度遵循福克–普朗克�
 <!--en:7e2ec036-->
 1. **峰合并**。考虑分数为 :eqref:`eq_mdl-dyn-tanh-score` 的对称双分量混合分布。
     1. 从后验权重公式（:eqref:`eq_mdl-dyn-mixture-score`）推导出 :eqref:`eq_mdl-dyn-tanh-score`。
-    1. 证明当 $\mu^2 > v_0$ 时分数有三个零点，而当 $\mu^2 \le v_0$ 时只有唯一零点 $x = 0$。判别每个零点是密度的局部极大值还是局部极小值。（提示：$0$ 处的斜率为 $(\mu^2-v_0)/v_0^2$。）
+    1. 证明当 $\mu^2 > v_0$ 时分数有三个零点，而当 $\mu^2 \le v_0$ 时只有唯一零点 $x = 0$。判别每个零点是密度的局部最大值还是局部最小值。（提示：$0$ 处的斜率为 $(\mu^2-v_0)/v_0^2$。）
     1. 在 OU 过程下混合分布保持对称，分量均值为 $\pm\mu e^{-\theta t}$，分量方差由 `mixture_params` 给出。针对本节参数 $\mu = 2$、$v_0 = 0.25$、$\theta = 1$ 与 $g = \sqrt{2}$，求出 $p_t$ 不再双峰的时刻 $t^*$。
     1. 时刻 $t^*$ 的变化对于从噪声出发的反向时间采样器意味着什么？（:citet:`Biroli.Bonnaire.deBortoli.ea.2024` 分析了这种对称破缺的高维对应现象，并称之为物种分化（speciation）。）
    :exlabel:`ex_mdl-fokker-planck-probability-flow-mode-merging`
@@ -550,7 +550,7 @@ SDE $d\mathbf X=\mathbf f\,dt+g\,d\mathbf W$ 的密度遵循福克–普朗克�
 
 <!--en:6e3a5872-->
 1. [code] **步长布置**。● 函数 `em_reverse_width` 对任意时间网格返回反向欧拉–丸山法在数据 $\mathcal N(2, 0.25)$ 上的精确输出宽度。正文比较了两组 $1{,}500$ 步的网格。
-    1. 从 $600$ 步均匀网格出发，仅在 $t \le c$（$c \in \{0.1, 0.25, 0.5, 1, 2\}$）上将步长加密十倍。记录步数与宽度超额偏差。加密十倍会把加密段贡献的偏差除以十；借此计算 $t \le c$ 上的步贡献了 $600$ 步总偏差的多大比例。在 $t \le 0.1$ 上增加多少步，就能抵得上正文中额外均匀增加的 $900$ 步？正文指出了这些步占主导的两大原因，请在均匀网格上分别测量它们：对离开 $t \in \{0.1, 0.5, 3\}$ 的那一步，计算从精确 $v_t$ 出发所引入的 $V$ 误差，以及后续各步在到达 $t = 0$ 之前将该误差乘上的收缩因子。
+    1. 从 $600$ 步均匀网格出发，仅在 $t \le c$（$c \in \{0.1, 0.25, 0.5, 1, 2\}$）上将步长加密十倍。记录步数与宽度超额偏差。加密十倍会把加密段贡献的偏差除以十；借此计算 $t \le c$ 上的步贡献了 $600$ 步总偏差的多大比例。在 $t \le 0.1$ 上增加多少步，就能抵得上正文中额外均匀增加的 $900$ 步？正文指出了这些步占主导的两大原因，在均匀网格上分别测量它们：对离开 $t \in \{0.1, 0.5, 3\}$ 的那一步，计算从精确 $v_t$ 出发所引入的 $V$ 误差，以及后续各步在到达 $t = 0$ 之前将该误差乘上的收缩因子。
     1. 在 $N = 1{,}500$ 步预算下，尝试幂律网格 $t_i = T\,(i/N)^\rho$（$\rho \in \{1, 1.5, 2, 3, 4, 6\}$）。哪个 $\rho$ 给出最小的超额偏差？为何过大的 $\rho$ 反而变差？
     1. 在平方网格 $\rho = 2$ 上，偏差是否仍关于 $1/N$ 为一阶？用 $N = 750$、$1{,}500$ 与 $3{,}000$ 检验。非均匀网格改变的是收敛阶还是常数？
     1. 对更窄的数据 $v_0 = 0.01$（此时 $t = 0$ 处反向漂移斜率为 $1 - 2/0.01 = -199$）重复 (b)，并将各超额偏差与目标宽度 $0.1$ 比较。最优 $\rho$ 如何移动？这对在某些方向上方差很小的数据有何启示？（:numref:`sec_diffusion-samplers` 用噪声水平上的幂律网格将图像采样器的步数集中在低噪声端。）
@@ -559,9 +559,9 @@ SDE $d\mathbf X=\mathbf f\,dt+g\,d\mathbf W$ 的密度遵循福克–普朗克�
 <!--en:fffb6fde-->
 1. [extended] **先验失配：ODE 对比 SDE**。●● 采样器从参考分布 $q_T = \mathcal{N}(0, 1)$ 而非精确 $p_T$ 出发。本项目比较反向 SDE 与反向概率流 ODE 如何将这种失配传递到 $t = 0$。使用 :numref:`sec_mdl-time-reversal` 反向采样器中的不等权重 $w=(0.8, 0.2)$，使 $p_T$ 在较小 $T$ 时明显偏离 $q_T$：将 `**uneven` 传给 `p_t`、`score_t`、`mixture_cdf` 和 `sample_p0`，并将 `score=lambda x, t: score_t(x, t, **uneven)` 传给 `pf_velocity`。
     1. 如正文那样运行 Anderson 反向 SDE，并以 Heun 步运行反向概率流 ODE，均从 $q_T$ 出发，取 $T \in \{0.25, 0.5, 1, 2, 3\}$、步长 $\Delta t = 0.005$。记录 $x < 0$ 的样本比例（目标为 $0.8$）。$T = 3$ 时的 SDE 即为正文运行。
-    1. Anderson 定理对整个过程成立：从 $X_T = y$ 出发，反向 SDE 生成 $X_0 \sim p(x_0 \mid x_T = y)$。利用这一点将 SDE 的左峰质量预测为 $p_T$ 的后验权重（:eqref:`eq_mdl-dyn-mixture-score`）关于 $y \sim q_T$ 的期望。对 ODE，利用其从 $x_T$ 到 $x_0$ 的映射严格递增且将 $p_T$ 映到 $p_0$，由标准正态 CDF 以及 $p_T$、$p_0$ 的 CDF 预测左峰质量。用数值求积计算两种预测，并与实测值对比。
+    1. Anderson 定理对整个过程成立：从 $X_T = y$ 出发，反向 SDE 生成 $X_0 \sim p(x_0 \mid x_T = y)$。利用这一点将 SDE 的左峰质量预测为 $p_T$ 的后验权重（:eqref:`eq_mdl-dyn-mixture-score`）关于 $y \sim q_T$ 的期望。对 ODE，利用其从 $x_T$ 到 $x_0$ 的映射严格递增且将 $p_T$ 映到 $p_0$，由标准正态分布 CDF 以及 $p_T$、$p_0$ 的 CDF 预测左峰质量。用数值求积计算两种预测，并与实测值对比。
     1. 记 $q_0$ 为采样器输出的分布律。利用 :numref:`sec_mdl-tv-pinsker` 中的数据处理不等式证明：ODE 输出满足 $D_{\textrm{KL}}(q_0 \| p_0) = D_{\textrm{KL}}(q_T \| p_T)$，而 SDE 输出满足 $D_{\textrm{KL}}(q_0 \| p_0) \le D_{\textrm{KL}}(q_T \| p_T)$。
-    1. 对每个 $T$ 用数值求积计算 $D_{\textrm{KL}}(q_T \| p_T)$ 与 SDE 的 $D_{\textrm{KL}}(q_0 \| p_0)$。后验 $p(x_0 \mid x_T = y)$ 是一个双分量高斯混合，其各分量由练习 :exref:`ex_mdl-fokker-planck-probability-flow-gaussian-reverse-step`a 给出，因此 $q_0$ 是关于 $y$ 的一维积分。在 $T = 1$ 时，SDE 将失配缩小了多少倍？
+    1. 对每个 $T$ 用数值求积计算 $D_{\textrm{KL}}(q_T \| p_T)$ 与 SDE 的 $D_{\textrm{KL}}(q_0 \| p_0)$。后验 $p(x_0 \mid x_T = y)$ 是一个双分量高斯混合，其各分量由练习 :exref:`ex_mdl-fokker-planck-probability-flow-gaussian-reverse-step`a 给出，因此 $q_0$ 是关于 $y$ 的一维积分。在 $T = 1$ 时，SDE 将失配缩小为原来的几分之一？
     1. 在 $T = 1$ 处对采样器族 :eqref:`eq_mdl-dyn-reverse-family`（$\lambda \in \{0, 0.5, 1, 2\}$）重复 (a) 的测量。当前向时间范围 $T$ 必须很短时，你会选用哪种采样器？在固定步长下，是什么限制了 $\lambda$ 能取多大？
    :exlabel:`ex_mdl-fokker-planck-probability-flow-prior-mismatch`
 
@@ -575,13 +575,13 @@ SDE $d\mathbf X=\mathbf f\,dt+g\,d\mathbf W$ 的密度遵循福克–普朗克�
 ::: {.slide title="100,000 条随机路径画出完全相同的直方图"}
 
 <!--en:e02fdbdc-->
-[研究动机]{.kicker}
+[动机]{.kicker}
 
 <!--en:bbe0f240-->
 在 Ornstein–Uhlenbeck SDE $dX = -X\,dt + \sqrt{2}\,dW$ 下，每条粒子路径都不可预测。然而从 $x_0 = 2$ 释放 $100{,}000$ 个粒子，每次运行都会得到完全相同的钟形直方图 $\mathcal{N}(2e^{-t}, 1 - e^{-2t})$：
 
 <!--en:6d088baf-->
-**从随机路径到确定性密度**：究竟是哪个偏微分方程推动了 SDE 点云的边缘密度 $p_t(\mathbf{x})$，我们又该如何让这一密度演化从噪声反向回到数据？
+**从随机路径到确定性密度**：究竟是哪个偏微分方程推动了 SDE 点云的边缘密度 $p_t(\mathbf{x})$，又该如何让这一密度演化从噪声反向回到数据？
 
 <!--en:574bcf43-->
 ::: {.slide title="向量微积分：散度、拉普拉斯算子与分部积分"}
@@ -593,10 +593,10 @@ SDE $d\mathbf X=\mathbf f\,dt+g\,d\mathbf W$ 的密度遵循福克–普朗克�
 把针对粒子期望的伊藤引理转化为关于 $p_t(\mathbf{x})$ 的偏微分方程，依赖三个多元算子：
 
 <!--en:66198edd-->
-- **散度（$\nabla \cdot \mathbf{u} = \sum_{i=1}^d \partial_i u_i$）**：单位体积的净流出率（$\nabla\cdot(x_1, x_2) = 2$；纯旋转 $\nabla\cdot(-x_2, x_1) = 0$）。由**散度定理**，$\int_\Omega \nabla\cdot\mathbf{u}\,d\mathbf{x} = \oint_{\partial\Omega} \mathbf{u}\cdot\mathbf{n}\,dS$。
+- **散度**（$\nabla \cdot \mathbf{u} = \sum_{i=1}^d \partial_i u_i$）：单位体积的净流出率（$\nabla\cdot(x_1, x_2) = 2$；纯旋转 $\nabla\cdot(-x_2, x_1) = 0$）。由**散度定理**，$\int_\Omega \nabla\cdot\mathbf{u}\,d\mathbf{x} = \oint_{\partial\Omega} \mathbf{u}\cdot\mathbf{n}\,dS$。
 
 <!--en:b59cbca8-->
-- **拉普拉斯算子（$\Delta \psi = \nabla \cdot \nabla \psi = \sum_{i=1}^d \partial_i^2 \psi$）**：度量 $\psi(\mathbf{x})$ 低于其局部球面均值的程度（$\bar{\psi}_r(\mathbf{x}) - \psi(\mathbf{x}) \approx \frac{r^2}{2d}\Delta\psi(\mathbf{x})$）。
+- **拉普拉斯算子**（$\Delta \psi = \nabla \cdot \nabla \psi = \sum_{i=1}^d \partial_i^2 \psi$）：度量 $\psi(\mathbf{x})$ 低于其局部球面均值的程度（$\bar{\psi}_r(\mathbf{x}) - \psi(\mathbf{x}) \approx \frac{r^2}{2d}\Delta\psi(\mathbf{x})$）。
 
 <!--en:56eb066a-->
 - **分部积分**：对在无穷远处衰减的场，挪动 $\nabla\cdot$ 反号一次，挪动 $\Delta$ 反号两次：
@@ -632,7 +632,7 @@ SDE $d\mathbf X=\mathbf f\,dt+g\,d\mathbf W$ 的密度遵循福克–普朗克�
 - **两个竞争算子**：一阶**平流** $-\nabla\cdot(\mathbf{f}p_t)$ 沿漂移 $\mathbf{f}$ 输运质量，而二阶**扩散** $\tfrac12 g^2\Delta p_t$ 将峰顶抹平填向谷底。
 
 <!--en:6d56de9e-->
-::: {.slide title="平流 vs. 扩散与热方程"}
+::: {.slide title="平流对比扩散与热方程"}
 
 <!--en:9a713599-->
 [物理解读]{.kicker}
@@ -641,13 +641,13 @@ SDE $d\mathbf X=\mathbf f\,dt+g\,d\mathbf W$ 的密度遵循福克–普朗克�
 $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右端的两个算子以互补的方式重塑概率云：
 
 <!--en:118e9e58-->
-- **平流（$-\nabla\cdot(\mathbf{f}p_t)$）**：一阶确定性漂移输运。凡是向量场 $\mathbf{f}$ 搬入小盒子的质量多于搬出之处，密度就增加。
+- **平流**（$-\nabla\cdot(\mathbf{f}p_t)$）：一阶确定性漂移输运。凡是向量场 $\mathbf{f}$ 搬入小盒子的概率质量多于搬出之处，密度就增加。
 
 <!--en:fa237b86-->
-- **扩散（$\frac{1}{2}g(t)^2\Delta p_t$）**：二阶拉普拉斯平滑，即密度层面上的伊藤 $(dW)^2 = dt$ 修正。它压低峰顶（$\Delta p_t < 0$）并填平谷底（$\Delta p_t > 0$）。
+- **扩散**（$\frac{1}{2}g(t)^2\Delta p_t$）：二阶拉普拉斯平滑，即密度层面上的伊藤 $(dW)^2 = dt$ 修正。它压低峰顶（$\Delta p_t < 0$）并填平谷底（$\Delta p_t > 0$）。
 
 <!--en:bee3c388-->
-- **热方程（$\mathbf{f} = \mathbf{0}$）**：关闭漂移后只剩 $\partial_t p_t = \frac{1}{2}g(t)^2\Delta p_t$。任意各向同性高斯分布 $\mathcal{N}(\mathbf{m}, v_t\mathbf{I})$ 在方差线性增长 $v_t = v_0 + \int_0^t g(\tau)^2\,d\tau$ 时满足该方程（在 $x=0, t=1, g=1$ 处，$\partial_t p$ 与 $\frac{1}{2}\partial_{xx}p$ 均等于 $-\frac{1}{2\sqrt{2\pi}} \approx -0.1995$）。
+- **热方程**（$\mathbf{f} = \mathbf{0}$）：关闭漂移后只剩 $\partial_t p_t = \frac{1}{2}g(t)^2\Delta p_t$。任意各向同性高斯分布 $\mathcal{N}(\mathbf{m}, v_t\mathbf{I})$ 在方差线性增长 $v_t = v_0 + \int_0^t g(\tau)^2\,d\tau$ 时满足该方程（在 $x=0, t=1, g=1$ 处，$\partial_t p$ 与 $\frac{1}{2}\partial_{xx}p$ 均等于 $-\frac{1}{2\sqrt{2\pi}} \approx -0.1995$）。
 
 <!--en:74e1d709-->
 ::: {.slide title="Ornstein–Uhlenbeck 的高斯矩 ODE"}
@@ -659,7 +659,7 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右
 将高斯试探解 $p(x, t) = \mathcal{N}(x; m(t), v(t))$ 代入一维 OU 福克–普朗克 PDE $\partial_t p = \theta\partial_x(xp) + \tfrac12 g^2\partial_{xx}p$，方程化简为两个标量 ODE：
 
 <!--en:07c60fda-->
-- **平稳均衡（$\dot{m} = \dot{v} = 0$）**：在 $m_\infty = 0$ 与 $v_\infty = \frac{g^2}{2\theta}$ 处，向内漂移压缩在各处恰好抵消向外拉普拉斯扩散。
+- **平稳均衡**（$\dot{m} = \dot{v} = 0$）：在 $m_\infty = 0$ 与 $v_\infty = \frac{g^2}{2\theta}$ 处，向内漂移压缩在各处恰好抵消向外拉普拉斯扩散。
 
 <!--en:bbeed52a-->
 ::: {.slide title="福克–普朗克的线性性与混合边缘分布"}
@@ -680,7 +680,7 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右
 [分数场]{.kicker}
 
 <!--en:fb066839-->
-概率密度 $p_t(\mathbf{x})$ 的**分数**（score）是其对数密度关于状态 $\mathbf{x}$ 的梯度：
+概率密度 $p_t(\mathbf{x})$ 的**分数**是其对数密度关于状态 $\mathbf{x}$ 的梯度：
 
 <!--en:33ece05f-->
 - **高斯分数是一根线性弹簧**：对 $p(\mathbf{x}) = \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}, v\mathbf{I})$，
@@ -700,7 +700,7 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右
 对高斯分量 $N_k(x) = \mathcal{N}(x; \mu_k, v_k)$ 构成的混合分布 $p(x) = \sum_k w_k N_k(x)$，对 $\log p(x)$ 求导可将分数写成各分量弹簧的后验加权平均：
 
 <!--en:30f4e3e3-->
-- **对称双峰公式（$w_1 = w_2 = \frac{1}{2}$，$\mu_k = \pm\mu$，$v_k = v_0$）**：后验权重简化为逻辑 Sigmoid，给出双曲正切分数：
+- **对称双峰公式**（$w_1 = w_2 = \frac{1}{2}$，$\mu_k = \pm\mu$，$v_k = v_0$）：后验权重简化为逻辑 Sigmoid，给出双曲正切分数：
   $$s_0(x) = \frac{\mu\tanh(\mu x / v_0) - x}{v_0} = 8\tanh(8x) - 4x \qquad (\mu = 2, v_0 = 0.25)$$
 
 <!--en:ab63569d-->
@@ -768,7 +768,7 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右
 - **相同直方图，不同路径**：对 $v_0 = 1$、$t = 3$，ODE 将每个粒子确定地拉伸 $\sqrt{4} = 2\times$，与锯齿布朗路径的 $\mathcal{N}(0, 4)$ 边缘分布完全一致。
 
 <!--en:6bdf1eea-->
-::: {.slide title="模拟热流：布朗踢动 vs. Heun ODE"}
+::: {.slide title="模拟热流：布朗踢动对比 Heun ODE"}
 
 <!--en:1b718c47-2-->
 [数值验证]{.kicker}
@@ -817,7 +817,7 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右
 [生成反演]{.kicker}
 
 <!--en:438bd955-->
-前向 SDE 将数据 $p_0$ 抹平为噪声 $p_T \approx \mathcal{N}(\mathbf{0}, \mathbf{I})$（两峰在 $t^* \approx 0.78$ 合并）。我们如何从右向左运行该过程（$t: T \to 0$），从而由噪声生成数据？
+前向 SDE 将数据 $p_0$ 抹平为噪声 $p_T \approx \mathcal{N}(\mathbf{0}, \mathbf{I})$（两峰在 $t^* \approx 0.78$ 合并）。如何从右向左运行该过程（$t: T \to 0$），从而由噪声生成数据？
 
 <!--en:61e7dca1-->
 - **为何这里可以反向运行热流**：从未知轮廓反向求解原始热方程 $\partial_t p = \frac{1}{2}g^2\Delta p$ 是不适定的。但在这里，前向边缘分布族 $p_t$ **已经固定**，其分数 $\nabla\log p_t$ 提供了精确抵消抹平效应的上坡恢复力。
@@ -841,11 +841,11 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右
 取连续极限 $\tau \to 0$ 即得 **Anderson 反向时间 SDE**，从 $t = T$ 反向积分至 $t = 0$：
 
 <!--en:375ab9e9-->
-- **正向流逝的反向时钟（$\bar{t} = T - t \in [0, T]$）**：沿 $\bar{t}$ 向前推进（$d\bar{t} = -dt > 0$）使确定性漂移反号，而噪声幅度 $g$ 保持不变：
+- **正向流逝的反向时钟**（$\bar{t} = T - t \in [0, T]$）：沿 $\bar{t}$ 向前推进（$d\bar{t} = -dt > 0$）使确定性漂移反号，而噪声幅度 $g$ 保持不变：
   $$d\mathbf{Y}_{\bar{t}} = \Big[-\mathbf{f}(\mathbf{Y}_{\bar{t}}, T - \bar{t}) + g(T - \bar{t})^2\,\nabla\log p_{T-\bar{t}}(\mathbf{Y}_{\bar{t}})\Big]\,d\bar{t} + g(T - \bar{t})\,d\mathbf{W}_{\bar{t}}$$
 
 <!--en:4f8a437d-->
-- **平稳 OU 检验（$p_t \equiv \mathcal{N}(0, 1)$，$f = -x$，$g = \sqrt{2}$，$s_t = -x$）**：
+- **平稳 OU 检验**（$p_t \equiv \mathcal{N}(0, 1)$，$f = -x$，$g = \sqrt{2}$，$s_t = -x$）：
   - **概率流 ODE**：$u_t(x) = f - \frac{1}{2}g^2 s_t = -x - 1(-x) = 0$（粒子静止不动）。
   - **$\bar{t}$ 中的反向 SDE**：漂移为 $-f + g^2 s_t = +x + 2(-x) = -x$，噪声为 $\sqrt{2}$（平稳 OU 过程是自身的时间反演）。若只有 $\frac{1}{2}g^2$，反向漂移将为 $0$，点云会像纯布朗运动一样发散。
 
@@ -859,7 +859,7 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右
 为何反向 SDE 的分数修正（$g^2\nabla\log p_t$）是概率流 ODE（$\frac{1}{2}g^2\nabla\log p_t$）的**两倍**？二者同属于噪声幅度为 $\lambda g$（$\lambda \ge 0$）的单参数反向过程族：
 
 <!--en:ef5e0dcb-->
-- **反向过程族漂移（$t: T \to 0$）**：
+- **反向过程族漂移**（$t: T \to 0$）：
   $$\mathbf{b}_\lambda(\mathbf{x}, t) = \mathbf{f}(\mathbf{x}, t) - \frac{1 + \lambda^2}{2}g(t)^2\,\nabla\log p_t(\mathbf{x})$$
 
 <!--en:486ec2b8-->
@@ -884,7 +884,7 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右
 - **分数在何时分配 80% / 20% 的峰权重？**
   - **不在 $t = 0$**：在各自峰内 $r_k(x) \in \{0, 1\}$，因此 $s_0(x) \approx -(x \pm 2)/0.25$ 对混合权重 $(0.8, 0.2)$ 完全盲视。
   - **不在 $t = 3$**：两个分量都在 $\mathcal{N}(0, 1)$ 附近重叠，两根弹簧几乎重合。
-  - **在中等噪声处（$t \approx 1$）**：等后验权重分水岭 $x_t^* = \frac{v_t}{2m_t}\ln\frac{0.8}{0.2}$ 扫过 $+0.85$，随着两峰分离，将处于 $x \in (0, 0.85)$ 的粒子导入权重更大的左峰。
+  - **在中等噪声处**（$t \approx 1$）：等后验权重分水岭 $x_t^* = \frac{v_t}{2m_t}\ln\frac{0.8}{0.2}$ 扫过 $+0.85$，随着两峰分离，将处于 $x \in (0, 0.85)$ 的粒子导入权重更大的左峰。
 
 <!--en:a76fd3fa-->
 ::: {.slide title="t = 0 附近的离散化偏差与步长布置"}
@@ -893,7 +893,7 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右
 [求解器步数最关键之处]{.kicker}
 
 <!--en:e061e2ab-->
-在单个高斯峰 $\mathcal{N}(2, 0.25)$（$\text{true width} = 0.5$）上追踪反向欧拉–丸山法的精确方差递推，可剥离蒙特卡洛噪声，单独观察离散化偏差：
+在单个高斯峰 $\mathcal{N}(2, 0.25)$（$\text{true width} = 0.5$）上追踪反向欧拉–丸山法的精确方差递推，可剥离蒙特卡罗噪声，单独观察离散化偏差：
 
 <!--en:c6a19b9b-->
 - **97% 的偏差来自 $t \le 0.5$**：仅在反向运行的最后六分之一区间（$t \in [0, 0.5]$）将步长加密 $10\times$，即可将宽度超额偏差从 $0.0047$ 降至 $0.0006$。
@@ -902,25 +902,25 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 右
 - **两大叠加原因**：(1) 反向漂移斜率 $\kappa_t = \theta - g^2/v_t$ 在 $t = 0$ 处最陡（$1 - 2/0.25 = -7$ 对比 $t = T$ 附近的 $-1$）；(2) 大 $t$ 处的早期误差会被后续每步的收缩因子 $(1 + \kappa_t\Delta t)^2 < 1$ 压小，而 $t = 0$ 附近的误差未经衰减直接进入输出。
 
 <!--en:18ffc04c-->
-::: {.slide title="概念检验：福克–普朗克方程、分数与时间反演"}
+::: {.slide title="概念自测：福克–普朗克方程、分数与时间反演"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:46ed138e-->
-检验你对密度演化与反向时间过程的理解：
+检验对密度演化与反向时间过程的理解：
 
 <!--en:281303fa-->
 1. **窄高斯分布的分数**：对 $p(x) = \mathcal{N}(x; 3, 0.1^2)$，在 $x = 3.2$ 处的分数 $s(x) = \nabla_x \log p(x)$ 是多少？指向哪个方向？
 
 <!--en:15889d86-->
-2. **自定义反向噪声（$\lambda = \sqrt{3}$）**：若 $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$ 的反向时间采样器注入幅度为 $\sqrt{3}\,g$ 的噪声，为保持精确边缘分布 $p_t$，它必须使用什么漂移 $\mathbf{b}(\mathbf{x}, t)$？
+2. **自定义反向噪声**（$\lambda = \sqrt{3}$）：若 $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$ 的反向时间采样器注入幅度为 $\sqrt{3}\,g$ 的噪声，为保持精确边缘分布 $p_t$，它必须使用什么漂移 $\mathbf{b}(\mathbf{x}, t)$？
 
 <!--en:80c65ec3-->
 3. **$t = T$ 处的先验失配**：为何在 $T = 3$ 处从 $\mathcal{N}(0, 1)$ 出发时，Anderson 反向 SDE（$\lambda = 1$）比确定性概率流 ODE（$\lambda = 0$）更准确地还原了 $0.8 / 0.2$ 的峰权重？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:75eb8786-->
 1. $s(x) = -\frac{x - 3}{0.01} = -100(x - 3)$，因此 $s(3.2) = -20$，强烈指向左侧（拉回峰顶 $\mu = 3$）。

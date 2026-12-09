@@ -1,0 +1,9 @@
+- `21a340a2`: Use canonical glossary term 矩阵乘法 for 'matrix multiplication'.
+- `df6dc6e8`: Preserve 'jitted training step' (训练) per source and glossary.
+- `91a6772b`: Replace unmotivated 被 passive with natural active phrasing 由……决定 per zh/style.md §1.1.
+- `1ae3d8f8`: Insert required space after Quarto table caption leading colon per zh/style.md §2.1 & §6.
+- `f7a75e80`: Retain singular Latin proper noun Tensor Core (§3.1) while preserving 张量.
+- `da8ed78c`: Use canonical glossary term 吞吐量 for 'throughput'.
+- `44f325a6`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `d40a784f`: Use canonical slide title prefix 概念自测： for Concept Check slides per zh/style.md §9.2.
+- `ba811457`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).

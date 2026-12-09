@@ -1,0 +1,11 @@
+- `0bb19240`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `12379109`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `bf076653`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `f09aa88d`: Match glossary Lagrangian -> 拉格朗日函数 and unify 最小值点; Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `f61675fa`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `8dd7c903`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `4cc68c5a`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `b0f4da25`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `e4ac947e`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `d5426d44`: Trim empty 加以稳定 -> 稳定 (§1.2/§7.2)
+- `99d55019`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter

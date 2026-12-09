@@ -17,10 +17,10 @@
 理解 RNN 最轻松的方式是从单隐藏层多层感知机（:numref:`sec_mlp`）出发，加上一条循环连接。给定含 $b$ 个样本、每样本 $d$ 个特征的小批量 $\mathbf{X} \in \mathbb{R}^{b \times d}$（本章用 $b$ 表示批量大小，因为 $n$ 用于表示 $n$ 元语法阶数），带激活函数 $\phi$ 的普通隐藏层计算
 
 <!--en:cf3f1e54-->
-其中 $\mathbf{W}_{\textrm{xh}} \in \mathbb{R}^{d \times h}$、$\mathbf{b}_\textrm{h} \in \mathbb{R}^{1 \times h}$，随后经输出投影 $\mathbf{O} = \mathbf{H} \mathbf{W}_{\textrm{hq}} + \mathbf{b}_\textrm{q}$ 映射为 $q$ 个对数几率。
+其中 $\mathbf{W}_{\textrm{xh}} \in \mathbb{R}^{d \times h}$、$\mathbf{b}_\textrm{h} \in \mathbb{R}^{1 \times h}$，随后经输出投影 $\mathbf{O} = \mathbf{H} \mathbf{W}_{\textrm{hq}} + \mathbf{b}_\textrm{q}$ 映射为 $q$ 个 logit（logit，即未规范化的预测分数）。
 
 <!--en:84910a69-->
-现在设我们收到按时间步 $t$ 索引的小批量输入序列 $\mathbf{X}_t \in \mathbb{R}^{b \times d}$。为了让隐藏表征记住先前步骤，我们通过循环权重矩阵 $\mathbf{W}_{\textrm{hh}} \in \mathbb{R}^{h \times h}$ 将上一时间步的隐藏状态 $\mathbf{H}_{t-1} \in \mathbb{R}^{b \times h}$ 送回该层：
+现在设我们收到按时间步 $t$ 索引的小批量输入序列 $\mathbf{X}_t \in \mathbb{R}^{b \times d}$。为了让隐藏表示记住先前步骤，我们通过循环权重矩阵 $\mathbf{W}_{\textrm{hh}} \in \mathbb{R}^{h \times h}$ 将上一时间步的隐藏状态 $\mathbf{H}_{t-1} \in \mathbb{R}^{b \times h}$ 送回该层：
 
 <!--en:fffc2b34-->
 由于完全相同的五个参数张量（循环层的 $\mathbf{W}_{\textrm{xh}}$、$\mathbf{W}_{\textrm{hh}}$、$\mathbf{b}_\textrm{h}$ 与输出层的 $\mathbf{W}_{\textrm{hq}}$、$\mathbf{b}_\textrm{q}$）在每一步重复使用（从 $\mathbf{H}_0 = \mathbf{0}$ 起步），参数量完全独立于序列长度（:numref:`fig_rnn`）。按时间展开来看，运行 $T$ 步的 RNN 就是一个所有层共享相同权重的 $T$ 层前馈网络。
@@ -41,7 +41,7 @@
 ### 每步恒定内存
 
 <!--en:429d7ff0-->
-由于计算 $\mathbf{H}_t$ 仅需 $\mathbf{H}_{t-1}$ 和 $\mathbf{X}_t$，无论序列多长，每步的内存与计算量都保持恒定：采用 $h = 128$ 个 `float32` 隐藏单元时，不管模型读了十个词元还是一百万个词元，一条序列的状态仅占 512 字节。这种恒定占用同时也构成了固有的*有损*瓶颈——从前缀记住的每一个细节都必须挤过这 512 字节；相比之下，*注意力*（:numref:`chap_attention`）保留每个历史词元的表征，代价是开销随序列长度增长。
+由于计算 $\mathbf{H}_t$ 仅需 $\mathbf{H}_{t-1}$ 和 $\mathbf{X}_t$，无论序列多长，每步的内存与计算量都保持恒定：采用 $h = 128$ 个 `float32` 隐藏单元时，不管模型读了十个词元还是一百万个词元，一条序列的状态仅占 512 字节。这种恒定占用同时也构成了固有的*有损*瓶颈——从前缀记住的每一个细节都必须挤过这 512 字节；相比之下，*注意力*（:numref:`chap_attention`）保留每个历史词元的表示，代价是开销随序列长度增长。
 
 <!--en:4279b8d5-->
 ### RNN 语言模型与教师强制
@@ -119,7 +119,7 @@ MXNet 版本在此处以及下文的语言模型中通过 `data()` 读取参数�
 ### 嵌入层与输出层
 
 <!--en:4bf033dd-->
-`RNNLMScratch` 用嵌入表 `E` 和输出投影（`W_hq`、`b_q`）包裹循环单元 `rnn`，并支持在嵌入与隐藏状态上施加可选暂退法。嵌入行按 $\mathcal{N}(0, 1)$ 初始化（匹配单位尺度的独热输入），输出权重则取 $\sigma = 0.01$ 与零偏置，使未训练模型输出近零对数几率，初始困惑度接近 $|\mathcal{V}|$。继承 `d2l.Classifier` 自动获得平均交叉熵损失，重写 `validation_step` 直接记录该损失，取指数即得验证困惑度。
+`RNNLMScratch` 用嵌入表 `E` 和输出投影（`W_hq`、`b_q`）包裹循环单元 `rnn`，并支持在嵌入与隐藏状态上施加可选暂退法。嵌入行按 $\mathcal{N}(0, 1)$ 初始化（匹配单位尺度的独热输入），输出权重则取 $\sigma = 0.01$ 与零偏置，使未训练模型输出近零 logit，初始困惑度接近 $|\mathcal{V}|$。继承 `d2l.Classifier` 自动获得平均交叉熵损失，重写 `validation_step` 直接记录该损失，取指数即得验证困惑度。
 
 <!--en:3dc8aab1-->
 由于数据加载器产出形状为（`batch_size`、`num_steps`）的小批量，`embedding` 在索引 `E` 前先转置词元编号，返回以时间轴为首轴的（`num_steps`、`batch_size`、`num_inputs`）张量。
@@ -128,7 +128,7 @@ MXNet 版本在此处以及下文的语言模型中通过 `data()` 读取参数�
 `output_layer` 将各时间步状态堆叠为形状（`batch_size`、`num_steps`、`num_hiddens`），并用单次批量矩阵乘法施加共享输出投影；`forward` 则依次串联嵌入查表、暂退法、循环单元与输出投影。
 
 <!--en:5a7fd894-->
-向 `RNNLMScratch` 送入形状为 `(batch_size, num_steps)` 的虚拟词元索引小批量，确认返回的对数几率张量 `outputs` 形状为 `(batch_size, num_steps, vocab_size)`。
+向 `RNNLMScratch` 送入形状为 `(batch_size, num_steps)` 的虚拟词元索引小批量，确认返回的 logit 张量 `outputs` 形状为 `(batch_size, num_steps, vocab_size)`。
 
 <!--en:603cdb6a-->
 ## 梯度裁剪
@@ -284,7 +284,7 @@ Flax NNX 提供 `SimpleCell` 作为朴素循环单元。它接收单个时间步
 ## 小结
 
 <!--en:3a785703-->
-循环神经网络利用跨所有时间步共享的权重，根据当前输入与上一状态更新固定尺寸的隐藏状态，以将历史压缩进有损状态向量为代价，换取每步恒定的内存与计算开销。RNN 语言模型串联嵌入表、$\tanh$ 循环单元和词表规模的输出投影（占本节基线参数的 89%），通过教师强制训练以最小化逐词元交叉熵。全局梯度裁剪（:eqref:`eq_grad_clipping`）防止大步长训练中被爆炸梯度尖峰带偏。在《时光机器》上，更宽的嵌入配合暂退法让 SGD 训练的 RNN 达到 $\approx 2.1$ 每字节比特数，追平插值 Kneser–Ney 三元语法：训练出的朴素 RNN 实际只利用了最近两三个词元的上下文。:numref:`sec_bptt` 将测量其梯度究竟能回传多远。
+循环神经网络利用跨所有时间步共享的权重，根据当前输入与上一状态更新固定尺寸的隐藏状态，以将历史压缩进有损状态向量为代价，换取每步恒定的内存与计算开销。RNN 语言模型串联嵌入表、$\tanh$ 循环单元和词表规模的输出投影（占本节基线参数的 89%），通过教师强制训练以最小化逐词元交叉熵。全局梯度裁剪（:eqref:`eq_grad_clipping`）防止高学习率下梯度爆炸尖峰将训练带偏。在《时光机器》上，更宽的嵌入配合暂退法让 SGD 训练的 RNN 达到 $\approx 2.1$ 每字节比特数，追平插值 Kneser–Ney 三元语法：训练出的朴素 RNN 实际只利用了最近两三个词元的上下文。:numref:`sec_bptt` 将测量其梯度究竟能回传多远。
 
 <!--en:2294243a-->
 ## 练习
@@ -328,7 +328,7 @@ Flax NNX 提供 `SimpleCell` 作为朴素循环单元。它接收单个时间步
 
 <!--en:afee1e6d-->
 1. [code] **Adam 优化器**。改用 :numref:`sec_adam` 的 Adam 优化器而非 SGD 训练更宽嵌入的模型：继承 `RNNLMScratch`，重写 `configure_optimizers` 返回学习率为 0.003 的 Adam，保持裁剪阈值为 1。
-    1. 取 `emb_dropout=0.2`，像上文对比那样在 `val[32:]` 上打分，并将每字节比特数与 SGD 模型、Kneser–Ney 三元和四元语法，以及 $\lambda = 0.5$ 下 RNN 与三元语法的混合模型对比。
+    1. 取 `emb_dropout=0.2`，像上文对比那样为词元 `val[32:]` 打分，并将每字节比特数与 SGD 模型、Kneser–Ney 三元和四元语法，以及 $\lambda = 0.5$ 下 RNN 与三元语法的混合模型对比。
     1. 分别取 `emb_dropout=0.1` 和 0.2，记录每轮结束后的验证损失。验证损失在第几轮最低，之后发生了什么？
     1. 重新测量训练期间嵌入行移动了多远。为什么 Adam 比 SGD 推动得更远？
 
@@ -486,7 +486,7 @@ RNN 语言模型将循环单元夹在输入嵌入表 $\mathbf{E} \in \mathbb{R}^
 [从零语言模型封装]{.kicker}
 
 <!--en:d7067204-->
-`RNNLMScratch` 先把批量优先的词元编号 `X`（`(b, T)`）转置为时间优先 `(T, b)` 再索引 `self.E`（$\mathcal{N}(0, 1)$），运行 `self.rnn`，再用单次批量矩阵乘法将堆叠隐藏状态 `(b, T, h)` 投影为对数几率 `(b, T, |V|)`：
+`RNNLMScratch` 先把批量优先的形状为 `(b, T)` 的词元编号 `X`转置为时间优先 `(T, b)` 再索引 `self.E`（$\mathcal{N}(0, 1)$），运行 `self.rnn`，再用单次批量矩阵乘法将堆叠隐藏状态 `(b, T, h)` 投影为 logit `(b, T, |V|)`：
 
 <!--en:21d77543-->
 ::: {.slide title="嵌入查表与批量化输出投影（续）"}
@@ -495,7 +495,7 @@ RNN 语言模型将循环单元夹在输入嵌入表 $\mathbf{E} \in \mathbb{R}^
 [从零语言模型封装]{.kicker}
 
 <!--en:c9f625f4-->
-**初始困惑度合理性校验**：由于 $\mathbf{W}_{\textrm{hq}} \sim \mathcal{N}(0, 0.01^2)$ 且 $\mathbf{b}_{\textrm{q}} = \mathbf{0}$，未训练模型输出近零对数几率，产生均匀概率 $1/|\mathcal{V}|$、交叉熵 $\approx \log(1{,}027) = 6.93$ 奈特，以及初始困惑度 $\approx 1{,}027$。
+**初始困惑度合理性校验**：由于 $\mathbf{W}_{\textrm{hq}} \sim \mathcal{N}(0, 0.01^2)$ 且 $\mathbf{b}_{\textrm{q}} = \mathbf{0}$，未训练模型输出近零 logit，产生均匀概率 $1/|\mathcal{V}|$、交叉熵 $\approx \log(1{,}027) = 6.93$ 奈特，以及初始困惑度 $\approx 1{,}027$。
 
 <!--en:0b186194-->
 ::: {.slide title="全局梯度范数裁剪稳定更新"}
@@ -528,10 +528,10 @@ RNN 语言模型将循环单元夹在输入嵌入表 $\mathbf{E} \in \mathbb{R}^
 [为何梯度裁剪不可或缺]{.kicker}
 
 <!--en:fcd810ea-->
-为了分离梯度裁剪的作用，我们在 $\eta = 4$ 下不加裁剪地训练三个完全相同模型的全新实例，将其验证困惑度轨迹与裁剪基线同图对比：
+为了分离梯度裁剪的作用，在 $\eta = 4$ 下不加裁剪地训练三个完全相同模型的全新实例，将其验证困惑度轨迹与裁剪基线同图对比：
 
 <!--en:7da81cf4-->
-- **剧烈尖峰**：缺少 $\theta = 1$ 裁剪时，爆炸梯度步将参数甩出盆地，部分运行中验证困惑度飙升至远超 $1{,}027$ 的未训练水平。
+- **剧烈尖峰**：缺少 $\theta = 1$ 裁剪时，梯度爆炸步将参数甩出盆地，部分运行中验证困惑度飙升至远超 $1{,}027$ 的未训练水平。
 
 <!--en:da3e44c7-->
 - **终点收敛不可靠**：$\eta = 4$ 下多数无裁剪运行最终困惑度高于裁剪模型的两倍。
@@ -582,7 +582,7 @@ RNN 语言模型将循环单元夹在输入嵌入表 $\mathbf{E} \in \mathbb{R}^
 - **在 $\approx 2.1$ bpb 几乎打平**：32 词元窗口的 RNN 与仅回看 2 或 3 个词元的 Kneser–Ney 三元语法（$2.09$ bpb）和四元语法（$2.08$ bpb）并驾齐驱。
 
 <!--en:869ade2a-->
-- **误差互补（Mikolov 等，2011）**：即便整体 bpb 几乎相等，RNN（连续语义表征）与 Kneser–Ney（精确词汇特异计数）在 $\approx 50\%$ 的验证词元上互有胜负；$50/50$ 混合 $0.5\,P_{\textrm{RNN}} + 0.5\,P_{\textrm{KN}}$ 比单独三元语法再省 $\approx 0.06$ bpb。
+- **误差互补（Mikolov 等，2011）**：即便整体 bpb 几乎相等，RNN（连续语义表示）与 Kneser–Ney（精确词汇特异计数）在 $\approx 50\%$ 的验证词元上互有胜负；$50/50$ 混合 $0.5\,P_{\textrm{RNN}} + 0.5\,P_{\textrm{KN}}$ 比单独三元语法再省 $\approx 0.06$ bpb。
 
 <!--en:3429193f-->
 ::: {.slide title="诊断 RNN 的有效上下文视界"}
@@ -591,7 +591,7 @@ RNN 语言模型将循环单元夹在输入嵌入表 $\mathbf{E} \in \mathbb{R}^
 [为何 RNN 与三元语法打平]{.kicker}
 
 <!--en:e5c35f8b-->
-为查明读入 32 词元历史的循环网络为何未能甩开三元语法，我们分别在窗口的每个位置 $k \in \{1, \ldots, 32\}$ 绘制验证每字节比特数（位置 $k$ 以 $k$ 个上下文词元为条件）：
+为查明读入 32 词元历史的循环网络为何未能甩开三元语法，分别在窗口的每个位置 $k \in \{1, \ldots, 32\}$ 绘制验证每字节比特数（位置 $k$ 以 $k$ 个上下文词元为条件）：
 
 <!--en:583234c1-->
 - **从 $k = 1 \to 2$ 骤降，随后走平**：验证损失从 1 词元上下文的 $\approx 2.3$ bpb 降至 2 词元的 $\approx 2.14$ bpb，第 3 词元再降 $0.01$–$0.02$，随后**从位置 4 到位置 32 稳定走平在 $\approx 2.12$ bpb**。
@@ -624,7 +624,7 @@ RNN 语言模型将循环单元夹在输入嵌入表 $\mathbf{E} \in \mathbb{R}^
 [高层框架 API]{.kicker}
 
 <!--en:951e58f9-->
-框架内置循环层以融合内核取代我们的 Python `for X in inputs:` 循环：
+框架内置循环神经网络层以融合内核取代手写 Python `for X in inputs:` 循环：
 
 <!--en:aca3e9b6-->
 ::: {.slide title="借助框架 RNN 内核的简洁实现（续）"}
@@ -648,7 +648,7 @@ RNN 语言模型将循环单元夹在输入嵌入表 $\mathbf{E} \in \mathbb{R}^
 ::: {.slide title="概念自测：张量形状、缩放与上下文视界"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:4c864519-->
 检验对 RNN 参数缩放、批量化投影与模型集成的掌握：
@@ -666,7 +666,7 @@ RNN 语言模型将循环单元夹在输入嵌入表 $\mathbf{E} \in \mathbb{R}^
 ::: {.slide title="概念自测：张量形状、缩放与上下文视界（答案）"}
 
 <!--en:929b7671-2-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:557b98b6-->
 **答案**：

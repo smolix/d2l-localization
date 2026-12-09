@@ -1,0 +1,1 @@
+- `8ef87564`: Align 'Generalization & Design Rules' with 泛化与设计准则

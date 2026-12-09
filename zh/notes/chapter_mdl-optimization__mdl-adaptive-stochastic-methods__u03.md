@@ -1,0 +1,5 @@
+- `724c667f`: Use 训练方案 for training recipe (decisions.md; never 训练配方) and 作出 for 做出
+- `20363763`: Fix factual step-count mistranslation ($10^4$ steps -> 4,000 steps) while preserving both $10^4$ weight-count tokens
+- `a83d47ae`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `01558ae1`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `fae3482b`: Unify bias correction -> 偏差校正 per glossary

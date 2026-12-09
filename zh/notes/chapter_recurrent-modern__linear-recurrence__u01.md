@@ -1,0 +1,12 @@
+- `c677c2e4`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `37c7dca9`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `c6648962`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `62fe75bb`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `d4230553`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `5f503ad5`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `858f2de0`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `4f904f63`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `794a17d9`: §9.1 concise impersonal slide register (omit 我们/你)
+- `161af61f`: §9.1 concise impersonal slide register (omit 我们/你)
+- `52dd5563`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `e22d508e`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

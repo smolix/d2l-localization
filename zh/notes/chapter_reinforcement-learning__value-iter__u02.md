@@ -1,0 +1,1 @@
+- `a8709a0c`: 忠实译出 expectation equation 并对齐术语表 expectation -> 期望

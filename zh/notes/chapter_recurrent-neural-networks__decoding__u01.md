@@ -1,0 +1,7 @@
+- `366c915e`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention); glossary alignment: 'decoder' -> '解码器'
+- `24cee4d5`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention); glossary alignment: 'padding' -> '填充', 'tokens' -> '词元'
+- `780a38f6`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention); glossary alignment: 'padding' -> '填充', 'tokens' -> '词元'
+- `d0f0069b`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `06a3d771`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `a4cfca2d`: glossary alignment: 'Decoder' -> '解码器'
+- `b9eb8441`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention); glossary alignment: 'decoder' -> '解码器'

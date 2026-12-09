@@ -1,0 +1,10 @@
+- `eff35701`: d2l-zh Stratum A & decisions.md: Attention Scoring -> 注意力评分
+- `79bcc1ee`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `8f9827da`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `347a7a9e`: glossary alignment: standard normal -> 标准正态分布
+- `6eabebea`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `20344e8d`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `8dd8a272`: §3.1 lowercase softmax
+- `63718f6d`: §9.2 canonical kicker Empirical Verification -> 实验验证
+- `06c69923`: glossary alignment: standard normal -> 标准正态分布
+- `9d84bd89`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars

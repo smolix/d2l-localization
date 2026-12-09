@@ -1,0 +1,3 @@
+- `6d505928`: §1.2 Replace empty light-verb 进行编辑 with 编写代码
+- `de57ff12`: §1.1/§6 Remove 请 in exercise
+- `44bf17bf`: §1.1/§6 Remove 请 in exercise

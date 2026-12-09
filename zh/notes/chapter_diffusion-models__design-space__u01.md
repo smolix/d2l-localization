@@ -1,0 +1,14 @@
+- `1251f191`: §7.1: latent variable -> 潜在变量
+- `f1341191`: §7.1/§7.3 #17: render preconditioning as 预条件 (not 预处理)
+- `d5fa52ba`: §7.1: latent variable -> 潜在变量
+- `dfe8309f`: §7.1: latent variable -> 潜在变量
+- `c5e598b9`: §7.1: latent variable -> 潜在变量
+- `72a3a39d`: §1.1: trim calqued possessive 我们的
+- `70dfbb6d`: §1.1: trim calqued possessive 我们的
+- `63ba440e`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `d39b2bd2`: Align 'derivative(s)' with glossary 导数
+- `b7e9512b`: §1.1: replace light verb 做出取舍 with direct 权衡取舍
+- `0d841739`: §7.1/§7.3 #17: EDM preconditioning -> EDM 预条件
+- `a61dd408`: §7.1: latent variable -> 潜在变量
+- `c410087f`: §7.1: latent variable -> 潜在变量
+- `309c4dd4`: decisions.md: time-reversed posterior -> 反向时间后验

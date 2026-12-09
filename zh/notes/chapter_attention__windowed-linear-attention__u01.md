@@ -1,0 +1,19 @@
+- `41521434`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `a67aff3c`: §4 eliminate dangling 倍 across display equation
+- `36f18588`: §4 eliminate dangling 倍 after display equation
+- `93d6aeee`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `5d535bd9`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `3abe58c9`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `520c915c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `c89c427d`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `b1dc7d9b`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `b56ce3a6`: glossary alignment: sequence length -> 序列长度
+- `2069a223`: §9.1 concise impersonal slide register (omit 我们/你)
+- `acca214e`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `2dc398dd`: glossary alignment: attention -> 注意力; §9.1 concise impersonal slide register (omit 我们/你); harmonize chapter terminology, ranges (～), and prose concision
+- `70efb962`: §9.1 concise impersonal slide register (omit 我们/你)
+- `929b7671`: §9.2 canonical kicker Check Your Understanding -> 检验理解
+- `e2f7e05b`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `929b7671-2`: §9.2 canonical kicker Check Your Understanding -> 检验理解
+- `c5a222f8`: §9.2 canonical kicker Key Takeaways -> 核心要点
+- `2a9e9fbf`: glossary alignment: Sparsity -> 稀疏性

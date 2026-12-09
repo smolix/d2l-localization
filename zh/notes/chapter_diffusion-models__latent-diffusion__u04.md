@@ -1,0 +1,18 @@
+- `b4a2cb96`: §7.1: image patch -> 图像块; §7.1: latent space -> 潜在空间
+- `9f37d6f5`: §7.1: latent space -> 潜在空间
+- `ce7fc6ea`: §1.1: trim calqued possessive 我们的; §7.1: latent space -> 潜在空间
+- `8626af46`: Align 'multi-resolution shape' with 形状; §7.1: image patch -> 图像块
+- `00e49096`: §7.1: latent space -> 潜在空间
+- `df3b398f`: decisions.md: patchify -> 分块词元化; §7.1: latent space -> 潜在空间
+- `cf232065`: §7.1: image patch -> 图像块
+- `8b81a146`: §2.3: place Chinese full stop outside *...*
+- `52bc1f44`: §7.1: image patch -> 图像块
+- `8c44d4c2`: §7.1: latent space -> 潜在空间
+- `0d017295`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `560552b6`: §6: concise impersonal slide register (drop 你)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `d5a47a12`: §7.1: image patch -> 图像块
+- `a993a288`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `e5b470e9`: §7.1: image patch -> 图像块
+- `23db34b8`: §6: Concept Check answer header -> **答案**：
+- `760381f0`: decisions.md: patchify -> 分块化; §7.1: image patch -> 图像块

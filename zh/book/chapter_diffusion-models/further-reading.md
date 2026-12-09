@@ -32,7 +32,7 @@
 - [*Deep Generative Models* 课程](https://kuleshov-group.github.io/dgm-website/) :cite:`Kuleshov.2023`、Yang Song 的[基于分数的生成模型教程](https://yang-song.net/blog/2021/score/) :cite:`Song.2021`、Lilian Weng 的 [*What Are Diffusion Models?*](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/) :cite:`Weng.2021` 以及 :citet:`Luo.2022` 均提供了平易近人的分数匹配与变分扩散综述。
 
 <!--en:bad89039-->
-有五篇原始论文尤为奠基：:citet:`Karras.Aittala.Aila.ea.2022`（EDM）将采样器、预处理与噪声调度解耦；:citet:`Esser.Kulal.Blattmann.ea.2024`（Stable Diffusion 3）将校正流与多模态扩散 Transformer 结合；:citet:`Lu.Zhou.Bao.ea.2025`（DPM-Solver++）分析引导条件下的高阶求解器；:citet:`Lu.Song.2025`（sCM）在大规模场景下稳定了连续时间一致性模型；而 :citet:`Sahoo.Arriola.Schiff.ea.2024`（MDLM）给出了掩码离散扩散的简洁表述。相邻主题可见 :numref:`sec_gan-further-reading`（对抗蒸馏与分布匹配蒸馏、FID 评估）与 :numref:`sec_mdl-dynamics-further-reading`（指数积分器、分数误差界与 Schrödinger 桥）。
+有五篇原始论文尤为奠基：:citet:`Karras.Aittala.Aila.ea.2022`（EDM）将采样器、预条件与噪声调度解耦；:citet:`Esser.Kulal.Blattmann.ea.2024`（Stable Diffusion 3）将矫正流与多模态扩散 Transformer 结合；:citet:`Lu.Zhou.Bao.ea.2025`（DPM-Solver++）分析引导条件下的高阶求解器；:citet:`Lu.Song.2025`（sCM）在大规模场景下稳定了连续时间一致性模型；而 :citet:`Sahoo.Arriola.Schiff.ea.2024`（MDLM）给出了掩码离散扩散的简洁表述。相邻主题可见 :numref:`sec_gan-further-reading`（对抗蒸馏与分布匹配蒸馏、FID 评估）与 :numref:`sec_mdl-dynamics-further-reading`（指数积分器、分数误差界与 薛定谔桥）。
 
 <!--en:0bde3a80-->
 ## 基于能量的模型与分数匹配
@@ -44,7 +44,7 @@
 **噪声对比估计**。:citet:`Gutmann.Hyvarinen.2012` 并非通过求导消去归一化常数，而是将其视为可学习参数，通过相对已知噪声分布的逻辑回归来训练模型。
 
 <!--en:49172c91-->
-**分数匹配的局限**。Fisher 散度对跨低密度山谷的模式权重不敏感（:numref:`sec_diffusion-denoising`），这一现象由 :citet:`Wenliang.Kanagawa.2020` 进行了分析，而 :citet:`Koehler.Heckett.Risteski.2022` 则通过等周常数给出了分数匹配统计效率的界。
+**分数匹配的局限**。Fisher 散度对跨低密度山谷的模式权重不敏感（:numref:`sec_diffusion-denoising`），这一现象由 :citet:`Wenliang.Kanagawa.2020` 做了系统分析，而 :citet:`Koehler.Heckett.Risteski.2022` 则通过等周常数给出了分数匹配统计效率的界。
 
 <!--en:843ff3c7-->
 **噪声阶梯启发式规则**。:citet:`Song.Ermon.2020` 为几何噪声阶梯（:numref:`sec_diffusion-gaussian-paths`）提出了四条实用准则：将最大噪声尺度设为训练样本间最大成对距离、让相邻噪声水平足够接近以使高概率球壳重叠（:numref:`sec_diffusion-gaussian-paths` 的练习 :exref:`ex_gaussian-paths-ladder-spacing`）、调节 Langevin 步长，以及对权重应用指数滑动平均。
@@ -59,7 +59,7 @@
 **大规模 U-Net 架构**。:citet:`Dhariwal.Nichol.2021`（ADM）以多分辨率注意力、残差重采样与自适应组规范化增强了 DDPM U-Net。:citet:`Karras.Aittala.Lehtinen.ea.2024`（EDM2）重新设计了 U-Net 以保持激活与权重幅值稳定，并引入了基于周期性检查点的事后 EMA 重构。
 
 <!--en:6f1d843b-->
-**避免饱和的引导**。过大的引导尺度会使像素强度饱和（:numref:`sec_diffusion-images` 的练习 :exref:`ex_image-diffusion-thresholding`）。:citet:`Sadat.Hilliges.Weber.2025` 将引导更新分解为平行于和正交于条件预测的两个分量，并对平行分量加以阻尼以防止饱和。
+**避免饱和的引导**。过大的引导强度会使像素强度饱和（:numref:`sec_diffusion-images` 的练习 :exref:`ex_image-diffusion-thresholding`）。:citet:`Sadat.Hilliges.Weber.2025` 将引导更新分解为平行于和正交于条件预测的两个分量，并抑制平行分量以防止饱和。
 
 <!--en:8ecba538-->
 **空间条件控制**。ControlNet :cite:`Zhang.Rao.Agrawala.2023` 通过经零初始化层连接的编码器可训练副本，使预训练文生图模型能够以空间图（边缘、深度、姿态）为条件。
@@ -80,7 +80,7 @@
 ## 采样器、编辑与逆问题
 
 <!--en:f945cc79-->
-**引导采样求解器**。高引导尺度会使高阶噪声预测求解器失稳（:numref:`sec_diffusion-samplers` 的练习 :exref:`ex_samplers-dpm-solver`）。DPM-Solver++ :cite:`Lu.Zhou.Bao.ea.2025` 改用干净图像估计来参数化多步更新，而 UniPC :cite:`Zhao.Bai.Rao.ea.2023` 则加入了零额外开销的校正步。
+**引导采样求解器**。高引导强度会使高阶噪声预测求解器失稳（:numref:`sec_diffusion-samplers` 的练习 :exref:`ex_samplers-dpm-solver`）。DPM-Solver++ :cite:`Lu.Zhou.Bao.ea.2025` 改用干净图像估计来参数化多步更新，而 UniPC :cite:`Zhao.Bai.Rao.ea.2023` 则加入了零额外开销的校正步。
 
 <!--en:278a52df-->
 **ODE 求解器中的随机性**。:citet:`Karras.Aittala.Aila.ea.2022` 在每个 Heun 步前注入少量噪声，而 Restart 采样 :cite:`Xu.Deng.Cheng.ea.2023` 交替执行确定性 ODE 积分与较大幅度的前向加噪跳跃，以收缩累积的离散化误差。
@@ -95,10 +95,10 @@
 ## 调度、加权与似然
 
 <!--en:d3bf9c07-->
-**可学习的逆向方差**。在提出余弦调度（:numref:`sec_diffusion-gaussian-paths`）的同时，:citet:`Nichol.Dhariwal.2021` 将逆向方差参数化为 $\tilde\beta_k$ 与 $\beta_k$ 之间的可学习插值，并在变分界上进行训练。
+**可学习的逆向方差**。在提出余弦调度（:numref:`sec_diffusion-gaussian-paths`）的同时，:citet:`Nichol.Dhariwal.2021` 将逆向方差参数化为 $\tilde\beta_k$ 与 $\beta_k$ 之间的可学习插值，并在变分界上训练。
 
 <!--en:ad9f0f6f-->
-**Min-SNR 加权**。:citet:`Hang.Gu.Li.ea.2023` 以 $\min(\mathrm{SNR}_t, \gamma)$ 对干净图像平方误差加权（等价于以 $\min(1, \gamma e^{-\lambda})$ 对噪声误差加权），从而防止低噪声步主导梯度更新。
+**Min-SNR 加权**。:citet:`Hang.Gu.Li.ea.2023` 对干净图像平方误差赋予权重 $\min(\mathrm{SNR}_t, \gamma)$（等价于以 $\min(1, \gamma e^{-\lambda})$ 对噪声误差加权），从而防止低噪声步主导梯度更新。
 
 <!--en:189c8f12-->
 **似然优化**。变分扩散模型（VDM）:cite:`Kingma.Salimans.Poole.ea.2021` 通过优化噪声调度来最小化 ELBO 估计量的方差；:citet:`Song.Durkan.Murray.ea.2021` 推导了连续时间分数匹配的似然加权调度；:citet:`Zheng.Lu.Chen.ea.2023` 则改进了概率流 ODE 的精确似然训练与评估。
@@ -119,10 +119,10 @@
 ## 少步生成
 
 <!--en:90de5be8-->
-**渐进蒸馏与引导蒸馏**。渐进蒸馏 :cite:`Salimans.Ho.2022` 迭代地将教师模型的步数减半，并引入了 $\mathbf{v}$-预测以改善低 SNR 下的数值稳定性。:citet:`Meng.Rombach.Gao.ea.2023` 将无分类器引导蒸馏进以引导尺度 $\gamma$ 为条件的单次前向传递中。
+**渐进蒸馏与引导蒸馏**。渐进蒸馏 :cite:`Salimans.Ho.2022` 迭代地将教师模型的步数减半，并引入了 $\mathbf{v}$-预测以改善低 SNR 下的数值稳定性。:citet:`Meng.Rombach.Gao.ea.2023` 将无分类器引导蒸馏进以引导强度 $\gamma$ 为条件的单次前向传递中。
 
 <!--en:510cb2e1-->
-**大规模一致性与流映射**。改进一致性训练（iCT）:cite:`Song.Dhariwal.2024` 在离散时间下去除了教师模型，而 sCM :cite:`Lu.Song.2025` 借助三角路径与切向归一化在 ImageNet 规模上稳定了连续时间一致性训练。Improved MeanFlow :cite:`Geng.Lu.Wu.ea.2026` 直接回归瞬时速度，:citet:`Boffi.Albergo.VandenEijnden.2025` 则分析了 欧拉、拉格朗日与复合流映射恒等式下的自蒸馏。
+**大规模一致性与流映射**。改进一致性训练（iCT）:cite:`Song.Dhariwal.2024` 在离散时间下去除了教师模型，而 sCM :cite:`Lu.Song.2025` 借助三角路径与切向归一化在 ImageNet 规模上稳定了连续时间一致性训练。Improved MeanFlow :cite:`Geng.Lu.Wu.ea.2026` 直接回归瞬时速度，:citet:`Boffi.Albergo.VandenEijnden.2025` 则分析了欧拉、拉格朗日与复合流映射恒等式下的自蒸馏。
 
 <!--en:cc839eee-->
 ## 离散扩散

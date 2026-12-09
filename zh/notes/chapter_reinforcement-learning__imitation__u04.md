@@ -1,0 +1,2 @@
+- `12ae6aa0`: 自然对齐术语表 labels -> 标签
+- `2a7f3bd8`: 忠实译出 before and after the label 并对齐术语表 label -> 标签

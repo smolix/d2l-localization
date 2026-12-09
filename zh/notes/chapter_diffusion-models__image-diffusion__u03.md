@@ -1,0 +1,4 @@
+- `3fba772a`: §1.1: trim calqued possessive 我们的
+- `21555037`: §1.1: natural Chinese clause without 我们的/是在...的
+- `2fbbd520`: §2.3: move acronym outside **...** and merge adjacent parentheticals
+- `1a255709`: decisions.md/glossary: guidance scale -> 引导强度

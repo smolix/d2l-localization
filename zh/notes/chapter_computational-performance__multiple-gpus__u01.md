@@ -1,0 +1,6 @@
+- `05736597`: Trim possessive calque 我们的 per zh/style.md §1.1.
+- `a71dde4f`: Replace possessive calque 在我们的工作站上 with 在本机工作站上 per zh/style.md §1.1.
+- `707c5cc7`: Preserve canonical glossary term 初始化 for 'parameter initialization'.
+- `56eaa878`: Remove duplicate English gloss （allreduce） in same file (already glossed at #05736597) per zh/style.md §3.3.
+- `44de2b4d`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.
+- `449a1999`: Remove first-person possessive 我们的 from slide_text per zh/style.md §1.2 & §9.1.

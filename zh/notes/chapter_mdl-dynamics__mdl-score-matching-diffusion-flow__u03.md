@@ -1,0 +1,6 @@
+- `b5a1a6b8`: §2.3 Move parenthetical '(VE)' outside **...**
+- `550938de`: §2.3 Move parenthetical '(VP)' outside **...**
+- `ea695284`: §3.3/§12.5 Strip unprompted English gloss '（two-moons）' in caption
+- `e18c61b2`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `486594bc`: §1.2 Replace classical/light-verb '之权重进行的' with natural modern Chinese
+- `822e4d54`: §6 Replace 'vs.' with '与' in slide_title

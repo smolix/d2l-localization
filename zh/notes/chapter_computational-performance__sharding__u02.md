@@ -1,0 +1,8 @@
+- `abe6c0d1`: Drop calqued 被 before 捐赠状态 ('donated state') per zh/style.md §1.1.
+- `166f61d5`: Eliminate empty dummy verb 进行 before 剖析 per zh/style.md §1.1.
+- `a083b8f3`: Trim possessive calques 我们的 / 我们 per zh/style.md §1.1.
+- `57aba994`: Replace possessive calque 我们的 with 前述 per zh/style.md §1.1.
+- `f98d8942`: Replace possessive calque 我们的 PCIe 链路 with 本机 PCIe 链路 per zh/style.md §1.1.
+- `9256a6b5`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.
+- `c62bb76c`: Remove first-person possessive 我们的 from slide_text per zh/style.md §1.2 & §9.1.
+- `82d02841`: Use canonical slide title prefix 概念自测： for Concept Check slides per zh/style.md §9.2.

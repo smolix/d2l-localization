@@ -1,0 +1,11 @@
+- `87c242cf`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `2231843f`: §2.3/§3.3 faithful to EN 'Proof, part (i): ...' with CJK edges inside **...** and zero nested parens
+- `7a35d955`: §2.3/§3.3 parallel header for Proof, part (ii)
+- `4ca5174c`: §2.3/§3.3 parallel header for Proof, part (iii) + align 特征向量基 with #87c242cf
+- `159f020a`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `0919117f`: glossary & mathematical precision: partial derivatives -> 偏导数
+- `b3fc5281`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `1337be84`: §2.3/§6 move parenthetical outside *...* lead-in
+- `ccc614e8`: §9.2/§12.6 canonical Concept Check slide_title -> 概念自测：...
+- `26a317d8`: §9.2/§12.6 canonical Concept Check kicker -> 概念自测
+- `349c6fac`: §6 **Answers:** -> **答案**：; §2.3 move period outside **...** (fixing **2.**（i） flanking hazard)

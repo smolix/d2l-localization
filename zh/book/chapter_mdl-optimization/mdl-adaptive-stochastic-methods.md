@@ -5,7 +5,7 @@
 本书中的 Transformer 与大多数大型神经网络一样，都是用 Adam 或其变体 AdamW（:numref:`sec_adamw`）而非普通随机梯度下降训练出来的。首要原因在于步长。:numref:`sec_mdl-stochastic-gradient-methods` 中的方法对所有坐标施加同一个步长，仅随时间调整它。然而现代网络拥有 $10^7$ 至 $10^{11}$ 个参数，各方向曲率相差好几个数量级且事先未知。当所有坐标共享一个步长时，最陡方向锁死了步长，平缓方向几乎纹丝不动。本节追问：优化器如何仅凭梯度就为每个坐标选出各自独立的步长——以及这一策略会在何处失效。
 
 <!--en:6cd120e1-->
-贯穿本章的示例足以说明其中利害。考虑从 $(1, 1)$ 出发的窄谷 $f(\mathbf{x}) = \tfrac12\bigl(x_1^2 + 1000\, x_2^2\bigr)$。采用最优单一固定步长 $\eta = 2/1001$ 的梯度下降需要 6,160 步才能把 $f$ 压到 $10^{-8}$ 以下，因为小到足以让 $x_2$ 稳定的步长对 $x_1$ 而言小了一千倍。:numref:`sec_mdl-gradient-based-optimization` 中的重球动量将上一步的一定比例加到新步上，把步数压缩到 296 步。（这两个步数略低于该节所引的 $6{,}908$ 步与 $315$ 步，因为那一节按到最小值点的距离停止，而本节按 $f$ 的函数值停止。）若优化器纯粹从已观测到的梯度中为每个坐标估计独立步长，只需几十步即可完成。更惊人的是这一步数不依赖什么：即便把山谷再压窄一百倍，迭代次数也只增加六步。
+贯穿本章的示例足以说明其中利害。考虑从 $(1, 1)$ 出发的窄谷 $f(\mathbf{x}) = \tfrac12\bigl(x_1^2 + 1000\, x_2^2\bigr)$。采用最优单一固定步长 $\eta = 2/1001$ 的梯度下降需要 6,160 步才能把 $f$ 压到 $10^{-8}$ 以下，因为小到足以让 $x_2$ 稳定的步长对 $x_1$ 而言只有理想步长的千分之一。:numref:`sec_mdl-gradient-based-optimization` 中的重球动量将上一步的一定比例加到新步上，把步数压缩到 296 步。（这两个步数略低于该节所引的 $6{,}908$ 步与 $315$ 步，因为那一节按到最小值点的距离停止，而本节按 $f$ 的函数值停止。）若优化器纯粹从已观测到的梯度中为每个坐标估计独立步长，只需几十步即可完成。更惊人的是这一步数不依赖什么：即便把山谷再压窄一百倍，迭代次数也只增加六步。
 
 <!--en:3879fea3-->
 这类吸睛的数字很容易跑出来，也很容易被误读，因此本节用相当篇幅确保比较的公平性：我们让重球动量运行在理论最优配置上，给 Adam 提供简单的步长网格扫描，还将山谷旋转 $45^\circ$。在这一更公平的检验下，Adam 的优势看起来与初看数字时的印象大相径庭。
@@ -53,7 +53,7 @@
 其中 $D_\infty$ 是该集合在 $\ell_\infty$ 范数下的直径。$d$ 个坐标各自只为自己的梯度历史买单，而无需承担全体坐标中的最坏梯度范数。
 
 <!--en:d259a5e5-->
-在方盒 $[-1, 1]^d$ 上，有 $D_2 = \sqrt{d}\, D_\infty$。当梯度质量集中在少数坐标上时，AdaGrad 的上界最多可比在线梯度下降小 $\sqrt{d}$ 倍；当梯度质量均匀分布于各坐标时，两界一致。对于以概率 $p_i$ 命中坐标 $i$ 的独热梯度，两界之比的期望至多为 $\sum_i \sqrt{p_i}/\sqrt{d}$（练习 :exref:`ex_mdl-adaptive-stochastic-methods-concentrated-gradients`）。在均匀 $p_i$ 下，即便每个单步梯度都极度稀疏，该比值仍为 $1.00$；而在 $d = 10^4$、指数为 $1$ 的 Zipf 词频分布下，比值降至 $0.63$。因此 AdaGrad 的优势源于梯度质量在特定坐标上的*集中度*，而非稀疏性本身。
+在方盒 $[-1, 1]^d$ 上，有 $D_2 = \sqrt{d}\, D_\infty$。当梯度质量集中在少数坐标上时，AdaGrad 上界相对在线梯度下降的缩减因子最高可达 $\sqrt{d}$；当梯度质量均匀分布于各坐标时，两界一致。对于以概率 $p_i$ 命中坐标 $i$ 的独热梯度，两界之比的期望至多为 $\sum_i \sqrt{p_i}/\sqrt{d}$（练习 :exref:`ex_mdl-adaptive-stochastic-methods-concentrated-gradients`）。在均匀 $p_i$ 下，即便每个单步梯度都极度稀疏，该比值仍为 $1.00$；而在 $d = 10^4$、服从指数为 $1$ 的齐普夫定律的词频分布下，比值降至 $0.63$。因此 AdaGrad 的优势源于梯度质量在特定坐标上的*集中度*，而非稀疏性本身。
 
 <!--en:150aae49-->
 :eqref:`eq_mdl-opt-adagrad` 中的平方根并非随意选取：它恰好是遗憾证明中平衡两项抗衡项的精确指数（练习 :exref:`ex_mdl-adaptive-stochastic-methods-regret-ogd`c）。
@@ -71,10 +71,10 @@
 展开递推可知，$\mathbf{v}_t$ 赋予 $k$ 步前梯度平方的权重为 $(1 - \beta_2)\beta_2^k$，因此旧梯度的权重每隔约 $\log 2/(1 - \beta_2)$ 步减半——在 RMSProp 常用的 $\beta_2 = 0.9$ 下约每 7 步减半，在 $\beta_2 = 0.999$ 下约每 693 步减半。步长不再因构造本身而消失。代价是任何单次大梯度也会在同样的时间尺度上被遗忘——下文我们将用一个反例直击这一弱点。
 
 <!--en:2f22123d-->
-### Adam 及其偏差修正
+### Adam 及其偏差校正
 
 <!--en:7c73fcf4-->
-**Adam** :cite:`Kingma.Ba.2014` 将 RMSProp 的二阶矩估计与梯度本身的指数滑动平均结合起来，并对两者的零初始化做偏差修正。沿用 :numref:`sec_adam` 的记号，其更新为
+**Adam** :cite:`Kingma.Ba.2014` 将 RMSProp 的二阶矩估计与梯度本身的指数滑动平均结合起来，并对两者的零初始化做偏差校正。沿用 :numref:`sec_adam` 的记号，其更新为
 
 <!--en:533062a7-->
 初始 $\mathbf{m}_0 = \mathbf{v}_0 = \mathbf{0}$，标准默认值为 $\beta_1 = 0.9$、$\beta_2 = 0.999$ 与 $\epsilon = 10^{-8}$。一阶矩 $\mathbf{m}_t$ 即 :numref:`subsec_mdl-momentum-acceleration` 中的重球速度乘以 $1 - \beta_1$，将累计和变为加权平均，从而平滑掉普通 RMSProp 直接承受的小批量噪声。
@@ -86,10 +86,10 @@
 由此在平稳条件下 $\hat{\mathbf{v}}_t$ 在每一步 $t$ 都是 $\overline{\mathbf{g}^2}$ 的无偏估计；用 $\beta_1$ 做同样计算可知 $\hat{\mathbf{m}}_t$ 是平均梯度的无偏估计。
 
 <!--en:7e2584b3-->
-若省去这一修正，初始化亏损既庞大又持久：在默认 $\beta_2 = 0.999$ 下，$\mathbf{v}_{10}$ 只捕获了稳态目标的约 $1\%$，即便到了 $t = 1000$ 也仅达到 $63\%$（:numref:`sec_adam`）。更惊人的是误差随时间的演化：同时去掉两项偏差修正会把更新 $\mathbf{m}_t/\sqrt{\mathbf{v}_t}$ 错误放大 $(1 - \beta_1^t)/\sqrt{1 - \beta_2^t}$ 倍——$t = 1$ 时起点为 $3.16$，随后竟然在 $t = 12$ 时飙升至峰值 $6.6$。因为一阶矩平均大约十步就填满，而二阶矩平均却需要约一千步。:numref:`fig_mdl-opt-bias-correction` 绘出了初始化亏损及由此引发的步长膨胀。
+若省去这一修正，初始化亏损既庞大又持久：在默认 $\beta_2 = 0.999$ 下，$\mathbf{v}_{10}$ 只捕获了稳态目标的约 $1\%$，即便到了 $t = 1000$ 也仅达到 $63\%$（:numref:`sec_adam`）。更惊人的是误差随时间的演化：同时去掉两项偏差校正会把更新 $\mathbf{m}_t/\sqrt{\mathbf{v}_t}$ 错误放大 $(1 - \beta_1^t)/\sqrt{1 - \beta_2^t}$ 倍——$t = 1$ 时起点为 $3.16$，随后竟然在 $t = 12$ 时飙升至峰值 $6.6$。因为一阶矩平均大约十步就填满，而二阶矩平均却需要约一千步。:numref:`fig_mdl-opt-bias-correction` 绘出了初始化亏损及由此引发的步长膨胀。
 
 <!--en:fcba4800-->
-![Adam 中的偏差修正。左：从零起步时，滑动平均 $\mathbf{v}_t$ 仅捕获梯度平方尺度的 $1-\beta_2^t$（$\beta_2=0.999$ 时在 $t=1000$ 处为 $63\%$）；除以 $1-\beta_2^t$ 在每一步恢复完整尺度。右：去掉偏差修正后，更新 $\mathbf{m}_t/\sqrt{\mathbf{v}_t}$ 被放大 $(1-\beta_1^t)/\sqrt{1-\beta_2^t}$ 倍，从 $t=1$ 的 $3.16$ 起步，因分子十步填满而分母需千步而在 $t=12$ 达到峰值 $6.6$，直到 $1/(1-\beta_2)$ 时间尺度后才回落至 $1$。未修正的 Adam 因此恰恰在预条件子依托样本最少时迈出最大步子。](../img/mdl-opt-bias-correction.svg)
+![Adam 中的偏差校正。左：从零起步时，滑动平均 $\mathbf{v}_t$ 仅捕获梯度平方尺度的 $1-\beta_2^t$（$\beta_2=0.999$ 时在 $t=1000$ 处为 $63\%$）；除以 $1-\beta_2^t$ 在每一步恢复完整尺度。右：去掉偏差校正后，更新 $\mathbf{m}_t/\sqrt{\mathbf{v}_t}$ 被放大 $(1-\beta_1^t)/\sqrt{1-\beta_2^t}$ 倍，从 $t=1$ 的 $3.16$ 起步，因分子十步填满而分母需千步而在 $t=12$ 达到峰值 $6.6$，直到 $1/(1-\beta_2)$ 时间尺度后才回落至 $1$。未修正的 Adam 因此恰恰在预条件子依托样本最少时迈出最大步子。](../img/mdl-opt-bias-correction.svg)
 
 <!--en:c1db5e82-->
 即便 $\hat{\mathbf{v}}_t$ 无偏，步长本身也并非无偏。因为 Adam 除以的是 $\sqrt{\hat{\mathbf{v}}_t}$ 而非 $\hat{\mathbf{v}}_t$，平方根的凹性会使分母向下偏置：由 Jensen 不等式，除非 $\hat{v}_t$ 为常数，总有 $\mathbb{E}\sqrt{\hat{v}_t} < \sqrt{\mathbb{E}[\hat{v}_t]}$。第一步是极端情形：在 $t = 1$ 时，$\hat{m}_1 = g_1$ 且 $\sqrt{\hat{v}_1} = |g_1|$，因此比值为 $\mathrm{sign}(g_1)$，无论梯度多大，每个坐标都迈出完整幅值 $\eta$ 的一步，而非尺度为 $\sigma$ 的梯度所对应的 $\eta\,|g_1|/\sigma$。我们将在 :numref:`subsec_mdl-schedules-warmup` 中考察这一效应有多重要。
@@ -101,13 +101,13 @@
 在开篇示例中，$h_2 = 1000\, h_1$，但 Adam 横穿狭谷时却仿佛这一千倍悬殊根本不存在。背后的原因在于更新规则的一条精确对称性，也是本节的核心结论。
 
 <!--en:cc559ffa-->
-**命题（Adam 忽略各坐标的尺度）**。*设 $\epsilon = 0$，$\mathbf{C} = \mathrm{diag}(c_1, \ldots, c_d)$ 且每个 $c_i > 0$。假设两个问题的梯度在每一点 $\mathbf{x}$ 均满足 $\nabla \tilde{f}(\mathbf{x}) = \mathbf{C}\, \nabla f(\mathbf{x})$。则只要更新均有定义，采用相同 $\beta_1$、$\beta_2$、步长调度和起点的 Adam 在两个问题上产生完全相同的迭代点列。*
+**命题**（Adam 忽略各坐标的尺度）。*设 $\epsilon = 0$，$\mathbf{C} = \mathrm{diag}(c_1, \ldots, c_d)$ 且每个 $c_i > 0$。假设两个问题的梯度在每一点 $\mathbf{x}$ 均满足 $\nabla \tilde{f}(\mathbf{x}) = \mathbf{C}\, \nabla f(\mathbf{x})$。则只要更新均有定义，采用相同 $\beta_1$、$\beta_2$、步长调度和起点的 Adam 在两个问题上产生完全相同的迭代点列。*
 
 <!--en:2fc71354-->
 换句话说，第二个问题就是将第一个问题第 $i$ 个坐标的梯度乘以正常数 $c_i$。我们用波浪号标记第二个问题中的各量。
 
 <!--en:e02a93e7-->
-**证明**。对 $t$ 归纳。假设直到 $\mathbf{x}_t$ 迭代点均一致，则对所有 $\tau \le t$ 有 $\tilde{\mathbf{g}}_\tau = \mathbf{C}\mathbf{g}_\tau$。由于 $\mathbf{m}$ 与 $\mathbf{v}$ 的递推分别关于 $\mathbf{g}_\tau$ 和 $\mathbf{g}_\tau^2$ 线性，得 $\tilde{m}_{t,i} = c_i m_{t,i}$ 与 $\tilde{v}_{t,i} = c_i^2 v_{t,i}$。两问题的偏差修正分母是相同的标量，因此第二个问题修正后的比值恰好等于原比值 $\hat{m}_{t,i}/\sqrt{\hat{v}_{t,i}}$： $c_i \hat{m}_{t,i}/(c_i \sqrt{\hat{v}_{t,i}}) = \hat{m}_{t,i}/\sqrt{\hat{v}_{t,i}}$。更新步因而完全重合，因此 $\tilde{\mathbf{x}}_{t+1} = \mathbf{x}_{t+1}$。$\blacksquare$
+**证明**。对 $t$ 归纳。假设直到 $\mathbf{x}_t$ 迭代点均一致，则对所有 $\tau \le t$ 有 $\tilde{\mathbf{g}}_\tau = \mathbf{C}\mathbf{g}_\tau$。由于 $\mathbf{m}$ 与 $\mathbf{v}$ 的递推分别关于 $\mathbf{g}_\tau$ 和 $\mathbf{g}_\tau^2$ 线性，得 $\tilde{m}_{t,i} = c_i m_{t,i}$ 与 $\tilde{v}_{t,i} = c_i^2 v_{t,i}$。两问题的偏差校正分母是相同的标量，因此第二个问题修正后的比值恰好等于原比值 $\hat{m}_{t,i}/\sqrt{\hat{v}_{t,i}}$： $c_i \hat{m}_{t,i}/(c_i \sqrt{\hat{v}_{t,i}}) = \hat{m}_{t,i}/\sqrt{\hat{v}_{t,i}}$。更新步因而完全重合，因此 $\tilde{\mathbf{x}}_{t+1} = \mathbf{x}_{t+1}$。$\blacksquare$
 
 <!--en:8b8b3462-->
 在对角二次函数上，$\nabla f(\mathbf{x}) = \mathrm{diag}(h)\,\mathbf{x}$ 不过是圆碗 $\tfrac12\|\mathbf{x}\|^2$ 的梯度乘以 $\mathbf{C} = \mathrm{diag}(h)$。因此，Adam 在 $1000{:}1$ 狭谷上走的每一步轨迹，都与它在圆碗上走出的轨迹丝毫不差——而在圆碗上，初值相等的两个坐标永远保持相等。每个坐标都遵循 $\tfrac12 x^2$ 上的同一一维迭代：
@@ -146,7 +146,7 @@
 因此公平的结论一分为二：当坐标轴与主曲率方向对齐时，逐坐标缩放以更少的先验知识将一个数量级地击败完美调参的重球动量；当狭谷旋转时，对角缩放的好处荡然无存，残存的收敛全靠动量撑着，而调好参数的重球动量做这件事快上一倍。下面我们更细致地解剖这两半。
 
 <!--en:acd76d3c-->
-在对齐狭谷上，尺度不变性命题预测两个坐标走完全相同的迭代点，而陡峭坐标分得的等效步长小一千倍。下面打印纯缩放 Adam（$\epsilon = 0$、$\eta = 0.1$）的迭代点与等效步长 $\eta/\sqrt{\hat{\mathbf{v}}_t}$；最后两行通过将曲率比横跨五个数量级变化、并将起点移远一百倍，直接检验究竟什么支配迭代步数。
+在对齐狭谷上，尺度不变性命题预测两个坐标走完全相同的迭代点，而陡峭坐标分得的等效步长仅为平缓坐标的千分之一。下面打印纯缩放 Adam（$\epsilon = 0$、$\eta = 0.1$）的迭代点与等效步长 $\eta/\sqrt{\hat{\mathbf{v}}_t}$；最后两行通过将曲率比横跨五个数量级变化、并将起点移远一百倍，直接检验究竟什么支配迭代步数。
 
 <!--en:99fcdd29-->
 从第一步起，等效步长就严格呈 $1000{:}1$ 之比——仅凭梯度幅值便恢复出真实曲率比，从未构造过 Hessian。两个坐标全程在浮点精度内完全一致，平缓坐标的等效步长随着 $\hat{v}_t$ 适应缩小的梯度从 $0.1$ 增至 $0.33$。将曲率比从 $1$ 提高到 $10^3$ 再提高到 $10^5$，步数仅从 40 增至 48 再增至 54：条件数恶化十万倍只多花了十四步。然而把起点移远一百倍，步数立刻飙升至 4,145。迭代步数衡量的是以 $\eta$ 计的初始距离，几乎感觉不到曲率的存在。
@@ -170,10 +170,10 @@
 RMSProp 与 Adam 会遗忘旧梯度，而 AdaGrad 永久铭记它们。这种遗忘会不会连简单的凸问题都变得不可解？:citet:`Reddi.Kale.Kumar.2019` 用一维周期性凸损失序列证明：会的。
 
 <!--en:7ab5b8c6-->
-**命题（Adam 未必收敛）**。*设 $C > 2$，考虑 $x \in [-1, 1]$ 上具有如下周期性损失的在线优化：*
+**命题**（Adam 未必收敛）。*设 $C > 2$，考虑 $x \in [-1, 1]$ 上具有如下周期性损失的在线优化：*
 
 <!--en:218e7b84-->
-*从 $x_1 = 1$ 出发，运行无偏差修正的 Adam，取 $\beta_1 = 0$、$\beta_2 = 1/(1 + C^2)$、满足 $\eta < \sqrt{1 - \beta_2}$ 的步长 $\eta_t = \eta/\sqrt{t}$，并每步将迭代点投影回 $[-1, 1]$。则对所有 $t$ 有 $x_t > 0$，且对所有 $k \ge 0$ 有 $x_{3k+1} = 1$。每个三步周期至少增加 $2C - 4 > 0$ 的遗憾，因此平均遗憾永不趋零。* :cite:`Reddi.Kale.Kumar.2019`
+*从 $x_1 = 1$ 出发，运行无偏差校正的 Adam，取 $\beta_1 = 0$、$\beta_2 = 1/(1 + C^2)$、满足 $\eta < \sqrt{1 - \beta_2}$ 的步长 $\eta_t = \eta/\sqrt{t}$，并每步将迭代点投影回 $[-1, 1]$。则对所有 $t$ 有 $x_t > 0$，且对所有 $k \ge 0$ 有 $x_{3k+1} = 1$。每个三步周期至少增加 $2C - 4 > 0$ 的遗憾，因此平均遗憾永不趋零。* :cite:`Reddi.Kale.Kumar.2019`
 
 <!--en:0e799958-->
 此处到 $[-1, 1]$ 的投影就是裁剪（:numref:`sec_mdl-constrained-optimization-duality` 一般性地讨论投影）。因为每个三步周期的梯度之和为 $C - 2 > 0$，事后最优固定点是 $x^\star = -1$。但 Adam 却在每个周期之初都回到区间最差点 $x = +1$。每个周期 Adam 至少付出 $C - 2$（第一步在 $x = 1$ 处付出 $C$，其余两步各自至少付出 $-1$），而 $x^\star = -1$ 付出 $-(C - 2)$，每周期至少累积 $2C - 4$ 的遗憾。证明对周期做归纳；练习 :exref:`ex_mdl-adaptive-stochastic-methods-reddi-by-hand` 推导关键一步，其中 $\eta < \sqrt{1 - \beta_2}$ 确保向下那一步停留在 $(0, 1]$ 内。这种失效也并非取 $\beta_1 = 0$ 所致：同一篇论文对任意满足 $\beta_1 < \sqrt{\beta_2}$ 的固定参数对，都构造出了令 Adam 不收敛的在线凸序列和随机凸问题。
@@ -197,7 +197,7 @@ RMSProp 与 Adam 会遗忘旧梯度，而 AdaGrad 永久铭记它们。这种遗
 ### 耦合衰减与解耦衰减
 
 <!--en:724c667f-->
-几乎所有现代训练配方都包含权重衰减，这迫使自适应优化器做出设计抉择：衰减项是否应该经过预条件子？在 SGD 下并不存在这一区分。向损失加入 $\ell_2$ 惩罚 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 会在梯度中加上 $\lambda \mathbf{w}$，所得更新 $\mathbf{w}_t - \eta\,(\mathbf{g}_t + \lambda \mathbf{w}_t) = (1 - \eta\lambda)\, \mathbf{w}_t - \eta\, \mathbf{g}_t$ 既是损失上的梯度步，也是对权重的均匀收缩（:numref:`sec_adamw`，该节用 $\mathbf{x}$ 表示权重）。然而在 Adam 内部，这两种机制分道扬镳。将带惩罚的梯度送入 :eqref:`eq_mdl-opt-adam` 并分离出衰减项（为清晰起见令 $\beta_1 = 0$，使更新为 $-\eta\,(\mathbf{g}_t + \lambda\mathbf{w}_t)/(\sqrt{\hat{\mathbf{v}}_t} + \epsilon)$），坐标 $i$ 的单步收缩变为
+几乎所有现代训练方案都包含权重衰减，这迫使自适应优化器作出设计抉择：衰减项是否应该经过预条件子？在 SGD 下并不存在这一区分。向损失加入 $\ell_2$ 惩罚 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 会在梯度中加上 $\lambda \mathbf{w}$，所得更新 $\mathbf{w}_t - \eta\,(\mathbf{g}_t + \lambda \mathbf{w}_t) = (1 - \eta\lambda)\, \mathbf{w}_t - \eta\, \mathbf{g}_t$ 既是损失上的梯度步，也是对权重的均匀收缩（:numref:`sec_adamw`，该节用 $\mathbf{x}$ 表示权重）。然而在 Adam 内部，这两种机制分道扬镳。将带惩罚的梯度送入 :eqref:`eq_mdl-opt-adam` 并分离出衰减项（为清晰起见令 $\beta_1 = 0$，使更新为 $-\eta\,(\mathbf{g}_t + \lambda\mathbf{w}_t)/(\sqrt{\hat{\mathbf{v}}_t} + \epsilon)$），坐标 $i$ 的单步收缩变为
 
 <!--en:de0b11f2-->
 在耦合 Adam 中，预条件子同时除去了损失梯度与惩罚梯度，因此每个坐标的收缩速率与其梯度尺度成反比：梯度大的权重几乎不衰减，而安静的权重则被猛烈收缩。**AdamW** :cite:`Loshchilov.Hutter.2019` 将两项操作解耦，只让损失梯度经过预条件子，而让权重衰减直接作用于参数：
@@ -218,7 +218,7 @@ RMSProp 与 Adam 会遗忘旧梯度，而 AdaGrad 永久铭记它们。这种遗
 `optax.adam` 不带权重衰减参数；`optax.adamw` 实现解耦规则。实现耦合规则需在损失中显式加惩罚，或使用 `optax.chain(optax.add_decayed_weights(lam), optax.adam(eta))`，在 Adam 见到梯度之前将 $\lambda\mathbf{w}$ 加入梯度。
 
 <!--en:20363763-->
-对 :eqref:`eq_mdl-opt-adamw` 最犀利的检验是考察损失梯度为纯零均值噪声的权重，此时权重衰减是唯一的系统性漂移。若噪声标准差为 $\sigma$，则 $\sqrt{\hat{v}} \approx \sigma$，因此预期耦合 Adam 在 $T$ 步后将权重缩至约 $e^{-\eta\lambda T/\sigma}$，而 AdamW 无论 $\sigma$ 多大都将每个权重缩至 $(1 - \eta\lambda)^T$。下面我们初始化两组各 $10^4$ 个权重（噪声尺度分别为 $\sigma = 10$ 与 $\sigma = 0.1$，初值均为 $w = 1$），以 $\eta = 10^{-3}$ 与 $\lambda = 0.1$ 对两种方法各跑 $10^4$ 步，将各组均值与预测对照。
+对 :eqref:`eq_mdl-opt-adamw` 最犀利的检验是考察损失梯度为纯零均值噪声的权重，此时权重衰减是唯一的系统性漂移。若噪声标准差为 $\sigma$，则 $\sqrt{\hat{v}} \approx \sigma$，因此预期耦合 Adam 在 $T$ 步后将权重缩至约 $e^{-\eta\lambda T/\sigma}$，而 AdamW 无论 $\sigma$ 多大都将每个权重缩至 $(1 - \eta\lambda)^T$。下面我们初始化 $10^4$ 个噪声尺度为 $\sigma = 10$ 的权重与 $10^4$ 个 $\sigma = 0.1$ 的权重（初值均为 $w = 1$），以 $\eta = 10^{-3}$ 与 $\lambda = 0.1$ 对两种方法各运行 4,000 步，将各组均值与预测对照。
 
 <!--en:d367a808-->
 同一个 $\lambda$ 给两组权重带来了每步 $10^{-5}$ 与 $10^{-3}$ 的耦合衰减率——相差整整百倍。高噪权重如预测般保留了初值的 $0.96$，而安静权重跌至约 $0.03$，略高于 $0.018$ 的估计。这一微小偏差原因直白：在 $w = 1$ 附近，安静权重上的惩罚梯度 $\lambda w = 0.1$ 与其噪声相当，抬高了它自身的 $\hat{v}$，减缓了初期衰减。相比之下，在 AdamW 下两组均精确落在 $0.67 = (1 - \eta\lambda)^{4000}$。对 AdamW 而言，该预测在期望意义上是精确的，因为归一化噪声步均值为零，且每步乘法衰减完全一致。
@@ -230,7 +230,7 @@ RMSProp 与 Adam 会遗忘旧梯度，而 AdaGrad 永久铭记它们。这种遗
 纯噪声实验没有驻点，因为梯度永不平息。但在精确梯度下，优化器可以停下来——而在不动点处，$\lambda$ 展现出截然不同的含义。
 
 <!--en:a83d47ae-->
-**命题（耦合衰减与解耦衰减的不动点）**。*设损失 $\ell$ 的梯度 $\mathbf{g}(\mathbf{w}) = \nabla\ell(\mathbf{w})$ 精确（无噪声）且 $\epsilon > 0$；若矩估计稳态后某更新在 $\mathbf{w}$ 处归零，则称其为该更新的不动点。(a) 作用于 $\ell + \tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 的 Adam 以 $\mathbf{w}$ 为不动点，当且仅当 $\nabla\ell(\mathbf{w}) + \lambda\mathbf{w} = \mathbf{0}$，与惩罚损失上 SGD 的驻点完全一致。(b) AdamW 以 $\mathbf{w}$ 为不动点，当且仅当对每个坐标 $i$ 均有*
+**命题**（耦合衰减与解耦衰减的不动点）。*设损失 $\ell$ 的梯度 $\mathbf{g}(\mathbf{w}) = \nabla\ell(\mathbf{w})$ 精确（无噪声）且 $\epsilon > 0$；若矩估计稳态后某更新在 $\mathbf{w}$ 处归零，则称其为该更新的不动点。(a) 作用于 $\ell + \tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 的 Adam 以 $\mathbf{w}$ 为不动点，当且仅当 $\nabla\ell(\mathbf{w}) + \lambda\mathbf{w} = \mathbf{0}$，与惩罚损失上 SGD 的驻点完全一致。(b) AdamW 以 $\mathbf{w}$ 为不动点，当且仅当对每个坐标 $i$ 均有*
 
 <!--en:b4d018d0-->
 *因此 AdamW 的每个不动点都严格落在方盒 $|w_i| < 1/\lambda$ 内部；当 $\epsilon \to 0$ 时，该条件化作二分情形：要么 $g_i = 0$，要么 $|w_i| = 1/\lambda$ 且 $w_i$ 与 $g_i$ 异号。*
@@ -251,10 +251,10 @@ RMSProp 与 Adam 会遗忘旧梯度，而 AdaGrad 永久铭记它们。这种遗
 ## 预热
 
 <!--en:662df56c-->
-在 $t = 1$ 步，Adam 经偏差修正的矩估计为 $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ 与 $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$，更新步就是 $\eta\,\mathrm{sign}(\mathbf{g}_1)$——在每个坐标上都迈出完整的步长 $\eta$。仅凭单个小批量的证据，梯度为 $10^{-6}$ 的坐标走得就和梯度为 $10^3$ 的坐标一样远。**预热**在训练开头的若干步内将步长从近零线性爬升上去 :cite:`Goyal.Dollar.Girshick.ea.2017`，压小这些早期更新。人们很容易把这种早期不稳定归咎于 $t = 1$ 时仅基于单个样本的预条件子 $\hat{\mathbf{v}}_t$，但一个简单实验揭示了另有其因。
+在 $t = 1$ 步，Adam 经偏差校正的矩估计为 $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ 与 $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$，更新步就是 $\eta\,\mathrm{sign}(\mathbf{g}_1)$——在每个坐标上都迈出完整的步长 $\eta$。仅凭单个小批量的证据，梯度为 $10^{-6}$ 的坐标走得就和梯度为 $10^3$ 的坐标一样远。**预热**在训练开头的若干步内将步长从近零线性爬升上去 :cite:`Goyal.Dollar.Girshick.ea.2017`，压小这些早期更新。人们很容易把这种早期不稳定归咎于 $t = 1$ 时仅基于单个样本的预条件子 $\hat{\mathbf{v}}_t$，但一个简单实验揭示了另有其因。
 
 <!--en:91368d6f-->
-步长 $\eta$ 真的太大了吗？对梯度方向一致的坐标而言并不大，它的稳态步长本来就是 $\eta$。但对梯度是纯噪声的坐标，这就是白白浪费的晃动。为测量这份无效晃动有多大，我们每步从 $\mathcal{N}(0, 1)$ 抽取 $2 \times 10^4$ 个独立梯度坐标，运行默认 Adam，并以 $\eta$ 为单位追踪更新量的均方根。我们对比四条曲线：标准 Adam；将 $\hat{\mathbf{v}}_t$ 替换为精确方差 $\sigma^2 = 1$ 的 Adam（彻底消除预条件子估计误差）；去掉两项偏差修正的 Adam；以及前 $20$ 步乘以线性预热的 Adam。
+步长 $\eta$ 真的太大了吗？对梯度方向一致的坐标而言并不大，它的稳态步长本来就是 $\eta$。但对梯度是纯噪声的坐标，这就是白白浪费的晃动。为测量这份无效晃动有多大，我们每步从 $\mathcal{N}(0, 1)$ 抽取 $2 \times 10^4$ 个独立梯度坐标，运行默认 Adam，并以 $\eta$ 为单位追踪更新量的均方根。我们对比四条曲线：标准 Adam；将 $\hat{\mathbf{v}}_t$ 替换为精确方差 $\sigma^2 = 1$ 的 Adam（彻底消除预条件子估计误差）；去掉两项偏差校正的 Adam；以及前 $20$ 步乘以线性预热的 Adam。
 
 <!--en:8f93d401-->
 标准 Adam 的 RMS 更新从 $1.00\,\eta$ 起步，到 $t = 10$ 时降至 $0.33\,\eta$，约五十步内稳定在 $\sqrt{(1 - \beta_1)/(1 + \beta_1)}\,\eta = 0.23\,\eta$——这正是独立单位噪声指数滑动平均的稳态幅值。因此在纯噪声坐标上，Adam 起始几步大约是其稳态幅值的四倍，这一瞬态持续约十步。
@@ -263,7 +263,7 @@ RMSProp 与 Adam 会遗忘旧梯度，而 AdaGrad 永久铭记它们。这种遗
 罪魁祸首是含噪的预条件子吗？第二条曲线说不。用精确方差替代 $\hat{\mathbf{v}}_t$ 后，每一步的 RMS 更新变化都在 $0.01$ 以内（$2 \times 10^4$ 个坐标的抽样噪声）。四倍膨胀来自*动量*平均，它需要大约 $1/(1 - \beta_1) = 10$ 步才能把独立噪声平均掉。预条件子在 $t = 1$ 时真正做的是拉平不同尺度的坐标，而当所有坐标共享 $\sigma = 1$ 时这一效应被隐藏了。
 
 <!--en:0a3d43a1-->
-偏差修正的影响要大得多。去掉它后，第一步更新跃升至 $3.16\,\eta$——与 :numref:`fig_mdl-opt-bias-correction` 中的因子 $(1 - \beta_1)/\sqrt{1 - \beta_2}$ 吻合——并且瞬态从十步拉长到数百步：到 $t = 100$ 时更新仍在约 $0.75\,\eta$，到 $t = 1000$ 时仍有 $0.29\,\eta$，因为未修正的 $\mathbf{v}_t$ 在缓慢的 $1/(1 - \beta_2) = 1000$ 时间尺度上才慢慢填满。未修正的优化器光是为了抵消自己的零初始化，就需要上千步预热。在开启偏差修正后，短短 $20$ 步线性预热就能驯服残余瞬态，让预热曲线全程保持在 $0.26\,\eta$ 以下。
+偏差校正的影响要大得多。去掉它后，第一步更新跃升至 $3.16\,\eta$——与 :numref:`fig_mdl-opt-bias-correction` 中的因子 $(1 - \beta_1)/\sqrt{1 - \beta_2}$ 吻合——并且瞬态从十步拉长到数百步：到 $t = 100$ 时更新仍在约 $0.75\,\eta$，到 $t = 1000$ 时仍有 $0.29\,\eta$，因为未修正的 $\mathbf{v}_t$ 在缓慢的 $1/(1 - \beta_2) = 1000$ 时间尺度上才慢慢填满。未修正的优化器光是为了抵消自己的零初始化，就需要上千步预热。在开启偏差校正后，短短 $20$ 步线性预热就能驯服残余瞬态，让预热曲线全程保持在 $0.26\,\eta$ 以下。
 
 <!--en:03533d22-->
 这解释了持续几十步的预热，却尚未解释大规模训练中动辄数千步的预热。更长的预热回应的是这个噪声模型中缺失的第二种机制：曲率。步长只有在低于最陡曲率方向施加的上限 $2/\lambda_{\max}$ 时才稳定（:numref:`subsec_mdl-quadratic-model`）。随机初始化刚结束时，该曲率可能异常庞大且剧烈变化，导致训练中后期安全的步长在初期反而失稳。:numref:`subsec_scheduler-warmup` 在真实神经网络上重新审视这两种机制，并直接测量开局步长。
@@ -281,7 +281,7 @@ RMSProp 与 Adam 会遗忘旧梯度，而 AdaGrad 永久铭记它们。这种遗
 折中方案之所以可行，在于神经网络参数天然按矩阵组织。考虑线性层 $\mathbf{y} = \mathbf{W}\mathbf{a}$，权重矩阵 $\mathbf{W} \in \mathbb{R}^{m \times n}$，输入 $\mathbf{a} \in \mathbb{R}^n$，输出梯度 $\boldsymbol{\delta} = \partial\ell/\partial\mathbf{y} \in \mathbb{R}^m$。关于 $\mathbf{W}$ 的梯度是秩一外积 $\boldsymbol{\delta}\mathbf{a}^\top$。记 $\mathrm{vec}(\mathbf{V})$ 为将矩阵 $\mathbf{V}$ 按列堆叠所得的向量，则有 $\mathrm{vec}(\boldsymbol{\delta}\mathbf{a}^\top) = \mathbf{a} \otimes \boldsymbol{\delta}$，其中 **Kronecker 积** $\mathbf{B} \otimes \mathbf{D}$ 是第 $(i, j)$ 块为 $b_{ij}\mathbf{D}$ 的分块矩阵。
 
 <!--en:142468bc-->
-该层的外积曲率——即 Fisher 信息矩阵 $\mathbb{E}[\nabla\log p\,\nabla\log p^\top]$（我们将在 :numref:`sec_mdl-maximum_likelihood` 中学习）对应 $\mathbf{W}$ 的分块——因此是 $\mathbb{E}\bigl[(\mathbf{a}\mathbf{a}^\top) \otimes (\boldsymbol{\delta}\boldsymbol{\delta}^\top)\bigr]$。**K-FAC** :cite:`Martens.Grosse.2015` 将这一期望近似为 Kronecker 积 $\mathbf{S}_{\mathrm{in}} \otimes \mathbf{S}_{\mathrm{out}}$，其中 $\mathbf{S}_{\mathrm{in}} = \mathbb{E}[\mathbf{a}\mathbf{a}^\top]$ 为 $n \times n$ 矩阵，$\mathbf{S}_{\mathrm{out}} = \mathbb{E}[\boldsymbol{\delta}\boldsymbol{\delta}^\top]$ 为 $m \times m$ 矩阵。若输入与输出梯度统计独立，这一分解将精确成立；没人指望它在训练好的网络中严格成立，采用它是因为求逆极其廉价。
+该层的外积曲率——即费希尔信息矩阵 $\mathbb{E}[\nabla\log p\,\nabla\log p^\top]$（我们将在 :numref:`sec_mdl-maximum_likelihood` 中学习）对应 $\mathbf{W}$ 的分块——因此是 $\mathbb{E}\bigl[(\mathbf{a}\mathbf{a}^\top) \otimes (\boldsymbol{\delta}\boldsymbol{\delta}^\top)\bigr]$。**K-FAC** :cite:`Martens.Grosse.2015` 将这一期望近似为 Kronecker 积 $\mathbf{S}_{\mathrm{in}} \otimes \mathbf{S}_{\mathrm{out}}$，其中 $\mathbf{S}_{\mathrm{in}} = \mathbb{E}[\mathbf{a}\mathbf{a}^\top]$ 为 $n \times n$ 矩阵，$\mathbf{S}_{\mathrm{out}} = \mathbb{E}[\boldsymbol{\delta}\boldsymbol{\delta}^\top]$ 为 $m \times m$ 矩阵。若输入与输出梯度统计独立，这一分解将精确成立；没人指望它在训练好的网络中严格成立，采用它是因为求逆极其廉价。
 
 <!--en:886d89a0-->
 具体而言，Kronecker 积的逆可直接作用在未堆叠的梯度矩阵上。对对称可逆因子，有
@@ -299,7 +299,7 @@ RMSProp 与 Adam 会遗忘旧梯度，而 AdaGrad 永久铭记它们。这种遗
 Kronecker 恒等式留下了两个设计选择：分解哪两个矩阵，以及施加什么指数。现代结构化优化器共享作用于层梯度矩阵 $\mathbf{G}$（粗体，以区分遗憾分析中的标量梯度上界 $G$）的双侧预条件形式 $\mathbf{G} \mapsto \mathbf{P}_{\mathrm{l}}^{-a}\mathbf{G}\,\mathbf{P}_{\mathrm{r}}^{-a}$。它们共同构成了从 Adam 对角缩放到矩阵级归一化的自然阶梯。
 
 <!--en:0d6c4c71-->
-K-FAC 用层输入与输出梯度的二阶矩构造因子并取指数 $a = 1$。它近似以 Fisher 信息矩阵做预条件——即**自然梯度** :cite:`Amari.1998`，相当于把 AdaGrad 度量视角中的度量换作 Fisher 矩阵。对 softmax 交叉熵与平方损失，Fisher 矩阵（标签从模型抽样）与 Gauss–Newton 矩阵重合，后者是舍去网络二阶导数项后得到的 Hessian 半正定近似。因此对这两类损失，K-FAC 近似的是真正的曲率。
+K-FAC 用层输入与输出梯度的二阶矩构造因子并取指数 $a = 1$。它近似以费希尔信息矩阵做预条件——即**自然梯度** :cite:`Amari.1998`，相当于把 AdaGrad 度量视角中的度量换作费希尔矩阵。对 softmax 交叉熵与平方损失，费希尔矩阵（标签从模型抽样）与 Gauss–Newton 矩阵重合，后者是舍去网络二阶导数项后得到的 Hessian 矩阵的半正定的近似。因此对这两类损失，K-FAC 近似的是真正的曲率。
 
 <!--en:0cf51a1e-->
 **Shampoo** :cite:`Gupta.Koren.Singer.2018` 则秉承 AdaGrad 精神，直接由累积梯度矩阵构造左右因子：$\mathbf{P}_{\mathrm{l}} = \sum_t \mathbf{G}_t\mathbf{G}_t^\top$ 与 $\mathbf{P}_{\mathrm{r}} = \sum_t \mathbf{G}_t^\top\mathbf{G}_t$，取 $a = \tfrac14$。**Muon** :cite:`Jordan.Jin.Boza.ea.2024` 可视为无记忆的 Shampoo：仅用当前矩阵 $\mathbf{G} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$（假定方阵且可逆），
@@ -320,7 +320,7 @@ K-FAC 用层输入与输出梯度的二阶矩构造因子并取指数 $a = 1$。
 遗忘旧梯度还引入了更多微妙之处。在周期性凸损失序列上，Adam 较短的二阶矩记忆会将其推向定义域的最差点，而 AMSGrad 通过历史最大值修补了这一缺陷。面对权重衰减时，让 $\ell_2$ 惩罚穿过 Adam 会使各坐标收缩率与梯度大小成反比，同时保留 MAP 不动点；AdamW 将衰减解耦，使所有坐标每步均匀收缩，并在精确梯度不动点处把 $\lambda$ 转化为 $\ell_\infty$ 方盒的半径 $1/\lambda$。
 
 <!--en:9896e968-->
-最后，Adam 在纯噪声坐标上的开局更新约为稳态幅值的四倍，原因在于动量平均而非预条件子；去掉偏差修正还会使其在数百步内进一步膨胀；实践中更长的预热则针对的是早期高曲率。超越对角缩放后，K-FAC、Shampoo 与 Muon 等 Kronecker 分解预条件子用两个紧凑因子捕捉权重矩阵内的跨坐标结构，其中 Muon 齐平了层更新的各个奇异方向。
+最后，Adam 在纯噪声坐标上的开局更新约为稳态幅值的四倍，原因在于动量平均而非预条件子；去掉偏差校正还会使其在数百步内进一步膨胀；实践中更长的预热则针对的是早期高曲率。超越对角缩放后，K-FAC、Shampoo 与 Muon 等 Kronecker 分解预条件子用两个紧凑因子捕捉权重矩阵内的跨坐标结构，其中 Muon 齐平了层更新的各个奇异方向。
 
 <!--en:2294243a-->
 ## 练习
@@ -333,14 +333,14 @@ K-FAC 用层输入与输出梯度的二阶矩构造因子并取指数 $a = 1$。
    :exlabel:`ex_mdl-adaptive-stochastic-methods-adagrad-metric-view`
 
 <!--en:ddefe05e-->
-1. **集中梯度与 AdaGrad 上界**。在欧几里得直径为 $D_2$ 的凸集上，当 $\|\mathbf{g}_t\| \le G$ 时，调优全局步长的投影在线梯度下降在常数因子意义下的遗憾为 $D_2 G \sqrt{T}$（练习 :exref:`ex_mdl-adaptive-stochastic-methods-regret-ogd`）；对角 AdaGrad 的遗憾为 $D_\infty \sum_{i=1}^{d} \sqrt{\sum_{t=1}^{T} g_{t,i}^2}$，其中 $D_\infty$ 为集合的 $\ell_\infty$ 直径 :cite:`Duchi.Hazan.Singer.2011`。取方盒 $[-1, 1]^d$ 与独热梯度：每步独立以概率 $p_i$ 选中一个坐标 $i$ 收到 $+1$ 或 $-1$，其余坐标均收到 $0$。
+1. **集中梯度与 AdaGrad 上界**。在欧几里得直径为 $D_2$ 的凸集上，当 $\|\mathbf{g}_t\| \le G$ 时，调优全局步长的投影在线梯度下降在常数因子意义下的遗憾为 $D_2 G \sqrt{T}$（练习 :exref:`ex_mdl-adaptive-stochastic-methods-regret-ogd`）；对角 AdaGrad 的遗憾为 $D_\infty \sum_{i=1}^{d} \sqrt{\sum_{t=1}^{T} g_{t,i}^2}$，其中 $D_\infty$ 为集合在 $\ell_\infty$ 范数下的直径 :cite:`Duchi.Hazan.Singer.2011`。取方盒 $[-1, 1]^d$ 与独热梯度：每步独立以概率 $p_i$ 选中一个坐标 $i$ 收到 $+1$ 或 $-1$，其余坐标均收到 $0$。
     1. 计算两者的上界。对 AdaGrad，用 Jensen 不等式界定每个平方根的期望，证明 AdaGrad 上界与梯度下降上界之比至多为 $\sum_i \sqrt{p_i}/\sqrt{d}$。
-    1. 对均匀 $p_i$ 以及 $d = 10^4$、$\alpha \in \{1, 2, 3\}$ 的 Zipf 词频 $p_i \propto i^{-\alpha}$ 计算该比值。
-    1. 自然文本中的词频服从 $\alpha \approx 1$ 的 Zipf 定律，此时你算出的比值约为 $0.63$。词袋模型从 :numref:`subsec_mdl-per-coordinate` 所述的 $\sqrt{d}$ 因子中真正拿到了多少？哪种梯度质量分布能拿满全部增益？
+    1. 对均匀 $p_i$ 以及 $d = 10^4$、$\alpha \in \{1, 2, 3\}$ 的齐普夫词频 $p_i \propto i^{-\alpha}$ 计算该比值。
+    1. 自然文本中的词频服从 $\alpha \approx 1$ 的齐普夫定律，此时你算出的比值约为 $0.63$。词袋模型从 :numref:`subsec_mdl-per-coordinate` 所述的 $\sqrt{d}$ 因子中真正拿到了多少？哪种梯度质量分布能拿满全部增益？
    :exlabel:`ex_mdl-adaptive-stochastic-methods-concentrated-gradients`
 
 <!--en:d7f40a1b-->
-1. **手算 Reddi 反例**。取 $C = 4$、$\beta_1 = 0$、命题中的 $\beta_2 = 1/(1 + C^2) = 1/17$ 且不做偏差修正，与 `online` 相同。
+1. **手算 Reddi 反例**。取 $C = 4$、$\beta_1 = 0$、命题中的 $\beta_2 = 1/(1 + C^2) = 1/17$ 且不做偏差校正，与 `online` 相同。
     1. 假设固定步长 $\eta$、迭代点位于 $[-1, 1]$ 内部且 $v_t$ 已进入稳态周期。记 $+C$ 步之后的 $v$ 为 $v_a$，闭式求解三步递推以得 $v_a$，并导出正文的周期值 $15.12$、$1.83$、$1.05$ 及三步位移。计算 SGD 的三步位移 $\eta g_t/C$。相对于 SGD，Adam 放大了哪几步？为什么？
     1. AMSGrad 将 $v_t$ 替换为 $\tilde{v}_t = \max(\tilde{v}_{t-1}, v_t)$。证明只要 $\eta_t$ 单调不增，等效步长 $\eta_t/\sqrt{\tilde{v}_t}$ 也随 $t$ 单调不增。计算它在周期稳态下的三步位移，证明净位移为 $-0.51\,\eta$。
     1. 命题对步长 $\eta_t = \eta/\sqrt{t}$ 要求 $\eta < \sqrt{1 - \beta_2}$。指出这一条件用在哪里：从 $x = 1$ 开始一个周期，利用 $+C$ 梯度后满足 $v \ge (1-\beta_2)C^2$ 证明该周期第一步落入 $(0, 1)$，从而投影不起作用。
@@ -385,7 +385,7 @@ K-FAC 用层输入与输出梯度的二阶矩构造因子并取指数 $a = 1$。
 [讨论](https://d2l.discourse.group/t/36829)
 
 <!--en:b694fbe2-->
-自适应方法<br>**AdaGrad · RMSProp · Adam 与偏差修正 · 尺度不变性 · 旋转敏感性 · AdamW · 预热 · K-FAC 与 Muon**
+自适应方法<br>**AdaGrad · RMSProp · Adam 与偏差校正 · 尺度不变性 · 旋转敏感性 · AdamW · 预热 · K-FAC 与 Muon**
 
 <!--en:9654e43b-->
 ::: {.slide title="为何单一全局学习率会卡住网络训练"}
@@ -397,13 +397,13 @@ K-FAC 用层输入与输出梯度的二阶矩构造因子并取指数 $a = 1$。
 现代神经网络拥有 $10^7$ 至 $10^{11}$ 个参数，各层与各坐标的曲率相差好几个数量级。在 $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ 上从 $(1, 1)$ 降至 $f(\mathbf{x}) < 10^{-8}$：
 
 <!--en:250c7aad-->
-- **最优单步长 GD（$\eta = 2/1001$）**：$6{,}160$ 步。
+- **最优单步长 GD**（$\eta = 2/1001$）：$6{,}160$ 步。
 
 <!--en:c790cd3d-->
 - **调优重球动量**：$296$ 步。
 
 <!--en:2382bcd5-->
-- **逐坐标 RMS 缩放（与轴对齐）**：**$22$ 步**，且 $\kappa$ 从 $10^3$ 增至 $10^5$ 仅多 $6$ 步。
+- **逐坐标 RMS 缩放**（与轴对齐）：**$22$ 步**，且 $\kappa$ 从 $10^3$ 增至 $10^5$ 仅多 $6$ 步。
 
 <!--en:dfb2be84-->
 - **旋转 $45^\circ$ 后**：单靠缩放**永远**达不到 $10^{-8}$。
@@ -453,10 +453,10 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 <!--en:b5ac5605-->
 - **坐标自适应遗憾界**：在 $\ell_\infty$ 直径为 $D_\infty$（$D_2 = \sqrt{d}\,D_\infty$）的方盒上，在线梯度下降遗憾为 $O(D_2 G\sqrt{T})$，而 AdaGrad 达到：
   $$\text{Regret}_T(\text{AdaGrad}) = O\!\left(D_\infty \sum_{i=1}^d \sqrt{\sum_{t=1}^T g_{t,i}^2}\right)$$
-  当梯度质量集中在少数坐标（如 Zipf 词频）时，AdaGrad 上界最多小 $\sqrt{d}$ 倍。
+  当梯度质量集中在少数坐标（如齐普夫词频）时，AdaGrad 上界的缩减因子最高可达 $\sqrt{d}$。
 
 <!--en:97e879f1-->
-- **AdaGrad 为何在深度网络上停滞**：在方差 $\sigma^2$ 的持久小批量噪声下，累计和线性增长（$s_{t,i} \approx \sigma^2 t$），迫使等效步长 $\eta/(\sigma\sqrt{t})$ 在远未到达极小值前就无情衰减归零。
+- **AdaGrad 为何在深度网络上停滞**：在方差 $\sigma^2$ 的持久小批量噪声下，累计和线性增长（$s_{t,i} \approx \sigma^2 t$），即便优化器远未到达最小值，等效步长 $\eta/(\sigma\sqrt{t})$ 也会无情衰减归零。
 
 <!--en:92b46ebf-->
 ::: {.slide title="RMSProp：梯度平方的指数滑动平均"}
@@ -480,7 +480,7 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 [Adam]{.kicker}
 
 <!--en:fc28ac09-->
-**Adam** 将 RMSProp 的二阶矩 EMA $\mathbf{v}_t$ 与一阶矩动量 EMA $\mathbf{m}_t$ 配对，并对两者的零初始化做偏差修正：
+**Adam** 将 RMSProp 的二阶矩 EMA $\mathbf{v}_t$ 与一阶矩动量 EMA $\mathbf{m}_t$ 配对，并对两者的零初始化做偏差校正：
 
 <!--en:e75da66f-->
 - **标准默认值**：$\beta_1 = 0.9$（半衰期 $\approx 7$ 步），$\beta_2 = 0.999$（半衰期 $\approx 693$ 步），$\epsilon = 10^{-8}$。
@@ -489,7 +489,7 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 - **双重作用**：先由 $\hat{\mathbf{m}}_t$ 平滑高频震荡，再除以 $\sqrt{\hat{\mathbf{v}}_t}$ 做尺度归一化。
 
 <!--en:e318e5f1-->
-::: {.slide title="为何零初始化必须配偏差修正"}
+::: {.slide title="为何零初始化必须配偏差校正"}
 
 <!--en:4fdf6ec1-2-->
 [Adam]{.kicker}
@@ -501,7 +501,7 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 - 当 $\beta_2 = 0.999$ 时，$\mathbf{v}_{10}$ 仅占 $\overline{\mathbf{g}^2}$ 的 $1\%$，$\mathbf{v}_{1000}$ 也仅占 $63\%$。
 
 <!--en:8fdff086-->
-- **无修正时的步长膨胀**：去掉两项修正会把更新放大 $\frac{1 - \beta_1^t}{\sqrt{1 - \beta_2^t}}$ 倍，从 $3.16\times$（$t=1$）起步并在 $t=12$ 飙升至 **$6.6\times$**，因为 $\mathbf{m}_t$ 填充速度比 $\mathbf{v}_t$ 快 $100\times$。
+- **无偏差校正时的步长膨胀**：去掉两项偏差校正会把更新放大 $\frac{1 - \beta_1^t}{\sqrt{1 - \beta_2^t}}$ 倍，从 $3.16\times$（$t=1$）起步并在 $t=12$ 飙升至 **$6.6\times$**，因为 $\mathbf{m}_t$ 填充速度比 $\mathbf{v}_t$ 快 $100\times$。
 
 <!--en:4cada730-->
 ::: {.slide title="Adam 的精确逐坐标尺度不变性"}
@@ -543,7 +543,7 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 [旋转敏感性]{.kicker}
 
 <!--en:069f4ab7-->
-在对齐狭谷与旋转 $\theta = 45^\circ$ 的狭谷上，将理论最优调参的 GD 与重球动量（已知精确特征值 $\mu = 1, L = 1000$）与 Adam（纯缩放 $\beta_1 = 0$ 对默认 $\beta_1 = 0.9$）的 7 点学习率扫描进行对比：
+在对齐狭谷与旋转 $\theta = 45^\circ$ 的狭谷上，将理论最优调参的 GD 与重球动量（已知精确特征值 $\mu = 1, L = 1000$）与 Adam（纯缩放 $\beta_1 = 0$ 对默认 $\beta_1 = 0.9$）的 7 点学习率扫描对比：
 
 <!--en:3e8670ce-->
 ::: {.slide title="剖析基准：鲁棒性与旋转"}
@@ -552,10 +552,10 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 [旋转敏感性]{.kicker}
 
 <!--en:d4c5362d-->
-- **对齐（$\theta = 0^\circ$）**：纯缩放 Adam（$\beta_1 = 0$）仅需 **$22$ 步**，默认 Adam（$\beta_1 = 0.9$）在 $100\times$ 步长 $\eta$ 范围内均需 $165$–$205$ 步。
+- **对齐**（$\theta = 0^\circ$）：纯缩放 Adam（$\beta_1 = 0$）仅需 **$22$ 步**，默认 Adam（$\beta_1 = 0.9$）在 $100\times$ 步长 $\eta$ 范围内均需 $165$–$205$ 步。
 
 <!--en:e5f02348-->
-- **旋转（$\theta = 45^\circ$）**：GD（$6{,}160$ 步）与重球动量（$296$ 步）旋转不变，而纯缩放 Adam 锁死在二周期循环，默认 Adam 退化至 $559$–$12{,}862$ 步。
+- **旋转**（$\theta = 45^\circ$）：GD（$6{,}160$ 步）与重球动量（$296$ 步）旋转不变，而纯缩放 Adam 锁死在二周期循环，默认 Adam 退化至 $559$–$12{,}862$ 步。
 
 <!--en:2264e929-->
 - **为何 $45^\circ$ 击溃对角缩放**：陡峭模态 $(-1, 1)/\sqrt{2}$ 等量投影到两轴，使 $\hat{v}_{t,1} \approx \hat{v}_{t,2}$，对角预条件子塌缩为标量。
@@ -582,7 +582,7 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 在 $x \in [-1, 1]$ 上考虑三周期凸损失 $(+4x, -x, -x)$，每周期斜率之和为 $+2$，唯一最优解为 $x^\star = -1$：
 
 <!--en:a75ecaf2-->
-- **短 EMA 记忆（$\beta_2 = 1/17, \beta_1 = 0$）**：经 $(+4, -1, -1)$ 后 $\sqrt{v_t}$ 落定于 $(3.89, 1.35, 1.02)$，归一化步长为 $-1.03\eta, +0.74\eta, +0.98\eta$（净漂移 **$+0.69\eta > 0$**，奔向最差点 $x = +1$）。
+- **短 EMA 记忆**（$\beta_2 = 1/17, \beta_1 = 0$）：经 $(+4, -1, -1)$ 后 $\sqrt{v_t}$ 落定于 $(3.89, 1.35, 1.02)$，归一化步长为 $-1.03\eta, +0.74\eta, +0.98\eta$（净漂移 **$+0.69\eta > 0$**，奔向最差点 $x = +1$）。
 
 <!--en:57a5cb31-->
 - **AMSGrad 修复**：取历史最大值 $\tilde{v}_t = \max(\tilde{v}_{t-1}, v_t)$ 将历史极值钉在 $\sqrt{\tilde{v}_t} = 3.89$，恢复朝向 $x^\star = -1$ 的净漂移 $-0.51\eta$。
@@ -609,10 +609,10 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 在普通 SGD 中，向损失添加 $\ell_2$ 惩罚 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$（$\mathbf{g}_t \leftarrow \mathbf{g}_t + \lambda\mathbf{w}_t$）与每步将权重乘以 $(1 - \eta\lambda)$ 完全等价。在 Adam 中，让 $\lambda\mathbf{w}_t$ 经过预条件子 $\sqrt{\hat{\mathbf{v}}_t}$ 会把衰减与梯度尺度耦合在一起：
 
 <!--en:8073ff85-->
-- **耦合 $\ell_2$ 衰减的缺陷**：历史梯度大的坐标（$\sqrt{\hat{v}_{t,i}} \gg 1$）几乎不衰减，而安静坐标（$\sqrt{\hat{v}_{t,i}} \ll 1$）被剧烈收缩。
+- **耦合 $\ell_2$ 衰减的缺陷**：历史梯度大的坐标（$\sqrt{\hat{v}_{t,i}} \gg 1$）几乎不受权重衰减作用，而安静坐标（$\sqrt{\hat{v}_{t,i}} \ll 1$）被剧烈收缩。
 
 <!--en:c0526a26-->
-- **AdamW 更新（Loshchilov 与 Hutter，2019）**：
+- **AdamW 更新**（Loshchilov 与 Hutter，2019）：
   $$\mathbf{w}_{t+1} = (1 - \eta\lambda)\,\mathbf{w}_t - \eta\,\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t} + \epsilon}$$
   仅有数据损失梯度进入 $\mathbf{m}_t$ 与 $\mathbf{v}_t$，乘法收缩 $(1 - \eta\lambda)$ 均匀作用于所有参数。
 
@@ -641,7 +641,7 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 - **耦合 Adam**：归零当且仅当 $\nabla\ell(\mathbf{w}) + \lambda\mathbf{w} = \mathbf{0}$（高斯 MAP 解）。
 
 <!--en:01558ae1-->
-- **解耦 AdamW（$\epsilon \to 0$）**：强制满足隐式 $\ell_\infty$ 方盒约束 $\min_{\|\mathbf{w}\|_\infty \le 1/\lambda} \ell(\mathbf{w})$ 的 KKT 条件。
+- **解耦 AdamW**（$\epsilon \to 0$）：强制满足隐式 $\ell_\infty$ 方盒约束 $\min_{\|\mathbf{w}\|_\infty \le 1/\lambda} \ell(\mathbf{w})$ 的 KKT 条件。
 
 <!--en:050a06db-->
 ::: {.slide title="剖析起始几步与学习率预热"}
@@ -650,7 +650,7 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 [预热动力学]{.kicker}
 
 <!--en:fae3482b-->
-在 $t = 1$ 步，偏差修正给出 $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ 与 $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$，因此 Adam 的第一步在每个坐标上都是完整符号步：
+在 $t = 1$ 步，偏差校正给出 $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ 与 $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$，因此 Adam 的第一步在每个坐标上都是完整符号步：
 
 <!--en:ba615cc3-->
 - **为何纯噪声坐标在 $t = 1$ 时多跳 $4\times$**：在梯度为独立零均值噪声 $g_t \sim \mathcal{N}(0, \sigma^2)$ 的坐标上，$t = 1$ 步的 RMS 幅值为 $1.00\,\eta$。
@@ -660,16 +660,16 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
   $$\text{RMS}\!\left(\frac{\hat{m}_t}{\sqrt{\hat{v}_t}}\right) \to \sqrt{\frac{1 - \beta_1}{1 + \beta_1}} = \sqrt{\frac{0.1}{1.9}} \approx 0.23$$
 
 <!--en:0f7f8b3e-->
-::: {.slide title="分解早期不稳定：动量与偏差修正"}
+::: {.slide title="分解早期不稳定：动量与偏差校正"}
 
 <!--en:88464b8d-2-->
 [预热动力学]{.kicker}
 
 <!--en:aca4ddae-->
-在 $20{,}000$ 个独立噪声坐标上追踪 RMS 更新（以 $\eta$ 计），剥离了动量窗口、偏差修正与线性预热各自的作用：
+在 $20{,}000$ 个独立噪声坐标上追踪 RMS 更新（以 $\eta$ 计），剥离了动量窗口、偏差校正与线性预热各自的作用：
 
 <!--en:e787d57a-->
-::: {.slide title="分解早期不稳定：动量与偏差修正（续）"}
+::: {.slide title="分解早期不稳定：动量与偏差校正（续）"}
 
 <!--en:88464b8d-3-->
 [预热动力学]{.kicker}
@@ -684,13 +684,13 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 [结构化预条件子]{.kicker}
 
 <!--en:603ac64b-->
-为了处理曲率混合坐标的旋转狭谷、又不必为完整 $d \times d$ 预条件子付出 $O(d^2)$ 存储，结构化方法利用了神经网络层的**矩阵形态**：
+为了处理曲率混合坐标的旋转狭谷、又不必为完整 $d \times d$ 预条件子付出 $O(d^2)$ 存储，结构化方法利用了神经网络层的**矩阵形状**：
 
 <!--en:78c115b8-->
-- **秩一层梯度**：对线性层 $\mathbf{y} = \mathbf{W}\mathbf{a}$（$\mathbf{W} \in \mathbb{R}^{m \times n}$，输入 $\mathbf{a} \in \mathbb{R}^n$，输出梯度 $\boldsymbol{\delta} = \partial\ell/\partial\mathbf{y} \in \mathbb{R}^m$），权重梯度为 $\mathbf{G} = \boldsymbol{\delta}\mathbf{a}^\top$，按列堆叠为 $\mathrm{vec}(\mathbf{G}) = \mathbf{a} \otimes \boldsymbol{\delta}$。
+- **秩一层梯度**：对线性层 $\mathbf{y} = \mathbf{W}\mathbf{a}$（$\mathbf{W} \in \mathbb{R}^{m \times n}$，输入 $\mathbf{a} \in \mathbb{R}^n$，输出梯度 $\boldsymbol{\delta} = \partial\ell/\partial\mathbf{y} \in \mathbb{R}^m$），权重梯度为 $\mathbf{G} = \boldsymbol{\delta}\mathbf{a}^\top$，按列堆叠成向量形式为 $\mathrm{vec}(\mathbf{G}) = \mathbf{a} \otimes \boldsymbol{\delta}$。
 
 <!--en:27c59ab3-->
-- **Kronecker 分解**：将 $(mn) \times (mn)$ 外积曲率 $\mathbb{E}[(\mathbf{a}\mathbf{a}^\top) \otimes (\boldsymbol{\delta}\boldsymbol{\delta}^\top)]$ 近似为 $\mathbf{S}_{\mathrm{in}} \otimes \mathbf{S}_{\mathrm{out}}$（$\mathbf{S}_{\mathrm{in}} = \mathbb{E}[\mathbf{a}\mathbf{a}^\top] \in \mathbb{R}^{n \times n}$，$\mathbf{S}_{\mathrm{out}} = \mathbb{E}[\boldsymbol{\delta}\boldsymbol{\delta}^\top] \in \mathbb{R}^{m \times m}$），即可通过两次小矩阵乘法完成求逆与作用：
+- **Kronecker 分解**：将 $(mn) \times (mn)$ 外积曲率 $\mathbb{E}[(\mathbf{a}\mathbf{a}^\top) \otimes (\boldsymbol{\delta}\boldsymbol{\delta}^\top)]$ 近似为 $\mathbf{S}_{\mathrm{in}} \otimes \mathbf{S}_{\mathrm{out}}$（$\mathbf{S}_{\mathrm{in}} = \mathbb{E}[\mathbf{a}\mathbf{a}^\top] \in \mathbb{R}^{n \times n}$，$\mathbf{S}_{\mathrm{out}} = \mathbb{E}[\boldsymbol{\delta}\boldsymbol{\delta}^\top] \in \mathbb{R}^{m \times m}$），即可通过两次小矩阵乘法对预条件子求逆并作用：
   $$\big(\mathbf{S}_{\mathrm{in}} \otimes \mathbf{S}_{\mathrm{out}}\big)^{-1}\mathrm{vec}(\mathbf{V}) = \mathrm{vec}\big(\mathbf{S}_{\mathrm{out}}^{-1}\,\mathbf{V}\,\mathbf{S}_{\mathrm{in}}^{-1}\big)$$
 
 <!--en:d1ed3954-->
@@ -715,22 +715,22 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 现代矩阵优化器对 $m \times n$ 梯度/动量矩阵 $\mathbf{G} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ 施加双侧预条件 $\mathbf{G} \mapsto \mathbf{P}_{\mathrm{l}}^{-a}\mathbf{G}\mathbf{P}_{\mathrm{r}}^{-a}$：
 
 <!--en:79e6fe78-->
-- **K-FAC（$a = 1$）与 Shampoo（$a = 1/4$）**：借行、列协方差近似 Fisher / 矩阵 AdaGrad 因子。
+- **K-FAC**（$a = 1$）**与 Shampoo**（$a = 1/4$）：借行、列协方差近似费希尔 / 矩阵 AdaGrad 因子。
 
 <!--en:14ca6977-->
-- **Muon（极因子 $\mathbf{U}\mathbf{V}^\top$）**：经快速 Newton–Schulz 迭代将所有奇异值齐平为 $1$，且与任意正交旋转可交换。
+- **Muon**（极因子 $\mathbf{U}\mathbf{V}^\top$）：经快速 Newton–Schulz 迭代将所有奇异值齐平为 $1$，且与任意正交旋转可交换。
 
 <!--en:c798e3a3-->
-::: {.slide title="概念检验：尺度不变性、AdamW 与 Muon"}
+::: {.slide title="概念自测：尺度不变性、AdamW 与 Muon"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:d5f3fdb4-->
-检验你对自适应与矩阵预条件优化器的理解：
+检验对自适应与矩阵预条件优化器的理解：
 
 <!--en:7e3f3b1c-->
-1. 在 $t = 1$ 步，带偏差修正的 Adam（$\epsilon = 10^{-8}$）会将梯度为 $g_{1,i} = 10^{-6}$ 的坐标移动多远？$\beta_2 = 0.999$ 经过多少步会将旧梯度平方的权重减半？
+1. 在 $t = 1$ 步，带偏差校正的 Adam（$\epsilon = 10^{-8}$）会将梯度为 $g_{1,i} = 10^{-6}$ 的坐标移动多远？$\beta_2 = 0.999$ 经过多少步会将旧梯度平方的权重减半？
 
 <!--en:3b6989ab-->
 2. 在精确梯度与 $\lambda = 1$ 下的一维损失 $\ell(w) = \tfrac12(w - 3)^2$ 上，耦合 Adam（$\ell_2$ 惩罚）与解耦 AdamW（$\epsilon \to 0$）的稳态不动点分别是什么？
@@ -739,7 +739,7 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 3. 为何将 $1000{:}1$ 狭谷旋转 $45^\circ$ 会击溃 Adam 的对角缩放，却保持 Muon 极因子 $\mathbf{U}\mathbf{V}^\top$ 的等变性？
 
 <!--en:399b9ffa-->
-**解答**：**(1)** $t = 1$ 时 $\hat{m}_{1,i}/\sqrt{\hat{v}_{1,i}} = \mathrm{sign}(g_{1,i})$，步长为 $\eta \frac{10^{-6}}{10^{-6} + 10^{-8}} \approx \mathbf{0.99\,\eta}$。$\beta_2 = 0.999$ 的半衰期为 $\frac{\log 2}{1 - 0.999} \approx \mathbf{693\text{ steps}}$。**(2) 耦合 Adam** 解 $(w - 3) + \lambda w = 0 \implies w^\star = \frac{3}{1+1} = \mathbf{1.5}$；**AdamW** 将无约束最小值点 $w = 3$ 裁剪到 $\ell_\infty$ 方盒 $|w| \le 1/\lambda = 1$，停在 $w^\star = \mathbf{1.0}$。**(3)** 旋转 $45^\circ$ 混合了坐标，使两轴都看到陡峭模态（$\hat{v}_1 \approx \hat{v}_2$），Adam 的对角预条件子退化为标量单位阵；相反，在正交旋转 $\mathbf{Q}_1\mathbf{G}\mathbf{Q}_2^\top = (\mathbf{Q}_1\mathbf{U})\boldsymbol{\Sigma}(\mathbf{Q}_2\mathbf{V})^\top$ 下，极因子映为 $\mathbf{Q}_1(\mathbf{U}\mathbf{V}^\top)\mathbf{Q}_2^\top$，随基底干净旋转。
+**答案**：**(1)** $t = 1$ 时 $\hat{m}_{1,i}/\sqrt{\hat{v}_{1,i}} = \mathrm{sign}(g_{1,i})$，步长为 $\eta \frac{10^{-6}}{10^{-6} + 10^{-8}} \approx \mathbf{0.99\,\eta}$。$\beta_2 = 0.999$ 的半衰期为 $\frac{\log 2}{1 - 0.999} \approx \mathbf{693\text{ steps}}$。**(2) 耦合 Adam** 解 $(w - 3) + \lambda w = 0 \implies w^\star = \frac{3}{1+1} = \mathbf{1.5}$；**AdamW** 将无约束最小值点 $w = 3$ 裁剪到 $\ell_\infty$ 方盒 $|w| \le 1/\lambda = 1$，停在 $w^\star = \mathbf{1.0}$。**(3)** 旋转 $45^\circ$ 混合了坐标，使两轴都看到陡峭模态（$\hat{v}_1 \approx \hat{v}_2$），Adam 的对角预条件子退化为标量单位阵；相反，在正交旋转 $\mathbf{Q}_1\mathbf{G}\mathbf{Q}_2^\top = (\mathbf{Q}_1\mathbf{U})\boldsymbol{\Sigma}(\mathbf{Q}_2\mathbf{V})^\top$ 下，极因子映为 $\mathbf{Q}_1(\mathbf{U}\mathbf{V}^\top)\mathbf{Q}_2^\top$，随基底干净旋转。
 
 <!--en:912429bf-->
 ::: {.slide title="小结：自适应与结构化预条件子"}
@@ -757,7 +757,7 @@ AdaGrad 专为**在线凸优化**设计，旨在最小化累积遗憾 $\sum_{t=1
 | **RMSProp** | $\mathbf{v}_t = \beta_2\mathbf{v}_{t-1} + (1-\beta_2)\mathbf{g}_t^2$ | 对角坐标尺度 | $1$ 个向量（$d$） | 步长不归零；缺乏动量平滑时较含噪 |
 
 <!--en:d7397442-->
-| **Adam / AMSGrad** | 偏差修正 $\hat{\mathbf{m}}_t / (\sqrt{\hat{\mathbf{v}}_t} + \epsilon)$ | 精确对角尺度（$\epsilon=0$） | $2$ 个向量（$2d$） | 在轴对齐狭谷上快且稳健；旋转 $45^\circ$ 时失效 |
+| **Adam / AMSGrad** | 偏差校正 $\hat{\mathbf{m}}_t / (\sqrt{\hat{\mathbf{v}}_t} + \epsilon)$ | 精确对角尺度（$\epsilon=0$） | $2$ 个向量（$2d$） | 在轴对齐狭谷上快且稳健；旋转 $45^\circ$ 时失效 |
 
 <!--en:a17d0641-->
 | **AdamW** | 解耦 $(1-\eta\lambda)\mathbf{w}_t - \eta\hat{\mathbf{m}}_t/\sqrt{\hat{\mathbf{v}}_t}$ | 跨尺度均匀衰减 | $2$ 个向量（$2d$） | Transformer 默认之选；不动点落在 $\ell_\infty$ 方盒 $\|\mathbf{w}\|_\infty \le 1/\lambda$ |

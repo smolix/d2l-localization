@@ -1,0 +1,1 @@
+- `f181f6ec`: 忠实译出 the matrix I - P_pi 并对齐术语表 matrix -> 矩阵

@@ -1,0 +1,16 @@
+- `bd41d179`: Eliminate empty 进行 wrapper in H1 section title (# 训练状态分片) per zh/style.md §1.1 & §5.
+- `4cf89bb8`: Trim possessive calque 我们的 per zh/style.md §1.1.
+- `f94066ad`: Pair 全收集（all-gather） and 归约散播（reduce-scatter） once at first prose mention after removing table-row glosses per zh/style.md §3.3 & §9.3 #3.
+- `146dff2a`: Lowercase common-noun expansion inside parenthetical gloss while preserving acronym FSDP per zh/style.md §3.3.
+- `d07e7ede`: Insert required space after Quarto table caption leading colon per zh/style.md §2.1 & §6.
+- `48924402`: Insert required space after Quarto table caption leading colon per zh/style.md §2.1 & §6.
+- `e0ced2ce`: Remove forbidden English parenthetical gloss inside table_row per zh/style.md §3.3 & §9.3 #3.
+- `3aa03358`: Remove forbidden English parenthetical gloss inside table_row per zh/style.md §3.3 & §9.3 #3.
+- `3fbf4ab3`: Remove forbidden English parenthetical gloss inside table_row per zh/style.md §3.3 & §9.3 #3.
+- `d1e3cb62`: Remove forbidden English parenthetical gloss inside table_row per zh/style.md §3.3 & §9.3 #3.
+- `974ac1de`: Remove first-person possessive 我们的 from slide_text per zh/style.md §1.2 & §9.1.
+- `534d7df8`: Replace unmotivated 被访问 with active 才访问 on slide per zh/style.md §1.1.
+- `fc8e69f6`: Remove first-person possessive 我们的 from slide_text per zh/style.md §1.2 & §9.1.
+- `60816398`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.
+- `d0078a9c`: Remove 我们 from slide_text (§9.1) and preserve canonical glossary term 词元 for 'tokens'.
+- `43f4b79d`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.

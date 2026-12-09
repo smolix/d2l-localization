@@ -1,0 +1,18 @@
+- `97b482bf`: glossary alignment: 'weight matrix' -> '权重矩阵'
+- `7ed835f9`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `d90f09c6`: §6/§12.2 Quarto table caption leading ': '
+- `f73ce608`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `c4ffb6a5`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `7433560c`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `536ba6fc`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `d06cb3c5`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `f71d1e81`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `ad107758`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `182b8649`: §7.1 unify attention score to '注意力分数'
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `c12733f2`: §9.2 omit conversational '我们' on slide
+- `a870f9d8`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `c317d270`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `929b7671-2`: §9.2/§12.6 canonical kicker '检验理解'
+- `c5a222f8`: §9.2/§12.6 canonical kicker '核心要点'
+- `91432ff5`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)

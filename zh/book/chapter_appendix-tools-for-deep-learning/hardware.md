@@ -8,7 +8,7 @@
 几乎每一项这类决策都由三个物理量决定：显存容量、显存带宽与计算吞吐量。:numref:`sec_hardware` 解释了它们如何塑造机器的性能表现；本节则回答“该买什么”。核心方法是找出限制你工作负载的瓶颈量，然后针对性地多买它。下文的机器型号与价格是截至 2026 年 11 月的快照，日后会变，但方法论不会变。
 
 <!--en:a13c92f0-->
-**容量决定了任务能不能跑起来**。训练需要在显存中同时保留权重、梯度与优化器状态，总大小是模型本身的数倍——在分布式数据并行（DDP）下复制到每块 GPU 上，或在全分片数据并行（FSDP）与零冗余优化器（ZeRO）下分片到多块 GPU 上（详见 :numref:`sec_training_systems`）。装不下的模型根本跑不起来，显卡算力再高也无济于事。**带宽决定了模型生成文本有多快**。每生成一个新词元，模型都需要从显存读取该词元用到的全部权重，再加上注意力机制为所有先前词元保存的键值（KV）缓存（:numref:`sec_kv-cache`，服务规模下的讨论见 :numref:`sec_model_serving`）。因此
+**容量决定了任务能不能跑起来**。训练需要在显存中同时保留权重、梯度与优化器状态，总大小是模型本身的数倍——在分布式数据并行（DDP）下复制到每块 GPU 上，或在完全分片数据并行（FSDP）与零冗余优化器（ZeRO）下分片到多块 GPU 上（详见 :numref:`sec_training_systems`）。装不下的模型根本跑不起来，显卡算力再高也无济于事。**带宽决定了模型生成文本有多快**。每生成一个新词元，模型都需要从显存读取该词元用到的全部权重，再加上注意力机制为所有先前词元保存的键值（KV）缓存（:numref:`sec_kv-cache`，服务规模下的讨论见 :numref:`sec_model_serving`）。因此
 
 <!--en:c85d2288-->
 一旦这个 8B 模型微调完成并将权重量化到 4 位，短上下文下每生成一个词元大约读取 4.5 GB，因此带宽为 900 GB/s 的显卡每秒最多生成约 200 个词元。而处理提示词（*预填充*，prefill）与训练会同时处理大量词元并复用每次读取的权重，因此转而受计算吞吐量限制。不同机器在这三个维度上往往相差一个数量级，且常常此消彼长，因此“最好的机器”完全取决于你的工作负载。
@@ -26,7 +26,7 @@
 对 7B 模型做全量微调大约需要 86 GiB，超出了任何消费级显卡的容量。QLoRA :cite:`Dettmers.Pagnoni.Holtzman.ea.2023` 冻结基础权重并以 4 位存储，只在旁边训练小型适配器矩阵，从而将同一任务的训练状态从 78 GiB 骤降至约 4 GiB，使部分 7B 适配器微调能够装进 16 GB 显卡。对于推理，我们将解码带宽上界应用到本节的每一台机器上：
 
 <!--en:4dc23cbd-->
-实际速度取决于具体核函数实现，但这一上界往往能准确预测机器之间的排序。DGX Spark 与 Strix Halo 主机带宽几乎相同，解码速率也相近（:numref:`subsec_hardware-buyers-unified`），尽管 Spark 价格大约贵一倍且算力强得多。
+实际速度取决于具体内核实现，但这一上界往往能准确预测机器之间的排序。DGX Spark 与 Strix Halo 主机带宽几乎相同，解码速率也相近（:numref:`subsec_hardware-buyers-unified`），尽管 Spark 价格大约贵一倍且算力强得多。
 
 <!--en:2df7f230-->
 ![独立 GPU 将适中容量与极高带宽配对，统一内存机器则将这种权衡倒置。租用的数据中心 GPU（H100）高居带宽轴顶端；清单上没有任何机器能到达容量与带宽双高的右上角。](../img/tools-hardware-menu.svg)
@@ -38,19 +38,19 @@
 ## 用于训练的独立 GPU
 
 <!--en:54a89667-->
-对于许多训练与微调工作负载，独立的 NVIDIA GPU 兼具高显存带宽与广泛的软件生态支持，涵盖本书全部框架、FlashAttention、量化核函数以及与云端租用机器一致的 CUDA 技术栈。
+对于许多训练与微调工作负载，独立的 NVIDIA GPU 兼具高显存带宽与广泛的软件生态支持，涵盖本书全部框架、FlashAttention、量化内核以及与云端租用机器一致的 CUDA 技术栈。
 
 <!--en:dbe0cef6-->
 ### RTX 5070 Ti 与二手 RTX 3090
 
 <!--en:af18ceb5-->
-对于第一台训练机器，显存容量划定了底线。RTX 5070 Ti（16 GB GDDR7，带宽 896 GB/s，功耗 300 W）首发建议价 \$749，截至 2026 年 11 月实际售价约 \$1,100–1,300。16 GB 足以运行本书每一份单 GPU notebook（最大峰值接近 13 GiB），并能容纳 7–8B 模型的 QLoRA 微调；而 12 GB 显卡则会把更多配置挡在门外。内存价格同样影响整机预算：64 GB DDR5 约需 \$1,000–1,200，几乎与显卡同价。二手 RTX 3090（24 GB，带宽 936 GB/s，约 \$1,250–1,450）拥有更大显存和相近带宽，但功耗高达 350 W、缺少 FP8 与 FP4 张量核、没有保修，而且二手价在 2026 年一路上涨。
+对于第一台训练机器，显存容量划定了底线。RTX 5070 Ti（16 GB GDDR7，带宽 896 GB/s，功耗 300 W）首发建议价 \$749，截至 2026 年 11 月实际售价约 \$1,100–1,300。16 GB 足以运行本书每一份单 GPU notebook（最大峰值接近 13 GiB），并能容纳 7–8B 模型的 QLoRA 微调；而 12 GB 显卡则会把更多配置挡在门外。内存价格同样影响整机预算：64 GB DDR5 约需 \$1,000–1,200，几乎与显卡同价。二手 RTX 3090（24 GB，带宽 936 GB/s，约 \$1,250–1,450）拥有更大显存和相近带宽，但功耗高达 350 W、缺少 FP8 与 FP4 Tensor Core（张量计算单元）、没有保修，而且二手价在 2026 年一路上涨。
 
 <!--en:59ecdec3-->
 ### RTX 5090 工作站
 
 <!--en:234f8576-->
-当 16 GB 或 24 GB 不够用时，台式机的下一档是 32 GB。RTX 5090（32 GB GDDR7，带宽 1.79 TB/s，功耗 575 W）首发标价 \$1,999，但截至 2026 年 11 月因供货紧张，全新市场价约 \$6,000–8,000。它是最快的消费级显卡：带宽约为 H100 的一半，具备 FP8 与 FP4 张量核，显存足以支持约 2B 参数的全量微调与约 30B 参数的 QLoRA 微调。NVIDIA 为其指定了 1000 W 整机电源，机箱必须能排走 575 W 热量，墙插回路也需承载整机功耗。一台均衡配置的工作站（:numref:`fig_tools_workstation`）搭配 16 核 CPU、64–128 GB 内存与高速 NVMe 存储，整机大约 \$8,500–12,500。
+当 16 GB 或 24 GB 不够用时，台式机的下一档是 32 GB。RTX 5090（32 GB GDDR7，带宽 1.79 TB/s，功耗 575 W）首发标价 \$1,999，但截至 2026 年 11 月因供货紧张，全新市场价约 \$6,000–8,000。它是最快的消费级显卡：带宽约为 H100 的一半，具备 FP8 与 FP4 Tensor Core 张量单元，显存足以支持约 2B 参数的全量微调与约 30B 参数的 QLoRA 微调。NVIDIA 为其指定了 1000 W 整机电源，机箱必须能排走 575 W 热量，墙插回路也需承载整机功耗。一台均衡配置的工作站（:numref:`fig_tools_workstation`）搭配 16 核 CPU、64–128 GB 内存与高速 NVMe 存储，整机大约 \$8,500–12,500。
 
 <!--en:540e2451-->
 ![均衡的工作站能持续喂饱 GPU、存储数据与检查点，并在满载下维持稳定的供电与散热。](../img/tools-workstation.svg)
@@ -68,7 +68,7 @@
 第二类机器回答的是另一个问题：不是你能训多快，而是你在家里能*跑*多大的模型。这类系统让 GPU 直接访问一大块 LPDDR5X——笔记本电脑与手机所用的内存——以 GDDR7 或 HBM 几分之一的带宽换取巨大的容量（:numref:`fig_tools_memory_path`）。解码带宽上界准确预测了这一权衡：大模型装得下，但解码较慢。混合专家（MoE）模型对每个词元只激活少数几个专家网络，因此只需读取激活参数，解码速度远高于同等总参数量的稠密模型。
 
 <!--en:a22622f7-->
-:用于本地推理的统一内存机器（截至 2026 年 11 月）
+: 用于本地推理的统一内存机器（截至 2026 年 11 月）
 
 <!--en:ea79714a-->
 | 机器 | 内存 | 带宽 | ≈ 价格 | 备注 |
@@ -89,7 +89,7 @@
 | MacBook Pro M5 Max | 最高 128 GB | 614 GB/s | \$3,600 起 | 笔记本形态的 M5 Max；基础款为 36 GB、460 GB/s |
 
 <!--en:3d4ba3ed-->
-社区实测结果大致遵循带宽排序。MoE 模型 gpt-oss-120b 总参数 117B，但每个词元只激活约 5B 参数；在 llama.cpp 基准测试中，它在 DGX Spark 上每秒生成约 60 个词元，在 Strix Halo 上约 50 个词元，而 M5 Ultra 的评测者使用 Ollama 与 MLX 报告了约 115–120 词元/秒。相比之下，4 位的 70B 稠密模型每词元约读取 40 GB，仅带宽上界就将其锁死在 Spark 与 Strix Halo 上的 7 词元/秒以下，以及 M5 Ultra 上的 30 词元/秒以下。机器之间在预填充阶段的差距更大：在相同的 llama.cpp 基准中，Spark 的张量核处理 2,048 词元提示词的速度约为 Strix Halo 的两倍半。软件栈同样关键（Spark 上是 CUDA，Strix Halo 上是 ROCm 或 Vulkan，Apple 机器上是 MLX），因此务必实测你自己关心的模型。
+社区实测结果大致遵循带宽排序。MoE 模型 gpt-oss-120b 总参数 117B，但每个词元只激活约 5B 参数；在 llama.cpp 基准测试中，它在 DGX Spark 上每秒生成约 60 个词元，在 Strix Halo 上约 50 个词元，而 M5 Ultra 的评测者使用 Ollama 与 MLX 报告了约 115–120 词元/秒。相比之下，4 位的 70B 稠密模型每词元约读取 40 GB，仅带宽上界就将其锁死在 Spark 与 Strix Halo 上的 7 词元/秒以下，以及 M5 Ultra 上的 30 词元/秒以下。机器之间在预填充阶段的差距更大：在相同的 llama.cpp 基准中，Spark 的 Tensor Core 张量单元处理 2,048 词元提示词的速度约为 Strix Halo 的两倍半。软件栈同样关键（Spark 上是 CUDA，Strix Halo 上是 ROCm 或 Vulkan，Apple 机器上是 MLX），因此务必实测你自己关心的模型。
 
 <!--en:bcf8a85c-->
 ## 工作站 GPU
@@ -156,7 +156,7 @@
     1. 分块增至 2,048 词元时，DGX Spark 预填充的带宽上界如何变化？为何与激活参数量相同的稠密模型相比，MoE 模型需要更长的分块才能让预填充进入计算受限区？
 
 <!--en:128d9e88-->
-1. [extended] **校准解码上界**。●● 小结指出 :eqref:`eq_hardware-buyers-decode` 能在两倍误差内预测生成速度。请在你手头可用的硬件上检验这一说法，并用校准模型取代纯上界（笔记本电脑 CPU 即可，因为 llama.cpp 支持 CPU 运行）。
+1. [extended] **校准解码上界**。●● 小结指出 :eqref:`eq_hardware-buyers-decode` 能在两倍误差内预测生成速度。在你手头可用的硬件上检验这一说法，并用校准模型取代纯上界（笔记本电脑 CPU 即可，因为 llama.cpp 支持 CPU 运行）。
     1. 测量你的机器在大块流式拷贝下的持续带宽，并与官方数据手册标称带宽对比。
     1. 用 llama.cpp 的 `llama-bench` 测量至少六种跨越模型规模与权重格式的配置（例如 1B、3B、8B 稠密模型的 4 位与 8 位版本，加上一个 MoE 模型）的解码速率。由参数量与格式算出每种配置每词元读取的字节数，并将实测速率与理论带宽上界绘在同一张图上。
     1. 拟合模型 $1/\textrm{rate} = t_0 + \textrm{bytes}/(\eta \beta)$（其中 $\beta$ 为第 (a) 问测得的带宽），估计解码实际利用的带宽比例 $\eta$ 以及每词元固定开销 $t_0$。哪些配置偏离拟合最远，为什么？
@@ -172,16 +172,16 @@
 ::: {.slide title="决定每项硬件采购的三个物理量"}
 
 <!--en:e02fdbdc-->
-[研究动机]{.kicker}
+[动机]{.kicker}
 
 <!--en:3ed8c491-->
-- **1. 显存容量（GB / GiB）**：决定**任务能不能跑起来**——若 $16N$ 训练状态或推理权重 + KV 缓存超出内存/显存，FLOP/s 毫无意义。
+- **1. 显存容量**（GB / GiB）：决定**任务能不能跑起来**——若 $16N$ 训练状态或推理权重 + KV 缓存超出内存/显存，FLOP/s 毫无意义。
 
 <!--en:7af44f31-->
-- **2. 显存带宽（GB/s 或 TB/s）**：决定**模型生成词元有多快**（$\text{tok/s} \lesssim \beta / B_{\text{active}}$）。
+- **2. 显存带宽**（GB/s 或 TB/s）：决定**模型生成词元有多快**（$\text{tok/s} \lesssim \beta / B_{\text{active}}$）。
 
 <!--en:697327ff-->
-- **3. 计算吞吐量（TFLOP/s）**：决定**训练与提示词预填充速度**，因为权重会在数百个词元间重复复用。
+- **3. 计算吞吐量**（TFLOP/s）：决定**训练与提示词预填充速度**，因为权重会在数百个词元间重复复用。
 
 <!--en:73de1c3a-->
 ::: {.slide title="训练中的显存容量约束"}
@@ -193,7 +193,7 @@
 为何训练或全量微调所需显存是加载同一模型做推理的 $4\times\text{--}8\times$？
 
 <!--en:7c43d2bf-->
-- **混合精度 Adam 状态（$16\text{ B/param}$）**：
+- **混合精度 Adam 状态**（$16\text{ B/param}$）：
   - BF16 参数（$2\text{ B}$）+ BF16 梯度（$2\text{ B}$）。
   - FP32 主权重（$4\text{ B}$）+ 两个 FP32 Adam 矩 $m, v$（$8\text{ B}$）。
   - 即便不保留独立主权重副本（$12\text{ B/param}$），仅状态就已是 BF16 模型体积的 $6\times$。
@@ -205,13 +205,13 @@
 ::: {.slide title="按模型规模估算峰值训练显存"}
 
 <!--en:7c223d15-->
-[全量微调 vs. QLoRA]{.kicker}
+[全量微调对比 QLoRA]{.kicker}
 
 <!--en:c7d52f78-->
-我们的容量估算函数汇总了参数状态（不含主权重为 $12\text{ B/param}$，含主权重为 $16\text{ B/param}$）以及激活值与工作区开销：
+该容量估算函数汇总了参数状态（不含主权重为 $12\text{ B/param}$，含主权重为 $16\text{ B/param}$）以及激活值与工作区开销：
 
 <!--en:8264dac2-->
-- **7B 全量微调（$\approx 86\text{--}112\text{ GiB}$）**：超出所有消费级台式机 GPU（$16\text{--}32\text{ GB}$）。
+- **7B 全量微调**（$\approx 86\text{--}112\text{ GiB}$）：超出所有消费级台式机 GPU（$16\text{--}32\text{ GB}$）。
 
 <!--en:2c439d6f-->
 - **QLoRA 如何把 7B–8B 装进 16 GB 显卡**：
@@ -222,13 +222,13 @@
 ::: {.slide title="自回归解码的带宽上界"}
 
 <!--en:f7af5858-->
-[推理屋顶线]{.kicker}
+[推理 Roofline]{.kicker}
 
 <!--en:4beaeab1-->
-- **算例（4 位 8B 稠密模型）**：每词元流式读取 $B_w = 4.0\text{ GB}$ 权重加 $B_{\text{kv}} \approx 0.5\text{ GB}$ 的 4K BF16 KV 缓存（共 $4.5\text{ GB/token}$）。
+- **算例**（4 位 8B 稠密模型）：每词元流式读取 $B_w = 4.0\text{ GB}$ 权重加 $B_{\text{kv}} \approx 0.5\text{ GB}$ 的 4K BF16 KV 缓存（共 $4.5\text{ GB/token}$）。
 
 <!--en:8eac1c58-->
-- **为何计算单元处于空闲**：在 $4.5\text{ GB}$ 访存上执行 $16\text{ GFLOPs}$，算术强度仅为 $I \approx 3.5\text{ FLOP/B}$——比 GPU 屋脊点低 $40\times\text{--}85\times$。
+- **为何计算单元处于空闲**：在 $4.5\text{ GB}$ 访存上执行 $16\text{ GFLOPs}$，算术强度仅为 $I \approx 3.5\text{ FLOP/B}$——比 GPU 屋脊拐点低 $40\times\text{--}85\times$。
 
 <!--en:11107663-->
 ::: {.slide title="按解码带宽上界给硬件排序"}
@@ -252,7 +252,7 @@
 [长上下文算术]{.kicker}
 
 <!--en:17d55b40-->
-- **Llama 3.1 8B（$128\text{ KiB/token}$）**：KV 缓存从 $4\text{K}$ 时的 $0.5\text{ GB}$（占流量 $11\%$）涨到 $32\text{K}$ 时的 $4.0\text{ GB}$（$50\%$），再到 **$128\text{K}$ 时的 $16.0\text{ GB}$**（占流量 $80\%$，撑爆 16 GB 显卡）。
+- **Llama 3.1 8B**（$128\text{ KiB/token}$）：KV 缓存从 $4\text{K}$ 时的 $0.5\text{ GB}$（占流量 $11\%$）涨到 $32\text{K}$ 时的 $4.0\text{ GB}$（$50\%$），再到 **$128\text{K}$ 时的 $16.0\text{ GB}$**（占流量 $80\%$，撑爆 16 GB 显卡）。
 
 <!--en:87c1bf1a-->
 - **仅量化权重的收益递减**：4 位权重在 $4\text{K}$ 上下文将解码加速 $3.6\times$，但在 $128\text{K}$ 时若不同时量化 KV 缓存，仅能加速 $1.6\times$。
@@ -267,25 +267,25 @@
 把机器画在**显存容量**（横轴）与**显存带宽**（纵轴）平面上，呈现出鲜明的架构分野：
 
 <!--en:e2215859-->
-- **消费级独立 GPU（左上角）**：超高带宽 GDDR6X/GDDR7（$896\text{--}1792\text{ GB/s}$）搭配适中容量（$16\text{--}32\text{ GB}$），适合训练与中小模型。
+- **消费级独立 GPU**（左上角）：超高带宽 GDDR6X/GDDR7（$896\text{--}1792\text{ GB/s}$）搭配适中容量（$16\text{--}32\text{ GB}$），适合训练与中小模型。
 
 <!--en:5af0f79e-->
-- **统一内存系统（右下角）**：超大 LPDDR5X 容量（$64\text{--}512\text{ GB}$）搭配较低带宽（$256\text{--}1200\text{ GB/s}$），适合在本地以较慢速率运行超大模型。
+- **统一内存系统**（右下角）：超大 LPDDR5X 容量（$64\text{--}512\text{ GB}$）搭配较低带宽（$256\text{--}1200\text{ GB/s}$），适合在本地以较慢速率运行超大模型。
 
 <!--en:a688785d-->
-- **工作站与数据中心卡（带宽轴顶端）**：RTX PRO 6000（$96\text{ GB}$、$1.79\text{ TB/s}$）与租用 H100（$80\text{ GB}$、$3.35\text{ TB/s}$）在中等容量下速度最快，但售价五位数；没有任何机器触及右上角。
+- **工作站与数据中心卡**（带宽轴顶端）：RTX PRO 6000（$96\text{ GB}$、$1.79\text{ TB/s}$）与租用 H100（$80\text{ GB}$、$3.35\text{ TB/s}$）在中等容量下速度最快，但售价五位数；没有任何机器触及右上角。
 
 <!--en:fd446b99-->
-::: {.slide title="入门级独立训练 GPU：5070 Ti vs. 二手 3090"}
+::: {.slide title="入门级独立训练 GPU：5070 Ti 与二手 3090"}
 
 <!--en:4823fc5d-->
 [16 GB 至 24 GB 台式机显卡]{.kicker}
 
 <!--en:a7389bae-->
-- **全新 RTX 5070 Ti（16 GB GDDR7，$896\text{ GB/s}$）**：可运行所有单卡 D2L notebook（$< 13\text{ GiB}$）、7B–8B QLoRA，具备原生 Blackwell **FP8/FP4** 张量核、功耗 $300\text{ W}$ 且享零售保修。
+- **全新 RTX 5070 Ti**（16 GB GDDR7，$896\text{ GB/s}$）：可运行所有单卡 D2L notebook（$< 13\text{ GiB}$）、7B–8B QLoRA，具备原生 Blackwell **FP8/FP4** Tensor Core、功耗 $300\text{ W}$ 且享零售保修。
 
 <!--en:1c8e3ef7-->
-- **二手 RTX 3090（24 GB GDDR6X，$936\text{ GB/s}$）**：在相近市价（$\sim\$1{,}250\text{--}1{,}450$）下，用新款 FP8/FP4 支持与保修换取 **$+8\text{ GB}$ 额外显存**。
+- **二手 RTX 3090**（24 GB GDDR6X，$936\text{ GB/s}$）：在相近市价（$\sim\$1{,}250\text{--}1{,}450$）下，用新款 FP8/FP4 支持与保修换取 **$+8\text{ GB}$ 额外显存**。
 
 <!--en:8dc096e7-->
 ::: {.slide title="高端桌面训练：RTX 5090 工作站"}
@@ -300,7 +300,7 @@
 - **散热与供电包络**：单显卡功耗即达 **$575\text{ W}$**；NVIDIA 指定 **$1000\text{ W}$** 电源、高风道机箱以及足够承载整机的墙插回路。
 
 <!--en:410119ce-->
-- **喂饱 GPU（整机 $\approx \$8{,}500\text{--}12{,}500$）**：搭配 16 核 CPU、$64\text{--}128\text{ GB}$ DDR5 内存与高速 PCIe Gen4/5 NVMe SSD，防止数据加载与保存检查点拖慢计算。
+- **喂饱 GPU**（整机 $\approx \$8{,}500\text{--}12{,}500$）：搭配 16 核 CPU、$64\text{--}128\text{ GB}$ DDR5 内存与高速 PCIe Gen4/5 NVMe SSD，防止数据加载与保存检查点拖慢计算。
 
 <!--en:6704ccdd-->
 - **消费级多卡局限**：自 3090 以后消费级显卡均无 NVLink，普通桌面主板不换 Threadripper/EPYC 平台也很难提供多条全速 x16 PCIe 通道。
@@ -330,34 +330,34 @@
 [统一内存清单]{.kicker}
 
 <!--en:59b11367-->
-- **$256\text{--}273\text{ GB/s}$ 档位（128 GB）**：AMD Strix Halo（$\sim\$3.4\text{K--}4.4\text{K}$）是门槛最低的 128 GB 主机，而 NVIDIA DGX Spark（$\$5\text{K--}7\text{K}$）提供原生 CUDA 与 $2.4\times$ 更快的提示词预填充。
+- **$256\text{--}273\text{ GB/s}$ 档位**（128 GB）：AMD Strix Halo（$\sim\$3.4\text{K--}4.4\text{K}$）是门槛最低的 128 GB 主机，而 NVIDIA DGX Spark（$\$5\text{K--}7\text{K}$）提供原生 CUDA 与 $2.4\times$ 更快的提示词预填充。
 
 <!--en:86065120-->
-- **$614\text{--}1{,}200\text{ GB/s}$ 档位（Apple Silicon）**：Mac Studio / MacBook Pro M5 Max（$128\text{ GB}$、$614\text{ GB/s}$）与 M5 Ultra（最高 $512\text{ GB}$、$1.2\text{ TB/s}$）将统一内存解码带宽翻倍乃至翻两番。
+- **$614\text{--}1{,}200\text{ GB/s}$ 档位**（Apple Silicon）：Mac Studio / MacBook Pro M5 Max（$128\text{ GB}$、$614\text{ GB/s}$）与 M5 Ultra（最高 $512\text{ GB}$、$1.2\text{ TB/s}$）将统一内存解码带宽翻倍乃至翻两番。
 
 <!--en:b990f493-->
 ::: {.slide title="为何混合专家（MoE）在统一内存上大放异彩"}
 
 <!--en:5e8101e3-->
-[稠密解码 vs. 稀疏解码]{.kicker}
+[稠密解码对比稀疏解码]{.kicker}
 
 <!--en:1318e589-->
-- **稠密 70B（4 位，每词元读取 $\sim 40\text{ GB}$）**：能装进 128 GB 统一内存，但每词元搬运 $40\text{ GB}$ 使其在 Strix Halo / Spark（$256\text{--}273\text{ GB/s}$）上缓慢爬行于 $< 7\text{ tok/s}$。
+- **稠密 70B**（4 位，每词元读取 $\sim 40\text{ GB}$）：能装进 128 GB 统一内存，但每词元搬运 $40\text{ GB}$ 使其在 Strix Halo / Spark（$256\text{--}273\text{ GB/s}$）上缓慢爬行于 $< 7\text{ tok/s}$。
 
 <!--en:1a0f7bca-->
-- **MoE `gpt-oss-120b`（总计 117B，每词元激活 5.1B）**：需要 $\sim 59\text{ GiB}$ 容量存放全部专家，但每词元仅读取 **$\sim 3\text{--}3.5\text{ GB/token}$**——在 Strix/Spark 上解码达 **$50\text{--}60\text{ tok/s}$**，在 M5 Ultra 上达 **$115\text{--}120\text{ tok/s}$**。
+- **MoE `gpt-oss-120b`**（总计 117B，每词元激活 5.1B）：需要 $\sim 59\text{ GiB}$ 容量存放全部专家，但每词元仅读取 **$\sim 3\text{--}3.5\text{ GB/token}$**——在 Strix/Spark 上解码达 **$50\text{--}60\text{ tok/s}$**，在 M5 Ultra 上达 **$115\text{--}120\text{ tok/s}$**。
 
 <!--en:aaa00cd1-->
 ::: {.slide title="预填充算力拉开同带宽机器的差距"}
 
 <!--en:7e7ae4eb-->
-[提示词处理 vs. 解码]{.kicker}
+[提示词处理与解码]{.kicker}
 
 <!--en:bedef404-->
-- **短对话（500 词元提示词 + 500 词元回复）**：解码带宽占主导，DGX Spark（$273\text{ GB/s}$）与 Strix Halo（$256\text{ GB/s}$）耗时相近（$8.5\text{ s}$ 对比 $10.5\text{ s}$）。
+- **短对话**（500 词元提示词 + 500 词元回复）：解码带宽占主导，DGX Spark（$273\text{ GB/s}$）与 Strix Halo（$256\text{ GB/s}$）耗时相近（$8.5\text{ s}$ 对比 $10.5\text{ s}$）。
 
 <!--en:076e1300-->
-- **30,000 词元编程智能体提示词**：预填充受计算限制；Spark 的 Blackwell 张量核以 $2{,}400\text{ tok/s}$ 对比 $1{,}000\text{ tok/s}$ 预填充，将首词元延迟从 **$30.0\text{ s} \to 12.5\text{ s}$**（快 $2.4\times$）。
+- **30,000 词元编程智能体提示词**：预填充受计算限制；Spark 的 Blackwell Tensor Core 以 $2{,}400\text{ tok/s}$ 对比 $1{,}000\text{ tok/s}$ 预填充，将首词元时间从 **$30.0\text{ s} \to 12.5\text{ s}$**（快 $2.4\times$）。
 
 <!--en:71468c60-->
 ::: {.slide title="工作站 GPU 与租买盈亏平衡"}
@@ -389,7 +389,7 @@
 - **校准仿射模型与一手信源**：从标准化的 `llama-bench` 讨论帖、ServeTheHome/Level1Techs 评测与 `r/LocalLLaMA` 日志中拟合每词元开销 $t_0$ 与总线利用率 $\eta \in [0.6, 0.85]$。
 
 <!--en:5ea85b37-->
-::: {.slide title="概念检验：硬件容量规划与屋顶线上界"}
+::: {.slide title="概念自测：硬件容量规划与 Roofline 上界"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -398,7 +398,7 @@
 完成以下三道硬件容量估算题：
 
 <!--en:ad4fd1ba-->
-1. 你想在 **16 GB RTX 5070 Ti** 上用 LoRA（$1\%$ 可训练参数、$6\text{ GiB}$ 激活值、$2\text{ GiB}$ 工作区）微调 Llama 3.1 8B。标准 LoRA（冻结 BF16 基础权重）装得下吗，还是必须用 QLoRA（冻结 4 位基础权重）？
+1. 欲在 **16 GB RTX 5070 Ti** 上用 LoRA（$1\%$ 可训练参数、$6\text{ GiB}$ 激活值、$2\text{ GiB}$ 工作区）微调 Llama 3.1 8B。标准 LoRA（冻结 BF16 基础权重）装得下吗，还是必须用 QLoRA（冻结 4 位基础权重）？
 
 <!--en:6b048553-->
 2. 比较一个 30B 稠密模型与一个 **30B-A3B MoE** 模型（总参数 $30\text{B}$，每词元激活 $3\text{B}$），两者均量化到 4 位（$0.5\text{ B/param}$）。忽略 KV 缓存，在 Mac Studio M5 Max（$614\text{ GB/s}$）上两者的解码带宽上界各是多少？
@@ -407,13 +407,13 @@
 3. 既然 30B-A3B MoE 模型每词元只读取 $1.5\text{ GB}$ 权重，为何它仍然无法在 16 GB RTX 5070 Ti 上运行？
 
 <!--en:98b6bc76-->
-::: {.slide title="概念检验：硬件容量规划与屋顶线上界（续）"}
+::: {.slide title="概念自测：硬件容量规划与 Roofline 上界（续）"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:b3c730e5-->
 1. **标准 BF16 LoRA 装不下**：仅冻结 BF16 权重就占 $8\text{B} \times 2\text{ B} \approx 14.9\text{ GiB}$，加上 $1\text{ GiB}$ 适配器状态 $+ 8\text{ GiB}$ 激活值/工作区 $\approx 23.9\text{ GiB} > 16\text{ GB}$。**QLoRA 轻松装下**：4 位基础权重 $\approx 3.9\text{ GiB} + 0.9\text{ GiB}$ 适配器 $+ 8\text{ GiB} \approx 12.8\text{ GiB} < 16\text{ GB}$。
@@ -422,7 +422,7 @@
 2. **稠密 30B** 读取 $15\text{ GB/tok}$ $\implies$ $614 / 15 \approx \mathbf{41\text{ tok/s}}$。**30B-A3B MoE** 读取 $1.5\text{ GB/tok}$ $\implies$ $614 / 1.5 \approx \mathbf{409\text{ tok/s}}$（快 $10\times$）。
 
 <!--en:9896874a-->
-3. **容量 vs. 带宽**：全部 $30\text{B}$ 参数（$\approx 15\text{ GB}$ 加上 KV 缓存与运行时缓冲区 $> 16\text{ GB}$）必须常驻显存，因为下一个词元可能路由到任意专家。
+3. **容量与带宽**：全部 $30\text{B}$ 参数（$\approx 15\text{ GB}$ 加上 KV 缓存与运行时缓冲区 $> 16\text{ GB}$）必须常驻显存，因为下一个词元可能路由到任意专家。
 
 <!--en:798707f1-->
 ::: {.slide title="小结：工作负载驱动的硬件选型"}
@@ -434,19 +434,19 @@
 | 工作负载特征 | 决定性物理约束 | 推荐硬件类别（2026 年 11 月） |
 
 <!--en:84b18e79-->
-| **D2L notebook 与 7B–8B QLoRA** | $\ge 16\text{ GB}$ 显存 + CUDA 软件栈 | **RTX 5070 Ti**（16 GB）或**二手 RTX 3090（24 GB）** |
+| **D2L notebook 与 7B–8B QLoRA** | $\ge 16\text{ GB}$ 显存 + CUDA 软件栈 | **RTX 5070 Ti**（16 GB）或**二手 RTX 3090**（24 GB） |
 
 <!--en:debe0365-->
 | **桌面训练与 30B QLoRA** | $32\text{ GB}$ 显存 + 高 GDDR7 带宽（$1.79\text{ TB/s}$） | **RTX 5090 工作站**（$1000\text{ W}$ 电源，64–128 GB 内存） |
 
 <!--en:13b6df5b-->
-| **本地 70B–120B MoE 推理（对话）** | 低购置价下的 $64\text{--}128\text{ GB}$ 容量 | **AMD Strix Halo**（128 GB）或 **Mac Studio M5 Max** |
+| **本地 70B–120B MoE 推理**（对话） | 低购置价下的 $64\text{--}128\text{ GB}$ 容量 | **AMD Strix Halo**（128 GB）或 **Mac Studio M5 Max** |
 
 <!--en:2d99ba16-->
-| **本地 70B–120B MoE + 长提示词智能体** | $128\text{ GB+}$ 容量 + 快速预填充 / 更高带宽 | **NVIDIA DGX Spark**（128 GB）或 **Mac Studio M5 Ultra（最高 512 GB）** |
+| **本地 70B–120B MoE + 长提示词智能体** | $128\text{ GB+}$ 容量 + 快速预填充 / 更高带宽 | **NVIDIA DGX Spark**（128 GB）或 **Mac Studio M5 Ultra**（最高 512 GB） |
 
 <!--en:e5621b75-->
-| **本地 70B LoRA / 未量化 70B** | 全速 $1.79\text{ TB/s}$ 带宽下的 $96\text{--}384\text{ GB}$ | **1–4$\times$ RTX PRO 6000（96 GB）**（出手前先与租用 H100 小时数比价） |
+| **本地 70B LoRA / 未量化 70B** | 全速 $1.79\text{ TB/s}$ 带宽下的 $96\text{--}384\text{ GB}$ | **1–4$\times$ RTX PRO 6000**（96 GB）（出手前先与租用 H100 小时数比价） |
 
 <!--en:2d28f0ee-->
 | **多 GPU 张量并行训练** | 高速 GPU 间互联（$450+\text{ GB/s}$） | **租用 NVLink 云节点**（消费级/工作站卡仅用 $64\text{ GB/s}$ PCIe） |

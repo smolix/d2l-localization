@@ -5,10 +5,10 @@
 动态规划（:numref:`sec_valueiter`）通过反复扫描一张包含 16 个状态价值的表格求解湿滑冰湖问题，直至贝尔曼最优方程在每个格子上成立；此后的每一种方法——从 Q 学习到行为克隆——也都为每个状态保留了一张表中的一行。然而，当状态是包含位置、角度与速度的连续向量 $\mathbf{x}_t \in \mathbb{R}^d$（如 :numref:`sec_mdp` 中的车辆），而动作是通过已知动力学 $\mathbf{x}_{t+1} = f(\mathbf{x}_t, \mathbf{u}_t)$ 施加作用的连续控制 $\mathbf{u}_t \in \mathbb{R}^m$ 时，会发生什么？网格离散化无法扩展：将 $d$ 个坐标各自划分为 $100$ 个区间就会产生 $100^d$ 个格子，这就是贝尔曼的*维度灾难*（curse of dimensionality）:cite:`BellmanDPBook`。
 
 <!--en:2d9364b2-->
-早在深度强化学习出现之前，控制论就已经在连续状态与连续动作空间中解决了这一问题，其起点是 :citet:`Kalman.1960` 的一项代数观察。当转移动力学关于状态与控制呈线性，且单步代价关于两者均为二次型时，贝尔曼反向动态规划在每一步都会保持价值函数的二次型结构。精确的价值函数不再需要包含 $100^d$ 个条目的表格，而是表示为 $V_t(\mathbf{x}) = \mathbf{x}^\top \mathbf{P}_t \mathbf{x}$，仅由一个含 $d(d+1)/2$ 个独立元素的 $d \times d$ 对称矩阵 $\mathbf{P}_t$ 参数化。贝尔曼回溯由此化简为*里卡蒂递推*（Riccati recursion），而最优策略则是线性状态反馈律 $\mathbf{u}_t^* = -\mathbf{K}_t \mathbf{x}_t$：即*线性二次型调节器*（Linear-Quadratic Regulator，LQR）:cite:`Kalman.1960,Anderson.Moore.2007`。
+早在深度强化学习出现之前，控制论就已经在连续状态与连续动作空间中解决了这一问题，其起点是 :citet:`Kalman.1960` 的一项代数观察。当转移动力学关于状态与控制呈线性，且单步代价关于两者均为二次型时，贝尔曼反向动态规划在每一步都会保持价值函数的二次型结构。精确的价值函数不再需要包含 $100^d$ 个条目的表格，而是表示为 $V_t(\mathbf{x}) = \mathbf{x}^\top \mathbf{P}_t \mathbf{x}$，仅由一个含 $d(d+1)/2$ 个独立元素的 $d \times d$ 对称矩阵 $\mathbf{P}_t$ 参数化。贝尔曼回溯由此化简为*里卡蒂递推*（Riccati recursion），而最优策略则是线性状态反馈律 $\mathbf{u}_t^* = -\mathbf{K}_t \mathbf{x}_t$：即*线性二次型调节器*（linear-quadratic regulator，LQR）:cite:`Kalman.1960,Anderson.Moore.2007`。
 
 <!--en:347d1d6a-->
-大多数物理系统都是非线性的，且执行器存在饱和限制。两项核心思想将 LQR 推广到了非线性连续控制，构成了现代轨迹优化与机器人控制的支柱 :cite:`Tedrake.2023,Bertsekas.2025`。其一，*迭代 LQR*（iLQR）:cite:`Li.Todorov.2004` 围绕候选轨迹反复对非线性动力学做线性化、对代价函数做二次化，在反向传播中求解一个时变 LQR 问题，进而在前向推演中改进轨迹。其二，*模型预测控制*（Model Predictive Control，MPC）:cite:`Rawlings.Mayne.Diehl.2017` 将有限视界轨迹优化转化为闭环策略：在每一步 $t$，它从当前测量状态 $\mathbf{x}_t$ 出发，在一个滚动前瞻视界上重新求解控制问题，仅施加第一步控制 $\mathbf{u}_{t|t}^*$，并在第 $t+1$ 步重新规划。本节将系统展开 LQR、iLQR 与滚动时域 MPC，展示何时局部线性反馈已足够、何时需要非线性能量泵浦，以及 MPC 如何为 :numref:`sec_model_based` 中基于学习到的神经动力学进行规划铺平道路。
+大多数物理系统都是非线性的，且执行器存在饱和限制。两项核心思想将 LQR 推广到了非线性连续控制，构成了现代轨迹优化与机器人控制的支柱 :cite:`Tedrake.2023,Bertsekas.2025`。其一，*迭代 LQR*（iLQR）:cite:`Li.Todorov.2004` 围绕候选轨迹反复对非线性动力学做线性化、对代价函数做二次化，在反向扫描中求解一个时变 LQR 问题，进而在前向推演中改进轨迹。其二，*模型预测控制*（model predictive control，MPC）:cite:`Rawlings.Mayne.Diehl.2017` 将有限视界轨迹优化转化为闭环策略：在每一步 $t$，它从当前测量状态 $\mathbf{x}_t$ 出发，在一个滚动前瞻视界上重新求解控制问题，仅施加第一步控制 $\mathbf{u}_{t|t}^*$，并在第 $t+1$ 步重新规划。本节将系统展开 LQR、iLQR 与滚动时域 MPC，展示何时局部线性反馈已足够、何时需要非线性能量泵浦，以及 MPC 如何为 :numref:`sec_model_based` 中基于学习到的神经动力学进行规划铺平道路。
 
 <!--en:ad8ea4d7-->
 ## 线性二次型调节
@@ -47,7 +47,7 @@
 该递推从 $\mathbf{P}_H = \mathbf{Q}_H$ 出发只需反向运行一次，且完全不依赖任何具体状态。此后运行系统的开销极低：每一步控制器只需测量 $\mathbf{x}_t$ 并乘以预存的增益矩阵，如 :numref:`fig_rl_lqr_loop` 所示。
 
 <!--en:5e9dfeb3-->
-![闭环运行中的 LQR。控制器将测量到的状态 $\mathbf{x}_t$ 乘以增益 $-\mathbf{K}_t$，系统（在控制论中称为*被控对象*，plant）据此输出下一状态，该状态随即再次被测量。所有增益都在闭环开始前通过反向里卡蒂递推预先算好。](../img/mdl-rl-lqr-loop.svg)
+![闭环运行中的 LQR。控制器将测量到的状态 $\mathbf{x}_t$ 乘以增益 $-\mathbf{K}_t$，系统（在控制论中称为*被控对象*）据此输出下一状态，该状态随即再次被测量。所有增益都在闭环开始前通过反向里卡蒂递推预先算好。](../img/mdl-rl-lqr-loop.svg)
 
 <!--en:f92e6997-->
 :eqref:`eq_lqr_gain` 与 :eqref:`eq_riccati_recursion` 的三条性质值得特别强调：
@@ -62,7 +62,7 @@
 3. **确定性等价**：即便在状态转移中加入协方差为 $\boldsymbol{\Sigma}$ 的零均值独立噪声 $\mathbf{w}_t$（$\mathbf{x}_{t+1} = \mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t + \mathbf{w}_t$），交叉项 $\mathbb{E}[\mathbf{w}_t^\top \mathbf{P}_{t+1}(\mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t)]$ 仍为零，这仅给价值函数增加一个常数 $\textrm{tr}(\mathbf{P}_{t+1}\boldsymbol{\Sigma})$，而最优反馈矩阵 $\mathbf{K}_t$ 保持不变（练习 :exref:`ex_optimal-control-certainty-equivalence`）。
 
 <!--en:02354bfa-->
-当视界 $H \to \infty$ 时（在标准的可控性与可观性条件下），$\mathbf{P}_t$ 收敛到*离散代数里卡蒂方程*（Discrete Algebraic Riccati Equation，DARE）的稳态解 $\mathbf{P}_\infty$，而时不变控制器 $\mathbf{u}_t = -\mathbf{K}_\infty \mathbf{x}_t$ 使闭环动力学 $\mathbf{x}_{t+1} = (\mathbf{A} - \mathbf{B}\mathbf{K}_\infty)\mathbf{x}_t$ 稳定，即 $\mathbf{A} - \mathbf{B}\mathbf{K}_\infty$ 的所有特征值都严格落在单位圆内，$\rho(\mathbf{A} - \mathbf{B}\mathbf{K}_\infty) < 1$。
+当视界 $H \to \infty$ 时（在标准的可控性与可观性条件下），$\mathbf{P}_t$ 收敛到*离散代数里卡蒂方程*（discrete algebraic Riccati equation，DARE）的稳态解 $\mathbf{P}_\infty$，而时不变控制器 $\mathbf{u}_t = -\mathbf{K}_\infty \mathbf{x}_t$ 使闭环动力学 $\mathbf{x}_{t+1} = (\mathbf{A} - \mathbf{B}\mathbf{K}_\infty)\mathbf{x}_t$ 稳定，即 $\mathbf{A} - \mathbf{B}\mathbf{K}_\infty$ 的所有特征值都严格落在单位圆内，$\rho(\mathbf{A} - \mathbf{B}\mathbf{K}_\infty) < 1$。
 
 <!--en:b52bbe6e-->
 ### 双积分器
@@ -113,7 +113,7 @@
 ### 沿轨迹线性化
 
 <!--en:7af0af04-->
-仅在 $(\mathbf{0}, 0)$ 处做一次线性化，完全不了解从 $\vartheta_0 = \pi$ 起摆沿途的非线性 sin$(\vartheta)$ 曲率。*迭代线性二次型调节*（Iterative Linear-Quadratic Regulation，iLQR）:cite:`Li.Todorov.2004` 是微分动态规划（Differential Dynamic Programming）:cite:`Mayne.1966` 的高斯–牛顿变体，它改为围绕整条标称轨迹进行线性化。
+仅在 $(\mathbf{0}, 0)$ 处做一次线性化，完全不了解从 $\vartheta_0 = \pi$ 起摆沿途的非线性 sin$(\vartheta)$ 曲率。*迭代线性二次型调节*（iterative linear-quadratic regulation，iLQR）:cite:`Li.Todorov.2004` 是微分动态规划（differential dynamic programming）:cite:`Mayne.1966` 的高斯–牛顿变体，它改为围绕整条标称轨迹进行线性化。
 
 <!--en:38d13582-->
 为了平滑地施加力矩约束 $u_t \in [-2, 2]$ 而避免硬截断带来的拐点，我们通过无约束控制变量 $v_t \in \mathbb{R}$ 将力矩参数化为 $u_t = 2\tanh(v_t)$。给定任意标称控制序列 $\bar{v}_{0:H-1}$ 及其在真实非线性动力学 $\mathbf{x}_{t+1} = f(\mathbf{x}_t, v_t)$（不加角速度截断，下文起摆过程从未触及该上限）下的前向推演 $\bar{\mathbf{x}}_{0:H}$，iLQR 的每次迭代执行两趟扫描：
@@ -211,7 +211,7 @@
 :numref:`tab_control_vs_rl` 总结了经典最优控制与强化学习之间的概念对照表，并展示本章后续各节及 :numref:`chap_deep_rl` 如何逐一放宽 LQR 与 iLQR 的假设：
 
 <!--en:de521a8c-->
-:经典最优控制与强化学习之间的桥梁。
+: 经典最优控制与强化学习之间的桥梁。
 
 <!--en:b095358b-->
 | 概念 | 经典最优控制 | 强化学习 |
@@ -276,7 +276,7 @@
     1. 对解耦的不稳定系统 $\mathbf{A} = \textrm{diag}(1.2, 0.8), \mathbf{B} = [0, 1]^\top$（第一维控制置为 $\mathbf{B}_{\textrm{un}} = [0, 0]^\top$）运行 `riccati_lqr`，取 $H \in \{10, 50, 100\}$。当 $H \to \infty$ 时，$\mathbf{P}_0$ 的哪一个元素发散？为什么？
 
 <!--en:62e380fc-->
-1. [code] **能量塑形 vs. 轨迹优化**。经典非线性控制常通过控制总机械能 $E(\vartheta, \dot\vartheta) = \frac{1}{6}ml^2\dot\vartheta^2 + \frac{1}{2}mgl\cos\vartheta$ 来使倒立摆起摆，其在直立静止平衡点 $(\vartheta=0, \dot\vartheta=0)$ 处为 $E^* = \frac{1}{2}mgl = 5$，在底部 $(\vartheta=\pi, \dot\vartheta=0)$ 处为 $-5$ :cite:`Tedrake.2023`。
+1. [code] **能量塑形对比轨迹优化**。经典非线性控制常通过控制总机械能 $E(\vartheta, \dot\vartheta) = \frac{1}{6}ml^2\dot\vartheta^2 + \frac{1}{2}mgl\cos\vartheta$ 来使倒立摆起摆，其在直立静止平衡点 $(\vartheta=0, \dot\vartheta=0)$ 处为 $E^* = \frac{1}{2}mgl = 5$，在底部 $(\vartheta=\pi, \dot\vartheta=0)$ 处为 $-5$ :cite:`Tedrake.2023`。
     1. 证明沿连续时间无摩擦轨迹（$\ddot\vartheta = \frac{3g}{2l}\sin\vartheta + \frac{3}{ml^2}u$），能量随时间的变化率为 $\dot E = u\dot\vartheta$，因此只要 $\dot\vartheta \neq 0$，施加力矩 $u = -k_E (E - E^*)\dot\vartheta$（$k_E > 0$）就会使 $(E - E^*)^2$ 单调递减。
     1. 在 `pendulum_step` 上实现一个混合控制器：当 $|\textrm{wrap}(\vartheta)| > 0.35$ 时施加截断能量泵浦 $u = \textrm{clip}(-k_E (E - E^*)\dot\vartheta, -2, 2)$（辅以微小初始推力 $u_0 = 2$）；一旦 $|\textrm{wrap}(\vartheta)| \leq 0.35$ 则切换至直立 LQR 控制器 $u = \textrm{clip}(-\mathbf{K}_\infty \mathbf{x}, -2, 2)$。将其从 $(\pi, 0)$ 出发的 200 步回报与 iLQR 的回报进行对比。
 
@@ -292,7 +292,7 @@
        $$\boldsymbol{\lambda}_H = \nabla_{\mathbf{x}} c_H(\mathbf{x}_H), \qquad \boldsymbol{\lambda}_t = \nabla_{\mathbf{x}} c(\mathbf{x}_t, \mathbf{u}_t) + \mathbf{A}_t^\top \boldsymbol{\lambda}_{t+1},$$
 
        以及梯度 $\nabla_{\mathbf{u}_t} J = \nabla_{\mathbf{u}} c(\mathbf{x}_t, \mathbf{u}_t) + \mathbf{B}_t^\top \boldsymbol{\lambda}_{t+1}$ :cite:`Pontryagin.Boltyanskii.Gamkrelidze.ea.1962`。
-    1. 将该反向伴随递推与 `ilqr_swingup` 反向扫描中的一阶向量 $\mathbf{v}_{\mathbf{x},t}$、$q_{v,t}$（以及 :numref:`sec_bptt` 中的随时间反向传播）进行对比。在一阶随时间反向传播之外，iLQR 的二阶海森递推 $\mathbf{V}_{\mathbf{x}\mathbf{x},t}$ 额外提供了什么信息？
+    1. 将该反向伴随递推与 `ilqr_swingup` 反向扫描中的一阶向量 $\mathbf{v}_{\mathbf{x},t}$、$q_{v,t}$（以及 :numref:`sec_bptt` 中的通过时间反向传播）对比。在一阶通过时间反向传播之外，iLQR 的二阶海森递推 $\mathbf{V}_{\mathbf{x}\mathbf{x},t}$ 额外提供了什么信息？
 
 <!--en:5c578ac8-->
 [讨论](https://d2l.discourse.group/t/36887)
@@ -412,7 +412,7 @@
 在直立平衡点 $\vartheta = 0$ 处计算 `Pendulum-v1` 的精确雅可比矩阵 $(\mathbf{A}_p, \mathbf{B}_p)$ 并运行里卡蒂递推，即可稳定该鞍点：
 
 <!--en:8e266f8d-->
-- **开环不稳定 vs. 闭环稳定**：开环雅可比矩阵存在不稳定特征值 $\lambda_1 = 1.2133 > 1$（倾角每步增长 $21\%$）；LQR 增益 $\mathbf{K}_\infty = [19.693, 5.263]$ 将两个特征值都拉入单位圆内（$0.8537$ 与 $0.2467$）。
+- **开环不稳定对比闭环稳定**：开环雅可比矩阵存在不稳定特征值 $\lambda_1 = 1.2133 > 1$（倾角每步增长 $21\%$）；LQR 增益 $\mathbf{K}_\infty = [19.693, 5.263]$ 将两个特征值都拉入单位圆内（$0.8537$ 与 $0.2467$）。
 
 <!--en:36d0f5ab-->
 ::: {.slide title="局部 LQR 在何处失效：力矩饱和"}
@@ -469,7 +469,7 @@
 每隔 10 步的起摆轨迹，从下垂起点直至捕获后的直立状态：
 
 <!--en:f5f1f813-->
-::: {.slide title="开环 vs. TV-LQR vs. 滚动时域 MPC"}
+::: {.slide title="开环、TV-LQR 与滚动时域 MPC 对比"}
 
 <!--en:845a98a8-->
 [从轨迹规划到闭环控制]{.kicker}
@@ -517,7 +517,7 @@
 - **强撞击（$\Delta\dot{\vartheta} = +2.2$）**：打断上冲；TV-LQR 围绕旧规划的线性反馈发生饱和而失效（$\vartheta_{120} = +1.96$），而 **MPC 发现热启动规划错过顶部，遂重新规划起摆并恢复 $\vartheta_{120} = 0.000$**。
 
 <!--en:6f19a7bd-->
-::: {.slide title="经典最优控制 vs. 强化学习"}
+::: {.slide title="经典最优控制与强化学习对比"}
 
 <!--en:92be91c3-->
 [跨领域的统一词典]{.kicker}
@@ -532,13 +532,13 @@
 - **未知物理**：系统辨识 + MPC 直接衔接基于模型的 RL（§{sec_model_based}）与无模型策略梯度（§{sec_policygradient}）。
 
 <!--en:46bca58d-->
-::: {.slide title="概念检验：LQR、iLQR 与 MPC"}
+::: {.slide title="概念自测：LQR、iLQR 与 MPC"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:b28f9f39-->
-检验你对里卡蒂回溯、力矩饱和与滚动时域控制的直觉：
+检验对里卡蒂回溯、力矩饱和与滚动时域控制的直觉：
 
 <!--en:799e1572-->
 1. **里卡蒂维度**：对于状态维度为 $d = 36$ 的人形机器人，每轴粗分 $10$ 格的网格需要多少个条目？对称里卡蒂矩阵 $\mathbf{P}_t$ 又需要多少个独立元素？
@@ -547,10 +547,10 @@
 2. **确定性等价**：若零均值高斯阵风 $\mathbf{w}_t \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Sigma})$ 扰动线性双积分器 $\mathbf{x}_{t+1} = \mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t + \mathbf{w}_t$，最优反馈增益 $\mathbf{K}_t$ 会如何变化？
 
 <!--en:7699d875-->
-3. **TV-LQR vs. MPC**：为什么 TV-LQR 能从 $t = 45$ 处的 $+0.5\text{ rad/s}$ 脉冲中恢复，却在 $+2.2\text{ rad/s}$ 脉冲下彻底失效？
+3. **TV-LQR 对比 MPC**：为什么 TV-LQR 能从 $t = 45$ 处的 $+0.5\text{ rad/s}$ 脉冲中恢复，却在 $+2.2\text{ rad/s}$ 脉冲下彻底失效？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:be245716-->
 1. 10 格网格需要 $10^{36}$ 个单元，而 $\mathbf{P}_t \in \mathbb{R}^{36 \times 36}$ 仅有 $d(d+1)/2 = 36 \times 37 / 2 = 666$ 个独立数值。

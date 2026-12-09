@@ -1,0 +1,5 @@
+- `432775c7`: Remove spurious space after full-width punctuation (§2.3)
+- `95e83cc5`: Remove spurious space after full-width punctuation (§2.3)
+- `8a0fca79`: Canonical Concept Check slide title '概念自测：' (§9.2)
+- `557b98b6`: Canonical '**答案**：' for '**Answers:**' (§6)
+- `6b89d838`: Remove '我们' on answer slide (§6/§7.2)

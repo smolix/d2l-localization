@@ -2,7 +2,7 @@
 # 基于分数的比较
 
 <!--en:f73ee0d3-->
-softmax 层将十个对数几率取指数再除以它们的总和就能转化为概率，几乎没有人会多想那个求和。现在想象让神经网络不只给十个类别打分，而是给每一个可能的输入打分。按惯例把符号反过来：网络输出一个能量 $E(\mathbf{x})$，对合理输入取低值（对数几率高的地方）、对不合理输入取高值，从而定义正比于 $\tilde{q}(\mathbf{x}) = e^{-E(\mathbf{x})}$ 的密度。对十个类别的求和于是变成了遍及所有可能输入的积分 $Z = \int \tilde{q}(\mathbf{x})\, d\mathbf{x}$，在高维空间中它完全难以计算。这类*能量模型*（energy-based model）能告诉我们一个输入相对于另一个有多合理，却无法给出它的真实概率。
+softmax 层将十个 logit取指数再除以它们的总和就能转化为概率，几乎没有人会多想那个求和。现在想象让神经网络不只给十个类别打分，而是给每一个可能的输入打分。按惯例把符号反过来：网络输出一个能量 $E(\mathbf{x})$，对合理输入取低值（logit 高的地方）、对不合理输入取高值，从而定义正比于 $\tilde{q}(\mathbf{x}) = e^{-E(\mathbf{x})}$ 的密度。对十个类别的求和于是变成了遍及所有可能输入的积分 $Z = \int \tilde{q}(\mathbf{x})\, d\mathbf{x}$，在高维空间中它完全难以计算。这类*能量模型*（energy-based model）能告诉我们一个输入相对于另一个有多合理，却无法给出它的真实概率。
 
 <!--en:8b06a213-->
 此前发展的任何一种分布比较度量都无法应对这种情形。最大似然需要归一化密度 $q = \tilde{q}/Z$。基于样本的方法——无论是评判器（:numref:`sec_mdl-f-gan-dual`）、核函数还是传输计划（:numref:`sec_mdl-test-functions-transport`）——虽然绕开了 $Z$，但都需要从模型中采样，而能量函数并不会直接吐出样本。每个样本都必须靠漫长的随机游走，朝低能量方向迈出许多带噪声的小步来生成，且每一步都需要穿过网络求一次梯度（:numref:`sec_mdl-langevin-sampling`）。
@@ -23,16 +23,16 @@ softmax 层将十个对数几率取指数再除以它们的总和就能转化为
 ### 分数
 
 <!--en:c7d0ebac-->
-在空间中的每一点，分数回答一个简单的几何问题：密度朝哪个方向上升，有多陡峭？形式上，对于具有可微密度 $p$ 的分布 $P$，**分数**（score）是对数密度*关于数据点*的梯度：
+在空间中的每一点，分数回答一个简单的几何问题：密度朝哪个方向上升，有多陡峭？形式上，对于具有可微密度 $p$ 的分布 $P$，**分数**是对数密度*关于数据点*的梯度：
 
 <!--en:1d394a27-->
-切勿将其与经典统计学混淆，在那里“得分”（score）指对数似然关于*参数*的梯度（:numref:`sec_mdl-maximum_likelihood`）；这里我们对 $\mathbf{x}$ 求导。对一维高斯 $\mathcal{N}(\mu, \sigma^2)$，分数简洁地为
+切勿将其与经典统计学混淆，在那里“计分”（即计分函数）指对数似然关于*参数*的梯度（:numref:`sec_mdl-maximum_likelihood`）；这里我们对 $\mathbf{x}$ 求导。对一维高斯 $\mathcal{N}(\mu, \sigma^2)$，分数简洁地为
 
 <!--en:1573d98d-->
-它就像一根劲度系数为 $1/\sigma^2$ 的弹簧，把 $x$ 拉回均值 $\mu$。对混合分布 $p = \sum_k w_k\, p_k$，链式法则给出 $s(x) = \sum_k r_k(x)\, s_k(x)$，其中 $r_k(x) = w_k p_k(x) / p(x)$ 是 $x$ 来自第 $k$ 个分量的后验概率，即*响应度*（responsibility）。因此每个点感受到的是各分量弹簧的加权组合：在任一众数附近，该众数的响应度接近 $1$，点几乎只受该众数弹簧的牵引；沿着众数间的山谷，响应度平滑地将控制权从一个吸引子移交到下一个，如 :numref:`fig_mdl-score-field` 所示。下面直接实现这一公式，并在对数空间计算响应度以确保数值稳定。
+它就像一根劲度系数为 $1/\sigma^2$ 的弹簧，把 $x$ 拉回均值 $\mu$。对混合分布 $p = \sum_k w_k\, p_k$，链式法则给出 $s(x) = \sum_k r_k(x)\, s_k(x)$，其中 $r_k(x) = w_k p_k(x) / p(x)$ 是 $x$ 来自第 $k$ 个分量的后验概率，即*后验权重*（responsibility）。因此每个点感受到的是各分量弹簧的加权组合：在任一众数附近，该众数的后验权重接近 $1$，点几乎只受该众数弹簧的牵引；沿着众数间的山谷，后验权重平滑地将控制权从一个吸引子移交到下一个，如 :numref:`fig_mdl-score-field` 所示。下面直接实现这一公式，并在对数空间计算后验权重以确保数值稳定性。
 
 <!--en:9dfb0f56-->
-![二分量高斯混合的分数场。箭头表示对数密度的梯度：在每个众数附近，分数场像弹簧一样把点拉向该众数的均值；沿着众数间的山谷，响应度把点从一个吸引子移交到另一个。底层叠加了密度等高线作为参考。](../img/mdl-it-score-field.svg)
+![二分量高斯混合的分数场。箭头表示对数密度的梯度：在每个众数附近，分数场像弹簧一样把点拉向该众数的均值；沿着众数间的山谷，后验权重把点从一个吸引子移交到另一个。底层叠加了密度等高线作为参考。](../img/mdl-it-score-field.svg)
 
 <!--en:dc3df66e-->
 分数对能量模型如此有用，是因为它无视任何归一化常数。若 $q(\mathbf{x}) = \tilde{q}(\mathbf{x}) / Z$，则
@@ -65,7 +65,7 @@ softmax 层将十个对数几率取指数再除以它们的总和就能转化为
 作为分布，这两个混合相距甚远。一旦两个众数充分分离，无论 $m$ 有多大，它们的 KL 散度都趋近于离散权重向量 $(0.7, 0.3)$ 与 $(0.3, 0.7)$ 的 KL 散度，即 $0.7 \log\tfrac{7}{3} + 0.3 \log\tfrac{3}{7} = 0.339$ 奈特。
 
 <!--en:d273abe4-->
-然而，它们的分数却几乎毫无差别。在任一众数附近，该众数的响应度在*两个*混合中都接近 $1$，因此两个分数场都退化为该众数自身的弹簧。显式地（如练习 :exref:`ex_mdl-divergences-distances-score-blindness`b 所推导），$P_w$ 的分数为
+然而，它们的分数却几乎毫无差别。在任一众数附近，该众数的后验权重在*两个*混合中都接近 $1$，因此两个分数场都退化为该众数自身的弹簧。显式地（如练习 :exref:`ex_mdl-divergences-distances-score-blindness`b 所推导），$P_w$ 的分数为
 
 <!--en:a8f5547d-->
 该表达式在极左侧表现如弹簧 $-(x + m)$，在极右侧表现如弹簧 $-(x - m)$，并在 $x = c_w/m$ 附近过渡。注意混合权重 $w$ *仅仅*通过这一过渡点的位置进入公式。当 $m = 5$ 时，过渡点在 $w = 0.7$ 时位于 $x = 0.085$、在 $w = 0.3$ 时位于 $x = -0.085$，正好落在两众数之间空荡荡的山谷正中，那里的密度仅有 $e^{-m^2/2}/\sqrt{2\pi} \approx 1.5 \times 10^{-6}$。数据几乎从不造访两个分数唯一出现分歧的地方。让我们随着 $m$ 增大用数值求积计算两种散度：我们预期 KL 散度稳在 $0.339$ 奈特附近，而 Fisher 散度大致按 $e^{-m^2/2}$ 坍缩。
@@ -86,10 +86,10 @@ Fisher 散度面临第二个更直接的障碍：它依赖于数据分布的分�
 第三项是模型所提供函数在数据下的期望，可以直接从样本估计。第一项完全不依赖于 $Q$，在拟合或排序模型时是无关常数。所有麻烦都在中间的交叉项里，未知的数据分数与模型分数相乘。令人惊叹的是，每个光滑密度都满足的一条恒等式可以彻底消去这个交叉项。我们先在一维密度上陈述并证明它，随后两次派它上场：第一次用于数据分布以消去交叉项，第二次用于模型分布以检验样本是否来自 $Q$。
 
 <!--en:a09f87b1-->
-**命题（Stein 恒等式）**。 *设 $p > 0$ 是 $\mathbb{R}$ 上具有分数 $s = (\log p)'$ 的可微密度，$g$ 可微且满足 $x \to \pm\infty$ 时 $g(x)\, p(x) \to 0$、$\mathbb{E}_p|g'| < \infty$ 以及 $\mathbb{E}_p|g\, s| < \infty$。则*
+**命题（Stein 恒等式）**。*设 $p > 0$ 是 $\mathbb{R}$ 上具有分数 $s = (\log p)'$ 的可微密度，$g$ 可微且满足 $x \to \pm\infty$ 时 $g(x)\, p(x) \to 0$、$\mathbb{E}_p|g'| < \infty$ 以及 $\mathbb{E}_p|g\, s| < \infty$。则*
 
 <!--en:6c7530d9-->
-**证明**。 由定义 $s = p'/p$，即 $p' = s\, p$。分部积分（:numref:`subsec_mdl-integration-by-parts`）给出
+**证明**。由定义 $s = p'/p$，即 $p' = s\, p$。分部积分（:numref:`subsec_mdl-integration-by-parts`）给出
 
 <!--en:dc2395f0-->
 其中边界项消失，且由对 $g$ 的假设两个积分均收敛。$\blacksquare$
@@ -104,7 +104,7 @@ Fisher 散度面临第二个更直接的障碍：它依赖于数据分布的分�
 假设数据分布 $P$ 具有光滑密度，尽管我们只能看到它的样本。对 $P$（取 $s = s_P$）应用 Stein 恒等式，并选取模型分数作为检验函数（$g = s_Q$），得 $\mathbb{E}_P[s_Q' + s_Q\, s_P] = 0$。于是 :eqref:`eq_mdl-fisher-expanded` 中的交叉项变为 $-\mathbb{E}_P[s_Q']$，彻底消去了 $s_P$：
 
 <!--en:3aa239e1-->
-分部积分把导数从没有导数的数据身上挪到了模型身上。由于末尾项 $\tfrac{1}{2}\mathbb{E}_P[s_P^2]$ 对所有模型相同，最小化 Fisher 散度等价于最小化第一个期望：只需在数据点上对模型自身提供的量取平均，既不需要 $Z$ 也不需要 $s_P$。这一过程称为*分数匹配*（score matching）；:citet:`Hyvarinen.2005` 专门为拟合未归一化模型引入了它，并在自然图像块上进行了演示。
+分部积分把导数从没有导数的数据身上挪到了模型身上。由于末尾项 $\tfrac{1}{2}\mathbb{E}_P[s_P^2]$ 对所有模型相同，最小化 Fisher 散度等价于最小化第一个期望：只需在数据点上对模型自身提供的量取平均，既不需要 $Z$ 也不需要 $s_P$。这一过程称为*分数匹配*；:citet:`Hyvarinen.2005` 专门为拟合未归一化模型引入了它，并在自然图像块上作了演示。
 
 <!--en:1617dc64-->
 :numref:`sec_mdl-fisher-divergence` 中的未归一化四次密度展示了它在实践中多么利落。通过 $\tilde{q}_\theta(x) = e^{-\theta x^4/4}$ 引入尺度参数 $\theta > 0$，得 $s_Q(x) = -\theta x^3$ 与 $s_Q'(x) = -3\theta x^2$。用横线表示数据上的样本平均，:eqref:`eq_mdl-score-matching-line` 中依赖模型的部分就由关于 $\theta$ 的简单二次函数估计：
@@ -113,7 +113,7 @@ Fisher 散度面临第二个更直接的障碍：它依赖于数据分布的分�
 只需两个样本矩就能拟合出参数，全程无需对 $e^{-\theta x^4/4}$ 积分。最大似然需要 $Z(\theta)$ 并导出不同的估计量（练习 :exref:`ex_mdl-scores-unnormalized-quartic`），不过对高斯模型两者完全一致（练习 :exref:`ex_mdl-scores-gaussian-score-matching`）。
 
 <!--en:bbe7e83e-->
-在一维中，$s_Q'$ 只是多求一次导数。然而在 $\mathbb{R}^n$ 中，它变成 雅可比矩阵的迹——$n$ 个二阶导数（每个坐标一个）之和——把计算分数所需的单次反向传播变成了 $n$ 次反向传播，对图像而言代价过高。:numref:`sec_mdl-score-matching` 将分数匹配推广到 $\mathbb{R}^n$，展示向数据加噪声如何避免计算这些二阶导数，并由此推导出扩散模型的训练损失。
+在一维中，$s_Q'$ 只是多求一次导数。然而在 $\mathbb{R}^n$ 中，它变成雅可比矩阵的迹——$n$ 个二阶导数（每个坐标一个）之和——把计算分数所需的单次反向传播变成了 $n$ 次反向传播，对图像而言代价过高。:numref:`sec_mdl-score-matching` 将分数匹配推广到 $\mathbb{R}^n$，展示向数据加噪声如何避免计算这些二阶导数，并由此推导出扩散模型的训练损失。
 
 <!--en:614d41d7-->
 ### 面向样本的检验
@@ -143,7 +143,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 记 $\mathcal{A}_Q$ 为 $Q$ 的 Stein 算子，定义为 $(\mathcal{A}_Q g)(x) = g'(x) + s_Q(x)\, g(x)$。Stein 恒等式表明 $\mathbb{E}_Q[\mathcal{A}_Q g] = 0$，因此我们用 $\sup_g \mathbb{E}_P[\mathcal{A}_Q g]$ 度量 $P$ 违背模型恒等式的严重程度。
 
 <!--en:6511f9b5-->
-考虑形如 $g(x) = \langle \mathbf{w}, \boldsymbol{\varphi}(x) \rangle$（特征映射为 $\boldsymbol{\varphi}$，$\|\mathbf{w}\| \leq 1$）的检验函数。由线性性，Stein 算子直接作用在特征上：$(\mathcal{A}_Q g)(x) = \langle \mathbf{w}, \boldsymbol{\psi}(x) \rangle$，其中 $\boldsymbol{\psi} = \boldsymbol{\varphi}' + s_Q\, \boldsymbol{\varphi}$。由 柯西–施瓦茨不等式，$\langle \mathbf{w}, \mathbb{E}_P[\boldsymbol{\psi}] \rangle$ 在单位球上的上确界正是 $\big\| \mathbb{E}_P[\boldsymbol{\psi}] \big\|$。对该范数平方，得两个独立样本 $x, x' \sim P$ 下的 $\mathbb{E}\langle \boldsymbol{\psi}(x), \boldsymbol{\psi}(x') \rangle$。展开内积得到四项，每一项都可用核函数 $k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x') \rangle$ 及其偏导数表示：
+考虑形如 $g(x) = \langle \mathbf{w}, \boldsymbol{\varphi}(x) \rangle$（特征映射为 $\boldsymbol{\varphi}$，$\|\mathbf{w}\| \leq 1$）的检验函数。由线性性，Stein 算子直接作用在特征上：$(\mathcal{A}_Q g)(x) = \langle \mathbf{w}, \boldsymbol{\psi}(x) \rangle$，其中 $\boldsymbol{\psi} = \boldsymbol{\varphi}' + s_Q\, \boldsymbol{\varphi}$。由柯西–施瓦茨不等式，$\langle \mathbf{w}, \mathbb{E}_P[\boldsymbol{\psi}] \rangle$ 在单位球上的上确界正是 $\big\| \mathbb{E}_P[\boldsymbol{\psi}] \big\|$。对该范数平方，得两个独立样本 $x, x' \sim P$ 下的 $\mathbb{E}\langle \boldsymbol{\psi}(x), \boldsymbol{\psi}(x') \rangle$。展开内积得到四项，每一项都可用核函数 $k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x') \rangle$ 及其偏导数表示：
 
 <!--en:ce6796b7-->
 将这四项连同分数权重合并，即定义 $Q$ 的 **Stein 核**（Stein kernel）：
@@ -164,7 +164,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 因此，KSD 是 Fisher 散度 $D_{\textrm{F}}(P\|Q)$ 的核平滑表亲：它不再在每个点单独对分数差求平方，而是以 $k(x, x')$ 为权对数据点对的分数差作乘积平均。遗憾的是，这意味着 KSD 继承了众数权重盲区，且问题更加严重。对于 :numref:`sec_mdl-fisher-divergence` 中相距甚远的混合分布，如今点对中的*两个*点必须同时落入分数分歧的空谷中，因此 $\mathrm{KSD}^2$ 大致按 $e^{-m^2}$ 衰减，即 Fisher 散度衰减速率的平方（练习 :exref:`ex_mdl-divergences-distances-score-blindness`e）。
 
 <!--en:34dee076-->
-当两个分数都已知时，:eqref:`eq_mdl-ksd-score-diff` 让我们能精确预测总体值。设数据为 $P = \mathcal{N}(0, 1)$，对照三个候选模型进行检验。对照真实模型 $\mathcal{N}(0, 1)$，分数差为零，因此 $\mathrm{KSD}^2 = 0$。对照平移模型 $\mathcal{N}(1, 1)$，分数差处处为 $-(x - 1) - (-x) = 1$，因此 $\mathrm{KSD}^2 = \mathbb{E}[k(X, X')]$。对长度尺度为 $\ell$ 的 RBF 核 $k(x, x') = e^{-(x - x')^2/(2\ell^2)}$，这正是我们在 :numref:`sec_mdl-ipm-mmd` 中见过的高斯积分：因 $X - X' \sim \mathcal{N}(0, 2)$，该期望等于 $(1 + 2/\ell^2)^{-1/2}$，在 $\ell = 1$ 时给出 $\mathrm{KSD}^2 = 1/\sqrt{3} \approx 0.577$。
+当两个分数都已知时，:eqref:`eq_mdl-ksd-score-diff` 让我们能精确预测总体值。设数据为 $P = \mathcal{N}(0, 1)$，对照三个候选模型检验。对照真实模型 $\mathcal{N}(0, 1)$，分数差为零，因此 $\mathrm{KSD}^2 = 0$。对照平移模型 $\mathcal{N}(1, 1)$，分数差处处为 $-(x - 1) - (-x) = 1$，因此 $\mathrm{KSD}^2 = \mathbb{E}[k(X, X')]$。对长度尺度为 $\ell$ 的 RBF 核 $k(x, x') = e^{-(x - x')^2/(2\ell^2)}$，这正是我们在 :numref:`sec_mdl-ipm-mmd` 中见过的高斯积分：因 $X - X' \sim \mathcal{N}(0, 2)$，该期望等于 $(1 + 2/\ell^2)^{-1/2}$，在 $\ell = 1$ 时给出 $\mathrm{KSD}^2 = 1/\sqrt{3} \approx 0.577$。
 
 <!--en:f2600f95-->
 第三个候选是 :numref:`sec_mdl-fisher-divergence` 中的未归一化四次密度 $\tilde{q}(x) = e^{-x^4/4}$，我们始终无需其归一化常数。它的分数为 $-x^3$，使分数差为 $x - x^3$；由此在 :eqref:`eq_mdl-ksd-score-diff` 中得到的二重积分没有初等闭式解，因此下面的 `ksd2_population` 在网格上用数值求积计算它（在这里能够这样做，仅仅因为我们知道这一合成基准的真实数据密度）。
@@ -197,7 +197,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 :numref:`tab_mdl-divergence-objectives` 整理了建立在这些比较度量之上的训练目标。对每个目标，表格列出它对模型与数据的要求，以及在精确期望的理想极限下（对对抗目标还假定评判器最优，即 :numref:`sec_mdl-f-gan-dual` 中用于区分真实与生成样本的辅助网络达到最优）所最小化的散度。第四列重温了开启 :numref:`sec_mdl-divergences-distances` 的诊断案例：数据集中在单点 $P = \delta_0$，模型样本位于相距 $d$ 的单点 $Q = \delta_d$。任何随 $d$ 变化而恒定的比较都会让此类模型得不到指向数据的梯度。
 
 <!--en:bd444773-->
-:按所需条件排序的训练目标，以及在平均精确且评判器最优时各自最小化的散度。“点质量”一列给出 $d \neq 0$ 时 $\delta_0$ 与 $\delta_d$ 的度量值；$f(0)$ 与 $f'(\infty)$ 分别是 $f(u)$ 在 $0$ 处的极限和 $f(u)/u$ 在无穷远处的极限，MMD 一行采用长度尺度为 $\ell$ 的 RBF 核。
+: 按所需条件排序的训练目标，以及在平均精确且评判器最优时各自最小化的散度。“点质量”一列给出 $d \neq 0$ 时 $\delta_0$ 与 $\delta_d$ 的度量值；$f(0)$ 与 $f'(\infty)$ 分别是 $f(u)$ 在 $0$ 处的极限和 $f(u)/u$ 在无穷远处的极限，MMD 一行采用长度尺度为 $\ell$ 的 RBF 核。
 
 <!--en:c72b02d4-->
 | 目标所需条件 | 训练目标 | 对应散度 | 相距 $d$ 的两点质量 | 讨论章节 |
@@ -245,30 +245,30 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 ## 练习
 
 <!--en:78cbd4ce-->
-1. **Fisher 散度与 Stein 矩**。 回想 $\mathcal{N}(\mu, \sigma^2)$ 的分数为 $-(x - \mu)/\sigma^2$。
-    1. 闭式计算 $\mathcal{N}(\mu_1, \sigma_1^2)$ 与 $\mathcal{N}(\mu_2, \sigma_2^2)$ 之间的 Fisher 散度 :eqref:`eq_mdl-fisher-div-def`，并验证方差相等时退化为 $(\mu_1 - \mu_2)^2 / (2\sigma^4)$。Fisher 散度是否对称？
+1. **Fisher 散度与 Stein 矩**。回想 $\mathcal{N}(\mu, \sigma^2)$ 的分数为 $-(x - \mu)/\sigma^2$。
+    1. 闭式计算 $\mathcal{N}(\mu_1, \sigma_1^2)$ 与 $\mathcal{N}(\mu_2, \sigma_2^2)$ 之间的 Fisher 散度（:eqref:`eq_mdl-fisher-div-def`），并验证方差相等时退化为 $(\mu_1 - \mu_2)^2 / (2\sigma^4)$。Fisher 散度是否对称？
     1. 对 $\mathcal{N}(0, 1)$ 与 $g(x) = x^k$ 应用 Stein 恒等式（:eqref:`eq_mdl-stein-identity`），推导递推式 $\mathbb{E}[X^{k+1}] = k\, \mathbb{E}[X^{k-1}]$，并据此计算 $\mathbb{E}[X^4]$ 与 $\mathbb{E}[X^6]$。对任意满足该恒等式条件的密度，取 $g(x) = 1$ 得到什么？
     1. 设 $\mathbb{R}$ 上的分布 $P$ 具有有限的各阶矩，且对每个多项式 $g$ 满足 $\mathbb{E}_P[g'(X) - X g(X)] = 0$。利用正态分布由其各阶矩唯一确定这一事实，解释为何 $P = \mathcal{N}(0, 1)$。现在取 $P(X = 1) = P(X = -1) = \tfrac{1}{2}$，证明它对每个次数不超过 $2$ 的多项式 $g$ 都满足该恒等式，却在 $g(x) = x^3$ 处失效。这对仅在固定次数以内多项式上检验 Stein 恒等式的拟合优度检验意味着什么？
    :exlabel:`ex_mdl-divergences-distances-fisher-stein`
 
 <!--en:e45da74f-->
-1. [code] **分数对混合权重的盲视**。 ● 设 $P_w = w\, \mathcal{N}(-m, 1) + (1 - w)\, \mathcal{N}(m, 1)$。
+1. [code] **分数对混合权重的盲视**。● 设 $P_w = w\, \mathcal{N}(-m, 1) + (1 - w)\, \mathcal{N}(m, 1)$。
     1. 正文在 $m \in \{1, 3, 5\}$ 处计算了 $D_{\textrm{F}}(P_{0.7}\|P_{0.3})$ 与 $D_{\textrm{KL}}(P_{0.7}\|P_{0.3})$。将计算扩展至 $m \in \{1, \ldots, 6\}$。证明 KL 散度趋近于 $0.4 \log\tfrac{7}{3} \approx 0.339$，并通过将 $\log D_{\textrm{F}}$ 对 $m^2$ 拟合来确定 Fisher 散度的衰减速率。
-    1. 从分量响应度推导分数公式 $s_w(x) = -x + m \tanh(m x - c_w)$。证明 $s_{0.7}$ 与 $s_{0.3}$ 在 $x = 0$ 处分歧最大（相差 $0.8\,m$），并将 $u = m x$ 代入 Fisher 散度积分，证明对大 $m$ 它按 $C\, m\, e^{-m^2/2}$ 缩放（其中 $C$ 仅依赖于权重）。与你在 (a) 中拟合的速率对比。这对分数匹配学得的混合权重意味着什么 :cite:`Wenliang.Kanagawa.2020`？
+    1. 从分量后验权重推导分数公式 $s_w(x) = -x + m \tanh(m x - c_w)$。证明 $s_{0.7}$ 与 $s_{0.3}$ 在 $x = 0$ 处分歧最大（相差 $0.8\,m$），并将 $u = m x$ 代入 Fisher 散度积分，证明对大 $m$ 它按 $C\, m\, e^{-m^2/2}$ 缩放（其中 $C$ 仅依赖于权重）。与你在 (a) 中拟合的速率对比。这对分数匹配学得的混合权重意味着什么 :cite:`Wenliang.Kanagawa.2020`？
     1. 向两个混合的样本添加独立的 $\mathcal{N}(0, \sigma^2)$ 噪声，使每个分量变为 $\mathcal{N}(\pm m, 1 + \sigma^2)$。在 $m = 5$、$\sigma \in \{0, 0.5, 1, 2\}$ 处重复 (a)。加噪声如何影响两种散度？强噪声揭示混合权重却模糊每个众数的形状，弱噪声反之。为什么在多个噪声水平上同时匹配分数的模型能同时还原两者 :cite:`song2019generative`？
     1. 记 $P_t$ 与 $Q_t$ 为向两个分布同时添加独立 $\mathcal{N}(0, t)$ 噪声后的分布。对两个等方差 $\sigma^2$（加噪后升为 $\sigma^2 + t$）的高斯分布，由正文中的闭式公式验证 $\frac{d}{dt} D_{\textrm{KL}}(P_t\|Q_t) = -D_{\textrm{F}}(P_t\|Q_t)$。该恒等式对任意一对光滑密度均成立。在 $m = 5$ 与 $t \in \{1, 4, 9\}$ 处用有限差分对上述两个混合验证它，并得出 $D_{\textrm{KL}}(P\|Q) = \int_0^\infty D_{\textrm{F}}(P_t\|Q_t)\, dt$。在哪个噪声水平上 Fisher 散度最大？这一积分对于“在单一噪声水平上匹配分数”与“在所有噪声水平上匹配分数”有何启示 :cite:`Song.Durkan.Murray.ea.2021`？
     1. 核化 Stein 差异共享同一盲区。在网格上用数值求积、取 $\ell = 1$ 的 RBF 核与 $m \in \{1, 3, 5\}$ 计算两个混合的 :eqref:`eq_mdl-ksd-score-diff`，并与正文中的 Fisher 散度对比（在 $m = 5$ 处应得约 $10^{-11}$）。改造正文中的 `ksd2_population`，用 $P_{0.7}$ 替换 $\mathcal{N}(0, 1)$ 作为数据分布。点对中的两个点必须落在何处才能产生贡献？该区域相对于 $\ell$ 有多宽？由此推断 $\mathrm{KSD}^2$ 按 $e^{-m^2}$ 衰减。选择更小的长度尺度会有帮助吗？
    :exlabel:`ex_mdl-divergences-distances-score-blindness`
 
 <!--en:55369b69-->
-1. **高斯模型的分数匹配**。 设数据分布 $P$ 均值为 $a$、方差为 $v$，取模型 $Q = \mathcal{N}(\mu, \sigma^2)$，记 $J = \mathbb{E}_P\big[\tfrac{1}{2} s_Q^2 + s_Q'\big]$ 为 :eqref:`eq_mdl-score-matching-line` 中依赖模型的部分。
+1. **高斯模型的分数匹配**。设数据分布 $P$ 均值为 $a$、方差为 $v$，取模型 $Q = \mathcal{N}(\mu, \sigma^2)$，记 $J = \mathbb{E}_P\big[\tfrac{1}{2} s_Q^2 + s_Q'\big]$ 为 :eqref:`eq_mdl-score-matching-line` 中依赖模型的部分。
     1. 证明 $J = \big(v + (a - \mu)^2\big)/(2\sigma^4) - 1/\sigma^2$，并验证无论 $P$ 其余细节如何，它都在 $\mu = a$、$\sigma^2 = v$ 处取最小值。与最小化前向 KL 散度的高斯分布（:numref:`sec_mdl-fwd-vs-rev-kl`）对比。
-    1. 在极小点处 $J = -1/(2v)$，因此从 $P$ 到其最优高斯近似的 Fisher 散度为 $\tfrac{1}{2}\big(\mathbb{E}_P[s_P^2] - 1/v\big)$。对 $P$ 与 $g(x) = x - a$ 应用 Stein 恒等式，再结合 柯西–施瓦茨不等式，证明 $\mathbb{E}_P[s_P^2] \geq 1/v$，等号成立当且仅当 $P$ 为高斯分布。在给定方差的所有密度中，哪一个具有最小的均方分数？
+    1. 在极小点处 $J = -1/(2v)$，因此从 $P$ 到其最优高斯近似的 Fisher 散度为 $\tfrac{1}{2}\big(\mathbb{E}_P[s_P^2] - 1/v\big)$。对 $P$ 与 $g(x) = x - a$ 应用 Stein 恒等式，再结合柯西–施瓦茨不等式，证明 $\mathbb{E}_P[s_P^2] \geq 1/v$，等号成立当且仅当 $P$ 为高斯分布。在给定方差的所有密度中，哪一个具有最小的均方分数？
     1. 将模型重参数化为 $\tilde{q}_{\boldsymbol{\theta}}(x) = \exp(\theta_1 x + \theta_2 x^2)$。证明 $J$ 是 $\boldsymbol{\theta}$ 的二次函数，因此分数匹配化简为求解关于数据矩的两个线性方程。证明这对任意指数族模型 $\tilde{q}_{\boldsymbol{\theta}}(x) = \exp\big(\boldsymbol{\theta}^\top \boldsymbol{\phi}(x)\big)$ 同样成立。相比之下，最大似然需要计算什么？
    :exlabel:`ex_mdl-scores-gaussian-score-matching`
 
 <!--en:cee36df1-->
-1. [code] **未归一化四次密度**。 设 $\tilde{q}_\theta(x) = e^{-\theta x^4/4}$（$\theta > 0$）。
+1. [code] **未归一化四次密度**。设 $\tilde{q}_\theta(x) = e^{-\theta x^4/4}$（$\theta > 0$）。
     1. 计算其分数。分别取 $g(x) = x$ 与 $g(x) = x^3$ 应用 Stein 恒等式，无需计算归一化常数即证明在该模型下 $\mathbb{E}[X^4] = 1/\theta$ 与 $\mathbb{E}[X^6] = (3/\theta)\, \mathbb{E}[X^2]$。用多项式 $g$ 的 Stein 恒等式也能确定 $\mathbb{E}[X^2]$ 吗？
     1. 正文推导出分数匹配估计量 $\hat\theta = 3\, \overline{x^2} / \overline{x^6}$（横线表示样本平均）。证明归一化常数按 $Z(\theta) = \theta^{-1/4} Z(1)$ 缩放，且最大似然给出 $\hat\theta = 1 / \overline{x^4}$。利用 (a) 说明尽管两者是数据的不同函数，在来自模型的大样本上都会收敛到真实 $\theta$。
     1. 若 $U$ 服从形状为 $\tfrac{1}{4}$、尺度为 $1$ 的 Gamma 分布，则带随机符号的 $(4U/\theta)^{1/4}$ 具有密度 $\tilde{q}_\theta / Z(\theta)$。在 $\theta = 1$ 处抽取 $1{,}000$ 个点，计算两个估计量并重复 $2{,}000$ 次。哪个估计量的标准差更小，小了多少倍？分数匹配为了避开 $Z$ 付出了什么代价？
@@ -276,7 +276,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
    :exlabel:`ex_mdl-scores-unnormalized-quartic`
 
 <!--en:d2666521-->
-1. [code] **Stein 核的长度尺度**。 如 KSD 实验，设数据为 $P = \mathcal{N}(0, 1)$，采用长度尺度为 $\ell$ 的 RBF 核。
+1. [code] **Stein 核的长度尺度**。如 KSD 实验，设数据为 $P = \mathcal{N}(0, 1)$，采用长度尺度为 $\ell$ 的 RBF 核。
     1. 对模型 $\mathcal{N}(\mu, 1)$，利用 :eqref:`eq_mdl-ksd-score-diff` 证明 $\mathrm{KSD}^2 = \mu^2\, (1 + 2/\ell^2)^{-1/2}$。当 $\ell \to \infty$ 时极限是多少？哪一个单独的检验函数 $g$ 使 $\mathbb{E}_P[g' + g\, s_Q]$ 的平方等于同一极限？
     1. 对模型 $\mathcal{N}(0, 4)$（分数为 $-x/4$），证明 $\mathrm{KSD}^2 = \tfrac{9}{16}\, \ell\, (\ell^2 + 2)^{-3/2}$。（提示：用独立变量 $X + X'$ 与 $X - X'$ 改写 $X X'$。）证明该值在 $\ell = 1$（即数据的标准差）处最大，并在 $\ell \to \infty$ 时趋于零。用你在 (a) 中的答案解释这一极限。
     1. 在 $\ell \in \{0.25, 1, 4, 16\}$ 处用 `ksd2_population` 检验两个公式，并计算分数为 $-x^3$ 的四次模型对应的四个数值。为何没有任何单一长度尺度能对所有错误模型都最优？
@@ -298,7 +298,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 **能量模型**（EBM）定义 $q_{\boldsymbol{\theta}}(\mathbf{x}) = e^{-E_{\boldsymbol{\theta}}(\mathbf{x})} / Z(\boldsymbol{\theta})$，归一化积分为 $Z(\boldsymbol{\theta}) = \int_{\mathbb{R}^n} e^{-E_{\boldsymbol{\theta}}(\mathbf{x})}\,d\mathbf{x}$：
 
 <!--en:f35d9090-->
-- **为何 MLE 与 GAN 步履维艰**：MLE 需要难以计算的 $\nabla_{\boldsymbol{\theta}}\log Z(\boldsymbol{\theta})$，而 GAN/MMD/$W_1$ 需要昂贵的 朗之万 MCMC 从 $Q_{\boldsymbol{\theta}}$ 采样。
+- **为何 MLE 与 GAN 步履维艰**：MLE 需要难以计算的 $\nabla_{\boldsymbol{\theta}}\log Z(\boldsymbol{\theta})$，而 GAN/MMD/$W_1$ 需要昂贵的朗之万 MCMC 从 $Q_{\boldsymbol{\theta}}$ 采样。
 
 <!--en:dbba3c92-->
 - **分数逃生口**：对输入 $\mathbf{x}$ 求导在单次反向传播中直接消去 $\log Z(\boldsymbol{\theta})$。
@@ -320,14 +320,14 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 - **高斯回复弹簧**：对 $\mathcal{N}(\mu, \sigma^2)$，$s(x) = -\frac{x - \mu}{\sigma^2}$ 以劲度 $1/\sigma^2$ 将 $x$ 拉向 $\mu$。
 
 <!--en:7a8125e4-->
-- **混合移交**：对 $p(x) = \sum_k w_k p_k(x)$，链式法则以后验响应度 $r_k(x) = \frac{w_k p_k(x)}{p(x)}$ 对各分量分数加权：
+- **混合移交**：对 $p(x) = \sum_k w_k p_k(x)$，链式法则按后验权重 $r_k(x) = \frac{w_k p_k(x)}{p(x)}$ 对各分量分数加权：
   $$s(x) = \sum_k r_k(x)\,s_k(x)$$
 
 <!--en:bbcc9bcd-->
 ::: {.slide title="代码中的数值稳定混合分数"}
 
 <!--en:46a9f8d2-->
-[对数域响应度加权]{.kicker}
+[对数域后验权重加权]{.kicker}
 
 <!--en:1a7ce87f-->
 减去最大对数分量 $c_{\max}(x)$ 可防止混合对数密度与分数在尾部下溢：
@@ -396,7 +396,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 [样本估计障碍]{.kicker}
 
 <!--en:1a5cf760-->
-即便在单个连通众数上，当我们仅将 $P$ 观测为有限样本 $\{x_i\}_{i=1}^N$、没有数据分数 $s_P(x)$ 的公式时，如何最小化 $D_{\textrm{F}}(P \| Q)$？
+即便在单个连通众数上，仅将 $P$ 观测为有限样本 $\{x_i\}_{i=1}^N$ 而无数据分数 $s_P(x)$ 的显式公式时，如何最小化 $D_{\textrm{F}}(P \| Q)$？
 
 <!--en:82924265-->
 - **一维下展开平方分数差**：
@@ -424,7 +424,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 - **高斯 Stein 引理（$s_p(x) = -x$）**：对 $X \sim \mathcal{N}(0, 1)$ 有 $\mathbb{E}[g'(X)] = \mathbb{E}[Xg(X)]$。
 
 <!--en:61707000-->
-::: {.slide title="借助 Stein 恒等式的 Hyvärinen 分数匹配"}
+::: {.slide title="基于 Stein 恒等式的 Hyvärinen 分数匹配"}
 
 <!--en:1e1a7ef0-->
 [训练未归一化模型]{.kicker}
@@ -489,7 +489,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 - 因为 $P = \mathcal{N}(0, 4)$ 的分数差 $s_Q(x) - s_P(x) = -x - (-x/4) = -\tfrac34 x$ 是奇函数，偶函数 $g(x) = 1$ 积分为 $0$，彻底漏掉 $4\times$ 的方差错误。
 
 <!--en:ecb8b7ed-->
-::: {.slide title="核 Stein 差异（KSD）与 Stein 核"}
+::: {.slide title="核化 Stein 差异（KSD）与 Stein 核"}
 
 <!--en:31727af7-->
 [RKHS 单位球上的上确界]{.kicker}
@@ -516,7 +516,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 [密度比、检验函数、传输与分数]{.kicker}
 
 <!--en:600f94af-->
-跨越 §§{sec_mdl-divergences-distances}–§{num:sec_mdl-scores}，我们构建了分布比较的四大家族：
+§§{sec_mdl-divergences-distances}–§{num:sec_mdl-scores} 构建了分布比较的四大家族：
 
 <!--en:d02e6750-->
 - **$f$-散度（$\mathbb{E}_Q[f(p/q)]$）**：KL、反向 KL、$\chi^2$、Hellinger、JS、TV。尺度不变，但在不相交支撑上僵死。
@@ -546,7 +546,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 - **隐式样本生成器或能量模型**：选用 **MMD**（闭式双样本检验）、**WGAN / Sinkhorn $W_1$**（尾部梯度不消失），或**分数匹配 / KSD**（无需归一化常数 $Z$）。
 
 <!--en:01cfc43f-->
-::: {.slide title="概念检验：Fisher 缩放、KSD 与归一化常数"}
+::: {.slide title="概念自测：Fisher 缩放、KSD 与归一化常数"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -564,13 +564,13 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 3. **能量模型审计**：给定一个归一化常数 $Z$ 难以计算且无 MCMC 采样器的能量模型 $\tilde{q}(\mathbf{x}) = e^{-E(\mathbf{x})}$，以及数据集 $\{\mathbf{x}_i\}_{i=1}^N \sim P$，在 $D_{\textrm{KL}}(P \| Q)$、$\textrm{JS}$、$\textrm{MMD}$、$W_1$、$D_{\textrm{F}}$ 与 $\mathrm{KSD}$ 中，你可以计算或优化哪几个？
 
 <!--en:d36b3183-->
-::: {.slide title="概念检验：Fisher 缩放、KSD 与归一化常数（续）"}
+::: {.slide title="概念自测：Fisher 缩放、KSD 与归一化常数（续）"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:b44fc459-->
 1. **缩放**：在 $\mathcal{N}(0,1)\|\mathcal{N}(1,1)$（$\Delta=1, \sigma^2=1$）上两者均等于 $1/2$。在 $\mathcal{N}(0,4)\|\mathcal{N}(2,4)$（$\Delta=2, \sigma^2=4$）上，$D_{\textrm{KL}} = \frac{4}{2(4)} = 1/2$ 保持不变，而 $D_{\textrm{F}} = \frac{4}{2(16)} = 1/8$ 按 $4\times$ 的因子缩小，因为分数带有 $1/x$ 的量纲。
@@ -603,4 +603,4 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 | **分数匹配** | $J(Q) = \mathbb{E}_P[\tfrac12\|s_Q(\mathbf{x})\|_2^2 + \textrm{tr}(\nabla_{\mathbf{x}} s_Q(\mathbf{x}))]$ | 等于 $D_{\textrm{F}}(P \| Q) - \tfrac12\mathbb{E}_P[\|s_P\|^2]$ | 无需 $Z$ 训练能量模型与扩散模型（配合多尺度噪声） |
 
 <!--en:37f7cd04-->
-| **核化 Stein（KSD）** | $\mathrm{KSD}^2(P, Q) = \mathbb{E}_{x,x' \sim P}[k_Q(x, x')]$ | 核平滑分数差 $\mathbb{E}_P[\Delta s(x) k(x,x') \Delta s(x')]$ | 仅需 $s_Q$ 与数据样本的非参数拟合优度检验 |
+| **核化 Stein 差异（KSD）** | $\mathrm{KSD}^2(P, Q) = \mathbb{E}_{x,x' \sim P}[k_Q(x, x')]$ | 核平滑分数差 $\mathbb{E}_P[\Delta s(x) k(x,x') \Delta s(x')]$ | 仅需 $s_Q$ 与数据样本的非参数拟合优度检验 |

@@ -1,0 +1,3 @@
+- `7a24503e`: Layer 1: remove slide pronoun 我们 (§7.2)
+- `df68c80d`: Layer 2: align slide bullet with slide title 可恢复训练检查点的五个组成部分
+- `007b6414`: Layer 1: remove slide pronoun 我们的 (§7.2)

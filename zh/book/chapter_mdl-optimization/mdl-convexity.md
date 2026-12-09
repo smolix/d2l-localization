@@ -26,7 +26,7 @@
 从几何上看，如果连接集合内任意两点的直线段完全留在集合内部，则称该集合是凸的。形式化地，称 $d$ 维点集 $C \subseteq \mathbb{R}^d$ 为**凸集**，如果
 
 <!--en:274230d2-->
-当 $\theta$ 从 $1$ 变到 $0$ 时，组合 $\theta\mathbf{x} + (1-\theta)\mathbf{y}$ 扫过从 $\mathbf{x}$ 到 $\mathbf{y}$ 的线段。:numref:`fig_mdl-opt-convex-vs-nonconvex-set` 将凸集与非凸的新月形进行对比，并展示了深度学习中最常出现的两个凸集：概率单纯形与半空间。
+当 $\theta$ 从 $1$ 变到 $0$ 时，组合 $\theta\mathbf{x} + (1-\theta)\mathbf{y}$ 扫过从 $\mathbf{x}$ 到 $\mathbf{y}$ 的线段。:numref:`fig_mdl-opt-convex-vs-nonconvex-set` 对比了凸集与非凸的新月形，并展示了深度学习中最常出现的两个凸集：概率单纯形与半空间。
 
 <!--en:eb0bdfd1-->
 ![凸集与非凸集。左：凸集，任意两点间的线段都留在集合内。中：非凸新月形，其中两点的连弦穿出集合外部。右：概率单纯形 $\{\mathbf{p}\succeq0,\ \mathbf{1}^\top\mathbf{p}=1\}$ 与半空间 $\{\mathbf{x}:\mathbf{a}^\top\mathbf{x}\leq b\}$，两者均为凸集。](../img/mdl-opt-convex-vs-nonconvex-set.svg)
@@ -53,7 +53,7 @@
 ## 凸函数
 
 <!--en:f9e4bff9-->
-正如凸集没有凹陷，凸函数的图像始终向上弯曲，从不跌入第二个山谷。下面我们建立凸性的三种等价判定——分别需要零阶、一阶和二阶导数——随后介绍两项精炼：支配梯度下降收敛速度的强凸性，以及处理带尖角损失函数的次梯度。如果三种判定中你只记一种，请记住第二种：切线下界几乎是本节所有证明的发动机。
+正如凸集没有凹陷，凸函数的图像始终向上弯曲，从不跌入第二个山谷。下面我们建立凸性的三种等价判定——分别需要零阶、一阶和二阶导数——随后介绍两项精炼：支配梯度下降收敛速度的强凸性，以及处理带尖角损失函数的次梯度。如果三种判定中你只记一种，不妨记住第二种：切线下界几乎是本节所有证明的发动机。
 
 <!--en:8ef3421c-->
 ### 弦条件
@@ -86,10 +86,10 @@
 令人称奇的是，单靠弦条件就足以回答开篇提出的问题。:numref:`fig_mdl-opt-local-equals-global` 对比了两种地形：凸目标的单一吸引盆，与双阱函数的两个竞争吸引盆。
 
 <!--en:4d0516ac-->
-![(a) 在凸目标上，小固定步长的梯度下降从任意起点都能抵达全局最小值。(b) 在双阱函数上，相同的更新从不同起点出发会落入不同极小值；两个吸引盆在局部极大值处分界。](../img/mdl-opt-local-equals-global.svg)
+![(a) 在凸目标上，小固定步长的梯度下降从任意起点都能抵达全局最小值。(b) 在双阱函数上，相同的更新从不同起点出发会落入不同最小值；两个吸引盆在局部最大值处分界。](../img/mdl-opt-local-equals-global.svg)
 
 <!--en:14171149-->
-**命题（局部最小值即全局最小值）**。*若 $f$ 在凸集 $C$ 上是凸函数，则 $f$ 在 $C$ 上的每个局部最小值点都是全局最小值点。*
+**命题**（局部最小值即全局最小值）。*若 $f$ 在凸集 $C$ 上是凸函数，则 $f$ 在 $C$ 上的每个局部最小值点都是全局最小值点。*
 
 <!--en:14a5c097-->
 **证明**。设 $\mathbf{x}^\star$ 为局部最小值点，$\mathbf{y} \in C$ 为任意其他点。对充分小的 $\theta > 0$，连向 $\mathbf{y}$ 的线段上的点 $\mathbf{z}_\theta = (1-\theta)\mathbf{x}^\star + \theta\mathbf{y}$ 落在 $\mathbf{x}^\star$ 局部最优的邻域内。结合局部最优性与弦不等式，得
@@ -101,10 +101,10 @@
 几何图像同样干脆利落：假如 $C$ 中任意某处存在严格更优的点 $\mathbf{y}$，那么从 $\mathbf{x}^\star$ 指向 $\mathbf{y}$ 的弦一开始就会向下倾斜，迫使图像在离 $\mathbf{x}^\star$ 任意近处跌破 $f(\mathbf{x}^\star)$，与局部最优矛盾。
 
 <!--en:f62d9851-->
-现在我们来运行开篇提到的实验，直观感受这条命题的数值表现。我们对碗函数 $(x - \tfrac12)^2$ 和双阱函数 $\phi$ 应用完全相同的梯度下降循环（步长 $0.05$，$600$ 步），起点均为 $[-1.5, 1.5]$ 上均匀抽取的同一批 $500$ 个点。由于步长很小，迭代点会顺坡滚下而不会越过中央隆起，因此在 $\phi$ 上每次运行都应落入其起点相对于局部极大值所在那一侧的谷底。我们通过求解 $\phi'(x) = 4x^3 - 4x + \tfrac12$ 的根算出局部极大值，并检验位于其右侧的起点比例是否与落入较浅右谷的运行比例一致。
+现在我们来运行开篇提到的实验，直观感受这条命题的数值表现。我们对碗函数 $(x - \tfrac12)^2$ 和双阱函数 $\phi$ 应用完全相同的梯度下降循环（步长 $0.05$，$600$ 步），起点均为 $[-1.5, 1.5]$ 上均匀抽取的同一批 $500$ 个点。由于步长很小，迭代点会顺坡滚下而不会越过中央隆起，因此在 $\phi$ 上每次运行都应落入其起点相对于局部最大值所在那一侧的谷底。我们通过求解 $\phi'(x) = 4x^3 - 4x + \tfrac12$ 的根算出局部最大值，并检验位于其右侧的起点比例是否与落入较浅右谷的运行比例一致。
 
 <!--en:46aa4227-->
-在碗函数上，全部 $500$ 次运行在数值舍入精度内都收敛到 $x = 0.5$。在双阱函数上，运行干净地分成两派：一派停在 $x \approx -1.0575$（$\phi \approx -0.515$），另一派停在 $x \approx 0.9304$（$\phi \approx 0.483$）——差了将近一整单位。分隔两个吸引盆的局部极大值位于 $x \approx 0.127$，因此均匀起点中落在其右侧的理论比例为 $(1.5 - 0.127)/3 \approx 0.458$。在不同随机抽样下，实测比例始终在 $46\%$ 上下几个百分点内浮动，在 $500$ 个起点的抽样噪声范围内与预测吻合。
+在碗函数上，全部 $500$ 次运行在数值舍入精度内都收敛到 $x = 0.5$。在双阱函数上，运行干净地分成两派：一派停在 $x \approx -1.0575$（$\phi \approx -0.515$），另一派停在 $x \approx 0.9304$（$\phi \approx 0.483$）——差了将近一整单位。分隔两个吸引盆的局部最大值位于 $x \approx 0.127$，因此均匀起点中落在其右侧的理论比例为 $(1.5 - 0.127)/3 \approx 0.458$。在不同随机抽样下，实测比例始终在 $46\%$ 上下几个百分点内浮动，在 $500$ 个起点的抽样噪声范围内与预测吻合。
 
 <!--en:8ec25432-->
 两次实验运行的是完全相同的优化器，改变的唯有目标函数。凸性消除了第二个吸引盆，但它本身并不保证梯度下降一定能走到最小值点——那仍然需要光滑性与安全步长，如 :numref:`subsec_mdl-gd-smoothness` 所示。
@@ -125,7 +125,7 @@
 ### 二阶条件
 
 <!--en:237024ae-->
-对光滑目标而言，验证凸性最快的方法通常是矩阵检验。当 $f$ 在**开**凸定义域 $C$ 上二阶可微时，$f$ 是凸函数当且仅当其 Hessian 矩阵处处半正定：
+对光滑目标而言，验证凸性最快的方法通常是矩阵检验。当 $f$ 在**开**凸定义域 $C$ 上二阶可微时，$f$ 是凸函数当且仅当其 Hessian 矩阵处处是半正定的：
 
 <!--en:767c0037-->
 在一维中这退化为微积分中熟悉的 $f''(x) \ge 0$：曲线向上弯曲。在 $d$ 维中，它表示穿过 $\mathbf{x}$ 的每一条一维切片都向上弯曲，因为 $\mathbf{v}^\top \nabla^2 f(\mathbf{x})\, \mathbf{v}$ 正是 $f$ 沿方向 $\mathbf{v}$ 的直线的二阶导数（:numref:`sec_mdl-multivariable_calculus`）。
@@ -140,25 +140,25 @@
 现在我们验证这三种判定刻画的正是同一类函数。证明分四小步，其中第二步最值得记住：在弦的*中间点*处套用切线下界会让梯度项相互抵消——稍后证明 Jensen 不等式也会用到完全相同的技巧。
 
 <!--en:986a4d51-->
-**命题（三种刻画等价）**。*设 $f$ 在开凸定义域 $C$ 上可微，则弦条件 :eqref:`eq_mdl-opt-chord` 与一阶条件 :eqref:`eq_mdl-opt-first-order` 等价。若 $f$ 二阶可微，则两者均等价于在 $C$ 上 $\nabla^2 f(\mathbf{x}) \succeq 0$。*
+**命题**（三种刻画等价）。*设 $f$ 在开凸定义域 $C$ 上可微，则弦条件 :eqref:`eq_mdl-opt-chord` 与一阶条件 :eqref:`eq_mdl-opt-first-order` 等价。若 $f$ 二阶可微，则两者均等价于在 $C$ 上 $\nabla^2 f(\mathbf{x}) \succeq 0$。*
 
 <!--en:e4bcfe29-->
-**证明**。*（弦条件 $\Rightarrow$ 一阶条件。）* 固定 $\mathbf{x}, \mathbf{y} \in C$ 与 $\theta \in (0, 1]$。在中间点 $\mathbf{x} + \theta(\mathbf{y} - \mathbf{x})$ 处应用弦不等式，两边减去 $f(\mathbf{x})$ 再除以 $\theta$：
+**证明**。（*弦条件 $\Rightarrow$ 一阶条件*。）固定 $\mathbf{x}, \mathbf{y} \in C$ 与 $\theta \in (0, 1]$。在中间点 $\mathbf{x} + \theta(\mathbf{y} - \mathbf{x})$ 处应用弦不等式，两边减去 $f(\mathbf{x})$ 再除以 $\theta$：
 
 <!--en:d53a5641-->
 令 $\theta \downarrow 0$，左端趋近方向导数 $\nabla f(\mathbf{x})^\top(\mathbf{y} - \mathbf{x})$，即得 :eqref:`eq_mdl-opt-first-order`。
 
 <!--en:e0c7e4fb-->
-*（一阶条件 $\Rightarrow$ 弦条件。）* 令 $\mathbf{z} = \theta\mathbf{x} + (1-\theta)\mathbf{y}$，在 $\mathbf{z}$ 处分别朝两个端点各套用一次切线下界：
+（*一阶条件 $\Rightarrow$ 弦条件*。）令 $\mathbf{z} = \theta\mathbf{x} + (1-\theta)\mathbf{y}$，在 $\mathbf{z}$ 处分别朝两个端点各套用一次切线下界：
 
 <!--en:82d30ac3-->
 将第一式乘以 $\theta$、第二式乘以 $1 - \theta$ 后相加，线性项合并为 $\nabla f(\mathbf{z})^\top(\theta\mathbf{x} + (1-\theta)\mathbf{y} - \mathbf{z}) = 0$，剩下的正是 :eqref:`eq_mdl-opt-chord`。
 
 <!--en:477e3ca3-->
-*（二阶条件 $\Rightarrow$ 一阶条件。）* 定义 $g(t) = f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))$ 将 $f$ 限制在 $\mathbf{x}$ 与 $\mathbf{y}$ 之间的线段上。其二阶导数为 $g''(t) = (\mathbf{y} - \mathbf{x})^\top \nabla^2 f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))\,(\mathbf{y} - \mathbf{x}) \ge 0$。由带 Lagrange 余项的泰勒定理（:numref:`sec_mdl-single_variable_calculus`），存在 $\tau \in (0, 1)$ 使得 $g(1) = g(0) + g'(0) + \tfrac12 g''(\tau)$。舍去非负余项即得 :eqref:`eq_mdl-opt-first-order`。
+（*二阶条件 $\Rightarrow$ 一阶条件*。）定义 $g(t) = f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))$ 将 $f$ 限制在 $\mathbf{x}$ 与 $\mathbf{y}$ 之间的线段上。其二阶导数为 $g''(t) = (\mathbf{y} - \mathbf{x})^\top \nabla^2 f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))\,(\mathbf{y} - \mathbf{x}) \ge 0$。由带 Lagrange 余项的泰勒定理（:numref:`sec_mdl-single_variable_calculus`），存在 $\tau \in (0, 1)$ 使得 $g(1) = g(0) + g'(0) + \tfrac12 g''(\tau)$。舍去非负余项即得 :eqref:`eq_mdl-opt-first-order`。
 
 <!--en:9e1372f8-->
-*（一阶条件 $\Rightarrow$ 二阶条件。）* 反证：假设存在 $\mathbf{x} \in C$ 和方向 $\mathbf{v}$ 使得 $\mathbf{v}^\top \nabla^2 f(\mathbf{x})\, \mathbf{v} < 0$。沿 $\mathbf{v}$ 展开 $f$ 得
+（*一阶条件 $\Rightarrow$ 二阶条件*。）为导出矛盾，假设存在 $\mathbf{x} \in C$ 和方向 $\mathbf{v}$ 使得 $\mathbf{v}^\top \nabla^2 f(\mathbf{x})\, \mathbf{v} < 0$。沿 $\mathbf{v}$ 展开 $f$ 得
 
 <!--en:27160f2f-->
 对充分小的 $t > 0$，负的二次项压过 $o(t^2)$ 余项，导致 $f(\mathbf{x} + t\mathbf{v})$ 严格跌破切线值 $f(\mathbf{x}) + t \nabla f(\mathbf{x})^\top\mathbf{v}$，与 :eqref:`eq_mdl-opt-first-order` 矛盾。$\blacksquare$
@@ -182,7 +182,7 @@
 强凸性将这一观察转化为定量界。对 $\mu > 0$，若减去曲率为 $\mu$ 的二次函数后仍为凸函数——即 $h(\mathbf{x}) = f(\mathbf{x}) - \tfrac{\mu}{2}\|\mathbf{x}\|^2$ 是凸函数——则称 $f$ 是 **$\mu$-强凸**的。当 $f$ 可微时，对 $h$（其梯度为 $\nabla f(\mathbf{x}) - \mu\mathbf{x}$）应用一阶条件并利用恒等式 $\|\mathbf{y}\|^2 - \|\mathbf{x}\|^2 - 2\mathbf{x}^\top(\mathbf{y} - \mathbf{x}) = \|\mathbf{y} - \mathbf{x}\|^2$，即得等价不等式
 
 <!--en:a585a5b1-->
-从几何上看，$f$ 的图像不仅要位于 $\mathbf{x}$ 处切线的上方，还必须位于在该点相切且曲率为 $\mu$ 的抛物线上方。对 $h$ 应用二阶条件则给出矩阵判定：二阶可微函数 $f$ 是 $\mu$-强凸的当且仅当处处满足 $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$（$\mathbf{I}$ 为单位阵）。因此 $x^2$ 是 $2$-强凸的，而 $x^4$ 在 $0$ 的任意邻域上都不是强凸的，因为对任何 $\mu > 0$ 都有 $f''(0) = 0 < \mu$。顺带一提一个实用红利：向任意凸损失加上岭惩罚 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 都会立刻使总目标变为 $\lambda$-强凸，因为减去 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 就还原出原来的凸损失。权重衰减不只是缩小参数，它还保证了强凸性。
+从几何上看，$f$ 的图像不仅要位于 $\mathbf{x}$ 处切线的上方，还必须位于在该点相切且曲率为 $\mu$ 的抛物线上方。对 $h$ 应用二阶条件则给出矩阵判定：二阶可微函数 $f$ 是 $\mu$-强凸的当且仅当处处满足 $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$（$\mathbf{I}$ 为单位矩阵）。因此 $x^2$ 是 $2$-强凸的，而 $x^4$ 在 $0$ 的任意邻域上都不是强凸的，因为对任何 $\mu > 0$ 都有 $f''(0) = 0 < \mu$。顺带一提一个实用红利：向任意凸损失加上岭惩罚 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 都会立刻使总目标变为 $\lambda$-强凸，因为减去 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 就还原出原来的凸损失。权重衰减不只是缩小参数，它还保证了强凸性。
 
 <!--en:93c9238c-->
 ![(a) 凸、严格凸与强凸：$x$ 的弦贴在图像上，$x^4$ 在原点平坦，$x^2$ 处处弯曲。(b) $\mu$-强凸且 $L$-光滑的函数（此处为 $f(x)=\tfrac12x^2+3\log\cosh x$）夹在 $x_0=1$ 处相切的两条抛物线之间，曲率分别为 $\mu=1$ 与 $L=4$，两者之比即为 $\kappa$。](../img/mdl-opt-convexity-hierarchy.svg)
@@ -200,7 +200,7 @@
 许多重要损失函数——如 $\ell_1$ 范数 $\|\mathbf{x}\|_1$ 与合页损失 $\max(0, 1 - z)$——带有尖角，在尖角处梯度不存在，:eqref:`eq_mdl-opt-first-order` 无法照搬。与其放弃切线下界，不如保留梯度所扮演的*角色*——提供全局线性下界——并将其直接升格为定义。若向量 $\mathbf{g}$ 对函数 $f$ 在 $\mathbf{x}$ 处满足
 
 <!--en:46e4a657-->
-则称其为**次梯度**。$\mathbf{x}$ 处全体次梯度组成的集合称为**次微分**，记作 $\partial f(\mathbf{x})$。凡凸函数 $f$ 可微之处，次微分退化为单点集 $\{\nabla f(\mathbf{x})\}$；而在尖角处，它展开为一整片支撑斜率（:numref:`fig_mdl-opt-subgradient-fan`）。对于 $f(x) = |x|$ 在 $x = 0$ 处，任意斜率 $g \in [-1, 1]$ 都对所有 $y$ 满足 $|y| \ge g y$，因此 $\partial f(0) = [-1, 1]$；类似地，合页损失 $\max(0, 1 - z)$ 在尖角 $z = 1$ 处的次微分为 $\partial f(1) = [-1, 0]$。
+则称其为**次梯度**。$\mathbf{x}$ 处全体次梯度组成的集合称为**次微分**，记作 $\partial f(\mathbf{x})$。凡凸函数 $f$ 可微之处，次微分退化为仅含单个向量的集合 $\{\nabla f(\mathbf{x})\}$；而在尖角处，它展开为一整片支撑斜率（:numref:`fig_mdl-opt-subgradient-fan`）。对于 $f(x) = |x|$ 在 $x = 0$ 处，任意斜率 $g \in [-1, 1]$ 都对所有 $y$ 满足 $|y| \ge g y$，因此 $\partial f(0) = [-1, 1]$；类似地，合页损失 $\max(0, 1 - z)$ 在尖角 $z = 1$ 处的次微分为 $\partial f(1) = [-1, 0]$。
 
 <!--en:1c09a385-->
 ![在 $f(x) = |x|$ 的尖角处梯度不存在，但次微分是一个集合：每个斜率 $g \in \left(-1, 1\right)$ 都定义一条位于 V 形下方的支撑直线，两个极端斜率 $\pm 1$ 分别贴合左右两支，因此 $\partial f(0)$ 是从 $-1$ 到 $1$ 的整个区间。零斜率成员（橙色）就是最优性凭证 $0 \in \partial f(0)$：无需可微性即可认证尖角为最小值。](../img/mdl-opt-subgradient-fan.svg)
@@ -215,7 +215,7 @@
 也就是说，弦的斜率从左到右单调不减。因此，在任意内点 $x_0$ 处，差商 $q(x) = (f(x) - f(x_0))/(x - x_0)$ 关于 $x$ 单调不减，其单侧极限——左右导数 $f'_-(x_0) \le f'_+(x_0)$——必然存在且有限。于是每个斜率 $g \in [f'_-(x_0), f'_+(x_0)]$ 都是次梯度：对 $y > x_0$ 有 $q(y) \ge f'_+(x_0) \ge g$，整理得 $f(y) \ge f(x_0) + g(y - x_0)$；$y < x_0$ 的情形对称。
 
 <!--en:4db7a88a-->
-同样的保证推广到 $d$ 维：凸函数在其定义域的每个内点处至少有一个次梯度，因此总有一张支撑超平面能贴在图像下方（:citet:`Rockafellar.1970`；:citet:`Boyd.Vandenberghe.2004`，第 2.5 节）。下文将直接使用该结论而不作证明。不过请记住，作为搜索方向，次梯度远弱于真正的梯度：沿 $-\mathbf{g}$ 迈步未必能降低 $f$（例如在 $|x|$ 的最小值 $x = 0$ 处，合法次梯度 $g = \tfrac12$ 会把迭代点推到 $-\eta/2$，反而抬高损失）。正因如此，次梯度法需要递减步长，收敛缓慢，误差仅按 $1/\sqrt{k}$ 衰减。
+同样的保证推广到 $d$ 维：凸函数在其定义域的每个内点处至少有一个次梯度，因此总有一张支撑超平面能贴在图像下方（:citet:`Rockafellar.1970`；:citet:`Boyd.Vandenberghe.2004`，第 2.5 节）。下文将直接使用该结论而不作证明。不过要记住，作为搜索方向，次梯度远弱于真正的梯度：沿 $-\mathbf{g}$ 迈步未必能降低 $f$（例如在 $|x|$ 的最小值 $x = 0$ 处，合法次梯度 $g = \tfrac12$ 会把迭代点推到 $-\eta/2$，反而抬高损失）。正因如此，次梯度法需要递减步长，收敛缓慢，误差仅按 $1/\sqrt{k}$ 衰减。
 
 <!--en:06502333-->
 ## 凸性的推论
@@ -236,7 +236,7 @@
 既然非负且和为一的权重定义了点集 $\mathbf{x}_i$ 上的离散概率分布，自然的推广便是将有限加权平均替换为任意期望。
 
 <!--en:ec16afbb-->
-**命题（Jensen 不等式）**。*设 $f$ 在凸集 $C \subseteq \mathbb{R}^d$ 上是凸函数，$\mathbf{Z}$ 是取值于 $C$ 的随机向量，满足 $\mathbb{E}\|\mathbf{Z}\| < \infty$ 且均值 $\mathbf{m} = \mathbb{E}[\mathbf{Z}]$ 位于 $C$ 的内部。则*
+**命题**（Jensen 不等式）。*设 $f$ 在凸集 $C \subseteq \mathbb{R}^d$ 上是凸函数，$\mathbf{Z}$ 是取值于 $C$ 的随机向量，满足 $\mathbb{E}\|\mathbf{Z}\| < \infty$ 且均值 $\mathbf{m} = \mathbb{E}[\mathbf{Z}]$ 位于 $C$ 的内部。则*
 
 <!--en:3485b54c-->
 *若 $f$ 严格凸，则等号成立当且仅当 $\mathbf{Z} = \mathbf{m}$ 以概率一成立。*
@@ -254,7 +254,7 @@
 在机器学习中，Jensen 不等式最常见的应用是证明 KL 散度永不为负；:numref:`sec_mdl-information_theory` 将以 Gibbs 不等式之名再次遇见同一结论。
 
 <!--en:9f86bada-->
-**推论（KL 散度的非负性）**。*设 $p$ 与 $q$ 是同一有限字母表上的概率分布，且凡 $p(x) > 0$ 处均有 $q(x) > 0$，则*
+**推论**（KL 散度的非负性）。*设 $p$ 与 $q$ 是同一有限字母表上的概率分布，且凡 $p(x) > 0$ 处均有 $q(x) > 0$，则*
 
 <!--en:3dbf6202-->
 *等号成立当且仅当 $p = q$。*
@@ -272,10 +272,10 @@
 因为 $\log$ 严格凹，等号成立当且仅当所有 $x_i$ 相等。同样，:numref:`sec_mdl-latent-em-elbo` 中从下方界定期望之对数的证据下界（ELBO），也是对 $\log$ 直接应用 Jensen 不等式的产物。
 
 <!--en:5f110595-->
-我们来数值检验 Jensen 间隙以及 KL 散度的取等情形。首先，对 $Z \sim \mathcal{N}(0, 1)$ 与 $f(x) = e^x$，两边皆有闭式解——$\mathbb{E}[e^Z] = \sqrt{e} \approx 1.649$ 对 $e^{\mathbb{E}[Z]} = 1$——看看蒙特卡洛估计与之贴合多紧。其次，当通过 $(1 - \varepsilon)p + \varepsilon q$ 将 $q$ 逐渐混入 $p$ 时，KL 散度消失得多快：随 $\varepsilon$ 线性下降，还是更快？
+我们来数值检验 Jensen 间隙以及 KL 散度的取等情形。首先，对 $Z \sim \mathcal{N}(0, 1)$ 与 $f(x) = e^x$，两边皆有闭式解——$\mathbb{E}[e^Z] = \sqrt{e} \approx 1.649$ 对 $e^{\mathbb{E}[Z]} = 1$——看看蒙特卡罗估计与之贴合多紧。其次，当通过 $(1 - \varepsilon)p + \varepsilon q$ 将 $q$ 逐渐混入 $p$ 时，KL 散度消失得多快：随 $\varepsilon$ 线性下降，还是更快？
 
 <!--en:1ca47878-->
-蒙特卡洛均值正好落在 $1.65$ 对 $1.00$ 附近；增大样本量会压缩估计噪声，但结构性的 Jensen 间隙纹丝不动。在 KL 实验中，散度的消失速度远快于 $\varepsilon$：$\varepsilon$ 每缩小十倍，中位散度就缩小约一百倍。展开对数即可揭示原因：一旦对每个 $x$ 都有 $\varepsilon\,q(x)/p(x)$ 很小，便有 $D_{\textrm{KL}}(p \,\|\, (1-\varepsilon)p + \varepsilon q) \approx \tfrac{\varepsilon^2}{2}\sum_x (q(x) - p(x))^2/p(x)$。（$p$ 对某符号赋予极小概率的分布对最晚进入这一二次区域，因此我们报告中位数而非最大值。）散度以二次速率趋近于零，仅在极限 $q \to p$ 处取等。
+蒙特卡罗均值正好落在 $1.65$ 对 $1.00$ 附近；增大样本量会压缩估计噪声，但结构性的 Jensen 间隙纹丝不动。在 KL 实验中，散度的消失速度远快于 $\varepsilon$：$\varepsilon$ 每缩小为原来的十分之一，中位散度就缩小为原来的约百分之一。展开对数即可揭示原因：一旦对每个 $x$ 都有 $\varepsilon\,q(x)/p(x)$ 很小，便有 $D_{\textrm{KL}}(p \,\|\, (1-\varepsilon)p + \varepsilon q) \approx \tfrac{\varepsilon^2}{2}\sum_x (q(x) - p(x))^2/p(x)$。（$p$ 对某符号赋予极小概率的分布对最晚进入这一二次区域，因此我们报告中位数而非最大值。）散度以二次速率趋近于零，仅在极限 $q \to p$ 处取等。
 
 <!--en:5a805be6-->
 ### 局部与全局最小值
@@ -287,7 +287,7 @@
 需要注意普通凸性*不*保证的两件事：最小值点未必唯一（凸函数可以沿一整条线段保持平坦），甚至未必存在（$e^x$ 在 $x \to -\infty$ 时趋近 $0$ 却永不达到）。严格凸性排除了多个最小值点，强凸性则同时保证存在性与唯一性。
 
 <!--en:f07bf119-->
-**命题（唯一性）**。*严格凸函数 $f$ 至多有一个最小值点。在具有非空内部的非空闭凸集 $C$ 上，连续的 $\mu$-强凸函数 $f$ 恰有唯一一个最小值点。*
+**命题**（唯一性）。*严格凸函数 $f$ 至多有一个最小值点。在具有非空内部的非空闭凸集 $C$ 上，连续的 $\mu$-强凸函数 $f$ 恰有唯一一个最小值点。*
 
 <!--en:10ba11d5-->
 **证明**。假设 $\mathbf{x} \neq \mathbf{y}$ 均为达到最小值 $f^\star$ 的全局最小值点，则在 $\theta = \tfrac12$ 处应用严格弦不等式得其中点满足 $f\bigl(\tfrac{\mathbf{x} + \mathbf{y}}{2}\bigr) < f^\star$，矛盾。因为强凸蕴含严格凸，只需再证存在性。我们针对 $C = \mathbb{R}^d$ 上的可微 $f$ 给出证明，这已覆盖本书的无约束损失；一般情形只需在 $C$ 的某个内点取 $f - \tfrac{\mu}{2}\|\cdot\|^2$ 的次梯度，步骤完全相同。固定任意起点 $\mathbf{x}_0$。在 :eqref:`eq_mdl-opt-strong-convexity` 中，线性项至少为 $-\|\nabla f(\mathbf{x}_0)\|\,\|\mathbf{y} - \mathbf{x}_0\|$，因此只要 $\|\mathbf{y} - \mathbf{x}_0\| > 2\|\nabla f(\mathbf{x}_0)\|/\mu$ 就有 $f(\mathbf{y}) > f(\mathbf{x}_0)$。于是下水平集 $\{\mathbf{y} : f(\mathbf{y}) \le f(\mathbf{x}_0)\}$ 有界，且 $f$ 的连续性保证它是闭集。非空有界闭集上的连续函数必达最小值，而该下水平集上的最小值自动就是 $\mathbb{R}^d$ 上的全局最小值。$\blacksquare$
@@ -302,7 +302,7 @@
 凸性告诉我们梯度下降停在*哪里*，却没说它走得*多快*——而在速度上，普通凸性承诺的少得出人意料。对比 $f(x) = x^2$ 与 $f(x) = x^4$：两者都严格凸且有唯一最小值点 $0$，但只有 $x^2$ 强凸。我们在两个函数上从 $x_0 = 1$ 出发运行完全相同的梯度下降循环（$\eta = \tfrac18$，$10^4$ 步），看看它们的表现有多大悬殊。
 
 <!--en:b0ddb527-->
-反差极为强烈。在 $x^2$ 上，每步都将迭代点乘以常数因子 $1 - 2\eta = 0.75$，仅 $49$ 步便压到 $10^{-6}$ 以下，损失几乎瞬间跌出图底。相比之下，在 $x^4$ 上每步把 $x_k$ 乘以 $1 - 4\eta x_k^2$，随着迭代点接近 $0$ 处的平坦谷底，收缩因子越来越贴近 $1$。打印出的乘积 $x_k\sqrt{k}$ 稳定在 $1$ 附近，表明 $x_k$ 仅以 $1/\sqrt{k}$ 衰减，$10{,}000$ 步后仍停在 $0.01$。在对数–对数坐标图上，损失差距 $x_k^4$ 因此描出斜率为 $-2$ 的直线。严格凸性虽排除了多极小值，却保证不了快速收敛；几何收敛速率必须要有 $\mu > 0$。
+反差极为强烈。在 $x^2$ 上，每步都将迭代点乘以常数因子 $1 - 2\eta = 0.75$，仅 $49$ 步便压到 $10^{-6}$ 以下，损失几乎瞬间跌出图底。相比之下，在 $x^4$ 上每步把 $x_k$ 乘以 $1 - 4\eta x_k^2$，随着迭代点接近 $0$ 处的平坦谷底，收缩因子越来越贴近 $1$。打印出的乘积 $x_k\sqrt{k}$ 稳定在 $1$ 附近，表明 $x_k$ 仅以 $1/\sqrt{k}$ 衰减，$10{,}000$ 步后仍停在 $0.01$。在对数–对数坐标图上，损失差距 $x_k^4$ 因此描出斜率为 $-2$ 的直线。严格凸性虽排除了多最小值，却保证不了快速收敛；几何收敛速率必须要有 $\mu > 0$。
 
 <!--en:ccc25186-->
 下面两条命题将这一对比彻底一般化：每个光滑强凸函数都像 $x^2$ 一样几何收敛，而缺少 $\mu > 0$ 时我们只能保证 $O(1/k)$ 的衰减。两条证明都从 :numref:`subsec_mdl-gd-smoothness` 的**下降引理**出发：对 $L$-光滑函数 $f$ 与梯度步 $\mathbf{x}_{k+1} = \mathbf{x}_k - \tfrac1L\nabla f(\mathbf{x}_k)$，
@@ -311,7 +311,7 @@
 每一步至少将目标降低 $\|\nabla f(\mathbf{x}_k)\|^2/(2L)$。在一般非凸函数上，这只能证明梯度趋近于零。凸性补上了梯度与次优差距之间缺失的一环：只要 $f(\mathbf{x}_k) - f^\star$ 仍然较大，梯度就必然足够大以推动持续进展，迭代点绝不会在远离最优解处停滞。
 
 <!--en:acabd28d-->
-**命题（光滑凸函数上的梯度下降）**。*设 $f$ 为凸且 $L$-光滑函数，具有最小值点 $\mathbf{x}^\star$。取 $\eta = 1/L$ 的梯度下降对所有 $k \ge 1$ 满足*
+**命题**（光滑凸函数上的梯度下降）。*设 $f$ 为凸且 $L$-光滑函数，具有最小值点 $\mathbf{x}^\star$。取 $\eta = 1/L$ 的梯度下降对所有 $k \ge 1$ 满足*
 
 <!--en:c746bd44-->
 因此损失差距至少按 $1/k$ 衰减，系数由光滑常数与初始距离平方决定。代入数字感受一下：若 $L = 1$ 且 $\|\mathbf{x}_0 - \mathbf{x}^\star\| = 10$，上界为 $50/k$，保证在 $5{,}000$ 步内将差距压到 $10^{-2}$ 以下。
@@ -335,7 +335,7 @@
 加入强凸性将这一 $1/k$ 衰减升级为几何速率。
 
 <!--en:0dbd6b5d-->
-**命题（强凸下的线性速率）**。*设 $f$ 为 $\mu$-强凸且 $L$-光滑函数，最小值点为 $\mathbf{x}^\star$。取 $\eta = 1/L$ 的梯度下降满足*
+**命题**（强凸下的线性速率）。*设 $f$ 为 $\mu$-强凸且 $L$-光滑函数，最小值点为 $\mathbf{x}^\star$。取 $\eta = 1/L$ 的梯度下降满足*
 
 <!--en:01106eb8-->
 换言之，每次迭代至少削去剩余损失差距的 $\mu/L = 1/\kappa$。
@@ -406,7 +406,7 @@
 有一个基础损失恰好落在上述四条法则之外：位于每个 softmax 交叉熵损失核心的 log-sum-exp 函数 $\mathrm{lse}(\mathbf{x}) = \log \sum_{i=1}^d e^{x_i}$。几何上看，$\mathrm{lse}(\mathbf{x})$ 是 $\max_i x_i$ 的光滑上近似，超出幅度绝不超过 $\log d$。与其强行套用复合法则，不如直接通过其 Hessian 矩阵认证凸性——结果它竟然拥有极其清澈的概率解释。
 
 <!--en:433510e8-->
-**命题（log-sum-exp 是凸函数）**。*$\mathrm{lse}$ 在 $\mathbf{x}$ 处的 Hessian 矩阵为*
+**命题**（log-sum-exp 是凸函数）。*$\mathrm{lse}$ 在 $\mathbf{x}$ 处的 Hessian 矩阵为*
 
 <!--en:b75a86fd-->
 *这正是从 $\mathbf{s}$ 中抽取的类别独热编码的协方差矩阵。由于每个协方差矩阵都半正定，$\mathrm{lse}$ 是凸函数。*
@@ -439,7 +439,7 @@ log-sum-exp 的曲率最大能有多大？正如练习 :exref:`ex_mdl-convexity-
 ### 非凸网络
 
 <!--en:6a58ade7-->
-考虑 $f(a, b) = (ab - 1)^2$：平方损失下两个标量权重串联而成的线性模型——最简单的“深度”网络。如 :numref:`fig_mdl-opt-factored-model` 所示，其全局最小值点构成双曲线 $\{ab = 1\}$。我们在 :numref:`subsec_mdl-why-convexity-matters` 中证明了任何凸函数的最小值点集必为凸集，但双曲线显然非凸：两个最小值点 $(1, 1)$ 与 $(-1, -1)$ 的中点是原点 $(0, 0)$，此处 $f(0, 0) = 1$ 远高于最小值 $0$。原点是驻点而非极小值——其 Hessian $\nabla^2 f(0, 0)$ 的特征值为 $\pm 2$，是一个鞍点。
+考虑 $f(a, b) = (ab - 1)^2$：平方损失下两个标量权重串联而成的线性模型——最简单的“深度”网络。如 :numref:`fig_mdl-opt-factored-model` 所示，其全局最小值点构成双曲线 $\{ab = 1\}$。我们在 :numref:`subsec_mdl-why-convexity-matters` 中证明了任何凸函数的最小值点集必为凸集，但双曲线显然非凸：两个最小值点 $(1, 1)$ 与 $(-1, -1)$ 的中点是原点 $(0, 0)$，此处 $f(0, 0) = 1$ 远高于最小值 $0$。原点是驻点而非最小值——其 Hessian $\nabla^2 f(0, 0)$ 的特征值为 $\pm 2$，是一个鞍点。
 
 <!--en:e46f10de-->
 ![双权重模型 $(ab-1)^2$。其最小值点构成双曲线 $ab=1$，并非凸集：$(1,1)$ 与 $(-1,-1)$ 的中点是原点，此处 $f=1$ 且 Hessian 特征值为 $\pm2$。](../img/mdl-opt-factored-model.svg)
@@ -454,10 +454,10 @@ log-sum-exp 的曲率最大能有多大？正如练习 :exref:`ex_mdl-convexity-
 ### Polyak–Łojasiewicz 条件
 
 <!--en:7fdb4db3-->
-还记得我们是如何证明强凸下的线性收敛速率的吗？证明*仅仅*在第一步用到了凸性，以导出 :eqref:`eq_mdl-opt-pl`；第二步压根没有碰过凸性。这条中间不等式有自己的名字：若下确界为 $f^\star$ 的函数 $f$ 对所有 $\mathbf{x}$ 满足 $\tfrac12\|\nabla f(\mathbf{x})\|^2 \ge \mu\,(f(\mathbf{x}) - f^\star)$（常数 $\mu > 0$），则称其满足 **Polyak–Łojasiewicz（PL）不等式**——由 Polyak 与 Łojasiewicz 于 1963 年独立提出 :cite:`Polyak.1963,Lojasiewicz.1963`。直观地说，它要求梯度只有在损失已经接近最优处才允许很小。
+还记得我们是如何证明强凸下的线性收敛速率的吗？证明*仅仅*在第一步用到了凸性，以导出 :eqref:`eq_mdl-opt-pl`；第二步压根没有碰过凸性。这条中间不等式有自己的名字：若下确界为 $f^\star$ 的函数 $f$ 对所有 $\mathbf{x}$ 满足 $\tfrac12\|\nabla f(\mathbf{x})\|^2 \ge \mu\,(f(\mathbf{x}) - f^\star)$（常数 $\mu > 0$），则称其满足 **Polyak–Łojasiewicz 不等式**（PL 不等式）——由 Polyak 与 Łojasiewicz 于 1963 年独立提出 :cite:`Polyak.1963,Lojasiewicz.1963`。直观地说，它要求梯度只有在损失已经接近最优处才允许很小。
 
 <!--en:de626095-->
-**命题（PL 条件下的线性速率）**。*设 $f$ 为 $L$-光滑函数，存在下界 $f^\star = \inf f$，且满足常数为 $\mu$ 的 PL 不等式。则取 $\eta = 1/L$ 的梯度下降满足 $f(\mathbf{x}_k) - f^\star \le (1 - \mu/L)^k\,(f(\mathbf{x}_0) - f^\star)$。*
+**命题**（PL 条件下的线性速率）。*设 $f$ 为 $L$-光滑函数，存在下界 $f^\star = \inf f$，且满足常数为 $\mu$ 的 PL 不等式。则取 $\eta = 1/L$ 的梯度下降满足 $f(\mathbf{x}_k) - f^\star \le (1 - \mu/L)^k\,(f(\mathbf{x}_0) - f^\star)$。*
 
 <!--en:a470dc02-->
 **证明**。原样重复强凸证明的后半段即可：将下降引理与 PL 不等式结合得 $f(\mathbf{x}_{k+1}) - f^\star \le (1 - \mu/L)(f(\mathbf{x}_k) - f^\star)$ :cite:`Karimi.Nutini.Schmidt.2016`，迭代 $k$ 次证毕。$\blacksquare$
@@ -499,7 +499,7 @@ PL 条件也可以仅在空间的一部分上成立。对于 $(ab - 1)^2$，梯�
 1. **范数与最大值的次微分**。根据定义 :eqref:`eq_mdl-opt-subgradient` 计算下列次微分。
     1. 计算每个 $\mathbf{x} \in \mathbb{R}^d$（含 $\mathbf{x} = \mathbf{0}$）处的 $\partial \|\mathbf{x}\|_2$。
     1. 设 $f(\mathbf{x}) = \max_i x_i$，令 $\mathcal{A}(\mathbf{x}) = \{i : x_i = f(\mathbf{x})\}$ 为其活跃坐标集。证明 $\partial f(\mathbf{x})$ 是 $\{\mathbf{e}_i : i \in \mathcal{A}(\mathbf{x})\}$ 的凸包。最大汇聚的反向传播会将传入梯度传递给单个最大输入，即使用该凸包的一个顶点 $\mathbf{e}_i$。设两个或更多输入并列最大，证明沿 $-\mathbf{e}_i$ 迈出一小步并不会降低 $f$。哪些 $\mathbf{g} \in \partial f(\mathbf{x})$ 使 $-\mathbf{g}$ 成为下降方向？其中哪一个使 $f$ 沿 $-\mathbf{g}/\|\mathbf{g}\|$ 的方向导数最负？
-    1. 利用 (a) 与最优性准则 $\mathbf{0} \in \partial(\cdot)$，在 $\mathbf{w} \in \mathbb{R}^d$ 上最小化 $\lambda\|\mathbf{w}\|_2 + \tfrac12\|\mathbf{w} - \mathbf{z}\|^2$，即求 $\lambda\|\cdot\|_2$ 的近端算子。将该解的零元素模式与逐坐标软阈值 $w_i = \mathrm{sign}(z_i)\max(|z_i| - \lambda, 0)$ 进行比较。当 $\mathbf{w}$ 收集单个隐藏单元的所有输出权重时，这一惩罚项会产生什么效果？
+    1. 利用 (a) 与最优性准则 $\mathbf{0} \in \partial(\cdot)$，在 $\mathbf{w} \in \mathbb{R}^d$ 上最小化 $\lambda\|\mathbf{w}\|_2 + \tfrac12\|\mathbf{w} - \mathbf{z}\|^2$，即求 $\lambda\|\cdot\|_2$ 的近端算子。将该解的零元素模式与逐坐标软阈值化 $w_i = \mathrm{sign}(z_i)\max(|z_i| - \lambda, 0)$ 比较。当 $\mathbf{w}$ 收集单个隐藏单元的所有输出权重时，这一惩罚项会产生什么效果？
    :exlabel:`ex_mdl-convexity-compute-full-subdifferential-f`
 
 <!--en:ea60ac33-->
@@ -559,8 +559,8 @@ PL 条件也可以仅在空间的一部分上成立。对于 $(ab - 1)^2$，梯�
    是硬间隔 SVM 的解，间隔为 $\gamma = 1/\|\hat{\mathbf{w}}\|$。向量 $\hat{\mathbf{w}}$ 满足 $\hat{\mathbf{w}} = \sum_i \alpha_i y_i \mathbf{x}_i$（$\alpha_i \ge 0$），除非 $y_i \hat{\mathbf{w}}^\top \mathbf{x}_i = 1$ 否则 $\alpha_i = 0$；取等的样本即支持向量。
     1. 启发式推导该方向。用间隔 $q = y_i \mathbf{w}^\top \mathbf{x}_i$ 中的尾部 $e^{-q}$ 替换逻辑回归损失，并假设 $\mathbf{w}_k = g(k)\,\mathbf{u} + O(1)$（$\|\mathbf{u}\| = 1$ 且 $g(k) \to \infty$）。说明负梯度渐近地是具有最小间隔 $y_i \mathbf{u}^\top \mathbf{x}_i$ 的样本 $y_i\mathbf{x}_i$ 的非负组合，由此推出 $\mathbf{u}$ 正比于 $\hat{\mathbf{w}}$。
     1. 推导增长速率。在梯度流 $\dot{\mathbf{w}} = -\nabla \ell(\mathbf{w})$ 中仅保留支持向量，说明对某常数 $c > 0$ 有 $\dot g \approx c\, e^{-\gamma g}$，进而推出 $\|\mathbf{w}(t)\| \approx \|\hat{\mathbf{w}}\| \log t$。
-    1. 取支持向量 $\mathbf{x}_1 = (0.5, 1.5)$ 与 $\mathbf{x}_2 = (1.5, 0.5)$（标签 $+1$）、它们的相反数（标签 $-1$），再加上每类 6 个共 12 个满足 $y_i \hat{\mathbf{w}}^\top \mathbf{x}_i > 1$（$\hat{\mathbf{w}} = (\tfrac12, \tfrac12)$）的随机点。令 $\mathbf{X}$ 为以 $\mathbf{x}_i^\top$ 为行的 $16 \times 2$ 矩阵。在求和逻辑回归损失上从 $\mathbf{w}_0 = \mathbf{0}$ 出发，以 $\eta = 1/\|\mathbf{X}\|_2^2$ 运行 $10^6$ 步梯度下降（向量化 NumPy 仅需数秒）。以对数横轴绘出 $\|\mathbf{w}_k\|$、训练损失、$\mathbf{w}_k$ 与 $\hat{\mathbf{w}}$ 的夹角以及间隔差距 $\gamma - \min_i y_i \mathbf{w}_k^\top \mathbf{x}_i / \|\mathbf{w}_k\|$ 随 $k$ 的变化。将 $\|\mathbf{w}_k\|$ 对 $\log k$ 的斜率与 (b) 比较。
-    1. 训练误差在前几步就已降为零。在 $k = 10^3$ 到 $k = 10^6$ 之间，间隔差距与训练损失各自缩小了多少倍？这一对比对“训练误差一归零就停止训练”的做法有何启示？
+    1. 取支持向量 $\mathbf{x}_1 = (0.5, 1.5)$ 与 $\mathbf{x}_2 = (1.5, 0.5)$（标签 $+1$）、它们的相反数（标签 $-1$），再加上每类 6 个共 12 个满足 $y_i \hat{\mathbf{w}}^\top \mathbf{x}_i > 1$（$\hat{\mathbf{w}} = (\tfrac12, \tfrac12)$）的随机点。令 $\mathbf{X}$ 为以 $\mathbf{x}_i^\top$ 为行的 $16 \times 2$ 矩阵。在求和逻辑回归损失上从 $\mathbf{w}_0 = \mathbf{0}$ 出发，以 $\eta = 1/\|\mathbf{X}\|_2^2$ 运行 $10^6$ 步梯度下降（向量化 NumPy 仅需数秒）。以对数横轴绘出范数 $\|\mathbf{w}_k\|$、训练损失、$\mathbf{w}_k$ 与 $\hat{\mathbf{w}}$ 的夹角以及间隔差距 $\gamma - \min_i y_i \mathbf{w}_k^\top \mathbf{x}_i / \|\mathbf{w}_k\|$ 随 $k$ 的变化。将 $\|\mathbf{w}_k\|$ 对 $\log k$ 的斜率与 (b) 比较。
+    1. 训练误差在前几步就已降为零。在 $k = 10^3$ 到 $k = 10^6$ 之间，间隔差距与训练损失各自按多大因子变化？这一对比对“训练误差一归零就停止训练”的做法有何启示？
    :exlabel:`ex_mdl-convexity-max-margin-bias`
 
 <!--en:aee20456-->
@@ -587,7 +587,7 @@ PL 条件也可以仅在空间的一部分上成立。对于 $(ab - 1)^2$，梯�
 取 $\eta = 1/L$ 的梯度下降能可靠到达 $\nabla f(\mathbf{x}) \approx \mathbf{0}$ 处，牛顿法更快。但仅凭局部驻点无法判断别处是否存在更深的谷底：
 
 <!--en:b07e8d6b-->
-- **实验（$[-1.5, 1.5]$ 上 $500$ 次随机初始化）**：在两个一维函数上运行相同的梯度下降（$600$ 步，$\eta = 0.05$）：
+- **实验**（$[-1.5, 1.5]$ 上 $500$ 次随机初始化）：在两个一维函数上运行相同的梯度下降（$600$ 步，$\eta = 0.05$）：
   - **二次碗** $f(x) = (x - \tfrac12)^2$：全部运行均收敛到唯一全局最小值 $x^\star = 0.5$。
   - **倾斜双阱** $\phi(x) = (x^2 - 1)^2 + \tfrac12 x$：约 $46\%$ 的运行被困在 $x \approx 0.93$（$\phi \approx 0.48$），比全局最小值 $x \approx -1.06$（$\phi \approx -0.52$）差将近一整单位。
 
@@ -625,7 +625,7 @@ PL 条件也可以仅在空间的一部分上成立。对于 $(ab - 1)^2$，梯�
 - **任意交集保持凸性**：若每个 $C_i$ 均为凸集，则 $\bigcap_{i \in \mathcal{I}} C_i$ 必为凸集（例如单纯形 $\Delta$ 与 PSD 锥 $\mathbb{S}_+^d$）。
 
 <!--en:e99a2684-->
-- **凸包（由内向外）**：包含 $S$ 的最小凸集是其所有凸组合的集合：
+- **凸包**（由内向外）：包含 $S$ 的最小凸集是其所有凸组合的集合：
   $$\mathrm{conv}(S) = \left\{\sum_{i=1}^m \theta_i \mathbf{x}_i : \mathbf{x}_i \in S,\; \theta_i \ge 0,\; \sum_{i=1}^m \theta_i = 1\right\}$$
 
 <!--en:e2ff44f4-->
@@ -672,7 +672,7 @@ PL 条件也可以仅在空间的一部分上成立。对于 $(ab - 1)^2$，梯�
 在 $[-1.5, 1.5]$ 上从 $500$ 个均匀随机起点运行 $600$ 步梯度下降（$\eta = 0.05$），对比 $(x - \tfrac12)^2$ 的单一吸引盆与 $\phi(x) = (x^2 - 1)^2 + \tfrac12 x$ 的两个吸引盆：
 
 <!--en:40b9f993-->
-- 分隔 $\phi$ 两个吸引盆的局部极大值是 $\phi'(x) = 4x^3 - 4x + \tfrac12 = 0$ 的中间根 $x_{\max} \approx 0.127$，因此有 $(1.5 - 0.127)/3 \approx 45.8\%$ 的起点落入次优的右侧谷底。
+- 分隔 $\phi$ 两个吸引盆的局部最大值是 $\phi'(x) = 4x^3 - 4x + \tfrac12 = 0$ 的中间根 $x_{\max} \approx 0.127$，因此有 $(1.5 - 0.127)/3 \approx 45.8\%$ 的起点落入次优的右侧谷底。
 
 <!--en:4a1cec23-->
 ::: {.slide title="一阶判定：切线从下方托住 f"}
@@ -696,7 +696,7 @@ PL 条件也可以仅在空间的一部分上成立。对于 $(ab - 1)^2$，梯�
 [凸函数]{.kicker}
 
 <!--en:e89c6ac0-->
-当 $f$ 在*开*凸集 $C$ 上二阶可微时，$f$ 是凸函数当且仅当其 Hessian 矩阵处处半正定：
+当 $f$ 在*开*凸集 $C$ 上二阶可微时，$f$ 是凸函数当且仅当其 Hessian 矩阵处处是半正定的：
 
 <!--en:0f766e7c-->
 - **几何解释**：每条一维切片 $g(t) = f(\mathbf{x} + t\mathbf{v})$ 都有非负二阶导数 $g''(0) = \mathbf{v}^\top \nabla^2 f(\mathbf{x})\mathbf{v} \ge 0$，曲面沿所有方向向上弯曲。
@@ -747,7 +747,7 @@ PL 条件也可以仅在空间的一部分上成立。对于 $(ab - 1)^2$，梯�
 普通凸甚至严格凸仍允许梯度下降步履维艰的平坦区（如 $f(x) = x^4$ 在 $x = 0$ 处 $f''(0) = 0$）。**$\mu$-强凸性**（$\mu > 0$）要求 $f(\mathbf{x}) - \tfrac{\mu}{2}\|\mathbf{x}\|^2$ 为凸函数：
 
 <!--en:cd37f07f-->
-- **矩阵刻画**：对二阶可微 $f$，$\mu$-强凸成立当且仅当处处有 $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$（所有 Hessian 特征值不小于 $\mu$）。
+- **矩阵刻画**：对二阶可微 $f$，$\mu$-强凸性成立当且仅当处处有 $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$（所有 Hessian 特征值不小于 $\mu$）。
 
 <!--en:ec5e6b50-->
 - **存在性与唯一性**：闭凸集上任意连续 $\mu$-强凸函数的下水平集均有界，因此存在*唯一*全局最小值 $\mathbf{x}^\star$。
@@ -765,11 +765,11 @@ PL 条件也可以仅在空间的一部分上成立。对于 $(ab - 1)^2$，梯�
 将 $\mu$-强凸性与 $L$-光滑性结合（$\mu\mathbf{I} \preceq \nabla^2 f(\mathbf{x}) \preceq L\mathbf{I}$），可在每一点 $\mathbf{x}$ 将 $f(\mathbf{y})$ 夹在两条相切抛物线之间：
 
 <!--en:92cbef3c-->
-- **二次地板（$\mu$）**：
+- **二次地板**（$\mu$）：
   $$f(\mathbf{y}) \ge f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x}) + \tfrac{\mu}{2}\|\mathbf{y}-\mathbf{x}\|^2$$
 
 <!--en:8dd0cb9b-->
-- **二次天花板（$L$）**：
+- **二次天花板**（$L$）：
   $$f(\mathbf{y}) \le f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x}) + \tfrac{L}{2}\|\mathbf{y}-\mathbf{x}\|^2$$
 
 <!--en:16168754-->
@@ -815,24 +815,24 @@ $\|\mathbf{x}\|_1$ 与合页损失 $\max(0, 1 - z)$ 等非光滑凸损失存在�
 Jensen 不等式是概率论、统计学与变分推断中诸多基础不等式的基石：
 
 <!--en:284e65a3-->
-- **KL 散度非负性（Gibbs 不等式）**：对分布 $p, q$ 与 $R = q(Z)/p(Z)$（$Z \sim p$），对严格凸函数 $-\log$ 应用 Jensen 不等式：
+- **KL 散度非负性**（Gibbs 不等式）：对分布 $p, q$ 与 $R = q(Z)/p(Z)$（$Z \sim p$），对严格凸函数 $-\log$ 应用 Jensen 不等式：
   $$D_{\mathrm{KL}}(p \,\|\, q) = \mathbb{E}_p\big[-\log R\big] \ge -\log\big(\mathbb{E}_p[R]\big) = -\log\sum_x p(x)\frac{q(x)}{p(x)} = -\log 1 = 0$$
   $-\log$ 的严格凸性保证 $D_{\mathrm{KL}}(p \,\|\, q) = 0 \iff R = 1$ 几乎必然 $\iff p = q$。
 
 <!--en:3bf2bb19-->
-- **均值不等式（AM–GM）**：对凹函数 $\log$ 应用 Jensen 不等式，得对 $x_i > 0$ 有 $\frac{1}{N}\sum_{i=1}^N x_i \ge \big(\prod_{i=1}^N x_i\big)^{1/N}$。
+- **均值不等式**（AM–GM）：对凹函数 $\log$ 应用 Jensen 不等式，得对 $x_i > 0$ 有 $\frac{1}{N}\sum_{i=1}^N x_i \ge \big(\prod_{i=1}^N x_i\big)^{1/N}$。
 
 <!--en:582a684b-->
-- **证据下界（ELBO）**：$\log \mathbb{E}_{q(z)}[p(x, z)/q(z)] \ge \mathbb{E}_{q(z)}[\log(p(x, z)/q(z))]$ 支撑了变分自编码器与 EM 算法。
+- **证据下界**（ELBO）：$\log \mathbb{E}_{q(z)}[p(x, z)/q(z)] \ge \mathbb{E}_{q(z)}[\log(p(x, z)/q(z))]$ 支撑了变分自编码器与 EM 算法。
 
 <!--en:96f818c0-->
-::: {.slide title="Jensen 不等式与 KL 缩放的蒙特卡洛验证"}
+::: {.slide title="Jensen 不等式与 KL 缩放的蒙特卡罗验证"}
 
 <!--en:e3be9381-2-->
 [信息论]{.kicker}
 
 <!--en:d1fb8799-->
-抽取 $10^6$ 个标准正态样本 $Z \sim \mathcal{N}(0, 1)$ 验证了 $f(x) = e^x$ 固定的结构性 Jensen 间隙，而将 $q$ 混入 $p$ 则展示了 KL 散度的二次 $O(\varepsilon^2)$ 收敛：
+从标准正态分布 $Z \sim \mathcal{N}(0, 1)$ 抽取 $10^6$ 个样本，验证了 $f(x) = e^x$ 固定的结构性 Jensen 间隙，而将 $q$ 混入 $p$ 则展示了 KL 散度的二次 $O(\varepsilon^2)$ 收敛：
 
 <!--en:a21b110e-->
 - 对 $Z \sim \mathcal{N}(0, 1)$，$\mathbb{E}[e^Z] = e^{1/2} \approx 1.6487 > 1 = e^{\mathbb{E}[Z]}$。
@@ -953,19 +953,19 @@ $f(x) = x^2$ 与 $f(x) = x^4$ 均光滑严格凸且有唯一全局最小值 $x^\
 [超越凸性]{.kicker}
 
 <!--en:65b591a7-->
-回看强凸性证明：它*仅*用凸性来导出 **Polyak–Łojasiewicz（PL）不等式**：
+回看强凸性证明：它*仅*用凸性来导出 **Polyak–Łojasiewicz 不等式**（PL 不等式）：
 
 <!--en:48dedfb4-->
 - **非凸 PL 地形**：$f(x) = x^2 + 3\sin^2 x$ 有 $f''(x) \in [-4, 8]$（非凸），却满足 $\mu \approx 0.1755$ 的 PL 条件并线性收敛。宽过参数化网络在插值最小值流形附近满足局部 PL 条件，而优化器的**隐式偏置**从中挑出特定解（例如最小 $\ell_2$ 范数或最大间隔）。
 
 <!--en:c812d48e-->
-::: {.slide title="概念检验：凸性、速率与次梯度"}
+::: {.slide title="概念自测：凸性、速率与次梯度"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:a36280b3-->
-检验你对凸性判定、次梯度与收敛速率的掌握：
+检验对凸性判定、次梯度与收敛速率的掌握：
 
 <!--en:180ee966-->
 1. 考虑 $x > 0$ 上的 $f(x) = x\log x$。$f$ 在 $(0, \infty)$ 上是凸的吗？在 $(0, 1]$ 上是 $\mu$-强凸的吗？在 $(0, \infty)$ 上是 $\mu$-强凸的吗？
@@ -974,10 +974,10 @@ $f(x) = x^2$ 与 $f(x) = x^4$ 均光滑严格凸且有唯一全局最小值 $x^\
 2. 合页损失 $f(z) = \max(0, 1 - z)$ 在尖角 $z = 1$ 处的次微分 $\partial f(z)$ 是什么？
 
 <!--en:5a73af4e-->
-3. 在 $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ 上取 $\eta = 1/L = 10^{-3}$，按一般上界 $(1 - \mu/L)^k$ 与精确二次速率 $(1 - \mu/L)^{2k}$，将 $f(\mathbf{x}_k) - f^\star$ 缩小 $10^{-6}$ 倍分别需要多少步？
+3. 在 $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ 上取 $\eta = 1/L = 10^{-3}$，按一般上界 $(1 - \mu/L)^k$ 与精确二次速率 $(1 - \mu/L)^{2k}$，将 $f(\mathbf{x}_k) - f^\star$ 缩至原来的 $10^{-6}$ 分别需要多少步？
 
 <!--en:ca5ab381-->
-**解答**：**(1)** 因 $f''(x) = 1/x > 0$，$f$ 在 $(0, \infty)$ 上严格凸。在 $(0, 1]$ 上 $f''(x) \ge 1$，因此为 $1$-强凸。在 $(0, \infty)$ 上 $x \to \infty$ 时 $f''(x) = 1/x \to 0$，因此不存在正下界 $\mu > 0$ 能全局界定 $f''(x)$。**(2)** 左导数 $f'_-(1) = -1$、右导数 $f'_+(1) = 0$，因此 $\partial f(1) = [-1, 0]$。**(3)** 一般函数类上界 $(1 - 10^{-3})^k \le 10^{-6}$ 给出 $k \approx 13{,}815$ 步；精确二次收缩 $(1 - 10^{-3})^{2k}$ 将其减半至 $\approx 6{,}908$ 步（而最优步长 $\eta^\star = 2/(\mu+L)$ 再减半至 $3{,}454$ 步）。
+**答案**：**(1)** 因 $f''(x) = 1/x > 0$，$f$ 在 $(0, \infty)$ 上严格凸。在 $(0, 1]$ 上 $f''(x) \ge 1$，因此为 $1$-强凸。在 $(0, \infty)$ 上 $x \to \infty$ 时 $f''(x) = 1/x \to 0$，因此不存在正下界 $\mu > 0$ 能全局界定 $f''(x)$。**(2)** 左导数 $f'_-(1) = -1$、右导数 $f'_+(1) = 0$，因此 $\partial f(1) = [-1, 0]$。**(3)** 一般函数类上界 $(1 - 10^{-3})^k \le 10^{-6}$ 给出 $k \approx 13{,}815$ 步；精确二次收缩 $(1 - 10^{-3})^{2k}$ 将其减半至 $\approx 6{,}908$ 步（而最优步长 $\eta^\star = 2/(\mu+L)$ 再减半至 $3{,}454$ 步）。
 
 <!--en:cb6f66c4-->
 ::: {.slide title="小结：凸性与优化保证"}

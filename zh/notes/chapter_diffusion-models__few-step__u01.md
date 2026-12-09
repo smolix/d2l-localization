@@ -1,0 +1,5 @@
+- `2324de23`: §1.1: remove empty 加以 wrapper
+- `3bac0a19`: Align 'linear map' with 线性变换
+- `27c0d252`: decisions.md: rectified flow -> 矫正流
+- `831c010a`: §4: use ～ for numeric ranges in Chinese prose
+- `44fb27e0`: decisions.md: rectified flow -> 矫正流

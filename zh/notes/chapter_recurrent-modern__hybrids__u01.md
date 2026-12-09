@@ -1,0 +1,10 @@
+- `7ccf6cc0`: §2.3/§5.4 move parens outside **命题**
+- `3abeca33`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `2ecef890`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `64d6b809`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `84e1b112`: §9.1 concise impersonal slide register (omit 我们/你)
+- `af9ab242`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `43fc1db2`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `f2fe10a9`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `6b690235`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `f7fcc268`: §9.1 concise impersonal slide register (omit 我们/你)

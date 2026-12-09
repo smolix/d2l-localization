@@ -8,19 +8,19 @@
 优化理论将这三个问题一一与目标函数的几何结构联系起来。最陡峭的曲率决定了最大的安全步长；最陡峭曲率与最平缓曲率之比决定了迭代次数；凸性决定了驻点是否为全局最优。贯穿本章，我们将反复回到窄碗函数 $\tfrac12(x_1^2 + 1000\,x_2^2)$——它在一个方向上比另一个方向陡峭一千倍：沿着陡壁保持安全的步长，在平缓谷底几乎纹丝不动。:numref:`chap_optimization` 侧重于实践与测量，而本章则提供自洽的证明和背后的几何直觉。
 
 <!--en:209bc91b-->
-本章分三部分展开。在精确梯度设定下，:numref:`sec_mdl-gradient-based-optimization` 证明了步长上限与迭代次数，并展示了动量如何将曲率比替换为它的平方根；:numref:`sec_mdl-convexity` 确立了驻点何时是全局最小值；介于两者之间，:numref:`sec_mdl-curvature-methods` 介绍主动建模曲率的牛顿法、拟牛顿法和信赖域方法。转向含噪梯度后，:numref:`sec_mdl-stochastic-gradient-methods` 说明了为什么固定步长 SGD 会停滞在与步长成正比的噪声下限处，:numref:`sec_mdl-adaptive-stochastic-methods` 则将逐坐标缩放和 AdamW 与重球动量进行对比检验。最后，:numref:`sec_mdl-constrained-optimization-duality` 和 :numref:`sec_mdl-lagrangian-duality` 围绕范数预算（:numref:`sec_weight_decay`）建立 KKT 条件、投影、近端步和对偶理论，:numref:`sec_mdl-numerical-stability-conditioning` 则分析浮点精度、抵消误差和条件数（:numref:`sec_numerics`）。
+本章分三部分展开。在精确梯度设定下，:numref:`sec_mdl-gradient-based-optimization` 证明了步长上限与迭代次数，并展示了动量如何将曲率比替换为它的平方根；:numref:`sec_mdl-convexity` 确立了驻点何时是全局最小值；介于两者之间，:numref:`sec_mdl-curvature-methods` 介绍主动建模曲率的牛顿法、拟牛顿法和信赖域方法。转向含噪梯度后，:numref:`sec_mdl-stochastic-gradient-methods` 说明了为什么固定步长 SGD 会停滞在与步长成正比的噪声下限处，:numref:`sec_mdl-adaptive-stochastic-methods` 则将逐坐标缩放和 AdamW 与重球动量对比检验。最后，:numref:`sec_mdl-constrained-optimization-duality` 和 :numref:`sec_mdl-lagrangian-duality` 围绕范数预算（:numref:`sec_weight_decay`）建立 KKT 条件、投影、近端步和对偶理论，:numref:`sec_mdl-numerical-stability-conditioning` 则分析浮点精度、抵消误差和条件数（:numref:`sec_numerics`）。
 
 <!--en:a64aa2fc-->
 本章假定读者熟悉梯度与 Hessian 矩阵（:numref:`sec_mdl-multivariable_calculus`）以及特征分解（:numref:`sec_mdl-eigendecompositions`）。由于深度网络的损失既非全局光滑也非凸函数，本章定理充当局部模型，各节均会明确指出其适用边界；内点法与算子分裂法在 :numref:`sec_mdl-optimization-further-reading` 中概述。
 
 <!--en:5f1d3268-->
-## 符号约定 {.unnumbered}
+## 符号说明 {.unnumbered}
 
 <!--en:b82469ac-->
-贯穿本章，我们遵循 :numref:`tab_mdl-opt-notation` 中汇总的符号约定。各节会重申其最常用的符号，而仅在单节出现的符号会在首次使用时引入。
+贯穿本章，我们遵循 :numref:`tab_mdl-opt-notation` 中汇总的符号说明。各节会重申其最常用的符号，而仅在单节出现的符号会在首次使用时引入。
 
 <!--en:a81b9720-->
-:优化章的符号约定。五角星 $\star$ 标记最优解，星号 $*$ 标记凸共轭。矩阵用粗体表示。
+: 优化章的符号说明。五角星 $\star$ 标记最优点或最优值，星号 $*$ 标记凸共轭。矩阵用粗体表示。
 
 <!--en:204b3fa2-->
 | 符号 | 含义 |
@@ -110,7 +110,7 @@
 [主线示例]{.kicker}
 
 <!--en:1bc16447-->
-我们用 $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$（$\mu = 1, L = 1000, \kappa = 1000$）检验每一条定理：
+以 $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$（$\mu = 1, L = 1000, \kappa = 1000$）检验每一条定理：
 
 <!--en:278d6061-->
 - **一阶缩放规律**：固定步长 GD 需要 $6{,}908$ 步（$O(\kappa)$），而重球动量与 Nesterov 动量仅需 $315$–$508$ 步（$O(\sqrt{\kappa})$）。
@@ -128,13 +128,13 @@
 [本章路线图]{.kicker}
 
 <!--en:e26d048f-->
-- **第一部分：精确梯度与几何（§§{sec_mdl-gradient-based-optimization}–§{num:sec_mdl-convexity}）**：$L$-光滑下降引理、$\kappa$ 对 $\sqrt{\kappa}$ 的动量规律、牛顿法/BFGS/信赖域方法，以及凸性保证。
+- **第一部分：精确梯度与几何**（§§{sec_mdl-gradient-based-optimization}–§{num:sec_mdl-convexity}）：$L$-光滑下降引理、$\kappa$ 对 $\sqrt{\kappa}$ 的动量规律、牛顿法/BFGS/信赖域方法，以及凸性保证。
 
 <!--en:f19071c4-->
-- **第二部分：随机与自适应方法（§§{sec_mdl-stochastic-gradient-methods}–§{num:sec_mdl-adaptive-stochastic-methods}）**：$1/b$ 方差规律、稳态噪声下限、Robbins–Monro 调度、AdamW 以及矩阵预条件（K-FAC、Muon）。
+- **第二部分：随机与自适应方法**（§§{sec_mdl-stochastic-gradient-methods}–§{num:sec_mdl-adaptive-stochastic-methods}）：$1/b$ 方差规律、稳态噪声下限、Robbins–Monro 调度、AdamW 以及矩阵预条件（K-FAC、Muon）。
 
 <!--en:d86b44fa-->
-- **第三部分：约束、对偶与数值分析（§§{sec_mdl-constrained-optimization-duality}–§{num:sec_mdl-numerical-stability-conditioning}）**：KKT 条件、投影、近端 ISTA、Fenchel 对偶以及浮点条件数。
+- **第三部分：约束、对偶与数值分析**（§§{sec_mdl-constrained-optimization-duality}–§{num:sec_mdl-numerical-stability-conditioning}）：KKT 条件、投影、近端 ISTA、Fenchel 对偶以及浮点条件数。
 
 <!--en:8a49cc84-->
 ::: {.slide title="核心数学量与符号"}
@@ -170,10 +170,10 @@
 [学习指南]{.kicker}
 
 <!--en:b0bf7ff5-->
-- **核心基础（§{sec_mdl-gradient-based-optimization} 与 §{sec_mdl-convexity}）**：由此入手，掌握 $2/L$ 步长上限、$\sqrt{\kappa}$ 动量加速、切线下界、Jensen 不等式与全局收敛速率。
+- **核心基础**（§{sec_mdl-gradient-based-optimization} 与 §{sec_mdl-convexity}）：由此入手，掌握 $2/L$ 步长上限、$\sqrt{\kappa}$ 动量加速、切线下界、Jensen 不等式与全局收敛速率。
 
 <!--en:cd160025-->
-- **深度学习主力方法（§{sec_mdl-stochastic-gradient-methods} 与 §{sec_mdl-adaptive-stochastic-methods}）**：接着学习 SGD 噪声下限、余弦/WSD 调度、Adam 尺度不变性、解耦 AdamW 与 Muon。
+- **深度学习主力方法**（§{sec_mdl-stochastic-gradient-methods} 与 §{sec_mdl-adaptive-stochastic-methods}）：接着学习 SGD 噪声下限、余弦/WSD 调度、Adam 尺度不变性、解耦 AdamW 与 Muon。
 
 <!--en:a87c8e25-->
-- **按需深入（§{sec_mdl-curvature-methods}、§§{sec_mdl-constrained-optimization-duality}–§{num:sec_mdl-numerical-stability-conditioning}）**：查阅 L-BFGS/信赖域、KKT/投影/ISTA、Fenchel 对偶以及 `bf16` 数值稳定性。
+- **按需深入**（§{sec_mdl-curvature-methods}、§§{sec_mdl-constrained-optimization-duality}–§{num:sec_mdl-numerical-stability-conditioning}）：查阅 L-BFGS/信赖域、KKT/投影/ISTA、Fenchel 对偶以及 `bf16` 数值稳定性。

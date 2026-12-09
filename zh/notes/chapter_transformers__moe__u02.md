@@ -1,0 +1,8 @@
+- `1192adf1`: Fix Quarto table caption leading ': ' space (§6/§12.2) and render MoE as 混合专家 without forbidden caption gloss
+- `e431bc08`: Harmonize GPU VRAM capacity -> 显存容量 per zh/style.md §7.1
+- `db75659d`: Remove unnecessary 我们的 and include 混合专家
+- `e3657d89`: Harmonize router logit -> 路由器 logit and 柯西–施瓦茨不等式; acknowledge math order
+- `318fbb8d`: Remove unnecessary 我们的 per zh/style.md §1
+- `46779968`: Remove 我们 from slide_text and render MoE with 混合专家; acknowledge math order
+- `ea4ae731`: Canonical Concept Check slide title 概念自测：X per zh/style.md §9.2
+- `76c26a90`: Remove 我们的 from slide_text and include 混合专家

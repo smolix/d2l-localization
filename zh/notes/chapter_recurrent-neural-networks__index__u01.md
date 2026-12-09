@@ -1,0 +1,5 @@
+- `72abfdcf`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `25f13b36`: §3.3 omit duplicate English gloss on slide (already introduced in body #1940ee51)
+- `c4c68f58`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `4701a887`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'

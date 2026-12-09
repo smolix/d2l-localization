@@ -1,0 +1,15 @@
+- `c88714c2`: Align 'strict local minimum' / 'global minimum' with 局部最小值 / 全局最小值
+- `a052f601`: Align 'strict local minimum' with 局部最小值
+- `108672dd`: Layer 2: unify collision local minima as 碰撞局部最小值 across relativistic.md
+- `24b2d63c`: Align 'global minimum' with 全局最小值
+- `bc16e062`: Layer 2: unify local minimum as 局部最小值 across relativistic.md
+- `a97188e2`: Layer 2: unify local minimum as 局部最小值 across relativistic.md
+- `8a452706`: Layer 2: unify local minimum as 局部最小值 across relativistic.md
+- `3bb4f5ae`: §6: concise impersonal slide register (drop 我们在)
+- `c26da8a5`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `b4df2e32`: §6: concise impersonal slide register (drop 你)
+- `fcb90de7`: §6: concise impersonal slide register (drop 我们的)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `461ab958`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `aa55925c`: §6: concise impersonal slide register (drop 你)
+- `23db34b8`: §6: Concept Check answer header -> **答案**：

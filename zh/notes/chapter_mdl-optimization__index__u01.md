@@ -1,0 +1,11 @@
+- `209bc91b`: Trim empty 进行 (§1.2/§7.2)
+- `5f1d3268`: Canonical unnumbered heading Notation -> 符号说明 (§9.1)
+- `b82469ac`: Align body prose with canonical heading 符号说明 (§9.1)
+- `a81b9720`: Quarto table caption ASCII ': ' prefix (§6/§12.2) and align 符号说明
+- `1bc16447`: Drop 我们 on slide_text (§6)
+- `e26d048f`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `f19071c4`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `d86b44fa`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `b0bf7ff5`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `cd160025`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `a87c8e25`: Place parenthetical outside bold slide lead-in (§2.3, §6)

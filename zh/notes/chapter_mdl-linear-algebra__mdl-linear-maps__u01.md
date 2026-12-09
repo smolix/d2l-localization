@@ -1,0 +1,9 @@
+- `8d05172a`: §1.1 replace awkward 被撤销 passive with natural active phrasing
+- `7ea5b28d`: §1.1 replace calqued 被送往零 with natural mathematical Chinese
+- `35c936fa`: §1.1 replace calqued 被求和 with idiomatic mathematical Chinese
+- `cde0f5df`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `1c505a47`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `a4cbebd2`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `a02cd1ee`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `5dac562f`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `fffa38c6`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter

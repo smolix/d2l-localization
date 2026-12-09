@@ -1,0 +1,14 @@
+- `6a7dc2cc`: §7.1: image patch -> 图像块
+- `932a4099`: Align 'linear map' with 线性变换; §1.1 trim 我们的; §7.1: image patch -> 图像块
+- `7e320bf6`: §7.1: image patch -> 图像块
+- `b5a2fb8a`: §7.1: image patch -> 图像块
+- `1a2041f2`: Align 'linear map' with 线性变换
+- `acf5df53`: §7.1: image patch -> 图像块
+- `d952acb2`: Align 'per forward pass' with 前向传播; §7.1: image patch -> 图像块
+- `d503c5f7`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `ab886351`: §1.1: trim calqued possessive 我们的
+- `b3a95bd7`: §7.1: image patch -> 图像块
+- `670991ae`: §6: concise impersonal slide register (drop 我们)
+- `6845be1f`: §7.1: latent space -> 潜在空间
+- `8e1e9424`: §2.3: move full-width parens outside **...**
+- `70b94762`: §7.1: image patch -> 图像块

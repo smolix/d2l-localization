@@ -1,0 +1,1 @@
+- `5db5942b`: 精确译出 collecting reward（区分单步奖励与累积回报）并对齐术语表 reward -> 奖励

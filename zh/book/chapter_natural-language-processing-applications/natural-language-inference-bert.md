@@ -5,10 +5,10 @@
 在本章的前面几节中，我们已经为 SNLI 数据集（:numref:`sec_natural-language-inference-and-dataset`）上的自然语言推断任务设计了一个基于注意力的结构（:numref:`sec_natural-language-inference-attention`）。现在，我们通过微调 BERT 来重新审视这项任务。正如在 :numref:`sec_finetuning-bert` 中讨论的那样，自然语言推断是一个序列级别的文本对分类问题，而微调 BERT 只需要一个额外的基于多层感知机的架构，如 :numref:`fig_nlp-map-nli-bert` 中所示。
 
 <!--en:97685ea2-->
-![将预训练 BERT 提供给基于多层感知机的自然语言推断架构](../img/nlp-map-nli-bert.svg)
+![本节将预训练 BERT 送入基于多层感知机的架构用于自然语言推断。](../img/nlp-map-nli-bert.svg)
 
 <!--en:16e5c713-->
-本节将下载一个预训练好的小版本的 BERT，然后对其进行微调，以便在 SNLI 数据集上进行自然语言推断。
+本节将下载一个预训练好的小型版本 BERT，并针对 SNLI 数据集上的自然语言推断任务微调它。
 
 <!--en:de28565f-->
 ## 加载预训练 BERT
@@ -20,13 +20,13 @@
 两个预训练 BERT 模型均包含一个定义词表的“vocab.json”文件和一个存放预训练参数的“pretrained.params”文件。下面实现 `load_pretrained_model` 函数加载预训练 BERT 参数。
 
 <!--en:be753388-->
-为了便于在大多数机器上演示，我们将在本节中加载和微调经过预训练 BERT 的小版本（“bert.small”）。在练习中，我们将展示如何微调大得多的“bert.base”以显著提高测试精度。
+为了便于在大多数机器上演示，本节将加载并微调预训练 BERT 的小版本（“bert.small”）。在练习中，我们将说明如何微调大得多的“bert.base”以显著提升测试准确率。
 
 <!--en:6eed3726-->
 ## 微调 BERT 的数据集
 
 <!--en:bfc90c67-->
-对于 SNLI 数据集的下游任务自然语言推断，我们定义了一个定制的数据集类 `SNLIBERTDataset`。在每个样本中，前提和假设形成一对文本序列，并被打包成一个 BERT 输入序列，如 :numref:`fig_bert-two-seqs` 所示。回想 :numref:`subsec_bert_input_rep`，片段索引用于区分 BERT 输入序列中的前提和假设。利用预定义的 BERT 输入序列的最大长度（`max_len`），持续移除输入文本对中较长文本的最后一个标记，直到满足 `max_len`。为了加速生成用于微调 BERT 的 SNLI 数据集，我们使用 4 个工作进程并行生成训练或测试样本。
+针对 SNLI 数据集上的下游任务自然语言推断，我们定义了一个自定义数据集类 `SNLIBERTDataset`。在每个样本中，前提和假设构成一对文本序列，并按 :numref:`fig_bert-two-seqs` 所示封装成一条 BERT 输入序列。回顾 :numref:`subsec_bert_input_rep`，片段 ID 用于区分 BERT 输入序列中的前提和假设。给定预定义的 BERT 输入序列最大长度（`max_len`），持续移除输入文本对中较长一方的最后一个词元，直到满足 `max_len`。为了加速生成用于微调 BERT 的 SNLI 数据集，我们使用 4 个工作进程并行生成训练或测试样本。
 
 <!--en:ce388fb3-->
 下载完 SNLI 数据集后，通过实例化 `SNLIBERTDataset` 类生成训练样本与测试样本，并在自然语言推断的训练和测试过程中按小批量读取。
@@ -50,7 +50,7 @@
 ## 小结
 
 <!--en:0e11a2d6-->
-* 我们可以针对下游应用对预训练的 BERT 模型进行微调，例如在 SNLI 数据集上进行自然语言推断。
+* 我们可以针对下游应用（例如 SNLI 数据集上的自然语言推断）微调预训练 BERT 模型。
 
 <!--en:c9a20c4e-->
 * 在微调过程中，BERT 模型成为下游应用模型的一部分。仅与预训练损失相关的参数在微调期间不会更新。
@@ -86,7 +86,7 @@
 [讨论](https://d2l.discourse.group/t/1526)
 
 <!--en:3d4f5684-->
-::: {.slide title="使用 BERT 进行自然语言推断"}
+::: {.slide title="基于 BERT 的自然语言推断"}
 
 <!--en:581c8ee4-->
 预训练 BERT 开箱即可在 NLI 上逼近前沿水平，核心做法极为简洁：输入 `<cls> premise <sep> hypothesis <sep>`，并在 `<cls>` 词元表示上接一个三分类头。

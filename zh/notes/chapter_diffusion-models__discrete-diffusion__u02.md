@@ -1,0 +1,4 @@
+- `9229e90e`: Restore 'prediction' -> 预测
+- `98d9a40f`: decisions.md: total variation -> 全变差
+- `aa78435a`: decisions.md: total variation -> 全变差
+- `924b514e`: decisions.md: total variation -> 全变差

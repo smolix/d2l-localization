@@ -35,7 +35,7 @@
 现在我们在 `with tf.GradientTape() as t:` 代码块内计算 `L = loss(w)`，使 TensorFlow 在梯度带 `t` 上记录从 `w` 到 `L` 的所有运算：
 
 <!--en:26ef09db-->
-JAX 采用纯函数式设计：数组不携带可变梯度缓冲区，因此直接调用 `loss(w)` 只执行普通数组运算并返回 `1.0`。相反，下文对 `loss` 求导时，`jax.grad(loss)` 会对其进行追踪：
+JAX 采用纯函数式设计：数组不携带可变梯度缓冲区，因此直接调用 `loss(w)` 只执行普通数组运算并返回 `1.0`。相反，下文对 `loss` 求导时，`jax.grad(loss)` 会追踪它：
 
 <!--en:5bee0d8c-->
 注意 `L` 上的 `grad_fn=<SumBackward0>`，它记录了计算图中的最后一步运算。
@@ -262,7 +262,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 自动微分：计算图、反向模式自动微分与动态程序<br>**前向与反向模式 · 计算图 · VJP · 分离与内存控制 · 动态控制流**
 
 <!--en:e9d67459-->
-::: {.slide title="对代码求导的三种方法：为何深度学习需要自动微分"}
+::: {.slide title="代码求导的三种方法：为何需要自动微分"}
 
 <!--en:e02fdbdc-->
 [动机]{.kicker}
@@ -301,7 +301,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 [前向轨迹]{.kicker}
 
 <!--en:f01bea4b-->
-- 在深度学习框架中，我们**只需编写前向传播**；模型代码中永远无需出现手写导数公式。
+- 在深度学习框架中，**只需编写前向传播**；模型代码中永远无需出现手写导数公式。
 
 <!--en:7363c44c-->
 - **贯穿示例（§{sec_calculus}）**：线性模型 $L(\mathbf{w}) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2$，设计矩阵 $\mathbf{X} \in \mathbb{R}^{3 \times 2}$，目标 $\mathbf{y} = [1, 1, 0]^\top$，在 $\mathbf{w} = [1, 0]^\top$ 处求值。
@@ -319,7 +319,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 - **显式开启节省显存**：框架仅为显式标记追踪梯度的参数记录 DAG 节点。
 
 <!--en:ef715e25-->
-::: {.slide title="使用 jax.grad 实现函数式微分：纯函数，无可变状态" only="jax"}
+::: {.slide title="jax.grad 函数式微分：纯函数、无可变状态" only="jax"}
 
 <!--en:f39e2496-2-->
 [计算图构建]{.kicker}
@@ -379,7 +379,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 - **默认不累加**：每次反向传播仅返回当前损失的梯度，因此第二次传播仍得到 $(2, 4)$ 而非 $(4, 8)$。
 
 <!--en:32f3c2d5-->
-- **跨微批量累积**需要由你自行将返回的梯度相加。
+- **跨微批量累积**需自行将返回的梯度相加。
 
 <!--en:8431ea91-->
 ::: {.slide title="梯度累积与 JAX 中的纯函数式梯度" only="jax"}
@@ -414,7 +414,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 - **机器学习用例**：DQN 目标网络、BYOL/SimSiam 教师分支以及 GAN 判别器更新。
 
 <!--en:e4577fd5-->
-::: {.slide title="代码中的分离：对比保持连接（3x²）与分离（x²）的梯度"}
+::: {.slide title="分离实战：保持连接（3x²）与分离（x²）梯度"}
 
 <!--en:af80e978-->
 [分离实践]{.kicker}
@@ -457,7 +457,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 - 对任意标量输入 $a \neq 0$，执行轨迹都是一连串乘法 $f(a) = m \cdot 2^k \cdot a$，其中 $m \in \{1, 100\}$。
 
 <!--en:43a07bc3-->
-::: {.slide title="每条执行轨迹构建专属计算图并还原精确斜率"}
+::: {.slide title="每条执行轨迹构建专属计算图并还原斜率"}
 
 <!--en:5f712abd-->
 [轨迹与函数]{.kicker}
@@ -471,7 +471,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 - **注意事项**：自动微分对*已执行的轨迹*求导——在循环次数发生跳变的阈值处，它返回实际执行的分支的斜率。
 
 <!--en:a215e57b-->
-::: {.slide title="概念检验：激活内存、分离与累积缺陷" only="pytorch"}
+::: {.slide title="概念自测：激活内存、分离与累积缺陷" only="pytorch"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -480,7 +480,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 预测以下每个场景的行为与梯度结果：
 
 <!--en:fc1ad2fb-->
-1. **忘记清零**：你评估了 3 个微批量并对每个调用 `L.backward()`，但从未调用 `w.grad.zero_()`。`w.grad` 中保存了什么？
+1. **忘记清零**：连续评估 3 个微批量并对每个调用 `L.backward()`，但从未调用 `w.grad.zero_()`。`w.grad` 中保存了什么？
 
 <!--en:4d0ad23c-->
 2. **分离分支**：令 `u = x * x` 且 `c = u.detach()`（或 `stop_gradient(u)`）。分别求（a）`z = u * u`、（b）`z = u * c` 与（c）`z = c * c` 时的 $\nabla_{\mathbf{x}} \sum_i z_i$。
@@ -492,7 +492,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 **答案**：
 
 <!--en:fac9efca-->
-1. **全部 3 个微批量梯度之和**（$\sum_{b=1}^3 \nabla_{\mathbf{w}} L_b$）。用于微批量梯度累积时是有意为之；若你在微批量 1 和 2 后已经执行了优化器更新，则是缺陷。
+1. **全部 3 个微批量梯度之和**（$\sum_{b=1}^3 \nabla_{\mathbf{w}} L_b$）。用于微批量梯度累积时是有意为之；若在微批量 1 和 2 后已执行优化器更新，则是缺陷。
 
 <!--en:1c7a1c21-->
 2. （a）`z = u * u = x^4` $\implies$ **$4\mathbf{x}^3$**；（b）`z = u * c = c * x^2` $\implies$ **$2c\mathbf{x} = 2\mathbf{x}^3$**（因一个因子被冻结，仅为 $4\mathbf{x}^3$ 的一半）；（c）`z = c * c` 没有通向 `x` 的活动路径 $\implies$ **$0$**（或无 `grad_fn`）。
@@ -501,7 +501,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 3. **前向模式**（JVP）仅需 **$n = 3$ 次扫描**（每列一次），而反向模式需要 $m = 10^6$ 次扫描（每行一次）。
 
 <!--en:3f5bca23-->
-::: {.slide title="概念检验：激活内存、分离与累积缺陷" except="pytorch"}
+::: {.slide title="概念自测：激活内存、分离与累积缺陷" except="pytorch"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
@@ -510,7 +510,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 预测以下每个场景的行为与梯度结果：
 
 <!--en:8f5912e4-->
-1. **微批量**：你连续在 3 个微批量上运行反向传播。最后一个梯度保存了什么？如何累积全部三个？
+1. **微批量**：连续在 3 个微批量上运行反向传播。最后一个梯度保存了什么？如何累积全部三个？
 
 <!--en:4d0ad23c-2-->
 2. **分离分支**：令 `u = x * x` 且 `c = u.detach()`（或 `stop_gradient(u)`）。分别求（a）`z = u * u`、（b）`z = u * c` 与（c）`z = c * c` 时的 $\nabla_{\mathbf{x}} \sum_i z_i$。
@@ -522,7 +522,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 **答案**：
 
 <!--en:b0a55fb5-->
-1. **仅包含第三个微批量的梯度** $\nabla_{\mathbf{w}} L_3$：不会叠加到先前结果上，因此需要由你自行将返回的三个梯度相加。
+1. **仅包含第三个微批量的梯度** $\nabla_{\mathbf{w}} L_3$：不会叠加到先前结果上，因此需自行将返回的三个梯度相加。
 
 <!--en:1c7a1c21-2-->
 2. （a）`z = u * u = x^4` $\implies$ **$4\mathbf{x}^3$**；（b）`z = u * c = c * x^2` $\implies$ **$2c\mathbf{x} = 2\mathbf{x}^3$**（因一个因子被冻结，仅为 $4\mathbf{x}^3$ 的一半）；（c）`z = c * c` 没有通向 `x` 的活动路径 $\implies$ **$0$**（或无 `grad_fn`）。
@@ -531,7 +531,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 3. **前向模式**（JVP）仅需 **$n = 3$ 次扫描**（每列一次），而反向模式需要 $m = 10^6$ 次扫描（每行一次）。
 
 <!--en:50e899fb-->
-::: {.slide title="小结：自动微分原语、内存效应与机器学习用例" only="pytorch"}
+::: {.slide title="小结：自动微分原语、内存与典型应用" only="pytorch"}
 
 <!--en:c5a222f8-->
 [核心要点]{.kicker}
@@ -555,7 +555,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 | **推理 / 禁用梯度** | `with torch.no_grad():` | 跳过建图与激活缓存（显存减少 $3\text{--}10\times$） | 验证循环、生产推理、参数更新 |
 
 <!--en:9c45af02-->
-::: {.slide title="小结：自动微分原语、内存效应与机器学习用例" only="tensorflow"}
+::: {.slide title="小结：自动微分原语、内存与典型应用" only="tensorflow"}
 
 <!--en:c5a222f8-2-->
 [核心要点]{.kicker}
@@ -579,7 +579,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 | **推理 / 禁用梯度** | 位于 `GradientTape` 之外 | 跳过建图与激活缓存（显存减少 $3\text{--}10\times$） | 验证循环、生产推理、参数更新 |
 
 <!--en:fc0d418a-->
-::: {.slide title="小结：自动微分原语、内存效应与机器学习用例" only="jax"}
+::: {.slide title="小结：自动微分原语、内存与典型应用" only="jax"}
 
 <!--en:c5a222f8-3-->
 [核心要点]{.kicker}
@@ -603,7 +603,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 | **推理 / 禁用梯度** | 位于 `jax.grad` 之外 | 跳过建图与激活缓存（显存减少 $3\text{--}10\times$） | 验证循环、生产推理、参数更新 |
 
 <!--en:0768ef12-->
-::: {.slide title="小结：自动微分原语、内存效应与机器学习用例" only="mxnet"}
+::: {.slide title="小结：自动微分原语、内存与典型应用" only="mxnet"}
 
 <!--en:c5a222f8-4-->
 [核心要点]{.kicker}

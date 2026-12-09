@@ -1,0 +1,9 @@
+- `f80d8a47`: §6 Replace 'vs.' with '与' in slide_title
+- `8f84d772`: §5.2 Keep people's names in Latin script ('Andrew Ng')
+- `6a63e0dc`: §7.1/§9.2 Use GPU '内核' (not '核函数') and canonical '实验验证' (not '实证检验')
+- `c041d63c`: §9.2 Canonical slide title '概念自测：'
+- `e05a9405`: §6 Drop second-person pronoun 你的 on slide
+- `b7e96963`: §6 Drop second-person pronoun 你 on slide
+- `19f62a62`: §6 Drop second-person pronoun 你 on slide
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `8e32f93a`: §7.1 Disambiguate GPU/CUDA/XLA execution '内核' from math kernel function '核函数'

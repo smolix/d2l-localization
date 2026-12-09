@@ -1,0 +1,10 @@
+- `23970973`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `39077580`: §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'
+- `b707ca9a`: §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'
+- `300ee2e5`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e061e2ab`: §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'
+- `18ffc04c`: §9.2 Canonical slide title '概念自测：'
+- `26a317d8`: §9.2 Canonical kicker '[概念自测]{.kicker}' for '[Concept Check]'
+- `46ed138e`: §6 Drop second-person pronoun 你 on slide
+- `15889d86`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'

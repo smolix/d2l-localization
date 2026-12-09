@@ -1,0 +1,7 @@
+- `96ffbb83`: Canonical glossary term '局部最小值' for 'local minimum'
+- `dd4919eb`: Remove spurious space after full-width punctuation (§2.3)
+- `660dbf0f`: Move full-width punctuation outside *...* and strip spurious space (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `c929925d`: Move full-width punctuation outside *...* and strip spurious space (§2.3)
+- `34c174eb`: Remove spurious space after full-width punctuation (§2.3)
+- `d748665a`: Remove spurious space after full-width punctuation (§2.3)
+- `9bb70ea3`: Remove expository '我们' on slide (§6/§7.2)

@@ -8,7 +8,7 @@
 生成建模给出了一个答案。最大似然估计需要模型所生成分布的概率密度。归一化流（normalizing flow）是一种可逆网络，因此该密度可以由变量替换公式求出。但这一公式要求在每个样本处计算网络雅可比矩阵的行列式——对于一张 $32\times32$ 的彩色图像，这是一个 $3072$ 行的矩阵。在连续时间下，行列式变成了迹，而迹只需一次反向传播就能估计。
 
 <!--en:e28a9e26-->
-*神经常微分方程*（Neural ODE）:cite:`Chen.Rubanova.Bettencourt.ea.2018` 将方程本身作为模型：即一个微分方程 $\dot{\mathbf{x}}=\mathbf{f}_{\boldsymbol\theta}(\mathbf{x},t)$，其向量场是一个神经网络，而在终端时刻的解就是模型输出。训练它以及计算其密度，最终都归结为在状态方程之外再多积分一个方程。对于训练而言，这是*伴随*（adjoint）方程——最优控制理论在 20 世纪 50 年代发展出它，用于研究轨迹代价如何随控制量变化 :cite:`Pontryagin.Boltyanskii.Gamkrelidze.ea.1962`。对于密度而言，这是雅可比矩阵之迹的积分。
+*神经常微分方程*（neural ODE）:cite:`Chen.Rubanova.Bettencourt.ea.2018` 将方程本身作为模型：即一个微分方程 $\dot{\mathbf{x}}=\mathbf{f}_{\boldsymbol\theta}(\mathbf{x},t)$，其向量场是一个神经网络，而在终端时刻的解就是模型输出。训练它以及计算其密度，最终都归结为在状态方程之外再多积分一个方程。对于训练而言，这是*伴随*（adjoint）方程——最优控制理论在 20 世纪 50 年代发展出它，用于研究轨迹代价如何随控制量变化 :cite:`Pontryagin.Boltyanskii.Gamkrelidze.ea.1962`。对于密度而言，这是雅可比矩阵之迹的积分。
 
 <!--en:7323cb06-->
 与残差堆叠相比，该模型获得了四个好处：可逆映射、不再属于模型本身的步数、无需存储激活值的梯度，以及可计算的密度。但每一个好处都伴随着一个代价，本节将逐一量化这四个代价：直线上的流无法交换两个点的位置，训练得到的向量场会绑定于其求解器，不存状态算出的梯度会发生漂移，而廉价的迹估计存在噪声。
@@ -17,7 +17,7 @@
 我们将通过求解器训练这样一个模型，推导伴随方程，并沿流追踪密度变化。最需要带走的结论是伴随方程和迹法则 :eqref:`eq_mdl-ode-instant-cov`（扩散模型的似然计算正是建立在后者之上）；只关心后者的读者可以直接从 :numref:`sec_mdl-continuous-normalizing-flows` 读起。后续内容不会依赖关于内存与漂移的小节。
 
 <!--en:a4c4b28f-->
-下面的代码单元将通过 :numref:`sec_mdl-euler-runge-kutta` 中的欧拉步和 RK4 步进行训练：循环 `solve` 执行 $N$ 步、每步步长为 $T/N$，而负的 $T$ 会反向运行向量场。稍后对伴随法的检验将使用 :numref:`sec_mdl-odes-solvers` 中的螺旋矩阵 $\mathbf A$、起点 $\mathbf{x}_0$ 以及矩阵指数 $e^{\mathbf Cs}=\mathbf Ve^{\boldsymbol\Lambda s}\mathbf V^{-1}$。
+下面的代码单元将穿过 :numref:`sec_mdl-euler-runge-kutta` 中的欧拉步和 RK4 步训练网络：循环 `solve` 执行 $N$ 步、每步步长为 $T/N$，而负的 $T$ 会反向运行向量场。稍后对伴随法的检验将使用 :numref:`sec_mdl-odes-solvers` 中的螺旋矩阵 $\mathbf A$、起点 $\mathbf{x}_0$ 以及矩阵指数 $e^{\mathbf Cs}=\mathbf Ve^{\boldsymbol\Lambda s}\mathbf V^{-1}$。
 
 <!--en:004b65b2-->
 ## 神经常微分方程
@@ -56,7 +56,7 @@
 ![(a) 在直线上，利普希茨向量场的轨迹永不相交（此处为 $\dot x=-x$），因此时间-$T$ 映射保序；虚线所示交换 $-1$ 与 $1$ 的轨迹对需要在同一点经过两个解。(b) 取 $f(x)=-2x$ 的残差步 $x+f(x)$ 在一步内就交换了两点：它是 $hL=2$ 的欧拉步，而非连续流。(c) 增加一个维度即可消除这一障碍：旋转角为 $\pi$ 的流沿互不相交的半圆将 $(x,0)$ 带到 $(-x,0)$（颜色与 (b) 相同）。](../img/mdl-dyn-flow-order.svg)
 
 <!--en:44369b70-->
-**命题（$\mathbb{R}$ 上的流保序）**。*设 $f(x,t)$ 对 $t$ 连续且对 $x$ 全局利普希茨，记 $\Phi_t(x)$ 为时刻 $0$ 从 $x$ 出发在时刻 $t$ 的解。则对任意 $T>0$，映射 $\Phi_T$ 严格递增。*
+**命题**（$\mathbb{R}$ 上的流保序）。*设 $f(x,t)$ 对 $t$ 连续且对 $x$ 全局利普希茨，记 $\Phi_t(x)$ 为时刻 $0$ 从 $x$ 出发在时刻 $t$ 的解。则对任意 $T>0$，映射 $\Phi_T$ 严格递增。*
 
 <!--en:5f08ee53-->
 **证明**。设 $x<y$，并假设 $\Phi_T(x)\ge\Phi_T(y)$。函数 $g(t)=\Phi_t(y)-\Phi_t(x)$ 连续，且 $g(0)>0$、$g(T)\le0$，由介值定理存在某个 $s\in(0,T]$ 使得 $g(s)=0$：两条轨迹在时刻 $s$ 于某点 $z$ 相遇。现在从 $s$ 反向运行时间。两条反向轨迹 $\tau\mapsto\Phi_{s-\tau}(x)$ 和 $\tau\mapsto\Phi_{s-\tau}(y)$ 都满足同一个初值问题 $\dot{w}=-f(w,s-\tau)$、$w(0)=z$，其向量场仍是利普希茨的。由 Picard–Lindelöf 定理，该问题只有唯一解，因此两条反向轨迹重合；令 $\tau=s$ 即得 $x=y$，矛盾。$\blacksquare$
@@ -77,7 +77,7 @@
 它沿半圆将 $(x,0)$ 带到 $(-x,0)$，轨迹在平面中彼此错开而不相遇（:numref:`fig_mdl-dyn-flow-order` 中的图 (c)）。这种增加维度的做法称为*增广*（augmentation）:cite:`Dupont.Doucet.Teh.2019`：把输入 $x$ 嵌入为 $(x,0)$，在平面上运行流，再读出第一个坐标。流是对空间的连续重排，而在一条直线上，两个点没有互相错身的空间。
 
 <!--en:e1d42208-->
-### 穿透求解器进行训练
+### 穿透求解器训练
 
 <!--en:d63fc094-->
 神经常微分方程的前向传播是一个包含 $N$ 个求解器步的循环。训练它的直接方式是*先离散、再微分*（discretize, then differentiate）：把求解器写进计算图，在 $\mathbf{x}_N$ 上计算损失，再通过展开的各步反向传播。若求解器采用欧拉法，这个程序就是一个共享同一组权重的 $N$ 块 ResNet，普通自动微分就能直接训练它。
@@ -98,7 +98,7 @@
 接下来做两项测试。第一项直指我们的问题：用各自的求解器以 $N=100$ 和 $N=1000$ 步（全程保持 $Nh=1$）积分训练好的向量场。$N$ 越大，计算出的映射就越接近该向量场的精确单位时间流。运行代码单元前，不妨先猜猜这对两个终点误差会有什么影响。第二项测试检验可逆性——我们列表中的第一项收益。将欧拉法训练的向量场先前向走 $N$ 步、再反向走 $N$ 步，测量往返后的落点偏离起点多远。精确流会把每个点送回原处。
 
 <!--en:0f72bf5b-->
-先看最后一列的往返误差。它在 $N=10$ 时偏离起点约 $0.055$，$N=100$ 时为 $0.0055$，$N=1000$ 时为 $0.00055$——步数增加十倍，误差缩小十倍。每一对前向与后向欧拉步都会留下 $h^2$ 阶残差，$N$ 对累加起来是 $O(h)$，正好是欧拉法的阶数。反向运行向量场可以抵消精确流，但只有在 $h\to0$ 的极限下才能抵消欧拉程序。当 $hL<1$ 时，欧拉程序确实存在逆映射，因为它的每一步都是双射（练习 :exref:`ex_mdl-odes-solvers-residual-logdet`）。但那个逆映射由隐式步构成，而不是步长为 $-h$ 的显式欧拉步。
+先看最后一列的往返误差。它在 $N=10$ 时偏离起点约 $0.055$，$N=100$ 时为 $0.0055$，$N=1000$ 时为 $0.00055$——步数每变为十倍，误差就缩小为原来的十分之一。每一对前向与后向欧拉步都会留下 $h^2$ 阶残差，$N$ 对累加起来是 $O(h)$，正好是欧拉法的阶数。反向运行向量场可以抵消精确流，但只有在 $h\to0$ 的极限下才能抵消欧拉程序。当 $hL<1$ 时，欧拉程序确实存在逆映射，因为它的每一步都是双射（练习 :exref:`ex_mdl-odes-solvers-residual-logdet`）。但那个逆映射由隐式步构成，而不是步长为 $-h$ 的显式欧拉步。
 
 <!--en:6114031a-->
 再看终点误差。在训练步数下，两个向量场的落点都在目标的千分之几以内。出人意料的是，步长加密反而让欧拉法训练出的向量场变差了：误差*上升*到约 $0.02$ 后不再变化。训练拟合的是那个十步程序。由 $N=1000$ 近似出的该向量场的精确单位时间流落点距目标 $0.02$，不到椭圆长半轴的 $2\%$：该向量场定义的流接近那个十步程序，但并不等同于它。
@@ -143,7 +143,7 @@
 一般情形保持了标量情形的形态：一个从损失梯度出发反向运行的伴随量，以及一个将伴随量与 $\partial\mathbf{f}/\partial\boldsymbol\theta$ 配对积分得到的参数梯度。
 
 <!--en:baa5bc0e-->
-**命题（伴随方程）**。*设 $\mathbf{f}$ 对 $\mathbf{x}$ 和 $\boldsymbol\theta$ 连续可微，设 $\mathbf{x}(t)$ 从固定的 $\mathbf{x}(0)$ 出发在 $[0,T]$ 上求解 $\dot{\mathbf{x}}=\mathbf{f}(\mathbf{x},\boldsymbol\theta,t)$（即把参数写成自变量的向量场 $\mathbf{f}_{\boldsymbol\theta}$），并设 $\mathcal{L}=\ell(\mathbf{x}(T))$，其中 $\ell$ 可微。则伴随状态满足线性 ODE*
+**命题**（伴随方程）。*设 $\mathbf{f}$ 对 $\mathbf{x}$ 和 $\boldsymbol\theta$ 连续可微，设 $\mathbf{x}(t)$ 从固定的 $\mathbf{x}(0)$ 出发在 $[0,T]$ 上求解 $\dot{\mathbf{x}}=\mathbf{f}(\mathbf{x},\boldsymbol\theta,t)$（即把参数写成自变量的向量场 $\mathbf{f}_{\boldsymbol\theta}$），并设 $\mathcal{L}=\ell(\mathbf{x}(T))$，其中 $\ell$ 可微。则伴随状态满足线性 ODE*
 
 <!--en:edd4527b-->
 *从 $T$ 反向积分，且参数梯度为积分*
@@ -152,7 +152,7 @@
 *其中两个偏导数均沿轨迹 $(\mathbf{x}(t),\boldsymbol\theta,t)$ 求值* :cite:`Chen.Rubanova.Bettencourt.ea.2018`。
 
 <!--en:a7705efa-->
-**证明（变分法）**。给参数施加无穷小微扰 $\delta\boldsymbol\theta$。由于 $\mathbf{f}$ 是 $C^1$ 的，解关于 $\boldsymbol\theta$ 可微，轨迹的一阶微扰 $\delta\mathbf{x}(t)$ 满足动力学的*线性化*方程（将 ODE 对 $\boldsymbol\theta$ 求导并应用链式法则）：
+**证明**（变分法）。给参数施加无穷小微扰 $\delta\boldsymbol\theta$。由于 $\mathbf{f}$ 是 $C^1$ 的，解关于 $\boldsymbol\theta$ 可微，轨迹的一阶微扰 $\delta\mathbf{x}(t)$ 满足动力学的*线性化*方程（将 ODE 对 $\boldsymbol\theta$ 求导并应用链式法则）：
 
 <!--en:f85d4ed7-->
 用反向 ODE :eqref:`eq_mdl-ode-adjoint` 定义 $\mathbf{a}(t)$，并对配对 $\mathbf{a}^\top\delta\mathbf{x}$ 求导：
@@ -179,7 +179,7 @@
 两个更新仅在雅可比矩阵的求值位置上不同：一个在前向步的起点 $\mathbf{x}_n$，另一个在终点 $\mathbf{x}_{n+1}$。:eqref:`eq_mdl-ode-discrete-adjoint` 中的求和则是积分 :eqref:`eq_mdl-ode-adjoint-grad` 的矩形求积法则。可见，穿过求解器的反向传播就是*离散伴随*（discrete adjoint），而把求解器应用于伴随 ODE 则是离散化的*连续伴随*（continuous adjoint）。文献将这两条路线分别称为先离散再优化（discretize-then-optimize，也就是我们前面训练时的“先离散、再微分”）和先优化再离散（optimize-then-discretize）:cite:`Kidger.2022`。前者是离散程序的精确梯度，后者近似连续流的梯度，对欧拉法而言两者在 $h$ 的一阶项上即有差异。这一小节中，最值得记住的正是这句话。
 
 <!--en:e8df48fa-->
-标量例子同时展示了这两种梯度。对 $\dot{x}=\theta x$，欧拉程序给出 $x_N=(1+h\theta)^Nx_0$，于是 $\partial x_N/\partial\theta=Nh(1+h\theta)^{N-1}x_0=T\,x_N/(1+h\theta)$，离散伴随得到 $\partial\mathcal{L}/\partial\theta=T\,x_N^2/(1+h\theta)$。取 $\theta=T=x_0=1$，这在 $N=10$ 时为 $6.116$，$N=100$ 时为 $7.244$，$N=1000$ 时为 $7.374$，而精确值为 $e^2=7.389$。差距 $1.27$、$0.145$ 和 $0.0148$ 随 $N$ 每增大十倍而缩小十倍。
+标量例子同时展示了这两种梯度。对 $\dot{x}=\theta x$，欧拉程序给出 $x_N=(1+h\theta)^Nx_0$，于是 $\partial x_N/\partial\theta=Nh(1+h\theta)^{N-1}x_0=T\,x_N/(1+h\theta)$，离散伴随得到 $\partial\mathcal{L}/\partial\theta=T\,x_N^2/(1+h\theta)$。取 $\theta=T=x_0=1$，这在 $N=10$ 时为 $6.116$，$N=100$ 时为 $7.244$，$N=1000$ 时为 $7.374$，而精确值为 $e^2=7.389$。差距 $1.27$、$0.145$ 和 $0.0148$ 随 $N$ 每变为十倍而缩小为原来的十分之一。
 
 <!--en:1a36c9c6-->
 :numref:`sec_mdl-odes-solvers` 中的螺旋场 $\dot{\mathbf{x}}=\mathbf A\mathbf{x}$（$\mathbf A=\left(\begin{smallmatrix}-0.5&-1\\1&-0.5\end{smallmatrix}\right)$）在二维情形下提供了同样的闭式检验。对线性向量场，雅可比矩阵在每一点都是 $\mathbf A$，因此上面展示的两个递推公式完全相同。剩下的就是测量它们与精确流梯度之间的误差——在这里，状态、伴随量以及求和全都是欧拉近似。
@@ -191,7 +191,7 @@
 下面的代码单元在 $T=2$ 下手写了反向扫描 :eqref:`eq_mdl-ode-discrete-adjoint`。其第一行输出在 $N=1000$ 步时将反向扫描与同一程序的中心有限差分对比，这只说明扫描代码没有写错。真正重要的是它与精确流梯度之间的距离。为此，代码单元用矩阵指数算出 $\mathbf{a}$ 和 $\mathbf{x}$，在 $2000$ 个区间上以梯形法则计算连续伴随积分，并与三个步数下的离散伴随对比。
 
 <!--en:5288d26e-->
-反向扫描与有限差分吻合到约 $10^{-10}$，这正是有限差分本身的精度。它与精确流梯度的差距从 $2.9\times10^{-2}$ 降到 $2.8\times10^{-3}$，再降到 $2.8\times10^{-4}$——与标量情形一样，$N$ 每增大十倍，差距缩小十倍。
+反向扫描与有限差分吻合到约 $10^{-10}$，这正是有限差分本身的精度。它与精确流梯度的差距从 $2.9\times10^{-2}$ 降到 $2.8\times10^{-3}$，再降到 $2.8\times10^{-4}$——与标量情形一样，$N$ 每变为十倍，差距缩小为原来的十分之一。
 
 <!--en:96b45bd4-->
 ### 内存与漂移
@@ -221,7 +221,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 ### 沿流的密度演化
 
 <!--en:d9b3f234-->
-将样本推过一个流，就能把它变成生成器：从简单密度 $p_0$ 采样 $\mathbf{x}(0)$ 并积分。用最大似然训练这样的生成器需要输出分布的密度。*归一化流*（normalizing flow）就是以这种方式训练的可逆网络，其密度由 :numref:`sec_mdl-joint-distributions` 中的变量替换公式给出：对雅可比矩阵为 $\mathbf J_{\mathbf{g}}$ 的可逆可微映射 $\mathbf{g}$，
+将样本推过一个流，就能把它变成生成器：从简单密度 $p_0$ 采样 $\mathbf{x}(0)$ 并积分。用最大似然训练这样的生成器需要输出分布的密度。*归一化流*就是以这种方式训练的可逆网络，其密度由 :numref:`sec_mdl-joint-distributions` 中的变量替换公式给出：对雅可比矩阵为 $\mathbf J_{\mathbf{g}}$ 的可逆可微映射 $\mathbf{g}$，
 
 <!--en:781ca0e0-->
 对数密度的下降量等于 $\mathbf{g}$ 在 $\mathbf{x}$ 附近拉伸体积之因子的对数。由多层堆叠而成的归一化流对每一层、每个样本都需要计算一个对数行列式。一般行列式需要 $O(d^3)$ 次运算，对 $32\times32$ 彩色图像的 $d=3072$ 约为 $2\times10^{10}$ 次。因此，离散流不得不将其网络层限制为三角雅可比矩阵（其行列式为对角元素之积），或单位阵加低秩雅可比矩阵，例如 $\det(\mathbf{I}+\mathbf{u}\mathbf{v}^\top)=1+\mathbf{v}^\top\mathbf{u}$。这两类行列式的开销均为 $O(d)$。
@@ -248,7 +248,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 **证明**。置换公式（:numref:`subsec_mdl-determinant-general`）将行列式写成对所有置换的带符号求和，每项从每行每列各取一个元素相乘。除恒等置换外，任意置换至少选取两个非对角元素，每个量级为 $O(h)$，因此贡献为 $O(h^2)$。恒等置换的贡献为 $\prod_i(1+hJ_{ii})=1+h\sum_iJ_{ii}+O(h^2)$。$\blacksquare$
 
 <!--en:3e83488d-->
-**命题（瞬时变量替换）**。*设 $\dot{\mathbf{x}}=\mathbf{f}(\mathbf{x},t)$，其中 $\mathbf{f}$ 对 $(\mathbf{x},t)$ 连续可微且对 $\mathbf{x}$ 全局利普希茨，从而每个流映射 $\Phi_t$ 都是具有 $C^1$ 逆映射的 $C^1$ 双射（$C^1$ 向量场的解关于初值是 $C^1$ 的 :cite:`Hairer.Norsett.Wanner.1993`，其逆映射即反向运行该向量场）。设 $\mathbf{x}(0)\sim p_0$，其中 $p_0$ 为正的可微密度。则 $\mathbf{x}(t)$ 的密度 $p_t$ 存在且为正，并且沿每条轨迹有* :cite:`Chen.Rubanova.Bettencourt.ea.2018`
+**命题**（瞬时变量替换）。*设 $\dot{\mathbf{x}}=\mathbf{f}(\mathbf{x},t)$，其中 $\mathbf{f}$ 对 $(\mathbf{x},t)$ 连续可微且对 $\mathbf{x}$ 全局利普希茨，从而每个流映射 $\Phi_t$ 都是具有 $C^1$ 逆映射的 $C^1$ 双射（$C^1$ 向量场的解关于初值是 $C^1$ 的 :cite:`Hairer.Norsett.Wanner.1993`，其逆映射即反向运行该向量场）。设 $\mathbf{x}(0)\sim p_0$，其中 $p_0$ 为正的可微密度。则 $\mathbf{x}(t)$ 的密度 $p_t$ 存在且为正，并且沿每条轨迹有* :cite:`Chen.Rubanova.Bettencourt.ea.2018`
 
 <!--en:9f2ca7b2-->
 **证明**。将 :eqref:`eq_mdl-ode-discrete-cov` 应用于双射 $\Phi_t$ 可知密度存在；由于 $p_0$ 为正且具有可微逆映射的映射其雅可比矩阵非奇异，因此该密度为正。在短区间上，流通过映射 $\Phi_{t\to t+h}(\mathbf{x})=\mathbf{x}+\int_t^{t+h}\mathbf{f}(\mathbf{x}(s),s)\,ds$ 推进。对 $\mathbf{x}$ 求导并利用 $\mathbf J$ 的连续性，其雅可比矩阵为 $\mathbf{I}+h\mathbf J+o(h)$，其中 $\mathbf J=\partial\mathbf{f}/\partial\mathbf{x}$ 在 $(\mathbf{x}(t),t)$ 处求值，$o(h)$ 表示比 $h$ 更快趋于零的项。对这一单步映射应用 :eqref:`eq_mdl-ode-discrete-cov`，并用上述引理展开（引理容许该微扰：将 $h\mathbf J$ 替换为 $h\mathbf J+o(h)$ 只使行列式改变 $o(h)$）。当 $h$ 很小时行列式接近 $1$，因而是正的，可以去掉绝对值：
@@ -293,7 +293,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 上面 $\operatorname{tr}\mathbf J$ 的公式利用了单层向量场的结构。对一般神经网络，求迹需要 $\mathbf J$ 的 $d$ 个对角元素，这需要 $d$ 次反向模式遍历（每个坐标一次）。用迹替代 $O(d^3)$ 行列式已经把代价降到了 $d$ 次遍历。而随机投影能进一步把 $d$ 次遍历降为一次，返回一个无偏但带噪声的估计 :cite:`Hutchinson.1989`。
 
 <!--en:a6b9d35a-->
-**命题（Hutchinson 估计量）**。*对任意矩阵 $\mathbf M\in\mathbb{R}^{d\times d}$ 以及任意满足 $\mathbb{E}[\boldsymbol\epsilon\boldsymbol\epsilon^\top]=\mathbf{I}$ 的随机向量 $\boldsymbol\epsilon\in\mathbb{R}^d$（例如标准高斯向量或各分量独立等概率取 $\pm1$ 的 Rademacher 向量），有*
+**命题**（Hutchinson 估计量）。*对任意矩阵 $\mathbf M\in\mathbb{R}^{d\times d}$ 以及任意满足 $\mathbb{E}[\boldsymbol\epsilon\boldsymbol\epsilon^\top]=\mathbf{I}$ 的随机向量 $\boldsymbol\epsilon\in\mathbb{R}^d$（例如标准高斯向量或各分量独立等概率取 $\pm1$ 的 Rademacher 向量），有*
 
 <!--en:3074738e-->
 **证明**。$\mathbb{E}[\boldsymbol\epsilon^\top \mathbf M\boldsymbol\epsilon]
@@ -401,7 +401,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
     1. 对前向欧拉法，离散伴随 :eqref:`eq_mdl-ode-discrete-adjoint` 计算 $\mathbf{a}_n=(\mathbf{I}+h\mathbf J(\mathbf{x}_n))^\top\mathbf{a}_{n+1}$，而从 $t_{n+1}$ 反向走到 $t_n$ 的伴随 ODE 显式欧拉步计算 $\mathbf{a}_n=\mathbf{a}_{n+1}+h\mathbf J(\mathbf{x}_{n+1})^\top\mathbf{a}_{n+1}$。对光滑 $\mathbf{f}$ 界定两者之差。对线性向量场两者重合，正文指出此时与精确流梯度的差距就是欧拉法自身的误差。在标量程序 $x_N=(1+h\theta)^Nx_0$ 上使这一说法精确化：证明该递推算出正文得到的梯度 $T\,x_N^2/(1+h\theta)$，并证明它等于 $T\,x(T)^2\big(1-h\theta(1+\theta T)\big)+O(h^2)$。
     1. 对一步 Heun 更新 $\mathbf{x}_{n+1}=\mathbf{x}_n+\tfrac{h}{2}\big[\mathbf{f}(\mathbf{x}_n)+\mathbf{f}(\mathbf{u}_n)\big]$（其中 $\mathbf{u}_n=\mathbf{x}_n+h\mathbf{f}(\mathbf{x}_n)$）求导，得出其离散伴随递推。证明该递推等价于伴随 ODE 从 $t_{n+1}$ 到 $t_n$ 的一步 Heun 更新，只是将 $\mathbf J(\mathbf{x}_{n+1})$ 换成了 $\mathbf J(\mathbf{u}_n)$。两个更新在 $h$ 的几阶上开始出现差异？
     1. 对线性向量场 $\mathbf{f}(\mathbf{x})=\mathbf A\mathbf{x}$，一步 RK4 将状态乘以 $R(h\mathbf A)$，其中 $R(z)=1+z+z^2/2+z^3/6+z^4/24$ 是 RK4 的稳定性函数（:numref:`sec_mdl-euler-runge-kutta`；那里的练习 :exref:`ex_mdl-odes-solvers-rotating-modes` 研究了它在虚轴上的行为）。证明 RK4 的离散伴随正是伴随 ODE 的一步 RK4。
-    1. 将 `loss_and_grad_unrolled` 中的欧拉步替换为 RK4 步，并用中心有限差分而非手写反向扫描计算展开损失的梯度。测量 $N=5$、$10$、$20$、$40$ 和 $80$ 步时它与连续伴随梯度 `g_cont` 之间的差距。计算 `g_cont` 的梯形法则只用了 `n_quad = 2000` 个区间，精度仅约 $10^{-7}$，因此请先加密该积分。你测得的斜率是多少？穿过 $p$ 阶求解器算出的梯度继承了几阶精度？
+    1. 将 `loss_and_grad_unrolled` 中的欧拉步替换为 RK4 步，并用中心有限差分而非手写反向扫描计算展开损失的梯度。测量 $N=5$、$10$、$20$、$40$ 和 $80$ 步时它与连续伴随梯度 `g_cont` 之间的差距。计算 `g_cont` 的梯形法则只用了 `n_quad = 2000` 个区间，精度仅约 $10^{-7}$，因此先加密该积分。你测得的斜率是多少？穿过 $p$ 阶求解器算出的梯度继承了几阶精度？
    :exlabel:`ex_mdl-odes-solvers-re-derive-adjoint-equations`
 
 <!--en:cd6fda23-->
@@ -422,7 +422,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 ::: {.slide title="为何离散归一化流会撞上 O(d³) 算力墙"}
 
 <!--en:e02fdbdc-->
-[研究动机]{.kicker}
+[动机]{.kicker}
 
 <!--en:c0c27b4b-->
 通过最大似然训练可逆离散层 $\mathbf{g} : \mathbb{R}^d \to \mathbb{R}^d$ 需要计算雅可比行列式：
@@ -443,11 +443,11 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 将残差块与 ODE 的前向欧拉步并列，可见 ResNet 是步长为 $h = 1$ 的离散化动力系统：
 
 <!--en:5ab5a57a-->
-- **离散残差块（$l = 0, \ldots, L-1$）**：
+- **离散残差块**（$l = 0, \ldots, L-1$）：
   $$\mathbf{x}_{l+1} = \mathbf{x}_l + \mathbf{f}_{\boldsymbol{\theta}_l}(\mathbf{x}_l)$$
 
 <!--en:e82272b9-->
-- **前向欧拉步（$t_n = nh$）**：
+- **前向欧拉步**（$t_n = nh$）：
   $$\mathbf{x}_{n+1} = \mathbf{x}_n + h\,\mathbf{f}(\mathbf{x}_n, t_n)$$
 
 <!--en:d697a073-->
@@ -472,7 +472,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 - **3. $O(1)$ 内存伴随 ODE** $\leftrightarrow$ 反向状态积分以 $e^{\lambda T}$ 放大舍入误差。
 
 <!--en:decef7ec-->
-- **4. 迹似然 $-\operatorname{tr}(\mathbf{J})$** $\leftrightarrow$ Hutchinson 探针引入蒙特卡洛方差。
+- **4. 迹似然 $-\operatorname{tr}(\mathbf{J})$** $\leftrightarrow$ Hutchinson 探针引入蒙特卡罗方差。
 
 <!--en:1109e72b-->
 ::: {.slide title="代价 1：直线上的连续流必须保序"}
@@ -499,13 +499,13 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 [训练设置]{.kicker}
 
 <!--en:31dc0fee-->
-为将单位圆上的 $64$ 个点映射到中心在 $(1.5, 0)$、半轴为 $(1.2, 0.4)$ 的椭圆，我们通过反向传播直接穿过 **Euler** 或 **RK4** 的 $N = 10$ 步展开（$h = 0.1$）训练一个 32 单元 `tanh` 网络：
+为将单位圆上的 $64$ 个点映射到中心在 $(1.5, 0)$、半轴为 $(1.2, 0.4)$ 的椭圆，直接穿过 **Euler** 或 **RK4** 的 $N = 10$ 步展开（$h = 0.1$）反向传播训练一个 32 单元 `tanh` 网络：
 
 <!--en:87472d31-->
 按各自训练所用的 10 步目标衡量，两种运行都将终点均方误差从 $O(1)$ 降到了 $10^{-5}$ 以下。
 
 <!--en:365e1832-->
-::: {.slide title="代价 2：我们学到的是连续流还是离散程序？"}
+::: {.slide title="代价 2：学到的是连续流还是离散程序？"}
 
 <!--en:50dded7f-->
 [测试时加密步长]{.kicker}
@@ -529,13 +529,13 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 [计算权衡]{.kicker}
 
 <!--en:b9133b2a-->
-- **展开前向欧拉（$N = 10$）**：开销为 $10$ 次前向 $+ 10$ 次反向求值及 $O(N)$ 内存，但拟合的是粗糙的 10 步离散化（测试时加密 $N$ 反而增大误差）。
+- **展开前向欧拉**（$N = 10$）：开销为 $10$ 次前向 $+ 10$ 次反向求值及 $O(N)$ 内存，但拟合的是粗糙的 10 步离散化（测试时加密 $N$ 反而增大误差）。
 
 <!--en:fbecd518-->
-- **展开经典 RK4（$N = 10$）**：开销为 $40$ 次前向 $+ 40$ 次反向求值，在各类测试求解器下都以 $O(h^4)$ 精度匹配真实连续流。
+- **展开经典 RK4**（$N = 10$）：开销为 $40$ 次前向 $+ 40$ 次反向求值，在各类测试求解器下都以 $O(h^4)$ 精度匹配真实连续流。
 
 <!--en:3732bd81-->
-- **分数匹配与流匹配（§§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}）**：直接回归闭式目标，只需 **1 次前向 + 1 次反向求值** 与 $O(1)$ 内存，训练循环中无需 ODE 求解器。
+- **分数匹配与流匹配**（§§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}）：直接回归闭式目标，只需 **1 次前向 + 1 次反向求值** 与 $O(1)$ 内存，训练循环中无需 ODE 求解器。
 
 <!--en:1240b7f9-->
 ::: {.slide title="连续反向传播：伴随状态 a(t)"}
@@ -544,10 +544,10 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 [伴随法]{.kicker}
 
 <!--en:5ef57e8d-->
-在离散网络中，反向模式自动微分将灵敏度 $\mathbf{a}_l = \frac{\partial\mathcal{L}}{\partial\mathbf{x}_l}$ 从第 $l+1$ 层反向传回第 $l$ 层。在连续时间下，我们在每个时刻 $t \in [0, T]$ 追踪**伴随状态**：
+在离散网络中，反向模式自动微分将灵敏度 $\mathbf{a}_l = \frac{\partial\mathcal{L}}{\partial\mathbf{x}_l}$ 从第 $l+1$ 层反向传回第 $l$ 层。在连续时间下，在每个时刻 $t \in [0, T]$ 追踪**伴随状态**：
 
 <!--en:4c731ce5-->
-- **标量算例（$\dot{x} = \theta x$，$x(0) = x_0$，$\mathcal{L} = \frac{1}{2}x(T)^2$）**：
+- **标量算例**（$\dot{x} = \theta x$，$x(0) = x_0$，$\mathcal{L} = \frac{1}{2}x(T)^2$）：
   - **直接求导**：由 $x(T) = e^{\theta T}x_0$，得 $\frac{\partial\mathcal{L}}{\partial\theta} = x(T)\frac{\partial x(T)}{\partial\theta} = T\,x(T)^2$（在 $\theta = T = x_0 = 1$ 时为 $= e^2 \approx 7.389$）。
   - **伴随视角**：时刻 $t$ 的状态微扰 $\delta x(t)$ 到时刻 $T$ 会被剩余流放大 $e^{\theta(T-t)}$ 倍，因此 $a(t) = e^{\theta(T-t)}x(T)$，它满足反向 ODE $\dot{a}(t) = -\theta a(t)$。
 
@@ -592,7 +592,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 为何反向伴随 ODE 中会出现负号与转置雅可比矩阵 $-(\frac{\partial\mathbf{f}}{\partial\mathbf{x}})^\top$？
 
 <!--en:ab6a3122-->
-1. **线性化参数微扰（$\delta\boldsymbol{\theta}$）**：对 $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ 求微分，可得轨迹微扰 $\delta\mathbf{x}(t)$ 从 $\delta\mathbf{x}(0) = \mathbf{0}$ 出发的演化方程：
+1. **线性化参数微扰**（$\delta\boldsymbol{\theta}$）：对 $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ 求微分，可得轨迹微扰 $\delta\mathbf{x}(t)$ 从 $\delta\mathbf{x}(0) = \mathbf{0}$ 出发的演化方程：
    $$\delta\dot{\mathbf{x}}(t) = \frac{\partial\mathbf{f}}{\partial\mathbf{x}}\,\delta\mathbf{x}(t) + \frac{\partial\mathbf{f}}{\partial\boldsymbol{\theta}}\,\delta\boldsymbol{\theta}$$
 
 <!--en:001f8da6-->
@@ -603,16 +603,16 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 3. **从 $0$ 积分到 $T$**：利用 $\delta\mathbf{x}(0) = \mathbf{0}$ 和 $\mathbf{a}(T)^\top\delta\mathbf{x}(T) = \delta\mathcal{L}$，即得 $\delta\mathcal{L} = \left(\int_0^T \mathbf{a}(t)^\top\frac{\partial\mathbf{f}}{\partial\boldsymbol{\theta}}\,dt\right)\delta\boldsymbol{\theta}$。
 
 <!--en:dd12bc7a-->
-::: {.slide title="先离散再优化 vs. 先优化再离散"}
+::: {.slide title="先离散再优化对比先优化再离散"}
 
 <!--en:e06cfaa8-->
 [离散伴随与连续伴随]{.kicker}
 
 <!--en:d4585228-->
-- **先离散再优化（反向传播）**：通过 $\mathbf{a}_n = (\mathbf{I} + h\mathbf{J}(\mathbf{x}_n))^\top\mathbf{a}_{n+1}$ 精确求导 $N$ 步欧拉程序（每 $\sqrt{N}$ 步设一个检查点，仅保留约 $2\sqrt{N}$ 个状态）。
+- **先离散再优化**（反向传播）：通过 $\mathbf{a}_n = (\mathbf{I} + h\mathbf{J}(\mathbf{x}_n))^\top\mathbf{a}_{n+1}$ 精确求导 $N$ 步欧拉程序（每 $\sqrt{N}$ 步设一个检查点，仅保留约 $2\sqrt{N}$ 个状态）。
 
 <!--en:3ab86c91-->
-- **先优化再离散（连续伴随）**：反向积分 $\dot{\mathbf{a}} = -\mathbf{J}^\top\mathbf{a}$；若不设检查点而反向重积分 $\mathbf{x}(t)$，收缩模态 $\lambda = 50$ 会将 `fp64` 舍入误差放大 $e^{50T} \approx 5 \times 10^{21}$ 倍。
+- **先优化再离散**（连续伴随）：反向积分 $\dot{\mathbf{a}} = -\mathbf{J}^\top\mathbf{a}$；若不设检查点而反向重积分 $\mathbf{x}(t)$，收缩模态 $\lambda = 50$ 会将 `fp64` 舍入误差放大 $e^{50T} \approx 5 \times 10^{21}$ 倍。
 
 <!--en:42592fb6-->
 ::: {.slide title="二维情形下离散伴随与连续伴随的度量"}
@@ -665,7 +665,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 从 $0$ 到 $T$ 积分 $-\operatorname{tr}(\mathbf{J})$，用单个路径积分替代了 $O(d^3)$ 逐层对数行列式之和：
 
 <!--en:277c5376-->
-- **线性特例（雅可比公式）**：对 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$，有 $\det(e^{\mathbf{A}t}) = e^{t\operatorname{tr}\mathbf{A}}$。在收缩螺旋场上（$\operatorname{tr}\mathbf{A} = -0.5 - 0.5 = -1$），圆盘面积在 $t = 1.2$ 时缩小为 $e^{-1.2} \approx 0.30$，而沿每条轨迹的密度上升为 $e^{+1.2} \approx 3.32$。
+- **线性特例**（雅可比公式）：对 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$，有 $\det(e^{\mathbf{A}t}) = e^{t\operatorname{tr}\mathbf{A}}$。在收缩螺旋场上（$\operatorname{tr}\mathbf{A} = -0.5 - 0.5 = -1$），圆盘面积在 $t = 1.2$ 时缩小为 $e^{-1.2} \approx 0.30$，而沿每条轨迹的密度上升为 $e^{+1.2} \approx 3.32$。
 
 <!--en:c98c53ce-->
 ::: {.slide title="沿非线性流验证迹积分"}
@@ -698,7 +698,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 在 $d = 50$ 维向量场 $\mathbf{f}(\mathbf{x}) = \mathbf{W}_2\tanh(\mathbf{W}_1\mathbf{x} + \mathbf{b}_1) - \mathbf{x}$ 上，拉力项 $-\mathbf{x}$ 向每个对角元素 $J_{ii}$ 贡献 $-1$（$\operatorname{tr}\mathbf{J} \approx -50$）。由于 Rademacher 探针确定地满足 $\boldsymbol{\epsilon}^\top\boldsymbol{\epsilon} = d = 50$，它避免了高斯探针 $2\sum_i J_{ii}^2 \approx 100$ 的对角方差惩罚：
 
 <!--en:ff1dd51c-->
-::: {.slide title="代价 4：路径上的固定探针 vs. 刷新探针"}
+::: {.slide title="代价 4：路径上的固定探针与刷新探针"}
 
 <!--en:49ab8b88-->
 [FFJORD 设计权衡]{.kicker}
@@ -707,13 +707,13 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 跨越 $N$ 个求解器步积分 $\int_0^T \boldsymbol{\epsilon}^\top\mathbf{J}(\mathbf{x}(t))\boldsymbol{\epsilon}\,dt$ 时，应当在整个轨迹上固定一个探针 $\boldsymbol{\epsilon}$，还是每步抽取新探针 $\boldsymbol{\epsilon}_n$？
 
 <!--en:94dfc910-->
-- **每步刷新探针（$\text{SD} \propto 1/\sqrt{N}$）**：独立步误差相互抵消（标准差从 $N=10$ 时的 $1.7$ 降至 $N=1000$ 时的 $0.17$），但向 ODE 右端注入白噪声，破坏自适应步长控制器。
+- **每步刷新探针**（$\text{SD} \propto 1/\sqrt{N}$）：独立步误差相互抵消（标准差从 $N=10$ 时的 $1.7$ 降至 $N=1000$ 时的 $0.17$），但向 ODE 右端注入白噪声，破坏自适应步长控制器。
 
 <!--en:70f3774d-->
-- **固定探针（FFJORD 标准）**：固定 $\boldsymbol{\epsilon}$ 使增广 ODE 保持确定且光滑，适配 RK45 与伴随反向传播，而小批量 SGD 会在样本与迭代步之间平均掉 $O(1)$ 的探针方差。
+- **固定探针**（FFJORD 标准）：固定 $\boldsymbol{\epsilon}$ 使增广 ODE 保持确定且光滑，适配 RK45 与伴随反向传播，而小批量 SGD 会在样本与迭代步之间平均掉 $O(1)$ 的探针方差。
 
 <!--en:30c238e5-->
-::: {.slide title="可逆残差块 vs. 连续流"}
+::: {.slide title="可逆残差块与连续流"}
 
 <!--en:d2e8dcc7-->
 [离散收缩级数]{.kicker}
@@ -722,10 +722,10 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 如果不取 $h \to 0$ 的连续极限，而是保留离散残差步 $F(\mathbf{x}) = \mathbf{x} + \mathbf{g}(\mathbf{x})$，情况如何？
 
 <!--en:8a783be6-->
-- **Banach 收缩可逆性（$c < 1$）**：若 $\mathbf{g}$ 的利普希茨常数 $c = \|\mathbf{J}_{\mathbf{g}}\|_2 < 1$（谱规范化），则 $\mathbf{x} = \mathbf{y} - \mathbf{g}(\mathbf{x})$ 为收缩映射，从而 $F$ 是全局双射，其逆可通过不动点迭代以几何速率 $c^k$ 求得。
+- **Banach 收缩可逆性**（$c < 1$）：若 $\mathbf{g}$ 的利普希茨常数 $c = \|\mathbf{J}_{\mathbf{g}}\|_2 < 1$（谱规范化），则 $\mathbf{x} = \mathbf{y} - \mathbf{g}(\mathbf{x})$ 为收缩映射，从而 $F$ 是全局双射，其逆可通过不动点迭代以几何速率 $c^k$ 求得。
 
 <!--en:f9e34fbb-->
-- **幂级数对数行列式（i-ResNet）**：当 $\|\mathbf{J}_{\mathbf{g}}\|_2 \le c < 1$ 时，按 $\mathbf{J}_{\mathbf{g}}$ 的特征值展开 $\log(1 + \lambda_i)$，可将离散对数行列式写成无穷迹级数：
+- **幂级数对数行列式**（i-ResNet）：当 $\|\mathbf{J}_{\mathbf{g}}\|_2 \le c < 1$ 时，按 $\mathbf{J}_{\mathbf{g}}$ 的特征值展开 $\log(1 + \lambda_i)$，可将离散对数行列式写成无穷迹级数：
   $$\log\det(\mathbf{I} + \mathbf{J}_{\mathbf{g}}) = \sum_{k=1}^\infty \frac{(-1)^{k+1}}{k}\operatorname{tr}\!\left(\mathbf{J}_{\mathbf{g}}^k\right)$$
 
 <!--en:87249839-->
@@ -745,34 +745,34 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
   $$\dot{\mathbf{a}}(t) = -\left(\frac{\partial\mathbf{f}}{\partial\mathbf{x}}\right)^{\!\top}\mathbf{a}(t) - \nabla_{\mathbf{x}}\ell(\mathbf{x}(t), \boldsymbol{\theta}, t), \qquad \mathbf{a}(T) = \nabla\ell_T(\mathbf{x}(T))$$
 
 <!--en:c16d833e-->
-- **动能与雅可比 Frobenius 正则化（RNODE）**：惩罚 $\ell(\mathbf{x}, \boldsymbol{\theta}, t) = \|\mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)\|^2 + \lambda\|\mathbf{J}(\mathbf{x}, t)\|_F^2$ 可避免弯曲、刚性轨迹，使自适应求解器的求值次数减少数个数量级。
+- **动能与雅可比 Frobenius 正则化**（RNODE）：惩罚 $\ell(\mathbf{x}, \boldsymbol{\theta}, t) = \|\mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)\|^2 + \lambda\|\mathbf{J}(\mathbf{x}, t)\|_F^2$ 可避免弯曲、刚性轨迹，使自适应求解器的求值次数减少数个数量级。
 
 <!--en:2bf2e644-->
-::: {.slide title="概念检验：表达能力、伴随与密度"}
+::: {.slide title="概念自测：表达能力、伴随与密度"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:5301bcce-->
-检验你对神经常微分方程与连续归一化流的理解：
+检验对神经常微分方程与连续归一化流的理解：
 
 <!--en:acdd2a93-->
 1. **一维流障碍**：为何单层残差块 $x \mapsto x - 3x = -2x$ 可以翻转实数线的方向，而 $\mathbb{R}$ 上没有任何利普希茨神经 ODE $\dot{x} = f(x, t)$ 能实现 $(-1, 1) \mapsto (2, -2)$？
 
 <!--en:179fb183-->
-2. **检查点 vs. 反向重积分**：在含快衰减模态 $\lambda = 50$、时长 $T = 1$ 的系统上，为何激活检查点保持稳定，而反向状态重积分会丢掉 `float64` 的全部 16 位精度？
+2. **检查点与反向重积分**：在含快衰减模态 $\lambda = 50$、时长 $T = 1$ 的系统上，为何激活检查点保持稳定，而反向状态重积分会丢掉 `float64` 的全部 16 位精度？
 
 <!--en:dbfb637a-->
 3. **迹估计量选择**：对于对角雅可比矩阵 $\mathbf{J} = \mathrm{diag}(c_1, \ldots, c_d)$，单个 **Rademacher** Hutchinson 探针 $\boldsymbol{\epsilon}^\top\mathbf{J}\boldsymbol{\epsilon}$ 的方差是多少？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:45690742-->
 1. 在一维中，$-1$ 与 $+1$ 的连续轨迹若要反序，必在某个中间时刻 $s \in (0, T)$ 相交，违背 Picard–Lindelöf 唯一性定理。而 $hL = 3 > 1$ 的离散步可以直接一步跨越原点。
 
 <!--en:f71290ac-->
-2. 检查点在前向遍历时保存状态，且仅沿时间**前向**重算短分段（$e^{-50\Delta t}$ 会收缩误差），从不反向积分，从而避免 $e^{+50T} \approx 5 \times 10^{21}$ 放大舍入误差。
+2. 检查点在前向传播中保存状态，且仅沿时间**前向**重算短分段（$e^{-50\Delta t}$ 会收缩误差），从不反向积分，从而避免 $e^{+50T} \approx 5 \times 10^{21}$ 放大舍入误差。
 
 <!--en:18858dd5-->
 3. **零**。对对角矩阵，所有 $i \ne j$ 均有 $S_{ij} = 0$，且 $\sum_i \epsilon_i^2 c_i = \sum_i (\pm 1)^2 c_i = \sum_i c_i = \operatorname{tr}(\mathbf{J})$，单个 Rademacher 探针即可精确求得迹。
@@ -799,4 +799,4 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 | **瞬时对数密度** | $\frac{d}{dt}\log p_t(\mathbf{x}(t)) = -\operatorname{tr}\!\left(\frac{\partial\mathbf{f}}{\partial\mathbf{x}}\right) = -\nabla\cdot\mathbf{f}$ | 用一维迹的路径积分替代 $O(d^3)$ 离散雅可比行列式 |
 
 <!--en:f671b1a5-->
-| **Hutchinson 迹（FFJORD）** | $\operatorname{tr}(\mathbf{J}) = \mathbb{E}\!\left[\boldsymbol{\epsilon}^\top\mathbf{J}\boldsymbol{\epsilon}\right]$（$\epsilon_i \in \{\pm 1\}$） | 每步 1 次 VJP 得无偏迹估计；Rademacher 探针消除对角方差 |
+| **Hutchinson 迹**（FFJORD） | $\operatorname{tr}(\mathbf{J}) = \mathbb{E}\!\left[\boldsymbol{\epsilon}^\top\mathbf{J}\boldsymbol{\epsilon}\right]$（$\epsilon_i \in \{\pm 1\}$） | 每步 1 次 VJP 得无偏迹估计；Rademacher 探针消除对角方差 |

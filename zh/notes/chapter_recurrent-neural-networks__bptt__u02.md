@@ -1,0 +1,2 @@
+- `1eb79e18`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `657be6de`: glossary alignment & exact math phrasing: 'with probability one' -> '以概率 1'

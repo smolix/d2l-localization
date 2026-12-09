@@ -77,7 +77,7 @@
 * Hugging Face Papers 的每日精选，替代每天涌入数百篇论文的原始 arXiv 列表。
 
 <!--en:288c3869-->
-* 一份行业通讯，例如吴恩达的 [*The Batch*](https://www.deeplearning.ai/the-batch/)、Jack Clark 的 [*Import AI*](https://importai.substack.com/)，或 Sebastian Raschka 的 [*Ahead of AI*](https://magazine.sebastianraschka.com/)。
+* 一份行业通讯，例如 Andrew Ng 的 [*The Batch*](https://www.deeplearning.ai/the-batch/)、Jack Clark 的 [*Import AI*](https://importai.substack.com/)，或 Sebastian Raschka 的 [*Ahead of AI*](https://magazine.sebastianraschka.com/)。
 
 <!--en:8772f5e3-->
 * 系统方向关注 [GPU MODE](https://github.com/gpu-mode/lectures) 课程与社区，开放研究方向关注 [EleutherAI 社区](https://www.eleuther.ai/community)。
@@ -176,16 +176,16 @@ Hub 仓库本质上是 Git 仓库，只要作者推送新提交，`main` 分支�
 [讨论](https://d2l.discourse.group/t/36845)
 
 <!--en:76552394-->
-生态系统：预训练模型、数据集、排行榜与供应链安全<br>**模型中心 · FineWeb 与 DataComp · 基准污染 · Arena Elo · 提交锁定 · safetensors vs. pickle · 许可证**
+生态系统：预训练模型、数据集、排行榜与供应链安全<br>**模型中心 · FineWeb 与 DataComp · 基准污染 · Arena Elo · 提交锁定 · safetensors 与 pickle · 许可证**
 
 <!--en:5722cf67-->
 ::: {.slide title="外部产物即供应链依赖"}
 
 <!--en:e02fdbdc-->
-[研究动机]{.kicker}
+[动机]{.kicker}
 
 <!--en:14a8fba9-->
-- **1. 发现与领域选型**：从逾 300 万公开检查点中筛选短名单，并核验榜单分数在你自有领域数据上是否依然成立。
+- **1. 发现与领域选型**：从逾 300 万公开检查点中筛选短名单，并核验榜单分数在自有领域数据上是否依然成立。
 
 <!--en:fccf1f95-->
 - **2. 逐位身份与可复现性**：锁定权重、配置与分词器对应的精确 40 位 Git 提交 SHA，确保六个月后运行结果分毫不差。
@@ -230,7 +230,7 @@ Hub 仓库本质上是 Git 仓库，只要作者推送新提交，`main` 分支�
 - **主要发现渠道**：**arXiv**（`cs.LG`、`cs.CL`、`cs.CV`）、**Hugging Face Papers**（直接关联预印本、权重、数据集与 GitHub 代码）以及 **Semantic Scholar / alphaXiv**。
 
 <!--en:77cfe49d-->
-- **Papers with Code 的教训（2025 年 7 月关闭）**：中心化基准索引可能随时下线——切勿让构建或评测流水线依赖单一外部网站持续在线。
+- **Papers with Code 的教训**（2025 年 7 月关闭）：中心化基准索引可能随时下线——切勿让构建或评测流水线依赖单一外部网站持续在线。
 
 <!--en:e37abf3d-->
 ::: {.slide title="为何静态排行榜会老化与饱和"}
@@ -239,7 +239,7 @@ Hub 仓库本质上是 Git 仓库，只要作者推送新提交，`main` 分支�
 [基准衰减]{.kicker}
 
 <!--en:70a153c2-->
-- **三种衰减机制（古德哈特定律）**：网页抓取导致的测试集污染、在数千个检查点融合上的选择过拟合，以及有缺陷单元测试上的天花板饱和。
+- **三种衰减机制**（古德哈特定律）：网页抓取导致的测试集污染、在数千个检查点融合上的选择过拟合，以及有缺陷单元测试上的天花板饱和。
 
 <!--en:c6e0f98e-->
 - **标志性退役**：静态 **Open LLM Leaderboard** 因任务饱和于 2025 年退役，**SWE-bench Verified** 被抗污染的 **SWE-bench Pro** 取代（2026 年 2 月）。
@@ -266,7 +266,7 @@ Hub 仓库本质上是 Git 仓库，只要作者推送新提交，`main` 分支�
 - **样本量要求**：$+20$ 的 Elo 差距（$52.9\%$ 胜率）需要 **$v \ge (347/10)^2 \approx 1{,}204$ 次直接对决投票**才能刚刚达到 $2\,\text{SE}$。
 
 <!--en:0d249d00-->
-- **领域混合逆转**：在全局领先 $+20$ Elo 的模型，在匹配你领域任务的 $10\%$ 提示词上仍可能输掉 **$40\%\text{--}60\%$**。
+- **领域混合逆转**：在全局领先 $+20$ Elo 的模型，在匹配目标领域任务的 $10\%$ 提示词上仍可能输掉 **$40\%\text{--}60\%$**。
 
 <!--en:5c9dca94-->
 ::: {.slide title="面向具体任务的评测纪律"}
@@ -293,19 +293,19 @@ Hub 仓库本质上是 Git 仓库，只要作者推送新提交，`main` 分支�
 一个“模型”绝不只是一个权重张量文件——要复现其预测，必须在不可变修订版上同时锁定五个耦合组件：
 
 <!--en:490035e7-->
-- **1. 配置文件（`config.json`、`generation_config.json`）**：架构超参数、RoPE 缩放以及默认采样/停止词元。
+- **1. 配置文件**（`config.json`、`generation_config.json`）：架构超参数、RoPE 缩放以及默认采样/停止词元。
 
 <!--en:33d6d0b8-->
-- **2. 权重（`*.safetensors`）**：精确数值数据类型或量化格式下的张量参数。
+- **2. 权重**（`*.safetensors`）：精确数值数据类型或量化格式下的张量参数。
 
 <!--en:da602b6f-->
-- **3. 预处理与分词器（`tokenizer.json`、对话模板）**：词表合并规则、特殊词元 ID 以及系统/用户角色格式。
+- **3. 预处理与分词器**（`tokenizer.json`、对话模板）：词表合并规则、特殊词元 ID 以及系统/用户角色格式。
 
 <!--en:e544f7a4-->
-- **4. 文档与许可证（`README.md`、`LICENSE`）**：该修订版下的预期用途、评测结果与法律条款。
+- **4. 文档与许可证**（`README.md`、`LICENSE`）：该修订版下的预期用途、评测结果与法律条款。
 
 <!--en:ab1c100a-->
-- **5. 不可变修订版（40 位 Git SHA）**：将上述四个组件冻结在同一时间点。
+- **5. 不可变修订版**（40 位 Git SHA）：将上述四个组件冻结在同一时间点。
 
 <!--en:08d7f53a-->
 ::: {.slide title="锁定不可变修订版与记录清单" layout="tight"}
@@ -329,7 +329,7 @@ Hub 仓库都是 Git 仓库：`main` 分支、版本标签（`v1.0`）或拉取�
 [依赖锁定]{.kicker}
 
 <!--en:f80d8a47-->
-::: {.slide title="检查点安全：Pickle 风险 vs. Safetensors"}
+::: {.slide title="检查点安全：Pickle 风险与 Safetensors"}
 
 <!--en:ad78bed4-->
 [安全反序列化]{.kicker}
@@ -367,42 +367,42 @@ Hub 仓库都是 Git 仓库：`main` 分支、版本标签（`v1.0`）或拉取�
 <!--en:8f84d772-->
 - **每日与每周研究精选**：
   - **Hugging Face Papers**：每日社区精选预印本，直接关联代码与权重。
-  - **一份技术通讯**：例如 Sebastian Raschka 的 *Ahead of AI*、Jack Clark 的 *Import AI* 或吴恩达的 *The Batch*。
+  - **一份技术通讯**：例如 Sebastian Raschka 的 *Ahead of AI*、Jack Clark 的 *Import AI* 或 Andrew Ng 的 *The Batch*。
 
 <!--en:6a63e0dc-->
-- **系统、核函数与实证检验**：
+- **系统、内核与实验验证**：
   - **`r/LocalLLaMA` 与 `llama.cpp` 讨论区**：真实量化测试、吞吐量实测与复现报告。
-  - **GPU MODE 与 EleutherAI**：深入的核函数课程、分布式训练复盘与开放预训练研究。
+  - **GPU MODE 与 EleutherAI**：深入的内核课程、分布式训练复盘与开放预训练研究。
 
 <!--en:43c8a806-->
 - **引用准则**：用公告发现线索，但始终核验并引用一手论文、数据手册或模型卡。
 
 <!--en:c041d63c-->
-::: {.slide title="概念检验：排行榜、版本锁定与安全"}
+::: {.slide title="概念自测：排行榜、版本锁定与安全"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:e05a9405-->
-用以下三个问题检验你的供应链与评测判断力：
+用以下三个问题检验供应链与评测判断力：
 
 <!--en:d9f19391-->
 1. 两个模型在 Arena 排行榜上经过 $v = 400$ 次直接对决投票后相差 $15$ Elo 分。这一差距具有统计显著性吗？
 
 <!--en:b7e96963-->
-2. 你流水线中的每个仓库都锁定到了 40 位提交 SHA 并加载 `model.safetensors`。列举三个位于 Hub 仓库*之外*、仍会导致跨机器输出变化的因素。
+2. 流水线中的每个仓库都锁定到了 40 位提交 SHA 并加载 `model.safetensors`。列举三个位于 Hub 仓库*之外*、仍会导致跨机器输出变化的因素。
 
 <!--en:19f62a62-->
-3. 你检查 `openai-community/gpt2`（GPT-2 small，$124\text{M}$ 参数）的 `safetensors` 头部并汇总所有张量形状，得到 $\sim 137\text{M}$ 个数值。为何文件头部总数超过 $124\text{M}$？
+3. 检查 `openai-community/gpt2`（GPT-2 small，$124\text{M}$ 参数）的 `safetensors` 头部并汇总所有张量形状，得到 $\sim 137\text{M}$ 个数值。为何文件头部总数超过 $124\text{M}$？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:5f20bca3-->
 1. **不显著**。在 $v = 400$ 次投票下，标准误为 $\text{SE} \approx 347 / \sqrt{400} = 17.35$ Elo 分。$15$ 分差距不到 $1\,\text{SE}$（完全落在抽样噪声内）。
 
 <!--en:8e32f93a-->
-2. (i) **推理引擎/核函数版本与硬件浮点结合律**（CUDA/cuBLAS/vLLM 版本、GPU 架构、批量大小改变归约顺序）；(ii) **系统提示词/对话模板封装或运行时时钟/工具输出**；(iii) **未设种子或硬件相关的随机数采样**（`temperature > 0`）。
+2. (i) **推理引擎/内核版本与硬件浮点结合律**（CUDA/cuBLAS/vLLM 版本、GPU 架构、批量大小改变归约顺序）；(ii) **系统提示词/对话模板封装或运行时时钟/工具输出**；(iii) **未设种子或硬件相关的随机数采样**（`temperature > 0`）。
 
 <!--en:18602965-->
 3. 文件还保存了非参数缓冲区：12 层中每层形状为 $1 \times 1 \times 1024 \times 1024$ 的因果注意力掩码 `attn.bias`（$12 \times 1024^2 \approx 12.6\text{M}$ 个值），加上 124.4M 参数正好等于头部总数。

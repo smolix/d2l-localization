@@ -1,0 +1,15 @@
+- `aee8b43c`: Harmonize GPU memory capacity -> 显存容量 (matching slide #cba7b250)
+- `098f4fcb`: Fix 削减 G 倍 -> 按因子 G 压缩 (§4), move（uptraining）outside bold (§2.3), drop 我们的/进行; acknowledge math order
+- `e5952525`: Remove empty 进行 in 进行对比 per zh/style.md §1; acknowledge math order
+- `8a3f1ad0`: Fix ungrammatical 缩小 4× -> 压缩 4× per zh/style.md §4
+- `34edc0b3`: Remove empty 进行 in 进行测试 per zh/style.md §1; acknowledge math order
+- `5e43661f`: Place（MLA）outside bold delimiters per zh/style.md §2.3; acknowledge math order
+- `434460fc`: Fix Quarto table caption leading ': ' space per zh/style.md §6/§12.2
+- `dc081b09`: Remove 我们 from slide_text per zh/style.md §6
+- `89811416`: Canonical Concept Check slide title 概念自测：X + Roofline per zh/style.md §7.1 & §9.2
+- `579607ca`: Harmonize GPU cache memory -> 显存 per zh/style.md §7.1; acknowledge math order
+- `46176696`: Canonical Concept Check slide title 概念自测：X + Roofline per zh/style.md §7.1 & §9.2
+- `841e163f`: Use canonical glossary term 批量大小 for batch size
+- `c5e28c2c`: Harmonize logits -> logit per zh/style.md §3.1
+- `87d891f9`: Harmonize 计算受限 and 访存带宽受限 per zh/style.md §7.1
+- `755966f5`: Fix ungrammatical 缩小 G× -> 压缩 G× per zh/style.md §4

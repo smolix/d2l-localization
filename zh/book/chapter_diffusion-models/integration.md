@@ -8,7 +8,7 @@
 这一保证源于概率输运的*连续性方程*。由于每个条件高斯点云 $p_t(\mathbf{x} \mid \mathbf{x}_0)$ 在其条件速度下满足质量守恒，对 $p(\mathbf{x}_0)$ 取平均便表明边缘密度 $p_t$ 由后验平均速度 $\mathbf{u}_t(\mathbf{x})$ 输运。:citet:`song2021score` 通过这一*概率流 ODE* 表述确定性采样，而 :citet:`ho2020denoising` 则通过随机逆向马尔可夫链采样；正如我们将证明的，DDPM 的每一步祖先采样在一阶近似下恰好分解为概率流 ODE 的一步 Euler 更新加上当前噪声水平上的一步 Langevin 更新。本节推导这两种采样器，在路径无关的 $(\bar{\mathbf{x}}, \bar\sigma)$ 坐标中重写该 ODE，并在三峰混合分布上将训练好的网络与精确真值先知作对比。
 
 <!--en:ee3537de-->
-每节都作为独立笔记本运行，因此下方单元重建了 :numref:`sec_diffusion-gaussian-paths` 中所需的组件：三峰混合分布及其两条路径——保方差（VP）路径与线性路径。它同样定义了混合分布在任意点与噪声水平下的精确后验均值 $(\hat{\mathbf{x}}_0, \hat{\boldsymbol\epsilon})$，沿用上一节的命名 `oracle`。随后它重新训练两个网络，分别对应本节的两种采样器：用于概率流的线性路径速度模型，以及用于 DDPM 链的 VP 路径噪声模型。训练配方与上一节相同，但步数减半，两万步已足够。为此，该单元打印最后千步的平均训练损失，以便与上一节的损失下界（速度约 $4.9$、噪声约 $0.54$）对照。两个模型在单张 GPU 上合计约一分钟即可训完。
+每节都作为独立笔记本运行，因此下方单元重建了 :numref:`sec_diffusion-gaussian-paths` 中所需的组件：三峰混合分布及其两条路径——保方差（VP）路径与线性路径。它同样定义了混合分布在任意点与噪声水平下的精确后验均值 $(\hat{\mathbf{x}}_0, \hat{\boldsymbol\epsilon})$，沿用上一节的命名 `oracle`。随后它重新训练两个网络，分别对应本节的两种采样器：用于概率流的线性路径速度模型，以及用于 DDPM 链的 VP 路径噪声模型。训练方案与上一节相同，但步数减半，两万步已足够。为此，该单元打印最后千步的平均训练损失，以便与上一节的损失下界（速度约 $4.9$、噪声约 $0.54$）对照。两个模型在单张 GPU 上合计约一分钟即可训完。
 
 <!--en:3322648f-->
 两个损失均已触及各自下界：从回归角度看，两个网络已几乎没有余量可学。它们在真正关键的采样表现上距真值先知有多近，是本节后半部分的主题。
@@ -59,7 +59,7 @@ ODE 通常通过许多小段直线步来数值求解。*Euler 法*（:numref:`se
 任意分布都可视为点质量的混合，其轨迹在后验尚未决断之处弯曲。在 $t = 1$ 处，后验完全没有信息：纯噪声点丝毫不透露其源自哪个干净点，因此后验即先验，从而
 
 <!--en:bfa66923-->
-于是步长为 1 的单步 Euler 更新会把所有起点都送往数据均值。对我们的混合分布，未运行代码即可算出终点：$0.5\,(-2.5, -1.5) + 0.3\,(2.5, -1.5) + 0.2\,(0, 2.5) = (-0.5, -0.7)$——一个位于模式之间、距最近模式超过四个标准差的空区点。为观察增加步数的效果，我们从五个固定起点（原点及距原点 $1.5$ 的四个点）出发，在混合分布线性路径的精确场 `mix.velocity` 上分别运行 1 步、10 步与 100 步 Euler 法。
+于是步长为 1 的单步 Euler 更新会把所有起点都送往数据均值。对该混合分布，未运行代码即可算出终点：$0.5\,(-2.5, -1.5) + 0.3\,(2.5, -1.5) + 0.2\,(0, 2.5) = (-0.5, -0.7)$——一个位于模式之间、距最近模式超过四个标准差的空区点。为观察增加步数的效果，我们从五个固定起点（原点及距原点 $1.5$ 的四个点）出发，在混合分布线性路径的精确场 `mix.velocity` 上分别运行 1 步、10 步与 100 步 Euler 法。
 
 <!--en:29bfa2e1-->
 1 步列与预测完全吻合：五个起点全部落在没有数据的 $(-0.50, -0.70)$ 上。10 步时，每个起点均已进入某个模式，距 100 步终点在约 $0.2$ 以内，且总是偏在靠近数据均值的内侧（粗步长残留了少许单步误差）。再看每个起点到达了*哪个*模式：原点及其下方与左侧的起点均落入最重模式，右侧起点落入右侧模式，上方起点落入顶部模式。这正是质量守恒在起作用：标准高斯的一半必须落入权重为二分之一的模式，因此该模式占据了最大的起点吸引域（此处包含了高斯中心）。终点也并非都落在模式中心：原点终止于 $(-1.98, -1.30)$，距该模式中心约一个标准差。概率流是从噪声到数据的映射，每个起点都对应着独一无二的样本。
@@ -143,10 +143,10 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 在两种采样器中，训练好的网络与精确真值先知仅在 20,000 个初始点的 $0.2\%$ 至 $0.5\%$ 上走向不同模式，且每次网络运行的模式权重与配对先知运行之差均在 $0.004$ 以内（与二项标准误 $\approx 0.0035$ 同量级）。两种采样器也均匹配真实数据的散布度（差距在 $0.01$ 以内）与离群比例（$\approx 1.1\%$，即高斯分布超出 $3s$ 的尾部概率）。
 
 <!--en:04b63e24-->
-在混合分布上运行 100–200 步时，确定性 ODE 与随机祖先链取得了几乎相同的分布精度。二者的差异在于结构性质：概率流 ODE 定义了噪声 $\mathbf{x}_1$ 与数据 $\mathbf{x}_0$ 之间的确定性可逆双射，支持潜空间插值与精确似然计算；而祖先链注入的 Langevin 噪声可在沿途抑制离散化或分数误差（:numref:`sec_diffusion-samplers`）。:numref:`tab_diffusion_models` 总结了本章主要生成模型如何组合路径、目标与采样器。
+在混合分布上运行 100～200 步时，确定性 ODE 与随机祖先链取得了几乎相同的分布精度。二者的差异在于结构性质：概率流 ODE 定义了噪声 $\mathbf{x}_1$ 与数据 $\mathbf{x}_0$ 之间的确定性可逆双射，支持潜在空间插值与精确似然计算；而祖先链注入的 Langevin 噪声可在沿途抑制离散化或分数误差（:numref:`sec_diffusion-samplers`）。:numref:`tab_diffusion_models` 总结了本章主要生成模型如何组合路径、目标与采样器。
 
 <!--en:7f7788bc-->
-:本章的生成模型：训练网络所用的目标与路径，以及生成数据所用的采样器。
+: 本章的生成模型：训练网络所用的目标与路径，以及生成数据所用的采样器。
 
 <!--en:49e62904-->
 | 模型 | 目标与路径 | 采样器 | 所在章节 |
@@ -161,7 +161,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 | DDPM | VP 路径上的 $\boldsymbol\epsilon$ | 祖先链或概率流 ODE | :numref:`sec_diffusion-gaussian-paths`、本节 |
 
 <!--en:b4f11a93-->
-| 流匹配、校正流 | 线性路径上的 $\boldsymbol\epsilon - \mathbf{x}_0$ | 概率流 ODE 上的 Euler 步 | :numref:`sec_diffusion-gaussian-paths`、本节 |
+| 流匹配、矫正流 | 线性路径上的 $\boldsymbol\epsilon - \mathbf{x}_0$ | 概率流 ODE 上的 Euler 步 | :numref:`sec_diffusion-gaussian-paths`、本节 |
 
 <!--en:23f12ad9-->
 | $\mathbf{v}$-预测 | 余弦路径上的 $\mathbf{v}$ | 两者皆可 | :numref:`sec_diffusion-gaussian-paths`、:numref:`sec_diffusion-design-space` |
@@ -176,7 +176,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 ## 小结
 
 <!--en:5d8ea303-->
-边缘速度 $\mathbf{u}_t(\mathbf{x}) = \mathbb{E}[\dot\alpha_t \mathbf{x}_0 + \dot\sigma_t \boldsymbol\epsilon \mid \mathbf{x}_t = \mathbf{x}]$ 与边缘密度 $p_t$ 共同满足连续性方程 $\partial_t p_t + \nabla \cdot (p_t \mathbf{u}_t) = 0$，因此将概率流 ODE $d\mathbf{x}/dt = \mathbf{u}_t(\mathbf{x})$ 从 $t = 1$ 积分至 $t = 0$ 即可在保持模式权重的前提下把 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 输运至 $p_0$。虽然从 $t = 1$ 到 $t = 0$ 的单步 Euler 更新会把所有起点坍缩至数据均值 $\mathbb{E}[\mathbf{x}_0]$，但在重缩放坐标 $\bar{\mathbf{x}} = \mathbf{x}/\alpha_t$ 与 $\bar\sigma = \sigma_t/\alpha_t$ 下，每条高斯路径都化为同一个 ODE $d\bar{\mathbf{x}}/d\bar\sigma = \hat{\boldsymbol\epsilon}$，其 Euler 步写作 $\mathbf{x}_s = \alpha_s \hat{\mathbf{x}}_0 + \sigma_s \hat{\boldsymbol\epsilon}$。在步方差 $\beta$ 的一阶近似下，DDPM 的随机祖先步分解为这一概率流 Euler 步加上 $p_t$ 上的一步 Langevin 更新，对应于 Anderson 逆时 SDE 的 Euler–Maruyama 离散化。
+边缘速度 $\mathbf{u}_t(\mathbf{x}) = \mathbb{E}[\dot\alpha_t \mathbf{x}_0 + \dot\sigma_t \boldsymbol\epsilon \mid \mathbf{x}_t = \mathbf{x}]$ 与边缘密度 $p_t$ 共同满足连续性方程 $\partial_t p_t + \nabla \cdot (p_t \mathbf{u}_t) = 0$，因此将概率流 ODE $d\mathbf{x}/dt = \mathbf{u}_t(\mathbf{x})$ 从 $t = 1$ 积分至 $t = 0$ 即可在保持模式权重的前提下把 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 输运至 $p_0$。虽然从 $t = 1$ 到 $t = 0$ 的单步 Euler 更新会把所有起点坍缩至数据均值 $\mathbb{E}[\mathbf{x}_0]$，但在重缩放坐标 $\bar{\mathbf{x}} = \mathbf{x}/\alpha_t$ 与 $\bar\sigma = \sigma_t/\alpha_t$ 下，每条高斯路径都化为同一个 ODE $d\bar{\mathbf{x}}/d\bar\sigma = \hat{\boldsymbol\epsilon}$，其 Euler 步写作 $\mathbf{x}_s = \alpha_s \hat{\mathbf{x}}_0 + \sigma_s \hat{\boldsymbol\epsilon}$。在步方差 $\beta$ 的一阶近似下，DDPM 的随机祖先步分解为这一概率流 Euler 步加上 $p_t$ 上的一步 Langevin 更新，对应于 Anderson 反向时间 SDE 的 Euler–Maruyama 离散化。
 
 <!--en:2294243a-->
 ## 练习
@@ -220,7 +220,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 [讨论](https://d2l.discourse.group/t/36889)
 
 <!--en:b17891ec-->
-逆时积分：ODE 与祖先链<br>**连续性方程 · 概率流 ODE · Euler 步与数据均值 · 路径无关坐标 · 祖先链与逆向 SDE**
+反向时间积分：ODE 与祖先链<br>**连续性方程 · 概率流 ODE · Euler 步与数据均值 · 路径无关坐标 · 祖先链与逆向 SDE**
 
 <!--en:acdd0d69-->
 ::: {.slide title="为何沿速度场积分能恢复模式权重"}
@@ -232,7 +232,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 - **固定水平 Langevin 失效**：局部分数 $\nabla\log p(\mathbf{x})$ 一旦抵达 $p$ 可维持其平稳，但无法在分隔模式的 $10\text{--}12$ 奈特深谷间提供全局通量。
 
 <!--en:e9eb191e-->
-- **从已知先验连续输运**：逆时积分将已知先验 $p_1 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 沿 $p_t$ 连续输运至 $p_0$。
+- **从已知先验连续输运**：反向时间积分将已知先验 $p_1 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 沿 $p_t$ 连续输运至 $p_0$。
 
 <!--en:d51d7799-->
 - **概率质量守恒**：由于轨迹既不凭空产生也不凭空消失，落入模式 $k$ 的高斯起点比例严格等于 $\pi_k$。
@@ -244,7 +244,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 [实验设置]{.kicker}
 
 <!--en:29220287-->
-为分离离散化误差与神经网络近似误差，我们将两个训练好的 `TimeMLP(256, 3)` 模型与精确混合 `oracle` 对比：
+为分离离散化误差与神经网络近似误差，将两个训练好的 `TimeMLP(256, 3)` 模型与精确混合 `oracle` 对比：
 
 <!--en:78aeab7a-->
 - **线性路径速度网络（`ema_v`）**：沿 $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ 在 $\boldsymbol\epsilon - \mathbf{x}_0$ 上训练，达到理论速度下界（$\approx 4.91$）。
@@ -382,7 +382,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 [随机逆向马尔可夫链]{.kicker}
 
 <!--en:bd265ff0-->
-- **一阶展开（$1/\sqrt{1-\beta} \approx 1 + \beta/2$）**：拆分 DDPM 逆向步的漂移项，揭示出两个同步进行的更新。
+- **一阶展开（$1/\sqrt{1-\beta} \approx 1 + \beta/2$）**：拆分 DDPM 逆向步的漂移项，揭示出两项同步更新。
 
 <!--en:32226540-->
 - **结构洞见**：每步祖先采样等于 **1 步概率流 ODE Euler 更新**（输运 $p_t \to p_s$）加上 **1 步 Langevin MCMC 更新**（抑制离群漂移误差）。
@@ -394,7 +394,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 [Anderson 时间反演定理（1982）]{.kicker}
 
 <!--en:a36fd7ae-->
-- **逆时 SDE（随机）**：由 DDPM 祖先链离散化；新鲜布朗噪声 $g(t)\,d\bar{\mathbf{W}}$ 持续混合轨迹并抑制分数误差。
+- **反向时间 SDE（随机）**：由 DDPM 祖先链离散化；新鲜布朗噪声 $g(t)\,d\bar{\mathbf{W}}$ 持续混合轨迹并抑制分数误差。
 
 <!--en:70b7777f-->
 - **概率流 ODE（确定性）**：去掉 $g\,d\bar{\mathbf{W}}$ 并将分数项减半（$g^2 \to \frac{1}{2}g^2$），定义共享完全相同边缘分布 $p_t(\mathbf{x})$ 的可逆双射 $\mathbf{x}_1 \leftrightarrow \mathbf{x}_0$。
@@ -406,7 +406,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 [祖先链对比概率流 ODE]{.kicker}
 
 <!--en:d2bf15aa-->
-我们从 $20{,}000$ 个共享高斯起点 $\mathbf{x}_1$ 出发运行 $200$ 步祖先采样（VP 上的 `ema_eps`）与 $100$ 步 Euler ODE（线性路径上的 `ema_v`），并以相同起点与相同注入噪声的精确 `oracle` 运行配对对照：
+从 $20{,}000$ 个共享高斯起点 $\mathbf{x}_1$ 出发运行 $200$ 步祖先采样（VP 上的 `ema_eps`）与 $100$ 步 Euler ODE（线性路径上的 `ema_v`），并以相同起点与相同注入噪声的精确 `oracle` 运行配对对照：
 
 <!--en:bf6d6c11-->
 ::: {.slide title="混合分布上 ODE 与祖先采样器对比"}
@@ -424,7 +424,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 - **模式权重落入抽样误差内**：200 步祖先链与 100 步 Euler ODE 均在 $\le 0.004$（$\approx 1\,\mathrm{SE}$）内匹配先知的模式权重，类内散布差距在 $0.01$ 以内，离群比例 $\approx 1.1\%$。
 
 <!--en:37500ae2-->
-- **确定性映射对比随机校正**：ODE 将每个初始 $\mathbf{x}_1$ 确定性地映射到唯一 $\mathbf{x}_0$（支持 §{sec_diffusion-samplers} 中的反演与潜空间插值），而祖先链在每步注入 Langevin 噪声。
+- **确定性映射对比随机校正**：ODE 将每个初始 $\mathbf{x}_1$ 确定性地映射到唯一 $\mathbf{x}_0$（支持 §{sec_diffusion-samplers} 中的反演与潜在空间插值），而祖先链在每步注入 Langevin 噪声。
 
 <!--en:aef88098-->
 ::: {.slide title="综合：第 §{num:chap_diffusion} 章的生成模型"}
@@ -448,22 +448,22 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 | **DDPM**（Ho 等，2020） | 线性 $\beta$ VP（$\alpha_t^2 + \sigma_t^2 = 1$） | 噪声 $\boldsymbol\epsilon$ | 祖先链（逆向 SDE） | §{sec_diffusion-gaussian-paths}–§{num:sec_diffusion-integration} |
 
 <!--en:8c841b56-->
-| **流匹配 / 校正流** | 线性 $(1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ | 速度 $\boldsymbol\epsilon - \mathbf{x}_0$ | 概率流 ODE 上的 Euler / Heun | §{sec_diffusion-gaussian-paths}–§{num:sec_diffusion-samplers} |
+| **流匹配 / 矫正流** | 线性 $(1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ | 速度 $\boldsymbol\epsilon - \mathbf{x}_0$ | 概率流 ODE 上的 Euler / Heun | §{sec_diffusion-gaussian-paths}–§{num:sec_diffusion-samplers} |
 
 <!--en:e0f5b193-->
 | **$\mathbf{v}$-预测**（Salimans 与 Ho） | 余弦 VP（$\cos\frac{\pi t}{2}, \sin\frac{\pi t}{2}$） | 角速度 $\mathbf{v} = \alpha_t\boldsymbol\epsilon - \sigma_t\mathbf{x}_0$ | ODE 或祖先采样器 | §{sec_diffusion-gaussian-paths}、§{sec_diffusion-design-space} |
 
 <!--en:9174e2c5-->
-| **EDM**（Karras 等，2022） | VE 坐标 $\bar{\mathbf{x}} = \mathbf{x}_0 + \bar\sigma\boldsymbol\epsilon$ | 预处理干净点 $\hat{\mathbf{x}}_0$ | $\bar\sigma^{1/\rho}$ 网格上的二阶 Heun | §{sec_diffusion-samplers}–§{num:sec_diffusion-design-space} |
+| **EDM**（Karras 等，2022） | VE 坐标 $\bar{\mathbf{x}} = \mathbf{x}_0 + \bar\sigma\boldsymbol\epsilon$ | 经预条件的干净点 $\hat{\mathbf{x}}_0$ | $\bar\sigma^{1/\rho}$ 网格上的二阶 Heun | §{sec_diffusion-samplers}–§{num:sec_diffusion-design-space} |
 
 <!--en:c2d81b72-->
-::: {.slide title="概念检验：输运、Euler 步与 SDE 拆分"}
+::: {.slide title="概念自测：输运、Euler 步与 SDE 拆分"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:99f18c36-->
-检验你对逆时积分与采样器机制的理解：
+自测对反向时间积分与采样器机制的理解：
 
 <!--en:763156f3-->
 1. **从纯噪声出发的单步 Euler**：在均值 $(-2.5, -1.5)$、$(2.5, -1.5)$、$(0, 2.5)$、权重 $(0.5, 0.3, 0.2)$ 的三峰混合分布上，单步 Euler 更新 $\mathbf{x}_0 = \mathbf{x}_1 - \mathbf{u}_1(\mathbf{x}_1)$ 会将任意初始点 $\mathbf{x}_1$ 送往何处？
@@ -475,7 +475,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 3. **为何逆向 SDE 与概率流 ODE 共享边缘分布**：逆向 SDE 与概率流 ODE 的反向步相差哪一项？为何该项不改变 $p_t$？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:a0401291-->
 1. 由于 $\mathbf{u}_1(\mathbf{x}_1) = \mathbf{x}_1 - \mathbb{E}[\mathbf{x}_0]$，每个起点 $\mathbf{x}_1$ 都坍缩到全局数据均值 $\mathbb{E}[\mathbf{x}_0] = 0.5(-2.5, -1.5) + 0.3(2.5, -1.5) + 0.2(0, 2.5) = \mathbf{(-0.50, -0.70)}$。
@@ -487,7 +487,7 @@ DDPM 采用另一种采样方式：运行 :numref:`fig_diffusion-forward-reverse
 3. 二者的反向步相差 $\frac{1}{2}g(t)^2\nabla \log p_t(\mathbf{x})\,\Delta t + g(t)\sqrt{\Delta t}\,\mathbf{z}$，这是步长 $h = g(t)^2\Delta t$ 的无穷小 **Langevin 步**，其平稳分布正是 $p_t$。
 
 <!--en:4ef7ab1b-->
-::: {.slide title="小结：逆时积分机制"}
+::: {.slide title="小结：反向时间积分机制"}
 
 <!--en:c5a222f8-->
 [核心要点]{.kicker}

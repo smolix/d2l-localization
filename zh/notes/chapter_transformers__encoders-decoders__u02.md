@@ -1,0 +1,6 @@
+- `4a3c302e`: Use unspaced en dash – in 视觉–语言; acknowledge intentional Chinese math-clause order
+- `0c7e1bbf`: Remove empty 对...进行训练 per zh/style.md §1
+- `b699e535`: Use unspaced en dash – in 编码器-解码器 and tighten register per zh/style.md §1 & §2.1
+- `aca49938`: Move（MLM）outside bold delimiters (§2.3) and use en dash – in 编码器-解码器
+- `bf5e822e`: Harmonize logits -> logit per zh/style.md §3.1 & §7.3 #5; acknowledge Chinese clause order
+- `3b90a346`: Remove unnecessary 我们的 in exercise prose per zh/style.md §1

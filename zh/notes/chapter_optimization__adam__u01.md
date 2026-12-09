@@ -1,0 +1,3 @@
+- `93b5e1ac`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `3b357688`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `78de294a`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')

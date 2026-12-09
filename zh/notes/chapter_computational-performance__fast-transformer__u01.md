@@ -1,0 +1,35 @@
+- `5f655c8f`: Replace empty 进行 with 执行 (§1.1), use invariant Tensor Core (§3.1), and preserve 张量.
+- `22c84e42`: Harmonize 'pre-norm' as 前置规范化 (with memory-precision.md) and retain invariant identifier RMSNorm (zh-Hans.jsonl).
+- `b619a793`: Harmonize Roofline 'compute-bound regime' as 计算受限区间 across Chapter 13.
+- `ca239df1`: Retain singular lowercase Latin invariant logit instead of 对数几率 per zh/style.md §3.1, decisions.md & zh-Hans.jsonl.
+- `4ee7e692`: Retain invariant identifier RMSNorm per zh/style.md §3.1 & zh-Hans.jsonl.
+- `50679eec`: Trim possessive 我们的 (§1.1) and retain invariant lowercase logit (§3.1).
+- `95653a90`: Replace possessive calque 我们的单步 with 该训练步 per zh/style.md §1.1.
+- `efbe0e70`: Retain singular lowercase Latin invariant logit instead of 对数几率 per zh/style.md §3.1, decisions.md & zh-Hans.jsonl.
+- `7b0effe6`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `42c8a73f`: Retain singular lowercase Latin invariant logit instead of 对数几率 per zh/style.md §3.1, decisions.md & zh-Hans.jsonl.
+- `b3a4b55f`: Retain singular lowercase Latin invariant logit instead of 对数几率 per zh/style.md §3.1, decisions.md & zh-Hans.jsonl.
+- `999eb9ad`: Replace empty 进行基准测试 with 做基准测试 (§1.1) and retain invariant lowercase logit (§3.1).
+- `a19098d0`: Retain singular lowercase Latin invariant logit instead of 对数几率 per zh/style.md §3.1, decisions.md & zh-Hans.jsonl.
+- `ec0b5f63`: Drop gratuitous 被 in 才能摊薄 per zh/style.md §1.1.
+- `0daa2ff8`: Use canonical glossary term 批量大小 for 'batch size 64'.
+- `e03485ba`: Drop conversational 请 in instructional prose per zh/style.md §7.2.
+- `08549914`: Retain invariant RMSNorm and harmonize 'bandwidth-bound' as 访存带宽受限 in prose across Chapter 13.
+- `37418439`: Drop gratuitous 被 in 都重算一次 per zh/style.md §1.1.
+- `280ca79a`: Retain singular lowercase Latin invariant logit instead of 对数几率 per zh/style.md §3.1, decisions.md & zh-Hans.jsonl.
+- `de8f8c35`: Use canonical glossary term 前向传播 for 'forward-pass'.
+- `f5812e3c`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `9f2dd1c3`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `f8177a47`: Remove first-person possessive 我们的 from slide_text per zh/style.md §1.2 & §9.1.
+- `685a067c`: Retain singular lowercase Latin invariant logit instead of 对数几率 per zh/style.md §3.1, decisions.md & zh-Hans.jsonl.
+- `b54fa128`: Retain singular lowercase Latin invariant logit instead of 对数几率 per zh/style.md §3.1, decisions.md & zh-Hans.jsonl.
+- `6cffac25`: Replace colloquial passive 被藏住 with crisp written Chinese 得以掩盖 per zh/style.md §1.1.
+- `cc2e20e9`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `191eb09d`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing). Retain singular lowercase Latin invariant logit instead of 对数几率 per zh/style.md §3.1, decisions.md & zh-Hans.jsonl.
+- `b257f906`: Harmonize Roofline 'regimes' as 区间 across Chapter 13.
+- `f8ce5e5f`: Use invariant Tensor Core (§3.1) and canonical glossary term 吞吐量 for 'peak throughput'.
+- `b5d11595`: Tighten slide_title to <= 20 CJK-equivalent characters per zh/style.md §9.1.
+- `6cf45914`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.
+- `747a1da8`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.
+- `1ec3079a`: Use canonical glossary term 前向传播 for 'forward-pass'.
+- `8560b614`: Use canonical glossary term 前向传播 for 'standalone forward pass' and idiomatic 开销更低.

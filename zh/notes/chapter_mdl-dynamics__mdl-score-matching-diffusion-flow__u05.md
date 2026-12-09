@@ -1,0 +1,3 @@
+- `ca210c8e`: §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'
+- `5a8efb9c`: §1.1/§6 Bare imperative without 请 in exercise
+- `eef13283`: §1.1/§1.2/§6 Bare imperative without 请 and direct verb 采样 instead of 进行采样

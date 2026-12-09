@@ -99,13 +99,13 @@
     1. 除范数变化之外，这对 RNN 的梯度 :eqref:`eq_bptt_partial_L_ht` 意味着什么？
 
 <!--en:1eb79e18-->
-1. [code] **代码实现反向传播**。● 按 :numref:`sec_rnn-scratch` 在 `d2l.TimeMachine` 上训练 `d2l.RNNLMScratch`。利用练习 :exref:`ex_bptt-backward-pass-hand` 的单步梯度与递推公式，仅用张量运算实现其 `RNNScratch` 单元跨完整窗口的反向传播，起点为损失关于对数几率的梯度（:numref:`subsec_softmax_and_derivatives`）。在一个训练小批量上运行，并将算得的 `W_xh`、`W_hh` 与 `b_h` 梯度与自动微分结果对比。
+1. [code] **代码实现反向传播**。● 按 :numref:`sec_rnn-scratch` 在 `d2l.TimeMachine` 上训练 `d2l.RNNLMScratch`。利用练习 :exref:`ex_bptt-backward-pass-hand` 的单步梯度与递推公式，仅用张量运算实现其 `RNNScratch` 单元跨完整窗口的反向传播，起点为损失关于 logit 的梯度（:numref:`subsec_softmax_and_derivatives`）。在一个训练小批量上运行，并将算得的 `W_xh`、`W_hh` 与 `b_h` 梯度与自动微分结果对比。
 
     *改编自 CMU 11-785，[Homework 3 Part 1](https://deeplearning.cs.cmu.edu/F22/document/homework/HW3/HW3P1_F22.pdf)。*
 
 <!--en:657be6de-->
 1. [code] **非线性雅可比**。● 抽取一个随机对称 $100 \times 100$ 矩阵，将其重缩放至谱半径 $\rho \in \{0.9, 1.0, 1.1\}$，在对数纵轴上绘制其 $k^\textrm{th}$ 次幂范数 $\|\mathbf{J}^k\|$ 随 $k$ 的变化：如特征值所预测，呈现三条直线。随后离开对称线性情形。
-    1. 将对称矩阵换为按各谱半径缩放的一般非对称 $\mathbf{W}_\textrm{hh}$，绘制 $\|\mathbf{J}^k\|$ 随 $k$ 的变化。报告 $\rho = 0.9$ 时 $\|\mathbf{J}^k\|$ 的最大值及其出现的滞后位置。解释为何比值 $\|\mathbf{J}^k\| / \rho^k$ 可以大于 1，以及为何它随 $k$ 增大仍保持有界（随机矩阵几乎必然可对角化）。
+    1. 将对称矩阵换为按各谱半径缩放的一般非对称 $\mathbf{W}_\textrm{hh}$，绘制 $\|\mathbf{J}^k\|$ 随 $k$ 的变化。报告 $\rho = 0.9$ 时 $\|\mathbf{J}^k\|$ 的最大值及其出现的滞后位置。解释为何比值 $\|\mathbf{J}^k\| / \rho^k$ 可以大于 1，以及为何它随 $k$ 增大仍保持有界（随机矩阵以概率 1 可对角化）。
     1. 回到对称 $\mathbf{W}_\textrm{hh}$，对单条序列（$\mathbf{H}_t \in \mathbb{R}^{1 \times h}$，输入 $\mathbf{X}_t$ 各元素独立采自 $\mathcal{N}(0, s^2)$）运行 $\tanh$ RNN：
        $$\mathbf{H}_t = \tanh(\mathbf{H}_{t-1}\mathbf{W}_\textrm{hh} + \mathbf{X}_t), \qquad \mathbf{H}_0 = \mathbf{0},$$
        分别在 $s = 0.1$ 与 $s = 1$ 下绘制沿轨迹的雅可比乘积 $\partial \mathbf{H}_j / \partial \mathbf{H}_{j-1}$ 的范数。非线性与输入尺度如何改变范数增长，为什么？
@@ -121,7 +121,7 @@
 [讨论](https://d2l.discourse.group/t/334)
 
 <!--en:e035fd62-->
-通过时间反向传播<br>**展开计算图 · 雅可比连乘 · 矩阵幂与谱半径 · 梯度消失与爆炸 · 截断 BPTT**
+通过时间反向传播<br>**展开计算图 · 雅可比连乘 · 矩阵幂与谱半径 · 梯度消失与梯度爆炸 · 截断 BPTT**
 
 <!--en:15559302-->
 ::: {.slide title="两个实证谜团背后同一数学根源"}
@@ -246,7 +246,7 @@
 [在已训练 RNN 上的实证探测]{.kicker}
 
 <!--en:250e4d3a-->
-为实测 §{sec_rnn} 训练好的语言模型（$d = 512, h = 128$、暂退法 $0.5$、裁剪阈值 $\theta = 1$）内部梯度能传多远，我们在 256 段长度 $L = 64$ 词元的验证片段上运行前向传播：
+为实测 §{sec_rnn} 训练好的语言模型（$d = 512, h = 128$、暂退法 $0.5$、裁剪阈值 $\theta = 1$）内部梯度能传多远，在 256 段长度 $L = 64$ 词元的验证片段上运行前向传播：
 
 <!--en:627e7c1f-->
 - **分离滞后 $k$ 灵敏度**：仅取末位 $t = L$ 的交叉熵损失，按 $\mathbf{G}_{t-1} = (\mathbf{G}_t \odot (1 - \mathbf{H}_t^2))\mathbf{W}_{\textrm{hh}}^\top$ 将 $\mathbf{G}_t$ 反向传播 64 步，不叠加中间输出损失。
@@ -351,7 +351,7 @@
 ::: {.slide title="概念自测：BPTT 雅可比、裁剪与状态分离"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:de28a550-->
 检验对矩阵幂、计算图分离与梯度视界的理解：
@@ -369,7 +369,7 @@
 ::: {.slide title="概念自测：BPTT 雅可比、裁剪与状态分离（答案）"}
 
 <!--en:929b7671-2-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:557b98b6-->
 **答案**：

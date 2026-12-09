@@ -1,0 +1,4 @@
+- `69a3e2c4`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `27761e91`: §3.1 retain lowercase 'softmax'
+- `a50fdd45`: §3.1 retain lowercase 'softmax'
+- `4ddd5f76`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)

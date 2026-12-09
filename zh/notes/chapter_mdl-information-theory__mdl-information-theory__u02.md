@@ -1,0 +1,8 @@
+- `17cce663`: Remove spurious space after full-width punctuation (§2.3)
+- `7c669841`: Remove spurious space after full-width punctuation (§2.3)
+- `f5ee3160`: Remove empty '进行' (§1.2)
+- `a0762d01`: Wrap appositive :eqref: in full-width parentheses (§2.4)
+- `b27a8d8d`: Retain canonical 'logit' (§3.1/decisions.md)
+- `36ed8790`: Compact slide_title (§6)
+- `1014f8e1`: Remove expository '我们的' on slide (§6/§7.2)
+- `13badb2c`: Retain canonical 'logit' and glossary term '数值稳定性'

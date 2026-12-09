@@ -1,0 +1,7 @@
+- `71d5728c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `3f6eb9b2`: glossary alignment: Exploding Gradients -> 梯度爆炸
+- `9ff7eb72`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `ed1edc1f`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `adcf8cc0`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `2ef06a9a`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `0b6a34a6`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

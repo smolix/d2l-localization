@@ -26,19 +26,19 @@
 回顾裁剪问题：最小化 $f(\mathbf{x}) = \tfrac12\|\mathbf{x} - \mathbf{x}_0\|^2$（其中 $\mathbf{x}_0 = (3, 4)$），受约束于 $g(\mathbf{x}) = \tfrac12(\|\mathbf{x}\|^2 - 1) \le 0$。在 $g$ 中加入因子 $\tfrac12$ 只是为了让其梯度恰好等于 $\mathbf{x}$。由 KKT 条件我们已经知道解为 $\mathbf{x}^\star = \mathbf{x}_0 / \|\mathbf{x}_0\| = (0.6, 0.8)$，最优值为 $p^\star = \tfrac12(5 - 1)^2 = 8$，最优乘子 $\lambda^\star = 4$ 由平稳性条件 $\nabla f(\mathbf{x}^\star) + \lambda^\star \mathbf{x}^\star = (-2.4, -3.2) + 4\,(0.6, 0.8) = \mathbf{0}$ 确定。
 
 <!--en:0bb19240-->
-现在任取乘子 $\lambda \ge 0$ 与任意可行点 $\mathbf{x}$。由于 $g(\mathbf{x}) \le 0$ 且 $\lambda \ge 0$，两者的乘积 $\lambda g(\mathbf{x})$ 非正，这意味着 $f(\mathbf{x}) + \lambda g(\mathbf{x}) \le f(\mathbf{x})$。将左端在整个 $\mathbb{R}^2$ 上最小化只会使其更小，因此该无约束极小值至多为 $f(\mathbf{x})$。既然这对所有可行点 $\mathbf{x}$ 都成立，对最优可行点 $\mathbf{x}$ 自然也成立：
+现在任取乘子 $\lambda \ge 0$ 与任意可行点 $\mathbf{x}$。由于 $g(\mathbf{x}) \le 0$ 且 $\lambda \ge 0$，两者的乘积 $\lambda g(\mathbf{x})$ 非正，这意味着 $f(\mathbf{x}) + \lambda g(\mathbf{x}) \le f(\mathbf{x})$。将左端在整个 $\mathbb{R}^2$ 上最小化只会使其更小，因此该无约束最小值至多为 $f(\mathbf{x})$。既然这对所有可行点 $\mathbf{x}$ 都成立，对最优可行点 $\mathbf{x}$ 自然也成立：
 
 <!--en:12379109-->
-让我们显式计算左端。被最小化的函数正是拉格朗日函数 $\mathcal{L}(\mathbf{x}, \lambda) = \tfrac12\|\mathbf{x} - \mathbf{x}_0\|^2 + \tfrac\lambda2(\|\mathbf{x}\|^2 - 1)$。对任意 $\lambda \ge 0$，它是关于 $\mathbf{x}$ 的凸二次函数，Hessian 矩阵为 $(1 + \lambda)\mathbf{I}$，因此其唯一极小值点出现在梯度 $(\mathbf{x} - \mathbf{x}_0) + \lambda \mathbf{x}$ 为零之处：$\mathbf{x}(\lambda) = \mathbf{x}_0 / (1 + \lambda)$。增大 $\lambda$ 会把 $\mathbf{x}_0$ 更强地向原点收缩。利用 $\mathbf{x}(\lambda) - \mathbf{x}_0 = -\lambda\mathbf{x}_0 / (1 + \lambda)$ 与 $\|\mathbf{x}_0\|^2 = 25$，将 $\mathbf{x}(\lambda)$ 代回拉格朗日函数，得 $\tfrac12\|\mathbf{x}(\lambda) - \mathbf{x}_0\|^2 = \tfrac{25}{2}\lambda^2/(1+\lambda)^2$ 以及 $\tfrac\lambda2\|\mathbf{x}(\lambda)\|^2 = \tfrac{25}{2}\lambda/(1+\lambda)^2$。合并这两个分式可约去一个因子 $(1 + \lambda)$，使极小值化为关于 $\lambda$ 的简洁函数：
+让我们显式计算左端。被最小化的函数正是拉格朗日函数 $\mathcal{L}(\mathbf{x}, \lambda) = \tfrac12\|\mathbf{x} - \mathbf{x}_0\|^2 + \tfrac\lambda2(\|\mathbf{x}\|^2 - 1)$。对任意 $\lambda \ge 0$，它是关于 $\mathbf{x}$ 的凸二次函数，Hessian 矩阵为 $(1 + \lambda)\mathbf{I}$，因此其唯一最小值点出现在梯度 $(\mathbf{x} - \mathbf{x}_0) + \lambda \mathbf{x}$ 为零之处：$\mathbf{x}(\lambda) = \mathbf{x}_0 / (1 + \lambda)$。增大 $\lambda$ 会把 $\mathbf{x}_0$ 更强地向原点收缩。利用 $\mathbf{x}(\lambda) - \mathbf{x}_0 = -\lambda\mathbf{x}_0 / (1 + \lambda)$ 与 $\|\mathbf{x}_0\|^2 = 25$，将 $\mathbf{x}(\lambda)$ 代回拉格朗日函数，得 $\tfrac12\|\mathbf{x}(\lambda) - \mathbf{x}_0\|^2 = \tfrac{25}{2}\lambda^2/(1+\lambda)^2$ 以及 $\tfrac\lambda2\|\mathbf{x}(\lambda)\|^2 = \tfrac{25}{2}\lambda/(1+\lambda)^2$。合并这两个分式可约去一个因子 $(1 + \lambda)$，使最小值化为关于 $\lambda$ 的简洁函数：
 
 <!--en:8ea99047-->
 这两项朝相反方向拉扯。随着 $\lambda$ 增大，第一项上升趋近 $12.5$，而来自 $g$ 中常数 $-\tfrac12$ 的第二项则线性下降趋于负无穷。最紧的下界位于这两种效应恰好平衡之处。
 
 <!--en:bf076653-->
-代入几个数值就能让这种平衡一目了然：$q(0) = 0$、$q(1) = 5.75$、$q(2) = 7.33$、$q(3) = 7.875$、$q(4) = 8$、$q(5) = 7.92$ 以及 $q(8) = 7.11$。其中每一个数值都是 $p^\star$ 的有效下界。求导得 $q'(\lambda) = \tfrac{25}{2(1 + \lambda)^2} - \tfrac12$，令其为零得 $(1 + \lambda)^2 = 25$，即 $\lambda = 4$。由于 $q''(\lambda) = -25/(1 + \lambda)^3 < 0$，$\lambda = 4$ 是唯一极大值点，取到 $q(4) = 10 - 2 = 8 = p^\star$。最紧的下界恰好等于真实最优值，而达到该下界的乘子正是 KKT 乘子。这认证了求解器的值 $8.01$ 距离最优不超过 $0.01$；即便未经优化的猜测如 $\lambda = 3$，也已经足以认证其距最优不超过 $0.135$。
+代入几个数值就能让这种平衡一目了然：$q(0) = 0$、$q(1) = 5.75$、$q(2) = 7.33$、$q(3) = 7.875$、$q(4) = 8$、$q(5) = 7.92$ 以及 $q(8) = 7.11$。其中每一个数值都是 $p^\star$ 的有效下界。求导得 $q'(\lambda) = \tfrac{25}{2(1 + \lambda)^2} - \tfrac12$，令其为零得 $(1 + \lambda)^2 = 25$，即 $\lambda = 4$。由于 $q''(\lambda) = -25/(1 + \lambda)^3 < 0$，$\lambda = 4$ 是唯一最大值点，取到 $q(4) = 10 - 2 = 8 = p^\star$。最紧的下界恰好等于真实最优值，而达到该下界的乘子正是 KKT 乘子。这认证了求解器的值 $8.01$ 距离最优不超过 $0.01$；即便未经优化的猜测如 $\lambda = 3$，也已经足以认证其距最优不超过 $0.135$。
 
 <!--en:f09aa88d-->
-为什么恰好在 $\lambda = 4$ 处击中了最优值？考察拉格朗日极小值点处的约束值：$g(\mathbf{x}(\lambda)) = \tfrac12\bigl(25/(1 + \lambda)^2 - 1\bigr)$。当 $\lambda < 4$ 时，乘子太弱，不足以将极小值点拉入单位圆盘内（例如 $\mathbf{x}(1) = (1.5, 2)$ 的范数为 $2.5$），因此 $g(\mathbf{x}(\lambda)) > 0$，所得下界反映的是一个不可行点。当 $\lambda > 4$ 时，乘子将极小值点拉得过于深入内部（例如 $\mathbf{x}(8)$ 的范数为 $\tfrac59$），使得 $\lambda g(\mathbf{x}(\lambda)) < 0$ 将下界重新拉低。恰好在 $\lambda = 4$ 处，极小值点 $\mathbf{x}(4) = (0.6, 0.8)$ 落在边界圆周上，惩罚项 $\lambda g(\mathbf{x}(\lambda))$ 归零，下界与一个可行点的目标值完全重合。
+为什么恰好在 $\lambda = 4$ 处击中了最优值？考察拉格朗日函数最小值点处的约束值：$g(\mathbf{x}(\lambda)) = \tfrac12\bigl(25/(1 + \lambda)^2 - 1\bigr)$。当 $\lambda < 4$ 时，乘子太弱，不足以将最小值点拉入单位圆盘内（例如 $\mathbf{x}(1) = (1.5, 2)$ 的范数为 $2.5$），因此 $g(\mathbf{x}(\lambda)) > 0$，所得下界反映的是一个不可行点。当 $\lambda > 4$ 时，乘子将最小值点拉得过于深入内部（例如 $\mathbf{x}(8)$ 的范数为 $\tfrac59$），使得 $\lambda g(\mathbf{x}(\lambda)) < 0$ 将下界重新拉低。恰好在 $\lambda = 4$ 处，最小值点 $\mathbf{x}(4) = (0.6, 0.8)$ 落在边界圆周上，惩罚项 $\lambda g(\mathbf{x}(\lambda))$ 归零，下界与一个可行点的目标值完全重合。
 
 <!--en:ff322069-->
 让我们在一组 $\lambda$ 网格点上将 $q(\lambda)$ 与 $p^\star$ 并排绘制，观察这些下界的形态。
@@ -68,7 +68,7 @@
 无需对 $f$、$g_i$ 或 $h_j$ 做任何假设——甚至不需要凸性或可微性——$q$ 就满足两条基本性质。
 
 <!--en:f61675fa-->
-**命题（对偶函数是凹函数）**。*对于任意原始问题，:eqref:`eq_mdl-opt-dual-function` 中的 $q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 均为凹函数。*
+**命题**（对偶函数是凹函数）。*对于任意原始问题，:eqref:`eq_mdl-opt-dual-function` 中的 $q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 均为凹函数。*
 
 <!--en:a6b2ddff-->
 **证明**。固定任意 $\mathbf{x} \in \mathcal{D}$。由于乘子以线性方式进入 $\mathcal{L}$，映射 $(\boldsymbol{\lambda}, \boldsymbol{\nu}) \mapsto \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu})$ 是仿射函数。对偶函数 $q$ 是这族仿射函数的逐点下确界。因此其**下方图**（hypograph）——即位于其图像上及图像下方的点集——是位于各仿射函数下方的半空间之交。由于任意凸集的交集仍为凸集，因此 $q$ 是凹函数。$\blacksquare$
@@ -77,10 +77,10 @@
 :numref:`fig_mdl-opt-dual-envelope` 为裁剪问题绘出了这一构造。每条虚线都是某个固定 $\mathbf{x}$ 的拉格朗日函数随 $\lambda$ 变化的直线，而 $q$ 则是处处位于所有虚线下方的下包络曲线。裁剪问题的目标恰好是凸的，但上述论证根本没有用到这一点：无论 $f$ 和 $g$ 的形状如何，一族直线的下包络永远是凹的。
 
 <!--en:8dd7c903-->
-![作为下包络的裁剪问题对偶函数。每个固定 $\mathbf{x}$ 贡献一条直线 $\lambda \mapsto \mathcal{L}(\mathbf{x}, \lambda)$（虚线），而 $q(\lambda)$ 是所有这些直线在 $\lambda$ 处的最低值。图中绘出的直线对应若干 $\lambda$ 值下的极小值点 $\mathbf{x}(\lambda) = \mathbf{x}_0/(1+\lambda)$，每条直线都在各自的 $\lambda$ 处与 $q$ 相切（圆点）。$\mathbf{x}^\star = \mathbf{x}(4)$ 对应的直线是水平的，因为 $g(\mathbf{x}^\star) = 0$；它在极大值 $d^\star = q(4) = p^\star = 8$ 处与 $q$ 相切。](../img/mdl-opt-dual-envelope.svg)
+![作为下包络的裁剪问题对偶函数。每个固定 $\mathbf{x}$ 贡献一条直线 $\lambda \mapsto \mathcal{L}(\mathbf{x}, \lambda)$（虚线），而 $q(\lambda)$ 是所有这些直线在 $\lambda$ 处的最低值。图中绘出的直线对应若干 $\lambda$ 值下的最小值点 $\mathbf{x}(\lambda) = \mathbf{x}_0/(1+\lambda)$，每条直线都在各自的 $\lambda$ 处与 $q$ 相切（圆点）。$\mathbf{x}^\star = \mathbf{x}(4)$ 对应的直线是水平的，因为 $g(\mathbf{x}^\star) = 0$；它在最大值 $d^\star = q(4) = p^\star = 8$ 处与 $q$ 相切。](../img/mdl-opt-dual-envelope.svg)
 
 <!--en:4cc68c5a-->
-**命题（弱对偶性）**。*若 $\mathbf{x}$ 可行且 $\boldsymbol{\lambda} \succeq 0$，则 $q(\boldsymbol{\lambda}, \boldsymbol{\nu}) \le f(\mathbf{x})$。从而*
+**命题**（弱对偶性）。*若 $\mathbf{x}$ 可行且 $\boldsymbol{\lambda} \succeq 0$，则 $q(\boldsymbol{\lambda}, \boldsymbol{\nu}) \le f(\mathbf{x})$。从而*
 
 <!--en:480fe1c0-->
 **证明**。对任意可行 $\mathbf{x}$ 和任意 $\boldsymbol{\lambda} \succeq 0$，有 $\lambda_i g_i(\mathbf{x}) \le 0$（因 $\lambda_i \ge 0$ 且 $g_i(\mathbf{x}) \le 0$）以及 $\nu_j h_j(\mathbf{x}) = 0$。因此，
@@ -104,7 +104,7 @@
 ### Slater 条件
 
 <!--en:ca1f9704-->
-**命题（Slater 条件蕴含强对偶性）**。*设问题为凸问题（$f$ 与每个 $g_i$ 均凸，每个 $h_j$ 均仿射）且满足 Slater 条件（:numref:`subsec_mdl-constraint-qualifications`）：存在位于 $\mathcal{D}$ 相对内部的可行点 $\bar{\mathbf{x}}$，对每条非仿射不等式约束 $g_i$ 满足 $g_i(\bar{\mathbf{x}}) < 0$。则 $d^\star = p^\star$，且只要 $p^\star$ 有限，对偶最优值必可达。*
+**命题**（Slater 条件蕴含强对偶性）。*设问题为凸问题（$f$ 与每个 $g_i$ 均凸，每个 $h_j$ 均仿射）且满足 Slater 条件（:numref:`subsec_mdl-constraint-qualifications`）：存在位于 $\mathcal{D}$ 相对内部的可行点 $\bar{\mathbf{x}}$，对每条非仿射不等式约束 $g_i$ 满足 $g_i(\bar{\mathbf{x}}) < 0$。则 $d^\star = p^\star$，且只要 $p^\star$ 有限，对偶最优值必可达。*
 
 <!--en:82193ac2-->
 这与 :numref:`subsec_mdl-kkt-conditions` 中为凸问题引入的约束规范完全相同：至少有一个点严格位于所有弯曲不等式约束的内部。（高维完整证明参见 :citet:`Boyd.Vandenberghe.2004` 第 5.3.2 节。）裁剪问题毫不费力地满足 Slater 条件：$f$ 与 $g$ 都是凸函数，且原点 $\mathbf{0}$ 满足 $g(\mathbf{0}) = -\tfrac12 < 0$。因此甚至在求任何导数之前，$q(4) = p^\star$ 就已得到保证。
@@ -122,7 +122,7 @@
 有了这幅几何图像，单条不等式约束下强对偶性的证明便豁然开朗。
 
 <!--en:84ceb212-->
-**证明（单条不等式约束且 $g(\bar{\mathbf{x}}) < 0$，$p^\star$ 有限）**。首先，$\mathcal{A}$ 是凸集。任取 $\mathcal{A}$ 中分别由 $\mathbf{x}_1$ 和 $\mathbf{x}_2$ 贡献的两点 $(u_1, t_1)$ 与 $(u_2, t_2)$，以及任意 $\theta \in [0, 1]$。由 $g$ 的凸性，中点 $\mathbf{x}_\theta = \theta\mathbf{x}_1 + (1 - \theta)\mathbf{x}_2$ 满足 $g(\mathbf{x}_\theta) \le \theta g(\mathbf{x}_1) + (1 - \theta) g(\mathbf{x}_2) \le \theta u_1 + (1 - \theta) u_2$，对 $f$ 同理。因此 $(u_1, t_1)$ 与 $(u_2, t_2)$ 的凸组合仍属于 $\mathcal{A}$。
+**证明**（单条不等式约束且 $g(\bar{\mathbf{x}}) < 0$，$p^\star$ 有限）。首先，$\mathcal{A}$ 是凸集。任取 $\mathcal{A}$ 中分别由 $\mathbf{x}_1$ 和 $\mathbf{x}_2$ 贡献的两点 $(u_1, t_1)$ 与 $(u_2, t_2)$，以及任意 $\theta \in [0, 1]$。由 $g$ 的凸性，中点 $\mathbf{x}_\theta = \theta\mathbf{x}_1 + (1 - \theta)\mathbf{x}_2$ 满足 $g(\mathbf{x}_\theta) \le \theta g(\mathbf{x}_1) + (1 - \theta) g(\mathbf{x}_2) \le \theta u_1 + (1 - \theta) u_2$，对 $f$ 同理。因此 $(u_1, t_1)$ 与 $(u_2, t_2)$ 的凸组合仍属于 $\mathcal{A}$。
 
 <!--en:1b9651b0-->
 其次，$(0, p^\star)$ 位于 $\mathcal{A}$ 的边界上：它是 $\mathcal{A}$ 中点列的极限，而对任意 $\varepsilon > 0$ 有 $(0, p^\star - \varepsilon) \notin \mathcal{A}$。凸集的每个边界点都存在支撑线：存在非零向量 $(\lambda, \gamma) \neq (0, 0)$，使得对所有 $(u, t) \in \mathcal{A}$ 有 $\gamma t + \lambda u \ge \gamma p^\star$（:citet:`Boyd.Vandenberghe.2004`，第 2.5.2 节；这与 :numref:`sec_mdl-convexity` 中产生次梯度的几何事实完全相同）。由于 $\mathcal{A}$ 向上和向右无限延伸，必有 $\gamma \ge 0$ 与 $\lambda \ge 0$。
@@ -143,7 +143,7 @@
 若 $\mathbf{x}$ 违反任意约束，我们便可放大对应乘子将 $\mathcal{L}$ 推向 $+\infty$；若 $\mathbf{x}$ 可行，乘子所能做的最好选择便是在每条松弛约束上取 $\lambda_i = 0$，留下 $f(\mathbf{x})$。由此可得 $p^\star = \inf_{\mathbf{x}} \sup_{\boldsymbol{\lambda} \succeq 0, \boldsymbol{\nu}} \mathcal{L}$，而按定义有 $d^\star = \sup_{\boldsymbol{\lambda} \succeq 0, \boldsymbol{\nu}} \inf_{\mathbf{x}} \mathcal{L}$。弱对偶性不过是适用于任意二元函数的普适不等式 $\sup \inf \le \inf \sup$。强对偶性则表明，我们可以交换极小化与极大化的次序而不改变结果。当两个最优值均可达时，这种可交换性等价于拉格朗日函数存在鞍点。
 
 <!--en:165d5173-->
-**命题（强对偶性即鞍点）**。*设强对偶性成立，且原始最优值在 $\mathbf{x}^\star$ 处、对偶最优值在 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 处均可达。则 $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 是拉格朗日函数的* **鞍点**：*对所有 $\mathbf{x} \in \mathcal{D}$、所有 $\boldsymbol{\lambda} \succeq 0$ 与所有 $\boldsymbol{\nu}$，有*
+**命题**（强对偶性即鞍点）。*设强对偶性成立，且原始最优值在 $\mathbf{x}^\star$ 处、对偶最优值在 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 处均可达。则 $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 是拉格朗日函数的* **鞍点**：*对所有 $\mathbf{x} \in \mathcal{D}$、所有 $\boldsymbol{\lambda} \succeq 0$ 与所有 $\boldsymbol{\nu}$，有*
 
 <!--en:37ec584e-->
 *反之，$\mathcal{L}$ 在 $\mathbf{x} \in \mathcal{D}$ 与 $(\boldsymbol{\lambda} \succeq 0, \boldsymbol{\nu})$ 上的任意鞍点都会闭合对偶间隙，且鞍点值为 $p^\star = d^\star$。*
@@ -173,7 +173,7 @@
 - *每个对偶点都提供停止准则*。对任意原始可行 $\mathbf{x}$ 与任意对偶可行 $(\boldsymbol{\lambda}, \boldsymbol{\nu})$，间隙 $f(\mathbf{x}) - q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 给出 $f(\mathbf{x})$ 距 $p^\star$ 的上界。
 
 <!--en:a84c9e43-->
-- *对偶解有助于恢复原始解*。由 :eqref:`eq_mdl-opt-saddle-point`，$\mathbf{x}^\star$ 位于 $\mathcal{L}(\cdot, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 的极小值点*之中*。当该极小值点唯一时（例如当 $f$ 严格凸时），它立即给出 $\mathbf{x}^\star$，正如裁剪问题中的 $\mathbf{x}(4) = \mathbf{x}_0 / 5 = \mathbf{x}^\star$。当极小值点不唯一时，可行性与互补松弛性会从极小值点集合中挑出 $\mathbf{x}^\star$。在线性规划中，$\mathcal{L}(\cdot, \boldsymbol{\lambda}^\star)$ 关于 $\mathbf{x}$ 是平坦的；在下文带未惩罚偏置项的 SVM 中，最小化拉格朗日函数会留下未定的偏置项，而互补松弛性将其唯一确定。
+- *对偶解有助于恢复原始解*。由 :eqref:`eq_mdl-opt-saddle-point`，$\mathbf{x}^\star$ 位于 $\mathcal{L}(\cdot, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 的最小值点*之中*。当该最小值点唯一时（例如当 $f$ 严格凸时），它立即给出 $\mathbf{x}^\star$，正如裁剪问题中的 $\mathbf{x}(4) = \mathbf{x}_0 / 5 = \mathbf{x}^\star$。当最小值点不唯一时，可行性与互补松弛性会从最小值点集合中挑出 $\mathbf{x}^\star$。在线性规划中，$\mathcal{L}(\cdot, \boldsymbol{\lambda}^\star)$ 关于 $\mathbf{x}$ 是平坦的；在下文带未惩罚偏置项的 SVM 中，最小化拉格朗日函数会留下未定的偏置项，而互补松弛性将其唯一确定。
 
 <!--en:a4c21721-->
 鞍点命题也确立了 KKT 条件的必要性——:numref:`subsec_mdl-kkt-conditions` 已对凸问题证明了其充分性。设定义在 $\mathcal{D} = \mathbb{R}^n$ 上、具有可微 $f$、$g_i$ 和 $h_j$ 的凸问题满足 Slater 条件，并在 $\mathbf{x}^\star$ 处取到最优值。则强对偶性成立且存在可达的对偶最优解 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$。由于 $\mathbf{x}^\star$ 在整个 $\mathbb{R}^n$ 上最小化 $\mathcal{L}(\cdot, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$，其梯度 $\nabla_{\mathbf{x}} \mathcal{L}$ 在该处为零，并且如前所述互补松弛性同样成立。结合原始与对偶可行性，这正是全部四条 KKT 条件：在 Slater 条件下，它们既必要又充分。
@@ -197,7 +197,7 @@
 在 $(\mathbf{0}, \mathbf{0})$ 处我们恢复原始最优值 $p^\star(\mathbf{0}, \mathbf{0})$，而取 $u_i > 0$ 则放松了第 $i$ 条不等式约束。我们在几何上已经见过这个函数：对于单条不等式约束，$p^\star(u)$ 正是 :numref:`fig_mdl-opt-primal-dual-gap` 中集合 $\mathcal{A}$ 在横坐标 $u$ 处达到的最低高度 $t$。$\mathcal{A}$ 的下边界就是 $p^\star(u)$ 的图像，而斜率为 $-\lambda^\star$ 的支撑线处处位于其下方。下一个命题将该几何不等式推广到任意数量的约束。
 
 <!--en:c38c6829-->
-**命题（乘子即影子价格）**。*设强对偶性成立且对偶最优解为 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$。则对所有 $\mathbf{u}$ 和 $\mathbf{v}$，有*
+**命题**（乘子即影子价格）。*设强对偶性成立且对偶最优解为 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$。则对所有 $\mathbf{u}$ 和 $\mathbf{v}$，有*
 
 <!--en:84e66b9f-->
 *且若 $p^\star$ 在 $(\mathbf{0}, \mathbf{0})$ 处可微，则在该处有 $\nabla_{\mathbf{u}} p^\star = -\boldsymbol{\lambda}^\star$ 与 $\nabla_{\mathbf{v}} p^\star = -\boldsymbol{\nu}^\star$。*
@@ -206,7 +206,7 @@
 **证明**。设 $\mathbf{x}$ 为扰动问题的任意可行点，即 $g_i(\mathbf{x}) \le u_i$ 且 $h_j(\mathbf{x}) = v_j$。利用强对偶性、$q$ 作为下确界的定义、$\lambda_i^\star \ge 0$ 以及扰动约束，我们得到
 
 <!--en:c4a5b3e5-->
-对所有扰动可行点 $\mathbf{x}$ 取下确界即得 :eqref:`eq_mdl-opt-shadow-price`。若 $p^\star$ 在原点可微，则非负函数 $p^\star(\mathbf{u}, \mathbf{v}) - p^\star(\mathbf{0}, \mathbf{0}) + \boldsymbol{\lambda}^{\star\top}\mathbf{u} + \boldsymbol{\nu}^{\star\top}\mathbf{v}$ 在 $(\mathbf{0}, \mathbf{0})$ 处取到全局极小值 $0$，因而其梯度在该处必为零。$\blacksquare$
+对所有扰动可行点 $\mathbf{x}$ 取下确界即得 :eqref:`eq_mdl-opt-shadow-price`。若 $p^\star$ 在原点可微，则非负函数 $p^\star(\mathbf{u}, \mathbf{v}) - p^\star(\mathbf{0}, \mathbf{0}) + \boldsymbol{\lambda}^{\star\top}\mathbf{u} + \boldsymbol{\nu}^{\star\top}\mathbf{v}$ 在 $(\mathbf{0}, \mathbf{0})$ 处取到全局最小值 $0$，因而其梯度在该处必为零。$\blacksquare$
 
 <!--en:1ef9ea18-->
 最优乘子 $\lambda_i^\star$ 称为第 $i$ 条约束的**影子价格**（shadow price）：它度量了约束放松时最优值改善的速率。注意 :eqref:`eq_mdl-opt-shadow-price` 是全局成立的，适用于*任意*大小的扰动。将第 $i$ 条约束放松 $u_i > 0$ 至多只能将最优值降低 $\lambda_i^\star u_i$，而将其收紧同样幅度则至少会使最优值升高 $\lambda_i^\star u_i$；当 $p^\star$ 可微时，一阶变化量恰好为 $-\lambda_i^\star u_i$。由互补松弛性，松弛约束满足 $\lambda_i^\star = 0$，这与直觉吻合：放松一条本未起紧约束作用的限制无法改善最优值。
@@ -218,7 +218,7 @@
 有一个细节值得留意：乘子取决于约束的缩放方式。这里的 $\lambda^\star = 4$ 给 $u$ 定价，它相当于平方半径的*一半*，并非半径 $r$ 本身。按单位半径计，链式法则给出 $\mathrm{d}p^\star / \mathrm{d}r = -(5 - r)$，它等于 $r$ 乘以对 $u$ 的导数，仅因 $r = 1$ 才恰好等于 $-\lambda^\star$。缩放约束会相应缩放其乘子：若把约束写作不含因子 $\tfrac12$ 的 $\|\mathbf{x}\|^2 - 1 \le 0$，乘子就会减半为 $2$。
 
 <!--en:3a522141-->
-:numref:`subsec_mdl-closest-point` 中的最近点问题展示了等式情形。那里 $\tfrac12\|\mathbf{x}\|^2$ 在超平面 $\mathbf{a}^\top\mathbf{x} = b$ 上的极小值为 $p^\star(b) = b^2 / (2\|\mathbf{a}\|^2)$，而 $\partial p^\star / \partial b = -\nu^\star$ 正是将 :eqref:`eq_mdl-opt-shadow-price` 应用于扰动 $h(\mathbf{x}) = \mathbf{a}^\top\mathbf{x} - b = v$（将超平面平移到 $b + v$）的结果。这解释了我们在那一节中数值观测到的 $0.02 = 0.2 \cdot 0.1$ 的增量。
+:numref:`subsec_mdl-closest-point` 中的最近点问题展示了等式情形。那里 $\tfrac12\|\mathbf{x}\|^2$ 在超平面 $\mathbf{a}^\top\mathbf{x} = b$ 上的最小值为 $p^\star(b) = b^2 / (2\|\mathbf{a}\|^2)$，而 $\partial p^\star / \partial b = -\nu^\star$ 正是将 :eqref:`eq_mdl-opt-shadow-price` 应用于扰动 $h(\mathbf{x}) = \mathbf{a}^\top\mathbf{x} - b = v$（将超平面平移到 $b + v$）的结果。这解释了我们在那一节中数值观测到的 $0.02 = 0.2 \cdot 0.1$ 的增量。
 
 <!--en:cb335928-->
 ### 权重衰减与范数约束
@@ -233,10 +233,10 @@
 当损失 $\ell$ 为*凸函数*时，这种等价性在两个方向上都成立。从惩罚到约束：设 $\mathbf{w}_\lambda$ 最小化惩罚目标，并取范数预算 $r = \|\mathbf{w}_\lambda\|$。此时 $\mathbf{w}_\lambda$ 可行，约束活跃（满足互补松弛性），且 KKT 平稳性自动成立。由于凸问题中 KKT 条件是充分的（:numref:`subsec_mdl-kkt-conditions`），$\mathbf{w}_\lambda$ 恰好求解该约束问题。
 
 <!--en:bce1c70c-->
-从约束到惩罚：任取预算 $r > 0$。原点 $\mathbf{w} = \mathbf{0}$ 严格可行，因此 Slater 条件成立。若约束极小值在 $\mathbf{w}^\star$ 处达到，KKT 必要性给出乘子 $\lambda^\star(r) \ge 0$，且 $\mathbf{w}^\star$ 最小化凸惩罚目标 $\ell(\mathbf{w}) + \tfrac{\lambda^\star}{2}\|\mathbf{w}\|^2$。只要 $\lambda^\star > 0$，二次项就使该目标严格凸，因而 $\mathbf{w}^\star$ 是其唯一极小值点；当预算有富余时，$\lambda^\star = 0$，惩罚问题退化为无正则化最小化。由影子价格命题可知，$\lambda^\star(r) = -\partial p^\star / \partial(\tfrac12 r^2)$：权重衰减系数正是每增加单位半平方范数所能换来的训练损失边际降幅。
+从约束到惩罚：任取预算 $r > 0$。原点 $\mathbf{w} = \mathbf{0}$ 严格可行，因此 Slater 条件成立。若约束最小值在 $\mathbf{w}^\star$ 处达到，KKT 必要性给出乘子 $\lambda^\star(r) \ge 0$，且 $\mathbf{w}^\star$ 最小化凸惩罚目标 $\ell(\mathbf{w}) + \tfrac{\lambda^\star}{2}\|\mathbf{w}\|^2$。只要 $\lambda^\star > 0$，二次项就使该目标严格凸，因而 $\mathbf{w}^\star$ 是其唯一最小值点；当预算有富余时，$\lambda^\star = 0$，惩罚问题退化为无正则化最小化。由影子价格命题可知，$\lambda^\star(r) = -\partial p^\star / \partial(\tfrac12 r^2)$：权重衰减系数正是每增加单位半平方范数所能换来的训练损失边际降幅。
 
 <!--en:325d14fc-->
-事实上，两个方向都不特定依赖于 $\ell_2$ 范数。将 $\tfrac12\|\mathbf{w}\|^2$ 替换为任意凸惩罚 $\Omega(\mathbf{w})$，例如 lasso 中使用的 $\ell_1$ 范数 $\|\mathbf{w}\|_1$（:numref:`subsec_mdl-proximal-operators`）。$\ell + \lambda\Omega$ 的任意极小值点 $\mathbf{w}_\lambda$ 都求解预算为 $\Omega(\mathbf{w}) \le \Omega(\mathbf{w}_\lambda)$ 的约束问题，因为满足该预算的每个 $\mathbf{w}$ 都有 $\ell(\mathbf{w}) \ge \ell(\mathbf{w}_\lambda) + \lambda\,(\Omega(\mathbf{w}_\lambda) - \Omega(\mathbf{w})) \ge \ell(\mathbf{w}_\lambda)$。反之，对于凸损失 $\ell$ 与严格大于 $\inf \Omega$ 的任意预算，Slater 条件成立，鞍点命题保证任何约束极小值点同样最小化 $\ell + \lambda^\star\Omega$。
+事实上，两个方向都不特定依赖于 $\ell_2$ 范数。将 $\tfrac12\|\mathbf{w}\|^2$ 替换为任意凸惩罚 $\Omega(\mathbf{w})$，例如 Lasso 中使用的 $\ell_1$ 范数 $\|\mathbf{w}\|_1$（:numref:`subsec_mdl-proximal-operators`）。$\ell + \lambda\Omega$ 的任意最小值点 $\mathbf{w}_\lambda$ 都求解预算为 $\Omega(\mathbf{w}) \le \Omega(\mathbf{w}_\lambda)$ 的约束问题，因为满足该预算的每个 $\mathbf{w}$ 都有 $\ell(\mathbf{w}) \ge \ell(\mathbf{w}_\lambda) + \lambda\,(\Omega(\mathbf{w}_\lambda) - \Omega(\mathbf{w})) \ge \ell(\mathbf{w}_\lambda)$。反之，对于凸损失 $\ell$ 与严格大于 $\inf \Omega$ 的任意预算，Slater 条件成立，鞍点命题保证任何约束最小值点同样最小化 $\ell + \lambda^\star\Omega$。
 
 <!--en:b0e393c0-->
 然而，要实现完全等价，$\ell$ 的凸性必不可少。对于非凸损失，惩罚问题的平稳点仍然是对应约束问题的 KKT 点，但两者的全局解集可能不同，某些范数预算甚至无法由*任何*惩罚权重 $\lambda$ 达到（练习 :exref:`ex_mdl-lagrangian-duality-penalty-nonconvex`）。
@@ -287,7 +287,7 @@
 第二，由于 $f^*(\mathbf{y})$ 是对所有 $\mathbf{x}$ 取上确界，对每个 $\mathbf{x}$ 和 $\mathbf{y}$ 都有 $f^*(\mathbf{y}) \ge \mathbf{y}^\top\mathbf{x} - f(\mathbf{x})$。整理即得 **Fenchel–Young 不等式**：
 
 <!--en:42eae714-->
-等号成立当且仅当 $\mathbf{x}$ 达到 :eqref:`eq_mdl-opt-conjugate` 中的上确界。当 $f$ 凸且可微时，这恰好发生在 $\mathbf{y} = \nabla f(\mathbf{x})$ 处，因为此时 $\mathbf{x} \mapsto \mathbf{y}^\top\mathbf{x} - f(\mathbf{x})$ 是凹函数并在梯度为零处取极大值。凸性在此至关重要：非凸双阱函数 $\phi_0(x) = (x^2 - 1)^2$ 满足 $\phi_0'(0) = 0$，但 $\phi_0^*(0) = -\min \phi_0 = 0$ 且 $\phi_0(0) + \phi_0^*(0) = 1 > 0$，因为 $x = 0$ 是局部极大值而非水平线从下方支撑图像的点。对于自共轭对 $\tfrac12\|\mathbf{x}\|^2$，Fenchel–Young 不等式退化为熟悉的不等式 $\mathbf{y}^\top\mathbf{x} \le \tfrac12\|\mathbf{x}\|^2 + \tfrac12\|\mathbf{y}\|^2$。
+等号成立当且仅当 $\mathbf{x}$ 达到 :eqref:`eq_mdl-opt-conjugate` 中的上确界。当 $f$ 凸且可微时，这恰好发生在 $\mathbf{y} = \nabla f(\mathbf{x})$ 处，因为此时 $\mathbf{x} \mapsto \mathbf{y}^\top\mathbf{x} - f(\mathbf{x})$ 是凹函数并在梯度为零处取最大值。凸性在此至关重要：非凸双阱函数 $\phi_0(x) = (x^2 - 1)^2$ 满足 $\phi_0'(0) = 0$，但 $\phi_0^*(0) = -\min \phi_0 = 0$ 且 $\phi_0(0) + \phi_0^*(0) = 1 > 0$，因为 $x = 0$ 是局部最大值而非水平线从下方支撑图像的点。对于自共轭对 $\tfrac12\|\mathbf{x}\|^2$，Fenchel–Young 不等式退化为熟悉的不等式 $\mathbf{y}^\top\mathbf{x} \le \tfrac12\|\mathbf{x}\|^2 + \tfrac12\|\mathbf{y}\|^2$。
 
 <!--en:acbc5454-->
 转向共轭会丢失信息吗？对于任何*恰当*（从不取 $-\infty$ 且不恒为 $+\infty$）且*闭*（上方图为闭集）的凸函数 $f$，其支撑直线完全确定了图像，再取一次共轭便恢复 $f$：$f^{**} = f$ :cite:`Rockafellar.1970`。当 $f$ 非凸（且至少被某条仿射函数从下方界住）时，$f^{**}$ 是位于 $f$ 下方的最紧闭凸函数——即其凸包络（练习 :exref:`ex_mdl-convexity-conjugate-pairs`d）。
@@ -320,19 +320,19 @@
 让我们在最简单的例子上试用 :eqref:`eq_mdl-opt-dual-conjugate`：求半平面中距原点最近的点，即 $\min_{\mathbf{x}} \tfrac12\|\mathbf{x}\|^2$，受约束于 $\mathbf{a}^\top\mathbf{x} \le b$，其中 $\mathbf{a} = (1, 2)$ 且 $b = -1$。由于原点违反约束（$\mathbf{a}^\top\mathbf{0} = 0 > -1$），约束在最优点处必然取紧。将 $f^*(\mathbf{y}) = \tfrac12\|\mathbf{y}\|^2$ 与 $\|\mathbf{a}\|^2 = 5$ 代入 :eqref:`eq_mdl-opt-dual-conjugate`，一步即得对偶函数：
 
 <!--en:53adc8f5-->
-令 $q'(\lambda) = 1 - 5\lambda = 0$ 得 $\lambda^\star = \tfrac15$ 与 $d^\star = \tfrac15 - \tfrac1{10} = \tfrac1{10}$。拉格朗日函数在 $\lambda^\star$ 处的极小值点正是达到共轭上确界的点 $\mathbf{x} = -\lambda^\star\mathbf{a} = (-0.2, -0.4)$。直接验证可知 $\mathbf{a}^\top\mathbf{x} = -1 = b$ 且 $f(\mathbf{x}) = \tfrac12(0.04 + 0.16) = \tfrac1{10} = d^\star$，于是弱对偶性认证了 $\mathbf{x}$ 为最优。这与 :numref:`subsec_mdl-closest-point` 中的投影公式 $(b / \|\mathbf{a}\|^2)\,\mathbf{a}$ 完全一致（只是换了一个超平面）——原始问题有两个变量，而对偶问题只有一个变量，一行即可解出。
+令 $q'(\lambda) = 1 - 5\lambda = 0$ 得 $\lambda^\star = \tfrac15$ 与 $d^\star = \tfrac15 - \tfrac1{10} = \tfrac1{10}$。拉格朗日函数在 $\lambda^\star$ 处的最小值点正是达到共轭上确界的点 $\mathbf{x} = -\lambda^\star\mathbf{a} = (-0.2, -0.4)$。直接验证可知 $\mathbf{a}^\top\mathbf{x} = -1 = b$ 且 $f(\mathbf{x}) = \tfrac12(0.04 + 0.16) = \tfrac1{10} = d^\star$，于是弱对偶性认证了 $\mathbf{x}$ 为最优。这与 :numref:`subsec_mdl-closest-point` 中的投影公式 $(b / \|\mathbf{a}\|^2)\,\mathbf{a}$ 完全一致（只是换了一个超平面）——原始问题有两个变量，而对偶问题只有一个变量，一行即可解出。
 
 <!--en:28adf05c-->
 ### Log-Sum-Exp 与熵
 
 <!--en:f28e32a3-->
-在深度学习中，softmax 通过取指数并归一化将原始分数转换为概率。为何偏偏是指数函数，而不是其他正函数？log-sum-exp 函数 $\mathrm{lse}(\mathbf{x}) = \log \sum_i e^{x_i}$ 的共轭给出了简洁的回答。令 $\Delta = \{\mathbf{p} : \mathbf{p} \succeq 0,\ \mathbf{1}^\top\mathbf{p} = 1\}$ 表示概率单纯形，$H(\mathbf{p}) = -\sum_i p_i \log p_i$ 表示 Shannon 熵。
+在深度学习中，softmax 通过取指数并归一化将原始分数转换为概率。为何偏偏是指数函数，而不是其他正函数？log-sum-exp 函数 $\mathrm{lse}(\mathbf{x}) = \log \sum_i e^{x_i}$ 的共轭给出了简洁的回答。令 $\Delta = \{\mathbf{p} : \mathbf{p} \succeq 0,\ \mathbf{1}^\top\mathbf{p} = 1\}$ 表示概率单纯形，$H(\mathbf{p}) = -\sum_i p_i \log p_i$ 表示香农熵。
 
 <!--en:9985e750-->
 为了计算 $\mathrm{lse}^*(\mathbf{p}) = \sup_{\mathbf{x}} \bigl(\mathbf{p}^\top\mathbf{x} - \mathrm{lse}(\mathbf{x})\bigr)$，先检查上确界何时有限。若某个坐标 $p_i$ 为负，令 $x_i \to -\infty$ 会使 $\mathbf{p}^\top\mathbf{x}$ 趋于 $+\infty$ 而 $\mathrm{lse}(\mathbf{x})$ 保持有界，因此上确界为 $+\infty$。若 $\mathbf{1}^\top\mathbf{p} \neq 1$，将所有坐标统一平移常数 $\mathbf{x} = c\mathbf{1}$ 得 $c(\mathbf{1}^\top\mathbf{p} - 1) - \log n$（因 $\mathrm{lse}(c\mathbf{1}) = c + \log n$），当 $c \to \pm\infty$ 时同样发散。因此 $\mathrm{lse}^*(\mathbf{p})$ 仅在概率单纯形 $\Delta$ 上有限。
 
 <!--en:4eea0f23-->
-对于 $\Delta$ 内部的 $\mathbf{p}$（所有 $p_i > 0$），令关于 $\mathbf{x}$ 的梯度为零给出 $\mathrm{softmax}(\mathbf{x}) = \mathbf{p}$，其解为 $\mathbf{x} = \log\mathbf{p}$（相差一个加性常数），对应取值为 $\sum_i p_i \log p_i$。若 $\mathbf{p}$ 位于 $\Delta$ 的边界上（某些 $p_i = 0$），由于 softmax 输出恒严格为正，不存在有限极大值点；然而令这些坐标 $x_i \to -\infty$ 仍趋近同一数值，因此在标准约定 $0 \log 0 = 0$ 下该公式连续延拓到整个 $\Delta$。由于 $\mathrm{lse}$ 处处凸且有限，有 $\mathrm{lse}^{**} = \mathrm{lse}$，给出共轭对
+对于 $\Delta$ 内部的 $\mathbf{p}$（所有 $p_i > 0$），令关于 $\mathbf{x}$ 的梯度为零给出 $\mathrm{softmax}(\mathbf{x}) = \mathbf{p}$，其解为 $\mathbf{x} = \log\mathbf{p}$（相差一个加性常数），对应取值为 $\sum_i p_i \log p_i$。若 $\mathbf{p}$ 位于 $\Delta$ 的边界上（某些 $p_i = 0$），由于 softmax 输出恒严格为正，不存在有限最大值点；然而令这些坐标 $x_i \to -\infty$ 仍趋近同一数值，因此在标准约定 $0 \log 0 = 0$ 下该公式连续延拓到整个 $\Delta$。由于 $\mathrm{lse}$ 处处凸且有限，有 $\mathrm{lse}^{**} = \mathrm{lse}$，给出共轭对
 
 <!--en:5a8c8d02-->
 用语言解读 :eqref:`eq_mdl-opt-lse-entropy` 的第二行：log-sum-exp 是期望分数 $\mathbf{p}^\top\mathbf{x}$ 与熵奖励 $H(\mathbf{p})$ 之和在所有 $n$ 元分布上的最大值。哪个分布取到这一最大值？由 Fenchel–Young 不等式的取等条件，正是 $\mathbf{p} = \nabla\mathrm{lse}(\mathbf{x})$，其第 $i$ 个分量为 $\partial\,\mathrm{lse}/\partial x_i = e^{x_i} / \sum_j e^{x_j}$——恰是 softmax（我们在 :numref:`sec_mdl-convexity` 中算过它的 Hessian 矩阵）。换言之，在所有达到相同期望分数 $\mathbf{p}^\top\mathbf{x}$ 的分布中，softmax 是熵最大的一个，与 :numref:`subsec_mdl-max-entropy-derivation` 的最大熵推导相呼应（练习 :exref:`ex_mdl-lagrangian-duality-max-entropy` 则从约束侧推导 softmax）。若没有熵项，在 $\Delta$ 上最大化 $\mathbf{p}^\top\mathbf{x}$ 会把全部概率质量压在 $\arg\max_i x_i$ 上；加入熵后，这种硬选择便被柔化为光滑的概率分布。将同一共轭构造应用于 $f$-散度的凸生成函数，即得到用于训练 $f$-GAN 的变分下界（:numref:`sec_mdl-f-gan-dual`）。
@@ -356,7 +356,7 @@
 为每条约束引入非负乘子 $\alpha_i \ge 0$ 并构造拉格朗日函数：
 
 <!--en:df442b4c-->
-要计算对偶函数 $q(\boldsymbol{\alpha}) = \inf_{\mathbf{w}, b} \mathcal{L}$，先注意到 $\mathcal{L}$ 关于未受惩罚的偏置项 $b$ 是仿射的，系数为 $-\sum_i \alpha_i y_i$。除非该系数为零，令 $b \to \pm\infty$ 会把 $\mathcal{L}$ 推向 $-\infty$，因此只要 $\sum_i \alpha_i y_i \neq 0$ 就有 $q(\boldsymbol{\alpha}) = -\infty$。这里我们看到了 :eqref:`eq_mdl-opt-dual-function` 中有效定义域的实际作用：有限性条件 $\sum_i \alpha_i y_i = 0$ 变成了对偶问题中的一条显式等式约束。在此定义域上 $b$ 项消失，剩下关于 $\mathbf{w}$ 的严格凸二次函数，其唯一极小值点出现在 $\nabla_{\mathbf{w}} \mathcal{L} = \mathbf{0}$ 处：
+要计算对偶函数 $q(\boldsymbol{\alpha}) = \inf_{\mathbf{w}, b} \mathcal{L}$，先注意到 $\mathcal{L}$ 关于未受惩罚的偏置项 $b$ 是仿射的，系数为 $-\sum_i \alpha_i y_i$。除非该系数为零，令 $b \to \pm\infty$ 会把 $\mathcal{L}$ 推向 $-\infty$，因此只要 $\sum_i \alpha_i y_i \neq 0$ 就有 $q(\boldsymbol{\alpha}) = -\infty$。这里我们看到了 :eqref:`eq_mdl-opt-dual-function` 中有效定义域的实际作用：有限性条件 $\sum_i \alpha_i y_i = 0$ 变成了对偶问题中的一条显式等式约束。在此定义域上 $b$ 项消失，剩下关于 $\mathbf{w}$ 的严格凸二次函数，其唯一最小值点出现在 $\nabla_{\mathbf{w}} \mathcal{L} = \mathbf{0}$ 处：
 
 <!--en:1afe8d33-->
 由此最优权重向量是训练输入按其乘子加权的线性组合。将该式代回 $\mathcal{L}$ 即得 **SVM 对偶问题**：
@@ -377,7 +377,7 @@
 全部三条预测都成立。有四个乘子为正，恰好就是那四个间隔为 $1$ 的点；其余四个点的间隔介于 $1.29$ 到 $2.43$ 之间且 $\alpha_i = 0$。打印的数字与精确解 $\tilde{\mathbf{w}}^\star = (\tfrac47, \tfrac47, -\tfrac37)$——即 $\mathbf{w}^\star = (\tfrac47, \tfrac47)$、$b^\star = -\tfrac37$——吻合，$p^\star = d^\star = \tfrac{41}{98} \approx 0.418367$，对偶间隙接近 $10^{-16}$。（原始值与对偶值相等也可直接由最优点处的恒等式 $\sum_i \alpha_i^\star = \|\tilde{\mathbf{w}}^\star\|^2$ 推出，见练习 :exref:`ex_mdl-constrained-optimization-duality-offset-folded-svm-dual`a。）
 
 <!--en:130d0530-->
-打印输出还凸显了理解对偶解时的一个微妙之处。由于原始目标 $\tfrac12\|\tilde{\mathbf{w}}\|^2$ 严格凸，原始最优解 $\tilde{\mathbf{w}}^\star$ 是唯一的；但对偶最优解 $\boldsymbol{\alpha}^\star$ *并不唯一*。这里 $\mathbf{Q} = \mathbf{G}\mathbf{G}^\top$，其中 $\mathbf{G}$ 是以 $y_i\tilde{\mathbf{x}}_i^\top$ 为行的 $8 \times 3$ 矩阵，因此 $\mathbf{Q}$ 的秩至多为 $3$。四个支持向量对应 $\mathbb{R}^3$ 中的四个向量，它们必然线性相关：存在支撑在这四个索引上的非零向量 $\mathbf{d}$ 满足 $\mathbf{G}^\top\mathbf{d} = \mathbf{0}$。沿 $\mathbf{d}$ 移动 $\boldsymbol{\alpha}^\star$ 既不改变二次项（因为 $\mathbf{Q}\mathbf{d} = \mathbf{0}$），也不改变线性项（因为每个支持向量的间隔均为 $1$：$\mathbf{1}^\top\mathbf{d} = \sum_i d_i\, y_i\tilde{\mathbf{w}}^{\star\top}\tilde{\mathbf{x}}_i = \tilde{\mathbf{w}}^{\star\top}\mathbf{G}^\top\mathbf{d} = 0$）。因此整条线段上的乘子向量都是最优的，全部给出相同的 $\tilde{\mathbf{w}}^\star$ 与相同的对偶值；从 $\mathbf{0}$ 出发的投影上升只是返回了该线段上的一点。在线段的每个端点处，四个间隔为 $1$ 的点中实际上有一个满足 $\alpha_i = 0$（练习 :exref:`ex_mdl-constrained-optimization-duality-offset-folded-svm-dual`c）。请记住互补松弛性是单向的：$\alpha_i > 0$ 保证间隔为 $1$，但间隔为 $1$ 并不迫使 $\alpha_i > 0$。
+打印输出还凸显了理解对偶解时的一个微妙之处。由于原始目标 $\tfrac12\|\tilde{\mathbf{w}}\|^2$ 严格凸，原始最优解 $\tilde{\mathbf{w}}^\star$ 是唯一的；但对偶最优解 $\boldsymbol{\alpha}^\star$ *并不唯一*。这里 $\mathbf{Q} = \mathbf{G}\mathbf{G}^\top$，其中 $\mathbf{G}$ 是以 $y_i\tilde{\mathbf{x}}_i^\top$ 为行的 $8 \times 3$ 矩阵，因此 $\mathbf{Q}$ 的秩至多为 $3$。四个支持向量对应 $\mathbb{R}^3$ 中的四个向量，它们必然线性相关：存在支撑在这四个索引上的非零向量 $\mathbf{d}$ 满足 $\mathbf{G}^\top\mathbf{d} = \mathbf{0}$。沿 $\mathbf{d}$ 移动 $\boldsymbol{\alpha}^\star$ 既不改变二次项（因为 $\mathbf{Q}\mathbf{d} = \mathbf{0}$），也不改变线性项（因为每个支持向量的间隔均为 $1$：$\mathbf{1}^\top\mathbf{d} = \sum_i d_i\, y_i\tilde{\mathbf{w}}^{\star\top}\tilde{\mathbf{x}}_i = \tilde{\mathbf{w}}^{\star\top}\mathbf{G}^\top\mathbf{d} = 0$）。因此整条线段上的乘子向量都是最优的，全部给出相同的 $\tilde{\mathbf{w}}^\star$ 与相同的对偶值；从 $\mathbf{0}$ 出发的投影上升只是返回了该线段上的一点。在线段的每个端点处，四个间隔为 $1$ 的点中实际上有一个满足 $\alpha_i = 0$（练习 :exref:`ex_mdl-constrained-optimization-duality-offset-folded-svm-dual`c）。需记住互补松弛性是单向的：$\alpha_i > 0$ 保证间隔为 $1$，但间隔为 $1$ 并不迫使 $\alpha_i > 0$。
 
 <!--en:c48a714f-->
 ### 注水算法
@@ -410,7 +410,7 @@
 弱对偶性对每个问题都成立，但强对偶性不然。一个一维非凸示例让对偶间隙具象可见。在定义域 $\mathcal{D} = [0, 1]$ 上，考虑
 
 <!--en:5b958b5c-->
-由于 $f(x) = -x^2$ 是凹函数而非凸函数，该问题非凸。可行集为 $[0, \tfrac12]$，极小值位于右端点 $p^\star = f(\tfrac12) = -\tfrac14$。我们仅对约束 $g(x) \le 0$ 取对偶，保留 $\mathcal{D} = [0, 1]$ 作为硬定义域约束，使 :eqref:`eq_mdl-opt-dual-function` 中的下确界在 $[0, 1]$ 上取值（弱对偶性照常适用）。对任意 $\lambda \ge 0$，拉格朗日函数 $\mathcal{L}(x, \lambda) = -x^2 + \lambda(x - \tfrac12)$ 关于 $x$ 为凹函数，因此它在 $[0, 1]$ 上的极小值必在两个端点之一取到：$\mathcal{L}(0, \lambda) = -\lambda/2$ 或 $\mathcal{L}(1, \lambda) = \lambda/2 - 1$。由此，
+由于 $f(x) = -x^2$ 是凹函数而非凸函数，该问题非凸。可行集为 $[0, \tfrac12]$，最小值位于右端点 $p^\star = f(\tfrac12) = -\tfrac14$。我们仅对约束 $g(x) \le 0$ 取对偶，保留 $\mathcal{D} = [0, 1]$ 作为硬定义域约束，使 :eqref:`eq_mdl-opt-dual-function` 中的下确界在 $[0, 1]$ 上取值（弱对偶性照常适用）。对任意 $\lambda \ge 0$，拉格朗日函数 $\mathcal{L}(x, \lambda) = -x^2 + \lambda(x - \tfrac12)$ 关于 $x$ 为凹函数，因此它在 $[0, 1]$ 上的最小值必在两个端点之一取到：$\mathcal{L}(0, \lambda) = -\lambda/2$ 或 $\mathcal{L}(1, \lambda) = \lambda/2 - 1$。由此，
 
 <!--en:8f787b2a-->
 正如理论所保证，它是分段线性的凹函数。两条直线交于 $\lambda^\star = 1$，此处 $d^\star = -\tfrac12 < -\tfrac14 = p^\star$：存在严格为 $\tfrac14$ 的对偶间隙。让我们将 $q(\lambda)$ 与 $p^\star$ 并排绘制，把这条非凸对偶曲线与本节开头的裁剪曲线做对比。
@@ -443,7 +443,7 @@
 <!--en:9843fc77-->
 1. **最大熵与温度**。概率向量 $\mathbf{p} \in \mathbb{R}^n$ 的熵为 $H(\mathbf{p}) = -\sum_i p_i \log p_i$。本练习从约束侧推导 softmax。
     1. 用单个拉格朗日乘子在 $\sum_i p_i = 1$ 下最大化 $H$，暂时忽略符号约束 $p_i \ge 0$。证明唯一的平稳点是均匀分布。为何忽略符号约束不会改变答案？
-    1. 固定不全相等的分数 $s_1, \ldots, s_n$ 以及严格介于 $\min_i s_i$ 与 $\max_i s_i$ 之间的目标值 $\bar s$，再添加约束 $\sum_i p_i s_i = \bar s$。证明极大值点为 $\mathbf{p} = \mathrm{softmax}(\beta\mathbf{s})$，其中标量 $\beta$ 由分数约束的乘子决定。证明 $\mathrm{softmax}(\beta\mathbf{s})$ 下的平均分数随 $\beta$ 严格递增，因此恰有一个 $\beta$ 满足目标。
+    1. 固定不全相等的分数 $s_1, \ldots, s_n$ 以及严格介于 $\min_i s_i$ 与 $\max_i s_i$ 之间的目标值 $\bar s$，再添加约束 $\sum_i p_i s_i = \bar s$。证明最大值点为 $\mathbf{p} = \mathrm{softmax}(\beta\mathbf{s})$，其中标量 $\beta$ 由分数约束的乘子决定。证明 $\mathrm{softmax}(\beta\mathbf{s})$ 下的平均分数随 $\beta$ 严格递增，因此恰有一个 $\beta$ 满足目标。
     1. 记最大熵为 $H^\star(\bar s)$。证明 $\mathrm{d}H^\star / \mathrm{d}\bar s = -\beta$，即乘子为分数约束定价，正如 :numref:`subsec_mdl-closest-point` 中的乘子为偏移 $b$ 定价一样。对于哪些目标 $\bar s$，$\beta$ 为负？当 $\bar s$ 趋近 $\max_i s_i$ 时，softmax 温度 $1/\beta$ 如何变化？
    :exlabel:`ex_mdl-lagrangian-duality-max-entropy`
 
@@ -466,14 +466,14 @@
 
 <!--en:f06790ef-->
 1. [code] **梯度下降–上升**。● 原始–对偶方法与 GAN 训练同时对极小化变量做梯度下降、对极大化变量做梯度上升。
-    1. 对于以原点为鞍点的双线性博弈 $\min_x \max_y\, xy$，将同步下降–上升 $x \leftarrow x - \eta y$、$y \leftarrow y + \eta x$ 写作线性映射。证明对任意 $\eta > 0$，从任何非零起点出发都会沿螺旋线远离鞍点。证明交替版本（其中 $y$ 更新使用新的 $x$）是行列式为 $1$ 的线性映射。当 $\eta < 2$ 时，其迭代序列会如何演化？
+    1. 对于以原点为鞍点的双线性博弈 $\min_x \max_y\, xy$，将同步下降–上升 $x \leftarrow x - \eta y$、$y \leftarrow y + \eta x$ 写作线性变换。证明对任意 $\eta > 0$，从任何非零起点出发都会沿螺旋线远离鞍点。证明交替版本（其中 $y$ 更新使用新的 $x$）是行列式为 $1$ 的线性变换。当 $\eta < 2$ 时，其迭代序列会如何演化？
     1. 在 :numref:`subsec_mdl-closest-point` 最近点问题的拉格朗日函数 $\mathcal{L}(\mathbf{x}, \nu) = \tfrac12\mathbf{x}^\top \mathbf{x} + \nu(\mathbf{a}^\top \mathbf{x} - b)$ 上运行同步下降–上升，此处取 $\mathbf{a} = (1, 2)$、$b = 1$，从 $\mathbf{x} = \mathbf{0}$、$\nu = 0$ 出发。求迭代收敛到 $(\mathbf{x}^\star, \nu^\star)$ 的步长范围。通过分析更新作用于 $(\mathbf{a}^\top \mathbf{x} / \|\mathbf{a}\|, \nu)$ 以及 $\mathbf{x}$ 正交于 $\mathbf{a}$ 的分量时的特征值来推导这一范围。
     1. 向双线性博弈的目标中加入 $\tfrac{\epsilon}{2} x^2$（$0 < \epsilon \le 2$）。现在同步下降–上升在哪些步长下收敛？上一小问的拉格朗日函数中哪一项扮演了 $\epsilon$ 的角色？
    :exlabel:`ex_mdl-lagrangian-duality-descent-ascent`
 
 <!--en:1194be41-->
-1. [code] **无凸性时的惩罚与约束**。● 对于凸损失，:numref:`subsec_mdl-weight-decay-duality` 表明权重衰减与范数约束刻画相同的解。现在改用非凸一维损失 $\ell(w) = (w - 1)^2 (w - 3)^2 - w$，其局部极小值位于 $w = 1.16$ 与 $w = 3.11$ 附近。
-    1. 在精细的 $w$ 网格上，对对数网格上的 $\lambda$ 计算惩罚极小值点 $w_\lambda = \mathrm{argmin}_w\, \ell(w) + \tfrac\lambda2 w^2$，并对 $r \in [0, 3.2]$ 计算约束最优值 $p^\star(r) = \min \{\ell(w) : w^2 \le r^2\}$。将点 $(w_\lambda^2, \ell(w_\lambda))$ 绘制在曲线 $(r^2, p^\star(r))$ 上方。哪些预算 $r$ 永远不会成为任何惩罚极小值点的范数 $|w_\lambda|$？
+1. [code] **无凸性时的惩罚与约束**。● 对于凸损失，:numref:`subsec_mdl-weight-decay-duality` 表明权重衰减与范数约束刻画相同的解。现在改用非凸一维损失 $\ell(w) = (w - 1)^2 (w - 3)^2 - w$，其局部最小值位于 $w = 1.16$ 与 $w = 3.11$ 附近。
+    1. 在精细的 $w$ 网格上，对对数网格上的 $\lambda$ 计算惩罚最小值点 $w_\lambda = \mathrm{argmin}_w\, \ell(w) + \tfrac\lambda2 w^2$，并对 $r \in [0, 3.2]$ 计算约束最优值 $p^\star(r) = \min \{\ell(w) : w^2 \le r^2\}$。将点 $(w_\lambda^2, \ell(w_\lambda))$ 绘制在曲线 $(r^2, p^\star(r))$ 上方。哪些预算 $r$ 永远不会成为任何惩罚最小值点的范数 $|w_\lambda|$？
     1. 证明 $w_\lambda$ 最小化 $\ell(w) + \tfrac\lambda2 w^2$，当且仅当过 $(w_\lambda^2, \ell(w_\lambda))$ 且斜率为 $-\tfrac\lambda2$ 的直线位于集合 $\{(w^2, \ell(w)) : w \in \mathbb{R}\}$ 中所有点的下方。结合这一点与 :numref:`fig_mdl-opt-primal-dual-gap` 的支撑线图像解释缺失的预算区间。
     1. 在缺失区间中选定一个约束活跃的预算 $r$。按正文写法将约束写为 $\tfrac12 w^2 \le \tfrac12 r^2$，计算约束解的 KKT 乘子 $\lambda$，并找出一个使该 $\lambda$ 下的惩罚目标更低的点。计算该约束问题的对偶间隙 $p^\star(r) - d^\star(r)$。
    :exlabel:`ex_mdl-lagrangian-duality-penalty-nonconvex`
@@ -532,7 +532,7 @@
 对于裁剪问题（$f(\mathbf{x}) = \tfrac12\|\mathbf{x} - \mathbf{x}_0\|^2$，$g(\mathbf{x}) = \tfrac12(\|\mathbf{x}\|^2 - 1) \le 0$，$\|\mathbf{x}_0\|^2 = 25$），固定任意 $\lambda \ge 0$：
 
 <!--en:b0f4da25-->
-- **闭式无约束最小化**：令 $\nabla_{\mathbf{x}}\mathcal{L}(\mathbf{x}, \lambda) = (\mathbf{x} - \mathbf{x}_0) + \lambda\mathbf{x} = \mathbf{0}$，得唯一极小值点 $\mathbf{x}(\lambda) = \frac{\mathbf{x}_0}{1 + \lambda}$。
+- **闭式无约束最小化**：令 $\nabla_{\mathbf{x}}\mathcal{L}(\mathbf{x}, \lambda) = (\mathbf{x} - \mathbf{x}_0) + \lambda\mathbf{x} = \mathbf{0}$，得唯一最小值点 $\mathbf{x}(\lambda) = \frac{\mathbf{x}_0}{1 + \lambda}$。
 
 <!--en:a6f7d250-->
 - **计算下界 $q(\lambda) = \mathcal{L}(\mathbf{x}(\lambda), \lambda)$**：
@@ -594,7 +594,7 @@
 [强对偶性]{.kicker}
 
 <!--en:e4ac947e-->
-- **Slater 条件（$\Rightarrow d^\star = p^\star$）**：若原始问题为凸问题（$f, g_i$ 凸，$h_j$ 仿射），且存在点 $\bar{\mathbf{x}} \in \mathrm{relint}(\mathcal{D})$ 满足 $g_i(\bar{\mathbf{x}}) < 0$（对非仿射 $g_i$）、$g_i(\bar{\mathbf{x}}) \le 0$（对仿射 $g_i$）与 $h_j(\bar{\mathbf{x}}) = 0$，则**强对偶性成立**（$d^\star = p^\star$）且对偶最优乘子 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 存在。
+- **Slater 条件**（$\Rightarrow d^\star = p^\star$）：若原始问题为凸问题（$f, g_i$ 凸，$h_j$ 仿射），且存在点 $\bar{\mathbf{x}} \in \mathrm{relint}(\mathcal{D})$ 满足 $g_i(\bar{\mathbf{x}}) < 0$（对非仿射 $g_i$）、$g_i(\bar{\mathbf{x}}) \le 0$（对仿射 $g_i$）与 $h_j(\bar{\mathbf{x}}) = 0$，则**强对偶性成立**（$d^\star = p^\star$）且对偶最优乘子 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 存在。
 
 <!--en:7a1b5090-->
 - **仿射快捷方式**：当所有不等式均为线性 / 仿射约束（LP、SVM）时，仅需存在可行点即可。
@@ -639,7 +639,7 @@
 - **原始解恢复与降维**：当 $f$ 严格凸时，$\mathbf{x}^\star = \mathrm{argmin}_{\mathbf{x}}\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 可由 $n$ 变量对偶解恢复原始解（例如当 $n \ll d$ 时的核 SVM）。
 
 <!--en:d5426d44-->
-- **GAN 与对抗训练的旋转不稳定性**：在双线性博弈 $\min_x\max_y xy$ 上，同步梯度下降–上升每步将半径乘以 $\sqrt{1 + \eta^2} > 1$，向外螺旋发散，除非使用外梯度或阻尼加以稳定。
+- **GAN 与对抗训练的旋转不稳定性**：在双线性博弈 $\min_x\max_y xy$ 上，同步梯度下降–上升每步将半径乘以 $\sqrt{1 + \eta^2} > 1$，向外螺旋发散，除非用外梯度或阻尼稳定。
 
 <!--en:55b6a930-->
 ::: {.slide title="作为影子价格的拉格朗日乘子"}
@@ -673,7 +673,7 @@
 - **相同的 KKT 平稳性**：两者共享 $\nabla\ell(\mathbf{w}) + \lambda\mathbf{w} = \mathbf{0}$。
 
 <!--en:99d55019-->
-- **双射对应**：惩罚极小值点 $\mathbf{w}_\lambda$ 求解半径为 $r = \|\mathbf{w}_\lambda\|_2$ 的球约束问题，且球约束乘子满足 $\lambda^\star = -\partial p^\star/\partial(\tfrac12 r^2)$。
+- **双射对应**：惩罚最小值点 $\mathbf{w}_\lambda$ 求解半径为 $r = \|\mathbf{w}_\lambda\|_2$ 的球约束问题，且球约束乘子满足 $\lambda^\star = -\partial p^\star/\partial(\tfrac12 r^2)$。
 
 <!--en:18ad2d61-->
 ::: {.slide title="数值验证：惩罚项与球投影"}
@@ -700,7 +700,7 @@
 - **恒凸性与双共轭性**：$f^*$ 是关于 $\mathbf{y}$ 的仿射函数的逐点上确界，因此始终为凸。若 $f$ 恰当、闭且凸，则 $f^{**} = f$。
 
 <!--en:dd0b2ccc-->
-- **Fenchel–Young 不等式（$\forall\,\mathbf{x}, \mathbf{y}$）**：
+- **Fenchel–Young 不等式**（$\forall\,\mathbf{x}, \mathbf{y}$）：
   $$\mathbf{y}^\top\mathbf{x} \le f(\mathbf{x}) + f^*(\mathbf{y})$$
   对凸可微 $f$，等号成立当且仅当 $\mathbf{y} = \nabla f(\mathbf{x})$。
 
@@ -729,7 +729,7 @@
 对于任意线性约束问题 $\min_{\mathbf{x}} f(\mathbf{x})$，受约束于 $\mathbf{A}\mathbf{x} \preceq \mathbf{b}$（或 $\mathbf{A}\mathbf{x} = \mathbf{b}$），对偶函数 $q(\boldsymbol{\lambda})$ 直接归结为 Fenchel 共轭 $f^*$：
 
 <!--en:8760bba9-->
-- **实例（半平面中的最近点）**：最小化 $f(\mathbf{x}) = \tfrac12\|\mathbf{x}\|_2^2$，受约束于 $\mathbf{a}^\top\mathbf{x} \le b$，其中 $\mathbf{a} = (1, 2)$（$\|\mathbf{a}\|^2 = 5$）且 $b = -1$。
+- **实例**（半平面中的最近点）：最小化 $f(\mathbf{x}) = \tfrac12\|\mathbf{x}\|_2^2$，受约束于 $\mathbf{a}^\top\mathbf{x} \le b$，其中 $\mathbf{a} = (1, 2)$（$\|\mathbf{a}\|^2 = 5$）且 $b = -1$。
 
 <!--en:8f97ead0-->
 - **利用 $f^*(\mathbf{y}) = \tfrac12\|\mathbf{y}\|_2^2$ 的一行对偶**：
@@ -739,13 +739,13 @@
 - 令 $q'(\lambda) = 1 - 5\lambda = 0$ 得 $\lambda^\star = \tfrac15$、$d^\star = p^\star = \tfrac{1}{10}$ 以及原始最优解 $\mathbf{x}^\star = -\lambda^\star\mathbf{a} = (-0.2, -0.4)$。
 
 <!--en:f59a4c1d-->
-::: {.slide title="Log-Sum-Exp 与负 Shannon 熵"}
+::: {.slide title="Log-Sum-Exp 与负香农熵"}
 
 <!--en:d2ab5ffe-4-->
 [凸共轭]{.kicker}
 
 <!--en:c9be4cad-->
-$\mathrm{lse}(\mathbf{x}) = \log\sum_{i=1}^n e^{x_i}$ 的 Fenchel 共轭是概率单纯形 $\Delta$ 上的负 Shannon 熵：
+$\mathrm{lse}(\mathbf{x}) = \log\sum_{i=1}^n e^{x_i}$ 的 Fenchel 共轭是概率单纯形 $\Delta$ 上的负香农熵：
 
 <!--en:fd0dbf9d-->
 - **双共轭变分律（$\mathrm{lse}^{**} = \mathrm{lse}$）**：$\mathrm{lse}(\mathbf{x}) = \max_{\mathbf{p} \in \Delta}(\mathbf{p}^\top\mathbf{x} + H(\mathbf{p}))$，在 $\mathbf{p}^\star = \mathrm{softmax}(\mathbf{x})$ 处唯一取到。
@@ -760,7 +760,7 @@ $\mathrm{lse}(\mathbf{x}) = \log\sum_{i=1}^n e^{x_i}$ 的 Fenchel 共轭是概�
 对于线性可分数据 $\{(\mathbf{x}_i, y_i)\}_{i=1}^n$（$y_i \in \{\pm 1\}$），硬间隔 SVM 通过求解如下凸二次规划来最大化几何间隔 $2/\|\mathbf{w}\|_2$：
 
 <!--en:57672f7c-->
-- **构造并最小化拉格朗日函数（$\alpha_i \ge 0$）**：
+- **构造并最小化拉格朗日函数**（$\alpha_i \ge 0$）：
   $$\mathcal{L}(\mathbf{w}, b, \boldsymbol{\alpha}) = \tfrac12\|\mathbf{w}\|_2^2 + \sum_{i=1}^n \alpha_i\big(1 - y_i(\mathbf{w}^\top\mathbf{x}_i + b)\big)$$
   1. **对 $b$ 最小化**：$\partial_b\mathcal{L} = -\sum_{i=1}^n \alpha_i y_i = 0$（否则 $\inf_b \mathcal{L} = -\infty$）。
   2. **对 $\mathbf{w}$ 最小化**：$\nabla_{\mathbf{w}}\mathcal{L} = \mathbf{w} - \sum_{i=1}^n \alpha_i y_i \mathbf{x}_i = \mathbf{0} \implies \mathbf{w}^\star = \sum_{i=1}^n \alpha_i^\star y_i \mathbf{x}_i$。
@@ -799,7 +799,7 @@ $\mathrm{lse}(\mathbf{x}) = \log\sum_{i=1}^n e^{x_i}$ 的 Fenchel 共轭是概�
 [对偶实例：注水算法]{.kicker}
 
 <!--en:c11bcb6d-->
-将总功率 $P > 0$ 分配给噪声基底为 $N_i > 0$ 的 $n$ 条信道以最大化总 Shannon 容量：
+将总功率 $P > 0$ 分配给噪声基底为 $N_i > 0$ 的 $n$ 条信道以最大化总香农容量：
 
 <!--en:c63d1530-->
 - **KKT 平稳性**：为 $\sum_i P_i = P$ 引入乘子 $\nu$，为 $-P_i \le 0$ 引入乘子 $\lambda_i \ge 0$（$\lambda_i P_i = 0$），平稳性要求 $\frac{1}{N_i + P_i} = \nu - \lambda_i$。
@@ -833,13 +833,13 @@ $\mathrm{lse}(\mathbf{x}) = \log\sum_{i=1}^n e^{x_i}$ 的 Fenchel 共轭是概�
 - 尽管 $x = 1/4$ 严格可行（$g(1/4) = -1/4 < 0$），非凸性仍留下严格对偶间隙 $p^\star - d^\star = 1/4$。
 
 <!--en:72a18dda-->
-::: {.slide title="概念检验：对偶下界、价格与水位"}
+::: {.slide title="概念自测：对偶下界、价格与水位"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:aad51b96-->
-检验你对对偶凭证、影子价格与注水算法的理解：
+检验对对偶凭证、影子价格与注水算法的理解：
 
 <!--en:24bd50c0-->
 1. 在圆盘裁剪问题（$p^\star = 8$）中，求解器停在 $f(\mathbf{x}) = 8.01$ 的可行点。无需找出 $\lambda^\star = 4$，未经优化的乘子 $\lambda = 3$（$q(3) = 7.875$）能认证多紧的次优性上界？
@@ -851,7 +851,7 @@ $\mathrm{lse}(\mathbf{x}) = \log\sum_{i=1}^n e^{x_i}$ 的 Fenchel 共轭是概�
 3. 在噪声基底为 $(0.1, 0.4, 0.8, 1.6, 2.5)$、$P = 3$ 的注水问题中，如何手工算出精确水位 $\theta = 1.433333$？
 
 <!--en:e41de942-->
-**解答**：**(1)** 弱对偶性保证 $p^\star \ge q(3) = 7.875$，立即认证 $f(\mathbf{x}) - p^\star \le 8.01 - 7.875 = \mathbf{0.135}$。**(2)** 全局灵敏度下界保证 $p^\star(\tfrac12) \ge p^\star(0) - \lambda^\star u = 8 - 4(\tfrac12) = \mathbf{6.00}$。精确的新最优值为 $\tfrac12(5 - \sqrt{2})^2 \approx \mathbf{6.43} > 6.00$。**(3)** 猜测最安静的 $3$ 条信道活跃，则 $\sum_{i=1}^3(\theta - N_i) = 3\theta - (0.1 + 0.4 + 0.8) = 3 \implies 3\theta = 4.3 \implies \theta = \mathbf{4.3/3 \approx 1.4333}$，且由于 $0.8 < 1.4333 < 1.6$，该猜测自洽。
+**答案**：**(1)** 弱对偶性保证 $p^\star \ge q(3) = 7.875$，立即认证 $f(\mathbf{x}) - p^\star \le 8.01 - 7.875 = \mathbf{0.135}$。**(2)** 全局灵敏度下界保证 $p^\star(\tfrac12) \ge p^\star(0) - \lambda^\star u = 8 - 4(\tfrac12) = \mathbf{6.00}$。精确的新最优值为 $\tfrac12(5 - \sqrt{2})^2 \approx \mathbf{6.43} > 6.00$。**(3)** 猜测最安静的 $3$ 条信道活跃，则 $\sum_{i=1}^3(\theta - N_i) = 3\theta - (0.1 + 0.4 + 0.8) = 3 \implies 3\theta = 4.3 \implies \theta = \mathbf{4.3/3 \approx 1.4333}$，且由于 $0.8 < 1.4333 < 1.6$，该猜测自洽。
 
 <!--en:2c677b90-->
 ::: {.slide title="小结：拉格朗日对偶与共轭"}

@@ -1,0 +1,25 @@
+- `58ba3010`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `065d86f6`: Match theorem statement closing period placement inside italic theorem block across Ch. 21
+- `7671f562`: Layer 2 cross-section consistency: rank-deficient -> 秩亏 across Ch. 21
+- `3e459e71`: Layer 2 cross-section consistency: fullwidth （a）–（d） panel labels matching sections 1–3 captions
+- `4670fa6f`: Align with #7a0e69fe & mdl-eigendecomposition#87c242cf; clears glossary advisory eigenvectors -> 特征向量
+- `9d92fdeb`: decisions.md: replace calqued 配方 for recipe with idiomatic 计算流程
+- `36678fdf`: §1.1 remove calqued 我们的
+- `88c7593a`: Layer 2 cross-section consistency: rectangular matrix -> 矩形矩阵
+- `c52651fe`: §1.1 replace calqued 我们的
+- `e2f37a27`: Layer 2 cross-section consistency: running matrix -> 贯穿矩阵
+- `ed9397d1`: §1.1 replace calqued 我们的
+- `4cc5fccf`: Layer 2 cross-section consistency: rank-deficient -> 秩亏
+- `c1455a7b`: Layer 2 cross-section consistency: rectangular layers -> 矩形层
+- `6cda47d3`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `5c02b670`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `ef55f139`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `a8c3cac7`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `0a5b5b14`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `5f55c37e`: Layer 2 cross-section consistency: rectangular matrix -> 矩形矩阵
+- `d138db82`: decisions.md: avoid calqued 配方 for recipe
+- `e24b019b`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `1c08f8b4`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `301f86d1`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `b02dc226`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `0401e6b4`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter

@@ -1,0 +1,4 @@
+- `ee3537de`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `b17891ec`: decisions.md: reverse-time integration -> 反向时间积分
+- `e9eb191e`: decisions.md: reverse-time integration -> 反向时间积分
+- `29220287`: §6: concise impersonal slide register (drop 我们)

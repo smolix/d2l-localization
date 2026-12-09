@@ -1,0 +1,6 @@
+- `27ef4aef`: Wrap appositive :eqref: in full-width parentheses (§2.4); Move full-width punctuation outside *...* and strip spurious space (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `92bd821f`: Remove spurious space after full-width punctuation (§2.3)
+- `495d33d7`: Remove spurious space after full-width punctuation (§2.3)
+- `32ff2231`: Canonical '费希尔信息' (§5); Wrap appositive :eqref: in full-width parentheses (§2.4); Remove spurious ASCII space between Chinese characters (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `16f7f244`: Remove spurious ASCII space between Chinese characters (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `984b47c7`: Wrap appositive :eqref: in full-width parentheses (§2.4); Remove spurious space after full-width punctuation (§2.3)

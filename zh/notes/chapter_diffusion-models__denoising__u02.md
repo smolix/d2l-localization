@@ -1,0 +1,3 @@
+- `da5fd3bc`: decisions.md: responsibility -> 后验权重
+- `70fc4225`: decisions.md: responsibility -> 后验权重
+- `f0f7975e`: §1.1: trim calqued possessive 我们的

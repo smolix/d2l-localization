@@ -1,0 +1,16 @@
+- `6cd120e1`: Fix 小了一千倍 -> 只有理想步长的千分之一 per §4 multiplier reduction rule
+- `d259a5e5`: Fix 小 \sqrt{d} 倍 per §4 and use canonical Tier-1 齐普夫定律 (§5.3)
+- `2f22123d`: Unify bias correction -> 偏差校正 per glossary
+- `7c73fcf4`: Unify bias correction -> 偏差校正 per glossary
+- `7e2584b3`: Unify bias correction -> 偏差校正 per glossary
+- `fcba4800`: Unify bias correction -> 偏差校正 per glossary
+- `cc559ffa`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `e02a93e7`: Unify bias correction -> 偏差校正 per glossary
+- `b694fbe2`: Unify bias correction -> 偏差校正 per glossary
+- `250c7aad`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `2382bcd5`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `b5ac5605`: Tier-1 eponym Zipf -> 齐普夫 (§5.3) and fix 小 \sqrt{d} 倍 (§4)
+- `97e879f1`: Include 优化器 and unify 最小值 (§3)
+- `fc28ac09`: Unify bias correction -> 偏差校正 per glossary
+- `e318e5f1`: Unify bias correction -> 偏差校正 per glossary
+- `8fdff086`: Unify bias correction -> 偏差校正

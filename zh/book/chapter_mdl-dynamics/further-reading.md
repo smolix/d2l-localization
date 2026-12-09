@@ -32,7 +32,7 @@
 后向误差分析随之证明：在 $1/h$ 的指数级小误差范围内，这类方法追踪的是一个略微修正之能量函数的精确流。因此，它在真实能量上的误差在极长时间内始终保持有界，而不会随时间范围增长。:numref:`sec_mdl-euler-runge-kutta` 中的练习 :exref:`ex_mdl-odes-solvers-symplectic-euler` 求出了谐振子上辛欧拉法所守恒的修正能量：其等值线是贴近真实圆周的椭圆。梯度下降有完全平行的分析（以损失替代能量），它给损失添加的修正项正是 :citet:`Barrett.Dherin.2021` 的隐式梯度正则化（见同一节的练习 :exref:`ex_mdl-odes-solvers-implicit-gradient-regularization`）。:citet:`Hairer.Lubich.Wanner.2006` 发展了这一理论。
 
 <!--en:88e5e63d-->
-蛙跳法也是哈密顿蒙特卡洛（Hamiltonian Monte Carlo）:cite:`Duane.Kennedy.Pendleton.ea.1987,Neal.2011` 内部的积分器。该采样器通过模拟势能等于目标负对数密度的无摩擦粒子来提议远距离转移，再由 Metropolis 规则接受或拒绝（:numref:`sec_mdl-bayes-mcmc`）。之所以能保持高接受率，是因为蛙跳法的能量误差始终有界；又因蛙跳步可逆且保体积，接受规则只需比较两个能量值，无需计算雅可比行列式。
+蛙跳法也是哈密顿蒙特卡罗（Hamiltonian Monte Carlo）:cite:`Duane.Kennedy.Pendleton.ea.1987,Neal.2011` 内部的积分器。该采样器通过模拟势能等于目标负对数密度的无摩擦粒子来提议远距离转移，再由 Metropolis 规则接受或拒绝（:numref:`sec_mdl-bayes-mcmc`）。之所以能保持高接受率，是因为蛙跳法的能量误差始终有界；又因蛙跳步可逆且保体积，接受规则只需比较两个能量值，无需计算雅可比行列式。
 
 <!--en:77bb31eb-->
 ## 连续时间模型

@@ -1,0 +1,4 @@
+- `54859883`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `26d1b3ac`: Match glossary underflows -> 下溢
+- `04b69c67`: Match glossary underflows -> 下溢
+- `6505bb90`: Place parenthetical outside bold slide lead-in (§2.3, §6)

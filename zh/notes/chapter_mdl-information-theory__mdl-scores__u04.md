@@ -1,0 +1,5 @@
+- `78cbd4ce`: Wrap appositive :eqref: in full-width parentheses (§2.4); Remove spurious space after full-width punctuation (§2.3)
+- `e45da74f`: Canonical '后验权重' for responsibility (decisions.md); Remove spurious space after full-width punctuation (§2.3)
+- `55369b69`: Remove spurious ASCII space between Chinese characters (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `cee36df1`: Remove spurious space after full-width punctuation (§2.3)
+- `d2666521`: Remove spurious space after full-width punctuation (§2.3)

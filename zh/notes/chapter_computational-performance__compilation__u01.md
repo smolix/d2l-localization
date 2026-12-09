@@ -1,0 +1,5 @@
+- `7cb3ecc9`: Replace unnecessary 被记录为 passive with concise active 记作 per zh/style.md §1.1.
+- `1c591a15`: Drop gratuitous 被 in 无法录制 per zh/style.md §1.1.
+- `a7fa1d29`: Remove possessive calque 我们的 before 框架 per zh/style.md §1.1.
+- `9d846b3c`: Replace calqued 被追踪的 with natural 追踪中的 per zh/style.md §1.1.
+- `f84656f2`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).

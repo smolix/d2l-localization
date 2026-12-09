@@ -1,0 +1,3 @@
+- `0a32180b`: §1.1/§6 remove polite 请 in exercise imperative
+- `3196912e`: §2.1/§6 unify exercise subpart cross-references to fullwidth （b）/（c） across Ch. 21
+- `693ae722`: §2.1/§6 unify exercise subpart cross-references to fullwidth （a）/（b） across Ch. 21

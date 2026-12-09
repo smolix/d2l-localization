@@ -1,0 +1,5 @@
+- `1b1b676a`: Trim possessive calque 我们的 per zh/style.md §1.1.
+- `08d5b1b3`: Replace possessive calque 我们的 GPT with 该 GPT per zh/style.md §1.1.
+- `b0871f33`: Replace possessive calque 我们的参考模型 with 本节参考模型 per zh/style.md §1.1.
+- `114f4d96`: Tighten slide_title to <= 20 CJK-equivalent characters per zh/style.md §9.1.
+- `51338541`: Use invariant Tensor Core (§3.1) and canonical glossary term 吞吐量.

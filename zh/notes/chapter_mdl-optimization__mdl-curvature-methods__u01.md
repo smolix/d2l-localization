@@ -1,0 +1,6 @@
+- `6e300e8f`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `46a3c113`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `0db2f273`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `ead6e19d`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `0451e1a4`: Drop 我们 on slide_text (§6)
+- `c1828f25`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter

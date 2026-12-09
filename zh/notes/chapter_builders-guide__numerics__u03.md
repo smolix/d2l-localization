@@ -1,0 +1,1 @@
+- `97f83244`: Layer 2: unify running moment as 滑动矩 across Ch. 5

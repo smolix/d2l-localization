@@ -1,0 +1,10 @@
+- `128d9e88`: §1.1/§6 Bare imperative without 请 in exercise
+- `5ea85b37`: §9.2/§3.1 Canonical '概念自测：' and 'Roofline 上界'
+- `ad4fd1ba`: §6 Drop second-person pronoun 你 on slide
+- `98b6bc76`: §9.2/§3.1 Canonical '概念自测：' and 'Roofline 上界（续）'
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `9896874a`: §6 Replace 'vs.' with '与' on slide
+- `84b18e79`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `13b6df5b`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `2d99ba16`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e5621b75`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

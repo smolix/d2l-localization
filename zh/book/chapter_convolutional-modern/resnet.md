@@ -8,7 +8,7 @@
 *残差网络*（ResNet）以一种看似简单的重参数化化解了这一悖论。残差块不再要求每个块从零学习完整的输出变换，而是在输入上叠加一个学得的修正量——只要把修正量压到零，就能立刻恢复恒等映射。这一条快捷连接解锁了前所未有的深度：在 ImageNet 上，34 层普通网络落后于 18 层网络，而 34 层 ResNet 反超 18 层 ResNet 近三个百分点，152 层 ResNet 更一举夺得 2015 年 ImageNet 竞赛冠军。
 
 <!--en:d3cad837-->
-本节我们先从嵌套函数类的角度审视深度并设计残差块；接着在 Fashion-MNIST 上并排训练 20 层与 56 层的普通网络和残差网络，亲眼见证退化现象的出现与消失；随后组装并训练 ResNet-18；最后介绍两个极具影响力的后继架构——用分组卷积在相同开销下拓宽块的 *ResNeXt*，以及用特征连结取代加法的 *DenseNet*。
+本节我们先从嵌套函数类的角度审视深度并设计残差块；接着在 Fashion-MNIST 上并排训练 20 层与 56 层的普通网络和残差网络，亲眼见证退化现象的出现与消失；随后组装并训练 ResNet-18；最后介绍两个极具影响力的后继架构——用分组卷积在相同开销下拓宽块的 *ResNeXt*，以及用特征图连结取代加法的 *DenseNet*。
 
 <!--en:27aff704-->
 ## 函数类与深度
@@ -95,10 +95,10 @@ NNX 层在构造时采样权重，因此包括 `Residual` 内部在内的每一�
 ### 输入主干、阶段与分类头
 
 <!--en:35145558-->
-在完整 ImageNet 尺度上，ResNet 沿用了 GoogLeNet（:numref:`sec_googlenet`）确立的“输入主干–主体–分类头”架构。其*输入主干*以一层 64 通道、步幅为 2 的 $7 \times 7$ 卷积、批量规范化、ReLU 以及步幅为 2 的 $3 \times 3$ 最大汇聚开篇，起步就将空间尺寸缩小四倍。下面的 `ResNet.stem` 构建这一入口模块。
+在完整 ImageNet 尺度上，ResNet 沿用了 GoogLeNet（:numref:`sec_googlenet`）确立的“输入主干–主体–分类头”架构。其*输入主干*以一层 64 通道、步幅为 2 的 $7 \times 7$ 卷积、批量规范化、ReLU 以及步幅为 2 的 $3 \times 3$ 最大汇聚开篇，起步就将空间尺寸缩小到原来的四分之一。下面的 `ResNet.stem` 构建这一入口模块。
 
 <!--en:77b9068d-->
-*主体*由四个*阶段*组成，每个阶段在固定通道宽度下堆叠 `num_residuals` 个残差块。由于输入主干已经将输入下采样四倍，第 1 阶段保持其分辨率和 64 通道不变；随后的每个阶段都以一个步幅为 2 的投影块开头，将高宽减半并将通道数翻倍。`stage` 方法构造单个此类阶段。
+*主体*由四个*阶段*组成，每个阶段在固定通道宽度下堆叠 `num_residuals` 个残差块。由于输入主干已将输入空间尺寸缩小到原来的四分之一，第 1 阶段保持其分辨率和 64 通道不变；随后的每个阶段都以一个步幅为 2 的投影块开头，将高宽减半并将通道数翻倍。`stage` 方法构造单个此类阶段。
 
 <!--en:8345e519-->
 收尾的*分类头*沿袭 NiN 与 GoogLeNet：全局平均汇聚后接单层线性分类器。与 `VGG` 一样，`arch` 参数为每个阶段指定 `(num_residuals, num_channels)`，所有卷积和线性权重均采用 He 初始化，输出层唯一的偏置初始化为零。
@@ -140,10 +140,10 @@ NNX 层在构造时采样权重，因此包括 `Residual` 内部在内的每一�
 ### ResNeXt
 
 <!--en:a173d36b-->
-更宽的层能学到更丰富的表征，但将 $c_\textrm{i}$ 通道映射到 $c_\textrm{o}$ 通道的标准卷积开销随 $c_\textrm{i} c_\textrm{o}$ 增长（:numref:`sec_channels`），宽度翻倍会让权重和算术量同时增至四倍。*ResNeXt* :cite:`Xie.Girshick.Dollar.ea.2017` 将 GoogLeNet 的多分支 Inception 思想（:numref:`sec_googlenet`）改造为完全齐整的结构，每条分支拥有一模一样的拓扑。
+更宽的层能学到更丰富的表示，但将 $c_\textrm{i}$ 通道映射到 $c_\textrm{o}$ 通道的标准卷积开销随 $c_\textrm{i} c_\textrm{o}$ 增长（:numref:`sec_channels`），宽度翻倍会让权重和算术量同时增至四倍。*ResNeXt* :cite:`Xie.Girshick.Dollar.ea.2017` 将 GoogLeNet 的多分支 Inception 思想（:numref:`sec_googlenet`）改造为完全齐整的结构，每条分支拥有一模一样的拓扑。
 
 <!--en:8c7b6b5b-->
-具体来说，*分组卷积*（grouped convolution）将 $c_\textrm{i}$ 个输入通道划分为 $g$ 个互不相交的分组（每组 $c_\textrm{i}/g$ 通道），并对每组独立卷积输出 $c_\textrm{o}/g$ 个通道（假设 $g$ 同时整除 $c_\textrm{i}$ 与 $c_\textrm{o}$）。每组需要形状为 $(c_\textrm{i}/g) \times (c_\textrm{o}/g) \times k \times k$ 的卷积核，使全部 $g$ 组的总参数量与乘加运算量按因子 $g$ 缩减，从 $c_\textrm{i} c_\textrm{o} k^2$ 降至 $c_\textrm{i} c_\textrm{o} k^2 / g$。（在实践中，挂钟加速通常小于 $g$，因为内存流量不会按与算术量相同的比例缩小，这一区别我们将在 :numref:`sec_efficient_cnns` 中剖析。）从历史上看，分组卷积最早亮相于 AlexNet :cite:`Krizhevsky.Sutskever.Hinton.2012`，当时为了装进两张 GPU，把五个卷积层中的三层拆成了两组。
+具体来说，*分组卷积*（grouped convolution）将 $c_\textrm{i}$ 个输入通道划分为 $g$ 个互不相交的分组（每组 $c_\textrm{i}/g$ 通道），并对每组独立卷积生成 $c_\textrm{o}/g$ 个输出通道（假设 $g$ 同时整除 $c_\textrm{i}$ 与 $c_\textrm{o}$）。每组需要形状为 $(c_\textrm{i}/g) \times (c_\textrm{o}/g) \times k \times k$ 的卷积核，使全部 $g$ 组的总参数量与乘加运算量按因子 $g$ 缩减，从 $c_\textrm{i} c_\textrm{o} k^2$ 降至 $c_\textrm{i} c_\textrm{o} k^2 / g$。（在实践中，挂钟加速通常小于 $g$，因为内存流量不会按与算术量相同的比例缩小，这一区别我们将在 :numref:`sec_efficient_cnns` 中剖析。）从历史上看，分组卷积最早亮相于 AlexNet :cite:`Krizhevsky.Sutskever.Hinton.2012`，当时为了装进两张 GPU，把五个卷积层中的三层拆成了两组。
 
 <!--en:0cdd3ac3-->
 由于独立分组自身无法交换信息，ResNeXt 块（:numref:`fig_resnext_block`）把一层分组 $3 \times 3$ 卷积夹在两层稠密 $1 \times 1$ 卷积之间：第一层将 $c$ 个输入通道投影到 $b$ 个*瓶颈*通道，第二层投影回 $c$ 个通道，跨所有分组混合信息。两层 $1 \times 1$ 卷积使用 $2cb$ 个权重，分组 $3 \times 3$ 层使用 $9b^2/g$ 个权重。需要下采样时，步幅 2 放在 $3 \times 3$ 卷积而非首层 $1 \times 1$ 投影上，快捷路径与 `Residual` 一致。
@@ -164,7 +164,7 @@ NNX 层在构造时采样权重，因此包括 `Residual` 内部在内的每一�
 ### DenseNet
 
 <!--en:307785f8-->
-残差块将输出加回输入（$\mathbf{x}_k = \mathbf{x}_{k-1} + g_k(\mathbf{x}_{k-1})$），保持通道宽度不变并将新旧特征混合在一起；而 *DenseNet*（稠密卷积网络，dense convolutional network） :cite:`Huang.Liu.Van-Der-Maaten.ea.2017` 则沿通道维把每层的输出*连结*（concatenate）到输入上：
+残差块将输出加回输入（$\mathbf{x}_k = \mathbf{x}_{k-1} + g_k(\mathbf{x}_{k-1})$），保持通道宽度不变并将新旧特征混合在一起；而 *DenseNet*（稠密卷积网络，dense convolutional network）:cite:`Huang.Liu.Van-Der-Maaten.ea.2017` 则沿通道维把每层的输出*连结*（concatenate）到输入上：
 
 <!--en:88f97c2c-->
 其中 $[\cdot, \cdot]$ 表示按通道连结。任何信息都不会被覆盖：$\mathbf{x}_k$ 完整保留原始块输入及此前全部 $k$ 层的输出，把每一层直接连到块内所有更早的层。:numref:`fig_densenet_block` 展示了一个两层稠密块。
@@ -480,7 +480,7 @@ ResNet 基础 `Residual` 块堆叠两层无偏置 $3\times 3$ 卷积与批量规
 - **ResNet-D 快捷连接（He 等，2019）**：在步幅 1 的 $1 \times 1$ 卷积前加步幅 2 的 $2 \times 2$ 平均汇聚，采样 100% 像素而非 25%。
 
 <!--en:207e858a-->
-::: {.slide title="概念自测：快捷连接、ResNeXt 开销与 DenseNet 显存"}
+::: {.slide title="概念自测：快捷连接、ResNeXt 与 DenseNet"}
 
 <!--en:26a317d8-->
 [概念自测]{.kicker}
@@ -495,7 +495,7 @@ ResNet 基础 `Residual` 块堆叠两层无偏置 $3\times 3$ 卷积与批量规
 2. **ResNet-50 对比 ResNeXt-50 块 FLOPs**：取 $c = 512$，验证 ResNet-50 瓶颈块（$b = 128, g = 1$）与 ResNeXt-50 块（$b = 256, g = 32$）的参数量几乎相同。
 
 <!--en:24782c56-->
-3. **DenseNet 通道增长**：某稠密块接收 $c = 64$ 个通道，运行 $n = 4$ 层、增长率 $r = 32$。最终输出多少通道？全部 4 层卷积合计读取多少输入通道？
+3. **DenseNet 通道增长**：某稠密块接收 $c = 64$ 个通道，运行 $n = 4$ 层、增长率 $r = 32$。最终生成多少个输出通道？全部 4 层卷积合计读取多少输入通道？
 
 <!--en:557b98b6-->
 **答案**：

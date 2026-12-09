@@ -5,10 +5,10 @@
 本书中的每一个神经网络都是由矩阵乘积搭建起来的：线性层将输入乘以权重矩阵，注意力将查询乘以键，循环网络在每一步将隐藏状态乘以同一个矩阵。在 :numref:`sec_linear-algebra` 中，我们计算了这些乘积，却尚未追问矩阵究竟对它所作用的向量*做了什么*。这一选读章将直面这一几何问题，并附上完整证明；正文没有任何内容依赖于它，但看清矩阵乘积背后的几何意义，会彻底改变你阅读全书几乎所有模型的方式。
 
 <!--en:11da4ad8-->
-设想一张 784 像素的 Fashion-MNIST 图像被映射到 256 维特征。两张图像有多相似？这一层丢弃了多少信息？若将同一个线性映射连续作用五十次会发生什么？由于我们无法在 784 维空间里作画，答案只能来自将平面几何延拓至任意维度的代数工具。
+设想将一张 784 像素的 Fashion-MNIST 图像映射为 256 维特征。两张图像有多相似？这一层丢弃了多少信息？若将同一个线性映射连续作用五十次会发生什么？由于我们无法在 784 维空间里作画，答案只能来自将平面几何延拓至任意维度的代数工具。
 
 <!--en:cde83739-->
-一旦沿着恰当的方向审视，复杂的矩阵便会豁然通透。大约在 1810 年，高斯利用最小二乘法从多于未知数的观测中拟合了智神星（Pallas）的轨道——这正是本章第一节求解、最后一节重访的问题。在标准正交坐标轴下，长度与夹角归结为点积；沿着特征向量，方阵将每个方向仅作单标量缩放；而在一对奇异基下，*任意*矩阵都可分解为彼此独立的拉伸。这些思想解释了为何注意力要将分数除以 $\sqrt{d}$（:numref:`sec_attention-scoring-functions`）、循环梯度何时会爆炸（:numref:`sec_bptt`），以及低秩适配器能够表示什么。
+一旦沿着恰当的方向审视，复杂的矩阵便会豁然通透。大约在 1810 年，Gauss 利用最小二乘法从多于未知数的观测中拟合了智神星的轨道——这正是本章第一节求解、最后一节重访的问题。在标准正交坐标轴下，长度与夹角归结为点积；沿着特征向量，方阵将每个方向仅作单标量缩放；而在一对奇异基下，*任意*矩阵都可分解为彼此独立的拉伸。这些思想解释了为何注意力要将分数除以 $\sqrt{d}$（:numref:`sec_attention-scoring-functions`）、循环梯度何时会爆炸（:numref:`sec_bptt`），以及低秩适配器能够表示什么。
 
 <!--en:f7f9125b-->
 本章分两个阶段展开。第一阶段考察矩阵的单次作用：:numref:`sec_mdl-geometry-linear-algebraic-ops` 将长度、夹角与正交投影（给出子空间中最近点）推广至高维，而 :numref:`sec_mdl-linear-maps` 追踪哪些方向会坍缩为零以及映射何时可逆。第二阶段则为矩阵量身挑选坐标系：特征向量与对称矩阵的谱定理（:numref:`sec_mdl-eigendecompositions`）、仅凭特征值会错过的非正规行为（:numref:`sec_mdl-spectra-in-practice`），以及适用于任意形状的奇异向量与最优低秩截断（:numref:`sec_mdl-svd-low-rank`）。两个小型矩阵将贯穿全章提醒我们保持严谨：具有复特征值的 $\mathbf{A}=\left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$，以及特征向量无法张成整个平面的错切矩阵 $\mathbf{T}=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$。
@@ -41,10 +41,10 @@
 [本章结构]{.kicker}
 
 <!--en:a8f4aa03-->
-- **第一阶段：标准坐标（§§{sec_mdl-geometry-linear-algebraic-ops}–§{num:sec_mdl-linear-maps}）**：度量相似性、向子空间投影（$\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$、$\mathbf{A} = \mathbf{Q}\mathbf{R}$），并追踪保留维度与坍缩维度（$\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$、$\det\mathbf{A}$）。
+- **第 1 阶段：标准坐标**（§§{sec_mdl-geometry-linear-algebraic-ops}–§{num:sec_mdl-linear-maps}）：度量相似性、向子空间投影（$\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$、$\mathbf{A} = \mathbf{Q}\mathbf{R}$），并追踪保留维度与坍缩维度（$\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$、$\det\mathbf{A}$）。
 
 <!--en:39983e36-->
-- **第二阶段：矩阵定制坐标（§§{sec_mdl-eigendecompositions}–§{num:sec_mdl-svd-low-rank}）**：对角化重复方阵映射（$\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$）、分析幂迭代与非正规增长，并借 SVD 分解任意 $m \times n$ 矩阵（$\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$）。
+- **第 2 阶段：矩阵定制坐标**（§§{sec_mdl-eigendecompositions}–§{num:sec_mdl-svd-low-rank}）：对角化重复方阵映射（$\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$）、分析幂迭代与非正规增长，并借 SVD 分解任意 $m \times n$ 矩阵（$\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$）。
 
 <!--en:632b51b4-->
 ::: {.slide title="第 §{num:chap_mdl-linear-algebra} 章的三大里程碑定理"}
@@ -53,13 +53,13 @@
 [核心理论]{.kicker}
 
 <!--en:af4f3570-->
-- **1. 正交投影（$\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$）**：子空间 $S$ 中的最近点留下满足 $\mathbf{y} - \mathbf{P}\mathbf{y} \perp S$ 的残差，将最小二乘化作直角三角形。
+- **1. 正交投影**（$\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$）：子空间 $S$ 中的最近点留下满足 $\mathbf{y} - \mathbf{P}\mathbf{y} \perp S$ 的残差，将最小二乘化作直角三角形。
 
 <!--en:5fa31978-->
-- **2. 谱定理（$\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$）**：任意实对称矩阵都拥有实特征值与一组标准正交特征基。
+- **2. 谱定理**（$\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$）：任意实对称矩阵都拥有实特征值与一组标准正交特征基。
 
 <!--en:824da38e-->
-- **3. Eckart–Young–Mirsky 定理（$\mathbf{A}_k$）**：在秩 $k$ 处截断 SVD 给出谱范数与 Frobenius 范数下的最优秩 $k$ 近似。
+- **3. Eckart–Young–Mirsky 定理**（$\mathbf{A}_k$）：在秩 $k$ 处截断 SVD 给出谱范数与 Frobenius 范数下的最优秩 $k$ 近似。
 
 <!--en:f71b0cda-->
 ::: {.slide title="贯穿矩阵与实证基准"}
@@ -92,4 +92,4 @@
 - **数值思维**：每节都将精确理论与浮点现实并置——为何将余弦截断到 $[-1, 1]$、为何用 QR/SVD 取代正规方程、为何调用 `solve` 而非 `inv`，以及如何对微小奇异值设阈值。
 
 <!--en:43c83f81-->
-**下一节（§{sec_mdl-geometry-linear-algebraic-ops} 向量、夹角与投影）**：点积如何将平面中的长度、夹角、正交影子与分离超平面延拓至 784 维空间。
+**下一节**（§{sec_mdl-geometry-linear-algebraic-ops} 向量、夹角与投影）：点积如何将平面中的长度、夹角、正交影子与分离超平面延拓至 784 维空间。

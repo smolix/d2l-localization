@@ -1,0 +1,10 @@
+- `fb4097c1`: 精确译出 half squared error（与 mean squared error 区分）并对齐术语表 squared error -> 平方误差
+- `67604796`: Quarto 表格标题冒号后必须保留单个 ASCII 空格 ': '（§6/§12.2）
+- `20083d19`: 统一 GRPO group-normalized advantages 为“组内标准化优势”（§3.2/§12.7）
+- `6862cb7e`: 表格单元格不附加括号英文注，并与第 15 章 Decision Transformer 专名写法统一（§3.3/§5）
+- `16c22031`: 幻灯片不使用英文 vs.（§1.2/§6）
+- `cba37c25`: 规范 on-policy 完整术语“同轨策略”（decisions.md）
+- `b54c51ac`: 统一 Concept Check 幻灯片标题为“概念自测：”（§9.2/§12.6）
+- `dc750f4d`: 幻灯片精简第二人称“你”（§6）
+- `c9c052eb`: 幻灯片不使用英文 vs.（§1.2/§6）
+- `557b98b6`: 统一概念自测幻灯片答案引导词为“**答案**：”（§6）

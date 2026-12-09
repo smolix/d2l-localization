@@ -1,0 +1,1 @@
+- `5d8ea303`: decisions.md: reverse-time SDE -> 反向时间 SDE

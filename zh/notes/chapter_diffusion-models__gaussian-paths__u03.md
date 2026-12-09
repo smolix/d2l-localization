@@ -1,0 +1,1 @@
+- `ee1080ed`: §2.3: place Chinese full stop outside *...*

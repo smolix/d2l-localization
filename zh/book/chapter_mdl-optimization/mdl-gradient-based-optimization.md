@@ -8,7 +8,7 @@
 仅仅两个变量的函数就足以暴露其中的症结。考虑椭圆碗函数 $f(x, y) = \tfrac12(x^2 + 10\,y^2)$，它在 $y$ 方向上的弯曲程度是 $x$ 方向的十倍。从 $(2, 1)$ 出发，此处 $f = 7$，$\nabla f = (2, 10)$。沿负梯度方向迈出步长为 $\eta$ 的一步后，落点为 $(2 - 2\eta,\, 1 - 10\eta)$。取 $\eta = 0.01$ 时，损失几乎不动，仅降至 $6.01$；取 $\eta = 0.1$ 时，损失骤降至 $1.62$；取 $\eta = 0.25$ 时，损失反而*飙升*至 $12.4$。这三步全都指向下坡，变化的只有步长。
 
 <!--en:ab4f8d17-->
-罪魁祸首是曲率。短到足以在陡峭 $y$ 轴保持安全的步长，在平缓 $x$ 轴上却步履蹒跚。即便是最佳固定学习率，也需要 $69$ 次迭代才能将误差缩小 $10^6$ 倍（六位精度）。若把曲率比拉大到 $1000$——即贯穿本章的示例 $\tfrac12(x_1^2 + 1000\,x_2^2)$——梯度下降需要 $6{,}908$ 步，而加入动量可将步数压低到 $315$ 步。下面我们先在较平缓的碗函数上手工推演，其 Hessian 矩阵 $\mathrm{diag}(1, 10)$ 让每个数字都一目了然，同时给出更陡峭主线示例的对应步数。
+罪魁祸首是曲率。短到足以在陡峭 $y$ 轴保持安全的步长，在平缓 $x$ 轴上却步履蹒跚。即便是最佳固定学习率，也需要 $69$ 次迭代才能按 $10^6$ 的因子缩减误差（六位精度）。若把曲率比拉大到 $1000$——即贯穿本章的示例 $\tfrac12(x_1^2 + 1000\,x_2^2)$——梯度下降需要 $6{,}908$ 步，而加入动量可将步数压低到 $315$ 步。下面我们先在较平缓的碗函数上手工推演，其 Hessian 矩阵 $\mathrm{diag}(1, 10)$ 让每个数字都一目了然，同时给出更陡峭主线示例的对应步数。
 
 <!--en:8bf0f06f-->
 我们分三个阶段展开分析。首先，将光滑性形式化，把 :numref:`sec_mdl-multivariable_calculus` 中的局部线性近似升级为对有限步长的保证，导出下降引理 :eqref:`eq_mdl-opt-descent-lemma`。接着，在二次函数上精确求解梯度下降，看曲率之比如何化作条件数并锁定最优步长 :eqref:`eq_mdl-opt-optimal-step`。最后，引入动量并推导其 $\sqrt\kappa$ 收敛规律 :eqref:`eq_mdl-opt-hb-rate`。贯穿本节，这些方法只顺应曲率而不对曲率建模；直接建模曲率的方法（如牛顿法）留待 :numref:`sec_mdl-curvature-methods`。本节也假定梯度精确，小批量训练中的含噪梯度留到 :numref:`sec_mdl-stochastic-gradient-methods`。下文代码均使用纯 NumPy，方便将每条更新直接对照公式阅读。
@@ -29,7 +29,7 @@
 在一阶近似下，这一变化量就是 $\eta$ 乘以方向导数 $\nabla f(\mathbf{x})^\top \mathbf{d}$。只要 $\nabla f(\mathbf{x})^\top \mathbf{d} < 0$，我们就称 $\mathbf{d}$ 为 $\mathbf{x}$ 处的**下降方向**。
 
 <!--en:f16c6ba1-->
-**命题（下降方向及其最陡者）**。*设 $f$ 在 $\mathbf{x}$ 处可微且 $\nabla f(\mathbf{x}) \neq \mathbf{0}$。*
+**命题**（下降方向及其最陡者）。*设 $f$ 在 $\mathbf{x}$ 处可微且 $\nabla f(\mathbf{x}) \neq \mathbf{0}$。*
 
 <!--en:f51e7d57-->
 1. *若 $\nabla f(\mathbf{x})^\top \mathbf{d} < 0$，则对所有充分小的 $\eta > 0$ 都有 $f(\mathbf{x} + \eta\,\mathbf{d}) < f(\mathbf{x})$。*
@@ -38,7 +38,7 @@
 2. *在所有单位向量中，方向导数由归一化负梯度唯一最小化：*
 
 <!--en:9fda6ef0-->
-**证明**。对于第一条，定义 $\varphi(\eta) = f(\mathbf{x} + \eta\,\mathbf{d})$。由链式法则，$\varphi'(0) = \nabla f(\mathbf{x})^\top \mathbf{d} < 0$，因此对所有充分小的 $\eta > 0$，差商 $(\varphi(\eta) - \varphi(0))/\eta$ 严格为负，于是 $\varphi(\eta) < \varphi(0)$。对于第二条，Cauchy–Schwarz 不等式给出对任意单位向量 $\mathbf{d}$ 均有 $\nabla f(\mathbf{x})^\top \mathbf{d} \ge -\|\nabla f(\mathbf{x})\|\,\|\mathbf{d}\| = -\|\nabla f(\mathbf{x})\|$，等号成立当且仅当 $\mathbf{d}$ 是 $\nabla f(\mathbf{x})$ 的负标量倍。唯一满足条件的单位向量是 $-\nabla f(\mathbf{x})/\|\nabla f(\mathbf{x})\|$，它恰好达到该下界。$\blacksquare$
+**证明**。对于第一条，定义 $\varphi(\eta) = f(\mathbf{x} + \eta\,\mathbf{d})$。由链式法则，$\varphi'(0) = \nabla f(\mathbf{x})^\top \mathbf{d} < 0$，因此对所有充分小的 $\eta > 0$，差商 $(\varphi(\eta) - \varphi(0))/\eta$ 严格为负，于是 $\varphi(\eta) < \varphi(0)$。对于第二条，柯西–施瓦茨不等式给出对任意单位向量 $\mathbf{d}$ 均有 $\nabla f(\mathbf{x})^\top \mathbf{d} \ge -\|\nabla f(\mathbf{x})\|\,\|\mathbf{d}\| = -\|\nabla f(\mathbf{x})\|$，等号成立当且仅当 $\mathbf{d}$ 是 $\nabla f(\mathbf{x})$ 的负标量倍。唯一满足条件的单位向量是 $-\nabla f(\mathbf{x})/\|\nabla f(\mathbf{x})\|$，它恰好达到该下界。$\blacksquare$
 
 <!--en:11b66a64-->
 在开篇的碗函数上，$(2, 1)$ 处的最陡单位方向是 $-(2, 10)/\sqrt{104} = (-0.196, -0.981)$，斜率为 $-\|\nabla f\| = -10.198$。坐标方向 $(-1, 0)$ 同样指向下坡，但斜率平缓得多，仅为 $-2$。事实上，所有与 $-\nabla f$ 成锐角的向量构成的整个开半空间都是下降方向；负梯度只是挑出了其中最陡的那一个。由于这一结论刻画的是斜率（步长趋于零时的极限），接下来我们在四个单位方向上检验，面对微小有限步长 $\eta = 0.01$ 时，这些斜率对实际下降量的预测有多准确。
@@ -56,7 +56,7 @@
 本节始终用 $k$ 标记迭代步数，并简记 $\mathbf{g}_k = \nabla f(\mathbf{x}_k)$。一阶泰勒展开论证了方向 $-\mathbf{g}_k$ 的合理性，但并未说明该方向能信任多远：一旦迭代点走得足够远、梯度发生显著变化，$\mathbf{g}_k$ 就不再代表 $f$ 的局部性态。要为有限步长提供保证，我们必须限制梯度的变化速率。
 
 <!--en:6293e642-->
-**定义（$L$-光滑性）**。若可微函数 $f$ 的梯度每移动单位距离的变化量不超过 $L$，则称其是 **$L$-光滑**的：
+**定义**（$L$-光滑性）。若可微函数 $f$ 的梯度每移动单位距离的变化量不超过 $L$，则称其是 **$L$-光滑**的：
 
 <!--en:c415e265-->
 当 $f$ 二阶连续可微时，$L$-光滑性等价于其 Hessian 矩阵的所有特征值都落在 $[-L, L]$ 内。沿 $\mathbf{y}$ 到 $\mathbf{x}$ 的线段对 Hessian 积分即可由有界特征值推出 :eqref:`eq_mdl-opt-smoothness`，反之取差商极限即可得证（练习 :exref:`ex_mdl-gradient-based-optimization-smoothness-constants`a）。简言之，$L$ 封顶了所有方向上的曲率。开篇的碗函数具有常 Hessian 矩阵 $\mathrm{diag}(1, 10)$，因此 $L = 10$。相反，曲率无界增长的函数不存在全局光滑常数：$\tfrac14 x^4$ 的二阶导数为 $f''(x) = 3x^2$，没有有限的全局 $L$。稍后我们将用回溯线搜索来处理这种情况。
@@ -68,13 +68,13 @@
 从几何上看，$f$ 的图像高出其在 $\mathbf{x}$ 处切平面的幅度，绝不会超过距离平方的 $\tfrac{L}{2}$ 倍。在证明这一不等式之前，先代入梯度步 $\mathbf{y} = \mathbf{x} - \eta\,\mathbf{g}$，观察两项的博弈：线性一阶下降量 $\eta\,\|\mathbf{g}\|^2$ 与 $\eta$ 成正比，而二次曲率惩罚 $\tfrac{L}{2}\eta^2\|\mathbf{g}\|^2$ 随 $\eta^2$ 增长。当 $\eta$ 较小时，线性下降占优；到了 $\eta = 2/L$，两项恰好抵消。
 
 <!--en:018bd01e-->
-**命题（下降引理）**。*若 $f$ 是 $L$-光滑的，则梯度步 :eqref:`eq_mdl-opt-gd-step` 满足*
+**命题**（下降引理）。*若 $f$ 是 $L$-光滑的，则梯度步 :eqref:`eq_mdl-opt-gd-step` 满足*
 
 <!--en:0e55d43e-->
 *特别地，只要 $0 < \eta < 2/L$ 且 $\mathbf{g}_k \neq \mathbf{0}$，$f$ 严格下降。保证下降量在 $\eta = 1/L$ 处取得最大，此时 $f(\mathbf{x}_{k+1}) \le f(\mathbf{x}_k) - \tfrac{1}{2L}\|\mathbf{g}_k\|^2$。*
 
 <!--en:ef0294e1-->
-**证明**。先证二次上界 :eqref:`eq_mdl-opt-quadratic-ceiling`。令 $\psi(t) = f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))$（$t \in [0, 1]$）将 $f$ 限制在 $\mathbf{x}$ 与 $\mathbf{y}$ 之间的线段上，于是 $\psi'(t) = \nabla f(\mathbf{x} + t(\mathbf{y}-\mathbf{x}))^\top (\mathbf{y} - \mathbf{x})$。结合微积分基本定理、Cauchy–Schwarz 不等式与 Lipschitz 条件 :eqref:`eq_mdl-opt-smoothness`，得
+**证明**。先证二次上界 :eqref:`eq_mdl-opt-quadratic-ceiling`。令 $\psi(t) = f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))$（$t \in [0, 1]$）将 $f$ 限制在 $\mathbf{x}$ 与 $\mathbf{y}$ 之间的线段上，于是 $\psi'(t) = \nabla f(\mathbf{x} + t(\mathbf{y}-\mathbf{x}))^\top (\mathbf{y} - \mathbf{x})$。结合微积分基本定理、柯西–施瓦茨不等式与 Lipschitz 条件 :eqref:`eq_mdl-opt-smoothness`，得
 
 <!--en:6ce317e1-->
 代入梯度步 $\mathbf{y} = \mathbf{x}_k - \eta\,\mathbf{g}_k$，得
@@ -101,7 +101,7 @@
 令人意外的是，单靠下降引理——无需任何凸性假设——就足以对长时间运行施加定量约束：梯度不可能永远保持很大。
 
 <!--en:340e8d12-->
-**命题（梯度下降能找到近似驻点）**。*设 $f$ 是 $L$-光滑的且存在下界 $f_{\mathrm{low}}$，以 $\eta = 1/L$ 运行 :eqref:`eq_mdl-opt-gd-step`。则对任意 $K \ge 1$，有*
+**命题**（梯度下降能找到近似驻点）。*设 $f$ 是 $L$-光滑的且存在下界 $f_{\mathrm{low}}$，以 $\eta = 1/L$ 运行 :eqref:`eq_mdl-opt-gd-step`。则对任意 $K \ge 1$，有*
 
 <!--en:03e6b2b2-->
 **证明**。当 $\eta = 1/L$ 时，下降引理可改写为 $\|\mathbf{g}_k\|^2 \le 2L\,(f(\mathbf{x}_k) - f(\mathbf{x}_{k+1}))$。对 $k = 0, \ldots, K-1$ 求和，右端裂项相消得到 $2L\,(f(\mathbf{x}_0) - f(\mathbf{x}_K)) \le 2L\,(f(\mathbf{x}_0) - f_{\mathrm{low}})$。由于 $K$ 个数的最小值不超过它们的平均值，两边除以 $K$ 即得证。$\blacksquare$
@@ -134,7 +134,7 @@
 ### 松弛光滑性与梯度裁剪
 
 <!--en:74d2d8d9-->
-学习率调度无法在迭代点闯入高曲率区域时即时响应。训练中用于应对这一点的防护措施是梯度裁剪，而四次函数恰好揭示了它为何有效。曲率 $f''(x) = 3x^2$ 虽然无界，但它只在梯度 $f'(x) = x^3$ 同样很大处才很大：对所有 $x$ 都有 $3x^2 \le 4 + |x|^3$。若一个二阶可微函数的曲率能以这种方式被梯度控制，则称其为 **$(L_0, L_1)$-光滑**的 :cite:`Zhang.He.Sra.ea.2020`：
+学习率调度无法在迭代点闯入高曲率区域时即时响应。训练中用于应对这一点的防护措施是梯度裁剪，而四次函数恰好揭示了它为何有效。曲率 $f''(x) = 3x^2$ 虽然无界，但它只在梯度 $f'(x) = x^3$ 同样很大处才很大：对所有 $x$ 都有 $3x^2 \le 4 + |x|^3$。若一个二阶可微函数的曲率能以这种方式被梯度控制，则称其满足 **$(L_0, L_1)$-松弛光滑性** :cite:`Zhang.He.Sra.ea.2020`：
 
 <!--en:a264463f-->
 其中左端的范数是 Hessian 矩阵绝对值最大的特征值。令 $L_1 = 0$ 就退回 $L$-光滑性，而四次函数满足 $L_0 = 4$、$L_1 = 1$。在这一条件下，下降引理所能认证的步长不再是常数 $1/L$，而是量级为 $1/(L_0 + L_1\|\mathbf{g}\|)$：在梯度小时是固定步长，在梯度大时则是量级为 $1/L_1$ 的固定*步距* $\eta\,\|\mathbf{g}\|$。梯度裁剪以阈值 $c$ 将 $\mathbf{g}$ 替换为 $\min(1, c/\|\mathbf{g}\|)\,\mathbf{g}$，零额外开销地走出了这种步子。在四次函数上取 $c = 1$ 时，刚才发散的步长 $\eta = 0.3$ 现在每步只将 $x$ 移动 $0.3$，直至 $|x| \le 1$，随后顺利收敛（练习 :exref:`ex_mdl-gradient-based-optimization-relaxed-smoothness`）。
@@ -203,7 +203,7 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 在稳定区间内，哪个固定步长 $\eta$ 收敛最快？上面的扫描已经直接指向答案：让两个极端模态达成平衡。对任意固定 $\eta$，映射 $\lambda \mapsto |1 - \eta\lambda|$ 描出一条顶点在 $\lambda = 1/\eta$ 的 V 形折线。在区间 $[\lambda_{\min}, \lambda_{\max}]$ 上，V 形函数必在某个端点取最大值，因此 $\rho(\eta) = \max\big(|1 - \eta\lambda_{\min}|,\, |1 - \eta\lambda_{\max}|\big)$。一旦 $\eta$ 超过 $1/\lambda_{\max}$，继续增大步长只会帮到 $\lambda_{\min}$ 处的慢模态，同时损害 $\lambda_{\max}$ 处的陡模态。
 
 <!--en:4f4ad9d4-->
-**命题（二次函数上的最优固定步长）**。*对 $f(\mathbf{x}) = \tfrac12 \mathbf{x}^\top \mathbf{A} \mathbf{x}$，使收敛因子 $\rho(\eta) = \max_i |1 - \eta\lambda_i|$ 最小化的步长为*
+**命题**（二次函数上的最优固定步长）。*对 $f(\mathbf{x}) = \tfrac12 \mathbf{x}^\top \mathbf{A} \mathbf{x}$，使收敛因子 $\rho(\eta) = \max_i |1 - \eta\lambda_i|$ 最小化的步长为*
 
 <!--en:865c33dc-->
 **证明**。对任意 $\eta$，都有 $\rho(\eta) \ge \max(1 - \eta\lambda_{\min},\, \eta\lambda_{\max} - 1)$，而两个数的最大值不小于它们的任意凸组合。选取权重 $\lambda_{\max}/(\lambda_{\min}+\lambda_{\max})$ 与 $\lambda_{\min}/(\lambda_{\min}+\lambda_{\max})$，即可干净地消去含 $\eta$ 的项：
@@ -218,7 +218,7 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 ![逐模态收缩因子 $|1-\eta\lambda|$ 形成顶点在 $\lambda = 1/\eta$ 的 V 形，收敛因子 $\rho(\eta)$ 取两个极端特征值 $\lambda_{\min} = 1$ 与 $\lambda_{\max} = 10$ 处较大者。选 $\eta = 0.1$ 立即消除陡模态，但慢模态仍以 $0.9$ 收缩；最优步长 $\eta^\star = 2/(\lambda_{\min} + \lambda_{\max})$ 使两端点齐平于 $(\kappa-1)/(\kappa+1) = 9/11$。压低任一端点都会抬高另一端。](../img/mdl-opt-eta-tent.svg)
 
 <!--en:65536caa-->
-当 $\kappa = 1$（完美圆碗）时，$\rho = 0$，一步即达最小值。当 $\kappa$ 很大时，$(\kappa-1)/(\kappa+1) \approx 1 - 2/\kappa$，于是 $\log(1/\rho) \approx 2/\kappa$，将误差缩小 $\epsilon$ 倍大约需要 $\tfrac{\kappa}{2}\log\tfrac1\epsilon$ 次迭代：**梯度下降的迭代次数随条件数线性增长**。瓶颈一句话就能说清：稳定性迫使步长服从最陡模态 $\eta \lesssim 2/\lambda_{\max}$，使得最平缓模态每步只能推进 $\eta\,\lambda_{\min} \approx 2/\kappa$。
+当 $\kappa = 1$（完美圆碗）时，$\rho = 0$，一步即达最小值。当 $\kappa$ 很大时，$(\kappa-1)/(\kappa+1) \approx 1 - 2/\kappa$，于是 $\log(1/\rho) \approx 2/\kappa$，将误差缩至原来的 $\epsilon$ 大约需要 $\tfrac{\kappa}{2}\log\tfrac1\epsilon$ 次迭代：**梯度下降的迭代次数随条件数线性增长**。瓶颈一句话就能说清：稳定性迫使步长服从最陡模态 $\eta \lesssim 2/\lambda_{\max}$，使得最平缓模态每步只能推进 $\eta\,\lambda_{\min} \approx 2/\kappa$。
 
 <!--en:31255647-->
 在 $\eta^\star$ 处，因子 $\rho$ 的约束力甚至强于渐近速率。在 $\mathrm{diag}(1, 10)$ 上，两个逐模态因子分别是 $+9/11$ 与 $-9/11$（即扫描表中的 $\eta = 2/11$ 行）：慢模态单调收缩，陡模态交替变号。因为两个坐标按相同幅度收缩，$\|\mathbf{x}_k\|$ 在每一步都精确收缩 $(\kappa-1)/(\kappa+1)$，而非仅仅在平均意义上如此。
@@ -227,7 +227,7 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 ### 稳定性边缘
 
 <!--en:2d254bb2-->
-稳定上限似乎为神经网络给出了一个简单的配方：计算**锐度**（最大 Hessian 特征值 $\lambda_{\max}(\nabla^2 f)$），然后令 $\eta < 2/\lambda_{\max}$。但在实际训练神经网络时，情况并非如此，因为 Hessian 矩阵会沿轨迹演化。在全批量梯度下降下，锐度通常会不断攀升，直至触及大约 $2/\eta$ 并在该阈值附近徘徊；与此同时，尽管损失在许多单步中向上跳升，从长期来看却持续下降 :cite:`Cohen.Kaur.Li.ea.2021`。:numref:`subsec_gd-edge-of-stability` 在一个小型 $\tanh$ 网络上运行了该实验并做了详细考察。此处我们只问一个更聚焦的问题：二次模型能解释这种现象的多少？
+稳定上限似乎为神经网络给出了一套简单的做法：计算**锐度**（最大 Hessian 特征值 $\lambda_{\max}(\nabla^2 f)$），然后令 $\eta < 2/\lambda_{\max}$。但在实际训练神经网络时，情况并非如此，因为 Hessian 矩阵会沿轨迹演化。在全批量梯度下降下，锐度通常会不断攀升，直至触及大约 $2/\eta$ 并在该阈值附近徘徊；与此同时，尽管损失在许多单步中向上跳升，从长期来看却持续下降 :cite:`Cohen.Kaur.Li.ea.2021`。:numref:`subsec_gd-edge-of-stability` 在一个小型 $\tanh$ 网络上运行了该实验并做了详细考察。此处我们只问一个更聚焦的问题：二次模型能解释这种现象的多少？
 
 <!--en:6f4c89ba-->
 大约一半。在 Hessian 矩阵的特征基中，最大模态的乘子是 $1 - \eta\lambda_{\max}$，它恰好在 $\lambda_{\max} > 2/\eta$ 时跌破 $-1$。该坐标随后交替变号且振幅增大，这解释了为什么总体呈下降趋势的损失会在单步中突然飙升。然而，在固定的二次函数上，这种增长会发散到无穷大。真正将锐度拉回来的机制位于二次近似之外：二次模型忽略的三阶泰勒项，把这种震荡转化成了朝向锐度更低的平坦区域的缓慢漂移 :cite:`Damian.Nichani.Lee.2023`。练习 :exref:`ex_mdl-gradient-based-optimization-edge-of-stability-momentum` 表明，加入动量会将这一稳定性阈值移至 $(2 + 2\beta)/\eta$。
@@ -239,7 +239,7 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 超越二次函数后依然成立的核心结论，是迭代次数对 $\kappa$ 的线性依赖。若可微函数始终位于其每条切平面之上或与之重合，则称其为凸函数；若它高出切平面至少一个二次余量，即对所有 $\mathbf{x}, \mathbf{y}$ 有 $f(\mathbf{y}) \ge f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y} - \mathbf{x}) + \tfrac{\mu}{2}\|\mathbf{y} - \mathbf{x}\|^2$，则称其为 $\mu$-强凸函数；:numref:`sec_mdl-convexity` 将系统展开这两个概念。若 $f$ 既是 $L$-光滑又是 $\mu$-强凸的，则在每一点它都被夹在曲率为 $\mu$ 和 $L$ 的两个二次函数之间。比值 $\kappa = L/\mu$ 取代了 $\lambda_{\max}/\lambda_{\min}$，以 $\eta = 1/L$ 运行的梯度下降满足
 
 <!--en:733f0037-->
-这同样需要 $O(\kappa\log\tfrac1\epsilon)$ 次迭代。如果 $f$ 光滑且凸但非强凸，梯度下降仍收敛到全局最优，只是退化为较慢的次线性速率 $O(1/k)$；若彻底放弃凸性，就只剩下驻点界 :eqref:`eq_mdl-opt-stationarity-rate`。相关证明依赖凸性，将在 :numref:`subsec_mdl-convergence-rates` 中展开，并把这些一般上界与二次函数上更紧的速率进行对照。
+这同样需要 $O(\kappa\log\tfrac1\epsilon)$ 次迭代。如果 $f$ 光滑且凸但非强凸，梯度下降仍收敛到全局最优，只是退化为较慢的次线性速率 $O(1/k)$；若彻底放弃凸性，就只剩下驻点界 :eqref:`eq_mdl-opt-stationarity-rate`。相关证明依赖凸性，将在 :numref:`subsec_mdl-convergence-rates` 中展开，并把这些一般上界与二次函数上更紧的速率对照。
 
 <!--en:49d722bd-->
 ## 动量与加速
@@ -275,7 +275,7 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 下面我们证明，只要选对参数对 $(\eta, \beta)$，每个模态都能以完全相同的速率 $(\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ 收缩。对 $\kappa = 10$，最优参数对为 $\beta^\star \approx 0.27$、$\eta_{\mathrm{HB}} \approx 0.23$，将收缩因子从梯度下降的 $0.82$ 压低到 $0.52$——只需 $27$ 步而非 $69$ 步即可达到六位精度。令人惊叹的是，整个结论仅源于单个模态的一条代数事实。
 
 <!--en:9f2c41b3-->
-**命题（重球动量以 $\sqrt\beta$ 收缩所有模态）**。*设 $0 < \beta < 1$。在 $f(u) = \tfrac{\lambda}{2}u^2$ 上，重球迭代满足 $u_{k+1} = (1 + \beta - \eta\lambda)u_k - \beta u_{k-1}$。只要 $(1 - \sqrt\beta)^2 \le \eta\lambda \le (1 + \sqrt\beta)^2$，特征多项式的两个根模长均为 $\sqrt\beta$，且对 $k \ge 1$ 有 $|u_k| \le C\,k\,\beta^{k/2}$，其中常数 $C$ 取决于 $u_0$、$u_1$ 和 $\eta\lambda$。仅在出现重根的两个端点处才需要线性因子 $k$。*
+**命题**（重球动量以 $\sqrt\beta$ 收缩所有模态）。*设 $0 < \beta < 1$。在 $f(u) = \tfrac{\lambda}{2}u^2$ 上，重球迭代满足 $u_{k+1} = (1 + \beta - \eta\lambda)u_k - \beta u_{k-1}$。只要 $(1 - \sqrt\beta)^2 \le \eta\lambda \le (1 + \sqrt\beta)^2$，特征多项式的两个根模长均为 $\sqrt\beta$，且对 $k \ge 1$ 有 $|u_k| \le C\,k\,\beta^{k/2}$，其中常数 $C$ 取决于 $u_0$、$u_1$ 和 $\eta\lambda$。仅在出现重根的两个端点处才需要线性因子 $k$。*
 
 <!--en:85b2d681-->
 **证明**。将试探解 $u_k = z^k$ 代入递推式并除以 $z^{k-1}$，得到特征方程
@@ -284,7 +284,7 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 两根之积为 $\beta$。当判别式 $(1 + \beta - \eta\lambda)^2 - 4\beta$ 为负，即 $|1 + \beta - \eta\lambda| < 2\sqrt\beta$（整理为 $(1 - \sqrt\beta)^2 < \eta\lambda < (1 + \sqrt\beta)^2$）时，两根构成共轭复数对。由于共轭复数 $z, \bar z$ 满足 $|z|^2 = z\bar z = \beta$，无论 $\lambda$ 为何值，两根模长均为 $\sqrt\beta$，通解 $u_k = a z^k + b \bar z^k$ 满足 $|u_k| \le (|a| + |b|)\beta^{k/2}$。在两个端点处判别式为零，得到二重实根 $(1 + \beta - \eta\lambda)/2 = \pm\sqrt\beta$。重根 $z$ 对应的通解为 $u_k = (a + bk)z^k$，这正是额外因子 $k$ 的来源。$\blacksquare$
 
 <!--en:035c2353-->
-**推论（最优调参）**。将两个极端模态恰好置于复根区间的两端：$\eta\lambda_{\min} = (1 - \sqrt\beta)^2$ 与 $\eta\lambda_{\max} = (1 + \sqrt\beta)^2$。于是所有中间特征值都落入区间内部，每个模态的根模长均为 $\sqrt\beta$。两边开方得 $\sqrt{\eta\lambda_{\max}} - \sqrt{\eta\lambda_{\min}} = 2\sqrt\beta$ 与 $\sqrt{\eta\lambda_{\max}} + \sqrt{\eta\lambda_{\min}} = 2$。由第二式解出 $\eta$，并将第一式除以第二式，即得 $\sqrt\beta = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$。采用如下调参
+**推论**（最优调参）。将两个极端模态恰好置于复根区间的两端：$\eta\lambda_{\min} = (1 - \sqrt\beta)^2$ 与 $\eta\lambda_{\max} = (1 + \sqrt\beta)^2$。于是所有中间特征值都落入区间内部，每个模态的根模长均为 $\sqrt\beta$。两边开方得 $\sqrt{\eta\lambda_{\max}} - \sqrt{\eta\lambda_{\min}} = 2\sqrt\beta$ 与 $\sqrt{\eta\lambda_{\max}} + \sqrt{\eta\lambda_{\min}} = 2$。由第二式解出 $\eta$，并将第一式除以第二式，即得 $\sqrt\beta = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$。采用如下调参
 
 <!--en:0d2ce7d5-->
 重球动量使每个模态均按如下速率收缩
@@ -302,7 +302,7 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 ![$\kappa=10$ 示例上按 :eqref:`eq_mdl-opt-hb-tuning` 调参的重球动量。(a) 固定 $\beta$ 时，凡复根所在之处，较大根的模长均平直等于 $\sqrt\beta$；最优调参将两个极端模态放在该区间两端。(b) 在复平面上，每个模态的根对（按特征值 $\lambda$ 标注）都位于半径 $\sqrt{\beta^\star}=0.52$ 的圆周上，而梯度下降的因子铺展在实轴 $[-0.82,0.82]$ 上。极端模态为重根，从而在误差中引入因子 $k$。](../img/mdl-opt-hb-eigenvalues.svg)
 
 <!--en:3134804e-->
-需要注意，这一 $\sqrt\kappa$ 定理严格来说仅对二次函数成立。:citet:`Lessard.Recht.Packard.2016` 构造了一个一维、光滑、强凸的函数，在其上按 :eqref:`eq_mdl-opt-hb-tuning` 调参的重球动量从某些起点出发无法收敛，而是被困在稳定的极限环中（练习 :exref:`ex_mdl-gradient-based-optimization-heavy-ball-limit-cycle`）。因此，重球动量在深度学习中的广泛应用 :cite:`Sutskever.Martens.Dahl.ea.2013`，依托的是局部二次图像与经验成效，而非全局收敛定理。
+需要注意，这一 $\sqrt\kappa$ 定理严格来说仅对二次函数成立。:citet:`Lessard.Recht.Packard.2016` 构造了一个光滑的一维强凸函数，在其上按 :eqref:`eq_mdl-opt-hb-tuning` 调参的重球动量从某些初始化出发无法收敛，而是被困在稳定的极限环中（练习 :exref:`ex_mdl-gradient-based-optimization-heavy-ball-limit-cycle`）。因此，重球动量在深度学习中的广泛应用 :cite:`Sutskever.Martens.Dahl.ea.2013`，依托的是局部二次图像与经验成效，而非全局收敛定理。
 
 <!--en:a3c89752-->
 ### Nesterov 超前加速
@@ -314,7 +314,7 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 计算点的这一平移是它与重球动量的唯一区别。直观来看，如果动量即将把迭代点冲过最小值，超前点处的梯度就已经反向指向上坡，从而在过冲发生之前提前刹车。
 
 <!--en:87987171-->
-**命题（二次函数上的 Nesterov 方法）**。*设 $\kappa = L/\mu$。取 $\eta = 1/L$ 与 $\beta = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$，对特征值落在 $[\mu, L]$ 内的二次函数，每个模态的特征根模长都不超过 $1 - 1/\sqrt\kappa$，且在慢模态 $\lambda = \mu$ 处有二重根。于是误差满足上界 $C\,k\,(1 - 1/\sqrt\kappa)^k$。*
+**命题**（二次函数上的 Nesterov 方法）。*设 $\kappa = L/\mu$。取 $\eta = 1/L$ 与 $\beta = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$，对特征值落在 $[\mu, L]$ 内的二次函数，每个模态的特征根模长都不超过 $1 - 1/\sqrt\kappa$，且在慢模态 $\lambda = \mu$ 处有二重根。于是误差满足上界 $C\,k\,(1 - 1/\sqrt\kappa)^k$。*
 
 <!--en:2e92f57f-->
 **证明**。在特征值为 $\lambda$ 的单个模态中，记 $a = 1 - \eta\lambda \in [0, 1 - 1/\kappa]$。速度更新化为 $v_{k+1} = a\beta v_k - \eta\lambda u_k$，从而 $u_{k+1} = a u_k + a\beta v_k$。代入 $v_k = u_k - u_{k-1}$ 得递推式 $u_{k+1} = (1 + \beta)a\,u_k - \beta a\,u_{k-1}$，其特征多项式 $z^2 - (1 + \beta)a\,z + \beta a$ 的判别式为 $a\,[(1 + \beta)^2 a - 4\beta]$。由 $\beta$ 的取法，有 $(1 + \beta)^2 = 4\kappa/(\sqrt\kappa + 1)^2$。在慢模态 $a = (\kappa - 1)/\kappa$ 处，方括号内等于 $4(\kappa - 1)/(\sqrt\kappa + 1)^2 - 4\beta = 4\beta - 4\beta = 0$，给出二重根 $(1 + \beta)a/2 = (\sqrt\kappa - 1)/\sqrt\kappa = 1 - 1/\sqrt\kappa$。所有更陡的模态都有更小的 $a$，使方括号严格为负，从而产生模长为 $\sqrt{\beta a} < \sqrt{\beta(1 - 1/\kappa)} = 1 - 1/\sqrt\kappa$ 的复根（当 $a = 0$ 时根为 $0$）。$\blacksquare$
@@ -371,9 +371,9 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 
 <!--en:a6a20331-->
 1. [code] **重球动量：重根与因子 $k$**。● 将重球动量 :eqref:`eq_mdl-opt-heavy-ball` 应用于 $f(u) = \tfrac{\lambda}{2} u^2$。
-    1. 将单次迭代写成状态 $(u_k, u_{k-1})$ 上的线性映射，证明其 $2 \times 2$ 矩阵的特征多项式正是 :eqref:`eq_mdl-opt-hb-char-poly`。
+    1. 将单次迭代写成状态 $(u_k, u_{k-1})$ 上的线性变换，证明其 $2 \times 2$ 矩阵的特征多项式正是 :eqref:`eq_mdl-opt-hb-char-poly`。
     1. 在调参 :eqref:`eq_mdl-opt-hb-tuning` 下，两个极端模态分别具有重特征值 $\sqrt{\beta^\star}$ 与 $-\sqrt{\beta^\star}$。证明此时该矩阵仅有一个特征向量，且 Jordan 块 $\left(\begin{smallmatrix}\rho&1\\0&\rho\end{smallmatrix}\right)$ 的 $k$ 次幂在对角线上方具有元素 $k\rho^{k-1}$。
-    1. 利用 $\|\mathbf{e}_k\| \approx k\rho^k$ 与 $\log(1/\rho) \approx 2/\sqrt\kappa$，对 $\epsilon = 10^{-6}$ 及 $\kappa \in \{10, 100, 1000\}$ 数值求解 $k = \tfrac{\sqrt\kappa}{2}\big(\log\tfrac1\epsilon + \log k\big)$，并将 $k/\sqrt\kappa$ 与动量代码单元中的一列数字 $8.5$、$9.3$、$10.0$ 进行比较。
+    1. 利用 $\|\mathbf{e}_k\| \approx k\rho^k$ 与 $\log(1/\rho) \approx 2/\sqrt\kappa$，对 $\epsilon = 10^{-6}$ 及 $\kappa \in \{10, 100, 1000\}$ 数值求解 $k = \tfrac{\sqrt\kappa}{2}\big(\log\tfrac1\epsilon + \log k\big)$，并将 $k/\sqrt\kappa$ 与动量代码单元中的一列数字 $8.5$、$9.3$、$10.0$ 比较。
     1. 在 $\kappa = 10^4$ 下运行动量代码单元的重球动量，将步数与你的预测对比。解释为何当 $\kappa$ 增大时，比值 $k/\sqrt\kappa$ 永远不会收敛到常数。
    :exlabel:`ex_mdl-gradient-based-optimization-write-heavy-ball-eqref`
 
@@ -433,13 +433,13 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 在 $f(x, y) = \tfrac12(x^2 + 10y^2)$ 上从 $\mathbf{x}_0 = (2, 1)$（$f = 7, \nabla f = (2, 10)$）出发，$-\nabla f$ 固定了方向，$\eta$ 决定步长：
 
 <!--en:f335525c-->
-- **过于保守（$\eta = 0.01$）**：移至 $(1.98, 0.90)$，$f = 6.01$——安全但慢得令人煎熬。
+- **过于保守**（$\eta = 0.01$）：移至 $(1.98, 0.90)$，$f = 6.01$——安全但慢得令人煎熬。
 
 <!--en:54bcab67-->
-- **恰到好处（$\eta = 0.10 = 1/L$）**：一步消除陡峭的 $y$ 模态（$f = 1.62$），而平缓的 $x$ 模态每步仅按 $0.9\times$ 缓慢收缩。
+- **恰到好处**（$\eta = 0.10 = 1/L$）：一步消除陡峭的 $y$ 模态（$f = 1.62$），而平缓的 $x$ 模态每步仅按 $0.9\times$ 缓慢收缩。
 
 <!--en:d07795f0-->
-- **过于激进（$\eta = 0.25 > 2/L$）**：冲过陡壁落至 $(1.50, -1.50)$（$f = 12.38$）并开始发散。
+- **过于激进**（$\eta = 0.25 > 2/L$）：冲过陡壁落至 $(1.50, -1.50)$（$f = 12.38$）并开始发散。
 
 <!--en:785823e8-->
 ::: {.slide title="一阶泰勒模型与下降方向"}
@@ -454,7 +454,7 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 - **下降半空间**：凡满足 $\nabla f(\mathbf{x})^\top \mathbf{d} < 0$ 的方向，对充分小的 $\eta > 0$ 都能降低 $f$。
 
 <!--en:0a446eeb-->
-- **Cauchy–Schwarz 最优性**：$\nabla f(\mathbf{x})^\top \mathbf{d} \ge -\|\nabla f(\mathbf{x})\|$，由 $\mathbf{d}^\star = -\nabla f(\mathbf{x}) / \|\nabla f(\mathbf{x})\|$ 唯一达到。
+- **柯西–施瓦茨最优性**：$\nabla f(\mathbf{x})^\top \mathbf{d} \ge -\|\nabla f(\mathbf{x})\|$，由 $\mathbf{d}^\star = -\nabla f(\mathbf{x}) / \|\nabla f(\mathbf{x})\|$ 唯一达到。
 
 <!--en:295b0f85-->
 ::: {.slide title="比较有限步长下的方向斜率"}
@@ -765,10 +765,10 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 - **重球动量**在 $\kappa = 1000$ 时仅用 $315$ 步；由于 Jordan 块重根前因子 $k\rho_{\mathrm{HB}}^k$，比值 $k/\sqrt{\kappa}$ 略微上漂（$8.5$ $\to$ $10.0$），与 $k \approx \frac{\sqrt{\kappa}}{2}(\log 10^6 + \log k)$ 吻合。
 
 <!--en:feabfc93-->
-::: {.slide title="概念检验：步长与动量速率"}
+::: {.slide title="概念自测：步长与动量速率"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:500bb39c-->
 考虑二次目标 $f(x_1, x_2) = \tfrac12(x_1^2 + 100\,x_2^2)$，其特征值为 $\lambda_{\min} = 1$、$\lambda_{\max} = 100$（$\kappa = 100$）：
@@ -777,13 +777,13 @@ $d$ 维二次函数保持完全相同的结构。因为 $\nabla f(\mathbf{x}) = 
 1. 梯度下降的最大稳定学习率、最优固定步长 $\eta^\star$ 以及单步收缩因子 $\rho(\eta^\star)$ 分别是多少？
 
 <!--en:3abbe8ed-->
-2. 将 $\|\mathbf{x}_k\|$ 缩小 $10^{-6}$ 倍大约需要多少步梯度下降？
+2. 将 $\|\mathbf{x}_k\|$ 缩至原来的 $10^{-6}$ 大约需要多少步梯度下降？
 
 <!--en:78cc9e20-->
 3. 调好参数的重球动量能达到多大的收缩因子 $\rho_{\mathrm{HB}}$？计入重根对数项后大约需要多少步？
 
 <!--en:fa08144f-->
-**解答**：**(1)** 稳定上限：$2/L = 0.02$。最优步长：$\eta^\star = 2/(1 + 100) = 2/101 \approx 0.0198$。收缩因子：$\rho(\eta^\star) = 99/101 \approx 0.9802$。**(2)** $\log(10^6)/\log(101/99) \approx \frac{100}{2}\ln(10^6) \approx 691$ 步。**(3)** 因 $\sqrt{\kappa} = 10$，$\rho_{\mathrm{HB}} = (10 - 1)/(10 + 1) = 9/11 \approx 0.818$。纯几何衰减预测 $69$ 步，重根因子 $k\rho_{\mathrm{HB}}^k$ 额外增加 $\frac{\sqrt{\kappa}}{2}\ln k \approx 24$ 步，与实测的 $93$ 步吻合。
+**答案**：**(1)** 稳定上限：$2/L = 0.02$。最优步长：$\eta^\star = 2/(1 + 100) = 2/101 \approx 0.0198$。收缩因子：$\rho(\eta^\star) = 99/101 \approx 0.9802$。**(2)** $\log(10^6)/\log(101/99) \approx \frac{100}{2}\ln(10^6) \approx 691$ 步。**(3)** 因 $\sqrt{\kappa} = 10$，$\rho_{\mathrm{HB}} = (10 - 1)/(10 + 1) = 9/11 \approx 0.818$。纯几何衰减预测 $69$ 步，重根因子 $k\rho_{\mathrm{HB}}^k$ 额外增加 $\frac{\sqrt{\kappa}}{2}\ln k \approx 24$ 步，与实测的 $93$ 步吻合。
 
 <!--en:fdd970e4-->
 ::: {.slide title="小结：一阶方法与曲率"}

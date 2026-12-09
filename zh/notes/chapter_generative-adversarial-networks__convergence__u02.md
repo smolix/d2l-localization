@@ -1,0 +1,11 @@
+- `bf6d0766`: §7.1: latent variable -> 潜在变量
+- `cd9d7eeb`: §4: use ～ for numeric ranges in Chinese prose
+- `93c0b679`: §4: repeat % and use ～ in percentage ranges
+- `d6fa9238`: §4: repeat % and use ～ in percentage ranges
+- `725e9360`: Restore 'so the optimizer can differentiate' (优化器)
+- `1293cab6`: §7.1: latent space -> 潜在空间
+- `2df0d67b`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `5cfed2a1`: §6: concise impersonal slide register (drop 你)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `3923d6bc`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `23db34b8`: §6: Concept Check answer header -> **答案**：

@@ -20,10 +20,10 @@
 :numref:`fig_opt_two_obstacles` 在同一个二维山谷上展示了这两大障碍。现代优化器中的每一项设计选择都通过三个杠杆直击其中之一：
 
 <!--en:02b01f48-->
-* **更新方向**：动量法（:numref:`sec_momentum`）、Adam 与 AdamW 等自适应逐坐标方法（:numref:`sec_adam`），以及 Muon 等矩阵级正交化方法（:numref:`sec_muon`），用经过预处理或平滑的方向替代原始梯度，从而沿病态山谷更快前行。
+* **更新方向**：动量法（:numref:`sec_momentum`）、Adam 与 AdamW 等自适应逐坐标方法（:numref:`sec_adam`），以及 Muon 等矩阵级正交化方法（:numref:`sec_muon`），用经过预条件或平滑的方向替代原始梯度，从而沿病态山谷更快前行。
 
 <!--en:26068e71-->
-* **步长调度**：学习率预热、余弦或线性衰减以及预热–平稳–衰减（WSD）调度（:numref:`sec_scheduler`）在前期快速穿越与后期低噪声收敛之间取得平衡。
+* **步长调度**：学习率预热、余弦或线性衰减以及预热–稳定–衰减（WSD）调度（:numref:`sec_scheduler`）在前期快速穿越与后期低噪声收敛之间取得平衡。
 
 <!--en:52fc5741-->
 * **小批量大小与缩放**：临界批量大小（:numref:`sec_batch_size`）决定了增大小批量何时不再减少优化步数，而最大更新参数化（$\mu\text{P}$，:numref:`sec_scaling`）让在小代理模型上调好的学习率能够直接迁移到宽得多的网络上。
@@ -61,7 +61,7 @@
 [架构框架]{.kicker}
 
 <!--en:80315afc-->
-- **1. 更新方向与预处理（§§{sec_momentum}–§{num:sec_muon}）**：
+- **1. 更新方向与预条件（§§{sec_momentum}–§{num:sec_muon}）**：
   - 用动量速度（$\mathbf{v}_t$）、逐坐标 RMS 规范化（AdamW）或谱正交化（$\mathbf{U}\mathbf{V}^\top$，Muon）替代 $-\nabla f(\mathbf{x})$。
 
 <!--en:d4d47dfd-->
@@ -98,8 +98,8 @@
   - 稳定性 $\eta < 2/\lambda_{\max}$、稳定性边缘 $\lambda_{\max} \approx 2/\eta$、噪声球 $\frac{\eta\sigma^2}{2\lambda b}$、计数路标与 $3\times$ 多种子阈值。
 
 <!--en:46a6adb8-->
-- **预处理方向（§§{sec_momentum}–§{num:sec_muon}）**：
-  - 动量 $\eta_{\text{eff}} = \frac{\eta}{1-\beta}$（$O(\sqrt{\kappa})$）、AdamW 时间尺度 $\tau = \frac{1}{\eta\lambda}$ 以及 Muon 5 步牛顿–舒尔茨正交化 $-\eta\mathbf{U}\mathbf{V}^\top$。
+- **预条件方向（§§{sec_momentum}–§{num:sec_muon}）**：
+  - 动量 $\eta_{\text{eff}} = \frac{\eta}{1-\beta}$（$O(\sqrt{\kappa})$）、AdamW 时间尺度 $\tau = \frac{1}{\eta\lambda}$ 以及 Muon 5 步 Newton–Schulz 正交化 $-\eta\mathbf{U}\mathbf{V}^\top$。
 
 <!--en:4f271e46-->
 - **调度、缩放与运维（§§{sec_scheduler}–§{num:sec_practice}）**：
@@ -117,7 +117,7 @@
 
 <!--en:3da22afa-->
 - **进阶缩放与矩阵方法（§{sec_muon}、§{sec_scaling}）**：
-  - 研读 **§{sec_muon}**（Muon）了解借助牛顿–舒尔茨多项式的谱范数最速下降，研读 **§{sec_scaling}**（向上缩放）了解借助 $\mu\text{P}$ 跨宽度零样本迁移学习率。
+  - 研读 **§{sec_muon}**（Muon）了解借助 Newton–Schulz 多项式的谱范数最速下降，研读 **§{sec_scaling}**（向上缩放）了解借助 $\mu\text{P}$ 跨宽度零样本迁移学习率。
 
 <!--en:5b1bf5f3-->
 - **与后续章节及证明的衔接**：

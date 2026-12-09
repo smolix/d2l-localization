@@ -1,0 +1,6 @@
+- `81e3b766`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `e3b138d3`: §1.1 replace calqued 我们的
+- `eccb035e`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `d0aa2913`: §1.1 remove unnecessary 被 and calqued 我们的
+- `37296b6e`: §1.1 replace calqued 我们的
+- `848c8ee2`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter

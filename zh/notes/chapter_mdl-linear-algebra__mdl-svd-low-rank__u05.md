@@ -1,0 +1,8 @@
+- `4d7b1626`: §5.3 Tier-1 & glossary: Lipschitz constant -> 利普希茨常数
+- `632be335`: §2.1/§6 unify exercise subpart markers to fullwidth （i）–（iii）/（b）; §1.1 replace dangling 递归进行
+- `acf48602`: §2.1/§6 unify exercise subpart marker to fullwidth （a）
+- `e054d0e4`: §2.1/§6 unify exercise subpart marker to fullwidth （a）
+- `81a78a47`: §2.1/§6 unify exercise subpart markers to fullwidth （a）–（c）
+- `e3255a09`: §2.1/§6 unify exercise subpart marker to fullwidth （b）
+- `62944835`: §2.1/§6 fullwidth （b）; §1.1 replace empty dummy verb 进行测试
+- `0cd07d81`: §2.1/§6 unify exercise subpart markers to fullwidth （a）/（b）

@@ -1,0 +1,9 @@
+- `8c2f15ff`: glossary alignment: sequence length -> 序列长度
+- `a2fecba2`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `3520e417`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `806ac4e2`: §9.1 concise impersonal slide register (omit 我们/你)
+- `7809603f`: §9.1 concise impersonal slide register (omit 我们/你)
+- `da2dcc75`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `3245cd82`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `557b98b6`: §6 canonical Answers label on Concept Check slides -> **答案**：
+- `3b09942a`: §4 avoid 缩小 N× while preserving exact math token

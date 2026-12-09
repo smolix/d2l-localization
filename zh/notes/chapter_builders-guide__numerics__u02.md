@@ -1,0 +1,5 @@
+- `e3227b36`: Layer 1: replace ASCII straight quotes in Chinese prose with curved quotes “...” (§6)
+- `24829a89`: Layer 2: distinguish Adam optimizer moments (矩估计) from SGD momentum (动量)
+- `aa571651`: Layer 2: distinguish Adam moments (矩估计) from momentum (动量) across Ch. 5
+- `a56529a7`: Layer 1: preserve Training -> 训练 and intentional Chinese math order
+- `d5d18fe7`: Layer 2: distinguish Adam moments (矩估计) from momentum (动量) across Ch. 5

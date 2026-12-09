@@ -1,0 +1,3 @@
+- `6c8090c7`: Layer 2: unify H1 conjunction 与 with slide title/summary slide and sibling Ch. 5 H1s
+- `9beb757b`: Layer 1+2: 80亿 Chinese numeral unit (§4), GPU VRAM 显存 (§7.1), and remove unmotivated 被 (§1.2)
+- `c8f365f4`: Layer 1: use canonical glossary term 初始化 for initialization

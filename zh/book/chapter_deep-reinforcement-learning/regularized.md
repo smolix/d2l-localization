@@ -38,7 +38,7 @@
 由此，回报相等的两条轨迹各有一半概率胜出，而回报高出 1 个单位的轨迹大约有四分之三的概率胜出。
 
 <!--en:a29ac1a9-->
-在网格世界中，回报是奖励的线性函数。设 $\mathbf{c}(\tau)$ 为轨迹的折扣访问计数向量，每个状态–动作对占一维：每当轨迹在第 $t$ 步于状态 $s$ 执行动作 $a$，分量 $(s, a)$ 便加上 $\gamma^t$。于是 $r(\tau) = \mathbf{c}(\tau)^\top r$（将奖励展平为 $64$ 维），拟合 :eqref:`eq_bradley_terry` 就是以 $\mathbf{c}(\tau) - \mathbf{c}(\tau')$ 为特征、奖励为权重的逻辑回归。`sample_traj` 返回 $\pi_{\textrm{ref}}$ 单条轨迹（到达目标或满 $40$ 步结束）的 $\mathbf{c}(\tau)$，`X` 将 $1000$ 条轨迹堆叠在一起。我们在 $r^*$ 下按 :eqref:`eq_bradley_terry` 的概率抛硬币标注 $6000$ 个随机轨迹对，并对对数似然做梯度上升拟合 $\hat r$，同时加入较小的权重衰减 $0.02$，使数据稀少的状态–动作对上拟合依然良定。`episodes` 统计每个状态–动作对在多少回合中出现，`core` 标记至少出现 $50$ 次的状态–动作对，`into` 列出从上方和两侧进入危险带的四个动作：
+在网格世界中，回报是奖励的线性函数。设 $\mathbf{c}(\tau)$ 为轨迹的折扣访问计数向量，每个状态–动作对占一维：每当轨迹在第 $t$ 步于状态 $s$ 执行动作 $a$，分量 $(s, a)$ 便加上 $\gamma^t$。于是 $r(\tau) = \mathbf{c}(\tau)^\top r$（将奖励展平为 $64$ 维），拟合 :eqref:`eq_bradley_terry` 就是以 $\mathbf{c}(\tau) - \mathbf{c}(\tau')$ 为特征、奖励为权重的逻辑回归。`sample_traj` 返回 $\pi_{\textrm{ref}}$ 单条轨迹（到达目标或满 $40$ 步结束）的 $\mathbf{c}(\tau)$，`X` 将 $1000$ 条轨迹堆叠在一起。我们在 $r^*$ 下按 :eqref:`eq_bradley_terry` 的概率抛硬币为 $6000$ 个随机轨迹对打上标签，并对对数似然做梯度上升拟合 $\hat r$，同时加入较小的权重衰减 $0.02$，使数据稀少的状态–动作对上拟合依然良定。`episodes` 统计每个状态–动作对在多少回合中出现，`core` 标记至少出现 $50$ 次的状态–动作对，`into` 列出从上方和两侧进入危险带的四个动作：
 
 <!--en:4c863eed-->
 拟合结果在 `core` 的 46 个状态–动作对上的均方根误差为 $0.19$。有九个状态–动作对从未出现过：目标格处的四个动作（所有回合在那里都已结束）以及 :numref:`fig_rl_reward_gridworld` 中画叉的五个动作，它们的拟合奖励停留在初始值零。从上方和两侧进入危险带的动作在千条回合中各自只出现两到四次，而从下方进入的两个动作从未出现。这点样本远不足以把拟合奖励从起点零（也是权重衰减拉向的位置）拉远，但它们的真实代价各为 $1.5$。相比之下，神经奖励模型会依据自身归纳偏置向外推，结果好坏难料（练习 :exref:`ex_regularized-neural-reward-models`）。
@@ -194,13 +194,13 @@
 最优策略为 $\pi_\beta(a \mid s) \propto \pi_{\textrm{ref}}(a \mid s)\, e^{Q_\beta(s, a)/\beta}$。这就是 :numref:`sec_valueiter` 中的贝尔曼最优性方程，只是把对动作取最大换成了参考分布加权的 log-sum-exp——一种*柔性最大值*，当 $\beta \to 0$ 时趋近于参考支撑集上的硬最大值。如 :numref:`sec_qlearning` 所展示，动作价值存在噪声时硬最大值会向上偏倚；log-sum-exp 作为凸函数同样向上偏倚，只是程度较缓。当参考分布均匀时，这正是最大熵强化学习中的柔性价值迭代。
 
 <!--en:b5fdcdf6-->
-价值迭代从 $V = 0$ 出发通过反复扫描 $V \leftarrow \max_a \textrm{backup}(V)$ 求解硬方程。把硬最大值换成柔性最大值做同样扫描即可求解 :eqref:`eq_soft_backup`。硬扫描收缩性的证明（:numref:`subsec_vi_contraction`）只用到了最大值的两条性质：单调性，以及所有分量同加常数时最大值也加上该常数。柔性最大值同时具备这两条性质，因此对任意 $\beta > 0$ 与任意参考分布，柔性扫描同样是 $\gamma$-压缩映射（练习 :exref:`ex_regularized-soft-backup-transplanted`）。`soft_max` 先减去每行最大值以保证数值稳定，再计算动作价值数组每行的柔性最大值，并一并返回倾斜策略；`soft_v` 交替执行 `backup` 与 `soft_max`：
+价值迭代从 $V = 0$ 出发通过反复扫描 $V \leftarrow \max_a \textrm{backup}(V)$ 求解硬方程。把硬最大值换成柔性最大值做同样扫描即可求解 :eqref:`eq_soft_backup`。硬扫描收缩性的证明（:numref:`subsec_vi_contraction`）只用到了最大值的两条性质：单调性，以及所有分量同加常数时最大值也加上该常数。柔性最大值同时具备这两条性质，因此对任意 $\beta > 0$ 与任意参考分布，柔性扫描同样是 $\gamma$-压缩映射（练习 :exref:`ex_regularized-soft-backup-transplanted`）。`soft_max` 先减去每行最大值以保证数值稳定性，再计算动作价值数组每行的柔性最大值，并一并返回倾斜策略；`soft_v` 交替执行 `backup` 与 `soft_max`：
 
 <!--en:fb3276ac-->
 ### 真实回报与 KL 预算
 
 <!--en:3a317166-->
-现在我们在网格世界上追踪前沿，只有一处改动：优化器看到的是拟合奖励 $\hat r$，而我们用真实奖励来评分。对从 $10$ 降到 $10^{-2.5}$ 的 $36$ 个 $\beta$ 值，`soft_v` 算出 $\hat r$ 下的精确带惩罚最优解 $\pi_\beta$，我们记录其真实回报、拟合回报以及与参考的散度。散度采用 MDP 目标中的惩罚项 $\mathbb{E}_{\pi_\beta}\big[\sum_t \gamma^t D_{\textrm{KL}}\big(\pi_\beta(\cdot \mid s_t) \Vert \pi_{\textrm{ref}}(\cdot \mid s_t)\big)\big]$（从状态 $0$ 出发）。当每个回合每步后还以概率 $1 - \gamma$ 结束时，它恰是 $\pi_\beta$ 与 $\pi_{\textrm{ref}}$ 生成的轨迹分布之间的 KL 散度（练习 :exref:`ex_regularized-trajectory-divergence`）。代码用 `visits`（从状态 $0$ 出发各状态的期望折扣访问次数，通过对 $\pi_\beta$ 的转移矩阵解一次线性方程组求得）对逐状态散度 `kl` 加权，并记录扫描中 :eqref:`eq_soft_backup` 的最大残差：
+现在我们在网格世界上追踪前沿，只有一处改动：优化器看到的是拟合奖励 $\hat r$，而我们用真实奖励来评分。对从 $10$ 降到 $10^{-2.5}$ 的 $36$ 个 $\beta$ 值，`soft_v` 算出 $\hat r$ 下的精确带惩罚最优解 $\pi_\beta$，我们记录其真实回报、拟合回报以及与参考的散度。散度采用 MDP 目标中的惩罚项 $\mathbb{E}_{\pi_\beta}\big[\sum_t \gamma^t D_{\textrm{KL}}\big(\pi_\beta(\cdot \mid s_t) \Vert \pi_{\textrm{ref}}(\cdot \mid s_t)\big)\big]$（从状态 $0$ 出发）。当每个回合每步后还以概率 $1 - \gamma$ 结束时，它恰是 $\pi_\beta$ 与 $\pi_{\textrm{ref}}$ 生成的轨迹分布之间的 KL 散度（练习 :exref:`ex_regularized-trajectory-divergence`）。代码用 `visits`（从状态 $0$ 出发各状态的期望折扣访问次数，通过对 $\pi_\beta$ 的转移矩阵解一次线性方程组求得）作为权重对逐状态散度 `kl` 加权，并记录扫描中 :eqref:`eq_soft_backup` 的最大残差：
 
 <!--en:b89dce5e-->
 图中每个点都是带惩罚目标的精确最优解，最大贝尔曼残差低于 $10^{-10}$。拟合回报全程上升，而且对精确最优解来说必然如此：若 $\beta_1 < \beta_2$，对应最优解的拟合回报与散度分别为 $J_1, J_2$ 和 $D_1, D_2$，由最优性有 $J_1 - \beta_1 D_1 \geq J_2 - \beta_1 D_2$ 与 $J_2 - \beta_2 D_2 \geq J_1 - \beta_2 D_1$；两式相加得 $(\beta_2 - \beta_1)(D_1 - D_2) \geq 0$，即 $D_1 \geq D_2$，代回第一式立得 $J_1 \geq J_2$。
@@ -223,8 +223,8 @@
 <!--en:7c33e22b-->
 1. **可辨识性与尺度**。Bradley-Terry 模型 :eqref:`eq_bradley_terry` 在同一提示 $x$ 的两个回答 $y$ 与 $y'$ 的比较数据上拟合。
     1. 证明将 $r(x, y)$ 替换为 $r(x, y) + f(x)$（$f$ 为任意仅依赖提示的函数）不改变任何此类数据集的似然。反之，只要数据集比较过 $x$ 的两个回答就在它们之间连一条边；证明对每对被比较的回答赋予相同偏好概率的两个奖励函数，在该图的每个连通分量上只相差一个常数。当某个提示的比较图有多个连通分量时，哪些量是可辨识的？
-    1. 假设标注员按 $P(y \succ y') = \sigma\big(\omega\, (r^*(x, y) - r^*(x, y'))\big)$ 标注（其中 $\omega > 0$ 为一致性系数），且在无限数据上通过极大似然拟合 :eqref:`eq_bradley_terry`。拟合恢复出的奖励是什么？
-    1. 证明拟合奖励在系数 $\beta$ 下的最优解 :eqref:`eq_kl_optimum` 等价于 $r^*$ 在系数 $\beta / \omega$ 下的最优解。假设 $\beta$ 是针对一组标注员数据拟合的奖励模型调好的；对于另一组一致性较低（即 $\omega$ 更小）的标注员数据拟合的奖励模型，同样的 $\beta$ 构成多强的惩罚？
+    1. 假设标注员按 $P(y \succ y') = \sigma\big(\omega\, (r^*(x, y) - r^*(x, y'))\big)$ 打标签（其中 $\omega > 0$ 为一致性系数），且在无限数据上通过最大似然拟合 :eqref:`eq_bradley_terry`。拟合恢复出的奖励是什么？
+    1. 证明拟合奖励在系数 $\beta$ 下的最优解 :eqref:`eq_kl_optimum` 等价于 $r^*$ 在系数 $\beta / \omega$ 下的最优解。假设 $\beta$ 是针对一组标注员标签拟合的奖励模型调好的；对于另一组一致性较低（即 $\omega$ 更小）的标注员标签拟合的奖励模型，同样的 $\beta$ 构成多强的惩罚？
    :exlabel:`ex_regularized-identifiability`
 
 <!--en:04925396-->
@@ -239,7 +239,7 @@
 <!--en:c36bea5f-->
 1. [code] **冰湖上的柔性回溯**。:numref:`subsec_vi_contraction` 的证明只用到了最大值的一条性质：$|\max_a f(a) - \max_a g(a)| \leq \max_a |f(a) - g(a)|$。
     1. 令 $m_\beta(f) = \beta \log \sum_a \pi_{\textrm{ref}}(a)\, e^{f(a) / \beta}$。证明 $m_\beta$ 单调且对任意常数 $c$ 满足 $m_\beta(f + c) = m_\beta(f) + c$，进而推出 $m_\beta$ 具有与最大值相同的性质。由此得出回溯 :eqref:`eq_soft_backup` 对任意 $\beta > 0$ 和任意参考策略都是 $\gamma$-压缩映射。
-    1. 将 `soft_v` 以均匀参考分布应用于 :numref:`sec_valueiter` 中的光滑冰湖（构建为 `d2l.TabularMDP`）。在 $10^{-4}$ 到 $10^2$ 的对数网格上绘制 $V_\beta(s_0)$ 随 $\beta$ 的变化曲线。曲线两端分别趋近于 :numref:`sec_valueiter` 中算出的哪两个数值？用正则化目标解释为什么曲线是单调的。
+    1. 将 `soft_v` 以均匀参考分布应用于 :numref:`sec_valueiter` 中的湿滑冰湖（构建为 `d2l.TabularMDP`）。在 $10^{-4}$ 到 $10^2$ 的对数网格上绘制 $V_\beta(s_0)$ 随 $\beta$ 的变化曲线。曲线两端分别趋近于 :numref:`sec_valueiter` 中算出的哪两个数值？用正则化目标解释为什么曲线是单调的。
     1. 大约在什么 $\beta$ 处 $V_\beta(s_0)$ 落在两个极限的正中间？将该系数与冰湖最优动作价值 $Q^*(s_0, a)$ 之间的差值作比较。
    :exlabel:`ex_regularized-soft-backup-transplanted`
 
@@ -254,7 +254,7 @@
     1. 证明 $R(u) = \frac{d}{du} \log Z$ 且 $R'(u) = \textrm{Var}_{\pi^\star}(r)$。再利用命题中的最优值 $\beta \log Z$ 证明 $D'(u) = u\, \textrm{Var}_{\pi^\star}(r)$。
     1. 由此推出由 `front` 和 `kl_f` 勾勒的前沿在 $\pi^\star$ 处斜率为 $\beta$，且只要 $r$ 在 $\pi_{\textrm{ref}}$ 的支撑集上非常数，前沿就严格递增且为凹函数。
     1. 证明 $\pi^\star$ 同时求解约束问题：在 $D_{\textrm{KL}}(\pi \Vert \pi_{\textrm{ref}}) \leq D(u)$ 下求 $\max_\pi \mathbb{E}_\pi[r]$。$\beta$ 在该约束问题中对应什么量？
-    1. Best-of-$N$ 采样从 $\pi_{\textrm{ref}}$ 独立抽取 $N$ 个样本并保留奖励最高者。当奖励在参考分布下服从连续分布时，证明 best-of-$N$ 分布相对参考的散度为 $\log N - (N-1)/N$。对于奖励各异且递增的五动作赌博机 `p_ref`、`r`，best-of-$N$ 选中动作 $a$ 的概率为 $F(a)^N - F(a-1)^N$，其中 $F(a)$ 是直至动作 $a$ 的累积参考概率。在 $N = 1, \ldots, 16$ 上将其期望奖励与散度同 `front`、`kl_f` 绘于一图。它离前沿有多近，其散度是否始终低于 $\log N - (N-1)/N$？
+    1. Best-of-$N$ 采样从 $\pi_{\textrm{ref}}$ 独立抽取 $N$ 个样本并保留奖励最高者。当奖励在参考分布下服从连续分布时，证明 best-of-$N$ 分布相对参考的散度为 $\log N - (N-1)/N$。对于奖励各异且递增的五动作老虎机 `p_ref`、`r`，best-of-$N$ 选中动作 $a$ 的概率为 $F(a)^N - F(a-1)^N$，其中 $F(a)$ 是直至动作 $a$ 的累积参考概率。在 $N = 1, \ldots, 16$ 上将其期望奖励与散度同 `front`、`kl_f` 绘于一图。它离前沿有多近，其散度是否始终低于 $\log N - (N-1)/N$？
    :exlabel:`ex_regularized-frontier-is-concave`
 
 <!--en:693808f2-->
@@ -272,7 +272,7 @@
    $$\max_\pi\ \mathbb{E}_{a \sim \pi}\big[r(a)\big] - \beta\, D_{\textrm{KL}}\big(\pi_{\textrm{ref}} \Vert \pi\big).$$
     1. 为约束 $\sum_a \pi(a) = 1$ 引入拉格朗日乘子 $m$，证明最优解为 $\pi(a) = \beta\, \pi_{\textrm{ref}}(a) / (m - r(a))$，其中 $m > \max_a r(a)$ 是使这些概率之和等于 1 的唯一值。
     1. 记次优动作 $a$ 的奖励差距为 $\Delta(a) = \max_{a'} r(a') - r(a) > 0$。当 $\beta \to 0$ 时，$\pi(a) / \pi_{\textrm{ref}}(a)$ 在前向惩罚与反向惩罚下各以多快的速度趋于零？
-    1. 对五动作赌博机 `p_ref`、`r`，通过对 $m$ 二分求解前向最优解。分别找出使两种惩罚下最优解的期望奖励达到 $2.9$ 的 $\beta$，逐动作比较两个最优解。前向惩罚下哪些动作获得了更高概率，这与 :numref:`subsec_kl_direction` 的分析如何呼应？
+    1. 对五动作老虎机 `p_ref`、`r`，通过对 $m$ 二分求解前向最优解。分别找出使两种惩罚下最优解的期望奖励达到 $2.9$ 的 $\beta$，逐动作比较两个最优解。前向惩罚下哪些动作获得了更高概率，这与 :numref:`subsec_kl_direction` 的分析如何呼应？
    :exlabel:`ex_regularized-forward-kl-penalty`
 
 <!--en:0f5b6bb5-->
@@ -300,7 +300,7 @@ KL 正则化策略优化与奖励投机<br>**Bradley–Terry 偏好 · 势能塑
 [实验基准]{.kicker}
 
 <!--en:92ce2519-->
-- 为对照真实奖励审计奖励学习与投机行为，我们构造确定性 $4 \times 4$ 网格世界（$\gamma = 0.95$），从起点 $0$（S）前往吸收目标 $15$（G，$+1.0$）：
+- 为对照真实奖励审计奖励学习与投机行为，构造确定性 $4 \times 4$ 网格世界（$\gamma = 0.95$），从起点 $0$（S）前往吸收目标 $15$（G，$+1.0$）：
   - 普通移动代价为 $-0.04$；踏入两个**危险格**（$5$ 与 $6$）代价为 **$-1.50$**。
 
 <!--en:6a599203-->
@@ -382,7 +382,7 @@ KL 正则化策略优化与奖励投机<br>**Bradley–Terry 偏好 · 势能塑
 [倾斜几何]{.kicker}
 
 <!--en:b4fd3b32-->
-- 最优策略 $\pi^\star(a) \propto \pi_{\textrm{ref}}(a) e^{r(a)/\beta}$ 对参考分布进行**重加权**，而非仅按奖励排序：
+- 最优策略 $\pi^\star(a) \propto \pi_{\textrm{ref}}(a) e^{r(a)/\beta}$ 对参考分布**重加权**，而非仅按奖励排序：
   - **支撑保持**：任何 $\pi_{\textrm{ref}}(a) = 0$ 的动作无论 $r(a)$ 多高都保持 $\pi^\star(a) = 0$。
   - **温和倾斜（$\beta = 2$）**：$\pi_{\textrm{ref}}$ 在 $a_2$ 处的低谷保留到 $\pi^\star$ 中（$D_{\textrm{KL}} = 0.15\text{ nats}$）。
   - **强烈倾斜（$\beta = 0.2$）**：概率质量集中到最高奖励动作 $a_5$（$D_{\textrm{KL}} = 1.84\text{ nats}$）。
@@ -448,13 +448,13 @@ KL 正则化策略优化与奖励投机<br>**Bradley–Terry 偏好 · 势能塑
 ::: {.slide title="多步决策：为何必须用柔性价值倾斜？"}
 
 <!--en:77a6a3fc-->
-[从赌博机到 MDP]{.kicker}
+[从老虎机到 MDP]{.kicker}
 
 <!--en:1d675221-->
 在每一步都收取 $-\beta D_{\textrm{KL}}(\pi(\cdot \mid s_t) \Vert \pi_{\textrm{ref}}(\cdot \mid s_t))$ 的序贯 MDP 中，下一状态 $s'$ 究竟值多少？
 
 <!--en:56269d08-->
-- **两步演示**：设 $\beta = 2$ 的五动作决策是最后一步，其最优动作收益为 $r_{\max} = 3.0$，但带惩罚最优策略在那里实际获得柔性价值 $V_{\textrm{next}} = \beta \log Z = 1.44$。
+- **两步演示**：设 $\beta = 2$ 的 5 动作决策是最后一步，其最优动作收益为 $r_{\max} = 3.0$，但带惩罚最优策略在那里实际获得柔性价值 $V_{\textrm{next}} = \beta \log Z = 1.44$。
 
 <!--en:dc6d0d97-->
 - 前一步中，智能体在进入该状态（$r=0$）与直接停止（$r=2$）之间选择：
@@ -486,7 +486,7 @@ KL 正则化策略优化与奖励投机<br>**Bradley–Terry 偏好 · 势能塑
   - **真实回报（蓝色）**：从 $-0.12$（$\pi_{\textrm{ref}}$）升至 **$3.7\text{ nats}$ 处的峰值 $+0.53$**（接近 $V^* = +0.59$），随后因踏入未测量的危险带而暴跌至 **$-1.83$**。
 
 <!--en:90573b49-->
-::: {.slide title="概念检验：塑形、阈值与 Best-of-N"}
+::: {.slide title="概念自测：塑形、阈值与 Best-of-N"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -504,7 +504,7 @@ KL 正则化策略优化与奖励投机<br>**Bradley–Terry 偏好 · 势能塑
 3. **选择 $\beta$**：为什么优化 $\hat{r}(s,a) - \beta D_{\textrm{KL}}$ 的算法永远无法从自身训练指标中察觉真实回报的峰值？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:b59d0328-->
 1. 一次比较中的两个回答共享同一提示 $x$，因此 $f(x)$ 在 $r(x,y) - r(x,y')$ 中抵消；在 $\pi^\star(y \mid x)$ 中，$e^{f(x)/\beta}$ 提出后被配分函数 $Z(x)$ 吸收。

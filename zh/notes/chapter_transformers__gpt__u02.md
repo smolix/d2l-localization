@@ -1,0 +1,16 @@
+- `0adf0f45`: Harmonize logits -> logit and fix 除以 wording ('divides z_t by tau' = z_t 除以 tau / 用温度缩放); acknowledge math order
+- `1411ac05`: Render Sampling explicitly as 采样; acknowledge code token order
+- `f0f02b4c`: Remove unnecessary 我们的 per zh/style.md §1
+- `7b9fd19b`: Fix Quarto table caption leading ': ' space (§6/§12.2) and drop unnecessary 我们的
+- `2b297386`: Remove unnecessary 我们的 per zh/style.md §1
+- `db5a8885`: Place（RoPE）outside bold delimiters per zh/style.md §2.3
+- `13a78e81`: Place（GQA）outside bold delimiters per zh/style.md §2.3
+- `6e007488`: Fix Quarto table caption leading ': ' space (§6/§12.2) and use en dash 2023–2025
+- `db030636`: Harmonize logits -> logit and remove empty 进行训练 per zh/style.md §1 & §3.1
+- `57d0fb9f`: Remove unnecessary 我们的 and tighten exercise lead-in per zh/style.md §1
+- `99c816e7`: Harmonize logits -> logit and preserve 0-block numeral 0 块模型; acknowledge token order
+- `7901b569`: Remove 我们的 from slide_text per zh/style.md §6
+- `2320b78c`: Use canonical glossary term 稀疏性 for sparsity
+- `fa3aece6`: Canonical Concept Check slide title 概念自测：X per zh/style.md §9.2
+- `eaf8bb5f`: Remove 我们的 from slide_text per zh/style.md §6
+- `845adf55`: Harmonize logit; acknowledge math token order

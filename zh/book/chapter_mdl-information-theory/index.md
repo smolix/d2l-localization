@@ -23,16 +23,16 @@ Claude Shannon 在 1948 年研究消息如何高效通过噪声信道时回答�
 [第 §{num:chap_mdl-information-theory} 章核心问题]{.kicker}
 
 <!--en:4220ee9e-->
-- **损失数值究竟度量了什么**？ 每个交叉熵损失都分解为不可约的数据下界加上非负散度差距：$\textrm{CE}(P, Q) = H(P) + D_{\textrm{KL}}(P \| Q) \ge H(P)$。
+- **损失数值究竟度量了什么**？每个交叉熵损失都分解为不可约的数据下界加上非负散度差距：$\textrm{CE}(P, Q) = H(P) + D_{\textrm{KL}}(P \| Q) \ge H(P)$。
 
 <!--en:f8366967-->
-- **为什么对数损失字面意义上就是文件大小**？ 算术编码在 $q(x_i \mid x_{<i})$ 下将 $n$ 个符号压缩为 $n\,\textrm{CE}_2(P, Q) + 2$ 比特。
+- **为什么对数损失字面意义上就是文件大小**？算术编码在 $q(x_i \mid x_{<i})$ 下将 $n$ 个符号压缩为 $n\,\textrm{CE}_2(P, Q) + 2$ 比特。
 
 <!--en:0ba6ec15-->
-- **KL 散度发散时怎么办**？ 最优传输（$W_1$）、核 MMD 和分数匹配仅凭样本或斜率即可比较分布。
+- **KL 散度发散时怎么办**？最优传输（$W_1$）、核 MMD 和分数匹配仅凭样本或斜率即可比较分布。
 
 <!--en:7eb76565-->
-::: {.slide title="每位实践者都需要掌握的三条核心定理"}
+::: {.slide title="实践者必备的三条核心定理"}
 
 <!--en:787799c2-->
 [核心数学支柱]{.kicker}
@@ -47,13 +47,13 @@ Claude Shannon 在 1948 年研究消息如何高效通过噪声信道时回答�
 - **变分评判器（§§{sec_mdl-divergences-distances}–§{num:sec_mdl-mi-estimation}）**：$f$-GAN 与 InfoNCE 从样本出发给出散度与互信息的下界；批次大小为 $N$ 时，InfoNCE 下界的上限为 $\log N$ 奈特。
 
 <!--en:6045bd7e-->
-::: {.slide title="第 §{num:chap_mdl-information-theory} 章路线图：七个紧密相连的章节"}
+::: {.slide title="第 §{num:chap_mdl-information-theory} 章路线图：七节概览"}
 
 <!--en:00be04d1-->
-[本章结构]{.kicker}
+[本章架构]{.kicker}
 
 <!--en:466fc526-->
-- **主线 1：对数损失、编码与困惑度（§§{sec_mdl-information_theory}–§{num:sec_mdl-coding-compression}）**：惊奇度、Shannon 熵、Gibbs 下界、标签平滑、蒸馏、Kraft 不等式、算术编码、MDL、AEP 与困惑度。
+- **主线 1：对数损失、编码与困惑度（§§{sec_mdl-information_theory}–§{num:sec_mdl-coding-compression}）**：惊奇度、香农熵、Gibbs 下界、标签平滑、蒸馏、Kraft 不等式、算术编码、MDL、AEP 与困惑度。
 
 <!--en:c2ba23fe-->
 - **主线 2：散度、传输与分数（§§{sec_mdl-divergences-distances}–§{num:sec_mdl-scores}）**：$f$-散度、Pinsker 不等式、$f$-GAN、IPM、核 MMD、Wasserstein $W_1$、Sinkhorn 最优传输、Stein 恒等式、分数匹配与 KSD。
@@ -86,10 +86,10 @@ Claude Shannon 在 1948 年研究消息如何高效通过噪声信道时回答�
 本章中的每条理论界都在具体、可复现的基准上接受检验：
 
 <!--en:7076359f-->
-- **离散基准**：二进信源 $(\tfrac12, \tfrac14, \tfrac18, \tfrac18)$、非对称分布对 $P = (0.6, 0.3, 0.1)$ 对 $Q = (0.2, 0.5, 0.3)$、翻转比特（$\delta = 0.1$），以及《时光机器》（*The Time Machine*）的字符级压缩。
+- **离散基准**：二进信源 $(\tfrac12, \tfrac14, \tfrac18, \tfrac18)$、非对称分布对 $P = (0.6, 0.3, 0.1)$ 与 $Q = (0.2, 0.5, 0.3)$、翻转比特（$\delta = 0.1$），以及《时光机器》的字符级压缩。
 
 <!--en:3fb67706-->
-- **连续基准**：平移与方差缩放的高斯分布 $\mathcal{N}(0, 1)$ 对 $\mathcal{N}(d, \sigma^2)$、双峰高斯混合（$70/30$ 比例），以及 $\rho = 0.9$ 和 $\rho = 0.99$ 处的二维相关高斯对。
+- **连续基准**：平移与方差缩放的高斯分布 $\mathcal{N}(0, 1)$ 与 $\mathcal{N}(d, \sigma^2)$、双峰高斯混合（$70/30$ 比例），以及 $\rho = 0.9$ 和 $\rho = 0.99$ 处的二维相关高斯对。
 
 <!--en:832e47e3-->
 - **三条模块化阅读路径**：

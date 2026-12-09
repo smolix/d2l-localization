@@ -1,0 +1,6 @@
+- `9e8895f3`: Natural phrasing with 权重 (resolves glossary 'weights' -> 权重)
+- `bb35f8a3`: §1.1: trim calqued possessive 我们的
+- `6469e729`: §1.1: trim calqued possessive 我们的
+- `dd2a113f`: Distinguish logit-normal (Esser et al., 2024) from EDM log-normal
+- `f4a1e89d`: Distinguish logit-normal from log-normal (对数正态)
+- `363d7217`: §7.1/§7.3 #17: Network Preconditioning -> 网络预条件

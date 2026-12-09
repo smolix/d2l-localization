@@ -1,0 +1,5 @@
+- `31348f9f`: Layer 2: align exercise title with ### 参数绑定
+- `17323102`: Layer 2: align exercise title with ### 参数绑定
+- `8a32b50c`: Layer 2: align exercise title with ### 参数绑定
+- `e0ec51bf`: Layer 2: align exercise title with ### 参数绑定
+- `10da8964`: Layer 2: exercise computes 80 GB GPU VRAM capacity -> 显存 (§7.1); 80亿 numeral conversion (§4)

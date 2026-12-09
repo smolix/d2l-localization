@@ -1,0 +1,8 @@
+- `20e68d49`: Remove spurious space after full-width punctuation (§2.3)
+- `87c2f9b7`: Remove spurious space after full-width punctuation (§2.3)
+- `8fbfa6d4`: Remove spurious space after full-width punctuation (§2.3)
+- `79ac6bd0`: Remove duplicate English gloss in exercise (§3.3); Remove empty '进行' (§1.2); Remove spurious space after full-width punctuation (§2.3)
+- `47d4aee8`: Wrap appositive :eqref: in full-width parentheses (§2.4); Remove spurious ASCII space between Chinese characters (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `729de451`: Remove spurious space after full-width punctuation (§2.3)
+- `5273ed94`: Remove spurious ASCII space between Chinese characters (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `066c53fb`: Remove unmotivated '被' passive (§1.2); Remove spurious space after full-width punctuation (§2.3)

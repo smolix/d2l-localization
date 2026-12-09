@@ -1,0 +1,9 @@
+- `acd76d3c`: Fix 小一千倍 -> 仅为平缓坐标的千分之一 per §4
+- `7ab5b8c6`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `218e7b84`: Unify bias correction -> 偏差校正 per glossary
+- `069f4ab7`: Trim empty 进行 on slide_text (§6/§7.2)
+- `d4c5362d`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `e5f02348`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `a75ecaf2`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `8073ff85`: Explicitly retain 权重衰减 per glossary
+- `c0526a26`: Place parenthetical outside bold slide lead-in (§2.3, §6)

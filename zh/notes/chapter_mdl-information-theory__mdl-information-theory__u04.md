@@ -1,0 +1,6 @@
+- `16e0f1db`: Remove spurious ASCII space between Chinese characters (§2.3)
+- `e477902f`: Wrap appositive :eqref: in full-width parentheses (§2.4); Remove spurious ASCII space between Chinese characters (§2.3)
+- `5046add7`: Wrap appositive :eqref: cleanly without nested parens (§2.4)
+- `6d441018`: Canonical Concept Check slide title '概念自测：' (§9.2)
+- `557b98b6`: Canonical '**答案**：' for '**Answers:**' (§6)
+- `dda6b1e2`: Retain canonical 'logit' (§3.1/decisions.md)

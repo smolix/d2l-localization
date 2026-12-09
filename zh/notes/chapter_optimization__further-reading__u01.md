@@ -1,0 +1,4 @@
+- `77d9f5b1`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理'); §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `97ac58c1`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理'); §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `5efd2c20`: glossary alignment: 'batch sizes' -> '批量大小'
+- `88a4ea64`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)

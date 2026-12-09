@@ -1,0 +1,9 @@
+- `e785897f`: Harmonize scaling laws -> 缩放定律 per zh/decisions.md
+- `2bb20a08`: Harmonize 查询–键规范化, logit, Roofline 模型, 计算受限, and 访存带宽受限 per zh/style.md §7.1
+- `77ccb35a`: Use unspaced en dash – in 编码器-解码器 and remove empty 进行对比 per zh/style.md §1 & §2.1
+- `fe1fa0b4`: Harmonize speculative decoding -> 投机解码 and 全生命周期推理成本 per zh/style.md §7.1
+- `e6c857bf`: Harmonize Roofline and 缩放定律 on chapter cover slide per zh/style.md §7.1 & decisions.md
+- `af465b30`: Harmonize roofline -> Roofline per zh/style.md §7.1
+- `a69656bd`: Harmonize scaling laws -> 缩放定律 per zh/decisions.md
+- `b30403f7`: Remove empty 加以 in 加以验证 per zh/style.md §1
+- `f8ebc089`: Harmonize roofline -> Roofline per zh/style.md §7.1

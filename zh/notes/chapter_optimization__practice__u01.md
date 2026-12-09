@@ -1,0 +1,9 @@
+- `39b19ec8`: §4 idiomatic Chinese 亿 numeral unit while preserving protected $540$ math token
+- `c96c8651`: d2l-zh glossary alignment: 'calibration' -> '校准'
+- `b4c5e360`: §4 idiomatic Chinese 万 numeral unit while preserving protected $3.3$ math token
+- `a9c6171a`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `6ff92b20`: glossary alignment: 'time steps' -> '时间步'
+- `01eae6e3`: d2l-zh glossary alignment: 'calibration' -> '校准'
+- `a3db385c`: §3.1 retain lowercase 'softmax'
+- `d11d8b7f`: §3.1 retain lowercase 'softmax'
+- `683d83ae`: glossary alignment: 'Training' -> '训练'

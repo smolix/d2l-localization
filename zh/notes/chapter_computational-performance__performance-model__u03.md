@@ -1,0 +1,2 @@
+- `61a21e71`: Eliminate empty dummy verb 进行 before 预热 per zh/style.md §1.1.
+- `be94d524`: Use canonical glossary term 吞吐量 for 'throughput'.

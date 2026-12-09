@@ -1,0 +1,8 @@
+- `4220ee9e`: Remove spurious space after full-width punctuation (§2.3)
+- `f8366967`: Remove spurious space after full-width punctuation (§2.3)
+- `0ba6ec15`: Remove spurious space after full-width punctuation (§2.3)
+- `7eb76565`: Compact slide_title (§6)
+- `6045bd7e`: Fix '章节'->'节' and compact chapter roadmap slide_title (§6)
+- `466fc526`: Canonical Tier-1 '香农熵' (§5)
+- `7076359f`: Remove English title gloss on slide and polish 'vs.' (§3.3/§6)
+- `3fb67706`: Use '与' for 'vs.' on slide (§6)

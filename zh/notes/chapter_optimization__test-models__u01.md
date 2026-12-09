@@ -1,0 +1,12 @@
+- `0e93031e`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `022079bf`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `0088b011`: §6/§12.2 Quarto table caption leading ': '
+- `259b797c`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `1228b174`: glossary alignment: 'training step' -> '训练步'
+- `d5aa8d00`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `2a46ed1d`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `b9a56cf1`: glossary alignment ('learning-rate' -> '学习率') & §9.2 slide concision
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `929b7671-2`: §9.2/§12.6 canonical kicker '检验理解'
+- `055c1cea`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `c5a222f8`: §9.2/§12.6 canonical kicker '核心要点'

@@ -1,0 +1,21 @@
+- `adae62e2`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `2c498b6f`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `1afde417`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `252a0f4f`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `10a6c2b9`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `59724c9e`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `f833cb5b`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `4e9314eb`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `2aed377b`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `425d6803`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `5438a9aa`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `1b2e0861`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `40019407`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `8e631e30`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `3b5d9f15`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `80584480`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `929b7671-2`: §9.2/§12.6 canonical kicker '检验理解'
+- `cdd0014a`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `c5a222f8`: §9.2/§12.6 canonical kicker '核心要点'
+- `d6207780`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)

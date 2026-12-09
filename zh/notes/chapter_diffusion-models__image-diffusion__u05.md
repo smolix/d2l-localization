@@ -1,0 +1,1 @@
+- `556a8987`: decisions.md/glossary: guidance scale -> 引导强度

@@ -1,0 +1,2 @@
+- `2fc42dfc`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `d9071ba9`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header

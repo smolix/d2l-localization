@@ -1,0 +1,20 @@
+- `e28a9e26`: §3.3 Lowercase common noun in body gloss '（neural ODE）'
+- `a4c4b28f`: §1.2 Replace '通过…进行训练' with crisp '穿过…训练网络' matching section heading
+- `44369b70`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `e1d42208`: §1.2/§6 Trim empty light-verb 进行 in heading, aligning with slide #4505c23d
+- `0f72bf5b`: §4 Avoid ungrammatical '缩小十倍'; write '缩小为原来的十分之一'
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `5ab5a57a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e82272b9`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `decef7ec`: §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'
+- `31dc0fee`: §6 Drop authorial 我们 on slide
+- `365e1832`: §6 Drop authorial 我们 in slide_title
+- `b9133b2a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `fbecd518`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `3732bd81`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `5ef57e8d`: §6 Drop authorial 我们 on slide
+- `4c731ce5`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `ab6a3122`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `dd12bc7a`: §6 Replace 'vs.' with '对比' in slide_title
+- `d4585228`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `3ab86c91`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

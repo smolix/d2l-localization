@@ -1,0 +1,6 @@
+- `519dd121`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `fea9fcac`: §9.2 omit conversational '我们' on slide
+- `523c29c2`: §9.2 omit conversational '我们' on slide
+- `618dd095`: glossary alignment: 'time steps' -> '时间步'
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `db60c7d2`: glossary alignment: 'rewards' -> '奖励'

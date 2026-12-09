@@ -1,0 +1,19 @@
+- `2d09fb9b`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `498d5312`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `87722c23`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `59403698`: §6/§12.2 add required ASCII space after leading Quarto table caption colon ': '
+- `464dc5de`: §4 never write 缩小 N 倍; preserve exact math token
+- `55b15d40`: glossary alignment: Encoder--decoder -> 编码器-解码器; harmonize chapter terminology, ranges (～), and prose concision
+- `656c96ac`: §4 never write 缩小 N 倍; preserve exact math token; harmonize chapter terminology, ranges (～), and prose concision
+- `ce33121d`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `df85fa8b`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `9c538dbd`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `63718f6d-2`: §9.2 canonical kicker Empirical Verification -> 实验验证
+- `34c1f832`: §9.1 concise impersonal slide register (omit 我们/你)
+- `6e99c590`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `5e53a177`: §4 never write 缩减 N 倍; preserve exact math token
+- `2bb81190`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `929b7671`: §9.2 canonical kicker Check Your Understanding -> 检验理解
+- `805ea78e`: §9.1 concise impersonal slide register (omit 我们/你)
+- `c5a222f8`: §9.2 canonical kicker Key Takeaways -> 核心要点
+- `3d0b6926`: §4 never write 缩减 N 倍; preserve exact math token

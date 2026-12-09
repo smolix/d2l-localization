@@ -1,0 +1,11 @@
+- `d8330be0`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `0c893ccf`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `5d67e08d`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `97a923be`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `f7595d76`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `63718f6d`: §9.2/§12.6 canonical kicker '实验验证'
+- `8fa51742`: §9.2 omit conversational '我们' on slide
+- `64c730b8`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `543e5d39`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `2b870512`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `4a12d68c`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'

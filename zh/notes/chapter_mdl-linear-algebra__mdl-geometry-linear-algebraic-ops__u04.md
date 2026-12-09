@@ -1,0 +1,18 @@
+- `6df46c96`: §1.1 replace calqued 我们的
+- `721efa3d`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `8ee882f2`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `7481d346`: glossary & cross-section consistency: squared error -> 平方误差
+- `eb149cb2`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `75c44c55`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `e74383dd`: decisions.md & §5.3 Tier-1 eponym in slide_title: 柯西–施瓦茨不等式
+- `735768a9`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式
+- `b9cf4381`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式
+- `e90f7b36`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `ec842e69`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `eab1533c`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `981006e8`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `5ac9a725`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `7ed1e7fb`: §9.2/§12.6 canonical Concept Check slide_title -> 概念自测：...
+- `26a317d8`: §9.2/§12.6 canonical Concept Check kicker -> 概念自测
+- `c334d885`: §6 **Answers:** -> **答案**：; §2.3 move period outside **...**
+- `f162a735`: decisions.md & §5.3 Tier-1 eponym in summary table: 柯西–施瓦茨不等式

@@ -68,7 +68,7 @@
 * $\mathcal{A}\setminus\mathcal{B}$：集合差（属于 $\mathcal{A}$ 但不属于 $\mathcal{B}$ 的元素）
 
 <!--en:c7827ae0-->
-## 函数与算子
+## 函数与运算符
 
 <!--en:fb5d3c14-->
 * $f(\cdot)$：某函数
@@ -83,7 +83,7 @@
 * $\exp(\cdot)$：指数函数
 
 <!--en:75fcc17d-->
-* $\sigma(\cdot)$：逻辑斯谛 sigmoid 函数，$\sigma(x) = 1/(1 + e^{-x})$
+* $\sigma(\cdot)$：logistic sigmoid 函数，$\sigma(x) = 1/(1 + e^{-x})$
 
 <!--en:3108b61c-->
 * $\mathrm{softmax}(\mathbf{o})$：softmax 向量，其各元素为 $\exp(o_i) / \sum_j \exp(o_j)$
@@ -119,7 +119,7 @@
 * $\mathbf{X}^{-1}$：方阵 $\mathbf{X}$ 的逆矩阵
 
 <!--en:f758a663-->
-* $\mathbf{X}^{+}$：矩阵 $\mathbf{X}$ 的摩尔-彭罗斯（Moore–Penrose）伪逆
+* $\mathbf{X}^{+}$：矩阵 $\mathbf{X}$ 的Moore–Penrose 伪逆
 
 <!--en:8069dc7a-->
 * $\langle \mathbf{x}, \mathbf{y} \rangle$：向量 $\mathbf{x}$ 与 $\mathbf{y}$ 的内积（点积），也写作 $\mathbf{x}^\top \mathbf{y}$
@@ -239,7 +239,7 @@
 * $\boldsymbol{\Sigma}$：某协方差矩阵
 
 <!--en:5956b357-->
-* $\rho(X, Y)$：$X$ 与 $Y$ 之间的皮尔逊相关系数，等于 $\frac{\textrm{Cov}(X, Y)}{\sigma_X \sigma_Y}$
+* $\rho(X, Y)$：$X$ 与 $Y$ 之间的Pearson 相关系数，等于 $\frac{\textrm{Cov}(X, Y)}{\sigma_X \sigma_Y}$
 
 <!--en:c7936b1c-->
 * $\mathcal{N}(\mu, \sigma^2)$：均值为 $\mu$、方差为 $\sigma^2$ 的一元高斯（正态）分布；$\mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ 表示其多元形式
@@ -251,7 +251,7 @@
 * $I(X; Y)$：随机变量 $X$ 与 $Y$ 之间的互信息
 
 <!--en:0509fe36-->
-* $D_{\textrm{KL}}(P\|Q)$：从分布 $P$ 到分布 $Q$ 的库尔贝克-莱布勒（KL）散度（相对熵）
+* $D_{\textrm{KL}}(P\|Q)$：从分布 $P$ 到分布 $Q$ 的Kullback–Leibler（KL）散度（相对熵）
 
 <!--en:1927e1b8-->
 ## 数据、模型与训练
@@ -314,7 +314,7 @@
 * $\mathbf{q}$、$\mathbf{k}_i$、$\mathbf{v}_i$：查询向量，以及第 $i$ 项对应的键向量和值向量（:numref:`sec_queries-keys-values`）
 
 <!--en:0dc2f7fe-->
-* $a(\mathbf{q}, \mathbf{k})$：某注意力汇聚评分函数，例如缩放点积注意力中的 $\mathbf{q}^\top \mathbf{k} / \sqrt{d}$
+* $a(\mathbf{q}, \mathbf{k})$：某注意力评分函数，例如缩放点积注意力中的 $\mathbf{q}^\top \mathbf{k} / \sqrt{d}$
 
 <!--en:80c27aca-->
 * $\alpha(\mathbf{q}, \mathbf{k}_i)$：分配给第 $i$ 个键的注意力权重，通过对所有键的评分应用 softmax 函数得到

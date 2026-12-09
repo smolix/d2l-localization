@@ -1,0 +1,4 @@
+- `d2952965`: Wrap appositive :eqref: in full-width parentheses (§2.4); Remove spurious space after full-width punctuation (§2.3)
+- `66160501`: Remove spurious space after full-width punctuation (§2.3)
+- `278754d0`: Remove textbook '请' (§1.1/§6)
+- `d878f4b9`: Remove empty '加以' and unmotivated '被' (§1.2)

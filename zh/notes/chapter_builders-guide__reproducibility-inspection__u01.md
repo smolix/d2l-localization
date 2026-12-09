@@ -1,0 +1,4 @@
+- `4f5024a3`: Layer 1: place full-width ？ outside **...** and remove stray ASCII space between Chinese clauses (§5, §12.4)
+- `fdc66a5a`: Layer 1: place full-width ？ outside **...** and remove stray ASCII space between Chinese clauses (§5, §12.4)
+- `afbee469`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)
+- `6c6a6905`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)

@@ -1,0 +1,3 @@
+- `d48e636d`: 统一 recipe 译法为“方案”而非“配方”（decisions.md）
+- `d38551fc`: 避免“同策略”被误读为 on-policy 术语（§7.1）
+- `4c82cfe3`: 统一 Jensen's inequality 为“Jensen 不等式”（§5/§12.7）

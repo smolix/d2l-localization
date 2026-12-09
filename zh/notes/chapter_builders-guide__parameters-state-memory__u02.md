@@ -1,0 +1,11 @@
+- `fe93aee7`: Layer 2: unify materialize as 物化 across Ch. 5
+- `e7b27be3`: Layer 1+2: Tier-1 Stratum-A d2l-zh alignment (zh-v2 §5.2.3 & style.md §0.4/§1.2: ### 参数绑定)
+- `52edd459`: Layer 1+2: drop unmotivated 被 and align with 仅统计一次 across section
+- `be63bf18`: Layer 1: remove unmotivated passive 被 (§1.2); intentional Chinese math order
+- `ee8c291c`: Layer 1: remove slide pronoun 我们 (§7.2)
+- `c08dfb44`: Layer 2: unify materialize as 物化 across Ch. 5
+- `8c5021cd`: Layer 1: remove unmotivated passive 被 on slide title (§1.2, §7.2)
+- `b0151c57`: Layer 1: remove slide pronouns 我们/我们的 (§7.2); intentional Chinese math order
+- `a10993aa`: Layer 1: remove slide pronoun 你的 (§7.2); 80亿 numeral conversion (§4)
+- `b616b0f0`: Layer 2: 80 GB GPU VRAM budget uses 显存 (§7.1)
+- `60d141fa`: Layer 1: remove slide pronoun 你 (§7.2) and tighten conditional phrasing

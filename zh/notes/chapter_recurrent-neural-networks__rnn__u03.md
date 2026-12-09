@@ -1,0 +1,5 @@
+- `3a785703`: glossary alignment ('learning rates' -> '学习率', 'exploding gradient' -> '梯度爆炸') & §1.2 drop gratuitous '被'
+- `afee1e6d`: glossary alignment: 'tokens' -> '词元'
+- `951e58f9`: glossary alignment ('RNN' -> '循环神经网络') & §9.2 omit '我们的' on slide
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `929b7671-2`: §9.2/§12.6 canonical kicker '检验理解'

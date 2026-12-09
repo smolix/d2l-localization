@@ -1,0 +1,9 @@
+- `58e2ba42`: decisions.md: transport plan -> 传输计划
+- `2ba39704`: §6: concise impersonal slide register (drop 我们 and avoid double 用)
+- `f2c956ec`: §6: concise impersonal slide register (drop 我们)
+- `4e166d4c`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `8c29a79f`: §6: concise impersonal slide register (drop 你)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `1dd86c36`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `8c09a833`: §6: concise impersonal slide register (drop 我们)
+- `23db34b8`: §6: Concept Check answer header -> **答案**：

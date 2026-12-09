@@ -1,0 +1,4 @@
+- `e035fd62`: glossary alignment: 'exploding gradients' -> '梯度爆炸'
+- `250e4d3a`: §9.2 omit conversational '我们' on slide
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `929b7671-2`: §9.2/§12.6 canonical kicker '检验理解'

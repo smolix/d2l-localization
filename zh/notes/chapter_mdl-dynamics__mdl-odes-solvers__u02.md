@@ -1,0 +1,10 @@
+- `43a6e932`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `1043917c`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `57be10ce`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `98b5fe48`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `2dec53fc`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `2a22073e`: §9.2 Canonical slide title '概念自测：'
+- `26a317d8`: §9.2 Canonical kicker '[概念自测]{.kicker}' for '[Concept Check]'
+- `807395a5`: §6 Drop second-person pronoun 你 on slide
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `3bf046c9`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

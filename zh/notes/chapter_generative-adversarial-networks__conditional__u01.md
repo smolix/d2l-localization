@@ -1,0 +1,7 @@
+- `2a668a57`: §1.1: replace 做出两项预测 with 给出两项预测
+- `5d6ec6c9`: §1.1: replace 在类内进行 with 局限于类内
+- `f6117c1e`: Align 'cyclic label shifts' with 标签偏移
+- `31399d60`: §6: concise impersonal slide register (drop 我们)
+- `0ddda4d5`: §7.1: latent variable -> 潜在变量
+- `bc23c4d9`: §6: concise impersonal slide register (drop 我们)
+- `a8e9e47a`: §1.1: tighten slide prose without 进行

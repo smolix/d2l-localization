@@ -1,0 +1,19 @@
+- `944e72b3`: Place（GPT）outside bold delimiters per zh/style.md §2.3
+- `d5a9b5f5`: Use canonical lemma logit with first-mention Chinese gloss per zh/style.md §7.3 #5
+- `fd61d568`: Harmonize logits -> logit per zh/style.md §3.1 & §7.3 #5
+- `e7d6e73a`: Remove unnecessary 我们的 per zh/style.md §1
+- `866ed5c7`: Keep hardware proper name Tensor Core with 张量核心 per zh/style.md §3.1
+- `95a106fa`: Harmonize logits -> logit; acknowledge Chinese math order
+- `c6c365dc`: Use unspaced en dash – in paired term 输入–目标 per zh/style.md §2.1
+- `eaaa29d2`: Remove unnecessary 我们的 per zh/style.md §1
+- `b3e05a88`: Remove unnecessary 我们的 and polish phrasing per zh/style.md §1
+- `ce65c29b`: Remove empty 进行对比 per zh/style.md §1
+- `29167e93`: Harmonize logits -> logit per zh/style.md §3.1
+- `3194b30b`: Harmonize logits -> logit; acknowledge code token order
+- `4f084454`: Harmonize logits -> logit; acknowledge code token order
+- `d40cd8f4`: Remove empty 进行 and tighten slide_title per zh/style.md §1 & §6
+- `5174a181`: Remove 我们 from slide_text per zh/style.md §6; acknowledge math token order
+- `279360d5`: Harmonize logits -> logit per zh/style.md §3.1
+- `7f34a42f`: Remove 我们 from slide_text and tighten phrasing per zh/style.md §6
+- `d5a89296`: Remove 我们 from slide_text per zh/style.md §6
+- `4a09287d`: Harmonize logits -> logit; acknowledge math token order

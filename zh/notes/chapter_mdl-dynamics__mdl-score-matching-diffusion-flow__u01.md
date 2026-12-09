@@ -1,0 +1,15 @@
+- `8cf629a0`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `fa16efec`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `78250d33`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `c8653e1f`: §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'
+- `42709db5`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `f434c58a`: §3.2 Align 'positive semidefinite' to glossary '半正定的'
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `7bcc9184`: §6 Drop authorial 我们 on slide
+- `48df4255`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `cfabf417`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `29737b0b`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `868b1f4c`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `90684651`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `4aabbecc`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `343e4161`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header

@@ -1,0 +1,5 @@
+- `48a22f10`: Remove space after ） before :cite: and space after ， before :numref:
+- `14bdea51`: Add terminal period matching EN caption
+- `a0f998e6`: Add terminal period matching EN caption
+- `9d4b5545`: Restore 4 omitted sentences (forward/backprop + 3 loss definitions) dropped by v1 alignment shift
+- `5028faeb`: Deduplicate （Gram matrix） on slide_text after glossing in body #d9444c83 (§3.3)

@@ -1,0 +1,28 @@
+- `699fc9ea`: §7.1 Use canonical '异轨策略' for off-policy
+- `614c641d`: §1.2/§3.2 Use canonical '增广' for augmentation and direct verb '训练该网络' instead of '对其进行训练'
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `12f8cbb3`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `b8f09b09`: §6 Replace 'vs.' with '与' on slide
+- `82a4415a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e38d1696`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `8da75a69`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `f7e294a5`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `b2003c72`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `77b9e6e4`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `f17039da`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `6dab85d5`: §3.2 Use canonical '贪心策略' instead of '贪婪策略'
+- `2b0f28ac`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `393009bd`: §7.1 Disambiguate GPU/CUDA/XLA execution '内核' from math kernel function '核函数'; §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `870baa3f`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `331fb100`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7b6efe39`: §7.1 Use 'GPU 内核' instead of 'GPU 核函数'
+- `02a0f8cf`: §3.1 Keep proper hardware name 'Tensor Core' instead of '张量核'; §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `bd9e0394`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `5e0c30b8`: §9.2 Canonical slide title '概念自测：'
+- `c15f1f46`: §6 Drop second-person pronoun 你 on slide
+- `034be31e`: §9.2 Canonical slide title '概念自测：'
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `b4e1bc19`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `6d3f6571`: §9.2 Canonical slide title '概念自测：'
+- `c15f1f46-2`: §6 Drop second-person pronoun 你 on slide
+- `b09bdd3e`: §6 Canonical '**答案**：' for '**Answers:**'

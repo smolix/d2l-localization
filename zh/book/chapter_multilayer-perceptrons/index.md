@@ -2,10 +2,10 @@
 # 多层感知机
 
 <!--en:e2e253a5-->
-本章介绍你的第一批*深度*神经网络。在 :numref:`chap_classification` 中，softmax 回归为 Fashion-MNIST 服饰图像的 784 个像素各自分配固定权重并将证据相加，因此每个像素无论周围是什么，都对某个类别投出相同的票。然而，一个亮像素可能属于袖子、手提包背带或衣领，只有相邻像素才能说明它究竟属于哪一部分。哪怕只有四个二元点，单层线性模型也无法计算两个比特的异或（XOR）——这正是 Marvin Minsky 与 Seymour Papert 在 1969 年针对 Frank Rosenblatt 的单层*感知机*（perceptron）指出的局限。
+本章介绍首批*深度*神经网络。在 :numref:`chap_classification` 中，softmax 回归为 Fashion-MNIST 服饰图像的 784 个像素各自分配固定权重并将证据相加，因此每个像素无论周围是什么，都对某个类别投出相同的票。然而，一个亮像素可能属于袖子、手提包背带或衣领，只有相邻像素才能说明它究竟属于哪一部分。哪怕只有四个二元点，单层线性模型也无法计算两个比特的异或（XOR）——这正是 Marvin Minsky 与 Seymour Papert 于 1969 年指出的 Frank Rosenblatt 单层*感知机*（perceptron）的局限。
 
 <!--en:92bec8c6-->
-*多层感知机*（MLP）通过在输出层之前堆叠一个或多个全连接*隐藏层*（hidden layer，每层将一个仿射变换与一个非线性激活函数配对），并通过*反向传播*（backpropagation）联合训练所有层 :cite:`Rumelhart.Hinton.Williams.ea.1988`，从而突破线性壁垒。我们首先说明为什么线性模型在 XOR 这类特征交互问题上失效、隐藏层如何随深度将输入空间折叠出指数级数量的线性区域，以及常见激活函数（ReLU、GELU、sigmoid 和 $\tanh$）在求导时的表现（:numref:`sec_mlp`）。接着，我们在 Fashion-MNIST 上从零开始并简洁实现含 256 个单元的 ReLU MLP（:numref:`sec_mlp-implementation`）：它在几乎相同的 GPU 单轮耗时下消除了 softmax 回归约五分之一的分类错误（准确率约 $\sim 87\%$ 对比 $\sim 84\%$），用局部对比检测器取代了模糊的整件服饰模板。
+*多层感知机*（MLP）通过在输出层之前堆叠一个或多个全连接*隐藏层*（hidden layer，每层将一个仿射变换与一个非线性激活函数配对），并通过*反向传播*（backpropagation）联合训练所有层 :cite:`Rumelhart.Hinton.Williams.ea.1988`，从而突破线性壁垒。我们首先说明为什么线性模型在 XOR 这类特征交互问题上失效、隐藏层如何随深度将输入空间折叠出指数级数量的线性区域，以及常见激活函数（ReLU、GELU、sigmoid 和 $\tanh$）在求导时的表现（:numref:`sec_mlp`）。接着，我们在 Fashion-MNIST 上从零开始并简洁实现含 256 个单元的 ReLU MLP（:numref:`sec_mlp-implementation`）：它在几乎相同的 GPU 单轮耗时下消除了 softmax 回归约五分之一的分类错误（准确率 $\sim 87\%$ 对比 $\sim 84\%$），用局部对比检测器取代了模糊的整件服饰模板。
 
 <!--en:774825a8-->
 加入隐藏层也引出了深度学习的三个基础问题，贯穿本章其余部分。首先，:numref:`sec_backprop` 推导 MLP 反向模式微分的三个矩阵微积分规则，在机器精度下与自动微分核对，并核算训练时的激活显存与浮点运算量预算。其次，:numref:`sec_numerical_stability` 追踪信号与梯度方差在 $K$ 层间的传播，推导 *Xavier* 与 *He* 初始化以防止 10 层 MLP 中的梯度消失和梯度爆炸，并说明为什么必须用随机权重打破隐藏单元的对称性。第三，:numref:`sec_generalization_deep` 和 :numref:`sec_dropout` 剖析高度过参数化网络为何仍能泛化——涵盖随机标签记忆、双下降现象、梯度下降的隐式偏置、早停，以及借助*暂退法*（dropout）的乘性噪声正则化；最后，:numref:`sec_kaggle_house` 将整套工具投入 Kaggle 的 Ames Housing 房价回归基准实战。
@@ -69,7 +69,7 @@
 - **表示与特征**：非线性激活防止线性坍缩，随深度将空间折叠为 $2^m$ 块，学出对比模式而非整件服饰模板。
 
 <!--en:f5cb7a9d-->
-- **优化与稳定性**：三条局部 VJP 规则（$\mathbf{X}^\top\mathbf{G}$、$\mathbf{G}\mathbf{W}^\top$、$\odot\,\phi'$）耗时约为前向的 $\sim 2\times$；令 $h\tau^2\mathbb{E}[\phi'(z)^2] = 1$ 可防连乘消失或爆炸。
+- **优化与稳定性**：三条局部 VJP 规则（$\mathbf{X}^\top\mathbf{G}$、$\mathbf{G}\mathbf{W}^\top$、$\odot\,\phi'$）耗时为前向的 $\sim 2\times$；令 $h\tau^2\mathbb{E}[\phi'(z)^2] = 1$ 可防连乘消失或爆炸。
 
 <!--en:f146a231-->
 - **泛化与表格机器学习**：双下降现象、最小范数隐式偏置、反向暂退法 $h' = \xi h / (1 - p)$，以及无泄漏 5 折 Kaggle 交叉验证。
@@ -87,7 +87,7 @@
 1. **线性坍缩**：若堆叠 10 个宽度为 $256$ 的全连接层且不加激活函数（$\phi(z) = z$），该网络的表达能力是否超过单个 $784 \times 10$ 线性层？
 
 <!--en:c3236889-->
-2. **显存与参数**：以批量大小 $n = 256$ 训练深层网络时，即使每个隐藏层都比输入窄，为何激活显存仍可能轻易超过参数显存？
+2. **显存与参数**：在大小为 $n = 256$ 的小批量上训练深层网络时，即使每个隐藏层都比输入窄，为何激活显存仍可能轻易超过参数显存？
 
 <!--en:557b98b6-->
 **答案**：

@@ -1,0 +1,3 @@
+- `2bd65afb`: Layer 1: distinguish large minibatches (较大的小批量) from full-batch training
+- `49d922c0`: Layer 1: use full-width wave dash ～ for numeric range (§4) and drop calqued 我们
+- `ca2d0705`: Layer 1: remove slide pronoun 我们 and calqued 一个 (§1.2, §7.2)

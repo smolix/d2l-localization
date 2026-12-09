@@ -1,0 +1,3 @@
+- `cf3f1e54`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention)
+- `84910a69`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `429d7ff0`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')

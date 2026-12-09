@@ -1,0 +1,11 @@
+- `d62ada5c`: §7.1: latent space -> 潜在空间
+- `7c154fd2`: §7.1: image patch -> 图像块; §7.1: latent space -> 潜在空间
+- `147e8a54`: §1.1: trim calqued possessive 我们的
+- `77f4f66a`: §7.1: latent space -> 潜在空间
+- `64af9974`: §1.1: trim calqued possessive 我们的; §7.1: image patch -> 图像块
+- `e00a796f`: §1.1: trim calqued possessive 我们的
+- `74e0d6a5`: §7.1: image patch -> 图像块
+- `b407520e`: §7.1: image patch -> 图像块; §7.1: latent space -> 潜在空间
+- `1291462e`: §3.3/§12.3: drop duplicate English glosses on slide (already glossed in #147e8a54)
+- `d14041c3`: §7.1: latent space -> 潜在空间
+- `0147e25e`: §6: concise impersonal slide register (drop 我们)

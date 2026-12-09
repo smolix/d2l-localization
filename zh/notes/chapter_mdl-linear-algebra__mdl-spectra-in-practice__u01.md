@@ -1,0 +1,7 @@
+- `13b558b5`: Fix broken mismatched parenthesis inside **...** per §2.3 & §5.4
+- `60bc8016`: Layer 2 cross-section consistency: running matrix -> 贯穿矩阵 across Ch. 21
+- `5a014a71`: §1.1 replace calqued 我们的
+- `905f40ba`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `9d267347`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `00a3ec43`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `1f9bb4bd`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter

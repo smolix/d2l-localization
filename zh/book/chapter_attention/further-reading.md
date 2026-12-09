@@ -2,7 +2,7 @@
 # 延伸阅读
 
 <!--en:7ca3a29b-->
-前面各节为注意力层的每个组件建立了一种代表性设计：softmax 查找（:numref:`sec_queries-keys-values`）、缩放点积打分与掩码（:numref:`sec_attention-scoring-functions`）、多头与分组查询自注意力（:numref:`sec_multihead-attention`）、位置编码（:numref:`sec_positional-information`）、分块在线 softmax（:numref:`sec_attention-at-scale`）、滑动窗口与线性注意力（:numref:`sec_windowed-linear-attention`），以及机制电路（:numref:`sec_what-attention-computes`）。本节综述密切相关的变体、现代开源权重模型中的架构精进与原始文献。
+前面各节为注意力层的每个组件建立了一种代表性设计：softmax 查找（:numref:`sec_queries-keys-values`）、缩放点积评分与掩码（:numref:`sec_attention-scoring-functions`）、多头与分组查询自注意力（:numref:`sec_multihead-attention`）、位置编码（:numref:`sec_positional-information`）、分块在线 softmax（:numref:`sec_attention-at-scale`）、滑动窗口与线性注意力（:numref:`sec_windowed-linear-attention`），以及机制回路（:numref:`sec_what-attention-computes`）。本节综述密切相关的变体、现代开源权重模型中的架构精进与原始文献。
 
 <!--en:f9243964-->
 ## 查找及其规范化
@@ -23,7 +23,7 @@
 ### 无需和为一的权重
 
 <!--en:2a2284eb-->
-由于 softmax 每一行之和必须为一，没有相关键的查询往往会把概率质量倾倒在起始词元上——即 :numref:`subsec_cross-attention-alignment` 与 :numref:`sec_what-attention-computes` 中的*注意力汇*（另见 :numref:`subsec_kv-cache-sinks`）。:citet:`Sun.Chen.Kolter.ea.2024` 将注意力汇与残差流中充当隐式偏置项的超大离群激活联系起来，而 :citet:`Barbero.Arroyo.Gu.ea.2025` 则论证注意力汇通过提供空操作目标，防止深层长上下文 Transformer 发生表征坍缩。
+由于 softmax 每一行之和必须为一，没有相关键的查询往往会把概率质量倾倒在起始词元上——即 :numref:`subsec_cross-attention-alignment` 与 :numref:`sec_what-attention-computes` 中的*注意力汇点*（另见 :numref:`subsec_kv-cache-sinks`）。:citet:`Sun.Chen.Kolter.ea.2024` 将注意力汇点与残差流中充当隐式偏置项的超大离群激活联系起来，而 :citet:`Barbero.Arroyo.Gu.ea.2025` 则论证注意力汇点通过提供空操作目标，防止深层长上下文 Transformer 发生表示坍缩。
 
 <!--en:ce9a76df-->
 近年多项设计放宽了和为一约束，使注意力头无需借用输入词元汇即可空转：
@@ -35,7 +35,7 @@
 * **门控注意力** :cite:`Qiu.Wang.Zheng.ea.2025`（用于 Qwen3-Next :cite:`Qwen.Team.2025`）将每个头的 softmax 输出乘以依赖输入的 sigmoid 门控。
 
 <!--en:20df9920-->
-* **可学习汇对数几率**（用于 `gpt-oss` :cite:`OpenAI.2025`）在 softmax 分母中追加一个不关联值向量的可训练虚拟键得分。
+* **可学习汇点 logit**（用于 `gpt-oss` :cite:`OpenAI.2025`）在 softmax 分母中追加一个不关联值向量的可训练虚拟键得分。
 
 <!--en:8a6f1e90-->
 * **差分注意力** :cite:`Ye.Dong.Xia.ea.2025` 在每个头内将两个 softmax 分布相减，以抵消无关键上的共模背景权重。
@@ -59,7 +59,7 @@
 ### 学得的相对位置
 
 <!--en:b7c78f35-->
-在 RoPE 之前，相对偏移通过可训练的逐偏移键嵌入 :cite:`shaw2018self`、Music Transformer 中的偏斜索引相对对数几率 :cite:`huang2018music`，或 T5 中的对数距离分桶标量偏置 :cite:`raffel2020exploring` 注入。ALiBi 用固定线性斜率取代了学得的分桶，而 RoPE 则经由无参数坐标旋转实现了严格仅依赖偏移的得分函数。
+在 RoPE 之前，相对偏移通过可训练的逐偏移键嵌入 :cite:`shaw2018self`、Music Transformer 中的偏斜索引相对 logit :cite:`huang2018music`，或 T5 中的对数距离分桶标量偏置 :cite:`raffel2020exploring` 注入。ALiBi 用固定线性斜率取代了学得的分桶，而 RoPE 则经由无参数坐标旋转实现了严格仅依赖偏移的得分函数。
 
 <!--en:fe39c899-->
 ### 训练模型中的 RoPE
@@ -95,16 +95,16 @@
 ### FlashAttention-2、FlashAttention-3 与 FlexAttention
 
 <!--en:ab2274d2-->
-继 FlashAttention :cite:`Dao.Fu.Ermon.ea.2022` 之后，*FlashAttention-2* :cite:`Dao.2024` 沿查询序列维度并行化，并将规范化推迟至键循环末尾。在 Hopper GPU 上，*FlashAttention-3* :cite:`Shah.Bikshandi.Zhang.ea.2024` 将异步 Tensor Core 矩阵乘法与线程束特化（warp-specialized）的 softmax 指数运算重叠执行，并通过非相干正交预旋转支持 FP8。*FlexAttention* :cite:`Dong.Feng.Guessous.ea.2025` 将任意得分修改闭包与块掩码编译为融合 Triton 核函数，而并行 KV 缓存解码核函数[（:numref:`sec_lm_decode_kernels`）]{.content-visible when-profile="staging"}则沿键轴切分，再经由在线 softmax 归约部分 $(m_B, s_B, \mathbf{o}_B)$ 状态。
+继 FlashAttention :cite:`Dao.Fu.Ermon.ea.2022` 之后，*FlashAttention-2* :cite:`Dao.2024` 沿查询序列维度并行化，并将规范化推迟至键循环末尾。在 Hopper GPU 上，*FlashAttention-3* :cite:`Shah.Bikshandi.Zhang.ea.2024` 将异步 Tensor Core 矩阵乘法与线程束特化（warp-specialized）的 softmax 指数运算重叠执行，并通过非相干正交预旋转支持 FP8。*FlexAttention* :cite:`Dong.Feng.Guessous.ea.2025` 将任意得分修改闭包与块掩码编译为融合 Triton 内核，而并行 KV 缓存解码内核[（:numref:`sec_lm_decode_kernels`）]{.content-visible when-profile="staging"}则沿键轴切分，再经由在线 softmax 归约部分 $(m_B, s_B, \mathbf{o}_B)$ 状态。
 
 <!--en:9352878e-->
 ### 门控循环与混合架构
 
 <!--en:aa39988b-->
-现代线性注意力后继者通过 :numref:`chap_modern_rnn` 讲授的两项升级扩充记忆容量：(1) 依赖数据的遗忘门（*门控线性注意力*，:cite:`Yang.Wang.Shen.ea.2024`，:numref:`sec_matrix-state`）；(2) 纠错型 delta 更新（*DeltaNet*，:cite:`Schlag.Irie.Schmidhuber.2021,Yang.Wang.Zhang.ea.2024`，以及 *Gated DeltaNet*，:cite:`Yang.Kautz.Hatamizadeh.2024`，:numref:`sec_deltanet`）。生产架构将这些循环层与周期性全 softmax 注意力层（通常每 4 到 8 层配置 1 层）结合，以保留精确的联想召回能力 :cite:`Qwen.Team.2025,Kimi.Team.2025b,MiniMax.2025`（:numref:`sec_hybrids`）。
+现代线性注意力后继者通过 :numref:`chap_modern_rnn` 讲授的两项升级扩充记忆容量：(1) 依赖数据的遗忘门（*门控线性注意力*，:cite:`Yang.Wang.Shen.ea.2024`，:numref:`sec_matrix-state`）；(2) 纠错型 delta 更新（*DeltaNet*，:cite:`Schlag.Irie.Schmidhuber.2021,Yang.Wang.Zhang.ea.2024`，以及 *Gated DeltaNet*，:cite:`Yang.Kautz.Hatamizadeh.2024`，:numref:`sec_deltanet`）。生产架构将这些循环层与周期性全 softmax 注意力层（通常每 4 到 8 层配置 1 层）结合，以保留精确的联想回忆能力 :cite:`Qwen.Team.2025,Kimi.Team.2025b,MiniMax.2025`（:numref:`sec_hybrids`）。
 
 <!--en:8aefd574-->
-## 大模型中的电路
+## 大模型中的回路
 
 <!--en:8e9f08c5-->
 ### 激活修补、叠加与解释
@@ -125,7 +125,7 @@
 * **可视化入门**：3Blue1Brown，[*Attention in Transformers, Step-by-Step*](https://www.3blue1brown.com/lessons/attention)（2024）；Jay Alammar，[*The Illustrated Transformer*](https://jalammar.github.io/illustrated-transformer/)（2018）；Peter Bloem，[*Transformers from Scratch*](https://peterbloem.nl/blog/transformers)（2019）；Lilian Weng，[*The Transformer Family Version 2.0*](https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/)（2023）。
 
 <!--en:429e8694-->
-* **奠基与电路专著**：Elhage 等，[*A Mathematical Framework for Transformer Circuits*](https://transformer-circuits.pub/2021/framework/index.html)（2021）；Olsson 等，[*In-Context Learning and Induction Heads*](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html)（2022）；Weiss、Goldberg 与 Yahav，[*Thinking Like Transformers*](https://arxiv.org/abs/2106.06981)（2021）以及 Sasha Rush 的配套项目 [*Transformer Puzzles*](https://github.com/srush/Transformer-Puzzles)。
+* **奠基与回路专著**：Elhage 等，[*A Mathematical Framework for Transformer Circuits*](https://transformer-circuits.pub/2021/framework/index.html)（2021）；Olsson 等，[*In-Context Learning and Induction Heads*](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html)（2022）；Weiss、Goldberg 与 Yahav，[*Thinking Like Transformers*](https://arxiv.org/abs/2106.06981)（2021）以及 Sasha Rush 的配套项目 [*Transformer Puzzles*](https://github.com/srush/Transformer-Puzzles)。
 
 <!--en:8beae255-->
 [讨论](https://d2l.discourse.group/t/36852)

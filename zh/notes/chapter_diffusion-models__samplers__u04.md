@@ -1,0 +1,2 @@
+- `6469307d`: §1.1: trim calqued possessive 我们的; §7.1: latent space -> 潜在空间
+- `ec7506f3`: §2.3: place Chinese full stop outside *...*; decisions.md/glossary: guidance scale -> 引导强度

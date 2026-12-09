@@ -1,0 +1,3 @@
+- `902dd94e`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `9c05b93b`: glossary alignment: 'tokenizations' -> '词元化', 'token' -> '词元'
+- `53e7a41d`: §9.2 omit conversational '我们' on slide

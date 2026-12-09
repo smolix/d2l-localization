@@ -1,0 +1,6 @@
+- `cbc20745`: glossary alignment: sequence lengths -> 序列长度
+- `046c7199`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `c8f2b5b0`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `f14e0e5a`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `ab32d595`: §9.1 concise impersonal slide register (omit 我们/你)
+- `2141b3e2`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars

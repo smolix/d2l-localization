@@ -1,0 +1,6 @@
+- `e3539b04`: §1.1: trim calqued possessive 我们的
+- `da58ebf7`: Natural phrasing with 权重
+- `5f5fdec9`: §6: concise impersonal slide register (drop 我们)
+- `16e1ee8b`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `9db8c264`: §6: concise impersonal slide register (drop 你)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：

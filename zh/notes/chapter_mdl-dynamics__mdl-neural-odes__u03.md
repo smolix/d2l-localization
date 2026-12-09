@@ -1,0 +1,17 @@
+- `d9b3f234`: §3.3/§12.5 Deduplicate intra-file English gloss '（normalizing flow）' (already glossed at #280e6a9e)
+- `3e83488d`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `a6b9d35a`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `ff1dd51c`: §6 Replace 'vs.' with '与' in slide_title
+- `94dfc910`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `70f3774d`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `30c238e5`: §6 Replace 'vs.' with '与' in slide_title
+- `8a783be6`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `f9e34fbb`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `c16d833e`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `2bf2e644`: §9.2 Canonical slide title '概念自测：'
+- `26a317d8`: §9.2 Canonical kicker '[概念自测]{.kicker}' for '[Concept Check]'
+- `5301bcce`: §6 Drop second-person pronoun 你 on slide
+- `179fb183`: §6 Replace 'vs.' with '与' on slide
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `f71290ac`: §3.2 Align 'forward pass' to canonical '前向传播'
+- `f671b1a5`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

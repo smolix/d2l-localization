@@ -1,0 +1,4 @@
+- `00a3ae7f`: Layer 1: replace calqued 我们的 with idiomatic 贯穿本章的 (§1.2)
+- `4e787cee`: Layer 2: unify materialize terminology as 物化 across model-construction, parameters, and gpus
+- `ea9b63f7`: Layer 2: unify materialize terminology as 物化 across Ch. 5
+- `53383120`: Layer 1: remove slide pronoun 我们 (§7.2) and tighten slide lead-in

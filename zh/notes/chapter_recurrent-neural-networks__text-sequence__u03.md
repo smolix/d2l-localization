@@ -1,0 +1,7 @@
+- `f40d0a75`: glossary alignment ('user prompts' -> '用户提示') & §1.2 drop gratuitous '被'
+- `5769150b`: §9.2 omit conversational '我们的' on slide
+- `c1a4e08a`: §9.2 omit conversational '我们的' on slide
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `01233e9d`: §3.1 retain lowercase 'softmax'
+- `cc6d03f5`: §3.1 retain lowercase 'softmax'; glossary alignment: 'sparsity' -> '稀疏性'
+- `913d123b`: §3.1 retain lowercase 'softmax'

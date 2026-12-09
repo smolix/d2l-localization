@@ -1,0 +1,5 @@
+- `27f18906`: glossary alignment: 'distribution shifts' -> '分布偏移'
+- `a4deae62`: decisions.md: parallel associative scan -> '并行结合扫描'; decisions.md: DeltaNet / delta rule -> 'Delta 法则'
+- `100beb6f`: decisions.md: Roofline 模型 / 计算受限 / 访存带宽受限; decisions.md: allreduce -> '全归约'
+- `665f490f`: style.md/decisions.md: value iteration -> '价值迭代'; decisions.md: Actor–Critic -> '演员–评论员'; decisions.md: Soft Actor–Critic -> '柔性演员–评论员'
+- `4ff6317d`: decisions.md: WGAN/IPM critic -> '评判器'; decisions.md: f-divergence -> '$f$-散度'; decisions.md & §7.1: diffusion score -> '分数', reverse-time SDE -> '反向时间随机微分方程', probability-flow ODE -> '概率流 ODE'

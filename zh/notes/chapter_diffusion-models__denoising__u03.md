@@ -1,0 +1,9 @@
+- `351dd1ce`: §6: concise impersonal slide register (drop 我们)
+- `e9f668a6`: §6: concise impersonal slide register (drop 我们)
+- `3dd2d4c6`: decisions.md: posterior responsibility -> 后验权重 (also resolves glossary 'weights' -> 权重)
+- `336b9541`: §6: concise impersonal slide register (drop 我们)
+- `8d45cc92`: Restore 'training' from EN 'Both training seeds' (resolves glossary 'training' -> 训练)
+- `9f75ce68`: Natural phrasing for 'expected time ... steps' (resolves glossary 'time steps' -> 时间步)
+- `44a7f100`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `8e1c2299`: §6: concise impersonal slide register (drop 你的)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：

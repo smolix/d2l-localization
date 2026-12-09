@@ -1,0 +1,2 @@
+- `2313d4b8`: §1.1/§6 Bare imperative without 请 in exercise
+- `b151aa68`: §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'

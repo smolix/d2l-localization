@@ -1,0 +1,4 @@
+- `55007933`: §7.1 Disambiguate GPU/CUDA/XLA execution '内核' from math kernel function '核函数'
+- `dc2faa5a`: §1.2 Trim empty light-verb 进行预训练
+- `7c97c656`: §3.1/§3.3 Translate 'rollouts' as '推演（rollout）' instead of raw English
+- `9ff3d72f`: §6/§12.2 Quarto table caption leading ': '

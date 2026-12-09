@@ -44,7 +44,7 @@
 现在假设同样的频率来自十倍的抛掷次数——$130$ 次中 $90$ 次正面。点估计不会变，因为它只取决于比值；改变的是数据把它凸显出来的尖锐程度。下面我们绘制两条似然曲线，各自除以自身最大值以便共用同一纵轴。
 
 <!--en:725f24b2-->
-两条曲线都在 $9/13\approx 0.69$ 处达到峰值，但第二条窄了大约三倍。本节稍后将把这个峰的宽度转化为精确的误差棒。
+两条曲线都在 $9/13\approx 0.69$ 处达到峰值，但第二条的宽度约为第一条的三分之一。本节稍后将把这个峰的宽度转化为精确的误差棒。
 
 <!--en:621112da-->
 ### 负对数似然
@@ -122,7 +122,7 @@ NLL 是每个观测一项的总和，度量模型在每个数据点上的惊奇�
 取负对数得
 
 <!--en:7ccc9105-->
-容差 $\epsilon$ 仅通过加性常数 $-n\log\epsilon$ 进入，不依赖于 $\boldsymbol{\theta}$。要求四位精度还是四百位精度只会平移这个常数而不移动极小点，因此我们将其略去，与离散情形一样直接最小化 $-\sum_i \log p(x_i\mid\boldsymbol{\theta})$。请记住密度值本身不是概率：只有乘积 $\epsilon\, p(x_i\mid\boldsymbol{\theta})$ 近似概率，因此 $p$ 带有 $x$ 的倒数量纲，且可以超过 $1$。
+容差 $\epsilon$ 仅通过加性常数 $-n\log\epsilon$ 进入，不依赖于 $\boldsymbol{\theta}$。要求四位精度还是四百位精度只会平移这个常数而不移动极小点，因此我们将其略去，与离散情形一样直接最小化 $-\sum_i \log p(x_i\mid\boldsymbol{\theta})$。记住密度值本身不是概率：只有乘积 $\epsilon\, p(x_i\mid\boldsymbol{\theta})$ 近似概率，因此 $p$ 带有 $x$ 的倒数量纲，且可以超过 $1$。
 
 <!--en:f9e9c160-->
 交叉熵恒等式的总体形式可直接推广到连续数据。样本上的平均负对数密度仍是我们的目标，它在真实数据生成密度 $p_\star$ 下的期望为
@@ -146,22 +146,22 @@ NLL 是每个观测一项的总和，度量模型在每个数据点上的惊奇�
 | 高斯（固定方差 $\sigma^2$） | $\tfrac{1}{2\sigma^2}(y-\hat y)^2 + \textrm{const}$ | 均方误差（MSE） |
 
 <!--en:7165db82-->
-| Bernoulli | $-\,y\log\hat p - (1-y)\log(1-\hat p)$ | 二元交叉熵（BCE） |
+| 伯努利 | $-\,y\log\hat p - (1-y)\log(1-\hat p)$ | 二元交叉熵（BCE） |
 
 <!--en:3b1b3acf-->
 | 类别分布（独热 $y$） | $-\sum_k y_k \log \hat p_k$ | softmax 交叉熵 |
 
 <!--en:a5eb476b-->
-| Laplace（固定尺度 $s$） | $\tfrac{1}{s}\lvert y-\hat y\rvert + \textrm{const}$ | 平均绝对误差（MAE） |
+| 拉普拉斯（固定尺度 $s$） | $\tfrac{1}{s}\lvert y-\hat y\rvert + \textrm{const}$ | 平均绝对误差（MAE） |
 
 <!--en:1f419ee2-->
 对所有这些损失，选择损失函数就是在选择噪声模型。不过并非所有有用的损失都源于此：支持向量机的合页损失不存在与模型输出无关的归一化常数，因此即便允许相差一个加性常数，它也不是任何条件分布的 NLL（练习 :exref:`ex_mdl-maximum-likelihood-losses-not-likelihoods`）。
 
 <!--en:94c9ee22-->
-一旦数据混入异常值，噪声模型的选择立刻显现威力。假设我们用单个常数 $c$ 拟合五个传感器读数 $\{1,2,3,4,100\}$，其中最后一个来自故障传感器。在高斯噪声下，我们最小化 $\tfrac12\sum_i(y_i-c)^2$，其导数 $-\sum_i(y_i-c)$ 在样本均值 $c=22$ 处为零。在 Laplace 噪声下，我们最小化 $\sum_i\lvert y_i-c\rvert$，这是一组 V 形曲线之和，在 $c$ 处的斜率等于小于 $c$ 的读数个数减去大于它的读数个数；该斜率在中位数左侧为负、右侧为正，因此极小点落在中位数 $c=3$。如果第五个读数是 $5$，两种噪声模型都会返回 $3$。正如 :numref:`fig_mdl-mle-gauss-laplace` 所示，故障读数把高斯拟合一路拖到了 $22$，却对 Laplace 拟合纹丝不动。
+一旦数据混入异常值，噪声模型的选择立刻显现威力。假设我们用单个常数 $c$ 拟合五个传感器读数 $\{1,2,3,4,100\}$，其中最后一个来自故障传感器。在高斯噪声下，我们最小化 $\tfrac12\sum_i(y_i-c)^2$，其导数 $-\sum_i(y_i-c)$ 在样本均值 $c=22$ 处为零。在拉普拉斯噪声下，我们最小化 $\sum_i\lvert y_i-c\rvert$，这是一组 V 形曲线之和，在 $c$ 处的斜率等于小于 $c$ 的读数个数减去大于它的读数个数；该斜率在中位数左侧为负、右侧为正，因此极小点落在中位数 $c=3$。如果第五个读数是 $5$，两种噪声模型都会返回 $3$。正如 :numref:`fig_mdl-mle-gauss-laplace` 所示，故障读数把高斯拟合一路拖到了 $22$，却对拉普拉斯拟合纹丝不动。
 
 <!--en:e811a738-->
-![用单个常数 $c$ 拟合读数 $1, 2, 3, 4, 100$。(a) 单样本负对数似然随残差的变化：高斯噪声呈二次曲线，Laplace 噪声呈 V 形。(b) 平方损失之和是一条抛物线，其极小点（均值 $22$）被异常值大幅拉偏。(c) 绝对损失之和在每个读数（黑色刻度）处都有折点，并在中位数 $3$ 处取到极小值；无论多远，每个点对 $c$ 都只施加单位斜率的拉力。](../img/mdl-prob-mle-gauss-laplace.svg)
+![用单个常数 $c$ 拟合读数 $1, 2, 3, 4, 100$。(a) 单样本负对数似然随残差的变化：高斯噪声呈二次曲线，拉普拉斯噪声呈 V 形。(b) 平方损失之和是一条抛物线，其极小点（均值 $22$）被异常值大幅拉偏。(c) 绝对损失之和在每个读数（黑色刻度）处都有折点，并在中位数 $3$ 处取到极小值；无论多远，每个点对 $c$ 都只施加单位斜率的拉力。](../img/mdl-prob-mle-gauss-laplace.svg)
 
 <!--en:1d135791-->
 ## 最大似然估计的精度
@@ -170,31 +170,31 @@ NLL 是每个观测一项的总和，度量模型在每个数据点上的惊奇�
 现在我们可以回到开篇问题：我们对 $9/13$ 应当有多大把握？对于样本比例，:numref:`sec_mdl-statistics` 给出了标准误 $\sqrt{\hat\theta(1-\hat\theta)/n}$，用以估计 $\hat\theta$ 在重复样本间的标准差。然而在一般模型中，MLE 并不是简单的样本均值，我们需要一种直接从损失函数读出误差棒的通用方法。两个构件即可胜任：我们在硬币上见过的单样本梯度，以及 NLL 的曲率。
 
 <!--en:c3704833-->
-### 得分函数与 Fisher 信息
+### 计分函数与费希尔信息
 
 <!--en:17c5aa23-->
-单个观测的**得分**（score）是其对数概率关于参数的梯度：
+单个观测的**计分**（score）是其对数概率关于参数的梯度：
 
 <!--en:8a3dd1d6-->
 这将硬币的单次抛掷梯度推广到任意概率模型，而方程 $\sum_i s(x_i;\hat{\boldsymbol{\theta}}) = \mathbf 0$ 正是定位 MLE 的一阶最优性条件。
 
 <!--en:007dc6c1-->
-得分函数有一条非凡性质：在真实参数处，它的期望为零。为了看清原因，在积分号下对归一化条件 $\int p(x\mid\boldsymbol{\theta})\,dx = 1$ 求导：
+计分函数有一条非凡性质：在真实参数处，它的期望为零。为了看清原因，在积分号下对归一化条件 $\int p(x\mid\boldsymbol{\theta})\,dx = 1$ 求导：
 
 <!--en:2943a4e2-->
-其中第三个等号使用了对数导数恒等式 $\nabla_{\boldsymbol{\theta}}\, p = p\,\nabla_{\boldsymbol{\theta}} \log p = p\,s$。换言之，按模型生成的数据取平均时，对数似然的梯度在生成数据的真实参数处为零。由于得分均值为零，其协方差矩阵等于其二阶矩；这一协方差矩阵即 **Fisher 信息** :cite:`Fisher.1925`：
+其中第三个等号使用了对数导数恒等式 $\nabla_{\boldsymbol{\theta}}\, p = p\,\nabla_{\boldsymbol{\theta}} \log p = p\,s$。换言之，按模型生成的数据取平均时，对数似然的梯度在生成数据的真实参数处为零。由于计分均值为零，其协方差矩阵等于其二阶矩；这一协方差矩阵即 **费希尔信息** :cite:`Fisher.1925`：
 
 <!--en:9e397d6f-->
-中间等号反映了零均值性质，而最后一个等号是*信息恒等式*：得分的方差等于 NLL 的期望曲率。只需对 $\mathbb{E}_{\boldsymbol{\theta}}[s]=\mathbf 0$ 再次在积分号下求导即可证得——乘积法则将导数拆成两项：
+中间等号反映了零均值性质，而最后一个等号是*信息恒等式*：计分的方差等于 NLL 的期望曲率。只需对 $\mathbb{E}_{\boldsymbol{\theta}}[s]=\mathbf 0$ 再次在积分号下求导即可证得——乘积法则将导数拆成两项：
 
 <!--en:f4f453b5-->
 在第二个积分中代入 $\nabla_{\boldsymbol{\theta}}\, p = p\,s$，它化为 $\mathbb{E}_{\boldsymbol{\theta}}[\,s\,s^\top]$，留下
 
 <!--en:fe6e04fd-->
-移项即得 :eqref:`eq_mdl-fisher` 的最后一个等号。直观上，陡峭弯曲的 NLL 把参数钉得很紧，而平坦的 NLL 则让参数游移不定；Fisher 信息衡量的正是按模型生成数据取平均后单个观测 NLL 的曲率。
+移项即得 :eqref:`eq_mdl-fisher` 的最后一个等号。直观上，陡峭弯曲的 NLL 把参数钉得很紧，而平坦的 NLL 则让参数游移不定；费希尔信息衡量的正是按模型生成数据取平均后单个观测 NLL 的曲率。
 
 <!--en:f0f4b148-->
-上面两段推导都不动声色地把求导移进了积分号内。下文结论依赖一组简短的*正则性条件*，在此一次性列出：
+上面两段推导都不动声色地把导数移进了积分号内。下文结论依赖一组简短的*正则性条件*，在此一次性列出：
 
 <!--en:8a183e75-->
 - 密度关于 $\boldsymbol{\theta}$ 二阶连续可微；
@@ -209,16 +209,16 @@ NLL 是每个观测一项的总和，度量模型在每个数据点上的惊奇�
 - 真实参数位于参数空间内部；
 
 <!--en:2aede1c9-->
-- Fisher 信息有限且非奇异。
+- 费希尔信息有限且非奇异。
 
 <!--en:a26379ff-->
-练习 :exref:`ex_mdl-maximum-likelihood-relu-symmetries` 与 :exref:`ex_mdl-maximum-likelihood-moving-support` 将具体展示当 Fisher 信息奇异或支撑集随参数移动时会发生何种破裂。
+练习 :exref:`ex_mdl-maximum-likelihood-relu-symmetries` 与练习 :exref:`ex_mdl-maximum-likelihood-moving-support` 将具体展示当费希尔信息奇异或支撑集随参数移动时会发生何种破裂。
 
 <!--en:c9a42c40-->
-让我们在三个逐步丰富的模型上计算 $I(\theta)$。首先对硬币，单次抛掷 $x\in\{0,1\}$ 的对数似然为 $\log p(x\mid\theta) = x\log\theta + (1-x)\log(1-\theta)$，因此其得分与二阶导数为
+让我们在三个逐步丰富的模型上计算 $I(\theta)$。首先对硬币，单次抛掷 $x\in\{0,1\}$ 的对数似然为 $\log p(x\mid\theta) = x\log\theta + (1-x)\log(1-\theta)$，因此其计分与二阶导数为
 
 <!--en:f2ddbe7f-->
-代入 $\mathbb{E}[x]=\theta$ 并取 $-\mathbb{E}[\,\cdot\,]$，得单次抛掷的 Fisher 信息及其逆除以 $n$：
+代入 $\mathbb{E}[x]=\theta$ 并取 $-\mathbb{E}[\,\cdot\,]$，得单次抛掷的费希尔信息及其逆除以 $n$：
 
 <!--en:09263b4b-->
 注意单次抛掷的信息在 $\theta = 1/2$ 处最小：均匀硬币最难钉死，因为每次抛掷携带的关于偏置的信息最少。
@@ -230,25 +230,25 @@ NLL 是每个观测一项的总和，度量模型在每个数据点上的惊奇�
 ![来自 $\mathcal{N}(1, 1.5^2)$ 的 $n=30$ 次抽样下高斯参数 $(\mu,\sigma)$ 的负对数似然，圆点标出 MLE。虚线椭圆展示 $I(\hat\mu,\hat\sigma)^{-1}/n$：它紧贴最内层等高线（此处 NLL 高出最小值二分之一），且沿 $\mu$ 方向比沿 $\sigma$ 方向更宽。](../img/mdl-prob-mle-fisher.svg)
 
 <!--en:0d3907fc-->
-对硬币和高斯分布，MLE 都是样本均值，不用 Fisher 信息也能算出其离散度。而一个 MLE 不是平均值的模型才能彰显该理论的威力。*Cauchy 位置模型*的密度为
+对硬币和高斯分布，MLE 都是样本均值，不用费希尔信息也能算出其离散度。而一个 MLE 不是平均值的模型才能彰显该理论的威力。*柯西位置模型*的密度为
 
 <!--en:941293b1-->
-一条以 $\theta$ 为中心的对称钟形曲线，其尾部厚重到如 :numref:`sec_mdl-random_variables` 所见连均值都不存在。记 $u = x-\theta$，得分为 $s = 2u/(1+u^2)$，其导数为 $\partial_\theta s = -2(1-u^2)/(1+u^2)^2$。作三角代换 $u=\tan\varphi$ 可一眼求出 Fisher 信息：由于 $d\varphi = du/(1+u^2)$，标准 Cauchy 变量对应的角度 $\varphi$ 在 $(-\pi/2,\pi/2)$ 上均匀分布，且
+一条以 $\theta$ 为中心的对称钟形曲线，其尾部厚重到如 :numref:`sec_mdl-random_variables` 所见连均值都不存在。记 $u = x-\theta$，计分为 $s = 2u/(1+u^2)$，其导数为 $\partial_\theta s = -2(1-u^2)/(1+u^2)^2$。作三角代换 $u=\tan\varphi$ 可一眼求出费希尔信息：由于 $d\varphi = du/(1+u^2)$，标准柯西变量对应的角度 $\varphi$ 在 $(-\pi/2,\pi/2)$ 上均匀分布，且
 
 <!--en:740bd074-->
-因此每个 Cauchy 观测携带关于中心的半个单位信息，与方差 $\sigma^2=2$ 的高斯观测相同。另请注意，得分的绝对值永不超过 $1$，且对远处点衰减为零——这正是极端异常值几乎撼动不了 MLE 的原因。
+因此每个柯西观测携带关于中心的半个单位信息，与方差 $\sigma^2=2$ 的高斯观测相同。另需注意，计分的绝对值永不超过 $1$，且对远处点衰减为零——这正是极端异常值几乎撼动不了 MLE 的原因。
 
 <!--en:a4df8732-->
-即使没有闭式技巧，自动微分也能直接计算 $I$ 的两种形式。下面代码在 $\theta^\star=0$ 处抽取 $10{,}000$ 个 Cauchy 观测，打印平均得分、得分方差以及负平均曲率。由均匀角度表示，这三个估计的蒙特卡洛标准误分别约为 $0.007$、$0.004$ 和 $0.008$。
+即使没有闭式技巧，自动微分也能直接计算 $I$ 的两种形式。下面代码在 $\theta^\star=0$ 处抽取 $10{,}000$ 个柯西观测，打印平均计分、计分方差以及负平均曲率。由均匀角度表示，这三个估计的蒙特卡洛标准误分别约为 $0.007$、$0.004$ 和 $0.008$。
 
 <!--en:7aad83b8-->
-MXNet 的自动微分无法对该得分再次求导，因此代码单元以 $\theta\pm10^{-3}$ 处两个自动微分得分的中心差分来计算曲率。
+MXNet 的自动微分无法对该计分再次求导，因此代码单元以 $\theta\pm10^{-3}$ 处两个自动微分计分的中心差分来计算曲率。
 
 <!--en:e8ddb529-->
 `torch.func.grad` 对单观测对数密度求导，`vmap` 将其映射到全部 $10{,}000$ 个观测；连续应用两次 `grad` 即得曲率。
 
 <!--en:da2443cf-->
-每个观测各自持有一份 $\theta$ 副本，因此总对数密度关于该向量的梯度即逐样本得分向量；第二个梯度带对得分再次求导。
+每个观测各自持有一份 $\theta$ 副本，因此总对数密度关于该向量的梯度即逐样本计分向量；第二个梯度带对计分再次求导。
 
 <!--en:732cb94b-->
 `jax.grad` 对单观测对数密度求导，`vmap` 将其映射到全部 $10{,}000$ 个观测；连续应用两次 `grad` 即得曲率。
@@ -260,7 +260,7 @@ MXNet 的自动微分无法对该得分再次求导，因此代码单元以 $\th
 ### 硬币的误差棒
 
 <!--en:05279c70-->
-Fisher 信息送来了我们在本节开头追问的 $9/13$ 误差棒。下一小节我们将证明，在大 $n$ 下 MLE 的方差近似为 $1/\big(nI(\theta)\big)$。暂且借用这一结果立即应用：对硬币，由 :eqref:`eq_mdl-coin-fisher` 有 $1/(nI)=\theta(1-\theta)/n$，将 $\hat\theta$ 代入未知 $\theta$ 得估计标准误
+费希尔信息送来了我们在本节开头追问的 $9/13$ 误差棒。下一小节我们将证明，在大 $n$ 下 MLE 的方差近似为 $1/\big(nI(\theta)\big)$。暂且借用这一结果立即应用：对硬币，由 :eqref:`eq_mdl-coin-fisher` 有 $1/(nI)=\theta(1-\theta)/n$，将 $\hat\theta$ 代入未知 $\theta$ 得估计标准误
 
 <!--en:549ebac3-->
 于是 $\hat\theta = 0.69 \pm 0.13$。近似 $95\%$ 置信区间 $\hat\theta\pm1.96\,\widehat{\textrm{se}}=[0.44,\,0.94]$ 轻松包含 $1/2$，因此十三次抛掷无法把这枚硬币与均匀硬币区分开。若想在 $95\%$ 置信度下把 $\theta$ 钉在 $\pm0.05$ 内，大约需要 $1.96^2\,\hat\theta(1-\hat\theta)/0.05^2 = 1.96^2\cdot 0.213/0.05^2\approx 330$ 次抛掷。
@@ -269,7 +269,7 @@ Fisher 信息送来了我们在本节开头追问的 $9/13$ 误差棒。下一�
 关键在于，完全相同的数字可以直接从损失本身读出。硬币 NLL 在 $\hat\theta$ 处的二阶导数为
 
 <!--en:b1166d15-->
-而 $1/\sqrt{61.0} = 0.128$。对硬币而言，这种吻合是精确的：因 $n_H=n\hat\theta$ 且 $n_T=n(1-\hat\theta)$，观测曲率恰好等于 $n/\big(\hat\theta(1-\hat\theta)\big) = nI(\hat\theta)$。对满足正则性条件的任意模型，在大 $n$ 下同样近似成立。拟合模型之后，我们可以计算 NLL 在极小点处的曲率（其 Hessian），取其平方根的倒数作为误差棒；对参数向量，各个分量的误差棒则是逆 Hessian 对角元素的平方根。深度神经网络违反了这些正则性条件，:numref:`subsec_mdl-mle-limits` 将说明这套做法在其中还有多少得以保留。曲率也解释了本节开头的似然图：数据量增至十倍使曲率放大十倍，从而将峰值宽度收窄 $\sqrt{10}\approx 3.2$ 倍。
+而 $1/\sqrt{61.0} = 0.128$。对硬币而言，这种吻合是精确的：因 $n_H=n\hat\theta$ 且 $n_T=n(1-\hat\theta)$，观测曲率恰好等于 $n/\big(\hat\theta(1-\hat\theta)\big) = nI(\hat\theta)$。对满足正则性条件的任意模型，在大 $n$ 下同样近似成立。拟合模型之后，我们可以计算 NLL 在极小点处的曲率（其海森矩阵），取其平方根的倒数作为误差棒；对参数向量，各个分量的误差棒则是逆海森矩阵对角元素的平方根。深度神经网络违反了这些正则性条件，:numref:`subsec_mdl-mle-limits` 将说明这套做法在其中还有多少得以保留。曲率也解释了本节开头的似然图：数据量增至十倍使曲率放大十倍，从而按因子 $\sqrt{10}\approx 3.2$ 收窄峰值宽度。
 
 <!--en:2e0c278a-->
 ### 一致性与渐近正态性
@@ -287,52 +287,52 @@ Fisher 信息送来了我们在本节开头追问的 $9/13$ 误差棒。下一�
 我们不加证明地陈述一致性保证 :cite:`Wasserman.2013`。当满足四个条件时 MLE 一致：数据独立同分布于 $p_{\boldsymbol{\theta}^\star}$；模型可识别；总体极小点充分分离，使远离 $\boldsymbol{\theta}^\star$ 的 $\boldsymbol{\theta}$ 无法任意逼近最优值（在紧参数集配连续目标下，唯一性即足够）；以及平均 NLL 关于 $\boldsymbol{\theta}$ 一致收敛于总体 NLL。一致收敛是容易被忽略的微妙要求：大数定律只保证在每个固定 $\boldsymbol{\theta}$ 处逐点收敛，而单靠逐点收敛并不足以迫使极小点收敛。当然，对硬币根本不需要定理：由大数定律直接有 $\hat\theta = n_H/n\to\theta^\star$。
 
 <!--en:1c4a0656-->
-一致性告诉我们 $\hat{\boldsymbol{\theta}}$ 的落点；为了得到误差棒，我们还需要它围绕 $\boldsymbol{\theta}^\star$ 波动的幅度与形状。对标量参数 $\theta$，推导只需简短三步，核心巧思是对一阶最优性条件而非 NLL 本身作 Taylor 展开。记总得分为 $S_n(\theta)=\sum_i s(x_i;\theta)$。
+一致性告诉我们 $\hat{\boldsymbol{\theta}}$ 的落点；为了得到误差棒，我们还需要它围绕 $\boldsymbol{\theta}^\star$ 波动的幅度与形状。对标量参数 $\theta$，推导只需简短三步，核心巧思是对一阶最优性条件而非 NLL 本身作泰勒展开。记总计分为 $S_n(\theta)=\sum_i s(x_i;\theta)$。
 
 <!--en:e173c53d-->
-**I.** 按定义，MLE 满足 $S_n(\hat\theta)=0$。在 $\theta^\star$ 附近对 $S_n(\hat\theta)$ 作一阶展开得
+**I.**按定义，MLE 满足 $S_n(\hat\theta)=0$。在 $\theta^\star$ 附近对 $S_n(\hat\theta)$ 作一阶展开得
 
 <!--en:02743cae-->
-**II.** 解出估计误差并乘以 $\sqrt n$，将其写成两个平均值之比：
+**II.**解出估计误差并乘以 $\sqrt n$，将其写成两个平均值之比：
 
 <!--en:74f6a75c-->
-**III.** 分子是 $n$ 个独立同分布得分（各自均值为零、方差为 $I(\theta^\star)$）之和除以 $\sqrt n$，由中心极限定理依分布收敛于 $\mathcal N\big(0, I(\theta^\star)\big)$。分母是 $n$ 个独立同分布项 $-\partial_\theta s(x_i;\theta^\star)$ 的平均，由信息恒等式其期望为 $I(\theta^\star)$，因此由大数定律收敛于 $I(\theta^\star)$。方差为 $I$ 的高斯变量除以常数 $I$，得到方差为 $I/I^2=1/I$ 的高斯变量。
+**III.**分子是 $n$ 个独立同分布计分（各自均值为零、方差为 $I(\theta^\star)$）之和除以 $\sqrt n$，由中心极限定理依分布收敛于 $\mathcal N\big(0, I(\theta^\star)\big)$。分母是 $n$ 个独立同分布项 $-\partial_\theta s(x_i;\theta^\star)$ 的平均，由信息恒等式其期望为 $I(\theta^\star)$，因此由大数定律收敛于 $I(\theta^\star)$。方差为 $I$ 的高斯变量除以常数 $I$，得到方差为 $I/I^2=1/I$ 的高斯变量。
 
 <!--en:194d1a4d-->
-注意 Fisher 信息的两种形式在此严丝合缝地汇合：分子用到得分的方差，分母用到期望曲率；信息恒等式使两者等于同一个数 $I$，这正是最终公式如此简洁的原因。向量情形以完全相同的矩阵代数展开，给出协方差 $I^{-1}II^{-1}=I^{-1}$。严格证明还需界定 Taylor 余项，这正是下面命题中可积曲率界的作用。
+注意费希尔信息的两种形式在此严丝合缝地汇合：分子用到计分的方差，分母用到期望曲率；信息恒等式使两者等于同一个数 $I$，这正是最终公式如此简洁的原因。向量情形以完全相同的矩阵代数展开，给出协方差 $I^{-1}II^{-1}=I^{-1}$。严格证明还需界定泰勒余项，这正是下面命题中可积曲率界的作用。
 
 <!--en:89a847ed-->
-**命题（渐近正态性）**。*在正则性条件、上述一致性条件，以及对 $\boldsymbol{\theta}^\star$ 附近所有 $\boldsymbol{\theta}$ 均存在满足 $\mathbb{E}_{\boldsymbol{\theta}^\star}[M(x)]<\infty$ 的界 $\lVert\nabla^2_{\boldsymbol{\theta}}\log p(x\mid\boldsymbol{\theta})\rVert\le M(x)$ 下，有*
+**命题**（渐近正态性）。*在正则性条件、上述一致性条件，以及对 $\boldsymbol{\theta}^\star$ 附近所有 $\boldsymbol{\theta}$ 均存在满足 $\mathbb{E}_{\boldsymbol{\theta}^\star}[M(x)]<\infty$ 的界 $\lVert\nabla^2_{\boldsymbol{\theta}}\log p(x\mid\boldsymbol{\theta})\rVert\le M(x)$ 下，有*
 
 <!--en:29e86e25-->
-:cite:`Wasserman.2013`。我们不展开上述三步之外的细节证明，但这是本节最核心的结论：误差棒、MLE 的有效性以及理论边界都建立在其上。通俗地说，MLE 的估计误差近似服从高斯分布，以 $1/\sqrt n$ 的速率收缩，协方差由逆 Fisher 信息给出。在有限 $n$ 下我们使用近似 $\textrm{Cov}(\hat{\boldsymbol{\theta}})\approx I(\boldsymbol{\theta}^\star)^{-1}/n$，正是前面应用到硬币的误差棒。特别地，把误差棒减半需要四倍数据。当模型设定失配时，$I$ 的方差形式与曲率形式不再一致，协方差变为 :numref:`subsec_mdl-mle-limits` 中的“三明治”公式。
+:cite:`Wasserman.2013`。我们不展开上述三步之外的细节证明，但这是本节最核心的结论：误差棒、MLE 的有效性以及理论边界都建立在其上。通俗地说，MLE 的估计误差近似服从高斯分布，以 $1/\sqrt n$ 的速率收缩，协方差由逆费希尔信息给出。在有限 $n$ 下我们使用近似 $\textrm{Cov}(\hat{\boldsymbol{\theta}})\approx I(\boldsymbol{\theta}^\star)^{-1}/n$，正是前面应用到硬币的误差棒。特别地，把误差棒减半需要四倍数据。当模型设定失配时，$I$ 的方差形式与曲率形式不再一致，协方差变为 :numref:`subsec_mdl-mle-limits` 中的“三明治”公式。
 
 <!--en:dea29a37-->
-为了在非平凡场景下检验渐近正态性，我们需要一个 MLE 不是样本均值的模型，Cauchy 位置模型恰逢其会。它的似然方程 $\sum_i 2u_i/(1+u_i^2)=0$ 没有闭式解，因此我们用 **Fisher 得分法**数值求解——即用期望曲率 $nI=n/2$ 替代观测曲率的 Newton 法：
+为了在非平凡场景下检验渐近正态性，我们需要一个 MLE 不是样本均值的模型，柯西位置模型恰逢其会。它的似然方程 $\sum_i 2u_i/(1+u_i^2)=0$ 没有闭式解，因此我们用 **费希尔计分法**数值求解——即用期望曲率 $nI=n/2$ 替代观测曲率的牛顿法：
 
 <!--en:114265e4-->
-用 $nI$ 替代观测曲率不止是图方便：期望曲率恒为正，而 Cauchy NLL 的观测曲率在远离极小点时会变负，导致普通 Newton 步往山坡上走。我们从已经接近解的样本中位数出发，在 $\theta^\star=0$ 处对 $4{,}000$ 份 $n=100$ 的数据集各迭代十步得分法。若渐近近似在 $n=100$ 时已足够精确，$\sqrt n\,\hat\theta$ 的直方图应与 $\mathcal N(0, 1/I)=\mathcal N(0,2)$ 吻合。
+用 $nI$ 替代观测曲率不止是图方便：期望曲率恒为正，而柯西 NLL 的观测曲率在远离极小点时会变负，导致普通牛顿步往山坡上走。我们从已经接近解的样本中位数出发，在 $\theta^\star=0$ 处对 $4{,}000$ 份 $n=100$ 的数据集各迭代十步计分法。若渐近近似在 $n=100$ 时已足够精确，$\sqrt n\,\hat\theta$ 的直方图应与 $\mathcal N(0, 1/I)=\mathcal N(0,2)$ 吻合。
 
 <!--en:d9e232f8-->
 直方图在中心、宽度与高度上都紧贴预测曲线。跨运行看，$\sqrt n\,\hat\theta$ 的标准差落在约 $1.40$ 到 $1.47$ 之间，接近渐近极限 $\sqrt2\approx 1.41$；在 $n=100$ 时方差仍略高于极限值几个百分点。
 
 <!--en:b312e6ed-->
-### Cramér–Rao 下界
+### 克拉美–罗下界
 
 <!--en:97cd0695-->
-$1/(nI)$ 的方差算不算好，还是更聪明的估计量能击败它？事实证明，Fisher 信息同时设定了一道硬底线，任何平均正确的估计量都无法突破。回想 :numref:`sec_mdl-statistics`，若对每个 $\theta$ 均有 $\mathbb{E}_\theta[\tilde\theta]=\theta$，则称估计量 $\tilde\theta$ *无偏*。
+$1/(nI)$ 的方差算不算好，还是更聪明的估计量能击败它？事实证明，费希尔信息同时设定了一道硬底线，任何平均正确的估计量都无法突破。回想 :numref:`sec_mdl-statistics`，若对每个 $\theta$ 均有 $\mathbb{E}_\theta[\tilde\theta]=\theta$，则称估计量 $\tilde\theta$ *无偏*。
 
 <!--en:c89ef2c6-->
-**命题（Cramér–Rao 下界）**。*在正则性条件下，基于 $n$ 个独立同分布观测的标量参数的任意无偏估计量 $\tilde\theta$ 均满足*
+**命题**（克拉美–罗下界）。*在正则性条件下，基于 $n$ 个独立同分布观测的标量参数的任意无偏估计量 $\tilde\theta$ 均满足*
 
 <!--en:ba5ad86f-->
-:cite:`Cramer.1946,Radhakrishna-Rao.1945`。换言之，没有任何无偏估计量能比似然曲率所允许的更精确。证明只需三行，唯一巧思是把估计量与得分求协方差。
+:cite:`Cramer.1946,Radhakrishna-Rao.1945`。换言之，没有任何无偏估计量能比似然曲率所允许的更精确。证明只需三行，唯一巧思是把估计量与计分求协方差。
 
 <!--en:80c84bc8-->
-**证明**。设 $S_n=\partial_\theta\log P(X\mid\theta)$ 为整个数据集的得分（$n$ 个独立单样本得分之和），其均值为零、方差为 $nI(\theta)$。无偏性写作 $\int\tilde\theta(X)\,P(X\mid\theta)\,dX=\theta$。两边在积分号下求导并代入 $\partial_\theta P = P\,S_n$，得
+**证明**。设 $S_n=\partial_\theta\log P(X\mid\theta)$ 为整个数据集的计分（$n$ 个独立单样本计分之和），其均值为零、方差为 $nI(\theta)$。无偏性写作 $\int\tilde\theta(X)\,P(X\mid\theta)\,dX=\theta$。两边在积分号下求导并代入 $\partial_\theta P = P\,S_n$，得
 
 <!--en:ae413624-->
-其中最后一个等号用到 $\mathbb{E}[S_n]=0$。对协方差应用 Cauchy–Schwarz 不等式得 $1\le\textrm{Var}(\tilde\theta)\textrm{Var}(S_n)=\textrm{Var}(\tilde\theta)\,nI(\theta)$。$\blacksquare$
+其中最后一个等号用到 $\mathbb{E}[S_n]=0$。对协方差应用柯西–施瓦茨不等式得 $1\le\textrm{Var}(\tilde\theta)\textrm{Var}(S_n)=\textrm{Var}(\tilde\theta)\,nI(\theta)$。$\blacksquare$
 
 <!--en:ea09bd10-->
 无偏性通过左端的“$1$”进入证明，而固定支撑集在积分号下求导时发挥作用；练习 :exref:`ex_mdl-maximum-likelihood-moving-support` 给出了当支撑集随 $\theta$ 移动时突破该下界的无偏估计量。对向量参数，该下界按半正定序推广为 $\textrm{Cov}(\tilde{\boldsymbol{\theta}}) \succeq I(\boldsymbol{\theta})^{-1}/n$。
@@ -341,10 +341,10 @@ $1/(nI)$ 的方差算不算好，还是更聪明的估计量能击败它？事�
 MLE 的极限方差 :eqref:`eq_mdl-asymptotic-normality` 恰好贴合这一底线，使 MLE 具有*渐近有效性*：在大样本极限下，没有任何无偏估计量能达到更小的方差。对硬币而言，该底线在每个有限 $n$ 上而非仅在极限中就已取到，因为 $n_H/n$ 是方差为 $\theta(1-\theta)/n = 1/(nI)$ 的无偏样本均值。但一般而言，MLE 只在 $n\to\infty$ 时才触及底线；在有限 $n$ 时它可能有偏，此时该下界不适用于它，正如下文高斯方差的情形。
 
 <!--en:aaf76e30-->
-渐近有效性在实践中究竟有多大份量？在 Cauchy 位置模型上，样本中位数是自然对手，样本均值则是朴素对手；由对称性，MLE 与中位数均无偏。$n$ 倍方差的 Cramér–Rao 底线为 $1/I=2$，而中位数的渐近理论预测 $\pi^2/4\approx 2.47$。看下面输出前，不妨先猜猜样本均值会怎样。代码单元复用了刚才的 $4{,}000$ 份数据集。
+渐近有效性在实践中究竟有多大份量？在柯西位置模型上，样本中位数是自然对手，样本均值则是朴素对手；由对称性，MLE 与中位数均无偏。$n$ 倍方差的克拉美–罗底线为 $1/I=2$，而中位数的渐近理论预测 $\pi^2/4\approx 2.47$。看下面输出前，不妨先猜猜样本均值会怎样。代码单元复用了刚才的 $4{,}000$ 份数据集。
 
 <!--en:ae7d8aa4-->
-MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.5$ 附近——MLE 用少约 $20\%$ 的观测就能达到同等误差棒。与此同时，样本均值呈现出巨大方差且在每次运行间剧烈跳动：$n$ 个独立 Cauchy 变量的平均值仍是 Cauchy，求平均毫无帮助。
+MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.5$ 附近——MLE 用少约 $20\%$ 的观测就能达到同等误差棒。与此同时，样本均值呈现出巨大方差且在每次运行间剧烈跳动：$n$ 个独立柯西变量的平均值仍服从柯西分布，求平均毫无帮助。
 
 <!--en:865e4dff-->
 ### 理论的边界
@@ -359,16 +359,16 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 - *边界*。当真实参数靠近取值边缘（例如偏置为 $0.95$ 的硬币）时，高斯近似需要多得多的数据才能准确：起决定作用的是罕见结果的期望次数，而非单独的 $n$。在边界本身上，MLE 甚至可能不存在（练习 :exref:`ex_mdl-maximum-likelihood-small-samples-boundary`）。
 
 <!--en:5f8cb019-->
-- *随参数移动的支撑集*。对 $[0,\theta]$ 上的均匀分布，MLE 为 $\max_i x_i$。其误差按 $1/n$ 而非 $1/\sqrt n$ 收缩，且无偏重标度版本能突破 Cramér–Rao 下界（练习 :exref:`ex_mdl-maximum-likelihood-moving-support`）。
+- *随参数移动的支撑集*。对 $[0,\theta]$ 上的均匀分布，MLE 为 $\max_i x_i$。其误差按 $1/n$ 而非 $1/\sqrt n$ 收缩，且无偏重标度版本能突破克拉美–罗下界（练习 :exref:`ex_mdl-maximum-likelihood-moving-support`）。
 
 <!--en:40f2c419-->
-- *奇异信息矩阵*。ReLU 网络的缩放对称性使 Fisher 矩阵 $I$ 存在零特征向量，因此 $I^{-1}$ 不存在（练习 :exref:`ex_mdl-maximum-likelihood-relu-symmetries`）。
+- *奇异信息矩阵*。ReLU 网络的缩放对称性使费希尔矩阵 $I$ 存在零特征向量，因此 $I^{-1}$ 不存在（练习 :exref:`ex_mdl-maximum-likelihood-relu-symmetries`）。
 
 <!--en:f8a74e93-->
-*模型设定失配*。当模型族中没有任何成员 $p_{\boldsymbol{\theta}}$ 匹配真实数据生成分布时，MLE 收敛到最小化与真分布之间 KL 散度的参数 :cite:`White.1982`。在该极限处期望得分依然为零，但得分的方差 $B$ 与 NLL 的期望曲率 $A$ 不再相等。推导第三步此时给出的方差是 $B/A^2$ 而非 $1/I$，矩阵形式即*三明治*协方差 $\mathbf A^{-1}\mathbf B\mathbf A^{-1}$（练习 :exref:`ex_mdl-maximum-likelihood-sandwich`）。例如，用速率为 $\lambda$ 的 Poisson 模型去拟合均值为 $m$、方差为 $m+m^2/\alpha$ 的过度离散计数：由于 Poisson MLE 是样本均值，它仍能恢复 $m$，真实方差为 $(m+m^2/\alpha)/n$；然而 Poisson 模型的 Fisher 信息 $I=1/\lambda$ 预测方差为 $m/n$，低估了 $1+m/\alpha$ 倍（当 $m=4$、$\alpha=2$ 时低估 $3$ 倍）。
+*模型设定失配*。当模型族中没有任何成员 $p_{\boldsymbol{\theta}}$ 匹配真实数据生成分布时，MLE 收敛到最小化与真分布之间 KL 散度的参数 :cite:`White.1982`。在该极限处期望计分依然为零，但计分的方差 $B$ 与 NLL 的期望曲率 $A$ 不再相等。推导第三步此时给出的方差是 $B/A^2$ 而非 $1/I$，矩阵形式即*三明治*协方差 $\mathbf A^{-1}\mathbf B\mathbf A^{-1}$（练习 :exref:`ex_mdl-maximum-likelihood-sandwich`）。例如，用速率为 $\lambda$ 的泊松模型去拟合均值为 $m$、方差为 $m+m^2/\alpha$ 的过度离散计数：由于泊松 MLE 是样本均值，它仍能恢复 $m$，真实方差为 $(m+m^2/\alpha)/n$；然而泊松模型的费希尔信息 $I=1/\lambda$ 预测方差为 $m/n$，真实方差是该预测值的 $1+m/\alpha$ 倍（当 $m=4$、$\alpha=2$ 时为 $3$ 倍）。
 
 <!--en:c9fa697c-->
-深度神经网络既存在模型设定失配又不可识别，因此我们不能直接为单个权重贴上经典误差棒。该理论仍然支撑的是关于拟合预测分布的陈述，因为参数对称性不改变预测分布。Fisher 矩阵本身将在后文再度登场两次：一是作为参数族中邻近分布间 KL 散度的局部曲率（Hessian）（:numref:`sec_mdl-divergences-distances`），二是作为自然梯度优化所使用的预条件子（:numref:`sec_mdl-adaptive-stochastic-methods`）。
+深度神经网络既存在模型设定失配又不可识别，因此我们不能直接为单个权重贴上经典误差棒。该理论仍然支撑的是关于拟合预测分布的陈述，因为参数对称性不改变预测分布。费希尔矩阵本身将在后文再度登场两次：一是作为参数族中邻近分布间 KL 散度的局部曲率（Hessian）（:numref:`sec_mdl-divergences-distances`），二是作为自然梯度优化所使用的预条件子（:numref:`sec_mdl-adaptive-stochastic-methods`）。
 
 <!--en:faa31af0-->
 ## MAP 估计与正则化
@@ -398,7 +398,7 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 像本书通常所做的那样不惩罚偏置 $b$，对应于给 $b$ 赋予平坦先验。注意平均损失中的惩罚权重 $\lambda$ 按 $1/n$ 缩小：先验在数据稀缺时作用最大，随样本增长逐渐淡出。:numref:`subsec_mdl-weight-decay-duality` 将同一惩罚等价解释为对权重范数的约束。
 
 <!--en:08ed1622-->
-把高斯先验换成尺度为 $s$ 的 *Laplace* 先验 $p(\boldsymbol{\theta})\propto e^{-\lVert\boldsymbol{\theta}\rVert_1/s}$，便产生 $L_1$ 惩罚 $\lVert\boldsymbol{\theta}\rVert_1/s$，其在零点处的尖折鼓励精确的零值，从而得到稀疏参数向量。:numref:`fig_mdl-prob-map-prior` 在一维中展示了这场拔河：NLL 把估计拉向 MLE，负对数先验把它拉向先验均值，而 MAP 估计停在两者之间。
+把高斯先验换成尺度为 $s$ 的 *拉普拉斯*先验 $p(\boldsymbol{\theta})\propto e^{-\lVert\boldsymbol{\theta}\rVert_1/s}$，便产生 $L_1$ 惩罚 $\lVert\boldsymbol{\theta}\rVert_1/s$，其在零点处的尖折鼓励精确的零值，从而得到稀疏参数向量。:numref:`fig_mdl-prob-map-prior` 在一维中展示了这场拔河：NLL 把估计拉向 MLE，负对数先验把它拉向先验均值，而 MAP 估计停在两者之间。
 
 <!--en:0a294a35-->
 ![最大后验在数据与先验之间取得平衡。负对数似然（蓝色）在 MLE 处取极小值；加上以先验均值为中心的高斯先验的负对数（橙色虚线）得到 MAP 目标（绿色），将极小点从 MLE 拉向先验均值。更紧的先验（更小的 $\tau$）拉力更强；而当 $\tau\to\infty$ 时先验趋平，MAP 退化为 MLE。](../img/mdl-prob-map-prior.svg)
@@ -419,13 +419,13 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 因此对后验众数而言，先验相当于在计算经验频率之前往样本里追加 $a-1$ 次想象正面与 $b-1$ 次想象反面。这与 :numref:`sec_mdl-exponential-family` 中的约定一致：$a$ 与 $b$ 是后验均值的*伪计数*，而 $a-1$ 与 $b-1$ 是后验众数的伪计数。$\mathrm{Beta}(2,2)$ 先验为众数各添一次正反面，将 $9/13\approx 0.692$ 拉到 $(9+1)/(13+2) = 2/3$，将 HHH 拉到 $4/5$；而强先验 $\mathrm{Beta}(30,30)$ 会把 MAP 估计牢牢锚定在 $1/2$ 附近，直到观测抛掷数压倒其 $58$ 次想象抛掷。
 
 <!--en:371e2b3f-->
-这两种汇总在一个经典公式里交汇。在平坦先验 $\mathrm{Beta}(1,1)$ 下，后验均值是 Laplace 继承法则 $(n_H+1)/(n+2)$ :cite:`Laplace.1814`，在基于计数的分类器中广为人知为加一平滑。同样的比值也是 $\mathrm{Beta}(2,2)$ 下的 MAP 估计，而平坦先验 $\mathrm{Beta}(1,1)$ 下的 MAP 只是返回原始 MLE。因此，加一平滑是平坦先验下的后验均值，而非平坦先验下的 MAP 估计。
+这两种汇总在一个经典公式里交汇。在平坦先验 $\mathrm{Beta}(1,1)$ 下，后验均值是拉普拉斯继承法则 $(n_H+1)/(n+2)$ :cite:`Laplace.1814`，在基于计数的分类器中广为人知为加一平滑。同样的比值也是 $\mathrm{Beta}(2,2)$ 下的 MAP 估计，而平坦先验 $\mathrm{Beta}(1,1)$ 下的 MAP 只是返回原始 MLE。因此，加一平滑是平坦先验下的后验均值，而非平坦先验下的 MAP 估计。
 
 <!--en:02094966-->
 ### 后验众数与后验分布
 
 <!--en:78e21cf6-->
-后验众数有一个微妙的弱点：它依赖于模型的参数化方式。在非线性变量替换下，概率密度会乘上一个 Jacobian 因子，尽管所有区域的概率完全不变，峰值位置却会发生偏移。$\mathrm{Beta}(1,1)$ 先验在 $\theta$ 上是平坦的，但同样的信念改用对数几率 $\eta=\log\frac{\theta}{1-\theta}$ 表示时却不再平坦，在 $\eta$ 上求 MAP 估计得到的是 $10/15$ 而非 $9/13$（练习 :exref:`ex_mdl-maximum-likelihood-map-log-odds`）。似然没有 Jacobian，因为它的值是直接附着在参数空间各点上的数据概率。因此，MLE 具有**等变性**：若 $\hat\theta$ 是 $\theta$ 的 MLE，则对任意一一变换 $g$，$g(\hat\theta)$ 都是 $g(\theta)$ 的 MLE :cite:`Wasserman.2013`。例如，硬币对数几率的 MLE 就是 $\log\frac{9/13}{4/13}=\log\frac94$。这正是最大似然不带先验定义、而非定义为“平坦先验下的 MAP”的原因——后者的答案只要换一种参数写法就会改变。等变性自身也有权衡：正如同一练习所示，没有任何估计量能在所有重参数化下同时既等变又无偏。
+后验众数有一个微妙的弱点：它依赖于模型的参数化方式。在非线性变量替换下，概率密度会乘上一个雅可比因子，尽管所有区域的概率完全不变，峰值位置却会发生偏移。$\mathrm{Beta}(1,1)$ 先验在 $\theta$ 上是平坦的，但同样的信念改用对数几率 $\eta=\log\frac{\theta}{1-\theta}$ 表示时却不再平坦，在 $\eta$ 上求 MAP 估计得到的是 $10/15$ 而非 $9/13$（练习 :exref:`ex_mdl-maximum-likelihood-map-log-odds`）。似然没有雅可比因子，因为它的值是直接附着在参数空间各点上的数据概率。因此，MLE 具有**等变性**：若 $\hat\theta$ 是 $\theta$ 的 MLE，则对任意一一变换 $g$，$g(\hat\theta)$ 都是 $g(\theta)$ 的 MLE :cite:`Wasserman.2013`。例如，硬币对数几率的 MLE 就是 $\log\frac{9/13}{4/13}=\log\frac94$。这正是最大似然不带先验定义、而非定义为“平坦先验下的 MAP”的原因——后者的答案只要换一种参数写法就会改变。等变性自身也有权衡：正如同一练习所示，没有任何估计量能在所有重参数化下同时既等变又无偏。
 
 <!--en:271a8c86-->
 更深层的局限在于，MAP 与 MLE 一样，把我们的全部认识坍缩成了单个参数向量。完整后验 $p(\boldsymbol{\theta}\mid X)$ 刻画了看到数据之后参数仍残留多少不确定性。通过对这种不确定性求平均来做预测 $\int p(x\mid\boldsymbol{\theta})\,p(\boldsymbol{\theta}\mid X)\,d\boldsymbol{\theta}$ 计入了参数不确定性，而直接代入众数则将其抛弃。由于这类积分极少有闭式解，如何近似它们便是 :numref:`sec_mdl-bayesian-computation` 的主题。
@@ -437,7 +437,7 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 ## 小结
 
 <!--en:72ca6440-->
-最大似然挑选令观测数据出现概率最大的参数；在实践中，这意味着最小化负对数似然（即逐样本惊奇度之和）。大多数标准训练损失都通过选定噪声模型而由此产生：高斯噪声导出平方误差，Laplace 噪声导出绝对误差，离散结果导出交叉熵（其中平均损失永不低于经验频率的熵）。同一个损失函数的曲率还量化了精度：在正则性条件下，MLE 的误差近似服从方差为 $1/(nI)$ 的高斯分布，其中 Fisher 信息 $I$ 既是得分的方差又是 NLL 的期望曲率，恰好触及无偏估计量的 Cramér–Rao 下界。当模型设定失配或不可识别时，这些经典保证便会失效，而深度神经网络恰好两者皆犯。最后，引入先验使 MAP 估计成为“NLL 加正则化项”：高斯先验导出权重衰减，Beta 先验加入伪计数，但 MAP 估计仍将后验坍缩为了单个点。
+最大似然挑选令观测数据出现概率最大的参数；在实践中，这意味着最小化负对数似然（即逐样本惊奇度之和）。大多数标准训练损失都通过选定噪声模型而由此产生：高斯噪声导出平方误差，拉普拉斯噪声导出绝对误差，离散结果导出交叉熵（其中平均损失永不低于经验频率的熵）。同一个损失函数的曲率还量化了精度：在正则性条件下，MLE 的误差近似服从方差为 $1/(nI)$ 的高斯分布，其中费希尔信息 $I$ 既是计分的方差又是 NLL 的期望曲率，恰好触及无偏估计量的克拉美–罗下界。当模型设定失配或不可识别时，这些经典保证便会失效，而深度神经网络恰好两者皆犯。最后，引入先验使 MAP 估计成为“NLL 加正则化项”：高斯先验导出权重衰减，Beta 先验加入伪计数，但 MAP 估计仍将后验坍缩为了单个点。
 
 <!--en:2294243a-->
 ## 练习
@@ -469,7 +469,7 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 
 <!--en:d6d0aec3-->
 1. [code] **边界：线性可分数据与罕见结果**。当最优参数落在取值范围边缘时，最大似然会出现异常。
-    1. 两个带标签点——$x=-1$（$y=0$）与 $x=+1$（$y=1$）——用无偏置 逻辑回归 $P(y=1\mid x)=\operatorname{sigmoid}(wx)$ 拟合。证明 NLL 为 $2\log(1+e^{-w})$，它对所有 $w$ 递减并趋于 $0$，且无有限 $w$ 能取到该下确界。正文中的哪一段硬币序列有同样的问题，而 $w\to\infty$ 对新点 $x=0.1$ 会给出什么预测？
+    1. 两个带标签点——$x=-1$（$y=0$）与 $x=+1$（$y=1$）——用无偏置逻辑回归 $P(y=1\mid x)=\operatorname{sigmoid}(wx)$ 拟合。证明 NLL 为 $2\log(1+e^{-w})$，它对所有 $w$ 递减并趋于 $0$，且无有限 $w$ 能取到该下确界。正文中的哪一段硬币序列有同样的问题，而 $w\to\infty$ 对新点 $x=0.1$ 会给出什么预测？
     1. 加入先验 $w\sim\mathcal N(0,\tau^2)$。证明 MAP 估计满足 $2\operatorname{sigmoid}(-w)=w/\tau^2$，并在 $\tau=1$ 处数值求解。推广之：对任意线性可分数据集，logistic NLL 的下确界为 $0$ 且无极小点，而高斯先验会恢复有限 MAP 估计。
     1. 对硬币而言，$\hat\theta=n_H/n$ 的偏度为 $(1-2\theta)/\sqrt{n\theta(1-\theta)}$。在 $n=400$ 处分别计算 $\theta=0.7$ 与 $\theta=0.95$ 的偏度，并求出 $\theta=0.95$ 达到 $\theta=0.7$ 在 $n=400$ 处偏度所需的 $n$。当 $\theta$ 接近 $1$ 时，用反面的期望次数 $n(1-\theta)$ 表示偏度。为何决定高斯极限准确与否的是这一计数而非单独的 $n$？
     1. 模拟 $20{,}000$ 份 $n=400$ 次抛掷的数据集（`rng.binomial(n, theta, 20000) / n`），分别对 $\theta=0.7$ 与 $\theta=0.95$ 绘制 $\sqrt n(\hat\theta-\theta)$ 的直方图并与 $\mathcal N\big(0,\theta(1-\theta)\big)$ 对比。描述 $\theta=0.95$ 的直方图如何偏离理论曲线。
@@ -478,7 +478,7 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 <!--en:01364979-->
 1. **对数几率下的 MAP**。用对数几率 $\eta=\log\frac{\theta}{1-\theta}$ 参数化硬币，使得 $\theta=\operatorname{sigmoid}(\eta)$ 且 $\frac{d\theta}{d\eta}=\theta(1-\theta)$。保持 $\theta$ 上的均匀先验 $\mathrm{Beta}(1,1)$ 以及 $9$ 次正面、$4$ 次反面的序列。
     1. 利用 :numref:`sec_mdl-joint-distributions` 的密度变量替换公式 $p_\eta(\eta)=p_\theta(\theta)\,\lvert d\theta/d\eta\rvert$，求这一信念所蕴含的 $\eta$ 先验密度。证明它是 logistic 密度 $e^{-\eta}/(1+e^{-\eta})^2$（即均匀变量 $U$ 经 $\log\frac{U}{1-U}$ 变换后的分布），并不用计算、仅凭逆变换采样解释这一结果。
-    1. 求 $\eta$ 的 MAP 估计并映射回 $\theta$。将其与 $\theta$ 参数化下的 MAP 估计、:numref:`subsec_mdl-map-vs-posterior` 中的 MLE $\log\frac94$ 以及 Laplace 继承法则对比。
+    1. 求 $\eta$ 的 MAP 估计并映射回 $\theta$。将其与 $\theta$ 参数化下的 MAP 估计、:numref:`subsec_mdl-map-vs-posterior` 中的 MLE $\log\frac94$ 以及拉普拉斯继承法则对比。
     1. 对一般先验 $\mathrm{Beta}(a,b)$ 与计数 $n_H,n_T$ 重复 (b)。对数几率下的 MAP 估计复现了 $\theta$ 后验的哪一个汇总量？
     1. MLE 具有等变性，因此 $\theta^2$ 的 MLE 为 $\hat\theta^2$。证明其偏差为 $\mathbb{E}[\hat\theta^2]-\theta^2=\textrm{Var}(\hat\theta)=\theta(1-\theta)/n$，并在 $\theta=9/13$、$n=13$ 处计算该值。由此得出结论：没有任何估计量能在所有光滑一一重参数化下同时既等变又无偏。
    :exlabel:`ex_mdl-maximum-likelihood-map-log-odds`
@@ -486,28 +486,28 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 <!--en:444bc986-->
 1. **ReLU 网络的对称性**。● 考虑标量输入 $x$、参数 $\boldsymbol{\theta}=(a_1,w_1,\ldots,a_h,w_h)$ 的网络 $f_{\boldsymbol{\theta}}(x)=\sum_{j=1}^h a_j\,\mathrm{ReLU}(w_jx)$，以及固定 $\sigma^2$ 的回归模型 $y\sim\mathcal N(f_{\boldsymbol{\theta}}(x),\sigma^2)$。可识别性的定义见 :numref:`subsec_mdl-mle-estimator-theory`。
     1. 证明对任意 $c>0$，将 $(a_j,w_j)$ 替换为 $(c\,a_j,\,w_j/c)$ 保持 $f_{\boldsymbol{\theta}}$ 不变。当没有两个隐藏单元重合时，置换隐藏单元会产生多少个计算同一函数的不同参数向量？
-    1. 从 :eqref:`eq_mdl-fisher` 证明该模型的 Fisher 信息为 $I(\boldsymbol{\theta})=\mathbb{E}_x\big[\nabla_{\boldsymbol{\theta}}f_{\boldsymbol{\theta}}(x)\,\nabla_{\boldsymbol{\theta}}f_{\boldsymbol{\theta}}(x)^\top\big]/\sigma^2$。在 $c=1$ 处对 (a) 中的缩放关于 $c$ 求导，找出满足 $I(\boldsymbol{\theta})\mathbf v=\mathbf 0$ 的非零向量 $\mathbf v$。:eqref:`eq_mdl-asymptotic-normality` 背后的哪条假设失效了？
-    1. 均方误差 $\tfrac1n\sum_i(y_i-f_{\boldsymbol{\theta}}(x_i))^2$ 关于 $a_j$ 的 Hessian 对角元素为 $\tfrac2n\sum_i\mathrm{ReLU}(w_jx_i)^2$。该元素在 (a) 的缩放下如何变化？计算关于 $w_j$ 的 Hessian 对角元素，解释为何对 ReLU 单元（远离折点 $w_jx_i=0$ 时）其中不含残差项，并说明它在缩放下如何变化。这对基于 Hessian 特征值来度量极小点平坦程度的指标意味着什么 :cite:`Dinh.Pascanu.Bengio.ea.2017`？
+    1. 从 :eqref:`eq_mdl-fisher` 证明该模型的费希尔信息为 $I(\boldsymbol{\theta})=\mathbb{E}_x\big[\nabla_{\boldsymbol{\theta}}f_{\boldsymbol{\theta}}(x)\,\nabla_{\boldsymbol{\theta}}f_{\boldsymbol{\theta}}(x)^\top\big]/\sigma^2$。在 $c=1$ 处对 (a) 中的缩放关于 $c$ 求导，找出满足 $I(\boldsymbol{\theta})\mathbf v=\mathbf 0$ 的非零向量 $\mathbf v$。:eqref:`eq_mdl-asymptotic-normality` 背后的哪条假设失效了？
+    1. 均方误差 $\tfrac1n\sum_i(y_i-f_{\boldsymbol{\theta}}(x_i))^2$ 关于 $a_j$ 的海森矩阵对角元素为 $\tfrac2n\sum_i\mathrm{ReLU}(w_jx_i)^2$。该元素在 (a) 的缩放下如何变化？计算关于 $w_j$ 的海森矩阵对角元素，解释为何对 ReLU 单元（远离折点 $w_jx_i=0$ 时）其中不含残差项，并说明它在缩放下如何变化。这对基于海森矩阵特征值来度量极小点平坦程度的指标意味着什么 :cite:`Dinh.Pascanu.Bengio.ea.2017`？
    :exlabel:`ex_mdl-maximum-likelihood-relu-symmetries`
 
 <!--en:4923ca9c-->
 1. **移动支撑集**。● 设 $x_1,\ldots,x_n$ 独立且在 $[0,\theta]$ 上均匀分布，$\theta>0$ 未知。该模型违反了 :numref:`subsec_mdl-mle-estimator-theory` 中的一条正则性条件。
     1. 写出关于 $\theta$ 的似然函数，证明 MLE 为 $\hat\theta=\max_i x_i$。为何令导数为零找不到它？
     1. 证明对 $0\le t\le n\theta$ 有 $P\big(n(\theta-\hat\theta)>t\big)=\big(1-\tfrac{t}{n\theta}\big)^n$，并求 $n\to\infty$ 时的极限。误差随 $n$ 以何速率收缩，极限分布是高斯分布吗？
-    1. 在支撑集内，得分为 $s(x;\theta)=-1/\theta$。计算 $\mathbb{E}_\theta[s]$。推导零均值得分的哪一步失效了（对照 :numref:`sec_mdl-expectation-gradients` 中的练习 :exref:`ex_mdl-integral-calculus-moving-support`）？
-    1. 无偏估计量 $\tfrac{n+1}{n}\hat\theta$ 的方差为 $\theta^2/(n(n+2))$。将其与 :eqref:`eq_mdl-cramer-rao` 形式上给出的下限 $1/(n\,\mathbb{E}_\theta[s^2])$ 对比。Cramér–Rao 下界证明中的哪一步在这里失效了？
+    1. 在支撑集内，计分为 $s(x;\theta)=-1/\theta$。计算 $\mathbb{E}_\theta[s]$。推导零均值计分的哪一步失效了（对照 :numref:`sec_mdl-expectation-gradients` 中的练习 :exref:`ex_mdl-integral-calculus-moving-support`）？
+    1. 无偏估计量 $\tfrac{n+1}{n}\hat\theta$ 的方差为 $\theta^2/(n(n+2))$。将其与 :eqref:`eq_mdl-cramer-rao` 形式上给出的下限 $1/(n\,\mathbb{E}_\theta[s^2])$ 对比。克拉美–罗下界证明中的哪一步在这里失效了？
    :exlabel:`ex_mdl-maximum-likelihood-moving-support`
 
 <!--en:f136f1ae-->
-1. [extended] **模型设定失配与三明治协方差**。●● 本题在 Fisher 信息的两种形式不再相等时完成渐近正态性的启发式推导。当模型族中没有任何成员是真实数据生成规律时，MLE 收敛到最小化总体 KL 散度的伪真参数 $\boldsymbol{\theta}^\dagger$（:numref:`subsec_mdl-mle-limits`），其离散度不再是 $I^{-1}/n$ :cite:`White.1982`。记 $\mathbf A=-\mathbb{E}\big[\nabla^2_{\boldsymbol{\theta}}\log p(x\mid\boldsymbol{\theta}^\dagger)\big]$ 与 $\mathbf B=\mathbb{E}\big[s(x;\boldsymbol{\theta}^\dagger)\,s(x;\boldsymbol{\theta}^\dagger)^\top\big]$，期望均取自真实数据生成规律。
+1. [extended] **模型设定失配与三明治协方差**。●● 本题在费希尔信息的两种形式不再相等时完成渐近正态性的启发式推导。当模型族中没有任何成员是真实数据生成规律时，MLE 收敛到最小化总体 KL 散度的伪真参数 $\boldsymbol{\theta}^\dagger$（:numref:`subsec_mdl-mle-limits`），其离散度不再是 $I^{-1}/n$ :cite:`White.1982`。记 $\mathbf A=-\mathbb{E}\big[\nabla^2_{\boldsymbol{\theta}}\log p(x\mid\boldsymbol{\theta}^\dagger)\big]$ 与 $\mathbf B=\mathbb{E}\big[s(x;\boldsymbol{\theta}^\dagger)\,s(x;\boldsymbol{\theta}^\dagger)^\top\big]$，期望均取自真实数据生成规律。
     1. 在 $\boldsymbol{\theta}^\dagger$ 附近将一阶条件 $\sum_i s(x_i;\hat{\boldsymbol{\theta}})=\mathbf 0$ 展开至一阶，并对 $\tfrac{1}{\sqrt n}\sum_i s(x_i;\boldsymbol{\theta}^\dagger)$ 应用中心极限定理，论证
 
        $$\sqrt n\,\big(\hat{\boldsymbol{\theta}}-\boldsymbol{\theta}^\dagger\big)\xrightarrow{d}\mathcal N\big(\mathbf 0,\ \mathbf A^{-1}\mathbf B\mathbf A^{-1}\big).$$
 
        为何尽管模型设定错误，仍有 $\mathbb{E}\big[s(x;\boldsymbol{\theta}^\dagger)\big]=\mathbf 0$？证明当模型正确时该协方差退化为 :eqref:`eq_mdl-asymptotic-normality` 中的形式。
-    1. 用速率为 $\lambda$ 的 Poisson 模型拟合均值为 $m$、形状参数为 $\alpha$（方差为 $m+m^2/\alpha$）的负二项分布计数。求 $\hat\lambda$、$\lambda^\dagger$、$\mathbf A$ 与 $\mathbf B$。逆 Fisher 信息将 $\hat\lambda$ 的方差低估了多少倍？
-    1. 用 Newton 法拟合单特征 Poisson 回归 $\log\lambda(x)=w_0+w_1x$，对该模型迭代式为 $\mathbf w\leftarrow\mathbf w+(\mathbf Z^\top\operatorname{diag}(\lambda_i)\mathbf Z)^{-1}\mathbf Z^\top(\mathbf y-\boldsymbol\lambda)$（$\mathbf Z$ 的各行为 $(1, x_i)$，$\lambda_i=\lambda(x_i)$）。此时单个观测为二元组 $(x_i,y_i)$，$\log p(y_i\mid x_i,\mathbf w)$ 取代 $\mathbf A$ 与 $\mathbf B$ 中的 $\log p(x\mid\boldsymbol{\theta})$，两者均在拟合值 $\hat{\mathbf w}$ 处用样本均值估计。生成 $2{,}000$ 份 $n=500$ 的数据集：$x\sim\mathcal N(0,1)$、$\mathbf w=(1,0.5)$，并以 $\alpha=2$ 生成负二项计数（先从形状 $\alpha$、均值 $\lambda(x)$ 的 Gamma 分布抽取速率，再以该速率抽取 Poisson 计数）。比较 $\hat w_1$ 的三种标准误：逆 Fisher 信息、三明治公式以及跨数据集 $\hat w_1$ 的标准差。前两者标称 $95\%$ 置信区间覆盖 $w_1=0.5$ 的比例各是多少？用 $\alpha=10^6$ 重复实验。
-    1. :numref:`sec_mdl-exponential-family` 的练习 :exref:`ex_mdl-distributions-poisson-regression`c 表明，当计数过度离散时 Poisson 拟合仍能恢复 $\mathbf w$。模型的哪一部分出错才会使 $\mathbf w^\dagger$ 偏离 $\mathbf w$？在那种情形下，(c) 中的三明治区间覆盖的是哪一个参数？
+    1. 用速率为 $\lambda$ 的泊松模型拟合均值为 $m$、形状参数为 $\alpha$（方差为 $m+m^2/\alpha$）的负二项分布计数。求 $\hat\lambda$、$\lambda^\dagger$、$\mathbf A$ 与 $\mathbf B$。$\hat\lambda$ 的真实方差是逆费希尔信息所给方差的多少倍（即低估的倍率因子）？
+    1. 用牛顿法拟合单特征泊松回归 $\log\lambda(x)=w_0+w_1x$，对该模型迭代式为 $\mathbf w\leftarrow\mathbf w+(\mathbf Z^\top\operatorname{diag}(\lambda_i)\mathbf Z)^{-1}\mathbf Z^\top(\mathbf y-\boldsymbol\lambda)$（$\mathbf Z$ 的各行为 $(1, x_i)$，$\lambda_i=\lambda(x_i)$）。此时单个观测为二元组 $(x_i,y_i)$，$\log p(y_i\mid x_i,\mathbf w)$ 取代 $\mathbf A$ 与 $\mathbf B$ 中的 $\log p(x\mid\boldsymbol{\theta})$，两者均在拟合值 $\hat{\mathbf w}$ 处用样本均值估计。生成 $2{,}000$ 份 $n=500$ 的数据集：$x\sim\mathcal N(0,1)$、$\mathbf w=(1,0.5)$，并以 $\alpha=2$ 生成负二项计数（先从形状 $\alpha$、均值 $\lambda(x)$ 的 Gamma 分布抽取速率，再以该速率抽取泊松计数）。比较 $\hat w_1$ 的三种标准误：逆费希尔信息、三明治公式以及跨数据集 $\hat w_1$ 的标准差。前两者标称 $95\%$ 置信区间覆盖 $w_1=0.5$ 的比例各是多少？用 $\alpha=10^6$ 重复实验。
+    1. :numref:`sec_mdl-exponential-family` 的练习 :exref:`ex_mdl-distributions-poisson-regression`c 表明，当计数过度离散时泊松拟合仍能恢复 $\mathbf w$。模型的哪一部分出错才会使 $\mathbf w^\dagger$ 偏离 $\mathbf w$？在那种情形下，(c) 中的三明治区间覆盖的是哪一个参数？
    :exlabel:`ex_mdl-maximum-likelihood-sandwich`
 
 <!--en:229f8652-->
@@ -523,7 +523,7 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 [讨论](https://d2l.discourse.group/t/1097)
 
 <!--en:3d2f153d-->
-最大似然、Fisher 信息与 MAP 估计<br>**似然与 NLL · KL 下限 · 噪声模型 · 得分函数与 Fisher 信息 · Cramér–Rao 下界 · MAP 与先验**
+最大似然、费希尔信息与 MAP 估计<br>**似然与 NLL · KL 下限 · 噪声模型 · 计分函数与费希尔信息 · 克拉美–罗下界 · MAP 与先验**
 
 <!--en:819eec5a-->
 ::: {.slide title="十三次抛掷九次正面：为何是 9/13？"}
@@ -532,13 +532,13 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 [动机与核心问题]{.kicker}
 
 <!--en:dd32f200-->
-- **哪条原则唯独挑出了 $\hat{\theta} = 9/13 \approx 0.692$？** 为何经验频率是正确的估计量，同一原则又如何为 $10^9$ 参数的网络定义损失函数？
+- **哪条原则唯独挑出了 $\hat{\theta} = 9/13 \approx 0.692$**？为何经验频率是正确的估计量，同一原则又如何为 $10^9$ 参数的网络定义损失函数？
 
 <!--en:d46913ac-->
-- **$13$ 次抛掷把 $\theta$ 钉得有多紧？** 曲率 $1/\sqrt{nI(\hat{\theta})} \approx 0.128$ 给出 $95\%$ 区间 $[0.44, 0.94]$，仍覆盖均匀硬币（$\theta = 0.5$）。
+- **$13$ 次抛掷把 $\theta$ 钉得有多紧**？曲率 $1/\sqrt{nI(\hat{\theta})} \approx 0.128$ 给出 $95\%$ 区间 $[0.44, 0.94]$，仍覆盖均匀硬币（$\theta = 0.5$）。
 
 <!--en:a4f1dd57-->
-- **如果 $3$ 次抛掷全出 $\mathrm{HHH}$ 怎么办？** 先验（MAP）对小样本正则化，避免断言反面永不出现（$\hat{\theta} = 1$）。
+- **如果 $3$ 次抛掷全出 $\mathrm{HHH}$ 怎么办**？先验（MAP）对小样本正则化，避免断言反面永不出现（$\hat{\theta} = 1$）。
 
 <!--en:76db6728-->
 ::: {.slide title="最大似然原则"}
@@ -556,7 +556,7 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 ::: {.slide title="算例：硬币似然"}
 
 <!--en:b7088e6c-->
-[Bernoulli 最大似然]{.kicker}
+[伯努利最大似然]{.kicker}
 
 <!--en:8ba05e61-->
 - **独立抛掷概率相乘**：$n_H$ 次正面与 $n_T$ 次反面的似然为 $P(X \mid \theta) = \theta^{n_H}(1-\theta)^{n_T}$。
@@ -566,7 +566,7 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
   $$\frac{n_H}{\theta} - \frac{n_T}{1-\theta} = 0 \implies \hat{\theta} = \frac{n_H}{n_H + n_T}$$
 
 <!--en:2ea82a51-->
-- **样本量使曲率更尖锐**：从 $9/13$ 扩增到 $90/130$，峰值仍停在 $\hat{\theta} = 9/13 \approx 0.69$，但似然曲线收窄了 $\sqrt{10} \approx 3.2\times$。
+- **样本量使曲率更尖锐**：从 $9/13$ 扩增到 $90/130$，峰值仍停在 $\hat{\theta} = 9/13 \approx 0.69$，但似然曲线宽度按 $\sqrt{10} \approx 3.2\times$ 因子收窄。
 
 <!--en:c0ee66eb-->
 ::: {.slide title="浮点下溢与负对数似然"}
@@ -587,10 +587,10 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 [数值优化]{.kicker}
 
 <!--en:adf19569-->
-即便存在闭式解，我们也可以在 $n_H = 8{,}675{,}309$ 次正面、$n_T = 256{,}245$ 次反面上数值最小化硬币 NLL $\ell(\theta) = -\bigl(n_H \log \theta + n_T \log(1-\theta)\bigr)$：
+即便存在闭式解，也可在 $n_H = 8{,}675{,}309$ 次正面、$n_T = 256{,}245$ 次反面上数值最小化硬币 NLL $\ell(\theta) = -\bigl(n_H \log \theta + n_T \log(1-\theta)\bigr)$：
 
 <!--en:d9b90987-->
-**系统陷阱（求和损失与平均损失）**：由于 $\ell(\theta)$ 在 $n \approx 8.9 \times 10^6$ 次抛掷上*求和*，其梯度带有因子 $n$，迫使学习率小到 `lr = 1e-9`。除以 $n$ 转为最小化*平均* NLL $\frac{1}{n}\ell(\boldsymbol{\theta})$ 可使稳定步长与批量或数据集大小无关。
+**系统陷阱**（求和损失与平均损失）：由于 $\ell(\theta)$ 在 $n \approx 8.9 \times 10^6$ 次抛掷上*求和*，其梯度带有因子 $n$，迫使学习率小到 `lr = 1e-9`。除以 $n$ 转为最小化*平均* NLL $\frac{1}{n}\ell(\boldsymbol{\theta})$ 可使稳定步长与批量或数据集大小无关。
 
 <!--en:27157b8f-->
 ::: {.slide title="交叉熵与经验熵下限"}
@@ -626,13 +626,13 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 [连续似然]{.kicker}
 
 <!--en:6d4e4879-->
-对抽自密度 $p(x \mid \boldsymbol{\theta})$ 的连续观测 $x_1, \dots, x_n$，击中任意精确实数的概率为零。我们改而要求每个观测在微小容差 $\epsilon > 0$ 内匹配：
+对抽自密度 $p(x \mid \boldsymbol{\theta})$ 的连续观测 $x_1, \dots, x_n$，击中任意精确实数的概率为零。改而要求每个观测在微小容差 $\epsilon > 0$ 内匹配：
 
 <!--en:7808da11-->
 - **精度容差消去**：加性常数 $-n\log\epsilon$ 不依赖 $\boldsymbol{\theta}$，因此最小化负对数密度 $-\sum_i \log p(x_i \mid \boldsymbol{\theta})$ 与 $\epsilon$ 无关。
 
 <!--en:7096be43-->
-- **密度可超过 $1$（且 NLL 可为负）**：因只有 $\epsilon\,p(x \mid \boldsymbol{\theta})$ 是无量纲概率，方差极小（$\sigma^2 \ll 1$）的尖窄密度满足 $p(x \mid \boldsymbol{\theta}) > 1$ 且 $\log p > 0$。
+- **密度可超过 $1$**（且 NLL 可为负）：因只有 $\epsilon\,p(x \mid \boldsymbol{\theta})$ 是无量纲概率，方差极小（$\sigma^2 \ll 1$）的尖窄密度满足 $p(x \mid \boldsymbol{\theta}) > 1$ 且 $\log p > 0$。
 
 <!--en:f6a9b791-->
 - **总体 KL 目标**：在真实密度 $p_\star$ 的总体层面上，$\mathbb{E}_{x \sim p_\star}[-\log p(x \mid \boldsymbol{\theta})] = h(p_\star) + D_{\mathrm{KL}}(p_\star \,\|\, p_{\boldsymbol{\theta}})$，其中 $h(p_\star) = -\int p_\star(x)\log p_\star(x)\,dx$ 为微分熵。
@@ -653,34 +653,34 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 | **高斯**（固定 $\sigma^2$） | $\tfrac{1}{2\sigma^2}(y - \hat{y})^2 + \tfrac{1}{2}\log(2\pi\sigma^2)$ | 均方误差（MSE） |
 
 <!--en:c77be15a-->
-| **Bernoulli**（$y \in \{0, 1\}$） | $-y\log \hat{p} - (1-y)\log(1-\hat{p})$ | 二元交叉熵（BCE） |
+| **伯努利**（$y \in \{0, 1\}$） | $-y\log \hat{p} - (1-y)\log(1-\hat{p})$ | 二元交叉熵（BCE） |
 
 <!--en:530135ec-->
 | **类别分布**（独热 $\mathbf{y}$） | $-\sum_{k=1}^K y_k \log \hat{p}_k$ | Softmax 交叉熵 |
 
 <!--en:3c9cda8a-->
-| **Laplace**（固定尺度 $s$） | $\tfrac{1}{s}\lvert y - \hat{y}\rvert + \log(2s)$ | 平均绝对误差（MAE / $L_1$） |
+| **拉普拉斯**（固定尺度 $s$） | $\tfrac{1}{s}\lvert y - \hat{y}\rvert + \log(2s)$ | 平均绝对误差（MAE / $L_1$） |
 
 <!--en:fdd22e54-->
 并非每个损失都是负对数似然：SVM 合页损失 $\max(0, 1 - y\hat{y})$ 不存在与模型输出 $\hat{y}$ 无关的有限归一化常数 $Z(\hat{y}) = \sum_{y \in \{\pm 1\}} e^{-\phi(y,\hat{y})}$。
 
 <!--en:01416f6e-->
-::: {.slide title="异常值下的高斯噪声与 Laplace 噪声"}
+::: {.slide title="异常值下的高斯噪声与拉普拉斯噪声"}
 
 <!--en:8e715395-->
 [稳健性与尾部行为]{.kicker}
 
 <!--en:a63edbfa-->
-- **传感器读数 $\{1, 2, 3, 4, 100\}$**：假设第五个读数是受损异常值，我们要拟合单个常数 $c$。
+- **传感器读数 $\{1, 2, 3, 4, 100\}$**：设第五个读数为受损异常值，拟合单个常数 $c$。
 
 <!--en:fa00789e-->
-- **高斯 NLL（二次）**：最小化 $\frac{1}{2}\sum_i (y_i - c)^2$ 令 $\sum_i (c - y_i) = 0$，由于梯度随残差线性增长，估计被拉到**样本均值** $c = 22$。
+- **高斯 NLL**（二次）：最小化 $\frac{1}{2}\sum_i (y_i - c)^2$ 令 $\sum_i (c - y_i) = 0$，由于梯度随残差线性增长，估计被拉到**样本均值** $c = 22$。
 
 <!--en:dbc12220-->
-- **Laplace NLL（分段线性）**：最小化 $\sum_i \lvert y_i - c\rvert$ 赋予每个点无关距离的单位斜率 $\pm 1$，将估计稳稳锚定在**样本中位数** $c = 3$。
+- **拉普拉斯 NLL**（分段线性）：最小化 $\sum_i \lvert y_i - c\rvert$ 赋予每个点无关距离的单位斜率 $\pm 1$，将估计稳稳锚定在**样本中位数** $c = 3$。
 
 <!--en:95f926bf-->
-::: {.slide title="得分函数的期望为零"}
+::: {.slide title="计分函数的期望为零"}
 
 <!--en:1bcd4dc3-->
 [一阶最优性]{.kicker}
@@ -689,10 +689,10 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 - **一阶最优性**：MLE $\hat{\boldsymbol{\theta}}$ 求解 $\sum_{i=1}^n s(x_i; \hat{\boldsymbol{\theta}}) = \mathbf{0}$。
 
 <!--en:764abaa9-->
-- **为何在 $\boldsymbol{\theta}^\star$ 处平均得分为零**：利用 $\nabla_{\boldsymbol{\theta}} p = p\,\nabla_{\boldsymbol{\theta}} \log p$，在积分号下对 $\int p(x \mid \boldsymbol{\theta})\,dx = 1$ 求导得 $\mathbb{E}_{\boldsymbol{\theta}}[s(x; \boldsymbol{\theta})] = \nabla_{\boldsymbol{\theta}} 1 = \mathbf{0}$。
+- **为何在 $\boldsymbol{\theta}^\star$ 处平均计分为零**：利用 $\nabla_{\boldsymbol{\theta}} p = p\,\nabla_{\boldsymbol{\theta}} \log p$，在积分号下对 $\int p(x \mid \boldsymbol{\theta})\,dx = 1$ 求导得 $\mathbb{E}_{\boldsymbol{\theta}}[s(x; \boldsymbol{\theta})] = \nabla_{\boldsymbol{\theta}} 1 = \mathbf{0}$。
 
 <!--en:7cbc2e5d-->
-::: {.slide title="Fisher 信息与曲率恒等式"}
+::: {.slide title="费希尔信息与曲率恒等式"}
 
 <!--en:5dac73e9-->
 [二阶几何]{.kicker}
@@ -701,23 +701,23 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 - **信息恒等式**：用乘积法则对 $\int s(x;\boldsymbol{\theta})p(x\mid\boldsymbol{\theta})\,dx = \mathbf{0}$ 再求一次导，证明 $\mathbb{E}[\nabla^2 \log p] + \mathbb{E}[s\,s^\top] = \mathbf{0}$。
 
 <!--en:35dbd72d-->
-- **对偶性**：Fisher 信息同时等于**单样本梯度的方差**以及 **NLL 的期望曲率（Hessian）**。
+- **对偶性**：费希尔信息同时等于**单样本梯度的方差**以及 **NLL 的期望曲率**（Hessian）。
 
 <!--en:ec050c55-->
-::: {.slide title="三个模型的 Fisher 信息"}
+::: {.slide title="三个模型的费希尔信息"}
 
 <!--en:2988cf19-->
-[具体 Fisher 矩阵]{.kicker}
+[具体费希尔矩阵]{.kicker}
 
 <!--en:493ea609-->
-- **Bernoulli 硬币**：$s(x;\theta) = \frac{x}{\theta} - \frac{1-x}{1-\theta}$，$-s'(x;\theta) = \frac{x}{\theta^2} + \frac{1-x}{(1-\theta)^2}$，代入 $\mathbb{E}[x] = \theta$ 取期望得：
+- **伯努利硬币**：$s(x;\theta) = \frac{x}{\theta} - \frac{1-x}{1-\theta}$，$-s'(x;\theta) = \frac{x}{\theta^2} + \frac{1-x}{(1-\theta)^2}$，代入 $\mathbb{E}[x] = \theta$ 取期望得：
   $$I(\theta) = \frac{1}{\theta(1-\theta)}$$
 
 <!--en:22f3b576-->
 - **高斯 $\mathcal{N}(\mu, \sigma^2)$**：$I(\mu, \sigma) = \operatorname{diag}\bigl(\frac{1}{\sigma^2},\, \frac{2}{\sigma^2}\bigr)$，NLL 沿 $\sigma$ 方向的弯曲程度是沿 $\mu$ 方向的两倍。
 
 <!--en:5bef0488-->
-- **Cauchy 位置参数**：对 $p(x\mid\theta) = \frac{1}{\pi(1+(x-\theta)^2)}$，令 $x-\theta = \tan\varphi$ 得 $s = \sin 2\varphi$ 且 $I(\theta) = \mathbb{E}[\sin^2 2\varphi] = \frac{1}{2}$。
+- **柯西位置参数**：对 $p(x\mid\theta) = \frac{1}{\pi(1+(x-\theta)^2)}$，令 $x-\theta = \tan\varphi$ 得 $s = \sin 2\varphi$ 且 $I(\theta) = \mathbb{E}[\sin^2 2\varphi] = \frac{1}{2}$。
 
 <!--en:e7a80930-->
 ::: {.slide title="借由自动微分验证信息恒等式"}
@@ -726,10 +726,10 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 [自动微分]{.kicker}
 
 <!--en:fa75d2ec-->
-当闭式积分繁琐时，对得分及其导数做逐样本自动微分可在 $\theta^\star = 0$ 的 $10{,}000$ 个 Cauchy 样本上直接验证 Fisher 信息的两种形式：
+当闭式积分繁琐时，对计分及其导数做逐样本自动微分可在 $\theta^\star = 0$ 的 $10{,}000$ 个柯西样本上直接验证费希尔信息的两种形式：
 
 <!--en:baef6490-->
-尽管 Cauchy 分布的尾部厚重到均值和方差都不存在，其得分 $s(x;\theta) = \frac{2(x-\theta)}{1+(x-\theta)^2}$ 有界于 $[-1, 1]$，给出有限 Fisher 信息 $I = 0.5$ 并自动压低极端异常值的权重。
+尽管柯西分布的尾部厚重到均值和方差都不存在，其计分 $s(x;\theta) = \frac{2(x-\theta)}{1+(x-\theta)^2}$ 有界于 $[-1, 1]$，给出有限费希尔信息 $I = 0.5$ 并自动压低极端异常值的权重。
 
 <!--en:f1768641-->
 ::: {.slide title="从 NLL 曲率读出误差棒"}
@@ -768,28 +768,28 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 [三步推导]{.kicker}
 
 <!--en:70781d40-->
-- **1. 在 $\boldsymbol{\theta}^\star$ 处线性化得分**：$0 = S_n(\hat{\theta}) \approx S_n(\theta^\star) + S_n'(\theta^\star)(\hat{\theta} - \theta^\star)$。
+- **1. 在 $\boldsymbol{\theta}^\star$ 处线性化计分**：$0 = S_n(\hat{\theta}) \approx S_n(\theta^\star) + S_n'(\theta^\star)(\hat{\theta} - \theta^\star)$。
 
 <!--en:b26529b7-->
 - **2. CLT 除以 LLN**：由 CLT，$S_n(\theta^\star)/\sqrt{n} \xrightarrow{d} \mathcal{N}(0, I(\theta^\star))$；由 LLN，$-S_n'(\theta^\star)/n \xrightarrow{P} I(\theta^\star)$，得方差 $I / I^2 = 1/I$。
 
 <!--en:e22043fe-->
-::: {.slide title="Cauchy 位置模型上的 Fisher 得分法"}
+::: {.slide title="柯西位置模型上的费希尔计分法"}
 
 <!--en:63718f6d-->
-[经验验证]{.kicker}
+[实验验证]{.kicker}
 
 <!--en:031c5195-->
-- **为何普通 Newton 法在 Cauchy 上失效**：远离极小点时，Cauchy 的观测二阶导数 $\frac{2(1-u^2)}{(1+u^2)^2}$ 在 $\lvert u\rvert > 1$ 时变负，把 Newton 步推向山坡上方。
+- **为何普通牛顿法在柯西分布上失效**：远离极小点时，柯西分布的观测二阶导数 $\frac{2(1-u^2)}{(1+u^2)^2}$ 在 $\lvert u\rvert > 1$ 时变负，把牛顿步推向山坡上方。
 
 <!--en:ad5f0517-->
-- **Fisher 得分法**：用期望曲率 $nI = n/2 > 0$ 替代观测曲率，得到稳定更新 $\theta \leftarrow \theta + \frac{2}{n}S_n(\theta)$。
+- **费希尔计分法**：用期望曲率 $nI = n/2 > 0$ 替代观测曲率，得到稳定更新 $\theta \leftarrow \theta + \frac{2}{n}S_n(\theta)$。
 
 <!--en:42dc726c-->
 - **$n = 100$ 处高度吻合**：在 $4{,}000$ 份数据集上，$\sqrt{n}(\hat{\theta} - \theta^\star)$ 的直方图紧贴 $\mathcal{N}(0, 1/I) = \mathcal{N}(0, 2)$（各次运行 $\mathrm{sd} \approx 1.40$–$1.47$，对比极限 $\sqrt{2} \approx 1.41$）。
 
 <!--en:a07ce1bd-->
-::: {.slide title="Cramér–Rao 下界与有效性"}
+::: {.slide title="克拉美–罗下界与有效性"}
 
 <!--en:f9549d60-->
 [MLE 的最优性]{.kicker}
@@ -798,7 +798,7 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 是否有无偏估计量（对所有 $\theta$ 满足 $\mathbb{E}_\theta[\tilde{\theta}] = \theta$）能取得小于 $\frac{1}{nI(\theta)}$ 的方差？在积分号下对 $\int \tilde{\theta}(X)\,P(X \mid \theta)\,dX = \theta$ 求导并代入 $\partial_\theta P = P\,S_n$，得：
 
 <!--en:62f80413-->
-两边平方即证 **Cramér–Rao 下界** $\operatorname{Var}(\tilde{\theta}) \ge \frac{1}{nI(\theta)}$，表明 MLE 具有**渐近有效性**。在 $4{,}000$ 份数据集上比较三种 Cauchy 位置估计量证实了这一差距：
+两边平方即证 **克拉美–罗下界** $\operatorname{Var}(\tilde{\theta}) \ge \frac{1}{nI(\theta)}$，表明 MLE 具有**渐近有效性**。在 $4{,}000$ 份数据集上比较三种柯西位置估计量证实了这一差距：
 
 <!--en:6cd224c6-->
 ::: {.slide title="经典 MLE 理论何时失效"}
@@ -807,19 +807,19 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 [统计陷阱与模型失配]{.kicker}
 
 <!--en:f9943472-->
-渐近正态性与 Cramér–Rao 下界背后的每条正则性条件在真实工作流中都可能破裂：
+渐近正态性与克拉美–罗下界背后的每条正则性条件在真实工作流中都可能破裂：
 
 <!--en:4efaa4d9-->
-- **有限样本偏差与边界**：高斯方差 MLE 除以 $n$（$\mathbb{E}[\hat{\sigma}^2] = \frac{n-1}{n}\sigma^2$）；在线性可分 逻辑回归或 $\mathrm{HHH}$ 抛掷上，NLL 下确界落在 $\pm\infty$ 或边界处。
+- **有限样本偏差与边界**：高斯方差 MLE 除以 $n$（$\mathbb{E}[\hat{\sigma}^2] = \frac{n-1}{n}\sigma^2$）；在线性可分逻辑回归或 $\mathrm{HHH}$ 抛掷上，NLL 下确界落在 $\pm\infty$ 或边界处。
 
 <!--en:adc36530-->
-- **依赖参数的支撑集**：对 $\mathrm{Uniform}(0, \theta)$，$\hat{\theta} = \max_i x_i$ 以 $1/n$ 而非 $1/\sqrt{n}$ 收敛，且 $\frac{n+1}{n}\hat{\theta}$ 方差为 $O(1/n^2)$，突破形式上的 Cramér–Rao 公式（因移动边界 $x = \theta$ 破坏了积分号下求导）。
+- **依赖参数的支撑集**：对 $\mathrm{Uniform}(0, \theta)$，$\hat{\theta} = \max_i x_i$ 以 $1/n$ 而非 $1/\sqrt{n}$ 收敛，且 $\frac{n+1}{n}\hat{\theta}$ 方差为 $O(1/n^2)$，突破形式上的克拉美–罗公式（因移动边界 $x = \theta$ 破坏了积分号下求导）。
 
 <!--en:8a4aa2f4-->
-- **ReLU 网络中的奇异 Fisher 矩阵**：缩放 $(a_j, w_j) \mapsto (c a_j, w_j/c)$ 保持 $a_j \mathrm{ReLU}(w_j x)$ 不变，在 $I(\boldsymbol{\theta})$ 中制造零特征值，使 $I(\boldsymbol{\theta})^{-1}$ 不存在。
+- **ReLU 网络中的奇异费希尔矩阵**：缩放 $(a_j, w_j) \mapsto (c a_j, w_j/c)$ 保持 $a_j \mathrm{ReLU}(w_j x)$ 不变，在 $I(\boldsymbol{\theta})$ 中制造零特征值，使 $I(\boldsymbol{\theta})^{-1}$ 不存在。
 
 <!--en:eb28f169-->
-- **模型设定失配与三明治协方差**：当真实分布 $p_\star \notin \{p_{\boldsymbol{\theta}}\}$ 时，MLE 收敛到 KL 投影 $\boldsymbol{\theta}^\dagger$，但得分方差 $\mathbf{B} = \mathbb{E}[s\,s^\top]$ 不再等于期望曲率 $\mathbf{A} = -\mathbb{E}[\nabla^2 \log p]$，导出 **Huber–White 三明治协方差** $\sqrt{n}(\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}^\dagger) \xrightarrow{d} \mathcal{N}(\mathbf{0}, \mathbf{A}^{-1}\mathbf{B}\mathbf{A}^{-1})$。
+- **模型设定失配与三明治协方差**：当真实分布 $p_\star \notin \{p_{\boldsymbol{\theta}}\}$ 时，MLE 收敛到 KL 投影 $\boldsymbol{\theta}^\dagger$，但计分方差 $\mathbf{B} = \mathbb{E}[s\,s^\top]$ 不再等于期望曲率 $\mathbf{A} = -\mathbb{E}[\nabla^2 \log p]$，导出 **Huber–White 三明治协方差** $\sqrt{n}(\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}^\dagger) \xrightarrow{d} \mathcal{N}(\mathbf{0}, \mathbf{A}^{-1}\mathbf{B}\mathbf{A}^{-1})$。
 
 <!--en:411ad2b6-->
 ::: {.slide title="小样本病态与 MAP 估计"}
@@ -834,7 +834,7 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 - **MAP 正则化**：$\mathrm{Beta}(2,2)$ 先验加入 $1$ 次虚拟正面和 $1$ 次虚拟反面，把 $\hat{\theta}_{\mathrm{MAP}}$ 拉回 $4/5 = 0.80$（未来反面仅代价 $1.61$ 奈特）。
 
 <!--en:d94b19cb-->
-::: {.slide title="高斯先验与 Laplace 先验导出 L2 与 L1 惩罚"}
+::: {.slide title="高斯先验与拉普拉斯先验导出 L2 与 L1 惩罚"}
 
 <!--en:0be53040-->
 [权重衰减与稀疏性]{.kicker}
@@ -844,7 +844,7 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
   $$\frac{1}{n}\sum_{i=1}^n \frac{1}{2}(y_i - \hat{y}_i)^2 + \frac{\lambda}{2}\|\boldsymbol{\theta}\|_2^2, \quad \lambda = \frac{\sigma^2}{n\tau^2}$$
 
 <!--en:3fd7ff2f-->
-- **Laplace 先验 $\to$ $L_1$ 稀疏性**：$p(\boldsymbol{\theta}) \propto e^{-\|\boldsymbol{\theta}\|_1 / s}$ 贡献 $\frac{1}{s}\|\boldsymbol{\theta}\|_1$，其在 $0$ 处的尖折促使小权重精确归零。
+- **拉普拉斯先验 $\to$ $L_1$ 稀疏性**：$p(\boldsymbol{\theta}) \propto e^{-\|\boldsymbol{\theta}\|_1 / s}$ 贡献 $\frac{1}{s}\|\boldsymbol{\theta}\|_1$，其在 $0$ 处的尖折促使小权重精确归零。
 
 <!--en:ed0b06e8-->
 - **渐近淡出**：当 $n \to \infty$ 或 $\tau \to \infty$ 时，$\lambda \to 0$，MAP 收敛回 MLE。
@@ -859,43 +859,43 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 将硬币似然 $\theta^{n_H}(1-\theta)^{n_T}$ 乘以共轭 $\mathrm{Beta}(a,b)$ 先验 $\propto \theta^{a-1}(1-\theta)^{b-1}$，得 $\mathrm{Beta}(n_H + a,\, n_T + b)$ 后验 $\propto \theta^{n_H+a-1}(1-\theta)^{n_T+b-1}$：
 
 <!--en:4ea2cc29-->
-- **加一平滑是后验均值**：在平坦先验 $\mathrm{Beta}(1,1)$ 下，后验均值是 Laplace 继承法则 $\frac{n_H+1}{n+2}$，而平坦先验的 MAP 估计只是原始 MLE $\frac{n_H}{n}$（需要 $\mathrm{Beta}(2,2)$ 才能让 MAP 等于 $\frac{n_H+1}{n+2}$）。
+- **加一平滑是后验均值**：在平坦先验 $\mathrm{Beta}(1,1)$ 下，后验均值是拉普拉斯继承法则 $\frac{n_H+1}{n+2}$，而平坦先验的 MAP 估计只是原始 MLE $\frac{n_H}{n}$（需要 $\mathrm{Beta}(2,2)$ 才能让 MAP 等于 $\frac{n_H+1}{n+2}$）。
 
 <!--en:51a8ff31-->
-- **MAP 在重参数化下不具不变性**：在变量替换 $\eta = g(\theta)$ 下，后验密度会乘上 Jacobian 因子 $\lvert d\theta / d\eta\rvert$。$\theta$ 上的平坦 $\mathrm{Beta}(1,1)$ 先验在对数几率 $\eta = \log\frac{\theta}{1-\theta}$ 中变成 logistic 密度 $e^{-\eta}/(1+e^{-\eta})^2$，把 $9/13$ 的 MAP 估计移至 $10/15 = 2/3$。
+- **MAP 在重参数化下不具不变性**：在变量替换 $\eta = g(\theta)$ 下，后验密度会乘上雅可比因子 $\lvert d\theta / d\eta\rvert$。$\theta$ 上的平坦 $\mathrm{Beta}(1,1)$ 先验在对数几率 $\eta = \log\frac{\theta}{1-\theta}$ 中变成 logistic 密度 $e^{-\eta}/(1+e^{-\eta})^2$，把 $9/13$ 的 MAP 估计移至 $10/15 = 2/3$。
 
 <!--en:422904c8-->
-- **MLE 具有等变性**：因为似然不含 Jacobian 因子，$g(\theta)$ 的 MLE 永远等于 $g(\hat{\theta}_{\mathrm{MLE}})$。
+- **MLE 具有等变性**：因为似然不含雅可比因子，$g(\theta)$ 的 MLE 永远等于 $g(\hat{\theta}_{\mathrm{MLE}})$。
 
 <!--en:219d94cd-->
-::: {.slide title="概念检验：最大似然、Fisher 信息与 MAP"}
+::: {.slide title="概念自测：最大似然、费希尔信息与 MAP"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:a02997fc-->
-1. **由 Fisher 曲率估算样本量**：一枚硬币在 $13$ 次抛掷中出现 $9$ 次正面（$\hat{\theta} \approx 0.69$）。需要多少次抛掷才能把 $95\%$ 置信区间 $\hat{\theta} \pm 1.96/\sqrt{nI(\hat{\theta})}$ 的半宽缩至 $\pm 0.05$？
+1. **由费希尔曲率估算样本量**：一枚硬币在 $13$ 次抛掷中出现 $9$ 次正面（$\hat{\theta} \approx 0.69$）。需要多少次抛掷才能把 $95\%$ 置信区间 $\hat{\theta} \pm 1.96/\sqrt{nI(\hat{\theta})}$ 的半宽缩至 $\pm 0.05$？
 
 <!--en:4bfd5378-->
 2. **$\mathrm{HHH}$ 后的三种估计**：$3$ 次抛掷中出现 $3$ 次正面时，MLE、$\mathrm{Beta}(2,2)$ 下的 MAP 估计，以及 $\mathrm{Beta}(1,1)$ 下的后验均值各是多少？
 
 <!--en:8cc4f300-->
-3. **失配的 Fisher 信息**：假设我们用 Poisson 模型（$\operatorname{Var}(X) = \lambda$）去拟合真实均值为 $m = 4$、方差为 $m + m^2/\alpha = 12$（$\alpha = 2$）的过度离散计数。$(nI)^{-1}$ 将 $\operatorname{Var}(\hat{\lambda}_{\mathrm{MLE}})$ 低估了多少倍？
+3. **失配的费希尔信息**：设用泊松模型（$\operatorname{Var}(X) = \lambda$）去拟合真实均值为 $m = 4$、方差为 $m + m^2/\alpha = 12$（$\alpha = 2$）的过度离散计数。$\operatorname{Var}(\hat{\lambda}_{\mathrm{MLE}})$ 是 $(nI)^{-1}$ 的多少倍（即被低估的倍率因子）？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:a0a2d9b2-->
-1. 令 $1.96\sqrt{0.69(0.31)/n} = 0.05$ 得 $n = \frac{1.96^2 \cdot 0.2139}{0.05^2} \approx 329$ 次抛掷——把误差棒缩小 $5\times$ 大约需要 $25\times$ 数据。
+1. 令 $1.96\sqrt{0.69(0.31)/n} = 0.05$ 得 $n = \frac{1.96^2 \cdot 0.2139}{0.05^2} \approx 329$ 次抛掷——按 $5\times$ 因子收紧误差棒大约需要 $25\times$ 数据。
 
 <!--en:e6e2f15a-->
-2. $\hat{\theta}_{\mathrm{MLE}} = 1$；$\hat{\theta}_{\mathrm{MAP}} = \frac{3+2-1}{3+2+2-2} = \frac{4}{5}$；$\mathbb{E}[\theta \mid X] = \frac{3+1}{3+1+1} = \frac{4}{5}$（Laplace 继承法则）。
+2. $\hat{\theta}_{\mathrm{MLE}} = 1$；$\hat{\theta}_{\mathrm{MAP}} = \frac{3+2-1}{3+2+2-2} = \frac{4}{5}$；$\mathbb{E}[\theta \mid X] = \frac{3+1}{3+1+1} = \frac{4}{5}$（拉普拉斯继承法则）。
 
 <!--en:d96ad901-->
-3. Poisson MLE 为 $\bar{X}$，真实方差为 $12/n$，而 Poisson Fisher 信息 $I = 1/\lambda$ 预测 $4/n$——将真实方差低估了 $1 + m/\alpha = 3$ 倍（可由三明治方差 $B/A^2$ 修正）。
+3. 泊松 MLE 为 $\bar{X}$，真实方差为 $12/n$，而泊松费希尔信息 $I = 1/\lambda$ 预测 $4/n$——真实方差是该预测值的 $1 + m/\alpha = 3$ 倍（可由三明治方差 $B/A^2$ 修正）。
 
 <!--en:1d771dd2-->
-::: {.slide title="小结：最大似然、Fisher 信息与 MAP"}
+::: {.slide title="小结：最大似然、费希尔信息与 MAP"}
 
 <!--en:c5a222f8-->
 [核心要点]{.kicker}
@@ -913,10 +913,10 @@ MLE 落在约 $1.9$ 到 $2.2$ 之间，紧贴底线 $2$，而中位数落在 $2.
 | **噪声 $\to$ 训练损失** | $\mathcal{N}(\hat{y}, \sigma^2) \to \mathrm{MSE}$；$\mathrm{Laplace}(\hat{y}, s) \to \mathrm{MAE}$ | 损失函数的选择编码了对目标残差尾部的假设 |
 
 <!--en:700ebf4b-->
-| **得分与 Fisher 信息** | $I(\boldsymbol{\theta}) = \operatorname{Var}[s] = -\mathbb{E}[\nabla^2 \log p(x \mid \boldsymbol{\theta})]$ | 将梯度波动与损失碗的期望曲率联系起来 |
+| **计分与费希尔信息** | $I(\boldsymbol{\theta}) = \operatorname{Var}[s] = -\mathbb{E}[\nabla^2 \log p(x \mid \boldsymbol{\theta})]$ | 将梯度波动与损失碗的期望曲率联系起来 |
 
 <!--en:dc4aaa96-->
-| **渐近正态性与 CRLB** | $\sqrt{n}(\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}^\star) \xrightarrow{d} \mathcal{N}\bigl(\mathbf{0}, I(\boldsymbol{\theta}^\star)^{-1}\bigr)$ | MLE 在 $n \to \infty$ 时达到 Cramér–Rao 方差下界 |
+| **渐近正态性与 CRLB** | $\sqrt{n}(\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}^\star) \xrightarrow{d} \mathcal{N}\bigl(\mathbf{0}, I(\boldsymbol{\theta}^\star)^{-1}\bigr)$ | MLE 在 $n \to \infty$ 时达到克拉美–罗方差下界 |
 
 <!--en:21953d12-->
 | **MAP 估计** | $\operatorname{argmin}_{\boldsymbol{\theta}} [\ell(\boldsymbol{\theta}) - \log p(\boldsymbol{\theta})]$ | 高斯先验导出 $L_2$ 权重衰减（$\lambda = \frac{\sigma^2}{n\tau^2}$）；Beta 加入伪计数 |

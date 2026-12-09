@@ -1,0 +1,4 @@
+- `42eae714`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `53adc8f5`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `f28e32a3`: Tier-1 eponym Shannon -> 香农熵 (§5.3)
+- `4eea0f23`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter

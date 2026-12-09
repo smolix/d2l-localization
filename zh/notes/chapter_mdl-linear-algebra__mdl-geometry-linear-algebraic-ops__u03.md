@@ -1,0 +1,4 @@
+- `3b1a9ff9`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `fe1ec783`: §5.3 Tier-1 eponym: Chebyshev's inequality -> 切比雪夫不等式
+- `caf824ff`: §5.3 Tier-1 eponym: Chebyshev's inequality -> 切比雪夫不等式
+- `9f0ccbbb`: §5.2 keep Latin person name Archimedes in running historical prose

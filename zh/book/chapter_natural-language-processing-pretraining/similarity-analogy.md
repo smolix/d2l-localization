@@ -8,7 +8,7 @@
 ## 加载预训练词向量
 
 <!--en:d21e1b56-->
-以下列出维度为 50、100 和 300 的预训练 GloVe 嵌入，可从[GloVe 网站](https://nlp.stanford.edu/projects/glove/)下载。预训练的 fastText 嵌入有多种语言。这里我们使用可以从[fastText 网站](https://fasttext.cc/)下载 300 维度的英文版本（“wiki.en”）。
+下面列出维度为 50、100 和 300 的预训练 GloVe 嵌入，可从 [GloVe 网站](https://nlp.stanford.edu/projects/glove/)下载。预训练的 fastText 嵌入提供多种语言版本；这里我们使用可从 [fastText 网站](https://fasttext.cc/)下载的 300 维英文版本（“wiki.en”）。
 
 <!--en:682501a4-->
 为了加载这些预训练的 GloVe 和 fastText 嵌入，我们定义了以下 `TokenEmbedding` 类。
@@ -26,7 +26,7 @@
 ## 应用预训练词向量
 
 <!--en:cdc18295-->
-使用加载的 GloVe 向量，我们将通过下面的词相似性和类比任务中来展示词向量的语义。
+下面我们将加载好的 GloVe 向量应用于词相似性和词类比任务，以直观展示这些词向量的语义。
 
 <!--en:ca2c37a3-->
 ### 词相似度
@@ -53,19 +53,19 @@
 让我们使用加载的词向量来验证“male-female”类比。
 
 <!--en:6c5c1ac9-->
-下面完成一个“首都-国家”的类比：“beijing” : “china” :: “tokyo” : “japan”。这说明了预训练词向量中的语义。
+下面完成一个“首都-国家”类比：“beijing”:“china”::“tokyo”:“japan”。这展示了预训练词向量所蕴含的语义。
 
 <!--en:d0181591-->
-另外，对于“bad” : “worst” :: “big” : “biggest”等“形容词-形容词最高级”的比喻，预训练词向量可以捕捉到句法信息。
+对于“bad”:“worst”::“big”:“biggest”这类“形容词-形容词最高级”类比，可以看到预训练词向量能够捕捉句法信息。
 
 <!--en:9eb11b67-->
-为了演示在预训练词向量中捕捉到的过去式概念，我们可以使用“现在式-过去式”的类比来测试句法：“do” : “did” :: “go” : “went”。
+为了展示预训练词向量中捕捉到的过去式概念，我们可以使用“现在式-过去式”类比来测试句法：“do”:“did”::“go”:“went”。
 
 <!--en:30ac03ff-->
 ## 小结
 
 <!--en:6208ca2f-->
-* 在实践中，在大型语料库上预先练的词向量可以应用于下游的自然语言处理任务。
+* 在实践中，在大型语料库上预训练的词向量可以应用于下游的自然语言处理任务。
 
 <!--en:27dbb63c-->
 * 预训练的词向量可以应用于词的相似性和类比任务。
@@ -88,7 +88,7 @@
 <!--en:43802420-->
 1. 词向量会忠实复现训练语料库中存在的关联模式。使用排除查询词本身的 `get_analogy` 版本，汇报“man”:“doctor”::“woman”:? 与“woman”:“nurse”::“man”:? 各自排名前五的候选词；再在 `glove_6b50d` 中另找一组体现社会刻板印象（例如涉及职业或国籍）的类比示例。结合 :numref:`sec_glove` 的共现计数 $x_{ij}$ 解释这类关联是如何产生的，并说明当下游系统将这些词向量用作输入特征时可能造成的一种危害。
 
-   *改编自斯坦福 CS224N [作业 1](https://web.stanford.edu/class/cs224n/assignments/a1_preview/exploring_word_vectors.html) 第 2.7–2.9 题。*
+   *改编自 Stanford CS224N [作业 1](https://web.stanford.edu/class/cs224n/assignments/a1_preview/exploring_word_vectors.html) 第 2.7–2.9 题。*
 
 <!--en:f6a7291f-->
 1. 当词表非常大时，我们怎样才能更快地找到相似的词或完成一个词的类比呢？

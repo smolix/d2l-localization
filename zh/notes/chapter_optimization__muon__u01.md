@@ -1,0 +1,11 @@
+- `7de100ae`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `f0bd4b85`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `16789a4c`: §6/§12.2 Quarto table caption leading ': '
+- `1a572e43`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理'); §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `e600834e`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `c6c95b7f`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理'); §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `29776c00`: §9.2 omit conversational '我们' on slide
+- `e77f880f`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `dab4bb0b`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `90ef9d24`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `4e979f50`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)

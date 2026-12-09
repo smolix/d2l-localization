@@ -1,0 +1,17 @@
+- `81b55e3e`: §2.1/§2.3: move （FID） outside **...** and add space before :cite:
+- `1143fbfe`: §2.1/§2.3: move （KID） outside **...** and add space before :cite:
+- `9afe1c5e`: §2.3: parens outside **...**; §1.1: trim 我们的
+- `ee96e2fa`: §7.1: latent space -> 潜在空间
+- `33782492`: §7.1: latent space -> 潜在空间
+- `2955f868`: §7.1: latent space -> 潜在空间
+- `42f4e159`: §1.1: trim calqued possessive 我们的
+- `5bed6823`: §6: concise impersonal slide register (drop 我们)
+- `db5473ce`: §7.1: latent space -> 潜在空间
+- `59b3813b`: §6: concise impersonal slide register (drop 我们)
+- `97326296`: §7.1: latent space -> 潜在空间
+- `1d3250fe`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `8bc0297f`: §6: concise impersonal slide register (drop 你)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `ffd482b1`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `23db34b8`: §6: Concept Check answer header -> **答案**：
+- `abe10f69`: §1.1/§6: concise slide bullet without 进行

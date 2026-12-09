@@ -1,0 +1,8 @@
+- `bad89039`: §7.1/decisions.md: preconditioning -> 预条件, Schrödinger bridge -> 薛定谔桥; decisions.md: rectified flow -> 矫正流
+- `49172c91`: §1.1: replace empty 进行了分析
+- `6f1d843b`: §1.1: replace 加以阻尼 with direct 抑制; decisions.md/glossary: guidance scale -> 引导强度
+- `f945cc79`: decisions.md/glossary: guidance scale -> 引导强度
+- `d3bf9c07`: §1.1: remove empty 进行 wrapper
+- `ad9f0f6f`: Natural phrasing with 权重
+- `90de5be8`: decisions.md/glossary: guidance scale -> 引导强度
+- `510cb2e1`: §2.1: remove stray ASCII space between Hanzi

@@ -20,13 +20,13 @@
 先从一个具体的 $2 \times 2$ 灰度图像分类问题入手，它包含四个标量像素特征 $x_1, x_2, x_3, x_4$ 和三个类别：猫（$1$）、鸡（$2$）和狗（$3$）。一般地，当共有 $q$ 个类别时，样本的标签是一个整数 $y \in \{1, \ldots, q\}$。
 
 <!--en:5d33f1c5-->
-为了表示无序类别而不强加虚假的数值顺序，统计学家使用*独热编码*（one-hot encoding）：一个向量 $\mathbf{y} \in \{0, 1\}^q$，仅在真实类别对应的分量上取 $1$（$y_y = 1$），其余分量均为 $0$。在三分类示例中，猫对应 $(1, 0, 0)$，鸡对应 $(0, 1, 0)$，狗对应 $(0, 0, 1)$。此时任意两个不同类别之间的欧氏距离都相等，均为 $\sqrt{2}$，而且 $\mathbf{y}$ 本身就是一个合法的概率分布——将全部概率质量集中在真实类别上的退化分布——可以直接与模型预测的概率分布 $\hat{\mathbf{y}}$ 比较。（公式中使用从 $1$ 开始的类别索引 $y$ 和独热向量 $\mathbf{y}$；Python 代码中则直接存储从 $0$ 开始的整数索引。）
+为了表示无序类别而不强加虚假的数值顺序，统计学家使用*独热编码*（one-hot encoding）：向量 $\mathbf{y} \in \{0, 1\}^q$ 仅在真实类别对应分量上取 $1$（$y_y = 1$），其余分量均为 $0$。在三分类示例中，猫对应 $(1, 0, 0)$，鸡对应 $(0, 1, 0)$，狗对应 $(0, 0, 1)$。此时任意两个不同类别间的欧氏距离均为 $\sqrt{2}$；而且 $\mathbf{y}$ 本身就是合法概率分布（质量全集中于真实类别的退化分布），可直接与预测分布 $\hat{\mathbf{y}}$ 比较。（公式中使用从 $1$ 开始的类别索引 $y$ 和独热向量 $\mathbf{y}$；Python 代码中则直接存储从 $0$ 开始的整数索引。）
 
 <!--en:b17f8902-->
 ### 线性分数
 
 <!--en:9ef9269c-->
-为了同时为全部 $q$ 个类别打分，softmax 回归为每个类别 $j \in \{1, \ldots, q\}$ 分配各自的输入特征仿射函数。记 $w_{kj}$ 为连接特征 $k$ 与类别 $j$ 的权重，$b_j$ 为类别 $j$ 的偏置，我们的 $2 \times 2$ 图像分类器计算三个未规范化的分数（*logit*，对数几率，即未规范化的预测分数）：
+为了同时为全部 $q$ 个类别打分，softmax 回归为每个类别 $j \in \{1, \ldots, q\}$ 分配各自的输入特征仿射函数。记 $w_{kj}$ 为连接特征 $k$ 与类别 $j$ 的权重，$b_j$ 为类别 $j$ 的偏置，这个 $2 \times 2$ 图像分类器计算三个未规范化的分数（*logit*，对数几率，即未规范化的预测分数）：
 
 <!--en:4f63acd4-->
 从神经网络的视角看（:numref:`fig_softmaxreg`），softmax 回归是一个具有 $d$ 个输入和 $q$ 个输出单元的单层全连接网络（共 $d \cdot q$ 个权重和 $q$ 个偏置）。
@@ -70,7 +70,7 @@
 3. **最大似然下的简洁梯度**：正如下文所示，softmax 中的指数与似然中的对数相抵消，使损失梯度化简为残差 $\hat{\mathbf{y}} - \mathbf{y}$。
 
 <!--en:5573628b-->
-### 小批量向量化
+### 小批量
 
 <!--en:1b95bf4d-->
 为了对含 $n$ 个样本、$d$ 个特征的小批量做向量化计算，我们将输入堆叠为 $\mathbf{X} \in \mathbb{R}^{n \times d}$，权重整理为 $\mathbf{W} \in \mathbb{R}^{d \times q}$，偏置整理为 $\mathbf{b} \in \mathbb{R}^{1 \times q}$：
@@ -85,7 +85,7 @@
 由于 softmax 保持仿射 logit $o_j = \mathbf{w}_j^\top\mathbf{x} + b_j$ 的排序不变，softmax 回归将输入空间 $\mathbb{R}^d$ 划分为平直边界面围成的凸多面体（:numref:`fig_mdl-clf-decision-regions`）。类别 $j$ 在所有满足 $o_j \geq o_k$（对所有 $k \neq j$）的区域胜出，这恰好是 $q - 1$ 个半空间 $(\mathbf{w}_j - \mathbf{w}_k)^\top\mathbf{x} + (b_j - b_k) \geq 0$ 的交集；相邻类别沿其两个 logit 相等的超平面相接。与线性回归一样，类别之间的边界始终是*平直*超平面；要刻画弯曲或非凸的决策区域，则需要隐藏层（:numref:`chap_perceptrons`）。
 
 <!--en:c4d2f670-->
-![softmax 回归在 $\mathbb{R}^2$ 中的决策区域。左：三分类时，平面被划分为三个凸区域，沿成对 logit 相等的直线相接。右：二分类时，等概率线 $\hat{y}_1 = \sigma(o)$ 是垂直于 $\mathbf{w}_1 - \mathbf{w}_2$ 的平行直线，决策边界位于 $\hat{y}_1 = 1/2$。](../img/mdl-clf-decision-regions.svg)
+![softmax 回归在 $\mathbb{R}^2$ 中的决策区域。左：三分类时，平面划分为三个凸区域，沿成对 logit 相等的直线相接。右：二分类时，等概率线 $\hat{y}_1 = \sigma(o)$ 是垂直于 $\mathbf{w}_1 - \mathbf{w}_2$ 的平行直线，决策边界位于 $\hat{y}_1 = 1/2$。](../img/mdl-clf-decision-regions.svg)
 
 <!--en:35de5731-->
 注意这里的核心结构假设：每个样本从*无序*集合中*恰好属于一个*类别。当同一输入可以同时带有多个标签时（*多标签分类*，multi-label classification），应为每个标签使用独立的二元 sigmoid，而非彼此竞争的 softmax :cite:`Tsoumakas.Katakis.2007`；当类别具有自然排序时（*序数回归*，ordinal regression），则可采用专门的阈值模型利用这种顺序 :cite:`Moon.Smola.Chang.ea.2010`。
@@ -145,10 +145,10 @@
 ### 熵与交叉熵
 
 <!--en:d6790b02-->
-*交叉熵*一词源于 Claude Shannon 的信息论（:numref:`sec_mdl-information_theory`）。当概率为 $p$ 的结果发生时，Shannon 将其*惊异*（surprisal，即信息量）定义为 $-\log p$（用自然对数时单位为*奈特*，用 $\log_2$ 时单位为*比特*，其中 $1\textrm{ nat} = 1/\log 2 \approx 1.44\textrm{ bits}$）。对于 $q$ 个类别上的真实分布 $\mathbf{p} = (p_1, \ldots, p_q)$，期望惊异即为其*熵*（entropy）：
+*交叉熵*一词源于 Claude Shannon 的信息论（:numref:`sec_mdl-information_theory`）。当概率为 $p$ 的结果发生时，Shannon 将其*惊奇度*（surprisal，即信息量）定义为 $-\log p$（用自然对数时单位为*奈特*，用 $\log_2$ 时单位为*比特*，其中 $1\textrm{ nat} = 1/\log 2 \approx 1.44\textrm{ bits}$）。对于 $q$ 个类别上的真实分布 $\mathbf{p} = (p_1, \ldots, p_q)$，期望惊奇度即为其*熵*（entropy）：
 
 <!--en:a40ac07f-->
-其取值范围为 $0$（某一结果必然发生）到 $\log q$（全部 $q$ 个结果等概率发生）。如果观察者改用针对模型分布 $\hat{\mathbf{p}}$ 优化的编码来编码来自 $\mathbf{p}$ 的结果，平均码长（即期望惊异）便是*交叉熵*（cross-entropy）：
+其取值范围为 $0$（某一结果必然发生）到 $\log q$（全部 $q$ 个结果等概率发生）。如果观察者改用针对模型分布 $\hat{\mathbf{p}}$ 优化的编码来编码来自 $\mathbf{p}$ 的结果，平均码长（即期望惊奇度）便是*交叉熵*（cross-entropy）：
 
 <!--en:b3653eaa-->
 由 *Gibbs 不等式*（Gibbs' inequality），$H(\mathbf{p}, \hat{\mathbf{p}}) \geq H(\mathbf{p})$，当且仅当 $\hat{\mathbf{p}} = \mathbf{p}$ 时取等号（两者之差为 Kullback–Leibler 散度 $D_{\mathrm{KL}}(\mathbf{p} \,\|\, \hat{\mathbf{p}}) = H(\mathbf{p}, \hat{\mathbf{p}}) - H(\mathbf{p}) \geq 0$）。将 $H(\mathbf{p}, \hat{\mathbf{p}})$ 与 :eqref:`eq_l_cross_entropy` 对比可见，单样本损失 $l(\mathbf{y}, \hat{\mathbf{y}}) = H(\mathbf{y}, \hat{\mathbf{y}})$ 正是经验标签分布 $\mathbf{y}$ 与预测分布 $\hat{\mathbf{y}}$ 之间的交叉熵。更妙的是，当输入本身存在歧义时——例如一张模糊照片有 $60\%$ 可能是衬衫、$40\%$ 可能是 T 恤——Gibbs 不等式保证了：当且仅当模型报告真实的校准概率 $(0.6, 0.4)$ 而非盲目自信的猜测时，期望交叉熵损失才唯一达到最小。
@@ -250,7 +250,7 @@ softmax 回归为每个类别计算一个仿射 logit $\mathbf{o} = \mathbf{W}^\
     1. 证明 $P(o_k + \gamma_k \leq z) = \exp(-\exp(o_k)\exp(-z))$。
     1. 证明 $P\left(\operatorname{argmax}_i \, (o_i + \gamma_i) = k\right) = \mathrm{softmax}(\mathbf{o})_k$。提示：对 $o_k + \gamma_k$ 的取值取条件，并做换元 $u = \exp(-z)$。
     1. 由此推知，缩放噪声 $\gamma_i \mapsto T\gamma_i$ 即等价于从 $\mathrm{softmax}(\mathbf{o}/T)$ 采样。
-    1. 数值验证你的结论：对 $\mathbf{o} = (1.0, 2.2, 0.3)$ 和 $T \in \{0.25, 1, 4\}$，抽取 $10^5$ 个 $\operatorname{argmax}_i (o_i + T\gamma_i)$ 样本，确认标签频率在蒙特卡罗误差范围内与 $\mathrm{softmax}(\mathbf{o}/T)$ 一致。
+    1. 数值验证上述结论：对 $\mathbf{o} = (1.0, 2.2, 0.3)$ 和 $T \in \{0.25, 1, 4\}$，抽取 $10^5$ 个 $\operatorname{argmax}_i (o_i + T\gamma_i)$ 样本，确认标签频率在蒙特卡罗误差范围内与 $\mathrm{softmax}(\mathbf{o}/T)$ 一致。
    :exlabel:`ex_softmax-regression-gumbel-max-trick`
 
 <!--en:50084103-->
@@ -453,13 +453,13 @@ softmax 保持 logit 排序，因此类别 $j$ 在所有 $k \neq j$ 满足 $o_j 
 - **全局凸性**：logit 海森矩阵 $\nabla^2_{\mathbf{o}}\, l = \mathrm{diag}(\hat{\mathbf{y}}) - \hat{\mathbf{y}}\hat{\mathbf{y}}^\top \succeq \mathbf{0}$ 是类别协方差矩阵，因此 $L(\mathbf{W}, \mathbf{b})$ 全局凸。
 
 <!--en:07b3daa1-->
-::: {.slide title="信息论视角：惊异、熵与 KL 散度"}
+::: {.slide title="信息论视角：惊奇度、熵与 KL 散度"}
 
 <!--en:aada7e2a-->
 [为何称为交叉熵]{.kicker}
 
 <!--en:88616b71-->
-在 Shannon 信息论中，概率为 $p$ 的事件携带**惊异** $-\log p$：
+在 Shannon 信息论中，概率为 $p$ 的事件携带**惊奇度** $-\log p$：
 
 <!--en:fa1a23c8-->
 - **分解为熵加 KL 散度**：
@@ -496,7 +496,7 @@ softmax 保持 logit 排序，因此类别 $j$ 在所有 $k \neq j$ 满足 $o_j 
 交叉熵在 $m > 0$ 时仍持续下降，即使全部决策已正确，最小化它仍会把预测概率推向 $0$ 和 $1$：
 
 <!--en:48caf8af-->
-- **线性可分数据上的权重失控**：若 $(\mathbf{W}, \mathbf{b})$ 将全部训练点分类正确（$m^{(i)} > 0$），令 $c \to \infty$ 缩放 $(c\mathbf{W}, c\mathbf{b})$ 可使损失无界趋于 $0$ 且不改变边界；权重衰减（$\frac{\lambda}{2}\|\mathbf{W}\|_F^2$）恢复有限极小点。
+- **线性可分数据上的权重失控**：若 $(\mathbf{W}, \mathbf{b})$ 将全部训练点分类正确（$m^{(i)} > 0$），令 $c \to \infty$ 缩放 $(c\mathbf{W}, c\mathbf{b})$ 可使损失无界趋于 $0$ 且不改变决策边界；权重衰减（$\frac{\lambda}{2}\|\mathbf{W}\|_F^2$）恢复有限极小点。
 
 <!--en:2ab1d826-->
 - **温度缩放**：softmax 前将 logit 除以 $T > 0$：

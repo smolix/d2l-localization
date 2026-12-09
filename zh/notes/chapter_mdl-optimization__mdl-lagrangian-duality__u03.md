@@ -1,0 +1,10 @@
+- `c38c6829`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `c4a5b3e5`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `3a522141`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `bce1c70c`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `325d14fc`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter; Capitalize Lasso (decisions.md)
+- `dd0b2ccc`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `8760bba9`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `f59a4c1d`: Tier-1 eponym Shannon -> 香农熵 (§5.3)
+- `c9be4cad`: Tier-1 eponym Shannon -> 香农熵 (§5.3)
+- `57672f7c`: Place parenthetical outside bold slide lead-in (§2.3, §6)

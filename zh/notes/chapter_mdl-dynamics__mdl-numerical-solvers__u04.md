@@ -1,0 +1,3 @@
+- `397ebff9`: §9.2 Canonical slide title '概念自测：'
+- `26a317d8`: §9.2 Canonical kicker '[概念自测]{.kicker}' for '[Concept Check]'
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'

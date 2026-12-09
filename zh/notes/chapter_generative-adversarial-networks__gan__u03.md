@@ -1,0 +1,14 @@
+- `df5e90a9`: §7.1: latent variable -> 潜在变量
+- `3a3e1670`: §1.1: remove empty 进行 wrapper
+- `ebbd189e`: §2.3: place Chinese full stop outside *...*
+- `33c6ce76`: §7.3 #2: 二元分类器; §1.1/§6: concise slide title without 进行
+- `6b3b477e`: §2.3: move parenthetical outside **...**
+- `b99296f0`: Restore 'giving 20x more weight' (权重)
+- `9fb666c0`: Align 'drop half the dataset' with 数据集
+- `1baf7ead`: §6: concise impersonal slide register (drop 我们)
+- `cb51a299`: Align 'explained variance R^2' with 可解释方差
+- `443611b0`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `c0662d79`: §6: concise impersonal slide register (drop 你)
+- `bb3f1034`: Restore 'leaky-ReLU activations with tanh units'
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `28de8998`: §2.1/§2.2: use full-width comma between inline math spans in Chinese table cell

@@ -47,7 +47,7 @@
 ### 无海森优化与无鞍牛顿法
 
 <!--en:77d9f5b1-->
-为了在不显式构造 $d \times d$ 海森矩阵的前提下将二阶方法用于深度网络，**无海森优化** :cite:`Martens.2010` 在半正定高斯–牛顿矩阵上利用海森–向量积（:numref:`subsec_mdl-hvp`）以共轭梯度近似求解 $\mathbf{H}\mathbf{d} = -\mathbf{g}$；而**无鞍牛顿法** :cite:`Dauphin.Pascanu.Gulcehre.ea.2014` 在低维克雷洛夫子空间上用 $|\mathbf{H}|^{-1}$ 预处理，使负曲率方向排斥而非吸引迭代点。
+为了在不显式构造 $d \times d$ 海森矩阵的前提下将二阶方法用于深度网络，**无海森优化** :cite:`Martens.2010` 在半正定高斯–牛顿矩阵上利用海森–向量积（:numref:`subsec_mdl-hvp`）以共轭梯度近似求解 $\mathbf{H}\mathbf{d} = -\mathbf{g}$；而**无鞍牛顿法** :cite:`Dauphin.Pascanu.Gulcehre.ea.2014` 在低维 Krylov 子空间上用 $|\mathbf{H}|^{-1}$ 预条件，使负曲率方向排斥而非吸引迭代点。
 
 <!--en:c6c4d065-->
 ### 随机收敛速率与方差缩减
@@ -59,13 +59,13 @@
 ## 矩阵与结构化优化器
 
 <!--en:97ac58c1-->
-* **自然梯度、K-FAC 与 SOAP**：**自然梯度** :cite:`Amari.1998` 用逆费希尔信息矩阵预处理更新，在输出分布空间中度量步长。**K-FAC** :cite:`Martens.Grosse.2015` 将逐层费希尔块近似为输入协方差与输出梯度协方差的克罗内克积（:numref:`subsec_mdl-preconditioning-ladder`），而 **SOAP** :cite:`Vyas.Morwani.Zhao.ea.2024` 在 Shampoo 左右预条件子 :cite:`Gupta.Koren.Singer.2018` 的特征基中运行 Adam。
+* **自然梯度、K-FAC 与 SOAP**：**自然梯度** :cite:`Amari.1998` 用逆费希尔信息矩阵预条件更新，在输出分布空间中度量步长。**K-FAC** :cite:`Martens.Grosse.2015` 将逐层费希尔块近似为输入协方差与输出梯度协方差的 Kronecker 积（:numref:`subsec_mdl-preconditioning-ladder`），而 **SOAP** :cite:`Vyas.Morwani.Zhao.ea.2024` 在 Shampoo 左右预条件子 :cite:`Gupta.Koren.Singer.2018` 的特征基中运行 Adam。
 
 <!--en:5efd2c20-->
-* **理解与缩放 Muon**：:citet:`Wang.Zhang.Li.ea.2025` 将 Muon 相比 AdamW 的加速归因于尾部特征上的关联记忆投影（注意力值/输出矩阵与 MLP 矩阵），呼应了 Adam 在低频词元上胜过 SGD 的优势 :cite:`Kunstner.Chen.Lavington.ea.2023,Kunstner.Yadav.Milligan.ea.2024`；:citet:`Shah.Polloreno.Stratos.ea.2025` 则发现 Muon 在比 AdamW 更大的批量下仍保持高数据效率。**Scion** :cite:`Pethick.Xie.Antonakopoulos.ea.2025` 将算子范数最速下降推广至每一层（包括嵌入层与读出头），无需回退到 AdamW。
+* **理解与缩放 Muon**：:citet:`Wang.Zhang.Li.ea.2025` 将 Muon 相比 AdamW 的加速归因于尾部特征上的关联记忆投影（注意力值/输出矩阵与 MLP 矩阵），呼应了 Adam 在低频词元上胜过 SGD 的优势 :cite:`Kunstner.Chen.Lavington.ea.2023,Kunstner.Yadav.Milligan.ea.2024`；:citet:`Shah.Polloreno.Stratos.ea.2025` 则发现 Muon 在比 AdamW 更大的批量大小下仍保持高数据效率。**Scion** :cite:`Pethick.Xie.Antonakopoulos.ea.2025` 将算子范数最速下降推广至每一层（包括嵌入层与读出头），无需回退到 AdamW。
 
 <!--en:88a4ea64-->
-* **高效与分布式正交化**：**Polar Express** :cite:`Amsel.Persson.Musco.ea.2026` 与 :citet:`Cesista.You.Jordan.2025` 优化了逐步牛顿–舒尔茨多项式系数（:numref:`fig_opt_ns_maps`），:citet:`Kim.Oh.2026` 分析了不精确 $q$ 步正交化下的收敛性，而 **Dion** :cite:`Ahn.Xu.Abreu.ea.2025` 对低秩动量近似做正交化，以降低分片训练中的跨设备通信开销。
+* **高效与分布式正交化**：**Polar Express** :cite:`Amsel.Persson.Musco.ea.2026` 与 :citet:`Cesista.You.Jordan.2025` 优化了逐步 Newton–Schulz 多项式系数（:numref:`fig_opt_ns_maps`），:citet:`Kim.Oh.2026` 分析了不精确 $q$ 步正交化下的收敛性，而 **Dion** :cite:`Ahn.Xu.Abreu.ea.2025` 对低秩动量近似做正交化，以降低分片训练中的跨设备通信开销。
 
 <!--en:aa166138-->
 ## 调度、平均与大规模基准

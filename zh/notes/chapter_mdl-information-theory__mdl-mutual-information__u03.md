@@ -1,0 +1,4 @@
+- `ebfc90b1`: Align glossary term '拉格朗日函数' and remove spurious space (§2.3/§5)
+- `db6dcac7`: Remove spurious space after full-width punctuation (§2.3)
+- `babea475`: Remove spurious space after full-width punctuation (§2.3)
+- `3e0b5023`: Compact slide_title preserving '1' (§6)

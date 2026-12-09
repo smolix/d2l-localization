@@ -1,0 +1,6 @@
+- `65e47e36`: §3.3: lowercase common noun phrase in body gloss
+- `875825fc`: Align 'The shape changes gradually' with 形状
+- `05f31c43`: §7.1: latent space -> 潜在空间
+- `567c26bf`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `6b539ce5`: §6: concise impersonal slide register (drop 你)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：

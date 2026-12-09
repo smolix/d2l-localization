@@ -1,0 +1,3 @@
+- `8995d7f6`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `da278d8b`: §4: use ～ for numeric ranges in Chinese prose
+- `48baa9c3`: §1.1: remove empty 加以 wrapper; decisions.md: training/design recipe -> 方案 (avoid 配方)

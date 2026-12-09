@@ -1,0 +1,3 @@
+- `f65f7f1c`: §6/§12.2: table caption must begin with ASCII ': '
+- `66b6e921`: §7.1: latent variable -> 潜在变量
+- `8ff341bf`: §2.3: move parenthetical outside **...**

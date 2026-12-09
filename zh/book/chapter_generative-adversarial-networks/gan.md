@@ -2,7 +2,7 @@
 # 生成对抗网络
 
 <!--en:46798c9f-->
-:citet:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` 通过将生成器网络与一个二分类器（称为*判别器*或*评判器*）配对，提出了*生成对抗网络*（GAN）。该分类器学习区分真实数据与生成样本，非常类似于 :numref:`subsec_covariate-shift-correction` 中用于协变量偏移校正的域分类器。
+:citet:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` 通过将生成器网络与一个二元分类器（称为*判别器*或*评判器*）配对，提出了*生成对抗网络*（GAN）。该分类器学习区分真实数据与生成样本，非常类似于 :numref:`subsec_covariate-shift-correction` 中用于协变量偏移校正的域分类器。
 
 <!--en:7c902b45-->
 两个基本问题随之而来：
@@ -35,13 +35,13 @@
 ### 区分真实样本与生成样本
 
 <!--en:3fda64e0-->
-*双样本检验*用于判断两组样本是否来自同一分布，而实现它的一种自然方式就是训练二分类器来分离这两组样本。GAN 正是借助该分类器为生成器提供梯度。令 $y \sim \textrm{Bernoulli}(\tfrac12)$ 为均衡来源标签：若 $y = 1$，我们从数据分布采样 $x \sim p$；若 $y = 0$，我们从生成器分布采样 $x \sim q$。样本 $x$ 的边缘分布为均衡混合 $m = (p + q)/2$。
+*双样本检验*用于判断两组样本是否来自同一分布，而实现它的一种自然方式就是训练二元分类器来分离这两组样本。GAN 正是借助该分类器为生成器提供梯度。令 $y \sim \textrm{Bernoulli}(\tfrac12)$ 为均衡来源标签：若 $y = 1$，我们从数据分布采样 $x \sim p$；若 $y = 0$，我们从生成器分布采样 $x \sim q$。样本 $x$ 的边缘分布为均衡混合 $m = (p + q)/2$。
 
 <!--en:42b4cb5e-->
-*评判器*（或*判别器*）是一个函数 $D: \mathcal{X} \to \mathbb{R}$，它输出*真实度 logit*，使得 $\sigma(D(x)) = 1/(1 + e^{-D(x)})$ 估计后验概率 $P(y = 1 \mid x)$。沿用 :citet:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` 的命名，我们的代码对判别器网络使用 `net_D` 与 `update_D`，正文则同时使用*评判器*一词，以涵盖本章后文出现的非概率打分网络。（注意，GAN 中的评判器不同于演员–评论员强化学习中的价值函数评论员，见 :numref:`sec_actorcritic`。）
+*评判器*（或*判别器*）是一个函数 $D: \mathcal{X} \to \mathbb{R}$，它输出*真实度 logit*，使得 $\sigma(D(x)) = 1/(1 + e^{-D(x)})$ 估计后验概率 $P(y = 1 \mid x)$。沿用 :citet:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` 的命名，本书代码对判别器网络使用 `net_D` 与 `update_D`，正文则同时使用*评判器*一词，以涵盖本章后文出现的非概率打分网络。（注意，GAN 中的评判器不同于演员–评论员强化学习中的价值函数评论员，见 :numref:`sec_actorcritic`。）
 
 <!--en:ccf16978-->
-如 :numref:`fig_gan` 所示，训练在两个网络之间交替进行：更新判别器以分离真实小批量与生成小批量，再通过判别器反向传播梯度来更新生成器，使其样本更难被判为伪造。
+如 :numref:`fig_gan` 所示，两个网络交替训练：更新判别器以分离真实小批量与生成小批量，再通过判别器反向传播梯度来更新生成器，使其样本更难被判为伪造。
 
 <!--en:42fe6a92-->
 ![对抗训练。生成器 $G$ 将潜在采样 $z$ 映射为生成样本，评判器 $D$ 同时对生成样本与真实样本打分。评判器在真实数据上最大化分数、在生成样本上最小化分数，而生成器利用经 $D$ 反传的梯度使两个分布难以区分。](../img/mdl-gan-architecture.svg)
@@ -62,7 +62,7 @@
 固定生成器分布 $q$ 时，最大化 :eqref:`eq_gan_V` 在各个 $x$ 上逐点解耦。在每个点 $x$ 处，被积函数为 $p(x) \log \sigma(D(x)) + q(x) \log \sigma(-D(x))$。记 $u = \sigma(D(x)) \in (0, 1)$，通过一阶条件 $p/u = q/(1-u)$ 最大化严格凹函数 $p \log u + q \log(1-u)$，可得唯一最优解：
 
 <!--en:528a3953-->
-可见，最优判别器输出贝叶斯后验 $P(y = 1 \mid x)$，其 logit $D^\star(x)$ 恰好等于*对数密度比* $\lambda(x) = \log \rho(x)$，其中 $\rho(x) = p(x)/q(x)$。即便 $q(x)$ 没有闭式密度，二分类也能直接从样本中估计 $\log(p/q)$。此外，对数损失目标唯一确定了 $D^\star$ 的加性常数：将 $D^\star$ 平移任意非零常数 $b$ 都会严格降低 $V$（练习 :exref:`ex_gan-log-loss-game-identifies`），因此 $D^\star(x) > 0$ 当且仅当 $p(x) > q(x)$。
+可见，最优判别器输出贝叶斯后验 $P(y = 1 \mid x)$，其 logit $D^\star(x)$ 恰好等于*对数密度比* $\lambda(x) = \log \rho(x)$，其中 $\rho(x) = p(x)/q(x)$。即便 $q(x)$ 没有闭式密度，二元分类也能直接从样本中估计 $\log(p/q)$。此外，对数损失目标唯一确定了 $D^\star$ 的加性常数：将 $D^\star$ 平移任意非零常数 $b$ 都会严格降低 $V$（练习 :exref:`ex_gan-log-loss-game-identifies`），因此 $D^\star(x) > 0$ 当且仅当 $p(x) > q(x)$。
 
 <!--en:92e3c159-->
 例如，对于两个单位方差高斯分布 $p = \mathcal{N}(0, 1)$ 与 $q = \mathcal{N}(\mu, 1)$，最优 logit 是 $x$ 的仿射函数：
@@ -140,7 +140,7 @@
 将 $D$ 固定在 $\lambda$ 时，右端第一项关于 $q$ 的梯度与反向 KL 散度 $D_{\textrm{KL}}(q \,\|\, p) = \mathbb{E}_q[\log(q/p)]$ 相同，而第二项是极小极大损失的相反数，由包络定理可知其梯度等于 $2\,\mathrm{JS}(p, q) = D_{\textrm{KL}}(p \,\|\, m) + D_{\textrm{KL}}(q \,\|\, m)$ 的梯度 :cite:`Arjovsky.Bottou.2017`（练习 :exref:`ex_gan-generator-weight-divergences`）。利用 $\log(q/p) - \log(q/m) = \log(m/p)$ 与 $p + q = 2m$ 合并积分，可得：
 
 <!--en:ea30af27-->
-因此，面对最优评判器时，非饱和生成器下降的是 $2\,D_{\textrm{KL}}(m \,\|\, p)$，即*软化反向 KL 散度* :cite:`Shannon.Poole.Mariooryad.ea.2020`，它同样以 $q = p$ 为唯一全局极小点。
+因此，面对最优评判器时，非饱和生成器下降的是 $2\,D_{\textrm{KL}}(m \,\|\, p)$，即*软化反向 KL 散度* :cite:`Shannon.Poole.Mariooryad.ea.2020`，它同样以 $q = p$ 为唯一全局最小值。
 
 <!--en:a3b6bde0-->
 观察 $2\,D_{\textrm{KL}}(m \,\|\, p)$ 可以发现两类误差受到的惩罚极不对称：
@@ -212,7 +212,7 @@
 为检验训练好的判别器是否准确恢复了 $\lambda(x) = \log(p(x)/q(x))$（:eqref:`eq_gan_dstar`），我们固定一个生成器 $q$，令 $A_q = [[1, 2], [-0.5, 0.5]]$ 且 $\mu_q = (1.5, 1.5)$（$D_{\textrm{KL}}(q \,\|\, p) \approx 3.4$ 奈特），并针对这个冻结的 $q$ 从头训练一个新判别器 2,000 步。
 
 <!--en:245493a6-->
-我们在 200 个真实点与 200 个生成点上同时计算判别器 logit $D(x)$ 与精确对数密度比 $\lambda(x)$，并报告二者的相关系数与决定系数 $R^2$。
+我们在 200 个真实点与 200 个生成点上同时计算判别器 logit $D(x)$ 与精确对数密度比 $\lambda(x)$，并报告二者的相关系数与可解释方差（决定系数）$R^2$。
 
 <!--en:7e9cb07c-->
 将 200 个真实样本与 200 个生成样本上的评判器 logit `D_out` 对精确对数密度比 `lam` 作图，即可直观看到 $D(x)$ 与恒等线 $D = \lambda$ 的贴合程度：
@@ -278,7 +278,7 @@
 
 <!--en:df5e90a9-->
 1. **零测度支集**。
-    1. 具有一维潜变量 $z \in \mathbb{R}$ 的生成器 $G(z) = z v + \mu_q$ 将样本分布在 $\mathbb{R}^2$ 中的一条直线上。证明对于二维高斯数据分布 $p = \mathcal{N}(\mu_p, A^\top A)$，无论 $v$ 与 $\mu_q$ 取何值，均有 $\mathrm{JS}(p, q) = \log 2$。
+    1. 具有一维潜在变量 $z \in \mathbb{R}$ 的生成器 $G(z) = z v + \mu_q$ 将样本分布在 $\mathbb{R}^2$ 中的一条直线上。证明对于二维高斯数据分布 $p = \mathcal{N}(\mu_p, A^\top A)$，无论 $v$ 与 $\mu_q$ 取何值，均有 $\mathrm{JS}(p, q) = \log 2$。
     1. 证明对于 1,000 个训练点的经验分布 $\hat p$ 以及任意连续密度 $q$（包括 $q = p$），均有 $\mathrm{JS}(\hat p, q) = \log 2$。
     1. 对 $\kappa$-Lipschitz 评判器 $D$，利用 Kantorovich–Rubinstein 对偶（:numref:`sec_mdl-optimal-transport`）证明：在 :eqref:`eq_gan_V` 中将 $p$ 替换为 $\hat p$ 时，$V(D)$ 的变化至多为 $\kappa\, W_1(\hat p, p)$。为何限制 Lipschitz 常数能让在经验样本上的训练变得有意义？
    :exlabel:`ex_gan-measure-zero-supports`
@@ -292,7 +292,7 @@
 
 <!--en:3a3e1670-->
 1. [code] **Fashion-MNIST 生成器的类别覆盖度**。●
-    1. 在 Fashion-MNIST 上训练 LeNet（:numref:`sec_lenet`），对来自 `net_G_img` 的 1,000 个样本进行分类，并将预测类别直方图与均匀数据分布对比。
+    1. 在 Fashion-MNIST 上训练 LeNet（:numref:`sec_lenet`），分类来自 `net_G_img` 的 1,000 个样本，并将预测类别直方图与均匀数据分布对比。
     1. 对训练 5 轮和 40 轮的生成器重复上述实验。更长的训练是否使类别分布更均匀？
     1. 当部分生成图像模糊或语义不清时，强制归入 10 个类别会对直方图造成何种偏差？将你的发现与模式遗漏（:numref:`subsec_gan_mode_dropping`）联系起来。
    :exlabel:`ex_gan-class-coverage`
@@ -304,7 +304,7 @@
     1. 确定 $w_{\textrm{sat}}$、$w = 1$、$w(t) = e^t$ :cite:`Goodfellow.2016` 以及 $w_{\textrm{ns}}$（:citet:`Arjovsky.Bottou.2017` 定理 2.5）各自对应的散度。
     1. 利用 :eqref:`eq_gan_ns_divergence` 计算当 $p$ 有 $K$ 个等权不相交模式而 $q$ 仅覆盖其中一个模式时的 $2\,D_{\textrm{KL}}(m \,\|\, p)$，并将其随 $K$ 的增长速度与 $D_{\textrm{KL}}(q \,\|\, p) = \log K$ 作比较。
 
-   *改编自 Stefano Ermon 与 Aditya Grover 的 [CS236: Deep Generative Models](https://cs236.stanford.edu)。*
+   *改编自 Stefano Ermon 与 Aditya Grover 的 [CS236: Deep Generative Models](https://cs236.stanford.edu)*。
    :exlabel:`ex_gan-generator-weight-divergences`
 
 <!--en:cf73283c-->
@@ -335,13 +335,13 @@
 - **高似然 $\neq$ 样本逼真（Theis 等，2016）**：混合分布 $\tilde{p}(x) = 0.01\,p_{\textrm{data}}(x) + 0.99\,p_{\textrm{noise}}(x)$ 满足 $\log \tilde{p}(x) \ge \log p_{\textrm{data}}(x) - \log 100$，距真实分布至多差 **$4.6$ 奈特**，却产出 **$99\%$ 噪声**。
 
 <!--en:33c6ce76-->
-::: {.slide title="借助二分类器进行双样本比较"}
+::: {.slide title="借助二元分类器做双样本比较"}
 
 <!--en:e6b8ea39-->
 [极小极大架构]{.kicker}
 
 <!--en:6b3b477e-->
-正如域分类器可检测训练与测试输入之间的协变量偏移，GAN 训练一个二元**判别器（评判器）** $D: \mathcal{X} \to \mathbb{R}$ 来分离真实数据与生成样本：
+正如域分类器可检测训练与测试输入之间的协变量偏移，GAN 训练一个二元**判别器**（评判器）$D: \mathcal{X} \to \mathbb{R}$ 来分离真实数据与生成样本：
 
 <!--en:f8be1a3c-->
 - **均衡混合协议**：抽取来源标签 $y \sim \textrm{Bernoulli}(\frac{1}{2})$。若 $y = 1$，采样 $x \sim p$（真实数据）；若 $y = 0$，采样 $x' = G(z) \sim q$（生成器）。汇总样本服从 $m(x) = \frac{1}{2}(p(x) + q(x))$。
@@ -435,7 +435,7 @@
 <!--en:b99296f0-->
 - **非饱和损失**（$\min_\theta -\mathbb{E}_z[\log \sigma(D(x'))]$）：
   $$\nabla_\theta \mathcal{L}_{\textrm{ns}} = -\mathbb{E}_z\Big[\underbrace{\sigma(-D(x'))}_{w_{\textrm{ns}}(x')}\,\nabla_\theta D(G_\theta(z))\Big]$$
-  对被拒样本，$w_{\textrm{ns}}(x') \to 1$（$w_{\textrm{ns}}/w_{\textrm{sat}} = e^{-D(x')}$，在 $D = -3$ 时大 $20\times$，在 $D = -5$ 时大 $148\times$）。
+  对被拒样本，$w_{\textrm{ns}}(x') \to 1$（$w_{\textrm{ns}}/w_{\textrm{sat}} = e^{-D(x')}$，在 $D = -3$ 时权重高出 $20\times$，在 $D = -5$ 时大 $148\times$）。
 
 <!--en:daae955c-->
 ::: {.slide title="非饱和损失的等效散度"}
@@ -458,7 +458,7 @@
 <!--en:9fb666c0-->
 - **丢掉 2 个等权模式中的 1 个（模式 1 上 $q = 2p$，模式 2 上 $q = 0$）**：
   - 最大似然 $D_{\textrm{KL}}(p \,\|\, q) = \infty$ 严格禁止遗漏模式。
-  - 非饱和 GAN 丢掉一半数据仅付出 $2\,D_{\textrm{KL}}(m \,\|\, p) \approx 0.262$ 奈特（$\mathrm{JS} \approx 0.216$ 奈特）。
+  - 非饱和 GAN 丢掉一半数据集仅付出 $2\,D_{\textrm{KL}}(m \,\|\, p) \approx 0.262$ 奈特（$\mathrm{JS} \approx 0.216$ 奈特）。
 
 <!--en:597c5f0a-->
 - **局部恢复梯度为零**：在被覆盖模式上，$D^\star(x) = \log(p/2p) = -\log 2$ 在 $\operatorname{supp}(q)$ 上为常数，因此 $\nabla_x D^\star(G(z)) = \mathbf{0}$，无法将样本拉向缺失模式。
@@ -521,7 +521,7 @@
 [闭式验证]{.kicker}
 
 <!--en:1baf7ead-->
-为定量检验理论预测，我们按 $x = zA + b$（$z \sim \mathcal{N}(0, I_2)$）生成 $1{,}000$ 个点使 $p = \mathcal{N}(b, A^\top A)$，并训练单线性层 $G(z) = zA_q + \mu_q$：
+为定量检验理论预测，按 $x = zA + b$（$z \sim \mathcal{N}(0, I_2)$）生成 $1{,}000$ 个点使 $p = \mathcal{N}(b, A^\top A)$，并训练单线性层 $G(z) = zA_q + \mu_q$：
 
 <!--en:4ab4f9f3-->
 - **精确闭式高斯 $q$**：由于 $G$ 为线性，每一步训练中 $q = \mathcal{N}(\mu_q, A_q^\top A_q)$ 都具有精确的均值与协方差——尽管训练全程从未计算 $q(x)$。
@@ -554,7 +554,7 @@
 冻结一个扰动生成器 $q$（$D_{\textrm{KL}}(q \,\|\, p) \approx 3.4$ 奈特），针对它从头训练 leaky-ReLU 评判器 $2{,}000$ 步，检验 $D(x)$ 是否恢复解析对数密度比 $\lambda(x) = \log(p(x)/q(x))$：
 
 <!--en:cb51a299-->
-- **样本重叠区高精度吻合**：在 $200$ 个真实点与 $200$ 个生成点上，$D(x)$ 与 $\lambda(x)$ 的相关系数 $\approx 0.98$，决定系数 $R^2 > 0.90$：
+- **样本重叠区高精度吻合**：在 $200$ 个真实点与 $200$ 个生成点上，$D(x)$ 与 $\lambda(x)$ 的相关系数 $\approx 0.98$，可解释方差 $R^2 > 0.90$：
 
 <!--en:a05c970d-->
 - **极端负尾部为何趋平（$\lambda \ll 0$）**：分段线性的 leaky-ReLU 网络在尾部仅做线性外推而非二次外推；且当 $D(x') \ll 0$ 时，评判器的对数损失梯度 $\sigma(D(x')) \approx e^{D(x')}$ 趋近于零。
@@ -596,13 +596,13 @@
 - **诊断模糊性**：缺乏闭式密度时，单靠损失曲线无法区分生成质量不足、评判器记忆训练集或服饰类别遗漏。
 
 <!--en:443611b0-->
-::: {.slide title="概念检验：最优评判器与梯度权重"}
+::: {.slide title="概念自测：最优评判器与梯度权重"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:c0662d79-->
-检验你对经典极小极大 GAN 分析的理解：
+自测对经典极小极大 GAN 分析的理解：
 
 <!--en:5b39da61-->
 1. **梯度权重之比**：某生成样本获得判别器 logit $D(x') = -5$。在非饱和损失下，其逐样本梯度权重是饱和极小极大损失下的多少倍？
@@ -611,10 +611,10 @@
 2. **解读平衡评判器损失**：训练结束时，判别器损失为 $2\log 2 \approx 1.386$。这能否证明生成器分布 $q$ 已匹配数据分布 $p$？
 
 <!--en:bb3f1034-->
-3. **饱和评判器隐藏单元**：若在远距离起点高斯问题中将评判器的 leaky-ReLU 替换为 $\tanh$，为何连非饱和生成器也会停滞？
+3. **饱和评判器隐藏单元**：若在远距离起点高斯问题中将评判器的 leaky-ReLU 激活值替换为 $\tanh$ 单元，为何连非饱和生成器也会停滞？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:e9aab23e-->
 1. 权重之比为 $\frac{w_{\textrm{ns}}(x')}{w_{\textrm{sat}}(x')} = \frac{\sigma(-D(x'))}{\sigma(D(x'))}$ $= e^{-D(x')} = e^5 \approx \mathbf{148.4\times}$（在 $D(x') = -3$ 时为 $e^3 \approx 20.1\times$）。
@@ -647,7 +647,7 @@
 | **饱和 $G$ 权重** | $w_{\textrm{sat}}(x') = \sigma(D(x'))$ | $D = 0$ 时 $w_{\textrm{sat}} = \frac{1}{2}$ | $D(x') \ll 0$ 时按 $e^{D(x')} \to 0$ 衰减；远离数据时停滞 |
 
 <!--en:28de8998-->
-| **非饱和 $G$ 损失** | $-\mathbb{E}_z[\log\sigma(D(G(z)))]$, $\;w_{\textrm{ns}}(x') = \sigma(-D(x'))$ | 在 $D^\star$ 处沿 $2\,D_{\textrm{KL}}(m \,\|\, p)$ 下降 | $D(x') \ll 0$ 时保持单位权重；实践标准选择 |
+| **非饱和 $G$ 损失** | $-\mathbb{E}_z[\log\sigma(D(G(z)))]$，$\;w_{\textrm{ns}}(x') = \sigma(-D(x'))$ | 在 $D^\star$ 处沿 $2\,D_{\textrm{KL}}(m \,\|\, p)$ 下降 | $D(x') \ll 0$ 时保持单位权重；实践标准选择 |
 
 <!--en:96f1a3b9-->
 | **模式遗漏** | $q$ 仅覆盖 $p$ 的部分模式 | 丢掉一半 $p$ 仅耗费 $\approx 0.26$ 奈特 | 被覆盖模式上 $\nabla_x D^\star = \mathbf{0}$，无拉力指向缺失模式 |

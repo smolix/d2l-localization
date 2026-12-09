@@ -1,0 +1,6 @@
+- `2a9162ec`: §6/§12.2 add required ASCII space after leading Quarto table caption colon ': '
+- `b787eadd`: §4 avoid 缩小 N×; §2.3 numeric range ～
+- `4cd5dd58`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `5b29ceba`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `4eaa1cad`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `4e181a9c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

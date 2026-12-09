@@ -1,0 +1,3 @@
+- `274230d2`: Trim empty 进行对比 -> 对比了 (§1.2/§7.2)
+- `b07e8d6b`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `e99a2684`: Place parenthetical outside bold slide lead-in (§2.3, §6)

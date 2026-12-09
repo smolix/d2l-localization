@@ -1,0 +1,31 @@
+- `e2839387`: §7.1 Unify '全分片数据并行' -> '完全分片数据并行' (FSDP)
+- `00a1b670`: §3.2 Align 'batch size' to canonical '批量大小'
+- `4b9e61de`: §6 Replace 'vs.' with '与' on slide cover
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `a10504d6`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `049fa70e`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `021cf049`: §7.1/§2.3 Canonical '完全分片数据并行' and parenthetical outside **...**
+- `e65169f9`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7a5961de`: §6 Replace 'vs.' with '与' in slide_title
+- `2b492f7e`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `8969e8c6`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7dd7bf96`: §6 Replace 'vs.' with '与' on slide
+- `5faef273`: §2.3/§12.3 Fix CommonMark CJK flanking delimiter collision by moving parenthetical outside **...**
+- `83d4d72a`: §6 Replace 'vs.' in slide_title
+- `a9bf4ba1`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `c26dbe97`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `966b2c09`: §6 Replace 'vs.' with '对比' in slide_title
+- `5c1dbd2b`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `61b01a6c`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `fb57d3ee`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `858b6f84`: §6 Replace 'vs.' with '对比' in slide_title
+- `3ab8c8de`: §3.1/§7.1 Use canonical 'Roofline' instead of '屋顶线'
+- `64d40f17`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `f3656b79`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `fe21b2ca`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `d4c6663d`: §3.3/§6 Strip unprompted English gloss '（rank）' on slide
+- `0cbe457f`: §9.2 Canonical slide title '概念自测：'
+- `ea89a84b`: §9.2 Canonical slide title '概念自测：'
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `228b99e7`: §7.1 Use '准确率' for accuracy (reserve '精度' for floating-point precision)
+- `f3292fb3`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

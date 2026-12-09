@@ -8,3 +8,10 @@
 - 82249589: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
 - 79d50f4d: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
 - 780dc96a: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
+- `2eb0d8a2`: Fix mistranslation of 'steam' as '气体' and keep English example words aligned with tab_glove
+- `11aaf0bf`: Fix broken '*多重集 *' emphasis space and mistranslation '该索引允许'
+- `54088f08`: Fix '间隔' -> '区间' for mathematical interval
+- `5d8830a4`: Fix wrong '整合代码' ('Putting all things together' in mathematical derivation)
+- `64874a3c`: Add required space after leading Quarto table caption colon ': '
+- `6be9b6cd`: Fix ungrammatical '可以来解释'
+- `fc975f42`: Use full-width parentheses around :eqref: per style.md §2.1 & §11.1

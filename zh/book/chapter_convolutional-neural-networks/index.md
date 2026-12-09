@@ -11,7 +11,7 @@
 ![六个感受野滤波器及其对自然图像的响应，改编自 :citet:`Field.1987`。左图展示滤波器，中图展示输入图像，右图展示按与各滤波器尺寸成正比的间隔采样得到的滤波响应。不同滤波器对不同的局部边缘模式作出响应。](../img/field-visual.png)
 
 <!--en:b6ce82d4-->
-受这些发现的启发，Fukushima 的神经认知机（Neocognitron） :cite:`Fukushima.1980` 将局部检测器组织成在空间上重复排布的层级结构；LeCun 及其合作者则展示了如何用反向传播端到端地训练这类架构来识别手写邮政编码 :cite:`LeCun.Boser.Denker.ea.1989,LeCun.Jackel.Bottou.ea.1995`。训练好的视觉网络在更深层甚至展现出与灵长类视觉通路高层阶段相似的表征 :cite:`Kuzovkin.Vicente.Petton.ea.2018`，不过生物学提供的是架构灵感，而非硅基计算的蓝图。
+受这些发现的启发，Fukushima 的神经认知机（Neocognitron）:cite:`Fukushima.1980` 将局部检测器组织成在空间上重复排布的层级结构；LeCun 及其合作者则展示了如何用反向传播端到端地训练这类架构来识别手写邮政编码 :cite:`LeCun.Boser.Denker.ea.1989,LeCun.Jackel.Bottou.ea.1995`。训练好的视觉网络在更深层甚至展现出与灵长类视觉通路高层阶段相似的表示 :cite:`Kuzovkin.Vicente.Petton.ea.2018`，不过生物学提供的是架构灵感，而非硅基计算的蓝图。
 
 <!--en:65cf35a0-->
 这类架构的核心是*卷积层*，它把一小块共享的权重核滑过图像的每个邻域。每个输出单元只依赖附近的像素，平移输入只会相应地平移输出，这就把局部性和平移等变性直接内建到了网络之中，同时将参数量削减了数个数量级。这些*卷积神经网络*（CNN）推动了 ImageNet 上的分水岭式突破 :cite:`Deng.Dong.Socher.ea.2009,Krizhevsky.Sutskever.Hinton.2012`，至今仍与视觉 Transformer（:numref:`chap_transformers`）并列为计算机视觉的基石。
@@ -20,7 +20,7 @@
 本章分三步从第一性原理推导并构建 CNN。首先，我们证明在全连接层上施加局部性与平移等变性后，卷积是唯一的线性选择（:numref:`sec_why-conv`）；接着实现二维互相关运算，通过梯度下降学习边缘检测卷积核，将卷积改写为矩阵乘法（*im2col*），并追踪堆叠层如何扩大感受野（:numref:`sec_conv_layer`）。随后，我们通过填充、步幅和空洞率（:numref:`sec_padding`）、多通道滤波器组与 $1 \times 1$ 瓶颈层（:numref:`sec_channels`）以及局部与全局汇聚（:numref:`sec_pooling`）来控制空间分辨率、视野范围和特征容量。最后，我们将这些组件组装成 LeNet（:numref:`sec_lenet`），在 Fashion-MNIST 上与多层感知机对比，检视它学到的第一层滤波器，并在像素打乱的图像上重新训练 LeNet（由对称性可知，像素打乱不会改变多层感知机的准确率），以此分离出空间归纳偏置的贡献。现代深度卷积架构将在 :numref:`chap_modern_cnn` 中展开。
 
 <!--en:5dd576ec-->
-## 延伸阅读与参考资源 {.unnumbered}
+## 资源与延伸阅读 {.unnumbered}
 
 <!--en:a64691d2-->
 以下资源配合本章各节使用，每条均注明了对应的小节。除非另有说明，所有资源均可在网上免费获取。
@@ -50,7 +50,7 @@
 **教程、笔记与交互工具**
 
 <!--en:40460908-->
-- [A guide to convolution arithmetic for deep learning（Dumoulin & Visin，2016）](https://arxiv.org/abs/1603.07285)：免费论文，附带配套[动画](https://github.com/vdumoulin/conv_arithmetic)；直观展示填充、步幅、空洞率和转置卷积（:numref:`sec_padding`）。
+- [A guide to convolution arithmetic for deep learning（深度学习卷积算术指南，Dumoulin & Visin，2016）](https://arxiv.org/abs/1603.07285)：免费论文，附带配套[动画](https://github.com/vdumoulin/conv_arithmetic)；直观展示填充、步幅、空洞率和转置卷积（:numref:`sec_padding`）。
 
 <!--en:058c280d-->
 - [CNN Explainer（Wang 等，Polo Club）](https://poloclub.github.io/cnn-explainer/)：浏览器交互式卷积网络演示，可直观检视激活值、卷积核与感受野（:numref:`sec_channels`、:numref:`sec_lenet`）。
@@ -134,7 +134,7 @@ Hubel 和 Wiesel 发现早期视觉皮层神经元对局部*感受野*内的定�
 ::: {.slide title="第 §{num:chap_cnn} 章核心量化基准"}
 
 <!--en:418d9f93-->
-[量化锚点]{.kicker}
+[定量锚点]{.kicker}
 
 <!--en:f9c20798-->
 - **分辨率无关的权重**：$3 \times 3$ 的 RGB 到 64 通道输入层在任意分辨率下都只用 $1{,}792$ 个参数；$1 \times 1$ 瓶颈层可将深层 $3 \times 3$ 卷积开销降低 $8.5\times$。

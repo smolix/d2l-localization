@@ -1,0 +1,8 @@
+- `f1c6851c`: Crisp active phrasing without '被' (§1.2)
+- `33689d70`: Remove spurious space after full-width punctuation (§2.3)
+- `3d497165`: Remove spurious ASCII space between Chinese characters (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `ef794072`: Remove spurious space after full-width punctuation (§2.3)
+- `4f724dbc`: Remove expository '我们' on slide (§6/§7.2)
+- `aed88951`: Remove spurious ASCII space between Chinese characters (§2.3)
+- `290afaf8`: Remove spurious ASCII space between Chinese characters (§2.3)
+- `f0e73911`: Natural Chinese slide_title word order (§6)

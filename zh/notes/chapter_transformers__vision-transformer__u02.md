@@ -1,0 +1,4 @@
+- `a0fe5dc4`: Harmonize ten epochs -> 十轮 and unaugmented -> 无数据增广 per zh/style.md §3.2; acknowledge math order
+- `189817e5`: Harmonize 10 epochs -> 10 轮 and remove unnecessary 我们的; acknowledge math order
+- `a373a571`: Harmonize 10 epochs -> 10 轮 per zh/style.md §3.2; acknowledge code order
+- `d14dd4ce`: Harmonize output logits -> 输出 logit per zh/style.md §3.1; acknowledge code order

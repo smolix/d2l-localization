@@ -1,0 +1,20 @@
+- `2959c439`: §3.3 Lowercase common nouns in body gloss
+- `39fd9c98`: §7.1 Disambiguate GPU/CUDA/XLA execution '内核' from math kernel function '核函数'
+- `d624b916`: §6 Replace 'vs.' with '与' on slide cover
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `3382e274`: §6 Replace 'vs.' with '与' in slide_title
+- `498e7af9`: §2.3/§6 Move parenthetical outside **...** and drop 你 on slide
+- `5ad32b09`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `0bf927a5`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `49d4388a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7e479eef`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `4c286fc6`: §6 Replace 'vs.' with '与' on slide
+- `33c1521c`: §2.3/§6 Move parentheticals outside **...** and replace 'vs.' with '与'
+- `f555b751`: §6 Replace 'vs.' with '与' on slide
+- `f821971a`: §7.1 Disambiguate GPU/CUDA/XLA execution '内核' from math kernel function '核函数'
+- `c90594e2`: §6 Drop second-person pronoun 你的 on slide
+- `019657af`: §6 Drop second-person pronoun 你自己 on slide
+- `4cec6655`: §9.2 Canonical slide title '概念自测：'
+- `6b470755`: §6 Drop second-person pronoun 你 on slide
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `1941631b`: §7.1/§6 Use 'CUDA 内核启动' and drop 你 on slide

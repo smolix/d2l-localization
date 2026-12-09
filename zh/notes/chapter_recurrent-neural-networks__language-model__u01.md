@@ -1,0 +1,4 @@
+- `933be907`: glossary alignment: 'in training' -> '在训练中'
+- `1d29f40e`: glossary alignment: 'observation' -> '观测'
+- `6fff9261`: glossary alignment: 'Sparsity' -> '稀疏性'
+- `66f0631d`: glossary alignment: 'Calibration scale' -> '校准标度'

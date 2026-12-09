@@ -1,0 +1,10 @@
+- `ee182e18`: Fix 缩小一百万倍 -> 缩至百万分之一 (§4)
+- `7cd31abb`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `c887a8a8`: Fix 压低十倍 -> 压到十分之一 (§4)
+- `2f5eeac2`: Match glossary standard normal -> 标准正态分布
+- `639cb270`: Fix 缩小一千倍 -> 缩至千分之一 (§4)
+- `8d130fd2`: Match glossary batch size -> 批量大小
+- `13ffae0c`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `0a75a11d`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `6dfdf5d9`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `1fafee8b`: Place parenthetical outside bold slide lead-in (§2.3, §6)

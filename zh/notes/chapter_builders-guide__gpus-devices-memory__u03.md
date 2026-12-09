@@ -1,0 +1,3 @@
+- `1fe84b97`: Layer 1: use canonical 分类 for classification and place full-width period outside italic delimiters (§12.4)
+- `7185e946`: Layer 1: remove slide pronoun 你的 (§7.2)
+- `98883d91`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)

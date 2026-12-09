@@ -1,0 +1,8 @@
+- `5f1d3268`: §9.1 Canonical heading '符号说明 {.unnumbered}'
+- `78248bb3`: §6/§12.2 Quarto table caption leading ': '
+- `89139d0b`: §3.3/§12.5 Remove unprompted English gloss in table_row
+- `6cc56c3f`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `fd6d1ff6`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `6aa66c40`: §2.3/§3.3 Strip unprompted English gloss '（Reflow）' on slide and move parenthetical outside **...**
+- `83aba0c8`: §3.3 Strip unprompted English gloss '（Reflow）' on slide
+- `f4de0fea`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

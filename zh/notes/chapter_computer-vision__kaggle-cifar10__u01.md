@@ -1,0 +1,5 @@
+- `e60a07c7`: Write 账号 instead of 账户 per style.md §1.2
+- `3e719288`: Fix translationese '将不会被进行评估' -> '不会参与评估'
+- `18840c25`: Replace full-width '10％' with half-width '10%' per style.md §4
+- `594b0fd6`: Fix mistranslation '剩余块' -> '残差块' for 'residual blocks'
+- `c24aa852`: Fix capitalization 'Resnet-18' -> 'ResNet-18'

@@ -1,0 +1,3 @@
+- `1b9fb10a`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `a0efdaf4`: §2.4/§12.4 Prepend '练习 ' before second coordinated :exref:
+- `136fe23c`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

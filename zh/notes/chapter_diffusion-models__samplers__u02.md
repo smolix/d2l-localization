@@ -1,0 +1,5 @@
+- `604989db`: decisions.md/glossary: guidance scale -> 引导强度
+- `d80aa3e6`: Align 'confirm the prediction only in part' with 预测
+- `3a9c6776`: §6: concise impersonal slide register (drop 我们)
+- `d5c4a253`: §6: concise impersonal slide register (drop 我们)
+- `1e410eda`: decisions.md/glossary: guidance scale -> 引导强度

@@ -1,0 +1,6 @@
+- `9065c484`: Align 'large minibatches' with canonical glossary term 小批量 (d2l-zh / zh-Hans.jsonl).
+- `83f99cd3`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `f822e7b2`: Remove first-person possessive 我们 from slide_title per zh/style.md §1.1 & §9.1.
+- `07e28794`: Remove first-person possessive 我们 from slide_title per zh/style.md §1.1 & §9.1.
+- `044ce76f`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `51ab4ecd`: Harmonize verification 'gate' as 闸门 across index.md and fast-transformer.md (distinguishing from RNN/SwiGLU gating 门控).

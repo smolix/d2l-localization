@@ -1,0 +1,2 @@
+- `d04fb858`: §1.1: trim calqued possessive 我们的
+- `f139bcdd`: decisions.md: responsibility / posterior weight -> 后验权重

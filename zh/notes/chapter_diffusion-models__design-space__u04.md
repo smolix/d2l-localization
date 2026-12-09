@@ -1,0 +1,4 @@
+- `711539b9`: §7.1/§7.3 #17: EDM preconditioning -> EDM 预条件; §7.1: latent variable -> 潜在变量
+- `4a91eff7`: Align 'derivative(s)' with glossary 导数
+- `063a1299`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `fbc3f79d`: §7.1/§7.3 #17: EDM's preconditioning -> EDM 的预条件

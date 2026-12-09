@@ -1,0 +1,11 @@
+- `f73ee0d3`: Retain canonical 'logit' (§3.1/decisions.md)
+- `c7d0ebac`: Remove duplicate intra-file English gloss (§3.3)
+- `1d394a27`: Distinguish classical parameter likelihood score '计分/计分函数' from Stein density score '分数' and drop duplicate gloss (§3.3/§7.1)
+- `1573d98d`: Canonical '后验权重' for responsibility (decisions.md) and '数值稳定性'
+- `9dfb0f56`: Canonical '后验权重' for responsibility (decisions.md)
+- `d273abe4`: Canonical '后验权重' for responsibility (decisions.md)
+- `f35d9090`: Remove spurious ASCII space between Chinese characters (§2.3)
+- `7a8125e4`: Canonical '后验权重' for responsibility (decisions.md)
+- `46a9f8d2`: Canonical '后验权重' for responsibility (decisions.md)
+- `1a5cf760`: Remove expository '我们' on slide (§6/§7.2)
+- `61707000`: Polish slide_title (§6)

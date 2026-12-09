@@ -1,0 +1,4 @@
+- `aee1de8b`: Layer 2: unify checkpoint compartments/components as 五个组成部分 across saving-loading.md; 80亿 numeral conversion (§4)
+- `616348d0`: Layer 2: unify checkpoint compartments as 五个组成部分 across saving-loading.md
+- `ee5793df`: Layer 2: distinguish Adam moment variables (矩变量) from momentum (动量)
+- `2dec6088`: Layer 1+2: unify 五个组成部分 and use full-width wave dash ～ for step range (§4)

@@ -1,0 +1,2 @@
+- `f1987787`: 跨章统一 GRPO group-standardized/normalized 译法为“组内标准化”（§3.2/§12.7）
+- `dd0af492`: 跨章统一 GRPO 术语为“组内标准化”（§3.2/§12.7）

@@ -1,0 +1,9 @@
+- `b73e3f57`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `940d33e8`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `269b9cdf`: §5.1 keep Stanford CS224N in English; §2.3 place full-width period outside *...*
+- `1878df0a`: glossary alignment: positive semidefinite -> 半正定的
+- `c68ac9ce`: glossary alignment: linear map -> 线性变换
+- `f2c95b23`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `5734ac5e`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `929b7671`: §9.2 canonical kicker Check Your Understanding -> 检验理解
+- `c5a222f8`: §9.2 canonical kicker Key Takeaways -> 核心要点

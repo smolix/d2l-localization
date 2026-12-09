@@ -1,0 +1,1 @@
+- `89c3f7a7`: §1.1 replace gratuitous 被 passive with natural active Chinese phrasing

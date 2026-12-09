@@ -1,0 +1,13 @@
+- `428a8be0`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `a4ba1544`: glossary alignment: minibatches -> 小批量
+- `e7fbab9a`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `e89313f7`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `e6ac03a7`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `2a44d986`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `1fd21ff3`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `55e06ecb`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `9cb80a0d`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `4d4d8d7b`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `1d07be5f`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `557b98b6`: §6 canonical Answers label on Concept Check slides -> **答案**：
+- `9bd260f2`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

@@ -1,0 +1,3 @@
+- `f62bba76`: glossary alignment: dropout -> 暂退法
+- `2bd25bf1`: glossary alignment: dropout -> 暂退法; harmonize chapter terminology, ranges (～), and prose concision
+- `eb00465c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

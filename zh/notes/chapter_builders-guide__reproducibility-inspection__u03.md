@@ -1,0 +1,5 @@
+- `e3708223`: Layer 1: use canonical glossary term 标准正态分布
+- `3bf3b774`: Layer 1: place full-width period outside *...* italic delimiters (§12.4)
+- `e3708223-2`: Layer 1: use canonical glossary term 标准正态分布
+- `8f0cfda3`: Layer 1: use canonical glossary term 标准正态分布
+- `e3708223-3`: Layer 1: use canonical glossary term 标准正态分布

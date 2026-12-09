@@ -50,7 +50,7 @@
 ### 第一步 Adam 更新上的最优学习率漂移
 
 <!--en:97b482bf-->
-为了看清 $\eta^\star$ 为何必须随宽度 $n$ 下降，考虑将激活向量 $\mathbf{h} \in \mathbb{R}^n$ 映射为 $\mathbf{z} = \mathbf{W}\mathbf{h}$ 的方阵隐藏权重 $\mathbf{W} \in \mathbb{R}^{n \times n}$。由于初始化时 $W_{ij} \sim \mathcal{N}(0, 1/n)$ 与 $\mathbf{h}$ 独立，每个坐标 $z_i$ 的方差为与 $n$ 无关的 $\Theta(1)$。
+为了看清 $\eta^\star$ 为何必须随宽度 $n$ 下降，考虑将激活向量 $\mathbf{h} \in \mathbb{R}^n$ 映射为 $\mathbf{z} = \mathbf{W}\mathbf{h}$ 的方形隐藏权重矩阵 $\mathbf{W} \in \mathbb{R}^{n \times n}$。由于初始化时 $W_{ij} \sim \mathcal{N}(0, 1/n)$ 与 $\mathbf{h}$ 独立，每个坐标 $z_i$ 的方差为与 $n$ 无关的 $\Theta(1)$。
 
 <!--en:f9c50bae-->
 对于反向传播输出梯度为 $\boldsymbol{\delta} = \partial \ell / \partial \mathbf{z}$ 的单个样本，权重梯度为外积 $\mathbf{G} = \boldsymbol{\delta}\mathbf{h}^\top$。在第 $1$ 步，Adam 偏差校正后的更新为 $\Delta\mathbf{W} = -\eta\,\operatorname{sign}(\mathbf{G}) = -\eta\,\operatorname{sign}(\boldsymbol{\delta})\operatorname{sign}(\mathbf{h})^\top$。作用在同一激活向量 $\mathbf{h}$ 上，预激活 $z_i$ 的偏移为
@@ -74,10 +74,10 @@
 2. **隐藏矩阵（扇入与扇出均 $\propto n$）**：保持初始方差 $1/\text{fan-in} = 1/n$，将 Adam 学习率缩放为 **$\eta / m$**，使 $(\eta / m)\,n\,\overline{|h|} = \eta\,n_{\text{base}}\,\overline{|h|} = \Theta(1)$ 在任意宽度下成立。
 
 <!--en:7ed835f9-->
-3. **输出读出矩阵（扇入 $\propto n$、扇出固定）**：由于 $\Delta\mathbf{W}_{\text{out}}\,\mathbf{h}$ 与 $\mathbf{W}_{\text{out}}\,\Delta\mathbf{h}$ 都将 $n$ 个相关项累加进输出对数几率，$\mathbf{W}_{\text{out}}$ 的元素幅值必须为 $O(1/n)$ 而非 $O(1/\sqrt{n})$。将未缩放的权重初始化方差固定在 $1/n_{\text{base}}$、在前向传播中将输出对数几率乘以 **$1/m$**，并保持 Adam 学习率为 $\eta$，可确保有效输出权重及其更新均按 $O(1/n)$ 缩放，在任意宽度下给出 $\Theta(1)$ 的对数几率更新。
+3. **输出读出矩阵（扇入 $\propto n$、扇出固定）**：由于 $\Delta\mathbf{W}_{\text{out}}\,\mathbf{h}$ 与 $\mathbf{W}_{\text{out}}\,\Delta\mathbf{h}$ 都将 $n$ 个相关项累加进输出 logit，$\mathbf{W}_{\text{out}}$ 的元素幅值必须为 $O(1/n)$ 而非 $O(1/\sqrt{n})$。将未缩放的权重初始化方差固定在 $1/n_{\text{base}}$、在前向传播中将输出 logit 乘以 **$1/m$**，并保持 Adam 学习率为 $\eta$，可确保有效输出权重及其更新均按 $O(1/n)$ 缩放，在任意宽度下给出 $\Theta(1)$ 的 logit 更新。
 
 <!--en:d90f09c6-->
-:相对基准宽度 $n_{\textrm{base}}$（宽度乘子 $m = n/n_{\textrm{base}}$）的 Adam 最大更新参数化（$\mu\text{P}$）规则。
+: 相对基准宽度 $n_{\textrm{base}}$（宽度乘子 $m = n/n_{\textrm{base}}$）的 Adam 最大更新参数化（$\mu\text{P}$）规则。
 
 <!--en:6387d4da-->
 | 参数组 | 初始方差 | Adam 学习率 | 前向乘子 |
@@ -104,10 +104,10 @@
 在宽度 $128$ 的最优学习率 `lr_128` 下，跨七个宽度 $n \in \{128, 256, \ldots, 8192\}$ 对标准参数化 `MLP` 运行 `coord_check`，暴露出随宽度剧烈膨胀的激活爆炸：
 
 <!--en:f73ce608-->
-在基准宽度学习率 `lr_base` 下对 `MuMLP` 运行完全相同的单步 `coord_check`，证实 $\mu\text{P}$ 使全部三个隐藏层与输出对数几率跨宽度保持不变：
+在基准宽度学习率 `lr_base` 下对 `MuMLP` 运行完全相同的单步 `coord_check`，证实 $\mu\text{P}$ 使全部三个隐藏层与输出 logit 跨宽度保持不变：
 
 <!--en:c4ffb6a5-->
-在 SP（`MLP`）下，第 $2$ 层、第 $3$ 层与输出对数几率在最宽处逼近 $O(n)$、$O(n^2)$ 与 $O(n^3)$ 增长（仅走一步，对数几率从宽度 $128$ 到宽度 $8{,}192$ 就暴涨约 $1{,}000\times$）。在 $\mu\text{P}$（`MuMLP`）下，每一层的激活与对数几率尺度在全部七个宽度上保持平直。
+在 SP（`MLP`）下，第 $2$ 层、第 $3$ 层与输出 logit 在最宽处逼近 $O(n)$、$O(n^2)$ 与 $O(n^3)$ 增长（仅走一步，logit 从宽度 $128$ 到宽度 $8{,}192$ 就暴涨约 $1{,}000\times$）。在 $\mu\text{P}$（`MuMLP`）下，每一层的激活与 logit 尺度在全部七个宽度上保持平直。
 
 <!--en:331675f0-->
 在 $\mu\text{P}$ 下重复 $400$ 步学习率扫描，证实最优学习率在整整 $64\times$ 宽度跨度上对齐：
@@ -125,10 +125,10 @@
 ### 面向 Transformer 的 $\mu\text{P}$ 规则
 
 <!--en:268db817-->
-将 $\mu\text{P}$ 应用于模型维度为 $d$、宽度乘子为 $m = d / d_{\text{base}}$ 的 Transformer（如 `TinyLM`，:numref:`subsec_tinylm`）遵循完全相同的扇入/扇出分类，只需为注意力对数几率多加一条规则（:numref:`tab_mup-transformer`）：由于学得的查询与键向量在训练中逐渐对齐，它们在头维度 $d_k \propto d$ 上的点积 $\mathbf{q}^\top\mathbf{k}$ 按 $O(d_k)$ 增长，因此需要将注意力缩放为 $1/d_k$（相对标准的 $1/\sqrt{d_k}$ 缩放多乘一个 $1/\sqrt{m}$ 因子 :cite:`Yang.Hu.Babuschkin.ea.2022`）。
+将 $\mu\text{P}$ 应用于模型维度为 $d$、宽度乘子为 $m = d / d_{\text{base}}$ 的 Transformer（如 `TinyLM`，:numref:`subsec_tinylm`）遵循完全相同的扇入/扇出分类，只需为注意力 logit 多加一条规则（:numref:`tab_mup-transformer`）：由于学得的查询与键向量在训练中逐渐对齐，它们在头维度 $d_k \propto d$ 上的点积 $\mathbf{q}^\top\mathbf{k}$ 按 $O(d_k)$ 增长，因此需要将注意力缩放为 $1/d_k$（相对标准的 $1/\sqrt{d_k}$ 缩放多乘一个 $1/\sqrt{m}$ 因子 :cite:`Yang.Hu.Babuschkin.ea.2022`）。
 
 <!--en:dce81039-->
-:Adam 下 Transformer 的最大更新参数化（$\mu\text{P}$）规则（$m = d/d_{\textrm{base}}$）。
+: Adam 下 Transformer 的最大更新参数化（$\mu\text{P}$）规则（$m = d/d_{\textrm{base}}$）。
 
 <!--en:5544c29e-->
 | 组件 | 缩放原因 | $\mu\text{P}$ 规则 |
@@ -140,10 +140,10 @@
 | 内部块矩阵（`qkv`、`proj`、`mlp1`、`mlp2`） | 扇入与扇出均 $\propto d$ | 学习率 $\eta/m$，初始方差 $1/\text{fan-in}$ |
 
 <!--en:bacec1e1-->
-| 输出读出 `head` | 扇入 $\propto d$，固定词表大小 $V$ | 初始方差 $1/d_{\text{base}}$，对数几率 $\times 1/m$，学习率 $\eta$ |
+| 输出读出 `head` | 扇入 $\propto d$，固定词表大小 $V$ | 初始方差 $1/d_{\text{base}}$，logit $\times 1/m$，学习率 $\eta$ |
 
 <!--en:9233479a-->
-| 注意力点积得分 | 对齐 $d_k$ 维向量的内积 | 按 $1/d_k$ 缩放得分（额外因子 $1/\sqrt{m}$） |
+| 注意力点积分数 | 对齐 $d_k$ 维向量的内积 | 按 $1/d_k$ 缩放分数（额外因子 $1/\sqrt{m}$） |
 
 <!--en:0594f77c-->
 | 深度 $L$ 同时增长时的残差分支 | $L$ 个分支输出在残差流中相加 | 每个分支乘以 $L_{\text{base}}/L$（:numref:`subsec_scaling-depth`） |
@@ -164,7 +164,7 @@
 迄今我们只改变了宽度。真正的规模扩展还会增加层数，而且在 AdamW 下权重衰减必须随学习率的调整而联动。这两者都需要各自的规则。
 
 <!--en:dba6e1cd-->
-先看深度。在含 $L$ 个残差块的网络中，残差流是 $L$ 个分支输出之和。若每个分支贡献 $\Theta(1)$，其和随 $L$ 增长，单步优化器更新的效应也随之增长，因为每个块都在推动输出。对策与对数几率乘子同形：将每个残差分支乘以 $(L_{\text{base}}/L)^{\alpha}$。学界提出了两个指数：取 $\alpha = 1/2$ 时，分支输出像独立随机项那样叠加——初始化时确实如此 :cite:`Bordelon.Noci.Li.ea.2024,Yang.Yu.Zhu.ea.2024`；取 $\alpha = 1$ 时，它们像对齐项那样叠加——训练使其相关后正是如此，这与导出读出层取 $1/n$ 而非 $1/\sqrt{n}$ 的论证如出一辙。:citet:`Dey.Zhang.Noci.ea.2025` 发现，在 Transformer 中唯有 $\alpha = 1$ 能在 $L$ 增长时让每个块持续学习特征，并使学习率像跨宽度一样跨深度迁移。
+先看深度。在含 $L$ 个残差块的网络中，残差流是 $L$ 个分支输出之和。若每个分支贡献 $\Theta(1)$，其和随 $L$ 增长，单步优化器更新的效应也随之增长，因为每个块都在推动输出。对策与 logit 乘子同形：将每个残差分支乘以 $(L_{\text{base}}/L)^{\alpha}$。学界提出了两个指数：取 $\alpha = 1/2$ 时，分支输出像独立随机项那样叠加——初始化时确实如此 :cite:`Bordelon.Noci.Li.ea.2024,Yang.Yu.Zhu.ea.2024`；取 $\alpha = 1$ 时，它们像对齐项那样叠加——训练使其相关后正是如此，这与导出读出层取 $1/n$ 而非 $1/\sqrt{n}$ 的论证如出一辙。:citet:`Dey.Zhang.Noci.ea.2025` 发现，在 Transformer 中唯有 $\alpha = 1$ 能在 $L$ 增长时让每个块持续学习特征，并使学习率像跨宽度一样跨深度迁移。
 
 <!--en:b1564ca7-->
 再看权重衰减。在 AdamW 下，衰减时间尺度 $\tau = 1/(\eta\lambda)$ 决定权重逼近平衡范数的速度（:numref:`sec_adam`）。若某条规则把一层的学习率除以 $m$ 却不动 $\lambda$，该层的 $\tau$ 就会扩大 $m$ 倍，导致宽模型承受与小调参模型不同的正则化强度。一种一致的做法是保持 $\tau$ 固定：凡是将 $\eta$ 除以 $m$ 之处，均将 $\lambda$ 乘以 $m$ :cite:`Wang.Aitchison.2025`。
@@ -176,17 +176,17 @@
 ## 小结
 
 <!--en:21fa2891-->
-在标准参数化（SP）下，单步 Adam 更新会使扇入为 $n$ 的隐藏层输出偏移 $\Theta(\eta n)$，导致最优学习率 $\eta^\star(n)$ 随网络加宽向下漂移。**最大更新参数化**（$\mu\text{P}$）将隐藏矩阵学习率按 $1/m$（$m = n/n_{\text{base}}$）缩放，将输出层初始化方差固定在 $1/n_{\text{base}}$ 同时把对数几率乘以 $1/m$，并将 Transformer 注意力得分按 $1/d_k$ 缩放，从而实现 $\Theta(1)$ 特征更新与跨宽度的零样本学习率迁移。单步**坐标校验**跨等比递增的宽度验证单次优化器步后各层激活幅值保持平直。将超参数迁移推广至完整规模扩展时，还需随深度将残差分支按 $L_{\text{base}}/L$ 缩放，并在逐层学习率变化时保持 AdamW 衰减时间尺度 $\tau = 1/(\eta\lambda)$ 恒定，从而为目标规模上的窄范围扫描提供渐近锚点。
+在标准参数化（SP）下，单步 Adam 更新会使扇入为 $n$ 的隐藏层输出偏移 $\Theta(\eta n)$，导致最优学习率 $\eta^\star(n)$ 随网络加宽向下漂移。**最大更新参数化**（$\mu\text{P}$）将隐藏矩阵学习率按 $1/m$（$m = n/n_{\text{base}}$）缩放，将输出层初始化方差固定在 $1/n_{\text{base}}$ 同时把 logit 乘以 $1/m$，并将 Transformer 注意力分数按 $1/d_k$ 缩放，从而实现 $\Theta(1)$ 特征更新与跨宽度的零样本学习率迁移。单步**坐标校验**跨等比递增的宽度验证单次优化器步后各层激活幅值保持平直。将超参数迁移推广至完整规模扩展时，还需随深度将残差分支按 $L_{\text{base}}/L$ 缩放，并在逐层学习率变化时保持 AdamW 衰减时间尺度 $\tau = 1/(\eta\lambda)$ 恒定，从而为目标规模上的窄范围扫描提供渐近锚点。
 
 <!--en:2294243a-->
 ## 练习
 
 <!--en:eb385a8a-->
-1. [code] **用坐标校验诊断出错的 $\mu\text{P}$ 规则**。在 `MuMLP` 中设 `base_width=128`，在 `lr_128` 处用 `coord_check` 逐一测试三个故意植入的缺陷：(a) 漏掉 $1/m$ 对数几率乘子，(b) 漏掉 $\eta/m$ 隐藏学习率缩放，(c) 将隐藏学习率缩放为 $\eta/m^2$。指出 `coord_check` 能立刻揪出哪些错误，并解释为何过度缩小更新（$\eta/m^2$）需要多步损失扫描才能察觉。
+1. [code] **用坐标校验诊断出错的 $\mu\text{P}$ 规则**。在 `MuMLP` 中设 `base_width=128`，在 `lr_128` 处用 `coord_check` 逐一测试三个故意植入的缺陷：(a) 漏掉 $1/m$ logit 乘子，(b) 漏掉 $\eta/m$ 隐藏学习率缩放，(c) 将隐藏学习率缩放为 $\eta/m^2$。指出 `coord_check` 能立刻揪出哪些错误，并解释为何过度缩小更新（$\eta/m^2$）需要多步损失扫描才能察觉。
    :exlabel:`ex_scaling-breaking-mup`
 
 <!--en:2edbcc08-->
-1. [code] **参考基准宽度的影响**。设 `base_width=128` 跨宽度 $\{128, 512, 2048, 8192\}$ 重跑 $\mu\text{P}$ 扫描，验证 $\eta^\star(n)$ 的双对数斜率仍近乎为零，并辨明哪个常数比值（输入与隐藏学习率之比还是初始对数几率尺度）解释了宽度 $8{,}192$ 处的损失差异。
+1. [code] **参考基准宽度的影响**。设 `base_width=128` 跨宽度 $\{128, 512, 2048, 8192\}$ 重跑 $\mu\text{P}$ 扫描，验证 $\eta^\star(n)$ 的双对数斜率仍近乎为零，并辨明哪个常数比值（输入与隐藏学习率之比还是初始 logit 尺度）解释了宽度 $8{,}192$ 处的损失差异。
    :exlabel:`ex_scaling-base`
 
 <!--en:539b6328-->
@@ -194,7 +194,7 @@
    :exlabel:`ex_scaling-spectral`
 
 <!--en:8547f990-->
-1. [code] **在 `TinyLM` 上实现 $\mu\text{P}$ 与坐标校验**。● 将 :numref:`tab_mup-transformer` 应用于跨 `d_model` $\in \{64, 128, 256, 512, 1024\}$（`num_heads=2`、`base_width=64`）的 `d2l.TinyLM`，在 $\eta = 3 \times 10^{-3}$ 下用单步坐标校验验证所有子层输出与对数几率幅值随宽度保持平直。
+1. [code] **在 `TinyLM` 上实现 $\mu\text{P}$ 与坐标校验**。● 将 :numref:`tab_mup-transformer` 应用于跨 `d_model` $\in \{64, 128, 256, 512, 1024\}$（`num_heads=2`、`base_width=64`）的 `d2l.TinyLM`，在 $\eta = 3 \times 10^{-3}$ 下用单步坐标校验验证所有子层输出与 logit 幅值随宽度保持平直。
    :exlabel:`ex_scaling-tinylm`
 
 <!--en:599e7d9e-->
@@ -280,7 +280,7 @@
 | **$n = 512$** | $512$ | 激活尺度的 $2.00\times$ | 偏大步幅 |
 
 <!--en:7433560c-->
-| **$n = 2{,}048$** | $2{,}048$ | 激活尺度的 $8.00\times$ | 越冲破坏初始表征 |
+| **$n = 2{,}048$** | $2{,}048$ | 激活尺度的 $8.00\times$ | 越冲破坏初始表示 |
 
 <!--en:652c441d-->
 | **$n = 8{,}192$** | $8{,}192$ | **激活尺度的 $32.0\times$** | **灾难性层爆炸** |
@@ -307,7 +307,7 @@
 [输出缩放与参考锚点]{.kicker}
 
 <!--en:536ba6fc-->
-- **1. 读出权重更新 $\frac{1}{m}\Delta\mathbf{W}_{\text{out}}\,\mathbf{h}$**：累加 $n$ 个符号对齐项；将对数几率除以 $m = n/n_{\text{base}}$ 使学习率 $\eta$ 下的对数几率更新保持 $\Theta(1)$。
+- **1. 读出权重更新 $\frac{1}{m}\Delta\mathbf{W}_{\text{out}}\,\mathbf{h}$**：累加 $n$ 个符号对齐项；将 logit 除以 $m = n/n_{\text{base}}$ 使学习率 $\eta$ 下的 logit 更新保持 $\Theta(1)$。
 
 <!--en:1dcaade6-->
 - **2. 传入特征更新 $\frac{1}{m}\mathbf{W}_{\text{out}}\,\Delta\mathbf{h}$**：对齐的 $\Delta\mathbf{h}$ 累加 $n$ 项幅值为 $|\frac{1}{m}W_{\text{out},ij}|$ 的项；将未缩放初始方差定在 $1/n_{\text{base}}$ 使有效权重为 $O(1/n)$，求和维持 $\Theta(1)$。
@@ -341,7 +341,7 @@
   - **第 1 层（`fc_in`，扇入 $784$）**：跨全部宽度平直（$\Theta(1)$）。
   - **第 2 层（`fc_h1`，扇入 $n$）**：随宽度按 **$O(n)$** 线性增长（斜率 $+1$）。
   - **第 3 层（`fc_h2`）**：将第 2 层的输入爆炸与自身 $O(n)$ 更新复合，按 **$O(n^2)$** 增长（斜率 $+2$）。
-  - **输出对数几率（`fc_out`）**：跨宽度跨度飙升约 $1{,}000\times$，在最宽处逼近 **$O(n^3)$**（斜率 $+3$）。
+  - **输出 logit（`fc_out`）**：跨宽度跨度飙升约 $1{,}000\times$，在最宽处逼近 **$O(n^3)$**（斜率 $+3$）。
 
 <!--en:9bd53b1e-->
 ::: {.slide title="μP 下每层坐标校验均平直"}
@@ -354,7 +354,7 @@
 
 <!--en:f71d1e81-->
 - **切记诊断不对称性**：
-  - 坐标校验中上扬的曲线会立刻**揪出**错误的 $\mu\text{P}$ 实现（例如漏掉 $1/m$ 对数几率缩放或 $\eta/m$ 隐藏学习率）。
+  - 坐标校验中上扬的曲线会立刻**揪出**错误的 $\mu\text{P}$ 实现（例如漏掉 $1/m$ logit 缩放或 $\eta/m$ 隐藏学习率）。
   - 平直曲线排除了*爆炸*更新（$\gg \Theta(1)$），但过度缩小的学习率（如 $\eta/m^2$）在第 1 步后同样显得平直，因为权重几乎未离开初始化。
 
 <!--en:3ebfccd2-->
@@ -396,10 +396,10 @@
 - **内部二维矩阵（`qkv`、`proj`、`mlp`）**：初始方差 $1/\text{fan-in}$，缩放后 AdamW 学习率 **$\eta / m$**（$m = d/d_{\text{base}}$）。
 
 <!--en:ad107758-->
-- **读出 `head`（$d \to V$）**：初始方差 $1/d_{\text{base}}$，前向对数几率 **$\times 1/m$**，学习率 $\eta$。
+- **读出 `head`（$d \to V$）**：初始方差 $1/d_{\text{base}}$，前向 logit **$\times 1/m$**，学习率 $\eta$。
 
 <!--en:182b8649-->
-- **注意力得分（$d_k \propto d$ 上的 $\mathbf{q}^\top\mathbf{k}$）**：按 **$1/d_k$** 而非 $1/\sqrt{d_k}$ 缩放，因对齐更新 $\Delta\mathbf{q}, \Delta\mathbf{k}$ 累加 $d_k$ 个相干乘积（$\Theta(d_k)$）。
+- **注意力分数（$d_k \propto d$ 上的 $\mathbf{q}^\top\mathbf{k}$）**：按 **$1/d_k$** 而非 $1/\sqrt{d_k}$ 缩放，因对齐更新 $\Delta\mathbf{q}, \Delta\mathbf{k}$ 累加 $d_k$ 个相干乘积（$\Theta(d_k)$）。
 
 <!--en:95cd604b-->
 ::: {.slide title="谱条件：||ΔW||₂ = Θ(√(d_out/d_in))"}
@@ -430,16 +430,16 @@
 ::: {.slide title="概念自测：相干求和、坐标校验与 μP"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:98667bb9-->
 通过三道具体问题检验对宽度参数化的掌握：
 
 <!--en:c12733f2-->
-1. **SP 下宽度翻倍**：若在固定 Adam 学习率 $\eta$ 下将我们 MLP 的隐藏宽度 $n$ 翻倍，第 1 步 Adam 更新使 (a) 输入矩阵 `fc_in`（$784 \to n$）、(b) 隐藏矩阵 `fc_h1`（$n \to n$）与 (c) 读出矩阵 `fc_out`（$n \to 10$）的输出分别变化多少倍？
+1. **SP 下宽度翻倍**：若在固定 Adam 学习率 $\eta$ 下将 MLP 的隐藏宽度 $n$ 翻倍，第 1 步 Adam 更新使 (a) 输入矩阵 `fc_in`（$784 \to n$）、(b) 隐藏矩阵 `fc_h1`（$n \to n$）与 (c) 读出矩阵 `fc_out`（$n \to 10$）的输出分别变化多少倍？
 
 <!--en:a870f9d8-->
-2. **解读出错的坐标校验**：你实现了 $m = n/n_{\text{base}} \ge 1$ 的 $\mu\text{P}$，记得把隐藏矩阵学习率设为 $\eta/m$，却忘了将输出对数几率除以 $m$。单步坐标校验的 4 条曲线会长什么样？
+2. **解读出错的坐标校验**：你实现了 $m = n/n_{\text{base}} \ge 1$ 的 $\mu\text{P}$，记得把隐藏矩阵学习率设为 $\eta/m$，却忘了将输出 logit 除以 $m$。单步坐标校验的 4 条曲线会长什么样？
 
 <!--en:557b98b6-->
 **答案**：
@@ -448,13 +448,13 @@
 1. 第 1 步将某层输出偏移 $\Theta(\eta \cdot \text{fan-in})$：(a) `fc_in` 扇入固定为 $784$ $\to$ **$1\times$（不变）**；(b) `fc_h1` 与 (c) `fc_out` 扇入均为 $n$ $\to$ **偏移放大 $2\times$**。
 
 <!--en:c317d270-->
-2. 第 1、2、3 层（`h1`、`h2`、`h3`）将**完全平直（$\Theta(1)$）**，而**输出对数几率曲线将随宽度按 $O(n)$ 线性上升（斜率 $+1$）**，因为缺少 $1/m$ 除数时 $\Delta\mathbf{W}_{\text{out}}\,\mathbf{h}$ 累加了 $n$ 个对齐项。
+2. 第 1、2、3 层（`h1`、`h2`、`h3`）将**完全平直（$\Theta(1)$）**，而**输出 logit 曲线将随宽度按 $O(n)$ 线性上升（斜率 $+1$）**，因为缺少 $1/m$ 除数时 $\Delta\mathbf{W}_{\text{out}}\,\mathbf{h}$ 累加了 $n$ 个对齐项。
 
 <!--en:aed1d2bd-->
 ::: {.slide title="概念自测：随宽度缩减隐藏学习率"}
 
 <!--en:929b7671-2-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:11fd7a6d-->
 3. **从 $n = 128$ 扩展至 $n = 2{,}048$（$m = 16$）时缩减学习率**：宽度扩大 $16\times$ 时，(a) 带 $\mu\text{P}$ 的 Adam、(b) 带 $0.2\sqrt{\max(m,n)}$ 因子的 Muon 与 (c) 带 $\sqrt{d_{\text{out}}/d_{\text{in}}}$ 因子的 Muon 各自必须将隐藏矩阵学习率除以多少倍？
@@ -469,7 +469,7 @@
 ::: {.slide title="小结：宽度参数化与 μP 缩放"}
 
 <!--en:c5a222f8-->
-[本节要点]{.kicker}
+[核心要点]{.kicker}
 
 <!--en:eaf9cd77-->
 | 概念 / 规则 | 数学机制 | 随宽度 $n$ 的缩放表现（$m = n/n_{\text{base}}$） | 实践工程作用 |
@@ -481,7 +481,7 @@
 | **$\mu\text{P}$ 隐藏层规则** | 初始方差 $1/n$，Adam 学习率 $\eta / m$ | $(\eta/m)\,n\,\overline{|h|} = \eta\,n_{\text{base}}\,\overline{|h|} = \Theta(1)$ | 抵消内部 $n \times n$ 矩阵上的 $O(n)$ 扇入求和 |
 
 <!--en:91432ff5-->
-| **$\mu\text{P}$ 输出层规则** | 初始方差 $1/n_{\text{base}}$，前向对数几率 $\times 1/m$，学习率 $\eta$ | 有效权重与更新均按 $O(1/n)$ 缩放 | 使 $\Delta\mathbf{W}_{\text{out}}\mathbf{h}$ 与 $\mathbf{W}_{\text{out}}\Delta\mathbf{h}$ 均保持 $\Theta(1)$ |
+| **$\mu\text{P}$ 输出层规则** | 初始方差 $1/n_{\text{base}}$，前向 logit $\times 1/m$，学习率 $\eta$ | 有效权重与更新均按 $O(1/n)$ 缩放 | 使 $\Delta\mathbf{W}_{\text{out}}\mathbf{h}$ 与 $\mathbf{W}_{\text{out}}\Delta\mathbf{h}$ 均保持 $\Theta(1)$ |
 
 <!--en:e70900c8-->
 | **单步坐标校验** | 1 步后绘制 $\overline{|h_\ell|}$ 随 $n \in \{128, \ldots, 8192\}$ 的变化 | SP 按 $O(n), O(n^2), O(n^3)$ 爆炸；$\mu\text{P}$ 平直 | 训练前数秒内即可揪出遗漏的 $\mu\text{P}$ 乘子 |

@@ -1,0 +1,12 @@
+- `fadf1e59`: Layer 2 cross-section consistency: 矩形矩阵 & 秩亏
+- `1356a816`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `daa8383c`: Layer 2 cross-section consistency: rank-deficient -> 秩亏
+- `099bde0f`: Layer 2 cross-section consistency: nearly rank-deficient -> 接近秩亏
+- `09391158`: §1.1 replace calqued 我们的
+- `87012e6f`: §5.3 Tier-1 & glossary: Lipschitz constant -> 利普希茨常数 (with first-mention English gloss)
+- `023afb51`: §1.1/§7.2 remove polite 请 in prose summary
+- `4324e5b6`: §5.3 Tier-1 & glossary: Lipschitz constant -> 利普希茨常数
+- `77589ef0`: §9.2/§12.6 canonical Concept Check slide_title -> 概念自测：...
+- `26a317d8`: §9.2/§12.6 canonical Concept Check kicker -> 概念自测
+- `51647851`: §6 **Answers:** -> **答案**：
+- `a15e9770`: §5.3 Tier-1 & glossary in summary table: 利普希茨常数

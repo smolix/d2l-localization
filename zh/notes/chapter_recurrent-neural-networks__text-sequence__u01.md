@@ -1,0 +1,2 @@
+- `0726a1b2`: §2.1 GB/T 15834-2011 omit顿号 between adjacent quoted items
+- `2ee31384`: §2.1 GB/T 15834-2011 omit顿号 between adjacent quoted items

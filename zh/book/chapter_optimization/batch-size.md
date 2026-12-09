@@ -77,7 +77,7 @@
 在噪声主导区间（$b_0, b \ll b_{\text{noise}}$）将批量大小从 $b_0$ 增至 $b$ 时，学习率 $\eta$ 应如何缩放？
 
 <!--en:2d22cced-->
-* **SGD 与动量法（线性缩放）**：由 :eqref:`eq_best-step`，当 $b \ll b_{\text{noise}}$ 时 $\eta_{\text{opt}}(b) \approx \frac{b}{L b_{\text{noise}}} \propto b$。等价地，批量 $b_0$ 上步长 $\eta_0$ 的 $k$ 步与批量 $k b_0$ 上步长 $k\eta_0$ 的一步匹配，同时保持稳态噪声下限 $\propto \eta / b$ 不变 :cite:`Goyal.Dollar.Girshick.ea.2017,Smith.Kindermans.Ying.ea.2018`。
+* **SGD 与动量法（线性缩放）**：由 :eqref:`eq_best-step`，当 $b \ll b_{\text{noise}}$ 时 $\eta_{\text{opt}}(b) \approx \frac{b}{L b_{\text{noise}}} \propto b$。等价地，批量大小 $b_0$ 上步长 $\eta_0$ 的 $k$ 步与批量大小 $k b_0$ 上步长 $k\eta_0$ 的一步匹配，同时保持稳态噪声下限 $\propto \eta / b$ 不变 :cite:`Goyal.Dollar.Girshick.ea.2017,Smith.Kindermans.Ying.ea.2018`。
 
 <!--en:720c7ef6-->
 * **Adam 与 AdamW（平方根缩放）**：在噪声主导区间，若某坐标梯度均值为 $\bar{g}$、标准差为 $\sigma / \sqrt{b}$，Adam 会用其 RMS 尺度 $\sqrt{\hat{v}_t} \approx \sigma / \sqrt{b}$ 规范化梯度，得到单步漂移 $-\eta(\sqrt{b}/\sigma)\bar{g}$ 与步幅噪声 $-\eta z$（$z \sim \mathcal{N}(0, 1)$）。由于分母 $\sigma/\sqrt{b}$ 已自带因子 $\sqrt{b/b_0}$，用单个大步匹配 $k = b/b_0$ 个小步的漂移与累积方差要求将 $\eta$ 乘以 $\sqrt{b/b_0}$ :cite:`Malladi.Lyu.Panigrahi.ea.2022`：
@@ -86,7 +86,7 @@
 一旦 $b$ 超过 $b_{\text{crit}}$，梯度噪声不再主导分母，最优学习率在确定性曲率极限处饱和，不再随 $b$ 继续增长 :cite:`Shallue.Lee.Antognini.ea.2019`。
 
 <!--en:62c64e47-->
-## 实证验证：达标步数与缩放规则
+## 实验验证：达标步数与缩放规则
 
 <!--en:9e42aae0-->
 为了测量达到固定留出损失目标所需的步数 $S(b)$，先定义 `eval_loss` 以 $4{,}096$ 样本为块在验证张量上计算 `ce_loss`：
@@ -292,7 +292,7 @@
   $$\Delta x_t \approx -\eta\,\frac{\bar{g} + z\,\sigma/\sqrt{b}}{\sigma/\sqrt{b}} = \underbrace{-\eta\,\frac{\sqrt{b}}{\sigma}\,\bar{g}}_{\text{Deterministic drift}} \;-\; \underbrace{\eta\,z}_{\text{Unit-variance step noise}}$$
 
 <!--en:d180120e-->
-- **用 $1$ 个大步匹配 $k = b/b_0$ 个小步**：$(\eta_0, b_0)$ 下 $k$ 个小步的累积漂移为 $k \cdot \eta_0\frac{\sqrt{b_0}}{\sigma}\bar{g}$，累积噪声方差为 $k\,\eta_0^2$。批量 $b = k b_0$ 的单步同时匹配**累积漂移与累积方差**当且仅当：
+- **用 $1$ 个大步匹配 $k = b/b_0$ 个小步**：$(\eta_0, b_0)$ 下 $k$ 个小步的累积漂移为 $k \cdot \eta_0\frac{\sqrt{b_0}}{\sigma}\bar{g}$，累积噪声方差为 $k\,\eta_0^2$。批量大小 $b = k b_0$ 的单步同时匹配**累积漂移与累积方差**当且仅当：
   $$\eta(b) = \sqrt{k}\,\eta_0 = \sqrt{\frac{b}{b_0}}\;\eta_0$$
 
 <!--en:5ffde008-->
@@ -355,7 +355,7 @@
 
 <!--en:dd7a785c-->
 - 在固定 $E = 12{,}800$ 张图像（$1/5$ 轮）数据预算下，于 $b = 8$（$1{,}600$ 步）与 $b = 64$（$200$ 步）处跨 $2$ 倍步进学习率网格扫描带动量 SGD（$\beta = 0.9$）：
-  - 将批量放大 **$8\times$（$8 \to 64$）**，U 形损失曲线及其最优学习率向右平移 **$4\text{--}8\times$**（$0.0125 \to 0.05\text{--}0.10$）。
+  - 将批量大小放大 **$8\times$（$8 \to 64$）**，U 形损失曲线及其最优学习率向右平移 **$4\text{--}8\times$**（$0.0125 \to 0.05\text{--}0.10$）。
   - 迁至 $b = 64$ 时若将 $\eta$ 留在 $0.0125$ 不缩放，会令 $200$ 步运行预算严重不足。
 
 <!--en:4739626c-->
@@ -365,7 +365,7 @@
 [FashionCNN 上跨 64× 批量增长的 Adam]{.kicker}
 
 <!--en:362b9bed-->
-- 在同样 $12{,}800$ 图像预算下，于 $13$ 点 $2$ 倍步进网格上将 Adam 的批量放大 **$64\times$（$b = 2 \to 128$）**：
+- 在同样 $12{,}800$ 图像预算下，于 $13$ 点 $2$ 倍步进网格上将 Adam 的批量大小放大 **$64\times$（$b = 2 \to 128$）**：
   - **不缩放（$1\times$）**：$b = 128$ 处 $\eta$ 小了 $4\text{--}8\times$，损失差约 $0.1$ 奈特。
   - **平方根规则（$\sqrt{64} = 8\times = 2^3$，右移 $+3$ 格）**：恰好落在实证最优点（$\eta = 0.0064$）或其一格之内。
   - **线性规则（$64\times = 2^6$，右移 $+6$ 格）**：越冲撞上不稳定右壁：三者中损失最差，在此速率或再高一格处损失停在 $\log 10 \approx 2.3$，网络毫无学习。
@@ -381,7 +381,7 @@
 
 <!--en:0ab6a809-->
 - **四步选择规程**：
-  1. 设 $b \ge b_{\text{sat}}$ 喂饱 GPU 张量核。
+  1. 设 $b \ge b_{\text{sat}}$ 填满 GPU Tensor Core 张量算力。
   2. 在第 $300\text{--}500$ 步测量预热后的 $b_{\text{noise}}$。
   3. 算力受限选 $b \lesssim 0.3\,b_{\text{crit}}$，挂钟受限选 $b \approx b_{\text{crit}}$。
   4. 配合线性预热，按 $\eta \propto b$（SGD）或 $\eta \propto \sqrt{b}$（AdamW）缩放学习率。
@@ -390,7 +390,7 @@
 ::: {.slide title="概念自测：双批量估计量与缩放规则"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:c6382487-->
 为以下各批量大小场景求出定量预测：
@@ -399,7 +399,7 @@
 1. **双批量估计量**：在第 $500$ 步，于 $b_{\text{s}} = 10$ 与 $b_{\text{l}} = 100$ 处测得平均平方梯度范数 $N_{10} = 1.0$ 与 $N_{100} = 0.19$。$\operatorname{tr}\boldsymbol{\Sigma}$、$\|\nabla f\|^2$ 与 $b_{\text{noise}}$ 分别是多少？
 
 <!--en:ce4492b4-->
-2. **在 $b_{\text{crit}}$ 附近增加 GPU**：`TinyLM` 在 $b = 64$、$\eta = 3 \times 10^{-3}$ 下用 AdamW 训练，已知 $b_{\text{crit}} = 100$。若跨两块 GPU 将批量翻倍至 $b = 128$，平方根规则推荐多大学习率？步数 $S(b)$ 缩小多少倍？总数据量 $E(b)$ 增加多少倍？
+2. **在 $b_{\text{crit}}$ 附近增加 GPU**：`TinyLM` 在 $b = 64$、$\eta = 3 \times 10^{-3}$ 下用 AdamW 训练，已知 $b_{\text{crit}} = 100$。若跨两块 GPU 将批量大小翻倍至 $b = 128$，平方根规则推荐多大学习率？步数 $S(b)$ 缩小多少倍？总数据量 $E(b)$ 增加多少倍？
 
 <!--en:3e4d835d-->
 3. **为何大 $b$ 必须预热**：若训练中期 $b_{\text{crit}} = 256$，为何不能在第 $t = 1$ 步就不加预热地直接施加放大 $\sqrt{256/16} = 4\times$ 的学习率？
@@ -420,13 +420,13 @@
 ::: {.slide title="小结：梯度噪声尺度与临界批量大小"}
 
 <!--en:c5a222f8-->
-[本节要点]{.kicker}
+[核心要点]{.kicker}
 
 <!--en:70ad3065-->
 | 量 / 定律 | 数学公式 | 区间 / 缩放表现 | 实践启示 |
 
 <!--en:0802a335-->
-| **小批量平方范数** | $\mathbb{E}\|\hat{\mathbf{g}}_b\|^2 = \|\nabla f\|^2 + \frac{\operatorname{tr}\boldsymbol{\Sigma}}{b}$ | 信号功率 $+\; 1/b$ 噪声功率 | 仅凭两个批量 $b_{\text{s}} < b_{\text{l}}$ 即可估计 $\operatorname{tr}\boldsymbol{\Sigma}$ 与 $\|\nabla f\|^2$ |
+| **小批量平方范数** | $\mathbb{E}\|\hat{\mathbf{g}}_b\|^2 = \|\nabla f\|^2 + \frac{\operatorname{tr}\boldsymbol{\Sigma}}{b}$ | 信号功率 $+\; 1/b$ 噪声功率 | 仅凭两个批量大小 $b_{\text{s}} < b_{\text{l}}$ 即可估计 $\operatorname{tr}\boldsymbol{\Sigma}$ 与 $\|\nabla f\|^2$ |
 
 <!--en:69e5acbb-->
 | **梯度噪声尺度** | $b_{\text{noise}} = \frac{\operatorname{tr}\boldsymbol{\Sigma}}{\|\nabla f\|^2}$ | 随 $\|\nabla f\|^2$ 下降在训练中可增 $10\text{--}100\times$ | 临界批量大小 $b_{\text{crit}}$ 的无海森预测器 |
@@ -438,4 +438,4 @@
 | **SGD 学习率缩放** | $\eta(b) = \frac{b}{b_0}\,\eta_0$（$b \ll b_{\text{crit}}$） | 在 $b_{\text{crit}}$ 前线性增长，随后在 $1/L$ 处饱和 | 恒定噪声下限 $\eta/b$ 下用 $1$ 大步匹配 $k$ 小步 |
 
 <!--en:9dab49bd-->
-| **AdamW 学习率缩放** | $\eta(b) = \sqrt{\frac{b}{b_0}}\,\eta_0$（$b \ll b_{\text{crit}}$） | 平方根增长，因 $\sqrt{\hat{v}_t} \approx \sigma/\sqrt{b}$ 已自带 $\sqrt{b}$ | 配合线性预热（或批量攀升）应对极小的初始 $b_{\text{noise}}(0)$ |
+| **AdamW 学习率缩放** | $\eta(b) = \sqrt{\frac{b}{b_0}}\,\eta_0$（$b \ll b_{\text{crit}}$） | 平方根增长，因 $\sqrt{\hat{v}_t} \approx \sigma/\sqrt{b}$ 已自带 $\sqrt{b}$ | 配合线性预热（或批量大小攀升）应对极小的初始 $b_{\text{noise}}(0)$ |

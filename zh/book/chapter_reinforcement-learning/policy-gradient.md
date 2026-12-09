@@ -158,7 +158,7 @@ REINFORCE 用 $K$ 条采样回复的平均替代这一求和。`verifier_step` �
 训练循环复用 :numref:`sec_imitation` 中的 `policy_step`，在一个批次的 $N$ 步上对 $\frac{1}{N}\sum_t w_t \log \pi_\theta(a_t \mid s_t)$ 执行一步优化器更新。行为克隆传入 $w_t = 1$，而 REINFORCE 传入第 $t$ 步所属回合的回报。在内部，`policy_step` 最小化该和式的相反数——一种*替代损失*（surrogate loss），它的数值本身并不能衡量策略表现的好坏，真正有意义的只有它在当前 $\theta$ 处的梯度（即策略梯度估计）。
 
 <!--en:7d7ef581-->
-代码与 :eqref:`eq_reinforce` 有两处细微差别。其一，`policy_step` 除以总步数 $N$ 而非回合数 $n$，相当于把估计值除以了该批次的平均回合长度（一个随批次波动的因子）。其二，优化器是 `Policy.tabular` 默认学习率为 $0.1$ 的 Adam，而非朴素梯度上升 $\theta \leftarrow \theta + \eta\hat u$。只要某个动作的概率很小，朴素上升就会举步维艰，因为按 :eqref:`eq_softmax_score`，其偏好的梯度带有该概率作为因子；而 Adam 大致按学习率移动每个坐标（练习 :exref:`ex_policy-gradient-softmax-plateaus` 对两者做了对比）。训练循环每轮收集新批次、用各自回合的回报为每步加权、执行一步更新，并返回该批次的平均回报与总步数：
+代码与 :eqref:`eq_reinforce` 有两处细微差别。其一，`policy_step` 除以总步数 $N$ 而非回合数 $n$，相当于把估计值除以了该批次的平均回合长度（一个随批次波动的因子）。其二，优化器是 `Policy.tabular` 默认学习率为 $0.1$ 的 Adam，而非朴素梯度上升 $\theta \leftarrow \theta + \eta\hat u$。只要某个动作的概率很小，朴素上升就会举步维艰，因为按 :eqref:`eq_softmax_score`，其偏好的梯度带有该概率作为因子；而 Adam 大致按学习率移动每个坐标（练习 :exref:`ex_policy-gradient-softmax-plateaus` 对两者做了对比）。训练循环每轮收集新批次、以各自回合的回报作为每步权重、执行一步更新，并返回该批次的平均回报与总步数：
 
 <!--en:41092905-->
 我们从均匀策略出发，用 12 个不同随机种子训练 12 个智能体，并将每个训练批次的平均回报（$J(\theta)$ 的估计）与 6 步最短路径的上限 $\gamma^5 \approx 0.774$ 绘于一图：
@@ -173,7 +173,7 @@ REINFORCE 用 $K$ 条采样回复的平均替代这一求和。`verifier_step` �
 ## 策略梯度定理
 
 <!--en:c978f12f-->
-REINFORCE 用整条轨迹的回报来加权每一个动作的计分函数，包括在该动作采取之前就已经获得的奖励。一个动作不可能影响已经收到的奖励，因此那些过去奖励在平均意义下不应产生任何贡献。策略梯度定理 :cite:`Sutton.McAllester.Singh.ea.2000` 将这一点精确化，并把梯度重写为对策略所访问状态的平均，而非对整条轨迹的平均。为表述该定理，令马尔可夫链在回合结束后停留在终止状态且奖励为零，从而对所有 $t$ 都有定义良好的 $s_t$。记 $d^{\pi_\theta}_t(s) = \Pr(s_t = s)$ 为策略 $\pi_\theta$ 下状态 $s_t$ 的分布，并定义其时间折扣平均为*折扣状态占用分布*（discounted state-occupancy distribution）：
+REINFORCE 以整条轨迹的回报作为每一个动作计分函数的权重，包括在该动作采取之前就已经获得的奖励。一个动作不可能影响已经收到的奖励，因此那些过去奖励在平均意义下不应产生任何贡献。策略梯度定理 :cite:`Sutton.McAllester.Singh.ea.2000` 将这一点精确化，并把梯度重写为对策略所访问状态的平均，而非对整条轨迹的平均。为表述该定理，令马尔可夫链在回合结束后停留在终止状态且奖励为零，从而对所有 $t$ 都有定义良好的 $s_t$。记 $d^{\pi_\theta}_t(s) = \Pr(s_t = s)$ 为策略 $\pi_\theta$ 下状态 $s_t$ 的分布，并定义其时间折扣平均为*折扣状态占用分布*（discounted state-occupancy distribution）：
 
 <!--en:22311afe-->
 因子 $1-\gamma$ 使权重 $\gamma^t$ 之和为 1，因此 $d^{\pi_\theta}_\gamma$ 是状态空间上的概率分布。
@@ -182,10 +182,10 @@ REINFORCE 用整条轨迹的回报来加权每一个动作的计分函数，包�
 ### 定理表述与证明
 
 <!--en:25143585-->
-**命题（策略梯度定理）**。 *对于目标函数 $J(\theta) = \mathbb{E}_{s_0 \sim \mu_0} [V^{\pi_\theta}(s_0)]$，有*
+**命题（策略梯度定理）**。*对于目标函数 $J(\theta) = \mathbb{E}_{s_0 \sim \mu_0} [V^{\pi_\theta}(s_0)]$，有*
 
 <!--en:8d37cafc-->
-**证明**。 由 :eqref:`eq_pg_gradient` 与转移核消去，有 $\nabla_\theta J = \mathbb{E}\big[\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)\, R(\tau)\big]$。在每个时刻 $t$，将回报拆分为 $t$ 之前的奖励和从 $t$ 起的奖励。一旦智能体身处 $s_t$，$t$ 之前的奖励便已固定，而 $a_t$ 尚未抽取；且给定 $s_t$ 时 $a_t$ 的计分函数均值为零：$\sum_a \pi_\theta(a \mid s)\nabla_\theta \log\pi_\theta(a\mid s) = \sum_a \nabla_\theta \pi_\theta(a\mid s) = \nabla_\theta 1 = 0$。因此早期奖励的期望贡献为零。对于从 $t$ 起的奖励，在 $(s_t, a_t)$ 条件下取期望：由马尔可夫性质，它们的期望折扣和为 $\gamma^t Q^{\pi_\theta}(s_t, a_t)$，这就得到了第一种形式。为得第二种形式，将对 $t$ 的求和按访问到的状态分组：对任意函数 $f$，$\mathbb{E}\big[\sum_t \gamma^t f(s_t, a_t)\big] = \sum_s \sum_t \gamma^t d^{\pi_\theta}_t(s)\ \mathbb{E}_{a \sim \pi_\theta(\cdot\mid s)} f(s, a)$，再代入 $d^{\pi_\theta}_\gamma$ 的定义即可。在终止状态下 $Q^{\pi_\theta} = 0$，因此回合结束后的步数不产生任何贡献。$\blacksquare$
+**证明**。由 :eqref:`eq_pg_gradient` 与转移核消去，有 $\nabla_\theta J = \mathbb{E}\big[\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)\, R(\tau)\big]$。在每个时刻 $t$，将回报拆分为 $t$ 之前的奖励和从 $t$ 起的奖励。一旦智能体身处 $s_t$，$t$ 之前的奖励便已固定，而 $a_t$ 尚未抽取；且给定 $s_t$ 时 $a_t$ 的计分函数均值为零：$\sum_a \pi_\theta(a \mid s)\nabla_\theta \log\pi_\theta(a\mid s) = \sum_a \nabla_\theta \pi_\theta(a\mid s) = \nabla_\theta 1 = 0$。因此早期奖励的期望贡献为零。对于从 $t$ 起的奖励，在 $(s_t, a_t)$ 条件下取期望：由马尔可夫性质，它们的期望折扣和为 $\gamma^t Q^{\pi_\theta}(s_t, a_t)$，这就得到了第一种形式。为得第二种形式，将对 $t$ 的求和按访问到的状态分组：对任意函数 $f$，$\mathbb{E}\big[\sum_t \gamma^t f(s_t, a_t)\big] = \sum_s \sum_t \gamma^t d^{\pi_\theta}_t(s)\ \mathbb{E}_{a \sim \pi_\theta(\cdot\mid s)} f(s, a)$，再代入 $d^{\pi_\theta}_\gamma$ 的定义即可。在终止状态下 $Q^{\pi_\theta} = 0$，因此回合结束后的步数不产生任何贡献。$\blacksquare$
 
 <!--en:a089e776-->
 ### 推论
@@ -296,7 +296,7 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
        $$F_{s,a'}(\theta) = \rho_1(s)\, \pi_\theta(a' \mid s) \big( Q^{\pi_\theta}(s,a') - V^{\pi_\theta}(s) \big),$$
 
        其中 $\rho_1(s) = \sum_{t \geq 0} \Pr(s_t = s,\ t < T)$ 是回合结束前对状态 $s$ 的期望访问次数。将策略转移矩阵中属于终止状态的行置零，通过解线性方程组计算 $\rho_1$。
-    1. 连续可微梯度场的雅可比矩阵是海森矩阵，因而必为对称矩阵。用自动微分计算全零表格与 `probe` 参数处的雅可比矩阵 $DF$，并报告弗罗贝尼乌斯范数下的 $\|DF - DF^\top\| / \|DF\|$。对 $\nabla_\theta J$ 执行同样检验作为对照。
+    1. 连续可微梯度场的雅可比矩阵是海森矩阵，因而必为对称矩阵。用自动微分计算全零表格与 `probe` 参数处的雅可比矩阵 $DF$，并报告 Frobenius 范数下的 $\|DF - DF^\top\| / \|DF\|$。对 $\nabla_\theta J$ 执行同样检验作为对照。
     1. 在同样的两个点处测量 $F$ 与 $\nabla_\theta J$ 之间的余弦相似度。给出一个实践上的理由，说明为什么各种实现仍然接受 $F$。
     1. 证明对查表 softmax 策略，在任意 $\theta$ 处恒有 $F(\theta)^\top \nabla_\theta J(\theta) \geq 0$，因此沿 $F$ 迈一小步在 FrozenLake 上绝不会降低 $J$。随后构造一个小型回合制 MDP，使单个参数同时控制依次访问的两个状态上的策略，并给出一个满足 $F(\theta)\, \mathrm{d}J/\mathrm{d}\theta < 0$ 的 $\theta$。
    :exlabel:`ex_policy-gradient-discount-that-implementations-drop`
@@ -377,7 +377,7 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
 在 $n$ 条采样轨迹 $\tau_1, \ldots, \tau_n$ 上对 $R(\tau)\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ 取平均，即得 Williams 的 **REINFORCE** 估计器：
 
 <!--en:f69a7b68-->
-- **一维高斯单步示意**：对于 $\pi_\theta(a) = \mathcal{N}(a; \mu, 1)$，计分函数为 $\partial_\mu \log \pi_\theta(a) = a - \mu$。
+- **一维高斯 1 步示意**：对于 $\pi_\theta(a) = \mathcal{N}(a; \mu, 1)$，计分函数为 $\partial_\mu \log \pi_\theta(a) = a - \mu$。
 
 <!--en:088f8b7c-->
 - **按奖励加权的牵引**：每个采样动作 $a_i$ 按 $R(a_i)$ 的比例把 $\mu$ 拉向 $a_i$，12 个样本将 $\mu$ 从 $0$ 推至 $0.32$（精确梯度为 $0.52$）。
@@ -398,7 +398,7 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
 ::: {.slide title="在验证器任务上验证无偏性"}
 
 <!--en:b8503742-->
-[采样估计 vs. 精确 9 项梯度]{.kicker}
+[采样估计对比精确 9 项梯度]{.kicker}
 
 <!--en:d781f7f7-->
 将 $10{,}000$ 次独立的 $K = 16$ 组估计与精确 9 项梯度 $\nabla_{\theta_x} J_x = \sum_y \pi_\theta(y \mid x)r(x, y)(\mathbf{e}_y - \pi_\theta(\cdot \mid x))$ 对比，验证了理论方差公式：
@@ -464,7 +464,7 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
 [FrozenLake 上的真值参考]{.kicker}
 
 <!--en:581a899e-->
-由于 $J(\theta) = V^{\pi_\theta}(s_0) = [(I - \gamma P_{\pi_\theta})^{-1}r_{\pi_\theta}]_{s_0}$ 是 $\theta$ 的平滑有理函数，我们可以穿过 `linalg.solve` 求导，得到精确梯度 $\nabla_\theta J(\theta)$：
+由于 $J(\theta) = V^{\pi_\theta}(s_0) = [(I - \gamma P_{\pi_\theta})^{-1}r_{\pi_\theta}]_{s_0}$ 是 $\theta$ 的平滑有理函数，可直接穿过 `linalg.solve` 求导，得到精确梯度 $\nabla_\theta J(\theta)$：
 
 <!--en:0a770f6d-->
 - **冻结的探针策略**：随机种子 3 经 16 次更新后，探针达到 $J(\theta) = 0.313$（大致位于均匀策略 $0.008$ 与上限 $0.774$ 的中点），为衡量估计器噪声提供了基准点。
@@ -479,7 +479,7 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
 在冻结探针处，对批次大小 $n \in \{4, 16, 64\}$ 各抽取 50 次独立的 REINFORCE 批次估计，量化了原始回报加权的严重噪声：
 
 <!--en:da96fc11-->
-- **$n = 4$ 时噪声接近梯度长度的四倍**：单次 4 回合抽样偏离 $\nabla_\theta J$ 高达 **梯度范数的 $3.85\times$**（且 $3/50$ 的批次恒为零）；$n$ 每扩大四倍，误差大致减半（$3.85 \to 1.78 \to 0.96$），而 50 次抽样均值吻合 $\textrm{one}/\sqrt{50}$，验证了零偏差。
+- **$n = 4$ 时噪声接近梯度长度的四倍**：单次 4 回合抽样偏离 $\nabla_\theta J$ 高达**梯度范数的 $3.85\times$**（且 $3/50$ 的批次恒为零）；$n$ 每扩大四倍，误差大致减半（$3.85 \to 1.78 \to 0.96$），而 50 次抽样均值吻合 $\textrm{one}/\sqrt{50}$，验证了零偏差。
 
 <!--en:98fdb748-->
 ::: {.slide title="非凹性、Softmax 平台期与过早锁定"}
@@ -500,13 +500,13 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
 - **噪声下的过早锁定（Mei 等，2021）**：大幅含噪更新可能在足够样本到来扭转局面前，就把 $\pi_\theta(\cdot \mid s)$ 推向某个次优动作的近确定性分布。
 
 <!--en:120a0d51-->
-::: {.slide title="概念检验：策略梯度与 REINFORCE"}
+::: {.slide title="概念自测：策略梯度与 REINFORCE"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:bd583f31-->
-检验你对计分函数、对数导数消去与方差缩放的掌握：
+检验对计分函数、对数导数消去与方差缩放的掌握：
 
 <!--en:8e494dc7-->
 1. **一条幸运轨迹**：在均匀策略（$\pi_\theta(a \mid s) = 1/4$）、批次大小 $n = 16$ 下，假设 15 个回合掉入冰洞（$R = 0$），1 个回合在 6 步内到达终点（$R = \gamma^5 \approx 0.774$）。在所访问的 6 个状态上，REINFORCE 更新向量 $\hat{u}$ 分别是多少？
@@ -518,13 +518,13 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
 3. **批次大小缩放**：在冻结探针处，$n = 4$ 个回合的批次相对均方根误差为 $3.85$。要将单批次相对误差降到 $0.50$ 以下，每批大约需要多少个回合？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:d09d7faa-->
 1. 只有那条成功回合有贡献：在其访问的 6 个状态上，各有 $\hat{u}_s = \frac{\gamma^5}{16}(\mathbf{e}_{a_t} - \frac{1}{4}\mathbf{1})$，即所采动作处为 $+0.0363$，其余三个动作处为 $-0.0121$。
 
 <!--en:e14650cc-->
-2. $P(s_{t+1} \mid s_t, a_t)$ 决定了期望 $\mathbb{E}_{\tau \sim P(\cdot; \theta)}[\cdots]$ 所依赖的轨迹采样分布 $P(\tau; \theta)$，而这部分由环境仿真器代我们执行。
+2. $P(s_{t+1} \mid s_t, a_t)$ 决定了期望 $\mathbb{E}_{\tau \sim P(\cdot; \theta)}[\cdots]$ 所依赖的轨迹采样分布 $P(\tau; \theta)$，而这部分由环境仿真器执行。
 
 <!--en:e3fd949f-->
 3. 由于均方根误差按 $1/\sqrt{n}$ 缩放，每批需要 $n \approx 4 \times (3.85 / 0.50)^2 \approx 4 \times 59.3 \approx 237$ 个回合，这正是 §{sec_baselines} 引入基线以降低方差的动机。

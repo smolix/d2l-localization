@@ -1,0 +1,6 @@
+- `9f3f4f2a`: Layer 1: use canonical glossary term 标准正态分布
+- `3070ac10`: Layer 1: use canonical glossary term 标准正态分布 and clarify scaled draw
+- `65b4a3cf`: Layer 1: remove slide pronoun 我们 and calqued 一个 (§1.2, §7.2)
+- `aef389a6`: Layer 1: remove slide pronoun 我们 and calqued 一个 (§1.2, §7.2)
+- `32be834a`: Layer 1: remove slide pronoun 我们 (§7.2)
+- `685cfc63`: Layer 1: tighten slide_title from 19 to 14 CJK chars (§7.2)

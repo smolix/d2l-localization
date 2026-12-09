@@ -1,0 +1,4 @@
+- `6614a6e0`: Harmonize logit, Roofline 模型, 计算受限, and 访存带宽受限 in section summary per zh/style.md §7.1
+- `3ef60c5b`: Harmonize GPU cache memory -> 缓存显存 per zh/style.md §7.1; acknowledge math order
+- `0bdb69b2`: Harmonize logit per zh/style.md §3.1; acknowledge math order
+- `a3c66b42`: Harmonize GPU cache memory -> 缓存显存 per zh/style.md §7.1; acknowledge token order

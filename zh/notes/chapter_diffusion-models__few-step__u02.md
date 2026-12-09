@@ -1,0 +1,12 @@
+- `eb5ae780`: §6: concise impersonal slide register (drop 我们)
+- `e042bd6e`: §6: concise impersonal slide register (drop 我们)
+- `e607fb1d`: §2.3: place full-width parentheses outside *...*
+- `97f31606`: §6: concise impersonal slide register (drop 我们)
+- `69df9fb3`: Align 'each minibatch' with 小批量
+- `3a98bc9d`: §4: use ～ for numeric ranges in Chinese prose
+- `a5c4b78c`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `1a4350d9`: §6: concise impersonal slide register (drop 你)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `951704c8`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `23db34b8`: §6: Concept Check answer header -> **答案**：
+- `3864e296`: decisions.md: rectified flow -> 矫正流

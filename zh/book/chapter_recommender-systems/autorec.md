@@ -62,7 +62,7 @@
 1. 评估器根据每个物品的*训练*列重构评分，再与测试评分比较。先预测如果把 `test_inter_mat` 的各列直接喂给已训练好的网络 `net`，测试 RMSE 会发生什么变化，再实际算出该数值。为什么这个数字衡量的并不是预测能力？
 
 <!--en:27174c2a-->
-1. AutoRec 使用 `split_data_ml100k` 默认的 `split_mode='random'` 训练，而矩阵分解实验使用的 `split_and_load_ml100k` 默认是 `'seq-aware'`。请在此处的随机划分上训练 `MF`，并在 `seq-aware` 划分上训练 AutoRec，将四个测试 RMSE 整理成表。在统一划分下，小结中的对比结论是否仍然成立？
+1. AutoRec 使用 `split_data_ml100k` 默认的 `split_mode='random'` 训练，而矩阵分解实验使用的 `split_and_load_ml100k` 默认是 `'seq-aware'`。在此处的随机划分上训练 `MF`，并在 `seq-aware` 划分上训练 AutoRec，将四个测试 RMSE 整理成表。在统一划分下，小结中的对比结论是否仍然成立？
 
 <!--en:80986e9c-->
 1. 取隐藏层宽度 $h\in\{50, 200, 500, 1000\}$ 及暂退率 $0.05$ 和 $0.5$ 训练 AutoRec，将测试 RMSE 整理成表。比较各宽度下的参数量与训练评分数：哪种设置出现了过拟合？增大暂退率是否会改变最优隐藏层宽度？

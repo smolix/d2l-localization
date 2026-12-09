@@ -20,7 +20,7 @@
 ## 计算图
 
 <!--en:f5edf441-->
-### 一个小计算图
+### 小型计算图
 
 <!--en:113b7acd-->
 为了以最简形式回顾反向模式微分，考虑三标量表达式 $e = (a + b)\,c$ 在 $a = 2, b = 1, c = -3$ 处的计算（:numref:`fig_mdl-mlp-backprop-small`）。*前向传播*（从左到右）算出 $u = a + b = 3$ 与 $e = u\,c = -9$。*反向传播*（从右到左）置初始导数 $\partial e / \partial e = 1$，并对每个节点应用一次局部求导：
@@ -126,13 +126,13 @@
 ### 算术成本
 
 <!--en:45c6d9f1-->
-前向传播中，每个样本执行 $d h + h q = 784 \times 256 + 256 \times 10 = 203{,}264$ 次乘加。反向传播中，每个内部矩阵乘法 $\mathbf{H}^{(k-1)}\mathbf{W}^{(k)}$ 都会派生出*两次*同等规模的反向矩阵乘法（$\mathbf{H}^{(k-1)\top}\mathbf{G}$ 求权重梯度，$\mathbf{G}\mathbf{W}^{(k)\top}$ 求下层激活梯度），而第一层只需 $\mathbf{X}^\top\mathbf{G}_Z$（无需计算 $\partial J / \partial \mathbf{X}$）。因此，这个两层 MLP 的反向传播耗时 $d h + 2 h q = 205{,}824$ 次乘加，与前向传播相近：第一层承担了几乎全部计算，且只需一次反向乘积。在深层网络中，几乎每一层都是内部层，反向传播的算术成本约为前向的 $\sim 2\times$，完整训练一步约为前向推理的 $3\times$。无论哪种情况，求出全部 $203{,}530$ 个导数只需多花一两次前向传播的开销，而单侧有限差分每多算一次前向传播只能求出*单个*标量参数的导数。
+前向传播中，每个样本执行 $d h + h q = 784 \times 256 + 256 \times 10 = 203{,}264$ 次乘加。反向传播中，每个内部矩阵乘法 $\mathbf{H}^{(k-1)}\mathbf{W}^{(k)}$ 都会派生出*两次*同等规模的反向矩阵乘法（$\mathbf{H}^{(k-1)\top}\mathbf{G}$ 求权重梯度，$\mathbf{G}\mathbf{W}^{(k)\top}$ 求下层激活梯度），而第一层只需 $\mathbf{X}^\top\mathbf{G}_Z$（无需计算 $\partial J / \partial \mathbf{X}$）。因此，这个两层 MLP 的反向传播耗时 $d h + 2 h q = 205{,}824$ 次乘加，与前向传播相近：第一层承担了几乎全部计算，且只需一次反向乘积。在深层网络中，几乎每一层都是内部层，反向传播的算术成本为前向传播的 $\sim 2\times$，完整训练一步约为前向推理的 $3\times$。无论哪种情况，求出全部 $203{,}530$ 个导数只需多花一两次前向传播的开销，而单侧有限差分每多算一次前向传播只能求出*单个*标量参数的导数。
 
 <!--en:30ac03ff-->
 ## 小结
 
 <!--en:c3f7335d-->
-多层感知机的反向传播归结为按逆拓扑顺序依次应用的三条局部矩阵规则：矩阵乘法 $\mathbf{A} = \mathbf{X}\mathbf{W}$ 对应 $\partial J / \partial \mathbf{W} = \mathbf{X}^\top\mathbf{G}$ 与 $\partial J / \partial \mathbf{X} = \mathbf{G}\mathbf{W}^\top$，广播偏置对应按行求和 $\mathbf{G}^\top\mathbf{1}$，激活函数对应按元素门控 $\mathbf{G} \odot \phi'(\mathbf{Z})$；当参数同时通向数据损失和权重衰减时，将传入梯度相加。由于 $\mathbf{X}^\top\mathbf{G}$ 依赖各层前向输入，训练须在前向扫描中缓存中间激活值，占用随批量大小和深度线性增长的 $O(nKh)$ 显存。作为回报，单次反向扫描即可在不超过单次前向约两倍浮点运算量的代价下算出全部参数梯度。
+多层感知机的反向传播归结为按逆拓扑顺序依次应用的三条局部矩阵规则：矩阵乘法 $\mathbf{A} = \mathbf{X}\mathbf{W}$ 对应 $\partial J / \partial \mathbf{W} = \mathbf{X}^\top\mathbf{G}$ 与 $\partial J / \partial \mathbf{X} = \mathbf{G}\mathbf{W}^\top$，广播偏置对应按行求和 $\mathbf{G}^\top\mathbf{1}$，激活函数对应按元素门控 $\mathbf{G} \odot \phi'(\mathbf{Z})$；当参数同时通向数据损失和权重衰减时，将传入梯度相加。由于 $\mathbf{X}^\top\mathbf{G}$ 依赖各层前向输入，训练须在前向扫描中缓存中间激活值，占用随批量大小和深度线性增长的 $O(nKh)$ 显存。作为回报，单次反向扫描即可在不超过单次前向传播约两倍浮点运算量的代价下算出全部参数梯度。
 
 <!--en:2294243a-->
 ## 练习
@@ -165,9 +165,9 @@
 <!--en:346234ed-->
 1. [extended] **自动微分引擎**。● 构建一个微型自动微分引擎，并用它重新计算 :eqref:`eq_backprop-example` 中网络的梯度。
     1. 编写标量类 `Value`，为每个结果记录其输入与产生它的运算（即计算图），支持 `+`、`*` 和 `relu`。（提示：实现 `__add__` 和 `__mul__`，使两者都返回一个持有父节点引用及单步梯度传播函数的新 `Value`。）
-    1. 实现 `backward()`：对计算图做拓扑排序，将输出梯度设为 $1$，再逆序访问节点，让每个节点把梯度传回父节点。务必保证当某个值被多次使用时梯度是*累加*（`+=` 而非 `=`）的。
-    1. 用你的引擎重新计算 :numref:`fig_mdl-mlp-backprop-small` 的计算图以及手算示例 :eqref:`eq_backprop-example`（将矩阵乘法展开为标量运算），并与本节推导的梯度核对。
-    1. 考虑如下链式计算：标量输入 $x$ 产生 $v_i = f_i(x)$（$i = 1, 2, 3$），中间值 $m = v_1 + v_2 + v_3$，输出 $p_j = g_j(m)$（$j = 1, 2, 3$），损失 $L = p_1 + p_2 + p_3$。记 $\alpha_i = f_i'(x)$ 和 $\beta_j = g_j'(m)$。按路径求和的链式法则需枚举从 $x$ 到 $L$ 的 $3 \times 3 = 9$ 条路径，每条贡献乘积 $\alpha_i \beta_j$。证明你的引擎通过在 $m$ 处累加一次梯度，改为计算 $(\alpha_1 + \alpha_2 + \alpha_3)(\beta_1 + \beta_2 + \beta_3)$，并解释这种共享如何使深层网络的反向传播保持可行。
+    1. 实现 `backward()`：对计算图做拓扑排序，将输出梯度设为 $1$，再逆序访问节点，让每个节点把梯度传回父节点。务必保证多次用到同一个值时梯度是*累加*（`+=` 而非 `=`）的。
+    1. 用所实现的引擎重新计算 :numref:`fig_mdl-mlp-backprop-small` 的计算图以及手算示例 :eqref:`eq_backprop-example`（将矩阵乘法展开为标量运算），并与本节推导的梯度核对。
+    1. 考虑如下链式计算：标量输入 $x$ 产生 $v_i = f_i(x)$（$i = 1, 2, 3$），中间值 $m = v_1 + v_2 + v_3$，输出 $p_j = g_j(m)$（$j = 1, 2, 3$），损失 $L = p_1 + p_2 + p_3$。记 $\alpha_i = f_i'(x)$ 和 $\beta_j = g_j'(m)$。按路径求和的链式法则需枚举从 $x$ 到 $L$ 的 $3 \times 3 = 9$ 条路径，每条贡献乘积 $\alpha_i \beta_j$。证明该引擎通过在 $m$ 处累加一次梯度，改为计算 $(\alpha_1 + \alpha_2 + \alpha_3)(\beta_1 + \beta_2 + \beta_3)$，并解释这种共享如何使深层网络的反向传播保持可行。
 
     *改编自 Andrej Karpathy，[micrograd](https://github.com/karpathy/micrograd)，`micrograd/engine.py`。*
    :exlabel:`ex_backprop-autograd-engine`
@@ -206,7 +206,7 @@ MLP 中的反向传播与计算图<br>**反向模式 DAG · 局部矩阵规则 �
 - **前向传播（从左到右）**：计算并缓存中间值：$u = a + b = 3$，随后 $e = u\,c = -9$。
 
 <!--en:7d09f9a6-->
-- **反向传播（从右到左）**：置 $\partial e / \partial e = 1$，按逆拓扑顺序对各节点应用局部求导：
+- **反向传播（从右到左）**：置 $\partial e / \partial e = 1$，按逆拓扑顺序对各节点应用局部导数：
   - **乘法节点**（$e = u\,c$）：乘以*另一个*缓存输入：$\partial e / \partial u = c = -3$，$\partial e / \partial c = u = 3$。
   - **加法节点**（$u = a + b$）：将传入梯度原样分给两支：$\partial e / \partial a = \partial e / \partial b = -3$。
 
@@ -220,7 +220,7 @@ MLP 中的反向传播与计算图<br>**反向模式 DAG · 局部矩阵规则 �
 对小批量 $\mathbf{X} \in \mathbb{R}^{n \times d}$，带 $\ell_2$ 权重衰减 $s = \frac{\lambda}{2}(\|\mathbf{W}^{(1)}\|_{\textrm{F}}^2 + \|\mathbf{W}^{(2)}\|_{\textrm{F}}^2)$ 的单隐藏层 MLP 构成有向无环图：
 
 <!--en:5a589966-->
-- **前向链条**：$\mathbf{Z} = \mathbf{X}\mathbf{W}^{(1)} + \mathbf{b}^{(1)}$ $\to$ $\mathbf{H} = \phi(\mathbf{Z})$ $\to$ $\mathbf{O} = \mathbf{H}\mathbf{W}^{(2)} + \mathbf{b}^{(2)}$：
+- **前向传播链**：$\mathbf{Z} = \mathbf{X}\mathbf{W}^{(1)} + \mathbf{b}^{(1)}$ $\to$ $\mathbf{H} = \phi(\mathbf{Z})$ $\to$ $\mathbf{O} = \mathbf{H}\mathbf{W}^{(2)} + \mathbf{b}^{(2)}$：
   $$J = L(\mathbf{O}, \mathbf{Y}) + s$$
 
 <!--en:885d08d9-->
@@ -356,7 +356,7 @@ MLP 中的反向传播与计算图<br>**反向模式 DAG · 局部矩阵规则 �
 - **反向传播**（$205{,}824$ 次乘加 / 图像）：每个内部前向矩阵乘 $\mathbf{H}^{(k-1)}\mathbf{W}^{(k)}$ 产生**两次**等量反向矩阵乘（$\mathbf{H}^{(k-1)\top}\mathbf{G}$ 与 $\mathbf{G}\mathbf{W}^{(k)\top}$）。
 
 <!--en:799c3afa-->
-- **3× 经验法则**：2 层 MLP 中反向 ≈ 前向（首层无需 $\partial J/\partial \mathbf{X}$）；深层堆叠几乎全为内部层，反向约为前向的 $\approx 2\times$，完整训练步约为推理的 $\approx 3\times$。
+- **3× 经验法则**：2 层 MLP 中反向 ≈ 前向（首层无需 $\partial J/\partial \mathbf{X}$）；深层堆叠几乎全为内部层，反向为前向的 $\approx 2\times$，完整训练步为推理的 $\approx 3\times$。
 
 <!--en:043907fd-->
 ::: {.slide title="反向模式对比正向模式与有限差分"}
@@ -365,7 +365,7 @@ MLP 中的反向传播与计算图<br>**反向模式 DAG · 局部矩阵规则 �
 [系统成本 · 算法对比]{.kicker}
 
 <!--en:54396114-->
-面对标量损失 $J: \mathbb{R}^P \to \mathbb{R}$（$P = 203{,}530$），深度学习为何依赖反向模式而非正向模式或数值有限差分？
+面对标量损失 $J: \mathbb{R}^P \to \mathbb{R}$（$P = 203{,}530$），深度学习为何依赖反向模式反向传播，而非正向模式微分或数值有限差分？
 
 <!--en:01373feb-->
 | 微分方法 | 单次扫描所算内容 | 求 $\nabla J \in \mathbb{R}^P$ 所需扫描数 | 激活显存 | 每步总浮点运算量（$P = 203{,}530$） |
@@ -380,7 +380,7 @@ MLP 中的反向传播与计算图<br>**反向模式 DAG · 局部矩阵规则 �
 | **反向模式**（置 $\bar{J} = 1$） | **全部**权重的伴随梯度 $\partial J / \partial (\cdot)$ | **$1$ 次反向扫描** | **$O(nKh)$ 缓存** | **$\sim 3 \times$ 前向**（$\sim 6 \times 10^5$） |
 
 <!--en:f75f89af-->
-多输入单输出（$P \gg 1$）时反向模式仅需 $O(1)$ 次扫描；仅当输出远多于输入（$q \gg P$）时正向模式更优。
+多输入标量输出（$P \gg 1$）时反向模式仅需 $O(1)$ 次扫描；仅当输出远多于输入（$q \gg P$）时正向模式更优。
 
 <!--en:b73cda75-->
 ::: {.slide title="概念自测：形状、显存缩放与雅可比矩阵"}
@@ -392,7 +392,7 @@ MLP 中的反向传播与计算图<br>**反向模式 DAG · 局部矩阵规则 �
 检验对反向传播机制与系统缩放的掌握：
 
 <!--en:3b454001-->
-1. **外积求和**：批量大小 $n = 256$ 时，$\mathbf{X}^\top\mathbf{G}_{\mathbf{Z}}$ 形状为 $(784, 256) \times (256, 256) = (784, 256)$。写成对样本 $i = 1, \ldots, 256$ 的求和，每个样本贡献哪个秩 1 矩阵？
+1. **外积求和**：在批量大小 $n = 256$ 的 Fashion-MNIST 多层感知机中，$\mathbf{X}^\top\mathbf{G}_{\mathbf{Z}}$ 形状为 $(784, 256) \times (256, 256) = (784, 256)$。写成对样本 $i = 1, \ldots, 256$ 的求和，每个样本贡献哪个秩 1 矩阵？
 
 <!--en:16d46932-->
 2. **10 层激活显存**：将 MLP 加深到 $10$ 个宽度 $256$ 的隐藏层（$n = 256$），每小批量训练须缓存多少 MB 的 `float32` 激活值？与参数显存相比如何？
@@ -434,4 +434,4 @@ MLP 中的反向传播与计算图<br>**反向模式 DAG · 局部矩阵规则 �
 | **权重衰减** $s = \frac{\lambda}{2}\|\mathbf{W}\|_{\textrm{F}}^2$ | $\mathbf{W}$ | 向 $\frac{\partial J}{\partial \mathbf{W}}$ 加 $+\lambda\mathbf{W}$ | — | DAG 分支累加传入梯度 |
 
 <!--en:382af61b-->
-| **完整 $K$ 层 MLP 扫描** | $\mathbf{X}, \mathbf{H}^{(1 \dots K-1)}, \hat{\mathbf{Y}}$ | 1 次反向算全 $\mathbf{W}^{(k)}, \mathbf{b}^{(k)}$ | 传播 $\mathbf{G}\mathbf{W}^{(k)\top} \odot \phi'$ | 约 $\sim 2\times$ 前向浮点运算；$O(nKh)$ 显存 |
+| **完整 $K$ 层 MLP 扫描** | $\mathbf{X}, \mathbf{H}^{(1 \dots K-1)}, \hat{\mathbf{Y}}$ | 1 次反向算全 $\mathbf{W}^{(k)}, \mathbf{b}^{(k)}$ | 传播 $\mathbf{G}\mathbf{W}^{(k)\top} \odot \phi'$ | $\sim 2\times$ 前向浮点运算；$O(nKh)$ 显存 |

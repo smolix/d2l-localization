@@ -158,7 +158,7 @@ TensorFlow 使用 `tf.tensordot(x, y, axes=1)` 计算点积。
 现在我们就可以在 $256 \times 784$ 的小批量 `X` 上计算 10 类线性分类器 $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$，并沿轴 $1$ 通过 `argmax` 选出每张图像得分最高的类别：
 
 <!--en:38effaa7-->
-将 $m \times k$ 矩阵与 $k \times n$ 矩阵相乘需要计算 $mn$ 个长度为 $k$ 的点积，开销约为 $\approx 2mkn$ 次浮点运算（对于 `X @ W` 即 $2 \times 256 \times 784 \times 10 \approx 4 \times 10^6$ FLOPs；而对两个 $n \times n$ 矩阵相乘，开销为 $2n^3$ FLOPs，内存元素仅需 $3n^2$；见 :numref:`chap_performance`）。有两个特殊方阵贯穿线性代数：*单位矩阵* $\mathbf{I} \in \mathbb{R}^{n \times n}$（主对角线为 $1$、其余全为 $0$），它使任意向量保持不变（$\mathbf{I}\mathbf{x} = \mathbf{x}$）；以及可逆矩阵 $\mathbf{A}$ 的*逆矩阵* $\mathbf{A}^{-1}$，满足 $\mathbf{A}^{-1}\mathbf{A} = \mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$（:numref:`subsec_mdl-inverses`）。
+将 $m \times k$ 矩阵与 $k \times n$ 矩阵相乘需要计算 $mn$ 个长度为 $k$ 的点积，开销为 $\approx 2mkn$ 次浮点运算（对于 `X @ W` 即 $2 \times 256 \times 784 \times 10 \approx 4 \times 10^6$ FLOPs；而对两个 $n \times n$ 矩阵相乘，开销为 $2n^3$ FLOPs，内存元素仅需 $3n^2$；见 :numref:`chap_performance`）。有两个特殊方阵贯穿线性代数：*单位矩阵* $\mathbf{I} \in \mathbb{R}^{n \times n}$（主对角线为 $1$、其余全为 $0$），它使任意向量保持不变（$\mathbf{I}\mathbf{x} = \mathbf{x}$）；以及可逆矩阵 $\mathbf{A}$ 的*逆矩阵* $\mathbf{A}^{-1}$，满足 $\mathbf{A}^{-1}\mathbf{A} = \mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$（:numref:`subsec_mdl-inverses`）。
 
 <!--en:7e144df5-->
 后续模型经常一次性将一整叠矩阵相乘，小批量中的每个样本对应其中一个矩阵。`@` 运算符无需循环即可完成这一操作：作用于多于两轴的张量时，它沿最后两个轴执行矩阵乘法，并在前面的轴上广播（:numref:`subsec_broadcasting`）。在 `@` 不便表达的地方，`einsum` 允许我们逐索引写出 :eqref:`eq_matmul` 中的求和。字符串 `'bil,lj->bij'` 命名了每个因子和结果的轴，未出现在结果中的索引（此处为 `l`）会被求和消去。下面我们将 `A` 的三个倍数堆叠起来，并一次性全部乘以 `B`：
@@ -200,7 +200,7 @@ $\mathbf{x} \in \mathbb{R}^n$ 的 *$\ell_2$ 范数*（或*欧几里得范数*）
 ### $\ell_1$、$\ell_p$ 与 Frobenius 范数
 
 <!--en:9ffe2932-->
-*$\ell_1$ 范数*（或*曼哈顿距离*）对各分量的绝对值求和（:numref:`fig_la_norms`）：
+向量的 *$\ell_1$ 范数*（或*曼哈顿距离*）对各分量的绝对值求和（:numref:`fig_la_norms`）：
 
 <!--en:1f37d52b-->
 ![$\mathbf{x}$ 的 $\ell_2$ 范数是通往 $\mathbf{x}$ 的直线路径长度；$\ell_1$ 范数是沿网格行进的路径长度。](../img/linear-algebra-norms.svg)
@@ -294,7 +294,7 @@ PyTorch 将 `torch.linalg.vector_norm` 与 `torch.linalg.matrix_norm` 区分开�
 1. [code] **无循环计算两两欧几里得距离矩阵**。● 给定两组各含 $50$ 个 $\mathbb{R}^8$ 向量的集合，按行堆叠为 $\mathbf{X} \in \mathbb{R}^{50 \times 8}$ 与 $\mathbf{Y} \in \mathbb{R}^{50 \times 8}$，不使用 Python 循环计算 $50 \times 50$ 的平方欧几里得距离矩阵 $\mathbf{D}$，其中 $D_{ij} = \|\mathbf{x}_i - \mathbf{y}_j\|_2^2$：
     1. 第一种方法使用三维广播计算 $\mathbf{D}$：将 $\mathbf{X}$ 变形为 $(50, 1, 8)$、$\mathbf{Y}$ 变形为 $(1, 50, 8)$，相减、平方并沿最后一个轴求和。第二种方法使用二次展开式计算 $\mathbf{D}$： $\|\mathbf{x}_i - \mathbf{y}_j\|_2^2 = \|\mathbf{x}_i\|_2^2 + \|\mathbf{y}_j\|_2^2 - 2\mathbf{x}_i^\top\mathbf{y}_j$，只需行范数归约、二维广播和单次矩阵乘法 $\mathbf{X}\mathbf{Y}^\top$。验证两种结果在浮点精度内一致。
     1. 当 $\mathbf{X}$ 和 $\mathbf{Y}$ 各包含 $10{,}000$ 个 $\mathbb{R}^{128}$ 中的向量时，三维广播法与矩阵乘法相比各自需要分配多少个中间浮点数？在大规模场景下应选用哪种方法？
-    1. 解释为何当 $\mathbf{x}_i = \mathbf{y}_j$ 时，$\|\mathbf{x}_i\|_2^2 + \|\mathbf{y}_j\|_2^2 - 2\mathbf{x}_i^\top\mathbf{y}_j$ 的浮点舍入偶尔会产生微小负数（如 $-10^{-7}$），并展示如何在开方前对输出进行截断。
+    1. 解释为何当 $\mathbf{x}_i = \mathbf{y}_j$ 时，$\|\mathbf{x}_i\|_2^2 + \|\mathbf{y}_j\|_2^2 - 2\mathbf{x}_i^\top\mathbf{y}_j$ 的浮点舍入偶尔会产生微小负数（如 $-10^{-7}$），并展示如何在开方前截断输出。
 
     *改编自 Stanford CS231n，[Assignment 1](https://cs231n.github.io/assignments2026/assignment1/)（$k$ 近邻距离），以及 fast.ai，[Deep Learning from the Foundations](https://github.com/fastai/course-v3/blob/master/files/dl-2019/notes/notes-2-8.md)，第 8 课。*
 
@@ -426,7 +426,7 @@ PyTorch 将 `torch.linalg.vector_norm` 与 `torch.linalg.matrix_norm` 区分开�
 ::: {.slide title="余弦相似度与柯西–施瓦茨不等式"}
 
 <!--en:3dda3eba-->
-[高维空间中的夹角]{.kicker}
+[高维夹角]{.kicker}
 
 <!--en:5e1a83b4-->
 - 除以欧几里得长度即可在任意维度 $d$ 中定义**余弦相似度**：
@@ -492,7 +492,7 @@ PyTorch 将 `torch.linalg.vector_norm` 与 `torch.linalg.matrix_norm` 区分开�
 - **为何要批处理**：将向量打包为矩阵 $\mathbf{X}\mathbf{W}$ 可将算术强度提升至 $O(n)$（在 $n=4096$ 时达到 $2{,}730\text{ FLOP/el}$），充分打满 GPU Tensor Core。
 
 <!--en:8631da31-->
-::: {.slide title="概念检验：预测归约、广播与矩阵乘法形状"}
+::: {.slide title="概念自测：预测归约、广播与矩阵乘法形状"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -534,7 +534,7 @@ PyTorch 将 `torch.linalg.vector_norm` 与 `torch.linalg.matrix_norm` 区分开�
   - **$\ell_p$ 与 Frobenius 范数**：$\|\mathbf{x}\|_p = (\sum_i |x_i|^p)^{1/p}$，$\|\mathbf{A}\|_\textrm{F} = \sqrt{\sum_{i,j} a_{ij}^2}$。
 
 <!--en:e2f67264-->
-::: {.slide title="为何范数选择至关重要：离群点、权重衰减与稀疏性"}
+::: {.slide title="范数选择：离群点、权重衰减与稀疏性"}
 
 <!--en:e6689021-->
 [机器学习中的范数]{.kicker}

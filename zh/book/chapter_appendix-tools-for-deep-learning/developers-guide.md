@@ -23,7 +23,7 @@
 * **切勿编辑生成文件**。对 `.qmd` 或 `.ipynb` 的修改会在下一次构建时被覆盖销毁。务必编辑 `.md` 源文件再重新生成。
 
 <!--en:1d67e654-->
-* **多框架标签页共处同一文件**。标有 `%%tab pytorch` 的代码块仅出现在 PyTorch 视图中；未标标签的 Python 代码块会出现在该文件生成的每一份 notebook 中。源文件会为至少含有一个对应标签块的每个框架各生成一份 notebook；不含任何标签块的文件则仅生成 PyTorch notebook。因此单个源文件最多派生出四份必须全部可执行的 notebook。基础篇、图像模型篇、深度学习数学篇与深度学习工具篇的章节包含全部四个框架；进阶篇包含 PyTorch 与 JAX（其中 :numref:`chap_reinforcement_learning` 为 PyTorch）；语言模型篇包含 PyTorch。
+* **多框架标签页共处同一文件**。标有 `%%tab pytorch` 的代码块仅出现在 PyTorch 视图中；未标标签的 Python 代码块会出现在该文件生成的每一份 notebook 中。源文件会为至少含有一个对应标签块的每个框架各生成一份 notebook；不含任何标签块的文件则仅生成 PyTorch notebook。因此单个源文件最多派生出四份必须全部可执行的 notebook。基础篇、图像模型、深度学习数学基础与深度学习工具各分篇的章节包含全部四个框架；进阶篇包含 PyTorch 与 JAX（其中 :numref:`chap_reinforcement_learning` 为 PyTorch）；语言模型分篇包含 PyTorch。
 
 <!--en:acc22337-->
 * **代码单元身份稳定**。每个 Python 代码块都携带永久 ID（由 `tools/add_cell_ids.py` 分配），使幻灯片、执行输出与各框架视图在重命名或移动段落后仍能准确指向对应单元。
@@ -103,7 +103,7 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 <!--en:aef59e43-->
 1. **框架标签页**。某源文件按顺序恰好包含五个代码块：(1) 标有 `%%tab pytorch` 的块，运行 `import torch` 与 `x = torch.arange(6.0)`；(2) 标有 `%%tab jax` 的块，运行 `import jax.numpy as jnp` 与 `x = jnp.arange(6.0)`；(3) 无标签块 `y = x * 2`；(4) 标有 `%%tab pytorch` 的块 `x[0] = 10.0`；(5) 无标签块 `print(y.sum(), x.sum())`。
     1. 构建系统会从该文件生成哪些 notebook？每份包含哪些代码块？各自打印什么？
-    1. 一位贡献者删掉了代码块 (4) 的标签，让所有框架都运行它。哪份 notebook 会失败，报什么错？请用带标签的代码块替换 (4)，使两份 notebook 打印相同的值。
+    1. 一位贡献者删掉了代码块 (4) 的标签，让所有框架都运行它。哪份 notebook 会失败，报什么错？用带标签的代码块替换 (4)，使两份 notebook 打印相同的值。
     1. 你在生成的 PyTorch notebook 中修改了代码块 (3)，VS Code 扩展把修改写回了源文件。这项修改影响了哪些 notebook，提交前你必须重跑哪些？
    :exlabel:`ex_developers-guide-framework-tabs`
 
@@ -148,13 +148,13 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 ::: {.slide title="为何 D2L 以 Markdown 作为单一事实源"}
 
 <!--en:e02fdbdc-->
-[研究动机]{.kicker}
+[动机]{.kicker}
 
 <!--en:b25ba9e7-->
 - **为何原始 `.ipynb` 在 Git 中表现糟糕**：嵌套 JSON 混杂正文、代码、base64 PNG 与执行计数器——改一个词再跑一遍就会变动 500+ 行，合并冲突不断。
 
 <!--en:6a5825f5-->
-- **单源 Markdown（`chapter_*/*.md`）**：纯人类可读 Markdown 提供单行级 Git 差异，执行输出则独立存放在 `outputs/<fw>/*.json`。
+- **单源 Markdown**（`chapter_*/*.md`）：纯人类可读 Markdown 提供单行级 Git 差异，执行输出则独立存放在 `outputs/<fw>/*.json`。
 
 <!--en:8dac19b8-->
 ::: {.slide title="一个源文件，五种派生产物"}
@@ -175,7 +175,7 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 [跨框架一致性]{.kicker}
 
 <!--en:7de9ba80-->
-- **带标签（`%%tab <fw>`）vs. 无标签单元**：带标签单元仅进入指定框架；**无标签** Python 单元由该文件生成的**每个**框架 notebook 共享并执行。
+- **带标签与无标签单元**（`%%tab <fw>`）：带标签单元仅进入指定框架；**无标签** Python 单元由该文件生成的**每个**框架 notebook 共享并执行。
 
 <!--en:a9c32fdd-->
 - **共享单元纪律**：修改无标签单元后，必须为该文件包含的所有框架重新执行并捕获输出（进阶章为 `pytorch` 与 `jax`）。
@@ -187,10 +187,10 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 [代码身份与复用]{.kicker}
 
 <!--en:ff9ba578-->
-- **永久单元 ID（`#sec-slug-k`）**：由 `tools/add_cell_ids.py` 分配，在正文编辑与移动时稳定索引 `outputs/<fw>/` 中的输出与幻灯片引用（`@cell-id`）。
+- **永久单元 ID**（`#sec-slug-k`）：由 `tools/add_cell_ids.py` 分配，在正文编辑与移动时稳定索引 `outputs/<fw>/` 中的输出与幻灯片引用（`@cell-id`）。
 
 <!--en:b2c2d310-->
-- **`#@save` 库提取器（`make lib`）**：按全书顺序扫描章节写入 `d2l/*.py`，遵循**最后定义覆盖**规则（如 §{sec_use_gpu} 的 GPU `Trainer` 在 `d2l` 中覆盖 §{sec_oo-design} 的 CPU `Trainer`，而 §{sec_oo-design} 自身运行其 notebook 内的定义）。
+- **`#@save` 库提取器**（`make lib`）：按全书顺序扫描章节写入 `d2l/*.py`，遵循**最后定义覆盖**规则（如 §{sec_use_gpu} 的 GPU `Trainer` 在 `d2l` 中覆盖 §{sec_oo-design} 的 CPU `Trainer`，而 §{sec_oo-design} 自身运行其 notebook 内的定义）。
 
 <!--en:7dc0a9c6-->
 ::: {.slide title="仓库结构与全新克隆初始化"}
@@ -202,7 +202,7 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 - **一次性 `./bootstrap.sh`**：拉取 Git LFS 图像资产，并创建装有 Quarto 与 Python 构建工具的 `.venv-build`。
 
 <!--en:ce36afce-->
-- **无 GPU 本地 HTML 构建（`gmake html`）**：将 `outputs/<fw>/*.json` 中的已提交输出连结进 `.qmd`，在任意笔记本电脑上数秒内渲染交互网站与幻灯片（需 GNU Make $\ge 4.3$）。
+- **无 GPU 本地 HTML 构建**（`gmake html`）：将 `outputs/<fw>/*.json` 中的已提交输出连结进 `.qmd`，在任意笔记本电脑上数秒内渲染交互网站与幻灯片（需 GNU Make $\ge 4.3$）。
 
 <!--en:ff5103fb-->
 ::: {.slide title="输出指纹如何检测过期 Notebook" only="pytorch"}
@@ -283,7 +283,7 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 [验证闭环]{.kicker}
 
 <!--en:aa3d4c70-->
-- **1. 源码检查与建库（`< 100 ms`）**：运行 `python3 tools/lint_source.py --corpus <file>.md`，若改了 `#@save` 则运行 `gmake lib`。
+- **1. 源码检查与建库**（`< 100 ms`）：运行 `python3 tools/lint_source.py --corpus <file>.md`，若改了 `#@save` 则运行 `gmake lib`。
 
 <!--en:9c5dc9bd-->
 - **2. 执行、捕获与审计**：为每个框架标签页运行 `gmake -B _notebooks/<fw>/<ch>/<f>.executed` 与 `gmake capture-outputs FILES=<ch>/<f>.md`，再用 `gmake audit-outputs && gmake html` 核验。
@@ -295,7 +295,7 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 [编辑器集成]{.kicker}
 
 <!--en:4b89f284-->
-如果你更喜欢交互式运行代码单元而非编辑原始 Markdown 围栏，仓库在 `.vscode-extension/` 内附带了专用 VS Code 扩展：
+若倾向于交互式运行代码单元而非编辑原始 Markdown 围栏，仓库在 `.vscode-extension/` 内附带了专用 VS Code 扩展：
 
 <!--en:c20e66a4-->
 - **双向源码同步**：
@@ -344,31 +344,31 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 - **贝叶斯二分与 Fano 下界**：每次测试后更新后验 $P(K = k \mid \text{runs})$，仅需 $\sim 22\text{--}25$ 次运行即可以 $\ge 95\%$ 置信度锁定故障提交，逼近香农信道容量极限 $C$。
 
 <!--en:492c98d5-->
-::: {.slide title="概念检验：标签页、过期判定与库顺序"}
+::: {.slide title="概念自测：标签页、过期判定与库顺序"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:d2ba5df3-->
-用以下三道题检验你对 D2L 构建系统的掌握：
+用以下三道题检验对 D2L 构建系统的掌握：
 
 <!--en:73f55b09-->
 1. 某 `.md` 源文件有 5 个单元：(1) `%%tab pytorch` 定义 `x`；(2) `%%tab jax` 定义 `x`；(3) 无标签单元 `y = x * 2`；(4) `%%tab pytorch` 修改 `x`；(5) 无标签 `print(y.sum())`。若编辑单元 (3)，哪些 notebook 会受影响并必须重跑？
 
 <!--en:a1b5094f-->
-2. 你把本地 PyTorch 环境从 Linux 上的 `torch==2.11.0+cu124` 换成了 macOS 上的 CPU 版 `torch==2.11.0`。`tools/audit_outputs.py` 会把已提交的 PyTorch 输出标为过期吗？若升级到 `torch==2.12.0` 呢？
+2. 将本地 PyTorch 环境从 Linux 上的 `torch==2.11.0+cu124` 换成 macOS 上的 CPU 版 `torch==2.11.0`。`tools/audit_outputs.py` 会把已提交的 PyTorch 输出标为过期吗？若升级到 `torch==2.12.0` 呢？
 
 <!--en:7316657d-->
 3. `Trainer.prepare_batch` 先在 §{sec_oo-design} 用 `#@save` 定义（纯 CPU），又在 §{sec_use_gpu} 用 `#@save` 重定义（把批量搬到 GPU）。`d2l/torch.py` 里保存的是哪一版？而 §{sec_oo-design} notebook 末尾实际运行的又是哪一版？
 
 <!--en:20cb6c50-->
-::: {.slide title="概念检验：标签页、过期判定与库顺序（续）"}
+::: {.slide title="概念自测：标签页、过期判定与库顺序（续）"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:5d0eeb70-->
 1. **PyTorch 与 JAX 两份 notebook 都会受影响**。因为单元 (3) 无标签，它属于该文件生成的每个框架（`pytorch` 与 `jax`），修改它会使 PyTorch 中单元 (3)、(4)、(5) 以及 JAX 中单元 (3)、(5) 的前缀指纹失效。
@@ -389,7 +389,7 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 | 构建机制 | 设计原则 | 贡献者行动 |
 
 <!--en:2094fec8-->
-| **单源（`chapter_*/*.md`）** | 生成 `.qmd`、`.ipynb`、`_slides/` 与 `d2l/*.py` | 只编辑 `.md` 源文件（或经由 VS Code 同步扩展）；切勿手改生成文件 |
+| **单源**（`chapter_*/*.md`） | 生成 `.qmd`、`.ipynb`、`_slides/` 与 `d2l/*.py` | 只编辑 `.md` 源文件（或经由 VS Code 同步扩展）；切勿手改生成文件 |
 
 <!--en:b2f16e50-->
 | **多框架标签页** | `%%tab <fw>` 限定框架；无标签单元在所有框架中运行 | 编辑共享单元时，必须为该文件的*每个*框架标签页重跑并捕获输出 |
@@ -401,7 +401,7 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 | **前缀输出指纹** | 对单元前缀、`major.minor.patch` 版本与 `d2l.X` 闭包求哈希 | 运行 `make capture-outputs` 并确认 `make audit-outputs` 报告零过期文本单元 |
 
 <!--en:50a4fc51-->
-| **源码检查器（`lint_source.py`）** | 快速（$<100\text{ ms}$）检查围栏/标签配对、单元 ID 与交叉引用 | 每次提交前运行 `python3 tools/lint_source.py --corpus <file>.md` |
+| **源码检查器**（`lint_source.py`） | 快速（$<100\text{ ms}$）检查围栏/标签配对、单元 ID 与交叉引用 | 每次提交前运行 `python3 tools/lint_source.py --corpus <file>.md` |
 
 <!--en:39699c07-->
 | **Git 与智能体审阅** | 一改动一分支的小型 PR 配合可执行验证 | 审阅 `git diff`，确保智能体改的是源文件而非生成文件，且未弱化检查 |

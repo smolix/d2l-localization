@@ -1,0 +1,34 @@
+- `a13c92f0`: §7.1 Unify '全分片数据并行' -> '完全分片数据并行' (FSDP)
+- `4dc23cbd`: §7.1 Disambiguate GPU/CUDA/XLA execution '内核' from math kernel function '核函数'
+- `54a89667`: §7.1 Disambiguate GPU/CUDA/XLA execution '内核' from math kernel function '核函数'
+- `af18ceb5`: §3.1 Use 'Tensor Core（张量计算单元）' instead of '张量核'
+- `234f8576`: §3.1 Use 'Tensor Core 张量单元' instead of '张量核'
+- `a22622f7`: §6/§12.2 Quarto table caption leading ': '
+- `3d4ba3ed`: §3.1 Use 'Tensor Core 张量单元' instead of '张量核'
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `3ed8c491`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7af44f31`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `697327ff`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7c43d2bf`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7c223d15`: §6 Replace 'vs.' with '对比' in kicker
+- `c7d52f78`: §1.1/§6 Drop 我们的 on slide
+- `8264dac2`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `f7af5858`: §3.1/§7.1 Use canonical 'Roofline' instead of '屋顶线'
+- `4beaeab1`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `8eac1c58`: §7.1 Use canonical '屋脊拐点' for Roofline ridge point
+- `17d55b40`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e2215859`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `5af0f79e`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `a688785d`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `fd446b99`: §6 Replace 'vs.' with '与' in slide_title
+- `a7389bae`: §3.1 Keep proper hardware name 'Tensor Core' instead of '张量核'; §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `1c8e3ef7`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `410119ce`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `59b11367`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `86065120`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `5e8101e3`: §6 Replace 'vs.' with '对比' in kicker
+- `1318e589`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `1a0f7bca`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7e7ae4eb`: §6 Replace 'vs.' with '与' in kicker
+- `bedef404`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `076e1300`: §3.1/§9.3 Use 'Tensor Core' and canonical '首词元时间' (Time to First Token)

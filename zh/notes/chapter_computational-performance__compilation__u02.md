@@ -1,0 +1,2 @@
+- `df5d929c`: Fix forbidden 缩减 N 倍 construction ('cutting ninefold' -> 降至原来的九分之一) per zh/style.md §4.
+- `3add741d`: Use canonical slide title prefix 概念自测： for Concept Check slides per zh/style.md §9.2.

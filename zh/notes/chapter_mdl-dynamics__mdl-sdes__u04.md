@@ -1,0 +1,15 @@
+- `6a836bb8`: §1.2 Replace '对它们进行数值模拟' with crisp '数值模拟'
+- `64820ec8`: §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'
+- `4e84df19`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `32f3aee1`: §6 Drop authorial 我们 on slide
+- `c476c19a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `76ffcbdc`: §6 Replace 'vs.' with '与' in slide_title
+- `2d512ff9`: §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'; §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `29ce00b0`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `3e9a4d21`: §6 Replace 'vs.' with '与' in slide_title
+- `64908a6a`: §6 Replace 'vs.' with '与' on slide
+- `1cc0de35`: §9.2 Canonical slide title '概念自测：'
+- `26a317d8`: §9.2 Canonical kicker '[概念自测]{.kicker}' for '[Concept Check]'
+- `8e2ca0aa`: §4/§6 Replace 'vs.' with '与' and avoid ambiguous '缩小多少倍'
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `22daccd1`: §4 Express reduction factors unambiguously while keeping math tokens intact

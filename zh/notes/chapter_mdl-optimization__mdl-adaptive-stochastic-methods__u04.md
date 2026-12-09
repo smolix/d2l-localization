@@ -1,0 +1,19 @@
+- `662df56c`: Unify bias correction -> 偏差校正 per glossary
+- `91368d6f`: Unify bias correction -> 偏差校正 per glossary
+- `0a3d43a1`: Unify bias correction -> 偏差校正 per glossary
+- `142468bc`: Tier-1 eponym Fisher -> 费希尔信息矩阵 (§5.3)
+- `0d6c4c71`: Tier-1 eponym Fisher -> 费希尔 (§5.3) and match glossary 半正定的
+- `0f7f8b3e`: Unify bias correction -> 偏差校正 per glossary
+- `aca4ddae`: Unify bias correction -> 偏差校正 per glossary
+- `e787d57a`: Unify bias correction -> 偏差校正 per glossary
+- `603ac64b`: Match glossary shape -> 形状
+- `78c115b8`: Match glossary vector -> 向量
+- `27c59ab3`: Match glossary preconditioner -> 预条件子
+- `79e6fe78`: Tier-1 eponym Fisher -> 费希尔 (§5.3) and parens outside bold (§2.3)
+- `14ca6977`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `c798e3a3`: Canonical slide title Concept Check -> 概念自测： (§9.2)
+- `26a317d8`: Canonical kicker Concept Check -> 概念自测 (§9.2)
+- `d5f3fdb4`: Drop 你 on slide_text (§6)
+- `7e3f3b1c`: Unify bias correction -> 偏差校正 per glossary
+- `399b9ffa`: Canonical **Answers:** -> **答案**： (§6)
+- `d7397442`: Unify bias correction -> 偏差校正 per glossary

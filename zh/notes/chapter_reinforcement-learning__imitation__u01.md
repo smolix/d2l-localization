@@ -1,0 +1,2 @@
+- `c92bd798`: 去除空泛“进行”并对齐术语表 labels -> 标签
+- `8e8cfc6e`: 忠实译出 whose gradient is one matrix product 并对齐术语表 gradient -> 梯度

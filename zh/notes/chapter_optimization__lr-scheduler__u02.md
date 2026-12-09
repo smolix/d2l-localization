@@ -1,0 +1,9 @@
+- `8b0d4a42`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `d22546de`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'; glossary alignment: 'training' -> '训练'
+- `a21ee9d1`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `96185357`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `848cff4a`: §9.2 omit conversational '我们' on slide
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `929b7671-2`: §9.2/§12.6 canonical kicker '检验理解'
+- `c5a222f8`: §9.2/§12.6 canonical kicker '核心要点'
+- `5d43ef22`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'

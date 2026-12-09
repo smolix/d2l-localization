@@ -1,0 +1,2 @@
+- `6d3927bb`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `44364a75`: Use canonical glossary term 矩阵乘法 and replace possessive 我们 GPT with 该 GPT.

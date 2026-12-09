@@ -1,0 +1,2 @@
+- `1503cba9`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `7d6a41f2`: §7.1: image patch -> 图像块

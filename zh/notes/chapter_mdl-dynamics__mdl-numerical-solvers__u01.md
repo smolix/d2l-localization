@@ -1,0 +1,5 @@
+- `81759ae2`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `9f2059d6`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `740bea4f`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7ff0d111`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `a5848813`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

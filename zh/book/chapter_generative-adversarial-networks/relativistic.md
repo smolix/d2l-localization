@@ -41,7 +41,7 @@
 在单样本对数损失目标中，最大化 $V(D)$ 在各个 $x$ 上逐点解耦。在 :eqref:`eq_gan_rp` 中，所有点通过差值 $D(x) - D(x')$ 彼此耦合，但凹性依然给出闭式最优解。
 
 <!--en:2014a401-->
-**命题**。*$\Phi(D)$ 关于 $D$ 是凹函数；当 $p$ 与 $q$ 具有相同支集时，其在加性常数意义下被 $D^\star(x) = \lambda(x) = \log(p(x)/q(x))$ 唯一最大化。*
+**命题**。*$\Phi(D)$ 关于 $D$ 是凹函数；当 $p$ 与 $q$ 具有相同支集时，其在加性常数意义下被 $D^\star(x) = \lambda(x) = \log(p(x)/q(x))$ 唯一最大化*。
 
 <!--en:e7405a75-->
 **证明**。由于 $D \mapsto D(x) - D(x')$ 是线性的且 $\log \sigma$ 严格凹，因此 $\Phi(D)$ 关于 $D$ 凹、关于分数差严格凹。对 $\Phi(D)$ 关于 $D(t)$ 求泛函导数（$t$ 既作为真实样本 $x$ 出现，也作为生成样本 $x'$ 出现），并利用 $\tfrac{d}{du} \log \sigma(u) = \sigma(-u)$ 可得：
@@ -77,16 +77,16 @@
 将有序对 $(a_1, a_2) \in \mathcal{X} \times \mathcal{X}$ 视作来自 $P = p \otimes q$（真在前）或 $Q = q \otimes p$（真在后）的单个观测，并在 $\mathcal{X} \times \mathcal{X}$ 上用样本对评判器 $\mathcal{D}(a_1, a_2)$ 考虑 :numref:`sec_basic_gan` 的标准对数损失目标，即可在一般意义下证明上述等价性：
 
 <!--en:76b6ed17-->
-**引理（提升至乘积空间）**。*令 $P = p \otimes q$ 且 $Q = q \otimes p$。则：*
+**引理**（提升至乘积空间）。*令 $P = p \otimes q$ 且 $Q = q \otimes p$，则*：
 
 <!--en:a0795b87-->
-1. *乘积空间上的对数密度比可加分离：$\log \frac{dP}{dQ}(a_1, a_2) = \lambda(a_1) - \lambda(a_2)$。*
+1. *乘积空间上的对数密度比可加分离：$\log \frac{dP}{dQ}(a_1, a_2) = \lambda(a_1) - \lambda(a_2)$*。
 
 <!--en:e04eeeb6-->
-2. *任意反对称差分评判器 $\mathcal{D}(a_1, a_2) = D(a_1) - D(a_2)$ 均满足 $V_{P,Q}(\mathcal{D}) = 2\,\Phi(D)$。*
+2. *任意反对称差分评判器 $\mathcal{D}(a_1, a_2) = D(a_1) - D(a_2)$ 均满足 $V_{P,Q}(\mathcal{D}) = 2\,\Phi(D)$*。
 
 <!--en:35739379-->
-3. *将 $\mathcal{D}$ 限制在差分评判器 $D(a_1) - D(a_2)$ 内不会降低上确界：$\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = \sup_{D} V_{P,Q}\big(D(a_1) - D(a_2)\big)$。*
+3. *将 $\mathcal{D}$ 限制在差分评判器 $D(a_1) - D(a_2)$ 内不会降低上确界：$\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = \sup_{D} V_{P,Q}\big(D(a_1) - D(a_2)\big)$*。
 
 <!--en:5f8c4f23-->
 **证明**。（1）由 $\frac{dP}{dQ}(a_1, a_2) = \frac{p(a_1)q(a_2)}{q(a_1)p(a_2)} = \frac{\rho(a_1)}{\rho(a_2)}$ 直接得出。对（2），在 $Q$ 下有 $(a_1, a_2) \sim q \otimes p$ 且 $-\mathcal{D}(a_1, a_2) = D(a_2) - D(a_1)$，因此 $V_{P,Q}(\mathcal{D})$ 的两个期望均等于 $\Phi(D)$。对（3），$V_{P,Q}(\mathcal{D})$ 的无约束极大值点为 $\mathcal{D}^\star(a_1, a_2) = \log \frac{dP}{dQ}(a_1, a_2)$，由（1）知其天然具有差分形式 $\lambda(a_1) - \lambda(a_2)$。$\blacksquare$
@@ -137,25 +137,25 @@
 成对排序能否消除模式遗漏的局部极小点？:citet:`Sun.Fang.Schwing.2020` 分析了离散情形：给定 $n$ 个互异真实点 $x_1, \ldots, x_n$ 与 $n$ 个可自由移动的生成点 $x'_1, \ldots, x'_n$，并在精确最优响应评判器 $D$ 下评估：
 
 <!--en:c88714c2-->
-此处 $\mathcal{E}_{\mathrm{GAN}}$ 是经典单样本目标，$\mathcal{E}_{\mathrm{diag}}$ 是*固定配对*目标（真实点 $x_i$ 与生成点 $x'_i$ 永久配对），而 $\mathcal{E}_{\mathrm{all}}$ 则对全部 $n^2$ 对真伪样本取平均。当所有 $x'_i$ 都落在真实点上但至少有两个重合（使某些真实点未被覆盖）时，该构型称为*碰撞*。:citet:`Sun.Fang.Schwing.2020` 证明，每一个碰撞（共 $n^n - n!$ 个）都是 $\mathcal{E}_{\mathrm{GAN}}$ 的严格局部极小点，而 $\mathcal{E}_{\mathrm{diag}}$ 从任意碰撞出发都存在通向全局极小值 $-\log 2$ 的非递增逃逸路径。
+此处 $\mathcal{E}_{\mathrm{GAN}}$ 是经典单样本目标，$\mathcal{E}_{\mathrm{diag}}$ 是*固定配对*目标（真实点 $x_i$ 与生成点 $x'_i$ 永久配对），而 $\mathcal{E}_{\mathrm{all}}$ 则对全部 $n^2$ 对真伪样本取平均。当所有 $x'_i$ 都落在真实点上但至少有两个重合（使某些真实点未被覆盖）时，该构型称为*碰撞*。:citet:`Sun.Fang.Schwing.2020` 证明，每一个碰撞（共 $n^n - n!$ 个）都是 $\mathcal{E}_{\mathrm{GAN}}$ 的严格局部最小值，而 $\mathcal{E}_{\mathrm{diag}}$ 从任意碰撞出发都存在通向全局最小值 $-\log 2$ 的非递增逃逸路径。
 
 <!--en:cf90bd07-->
 我们可以在 $n = 2$ 与 $n = 3$ 上直接验证这一结论。记经验分布为 $\hat p$ 与 $\hat q$，则 $\mathcal{E}_{\mathrm{GAN}} = \mathrm{JS}(\hat p, \hat q) - \log 2$，$\mathcal{E}_{\mathrm{all}} = \mathrm{JS}(\hat p \otimes \hat q, \hat q \otimes \hat p) - \log 2$，而 $\mathcal{E}_{\mathrm{diag}}$ 等于 $-\log 2$ 乘以落在有向环上的有向边 $i \to \text{gen}[i]$ 所占比例（练习 :exref:`ex_relativistic-random-repairing`）。
 
 <!--en:a052f601-->
-将 $x'_2$ 从 $0$ 移到 $0.1$ 会使经典损失与全配对损失均升高（证实碰撞 `[0, 0]` 对二者都是严格局部极小点），而固定配对损失保持在 $-\frac{1}{2}\log 2$ 不变。为系统检查全部 $n^n$ 种构型，`count_bad_minima(n)` 对每个指派检验 `small_moves(gen)` 产生的局部扰动：
+将 $x'_2$ 从 $0$ 移到 $0.1$ 会使经典损失与全配对损失均升高（证实碰撞 `[0, 0]` 对二者都是严格局部最小值），而固定配对损失保持在 $-\frac{1}{2}\log 2$ 不变。为系统检查全部 $n^n$ 种构型，`count_bad_minima(n)` 对每个指派检验 `small_moves(gen)` 产生的局部扰动：
 
 <!--en:351b1bc5-->
 对 $n \in \{2, 3\}$ 运行 `count_bad_minima`，将每种目标下的次优严格局部极小点数与理论碰撞数 $n^n - n!$ 作对比：
 
 <!--en:108672dd-->
-关键在于，穷举结果表明：虽然固定耦合损失 $\mathcal{E}_{\mathrm{diag}}$ 有零个碰撞极小点，但全配对损失 $\mathcal{E}_{\mathrm{all}}$ 与 $\mathcal{E}_{\mathrm{GAN}}$ 一样保留了全部 $n^n - n!$ 个碰撞极小点。由于标准小批量训练每步都独立重采真实与生成小批量，它在随机配对下的期望目标是 $\mathcal{E}_{\mathrm{all}}$ 而非 $\mathcal{E}_{\mathrm{diag}}$（练习 :exref:`ex_relativistic-random-repairing`）。因此，:citet:`Sun.Fang.Schwing.2020` 的损失地形定理仅适用于固定一对一耦合；小批量 RpGAN 在模式覆盖上是否受益，必须通过实验检验（:numref:`sec_gan_convergence`）。
+关键在于，穷举结果表明：虽然固定耦合损失 $\mathcal{E}_{\mathrm{diag}}$ 有零个碰撞局部最小值，但全配对损失 $\mathcal{E}_{\mathrm{all}}$ 与 $\mathcal{E}_{\mathrm{GAN}}$ 一样保留了全部 $n^n - n!$ 个碰撞局部最小值。由于标准小批量训练每步都独立重采真实与生成小批量，它在随机配对下的期望目标是 $\mathcal{E}_{\mathrm{all}}$ 而非 $\mathcal{E}_{\mathrm{diag}}$（练习 :exref:`ex_relativistic-random-repairing`）。因此，:citet:`Sun.Fang.Schwing.2020` 的损失地形定理仅适用于固定一对一耦合；小批量 RpGAN 在模式覆盖上是否受益，必须通过实验检验（:numref:`sec_gan_convergence`）。
 
 <!--en:b7bf1cc2-->
 ### 训练中的饱和配对与非饱和配对
 
 <!--en:24b2d63c-->
-饱和生成器损失（$\Phi$）与非饱和生成器损失（`rpgan_loss_G`）共享同一全局极小点 $q = p$。当 $p$ 与 $q$ 已经重叠时，例如在 :numref:`subsec_gan_objectives_testbed` 的三峰高斯混合基准上，两种变体都收敛至千分之几奈特以内：
+饱和生成器损失（$\Phi$）与非饱和生成器损失（`rpgan_loss_G`）共享同一全局最小值 $q = p$。当 $p$ 与 $q$ 已经重叠时，例如在 :numref:`subsec_gan_objectives_testbed` 的三峰高斯混合基准上，两种变体都收敛至千分之几奈特以内：
 
 <!--en:2288bd7b-->
 两组均拟合至千分之几奈特或更低。非饱和组在 2,200 至 2,600 步之间跨过 0.01 奈特，与 :numref:`sec_gan_objectives` 中的 logistic 损失表现相当，说明配对在拟合精度上毫无损失；而饱和组在数据附近权重并不小，反而在每次运行中都更早跨过阈值（第 1,800 步）。
@@ -209,7 +209,7 @@
 1. [code] **固定耦合与随机重配对**。●●
     1. 证明 `losses` 中用于 $\mathcal{E}_{\mathrm{diag}}$ 的环规则：在任意有向无环边上，评判器可令 $D(x_i) - D(x'_i) \to +\infty$ 从而损失消失；而在 $k$-环上差值之和为零，由 $\log \sigma$ 的凹性可知相等分数处取得最大值 $-k\log 2$。
     1. 将 `count_bad_minima` 扩展至 $n = 4$（256 种构型），并验证 $\mathcal{E}_{\mathrm{GAN}}$、$\mathcal{E}_{\mathrm{all}}$ 与 $\mathcal{E}_{\mathrm{diag}}$ 的计数。
-    1. 定义排列平均最优响应目标 $\frac{1}{n!} \sum_\pi \sup_D \frac{1}{n} \sum_i \log \sigma(D(x_i) - D(x'_{\pi(i)}))$，统计 $n = 3$ 时其严格次优局部极小点数。将该体制与跨越多个随机配对小批量缓慢适应的评判器（面对的是 $\mathcal{E}_{\mathrm{all}}$）作比较。
+    1. 定义排列平均最优响应目标 $\frac{1}{n!} \sum_\pi \sup_D \frac{1}{n} \sum_i \log \sigma(D(x_i) - D(x'_{\pi(i)}))$，统计 $n = 3$ 时其严格次优局部最小值数。将该体制与跨越多个随机配对小批量缓慢适应的评判器（面对的是 $\mathcal{E}_{\mathrm{all}}$）作比较。
    :exlabel:`ex_relativistic-random-repairing`
 
 <!--en:adb62eb1-->
@@ -366,7 +366,7 @@
 [固定耦合对比小批量重配对]{.kicker}
 
 <!--en:a97188e2-->
-在 $\{0, \ldots, n-1\}^n$（$n = 2, 3$）的所有指派中，统计作为严格局部极小点的碰撞数：
+在 $\{0, \ldots, n-1\}^n$（$n = 2, 3$）的所有指派中，统计作为严格局部最小值的碰撞数：
 
 <!--en:d13cacf2-->
 ::: {.slide title="为何小批量训练面对的是全配对碰撞"}
@@ -375,13 +375,13 @@
 [实践陷阱]{.kicker}
 
 <!--en:8a452706-->
-- **Sun 等（2020）证明了什么**：固定一对一耦合目标 $\mathcal{E}_{\mathrm{diag}}$ 有 **$0$** 个次优碰撞局部极小点（$0$ 对比 $n^n - n!$），因为不在有向环上的任意碰撞点 $x'_i$ 都能沿平坦高原移向 $x_i$。
+- **Sun 等（2020）证明了什么**：固定一对一耦合目标 $\mathcal{E}_{\mathrm{diag}}$ 有 **$0$** 个次优碰撞局部最小值（$0$ 对比 $n^n - n!$），因为不在有向环上的任意碰撞点 $x'_i$ 都能沿平坦高原移向 $x_i$。
 
 <!--en:1dc1d638-->
 - **小批量重配对发生了什么**：每步从 $p$ 与 $q$ 独立抽取新小批量相当于对随机配对取平均，实际计算的是**全配对期望** $\mathcal{E}_{\mathrm{all}} = d_{\mathrm{Rp}}(\hat{p}, \hat{q}) - \log 2$（它保留全部 $n^n - n!$ 个碰撞极小点）。
 
 <!--en:3bb4f5ae-->
-- **核心启示**：在 §{sec_gan_convergence} 中，我们在 25 高斯上的 $2 \times 2$ 实验证实，真正驱动模式覆盖的是 $R_1 + R_2$ 梯度惩罚，而非单独的配对。
+- **核心启示**：在 §{sec_gan_convergence} 中，25 高斯上的 $2 \times 2$ 实验证实，真正驱动模式覆盖的是 $R_1 + R_2$ 梯度惩罚，而非单独的配对。
 
 <!--en:bb42fd8a-->
 ::: {.slide title="数据附近的饱和与非饱和配对"}
@@ -408,22 +408,22 @@
 **为何始终使用 `rpgan_loss_G`**：在 $\theta_0 = 6.0$ 处，饱和配对生成器的梯度中位数低于 $5 \times 10^{-4}$，$1{,}500$ 步后仍停在 $\theta = 6.00$；而非饱和配对生成器（$1 - w_{\textrm{Rp}} \approx 1$）获得 $\approx 3.1$ 的梯度，约第 $330$ 步即抵达 $|\theta| < 0.5$。
 
 <!--en:c26da8a5-->
-::: {.slide title="概念检验：相对评判器与配对"}
+::: {.slide title="概念自测：相对评判器与配对"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:b4df2e32-->
-检验你对相对成对目标的理解：
+自测对相对成对目标的理解：
 
 <!--en:fcb90de7-->
-1. **散度比 $d_{\mathrm{Rp}}(p, q) / \mathrm{JS}(p, q)$ 的极限行为**：在我们的二态示例中，$d_{\mathrm{Rp}}(p, q) / \mathrm{JS}(p, q) = 0.319 / 0.193 \approx 1.66$。当 $q \to p$ 时该比值趋近何值？当 $p$ 与 $q$ 支集不相交时又趋近何值？
+1. **散度比 $d_{\mathrm{Rp}}(p, q) / \mathrm{JS}(p, q)$ 的极限行为**：在本节二态示例中，$d_{\mathrm{Rp}}(p, q) / \mathrm{JS}(p, q) = 0.319 / 0.193 \approx 1.66$。当 $q \to p$ 时该比值趋近何值？当 $p$ 与 $q$ 支集不相交时又趋近何值？
 
 <!--en:64c370cc-->
 2. **固定配对下的逃逸路径**：对 $n = 2$ 且固定配对 $x_1 \leftrightarrow x'_1$、$x_2 \leftrightarrow x'_2$，假设两个生成点均碰撞在 $x_1$（$x'_1 = x'_2 = x_1$）。最优响应配对损失 $\mathcal{E}_{\mathrm{diag}}$ 是多少？当 $x'_2$ 从 $x_1$ 连续移向 $x_2$ 时它如何变化？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:b401ae0b-->
 1. 由 $d_{\mathrm{Rp}}(p, q) = 2\,\mathrm{JS}(p, q) - I(a_1; a_2)$：当 $q \to p$ 时，$I(a_1; a_2) = \Theta(\|p - q\|^4)$ $\ll$ $\mathrm{JS}(p, q) = \Theta(\|p - q\|^2)$，因此比值趋近 **$2$**。在支集不相交时，$d_{\mathrm{Rp}}$ 与 $\mathrm{JS}$ 均在 $\log 2$ 处饱和，因此比值趋近 **$1$**。
@@ -432,16 +432,16 @@
 2. 在 $x'_1 = x'_2 = x_1$ 处，边 $1 \to 1$ 构成 1-环（贡献 $-\frac{1}{2}\log 2$），边 $2 \to 1$ 无环（贡献 $0$），因此 $\mathcal{E}_{\mathrm{diag}} = -\frac{1}{2}\log 2 \approx -0.347$。当 $x'_2$ 穿过空白空间移向 $x_2$ 时，$\mathcal{E}_{\mathrm{diag}}$ 在 $-\frac{1}{2}\log 2$ 处保持**完全平坦**，一旦 $x'_2$ 落到 $x_2$（闭合第二个 1-环 $2 \to 2$）即降至 $-\log 2$。
 
 <!--en:461ab958-->
-::: {.slide title="概念检验：相对评判器与配对（续）"}
+::: {.slide title="概念自测：相对评判器与配对（续）"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
 
 <!--en:aa55925c-->
-3. **解读单个评判器分数**：训练完 RpGAN 评判器后，你在某张生成图像上测得 $D(x') = +3.5$。$D(x') > 0$ 是否意味着评判器认为 $x'$ 更可能是真实图像而非生成图像？
+3. **解读单个评判器分数**：训练完 RpGAN 评判器后，若在某张生成图像上测得 $D(x') = +3.5$。$D(x') > 0$ 是否意味着评判器认为 $x'$ 更可能是真实图像而非生成图像？
 
 <!--en:23db34b8-->
-**解答**：
+**答案**：
 
 <!--en:f14baebd-->
 3. **不是**。由于 $\Phi(D + b) = \Phi(D)$ 具有平移不变性，$D$ 的零基准是任意的。只有成对差值 $D(x) - D(x')$（或排序准确率 $P(D(x) > D(x'))$）才有意义。

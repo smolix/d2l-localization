@@ -1,0 +1,15 @@
+- `c7caa376`: §1.1: remove empty 进行 wrapper
+- `223f61a6`: §7.1: latent space -> 潜在空间
+- `fcfb6174`: Align 'hidden activations and a tanh output activation' with 激活值
+- `1f2c9537`: §1.1: trim calqued possessive 我们的
+- `5e89459f`: §1.1: direct active verb 划分 instead of 划分...进行
+- `d589dd62`: §1.1/§3.4: concise heading without empty 进行
+- `6065b2da`: Align 'logistic-regression step' with 逻辑回归
+- `a24e26c4`: §1.1/§6: concise slide title without 进行
+- `ad1ec1ba`: §4: use ～ for numeric ranges in Chinese prose
+- `1a348546`: Restore 'Normalize activations' (激活值)
+- `ad26929f`: §7.1: latent variable -> 潜在变量
+- `2bc5bedd`: §6: concise impersonal slide register (drop 我们)
+- `c4f2d78e`: §6: concise impersonal slide register (drop 我们)
+- `2bc5bedd-2`: §6: concise impersonal slide register (drop 我们)
+- `c4f2d78e-2`: §6: concise impersonal slide register (drop 我们)

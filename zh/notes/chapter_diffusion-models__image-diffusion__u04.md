@@ -1,0 +1,14 @@
+- `67bec9f5`: §1.1: trim calqued possessive 我们的
+- `ca5f46d7`: decisions.md/glossary: guidance scale -> 引导强度
+- `32135e85`: §1.1: trim calqued possessive 我们的
+- `32b2b65f`: §1.1: trim calqued possessive 我们的
+- `2677961d`: decisions.md/glossary: guidance scale -> 引导强度
+- `42aa12da`: decisions.md/glossary: guidance scale -> 引导强度
+- `c4e169c6`: §1.1: trim calqued possessive 我们的
+- `960e6173`: decisions.md/glossary: guidance scale -> 引导强度
+- `6ba71050`: §6: concise impersonal slide register (drop 我们)
+- `7ce32aa6`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `31f6717f`: §6: concise impersonal slide register (drop 你)
+- `f5d5ea52`: decisions.md/glossary: guidance scale -> 引导强度
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `164913dd`: §7.1: image patch -> 图像块

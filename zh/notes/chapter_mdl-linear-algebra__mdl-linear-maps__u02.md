@@ -1,0 +1,17 @@
+- `6520a88f`: §1.1 remove calqued 我们的
+- `dba456de`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `dbe21616`: §1.1 replace calqued 我们的
+- `4459dcaf`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `4dbfadfc`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `80f54214`: §1.1 replace calqued 我们的; faithful to EN 'our standard example'
+- `afc834f5`: Fix missing-character typo 是前三倍 -> 是前者的三倍; §1.1 tighten passive 被放大
+- `38fe2c05`: §1.1/§7.2 remove polite 请 in prose notice
+- `666c3ae6`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `2a2425ac`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `41657c37`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `1410ea70`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `8598049d`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `b22da505`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `b86c4527`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `2639c398`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `70050730`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter

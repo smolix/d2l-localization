@@ -1,0 +1,6 @@
+- `7f17cf58`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `11907a2c`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `41026ef0`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `65db5244`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `2259d6f9`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `4ebdb208`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars

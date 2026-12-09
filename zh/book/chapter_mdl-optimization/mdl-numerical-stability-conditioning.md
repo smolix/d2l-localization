@@ -41,7 +41,7 @@
 将实数 $x$ 舍入到最近的可表示值，至多移动半个间距 $2^{e-p-1}$。由于整个倍频程内都有 $|x|\ge2^e$，相对误差至多为 $2^{-p-1}$。当数值具有 :eqref:`eq_mdl-opt-float-format` 形式且指数在范围内时称为*规格化数*（normal），每个舍入为规格化数的实数 $x$ 都满足
 
 <!--en:31669e4b-->
-换言之，每次舍入对数值的扰动至多为 $2^{p+1}$ 分之一：玩具格式为 $8$ 分之一，fp32（$p=23$）约为一千七百万分之一，bf16（$p=7$）为 $256$ 分之一。上界 $u$ 称为*单位舍入误差*（unit roundoff）。标准 IEEE 算术将每项基本运算的结果舍入到最近的可表示值，因此算出的和 $x\oplus y$ 等于 $(x+y)(1+\delta)$（$|\delta|\le u$），对 $-$、$\times$ 和 $/$ 同样成立 :cite:`IEEE.754.2019,Goldberg.1991`。
+换言之，每次舍入对数值的扰动至多为 $2^{p+1}$ 分之一：玩具格式为 $8$ 分之一，fp32（$p=23$）约为 1700 万分之一，bf16（$p=7$）为 $256$ 分之一。上界 $u$ 称为*单位舍入误差*（unit roundoff）。标准 IEEE 算术将每项基本运算的结果舍入到最近的可表示值，因此算出的和 $x\oplus y$ 等于 $(x+y)(1+\delta)$（$|\delta|\le u$），对 $-$、$\times$ 和 $/$ 同样成立 :cite:`IEEE.754.2019,Goldberg.1991`。
 
 <!--en:b6e3c76c-->
 这一简洁的相对模型有三种例外。大于格式上限的结果会*上溢*为 $\infty$。小于最小规格化数的结果会*下溢*，通过填补到零之间剩余空隙的*次规格化数*（subnormal）逐级下降。未定义的运算（如 $0/0$ 或 $\infty/\infty$）产生 `NaN`。这三者都是绝对尺度效应而非相对效应，在把标准格式摆上桌面之后我们会立刻回到它们。
@@ -53,7 +53,7 @@
 深度学习依赖五种比双精度（fp64）更窄的格式。让我们直接从库中查看每种格式的机器精度 $\varepsilon_{\mathrm{mach}}$、最小规格化数以及最大有限值：
 
 <!--en:012e7947-->
-**fp32** 保留 $p=23$ 位尾数（约七位十进制有效数字），上限达 $3.4\times10^{38}$。**fp16** 保留 $p=10$ 位尾数（约三位十进制有效数字），但指数范围很窄：超过 $65504$ 即上溢，低于 $2^{-14}\approx6.1\times10^{-5}$ 则变为次规格化数。**bf16**（在库中称为 `bfloat16`）做出了相反的权衡：它保留了 fp32 的全部 8 位指数，维持其宽广动态范围，代价是仅保留 $p=7$ 位尾数（$\varepsilon_{\mathrm{mach}}=2^{-7}\approx 0.0078$，约两到三位十进制有效数字）。注意常被引用的 bf16 数值 $2^{-8}$ 其实是其单位舍入误差 $u=\varepsilon_{\mathrm{mach}}/2$。两种 fp8 格式把这种权衡推向更远：E4M3 保留 3 位尾数（约一位十进制有效数字），上限仅 $448$；E5M2 保留 2 位尾数并采用 fp16 的指数范围。由于动态范围如此有限，fp8 唯有配合逐张量或逐块的独立缩放因子才具实用性。
+**fp32** 保留 $p=23$ 位尾数（约七位十进制有效数字），上限达 $3.4\times10^{38}$。**fp16** 保留 $p=10$ 位尾数（约三位十进制有效数字），但指数范围很窄：超过 $65504$ 即上溢，低于 $2^{-14}\approx6.1\times10^{-5}$ 则变为次规格化数。**bf16**（在库中称为 `bfloat16`）采取了相反的权衡：它保留了 fp32 的全部 8 位指数，维持其宽广动态范围，代价是仅保留 $p=7$ 位尾数（$\varepsilon_{\mathrm{mach}}=2^{-7}\approx 0.0078$，约两到三位十进制有效数字）。注意常被引用的 bf16 数值 $2^{-8}$ 其实是其单位舍入误差 $u=\varepsilon_{\mathrm{mach}}/2$。两种 fp8 格式把这种权衡推向更远：E4M3 保留 3 位尾数（约一位十进制有效数字），上限仅 $448$；E5M2 保留 2 位尾数并采用 fp16 的指数范围。由于动态范围如此有限，fp8 唯有配合逐张量或逐块的独立缩放因子才具实用性。
 
 <!--en:61a367c8-->
 由于 bf16 就是 fp32 数值的高 16 位——相同的符号位、相同的 8 位指数以及前 7 位尾数——将 fp32 转为 bf16 等同于把低 16 位舍入掉。我们可以直接用整数运算在原始比特模式上实现这一舍入。被丢弃 16 位的中点是 `0x8000`，因此我们加上 `0x7FFF`（比中点小 1），若保留的最低位为 $1$ 则再加 1，最后清零低 16 位。这一加法当且仅当被丢弃部分严格大于中点，或恰好落在中点且保留末位为奇数时才向保留位进位。这正是单行位操作实现的“向最近偶数舍入”（round-to-nearest, ties-to-even）；练习 :exref:`ex_mdl-numerical-stability-conditioning-stochastic-rounding` 将在此基础上构建随机舍入。让我们在一个高于中点的输入和两个精确中点平局上验证它：
@@ -77,7 +77,7 @@
 加法引入了第二个对训练至关重要的绝对阈值。一步梯度更新把权重 $w$ 替换为 $w-\eta g$。如果更新量 $\eta g$ 相比 $w$ 附近的网格间距过小，相加结果就会直接舍入回 $w$，这一步更新便消失得无影无踪。
 
 <!--en:3fb63396-->
-**命题（微小更新会消失）**。*设 $w>0$ 是具有 $p$ 位尾数的浮点格式中满足 $2^e\le w<2^{e+1}$ 的浮点数，$\Delta$ 为实数。若 $|\Delta|<2^{e-p-1}$，则 $\mathrm{fl}(w+\Delta)=w$，除非 $w=2^e$ 且 $\Delta<0$；在那种情形下，当 $|\Delta|<2^{e-p-2}$ 时同一结论成立。*
+**命题**（微小更新会消失）。*设 $w>0$ 是具有 $p$ 位尾数的浮点格式中满足 $2^e\le w<2^{e+1}$ 的浮点数，$\Delta$ 为实数。若 $|\Delta|<2^{e-p-1}$，则 $\mathrm{fl}(w+\Delta)=w$，除非 $w=2^e$ 且 $\Delta<0$；在那种情形下，当 $|\Delta|<2^{e-p-2}$ 时同一结论成立。*
 
 <!--en:6aae5b88-->
 **证明**。在 $[2^e, 2^{e+1}]$ 内，可表示数相距 $2^{e-p}$，因此 $w$ 的邻居为 $w\pm2^{e-p}$，唯独在 $w=2^e$ 下方进入较低倍频程 $[2^{e-1},2^e)$，间距减半为 $2^{e-p-1}$。只要 $w+\Delta$ 离 $w$ 比离同侧相邻网格点更近——即 $|\Delta|$ 严格小于该间距的一半——向最近数舍入就返回 $w$。$\blacksquare$
@@ -134,7 +134,7 @@ softmax、log-sum-exp 和交叉熵都要对 logit 取指数，因此三者都会
 log-sum-exp 是每个指数族模型的对数归一化常数（:numref:`sec_mdl-exponential-family`），除去一次减法外就是交叉熵损失。平移式（:eqref:`eq_mdl-opt-stable-lse`）立即告诉我们它距离最大 logit 有多近：
 
 <!--en:54859883-->
-**命题（log-sum-exp 夹逼界）**。*对每个 $\mathbf{z} \in \mathbb{R}^n$，有*
+**命题**（log-sum-exp 夹逼界）。*对每个 $\mathbf{z} \in \mathbb{R}^n$，有*
 
 <!--en:02a523bb-->
 **证明**。在 :eqref:`eq_mdl-opt-stable-lse` 中令 $c = \max_j z_j$。每个指数项 $e^{z_j - c}$ 均位于 $(0, 1]$ 中且最大项等于 $1$，因此求和落在 $[1, n]$ 内，其对数落在 $[0, \log n]$ 内。两端加 $c$ 即得上下界。$\blacksquare$
@@ -278,7 +278,7 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
 这些精度损失中有多少是问题本身迫使的？我们来算一下方差的条件数。对每个输入 $x_i$ 施加满足 $|\delta_i|\le u$ 的相对误差 $\delta_i$，将 $x_i$ 替换为 $x_i+x_i\delta_i$。方差对 $x_i$ 的导数为 $\tfrac2N(x_i-m)$，因为由此引起的 $m$ 的变化会乘以 $\sum_i(x_i-m)=0$。写作 $x_i=(x_i-m)+m$，方差的一阶改变量因此为
 
 <!--en:1bdba575-->
-第一个求和的幅值至多为 $2s^2 u$。由 Cauchy–Schwarz 不等式，第二个求和的幅值至多为 $2|m|u\cdot\frac1N\sum_i|x_i-m|\le 2|m|s\,u$。除以 $s^2$ 可知，方差的相对条件数至多为 $2(1+|m|/s)\approx 2|m|/s$，在这里约等于 $2\times10^9$（对高斯数据取 $\delta_i=u\,\mathrm{sign}(x_i-m)$ 给出 $1.6\,|m|/s$）。因此问题本身只允许 $2\times10^9 u\approx 2\times10^{-7}$ 的误差——约七位准确数字。相比之下，朴素单遍公式承受 $(m/s)^2 u$ 量级的误差：它把条件数*平方*了，正如正规方程将在 :numref:`subsec_mdl-conditioning-revisited` 中把矩阵条件数平方一样。
+第一个求和的幅值至多为 $2s^2 u$。由柯西–施瓦茨不等式，第二个求和的幅值至多为 $2|m|u\cdot\frac1N\sum_i|x_i-m|\le 2|m|s\,u$。除以 $s^2$ 可知，方差的相对条件数至多为 $2(1+|m|/s)\approx 2|m|/s$，在这里约等于 $2\times10^9$（对高斯数据取 $\delta_i=u\,\mathrm{sign}(x_i-m)$ 给出 $1.6\,|m|/s$）。因此问题本身只允许 $2\times10^9 u\approx 2\times10^{-7}$ 的误差——约七位准确数字。相比之下，朴素单遍公式承受 $(m/s)^2 u$ 量级的误差：它把条件数*平方*了，正如正规方程将在 :numref:`subsec_mdl-conditioning-revisited` 中把矩阵条件数平方一样。
 
 <!--en:4b4b5842-->
 稳定的单遍算法将所有偏差都维持在 $s$ 的尺度上，而非 $m^2$。:citet:`Welford.1962` 维护递推均值 $m_k$ 与*中心化*平方和 $M_k = \sum_{i \le k} (x_i - m_k)^2$，利用每个新样本相对于旧均值的偏差 $d_k=x_k-m_{k-1}$ 同步更新两者：
@@ -287,7 +287,7 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
 留意 $M_k$ 更新中的不对称性：它把相对于*旧*均值的偏差与相对于*新*均值的偏差相乘。正是这种不对称性让递推式完全精确：
 
 <!--en:61e61a8c-->
-**命题（Welford 递推）**。*设 $m_0 = M_0 = 0$，则在精确算术下，对任意 $k \ge 1$，递推式（:eqref:`eq_mdl-opt-welford`）满足*
+**命题**（Welford 递推）。*设 $m_0 = M_0 = 0$，则在精确算术下，对任意 $k \ge 1$，递推式（:eqref:`eq_mdl-opt-welford`）满足*
 
 <!--en:1bb85142-->
 **证明**。均值恒等式 $k\, m_k = (k-1)\, m_{k-1} + x_k$ 直接由第一条递推得出。对于 $M_k$，我们对 $k$ 施归纳法。利用 $m_k - m_{k-1} = d_k/k$ 与 $x_k - m_k = d_k\,(k-1)/k$，拆出第 $k$ 项并将前 $k-1$ 项重新以 $m_{k-1}$ 为中心展开：
@@ -356,7 +356,7 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
 定义要求在所有数据扰动上取最小值。幸运的是，对于矩阵扰动，它存在可直接由残差算出的闭式解。
 
 <!--en:ff31aac7-->
-**命题（由残差给出后向误差）**。*设 $\hat{\mathbf x}\ne\mathbf 0$ 且 $\mathbf r=\mathbf b-\mathbf A\hat{\mathbf x}$。满足 $(\mathbf A+\Delta\mathbf A)\hat{\mathbf x}=\mathbf b$ 的最小 $\|\Delta\mathbf A\|_2$ 为 $\|\mathbf r\|/\|\hat{\mathbf x}\|$，在 $\Delta\mathbf A=\mathbf r\hat{\mathbf x}^\top/\|\hat{\mathbf x}\|^2$ 处取到。*
+**命题**（由残差给出后向误差）。*设 $\hat{\mathbf x}\ne\mathbf 0$ 且 $\mathbf r=\mathbf b-\mathbf A\hat{\mathbf x}$。满足 $(\mathbf A+\Delta\mathbf A)\hat{\mathbf x}=\mathbf b$ 的最小 $\|\Delta\mathbf A\|_2$ 为 $\|\mathbf r\|/\|\hat{\mathbf x}\|$，在 $\Delta\mathbf A=\mathbf r\hat{\mathbf x}^\top/\|\hat{\mathbf x}\|^2$ 处取到。*
 
 <!--en:74d7a271-->
 **证明**。任何满足条件的 $\Delta\mathbf A$ 都满足 $\Delta\mathbf A\hat{\mathbf x}=\mathbf b-\mathbf A\hat{\mathbf x}=\mathbf r$，因此 $\|\mathbf r\|\le\|\Delta\mathbf A\|\,\|\hat{\mathbf x}\|$。秩一矩阵 $\mathbf r\hat{\mathbf x}^\top/\|\hat{\mathbf x}\|^2$ 将 $\hat{\mathbf x}$ 映至 $\mathbf r$，且其范数为 $\|\mathbf r\|\,\|\hat{\mathbf x}\|/\|\hat{\mathbf x}\|^2=\|\mathbf r\|/\|\hat{\mathbf x}\|$。$\blacksquare$
@@ -371,7 +371,7 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
 条件数将后向误差转化为前向误差。这是最值得牢记的结论，其证明只需用到两条范数 $\|\mathbf A\|=\sigma_1$ 与 $\|\mathbf A^{-1}\|=1/\sigma_d$（:numref:`sec_mdl-svd-low-rank`）。
 
 <!--en:a36ca097-->
-**命题（前向误差 $\le$ 条件数 $\times$ 后向误差）**。*设 $\mathbf{A}$ 可逆，$\mathbf{A}\mathbf{x} = \mathbf{b}$，并假设计算解 $\hat{\mathbf{x}}$ 精确求解邻近系统 $(\mathbf{A} + \Delta\mathbf{A})\,\hat{\mathbf{x}} = \mathbf{b}$，其中 $\|\Delta\mathbf{A}\| \le \omega \|\mathbf{A}\|$。则*
+**命题**（前向误差 $\le$ 条件数 $\times$ 后向误差）。*设 $\mathbf{A}$ 可逆，$\mathbf{A}\mathbf{x} = \mathbf{b}$，并假设计算解 $\hat{\mathbf{x}}$ 精确求解邻近系统 $(\mathbf{A} + \Delta\mathbf{A})\,\hat{\mathbf{x}} = \mathbf{b}$，其中 $\|\Delta\mathbf{A}\| \le \omega \|\mathbf{A}\|$。则*
 
 <!--en:a024330e-->
 **证明**。用 $(\mathbf{A} + \Delta\mathbf{A})\hat{\mathbf{x}} = \mathbf{b}$ 减去 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 得 $\mathbf{A}(\hat{\mathbf{x}} - \mathbf{x}) = -\Delta\mathbf{A}\,\hat{\mathbf{x}}$，从而 $\hat{\mathbf{x}} - \mathbf{x} = -\mathbf{A}^{-1}\Delta\mathbf{A}\,\hat{\mathbf{x}}$，于是
@@ -419,7 +419,7 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
 当 $\kappa(\mathbf A)$ 本身很大（例如特征几乎共线或设计矩阵秩亏）时，选择任何算法都无济于事：必须改变问题本身。有一种改变能保持答案不变：**预条件子**（preconditioner）通过变量替换使新问题更加良态，再将其解映射回原问题。将 $\mathbf A$ 的每列除以其范数即为一例（练习 :exref:`ex_mdl-numerical-stability-conditioning-feature-scaling`），而 :numref:`sec_mdl-adaptive-stochastic-methods` 中的逐坐标步长在优化器内部起着同样作用。
 
 <!--en:67ffd154-->
-岭正则化则同时改变了答案。它最小化 $\tfrac12\|\mathbf{A}\mathbf{w}-\mathbf{b}\|^2+\tfrac\lambda2\|\mathbf{w}\|^2$，其极小值点为
+岭正则化则同时改变了答案。它最小化 $\tfrac12\|\mathbf{A}\mathbf{w}-\mathbf{b}\|^2+\tfrac\lambda2\|\mathbf{w}\|^2$，其最小值点为
 
 <!--en:4da7b455-->
 即 :numref:`subsec_mdl-pseudoinverse` 中的岭回归解。设 $\sigma_1\ge\cdots\ge\sigma_d\ge0$ 为 $\mathbf A\in\mathbb R^{n\times d}$ 的奇异值（超出秩之后 $\sigma_i=0$）。矩阵 $\mathbf A^\top\mathbf A+\lambda\mathbf I$ 与 $\mathbf A^\top\mathbf A$ 拥有相同的特征向量，特征值则为 $\sigma_i^2+\lambda\ge\lambda>0$。因此它是正定矩阵，即便 $\mathbf A$ 秩亏也依然可逆，且
@@ -428,10 +428,10 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
 只要 $\sigma_1>\sigma_d$，该比值就随 $\lambda$ 严格递减（其导数为 $(\sigma_d^2-\sigma_1^2)/(\sigma_d^2+\lambda)^2<0$），并在 $\lambda\to\infty$ 时趋于 $1$。加入 $\lambda$ 抬高了谱的下限。只要 $\lambda\ll\sigma_1^2$，它几乎不移动上限，因此一旦 $\lambda\gg\sigma_d^2$，$\kappa$ 便大致按 $1/\lambda$ 下降。二阶优化器中的阻尼项，以及高斯过程回归中加在核矩阵上的抖动项（:numref:`chap_gp`），都是换了名字的同一项 $\lambda\mathbf I$。
 
 <!--en:85d189e6-->
-代价是极小值点发生了偏移。在当前记号下，记 $\mathbf v_i$ 为 $\mathbf A$ 的右奇异向量，$\mathbf w_0=\mathbf A^+\mathbf b$ 为最小范数最小二乘解，:numref:`subsec_mdl-pseudoinverse` 中的滤波因子写为
+代价是最小值点发生了偏移。在当前记号下，记 $\mathbf v_i$ 为 $\mathbf A$ 的右奇异向量，$\mathbf w_0=\mathbf A^+\mathbf b$ 为最小范数最小二乘解，:numref:`subsec_mdl-pseudoinverse` 中的滤波因子写为
 
 <!--en:77623d71-->
-岭回归对 $\sigma_i$ 较小的方向阻尼最强，而这些恰好就是未正则化求解会把数据误差放大 $1/\sigma_i$ 倍的方向。:numref:`fig_mdl-opt-conditioning-ellipse` 展示了它对等值线的影响；两幅图各自以自身极小值点为中心，因此未画出极小值点向原点的偏移。
+岭回归对 $\sigma_i$ 较小的方向阻尼最强，而这些恰好就是未正则化求解会把数据误差放大 $1/\sigma_i$ 倍的方向。:numref:`fig_mdl-opt-conditioning-ellipse` 展示了它对等值线的影响；两幅图各自以自身最小值点为中心，因此未画出最小值点向原点的偏移。
 
 <!--en:7782d3d5-->
 ![加入岭项 $\tfrac\lambda2\|\mathbf{w}\|^2$ 前后最小二乘目标的等值线，为保持两图清晰可读取 $\kappa=16$（贯穿示例的 $\kappa=1000$ 会扁成一条线）。惩罚将 $\mathbf{A}^\top\mathbf{A}$ 的每个特征值抬高 $\lambda$；与 $1/\sqrt{\sigma_i^2+\lambda}$ 成正比的半轴在曲率小处较长，狭谷随之变圆成碗。橙色：从同一起点以各自最优固定步长运行的梯度下降迭代点；绿色箭头：主轴，标注其曲率。](../img/mdl-opt-conditioning-ellipse.svg)
@@ -443,7 +443,7 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
 第二个不等号成立是因为 $\log\frac{\kappa+1}{\kappa-1}=2\,\mathrm{artanh}(1/\kappa)\ge2/\kappa$。对于六位精度，每单位 $\kappa$ 允许 $\tfrac12\log10^6=6.9$ 步；在高于二维的情形中运行可能会更早结束（练习 :exref:`ex_mdl-numerical-stability-conditioning-feature-scaling`）。
 
 <!--en:6070516e-->
-给定的 $\lambda$ 能省下多少步，又付出什么代价？我们在贯穿示例上同时度量两者。其目标 $\tfrac12(w_1^2+1000w_2^2)-w_1-1000w_2$ 是以 $\mathbf A^\top\mathbf A=\mathrm{diag}(1,1000)$ 与 $\mathbf A^\top\mathbf b=(1,1000)$ 定义的最小二乘问题。其极小值点为 $(1,1)$，因此岭极小值点直接展示出两个滤波因子。函数 `gd_iterations` 以最优固定步长运行梯度下降，返回步数与岭极小值点：
+给定的 $\lambda$ 能省下多少步，又付出什么代价？我们在贯穿示例上同时度量两者。其目标 $\tfrac12(w_1^2+1000w_2^2)-w_1-1000w_2$ 是以 $\mathbf A^\top\mathbf A=\mathrm{diag}(1,1000)$ 与 $\mathbf A^\top\mathbf b=(1,1000)$ 定义的最小二乘问题。其最小值点为 $(1,1)$，因此岭最小值点直接展示出两个滤波因子。函数 `gd_iterations` 以最优固定步长运行梯度下降，返回步数与岭最小值点：
 
 <!--en:b01eb3fd-->
 随着 $\lambda$ 从 $0$ 增至 $1000$，条件数从 $1000$ 降至 $2$，步数也随之从 $6{,}908$ 骤降至 $13$。步数与 $\kappa$ 之比始终接近 $6.9$（在 $\kappa$ 很小时近似 $2/\kappa$ 较松，且向上取整步也有影响）。最后一列展示了省下步数的代价：在 $\lambda=1$ 时，$\sigma^2=1$ 的慢方向被减半至 $0.5$，而 $\sigma^2=1000$ 的陡方向仅移动 $0.1\%$；到了 $\lambda=1000$ 时，陡方向也被减半。对 $\lambda$ 做一次扫描，同时观察 $\kappa$ 与步数：
@@ -487,17 +487,17 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
     1. 修改 `#numerical-stability-conditioning-normal-equations` 代码单元，对 $k = 2, \ldots, 10$ 扫描 $\kappa(\mathbf{A}) = 10^k$。将正规方程与 `lstsq` 的正确数字位数对 $k$ 绘图，并叠加两条经验法则直线 $16-2k$ 与 $16-k$。经验法则预测正规方程在哪个 $k$ 处一位正确数字也不剩，你在那里实际观察到了什么？
 
 <!--en:8cfb82fe-->
-1. [code] **作为预处理的特征缩放**。以不同单位度量的特征会让设计矩阵各列的范数悬殊。设 $\mathbf{X}$ 为 $200 \times 5$ 的标准正态随机矩阵，令 $\mathbf{A} = \mathbf{X}\,\mathrm{diag}(1, 3, 10, 30, 100)$，并对随机 $\mathbf{w}^\star$ 令 $\mathbf{b} = \mathbf{A}\mathbf{w}^\star$。
+1. [code] **作为预条件的特征缩放**。以不同单位度量的特征会让设计矩阵各列的范数悬殊。设 $\mathbf{X}$ 为元素服从标准正态分布的 $200 \times 5$ 矩阵，令 $\mathbf{A} = \mathbf{X}\,\mathrm{diag}(1, 3, 10, 30, 100)$，并对随机 $\mathbf{w}^\star$ 令 $\mathbf{b} = \mathbf{A}\mathbf{w}^\star$。
     1. 在 $\lambda = 0$ 下将该设计矩阵输入 `#numerical-stability-conditioning-ridge` 代码单元的 `gd_iterations`（接受 $\mathbf A^\top\mathbf A$ 与 $\mathbf A^\top\mathbf b$）。计算 $\kappa(\mathbf{A}^\top\mathbf{A})$，并将实际步数与界 :eqref:`eq_mdl-opt-gd-iteration-bound` 作比较。从初始误差沿 $\mathbf A^\top\mathbf A$ 两个极端特征向量的分量解释步数为何小于该界。
-    1. 将 $\mathbf{A}$ 的每列除以其范数并重复测量。缩放后问题的极小值点如何映射回 $\mathbf{w}^\star$？
-    1. :numref:`sec_mdl-curvature-methods` 练习 :exref:`ex_mdl-gradient-based-optimization-newton-show-that-any` 的第 2 小问将在新坐标 $\mathbf{u}$（$\mathbf{w} = \mathbf T\mathbf{u}$）中的梯度下降改写为原问题上由正定矩阵 $\mathbf P$ 预处理的梯度下降，更新为 $\mathbf{w} \leftarrow \mathbf{w} - \eta\,\mathbf{P}^{-1}\nabla f(\mathbf{w})$。列缩放对应怎样的 $\mathbf T$ 与 $\mathbf P$？$\mathbf P$ 与 $\mathbf{A}^\top\mathbf{A}$ 的对角线有何关系？
+    1. 将 $\mathbf{A}$ 的每列除以其范数并重复测量。缩放后问题的最小值点如何映射回 $\mathbf{w}^\star$？
+    1. :numref:`sec_mdl-curvature-methods` 练习 :exref:`ex_mdl-gradient-based-optimization-newton-show-that-any` 的第 2 小问将在新坐标 $\mathbf{u}$（$\mathbf{w} = \mathbf T\mathbf{u}$）中的梯度下降改写为原问题上以正定矩阵 $\mathbf P$ 作预条件的梯度下降，更新为 $\mathbf{w} \leftarrow \mathbf{w} - \eta\,\mathbf{P}^{-1}\nabla f(\mathbf{w})$。列缩放对应怎样的 $\mathbf T$ 与 $\mathbf P$？$\mathbf P$ 与 $\mathbf{A}^\top\mathbf{A}$ 的对角线有何关系？
    :exlabel:`ex_mdl-numerical-stability-conditioning-feature-scaling`
 
 <!--en:4f1001d2-->
 1. [code] **随机舍入**。● 随机舍入 :cite:`Gupta.Agrawal.Gopalakrishnan.ea.2015` 将位于相邻可表示值 $x_- < x_+$ 之间的实数 $x$ 以概率 $q = (x - x_-)/(x_+ - x_-)$ 舍入到 $x_+$，否则舍入到 $x_-$。
     1. 证明舍入后值的期望为 $x$、方差为 $q(1 - q)\Delta^2 \le \Delta^2/4$，其中 $\Delta = x_+ - x_-$。
     1. 一个 bf16 权重从 $w = 1$ 出发，连续接受 $K = 1000$ 次 $-10^{-4}$ 的更新，每次更新后执行随机舍入。权重保持在 $[0.5, 1]$ 内，该区间的 bf16 间距为 $\Delta = 2^{-8}$。证明不同步的舍入误差互不相关，并预测最终权重的均值与标准差。向最近舍入会产出什么最终权重？
-    1. 对于正的 fp32 数，向其比特模式加上取自 $\{0, \ldots, 2^{16} - 1\}$ 的均匀随机整数，再清零低 16 位，即可将其随机舍入到 bf16。请解释原因。在 :numref:`subsec_mdl-floating-point` 的 `to_bf16` 函数旁实现该舍入，并用 1000 次独立运行检验上一小问的预测。与接受相同更新的 fp32 主权重副本作比较。
+    1. 对于正的 fp32 数，向其比特模式加上取自 $\{0, \ldots, 2^{16} - 1\}$ 的均匀随机整数，再清零低 16 位，即可将其随机舍入到 bf16。解释原因。在 :numref:`subsec_mdl-floating-point` 的 `to_bf16` 函数旁实现该舍入，并用 1000 次独立运行检验上一小问的预测。与接受相同更新的 fp32 主权重副本作比较。
    :exlabel:`ex_mdl-numerical-stability-conditioning-stochastic-rounding`
 
 <!--en:a75cd6c3-->
@@ -508,7 +508,7 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
    :exlabel:`ex_mdl-numerical-stability-conditioning-exact-subtraction`
 
 <!--en:7565325a-->
-1. [code] **合并运行矩**。● 数据并行训练在各分片上计算统计量再加以合并。设分片 $A$ 包含 $k_A$ 个值，均值为 $m_A$，中心化平方和为 $M_A$；分片 $B$ 包含 $k_B$ 个值，均值为 $m_B$，中心化平方和为 $M_B$。
+1. [code] **合并运行矩**。● 数据并行训练在各分片上计算统计量再合并。设分片 $A$ 包含 $k_A$ 个值，均值为 $m_A$，中心化平方和为 $M_A$；分片 $B$ 包含 $k_B$ 个值，均值为 $m_B$，中心化平方和为 $M_B$。
     1. 推导两个分片并集的均值 $m$ 与中心化平方和 $M$ 关于 $k_A$、$m_A$、$M_A$、$k_B$、$m_B$ 与 $M_B$ 的精确公式。
     1. 证明 $k_B = 1$ 的特例正是 Welford 递推 :eqref:`eq_mdl-opt-welford`。
     1. 将 `#numerical-stability-conditioning-welford` 代码单元中的 $10^5$ 个样本划分为 $2^j$ 个近乎等大的分片（`np.array_split`），其中 $j \in \{1, 4, 8\}$。用 Welford 递推计算各分片统计量，在二叉树中两两合并，并将所得方差与两遍参考法作比较。再通过累加各分片的 $\sum_i x_i$ 与 $\sum_i x_i^2$ 并套用单遍公式重新合并。解释两者的差异。
@@ -552,7 +552,7 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
 - **简单问题上的不稳定算法**：对 $\mathbf{z} = (1000, 1001, 1002)$ 运行朴素 softmax 会使 $e^{1000} = \infty \implies \text{NaN}$ 上溢，采用最大值平移改写 $\mathbf{z} - \max(\mathbf{z})$ 即可彻底根治。
 
 <!--en:128cf7f9-->
-- **病态问题上的稳定求解器**：在 $12 \times 12$ Hilbert 方程组（$\kappa \approx 1.7 \times 10^{16}$）上，`np.linalg.solve` 的后向误差仅 $\omega \approx 10^{-16}$，返回的答案却偏差高达 $30\%$——必须对问题本身进行正则化。
+- **病态问题上的稳定求解器**：在 $12 \times 12$ Hilbert 方程组（$\kappa \approx 1.7 \times 10^{16}$）上，`np.linalg.solve` 的后向误差仅 $\omega \approx 10^{-16}$，返回的答案却偏差高达 $30\%$——必须对问题本身正则化。
 
 <!--en:d9df6427-->
 ::: {.slide title="二进制浮点网格与相对间距"}
@@ -661,7 +661,7 @@ XLA 在运行编译后的运算时会将次规格化数刷新为零，因此概�
 [稳定 Softmax]{.kicker}
 
 <!--en:26d1b3ac-->
-真实类别 $y$ 的交叉熵损失为 $-\log\mathrm{softmax}(\mathbf{z})_y = \mathrm{lse}(\mathbf{z}) - z_y$。对于 $\mathbf{z} = (0, t)$ 与真实标签 $y = 0$，精确损失为 $\log(1 + e^t) \approx t$。若先算 `softmax` 概率，则 $p_0 \approx e^{-t}$ 在 $t > 87.3$ 时跌出 `fp32` 规格化范围：
+真实类别 $y$ 的交叉熵损失为 $-\log\mathrm{softmax}(\mathbf{z})_y = \mathrm{lse}(\mathbf{z}) - z_y$。对于 $\mathbf{z} = (0, t)$ 与真实标签 $y = 0$，精确损失为 $\log(1 + e^t) \approx t$。若先算 `softmax` 概率，则 $p_0 \approx e^{-t}$ 在 $t > 87.3$ 时下溢至 `fp32` 规格化下限以下：
 
 <!--en:771d0a75-->
 由于 MXNet 将次规格化指数直接刷新为 $0$，中间概率 $p_0$ 消失且 $-\log p_0$ 早在 $t = 103$ 处就爆炸为 `inf`，而 `-npx.log_softmax(logits)` 始终精确。
@@ -685,7 +685,7 @@ TensorFlow 将次规格化概率刷新为 $0$（在 $t = 103$ 处得 `inf`）。
 [稳定 Softmax]{.kicker}
 
 <!--en:04b69c67-->
-真实类别 $y$ 的交叉熵损失为 $-\log\mathrm{softmax}(\mathbf{z})_y = \mathrm{lse}(\mathbf{z}) - z_y$。对于 $\mathbf{z} = (0, t)$ 与真实标签 $y = 0$，精确损失为 $\log(1 + e^t) \approx t$。若先算 `softmax` 概率，则 $p_0 \approx e^{-t}$ 在 $t > 87.3$ 时跌出 `fp32` 规格化范围：
+真实类别 $y$ 的交叉熵损失为 $-\log\mathrm{softmax}(\mathbf{z})_y = \mathrm{lse}(\mathbf{z}) - z_y$。对于 $\mathbf{z} = (0, t)$ 与真实标签 $y = 0$，精确损失为 $\log(1 + e^t) \approx t$。若先算 `softmax` 概率，则 $p_0 \approx e^{-t}$ 在 $t > 87.3$ 时下溢至 `fp32` 规格化范围以下：
 
 <!--en:02fedcd4-->
 由于 XLA 将次规格化浮点值刷新为零，`jax.nn.softmax` 早在 $t = 103$ 处就返回 $p_0 = 0$ 与 $-\log p_0 = \infty$，而直接作用于原始 logit 的 `optax.softmax_cross_entropy_with_integer_labels` 始终精确。
@@ -727,7 +727,7 @@ TensorFlow 将次规格化概率刷新为 $0$（在 $t = 103$ 处得 `inf`）。
 - **不稳定的中间绕道**：在 `fp32` 中对 $x = 10^{-8}$ 计算 `log(1.0 + x)` 会舍入得到 $y = \mathrm{fl}(1 + 10^{-8}) = 1.0$，而 $\log(y)$ 在 $y = 1$ 附近的条件数为 $\kappa_{\log}(y) = 1/|\log y| = 10^8$，将 $10^{-8}$ 的舍入误差放大为 $100\%$ 误差。
 
 <!--en:6505bb90-->
-- **直接级数（`log1p`）**：直接计算 $x - x^2/2 + \cdots$，达到完整机器精度。
+- **直接级数**（`log1p`）：直接计算 $x - x^2/2 + \cdots$，达到完整机器精度。
 
 <!--en:0baf3579-->
 ::: {.slide title="Sterbenz 引理与存储输入中的抵消"}
@@ -739,7 +739,7 @@ TensorFlow 将次规格化概率刷新为 $0$（在 $t = 103$ 处得 `inf`）。
 将两个几乎相等的 `fp32` 数 $a = 1.0002344$ 与 $b = 1.0002341$（真实差为 $3.0 \times 10^{-7}$）相减会返回 $2.384 \times 10^{-7}$——误差高达 $20\%$：
 
 <!--en:bec4deb2-->
-- **Sterbenz 引理（1974）**：只要两个浮点数满足 $b/2 \le a \le 2b$，它们的差 $a - b$ 就可*精确表示*，零舍入误差。
+- **Sterbenz 引理**（1974）：只要两个浮点数满足 $b/2 \le a \le 2b$，它们的差 $a - b$ 就可*精确表示*，零舍入误差。
 
 <!--en:a7388e42-->
 - **为何结果仍偏差 $20\%$**：减法运算本身零误差；它只是抵消了共同的高位比特，从而暴露了 $a$ 与 $b$ 最初存入 $2^{-23} \approx 1.19 \times 10^{-7}$ 网格时就已犯下的舍入误差。
@@ -751,7 +751,7 @@ TensorFlow 将次规格化概率刷新为 $0$（在 $t = 103$ 处得 `inf`）。
 [灾难性抵消]{.kicker}
 
 <!--en:059b19c9-->
-在使用前向差分 $\frac{f(x + h) - f(x)}{h}$ 做数值梯度检验时，我们无法在代数上消除近乎相等两数的相减：
+在使用前向差分 $\frac{f(x + h) - f(x)}{h}$ 做数值梯度检验时，无法在代数上消除近乎相等两数的相减：
 
 <!--en:5c938723-->
 - **最优步长 $h^\star = 2\sqrt{\frac{u|f(x)|}{|f''(x)|}}$**：最小化两项之和得最小误差 $\approx 2\sqrt{u|f(x)f''(x)|} \propto \sqrt{u}$，仅保留该格式**一半的有效数字**（`fp64` 在 $h^\star \approx 10^{-8}$ 处保留 $\sim 8$ 位，`fp32` 在 $h^\star \approx 5 \times 10^{-4}$ 处仅保留 $\sim 3.5$ 位）。
@@ -900,7 +900,7 @@ Hilbert 矩阵 $H_{ij} = \frac{1}{i + j - 1}$ 的条件数 $\kappa(\mathbf{H})$ 
 条件数 $\kappa(\lambda) = \frac{\sigma_1^2 + \lambda}{\sigma_d^2 + \lambda}$ *同时*支配线性求解的数值敏感度与 $\eta^\star = \frac{2}{L + \mu}$ 时梯度下降的迭代步数 $k \le \big\lceil\frac{\kappa(\lambda)}{2}\log\frac{1}{\mathrm{tol}}\big\rceil$：
 
 <!--en:74d63f4c-->
-- 在本章基准 $\mathbf{A}^\top\mathbf{A} = \mathrm{diag}(1, 1000)$（真实未正则化极小值点 $\mathbf{w}_0 = (1, 1)$）上，取 $\lambda = 100$ 将 $\kappa$ 从 $1000$ 降至 $10.9$，并将 GD 步数从 $6{,}908$ 削减至 $76$——付出的偏置代价是将平坦坐标按滤波因子 $\frac{1}{1 + 100} \approx 0.0099$ 收缩。
+- 在本章基准 $\mathbf{A}^\top\mathbf{A} = \mathrm{diag}(1, 1000)$（真实未正则化最小值点 $\mathbf{w}_0 = (1, 1)$）上，取 $\lambda = 100$ 将 $\kappa$ 从 $1000$ 降至 $10.9$，并将 GD 步数从 $6{,}908$ 削减至 $76$——付出的偏置代价是将平坦坐标按滤波因子 $\frac{1}{1 + 100} \approx 0.0099$ 收缩。
 
 <!--en:3b09d6e8-->
 ::: {.slide title="条件数与 GD 步数的对数–对数标度"}
@@ -915,13 +915,13 @@ Hilbert 矩阵 $H_{ij} = \frac{1}{i + j - 1}$ 的条件数 $\kappa(\mathbf{H})$ 
 - 两条曲线在对数–对数坐标轴上保持平行，相隔恒定因子——每单位 $\kappa$ 对应 $\tfrac12\ln(10^6) \approx 6.9$ 步。
 
 <!--en:c7bfaa81-->
-::: {.slide title="概念检验：精度、抵消与条件数 κ"}
+::: {.slide title="概念自测：精度、抵消与条件数 κ"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:0a026afb-->
-检验你对浮点算术、抵消与条件数的掌握：
+检验对浮点算术、抵消与条件数的掌握：
 
 <!--en:a6d48ecb-->
 1. 参数等于 $w = 1.0$，梯度下降施加更新 $\eta g = 10^{-3}$。存储的参数在 `bfloat16`（$p = 7$）下会变化吗？在 `fp16`（$p = 10$）下呢？
@@ -933,7 +933,7 @@ Hilbert 矩阵 $H_{ij} = \frac{1}{i + j - 1}$ 的条件数 $\kappa(\mathbf{H})$ 
 3. 若设计矩阵 $\mathbf{A}$ 的条件数为 $\kappa(\mathbf{A}) = 10^6$ 且残差为零，在 `fp64`（$\sim 16$ 位）下正规方程 $\mathbf{A}^\top\mathbf{A}\mathbf{w} = \mathbf{A}^\top\mathbf{b}$ 与 QR / SVD 大约各自保留多少位准确十进制数字？
 
 <!--en:334b7de8-->
-**解答**：**(1) `bfloat16`：不会**。从 $w = 1$ 向下减小要求 $|\eta g| > 2^{-p-2} = 2^{-9} \approx 0.00195 > 10^{-3}$，因此 $\mathrm{fl}(1 - 10^{-3}) = 1$。**`fp16`：会**。它在 $1$ 下方的阈值为 $2^{-12} \approx 2.44 \times 10^{-4} < 10^{-3}$，会步进至 $0.99902$。**(2)** 方差问题自身的条件数为 $\kappa_{\mathrm{var}} \approx 2|m|/s = 2 \times 10^9$，损失 `fp64` $16$ 位中的 $9$ 位（Welford 保留 $\sim 7$ 位）。朴素公式相减两个量级为 $m^2 = 10^{18}$ 的数，将条件因子平方到 $2m^2/s^2 = 2 \times 10^{18} > 1/u$（网格间距 $128$）。**(3) 正规方程**将 $\kappa$ 平方为 $\kappa(\mathbf{A}^\top\mathbf{A}) = 10^{12}$，仅保留大约 $16 - 12 = \mathbf{4\text{ digits}}$（4 位）。**QR / SVD** 直接作用于 $\mathbf{A}$（$\kappa = 10^6$），保留大约 $16 - 6 = \mathbf{10\text{ digits}}$（10 位）。
+**答案**：**(1) `bfloat16`：不会**。从 $w = 1$ 向下减小要求 $|\eta g| > 2^{-p-2} = 2^{-9} \approx 0.00195 > 10^{-3}$，因此 $\mathrm{fl}(1 - 10^{-3}) = 1$。**`fp16`：会**。它在 $1$ 下方的阈值为 $2^{-12} \approx 2.44 \times 10^{-4} < 10^{-3}$，会步进至 $0.99902$。**(2)** 方差问题自身的条件数为 $\kappa_{\mathrm{var}} \approx 2|m|/s = 2 \times 10^9$，损失 `fp64` $16$ 位中的 $9$ 位（Welford 保留 $\sim 7$ 位）。朴素公式相减两个量级为 $m^2 = 10^{18}$ 的数，将条件因子平方到 $2m^2/s^2 = 2 \times 10^{18} > 1/u$（网格间距 $128$）。**(3) 正规方程**将 $\kappa$ 平方为 $\kappa(\mathbf{A}^\top\mathbf{A}) = 10^{12}$，仅保留大约 $16 - 12 = \mathbf{4\text{ digits}}$（4 位）。**QR / SVD** 直接作用于 $\mathbf{A}$（$\kappa = 10^6$），保留大约 $16 - 6 = \mathbf{10\text{ digits}}$（10 位）。
 
 <!--en:8090bf9d-->
 ::: {.slide title="小结：数值稳定性与条件数"}

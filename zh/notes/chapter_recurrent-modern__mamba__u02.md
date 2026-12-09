@@ -1,0 +1,17 @@
+- `fde4c352`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `ce92a697`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `7f9cb1aa`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `ba632191`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `887f27cc`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `0ec0e493`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `ca84bbf6`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `6a43e6bd`: remove redundant 不超过 before \le
+- `b5f6e63a`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `72084a19`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `86e36aea`: §9.1 concise impersonal slide register (omit 我们/你)
+- `0d7e8d09`: unify mechanistic -> 机制 across Ch 10 & Ch 12
+- `e093d374`: remove redundant 不超过 before \le
+- `7f0da91b`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `403564a1`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `dfd1fd50`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `557b98b6`: §6 canonical Answers label on Concept Check slides -> **答案**：

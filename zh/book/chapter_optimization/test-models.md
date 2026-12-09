@@ -20,7 +20,7 @@
 ### 架构与参数分组
 
 <!--en:0e93031e-->
-`TinyLM` 是双块仅解码器 Transformer（:numref:`chap_transformers`），嵌入宽度 $d_{\text{model}} = 128$，含 $2$ 个因果注意力头，每个块配隐藏宽度 $4 d_{\text{model}} = 512$ 的两层 GELU MLP。每个子层前接 LayerNorm（:numref:`subsec_layer-normalization-in-bn`）并包裹在残差连接内，末端经最终 LayerNorm 与线性输出头投影至 $256$ 个字节对数几率。嵌入行按 $\mathcal{N}(0, 1)$ 初始化，所有线性权重与偏置均从 $[-1/\sqrt{\text{fan-in}}, 1/\sqrt{\text{fan-in}}]$ 均匀采样。
+`TinyLM` 是双块仅解码器 Transformer（:numref:`chap_transformers`），嵌入宽度 $d_{\text{model}} = 128$，含 $2$ 个因果注意力头，每个块配隐藏宽度 $4 d_{\text{model}} = 512$ 的两层 GELU MLP。每个子层前接 LayerNorm（:numref:`subsec_layer-normalization-in-bn`）并包裹在残差连接内，末端经最终 LayerNorm 与线性输出头投影至 $256$ 个字节 logit（logit，即未规范化的预测分数）。嵌入行按 $\mathcal{N}(0, 1)$ 初始化，所有线性权重与偏置均从 $[-1/\sqrt{\text{fan-in}}, 1/\sqrt{\text{fan-in}}]$ 均匀采样。
 
 <!--en:1577e145-->
 对优化器而言，`TinyLM` 的 $470{,}784$ 个参数分为三类结构迥异的参数组，后续各节会对它们区别对待（例如 :numref:`sec_adamw` 的解耦权重衰减与 :numref:`sec_muon` 的矩阵正交化）：
@@ -50,10 +50,10 @@
 ## 训练框架与评估辅助函数
 
 <!--en:022079bf-->
-两个模型都将小批量映射为对数几率，并在固定步数预算下最小化平均交叉熵损失。:numref:`tab_test-models-helpers` 汇总了保存在 `d2l` 中的训练循环与评估工具。
+两个模型都将小批量映射为 logit，并在固定步数预算下最小化平均交叉熵损失。:numref:`tab_test-models-helpers` 汇总了保存在 `d2l` 中的训练循环与评估工具。
 
 <!--en:0088b011-->
-:保存在 `d2l` 中的共享训练与评估函数。
+: 保存在 `d2l` 中的共享训练与评估函数。
 
 <!--en:ef8bc5c6-->
 | 函数 | 用途 |
@@ -95,7 +95,7 @@
 ## 基线小批量 SGD 运行与实验规程
 
 <!--en:259b797c-->
-现在我们用恒定步长小批量 SGD（$2{,}000$ 步、无动量、无权重衰减）建立基线。在 `TinyLM` 上，未训练模型起始损失略高于均匀分布交叉熵 $\ln 256 \approx 5.55$ 奈特/字节（因初始对数几率方差位于 $\sim 5.71$ 奈特/字节；见练习 :exref:`ex_test-models-initial-loss`）。作为 WikiText-103 的参考路标，一元字节频次表可达 $\sim 3.2$ 奈特/字节，二元字节对表可达 $\sim 2.5$ 奈特/字节（练习 :exref:`ex_test-models-landmarks`）。:numref:`fig_opt_loss_landmarks` 将这些路标标在同一标尺上；本章的每个损失数值都可据此对照解读。
+现在我们用恒定步长小批量 SGD（$2{,}000$ 步、无动量、无权重衰减）建立基线。在 `TinyLM` 上，未训练模型起始损失略高于均匀分布交叉熵 $\ln 256 \approx 5.55$ 奈特/字节（因初始 logit 方差位于 $\sim 5.71$ 奈特/字节；见练习 :exref:`ex_test-models-initial-loss`）。作为 WikiText-103 的参考路标，一元字节频次表可达 $\sim 3.2$ 奈特/字节，二元字节对表可达 $\sim 2.5$ 奈特/字节（练习 :exref:`ex_test-models-landmarks`）。:numref:`fig_opt_loss_landmarks` 将这些路标标在同一标尺上；本章的每个损失数值都可据此对照解读。
 
 <!--en:78c7f4d1-->
 ![WikiText-103 字节级语言建模的损失路标。灰色：未训练的 `TinyLM` 与均匀猜测。蓝色：一元与二元字节表。橙色：下文测得的 `TinyLM` 经 $2{,}000$ 步 SGD 后的损失，以及本章后续最佳调优运行的损失。](../img/mdl-opt-loss-landmarks.svg)
@@ -139,7 +139,7 @@
 <!--en:2ba63d7a-->
 1. **训练前的初始损失**。
    :exlabel:`ex_test-models-initial-loss`
-    1. 若对数几率 $z_1, \ldots, z_V$ 独立同分布采自 $\mathcal{N}(0, s^2)$ 且与目标独立，利用 $\sum_{i=1}^V e^{z_i} \approx V \mathbb{E}[e^{z_i}] = V e^{s^2/2}$ 证明期望初始交叉熵约为 $\ln V + s^2 / 2$。
+    1. 若 logit $z_1, \ldots, z_V$ 独立同分布采自 $\mathcal{N}(0, s^2)$ 且与目标独立，利用 $\sum_{i=1}^V e^{z_i} \approx V \mathbb{E}[e^{z_i}] = V e^{s^2/2}$ 证明期望初始交叉熵约为 $\ln V + s^2 / 2$。
     1. 已知 LayerNorm 输出均值 $0$、方差 $1$，且输出头权重与偏置采自 $\mathcal{U}(-1/\sqrt{128}, 1/\sqrt{128})$，证明 $s^2 = 129/384 \approx 1/3$ 且 $\ln 256 + 1/6 \approx 5.71$ 奈特，与 `TinyLM` 的第 $1$ 步损失吻合。若输出头权重与偏置初始化为零，初始损失是多少？
 
 <!--en:b5b43baf-->
@@ -198,7 +198,7 @@
 - **单遍流式区间**：
   - 语料：WikiText-103 首分片（$\sim 2.7 \times 10^8$ 个维基百科 UTF-8 字节）。
   - 小批量：随机字节偏移处抽取 $b = 64$ 个 $64$ 字节窗口（每步 $4{,}096$ 目标字节）。
-  - $2{,}000$ 步处理 $8.2 \times 10^6$ 字节（语料的 $\sim 3\%$），每步均为未见新文本，无死记硬背。
+  - $2{,}000$ 步处理 $8.2 \times 10^6$ 字节（语料的 $\sim 3\%$），每个训练步均评估未见新文本，无死记硬背。
 
 <!--en:6785d680-->
 ::: {.slide title="剖析 TinyLM：仅解码器 Transformer 架构"}
@@ -258,7 +258,7 @@
   - `conv1`（$1 \to 32$，$3 \times 3$，ReLU，$2 \times 2$ 最大汇聚 $\to 32 \times 14 \times 14$）：$320$ 参数。
   - `conv2`（$32 \to 64$，$3 \times 3$，ReLU，$2 \times 2$ 最大汇聚 $\to 64 \times 7 \times 7$）：$18{,}496$ 参数。
   - `fc1`（$3{,}136 \to 128$，ReLU）：$401{,}536$ 参数（**占总计 $95\%$**）。
-  - `fc2`（$128 \to 10$ 对数几率）：$1{,}290$ 参数。
+  - `fc2`（$128 \to 10$ logit）：$1{,}290$ 参数。
 
 <!--en:7dad6f1f-->
 ::: {.slide title="并排对比两个神经基准"}
@@ -297,7 +297,7 @@
 [标定损失尺度]{.kicker}
 
 <!--en:2a46ed1d-->
-- **未训练第 1 步（$\approx 5.71$ 奈特）**：随机输出头对数几率 $z_i \sim \mathcal{N}(0, s^2)$（$s^2 \approx 1/3$）在均匀熵之上叠加方差惩罚 $s^2/2 \approx 0.17$。
+- **未训练第 1 步（$\approx 5.71$ 奈特）**：随机输出头 logit $z_i \sim \mathcal{N}(0, s^2)$（$s^2 \approx 1/3$）在均匀熵之上叠加方差惩罚 $s^2/2 \approx 0.17$。
 
 <!--en:18a5a3ee-->
 - **均匀随机猜测（$5.55$ 奈特）**：$\ln 256$（`FashionCNN` 上为 $\ln 10 \approx 2.30$）。
@@ -371,7 +371,7 @@
 [稳健性对比峰值分数]{.kicker}
 
 <!--en:b9a56cf1-->
-在对数间隔网格（如 $\sim 3\times$ 步进）上评估 `lr_sweep` 时，我们为每种优化器提取两项独立指标：
+在对数间隔网格（如 $\sim 3\times$ 步进）上评估学习率扫描 `lr_sweep` 时，为每种优化器提取两项独立指标：
 
 <!--en:665eaf1a-->
 - **1. 网格最优 $\eta^\star$ 处的调优分数**：从相同初始权重出发在全部网格点上取得的最低 `final_loss`（或验证损失）。
@@ -402,7 +402,7 @@
 ::: {.slide title="概念自测：路标、曲线诊断与种子"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:8a74d102-->
 将本节实验规程应用到三个具体问题：
@@ -420,13 +420,13 @@
 ::: {.slide title="概念自测：路标、曲线诊断与种子（答案）"}
 
 <!--en:929b7671-2-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:557b98b6-->
 **答案**：
 
 <!--en:055c1cea-->
-1. 零权重与零偏置产生全零对数几率（$\mathbf{z} = \mathbf{0}$），对应精确均匀分布 $p_i = 1/256$，初始损失为 **$\ln 256 \approx 5.545$ 奈特**（第 1 步就低 $0.17$ 奈特）。
+1. 零权重与零偏置产生全零 logit（$\mathbf{z} = \mathbf{0}$），对应精确均匀分布 $p_i = 1/256$，初始损失为 **$\ln 256 \approx 5.545$ 奈特**（第 1 步就低 $0.17$ 奈特）。
 
 <!--en:4bb73f1f-->
 2. **两项均为平手**。`TinyLM` 上 $|1.57 - 1.59| = 0.02 < 0.05$ 奈特；`FashionCNN` 上 $|90.4\% - 89.6\%| = 0.8\% < 3.0\%$。分辨 $0.02$ 奈特的差距必须跨多个种子取平均。
@@ -438,7 +438,7 @@
 ::: {.slide title="小结：测试模型、路标与调参规程"}
 
 <!--en:c5a222f8-->
-[本节要点]{.kicker}
+[核心要点]{.kicker}
 
 <!--en:346214f9-->
 | 组件 | 规格 | 核心参考数值 | 教学作用 |

@@ -2,10 +2,10 @@
 # 作为线性映射的矩阵
 
 <!--en:8d05172a-->
-在 :numref:`sec_mdl-geometry-linear-algebraic-ops` 中，我们逐行解读矩阵–向量乘积 $\mathbf{A}\mathbf{x}$：第 $i$ 项是第 $i$ 行与 $\mathbf{x}$ 的点积，即一次超平面检验。行视角告诉我们矩阵为单个输入向量算出了什么，却掩盖了矩阵对整个输入空间的整体作用。特别是，它没有告诉我们该映射究竟保留了信息还是丢弃了信息，以及其效果能否被撤销。
+在 :numref:`sec_mdl-geometry-linear-algebraic-ops` 中，我们逐行解读矩阵–向量乘积 $\mathbf{A}\mathbf{x}$：第 $i$ 项是第 $i$ 行与 $\mathbf{x}$ 的点积，即一次超平面检验。行视角告诉我们矩阵为单个输入向量算出了什么，却掩盖了矩阵对整个输入空间的整体作用。特别是，它没有告诉我们该映射究竟保留了信息还是丢弃了信息，以及其效果能否复原。
 
 <!--en:7ea5b28d-->
-只要神经网络的某一层比输入更窄，这一问题便立刻浮现。将 Fashion-MNIST 图像的 784 个像素映射到 256 维隐藏特征的全连接层，本质上是一个 $256 \times 784$ 矩阵。由于输出包含的数值少于输入，它必然折叠空间：按片刻后将精确化的计数，至少有 $784 - 256 = 528$ 个独立的输入方向被送往零，因此不同的图像甚至在见到任何非线性之前就可能产出完全相同的特征。
+只要神经网络的某一层比输入更窄，这一问题便立刻浮现。将 Fashion-MNIST 图像的 784 个像素映射到 256 维隐藏特征的全连接层，本质上是一个 $256 \times 784$ 矩阵。由于输出包含的数值少于输入，它必然折叠空间：按片刻后将精确化的计数，至少有 $784 - 256 = 528$ 个独立的输入方向会映为零，因此不同的图像甚至在见到任何非线性之前就可能产出完全相同的特征。
 
 <!--en:bc99ff47-->
 即便是方阵也可能丢失信息。考察本章的贯穿矩阵 $\mathbf{A} = \left(\begin{smallmatrix}1 & 2\\ -1 & 3\end{smallmatrix}\right)$：它将 $(2, -1)$ 送往 $(0, -5)$，而存在另一个矩阵能把 $(0, -5)$ 原路送回 $(2, -1)$；事实上，第二个矩阵对每个输入都能撤销 $\mathbf{A}$，因此 $\mathbf{A}$ 毫无信息损失。对比之下，$\mathbf{B} = \left(\begin{smallmatrix}2 & 1\\ 4 & 2\end{smallmatrix}\right)$ 将 $(1, 1)$ 与 $(0, 3)$ 都送往 $(3, 6)$。仅凭输出 $(3, 6)$，我们无从分辨它来自哪个输入，因此没有任何矩阵能逆转 $\mathbf{B}$。
@@ -128,7 +128,7 @@
 迹在此首次登场，并将在 :numref:`sec_mdl-eigendecompositions` 作为矩阵特征值之和再次出现。这四个公式都是将元素相乘并对出现两次的索引求和。*爱因斯坦记号*将此模式定为约定：省去求和号，自动对每个重复出现的索引求和。按此规则，$\mathbf{v}\cdot\mathbf{w} = v_i w_i$ 且 $(\mathbf{A}\mathbf{B})_{ik} = a_{ij}b_{jk}$。
 
 <!--en:35c936fa-->
-注意力得分暴露了经典约定的不足：批次与头索引 $b$ 与 $h$ 在两因子中均出现，我们却希望保留它们而非求和消去。数值库在 `einsum` 中通过显式列出保留索引解决此问题：传入列明输入索引、箭头 `->` 与输出索引的字符串，任何未出现在右端的索引都会被求和。下面我们用此法写出四种基本乘积，并在贯穿矩阵上核验。
+注意力得分暴露了经典约定的不足：批次与头索引 $b$ 与 $h$ 在两因子中均出现，我们却希望保留它们而非求和消去。数值库在 `einsum` 中通过显式列出保留索引解决此问题：传入列明输入索引、箭头 `->` 与输出索引的字符串，任何未出现在右端的索引都自动求和消去。下面我们用此法写出四种基本乘积，并在贯穿矩阵上核验。
 
 <!--en:5dac6180-->
 每个输出都与前文手算吻合，包括 $\operatorname{tr}\mathbf{A} = 1 + 3 = 4$。注意力得分用同一记号也只需一行。下方我们用 `einsum` 计算它们，验证它与转置键的批量矩阵乘法一致，并统计总乘加次数。
@@ -152,7 +152,7 @@
 ### 列空间与零空间
 
 <!--en:6520a88f-->
-矩阵究竟能产出哪些输出，又会抹去哪些输入？为同时看清这两点，考察我们的奇异算例
+矩阵究竟能产出哪些输出，又会抹去哪些输入？为同时看清这两点，考察奇异矩阵算例
 
 <!--en:8ddfbd47-->
 它的两列是 $\mathbf{b}_1 = (2, 4)$ 与 $\mathbf{b}_2 = (1, 2)$，其中一列恰是另一列的两倍：$\mathbf{b}_1 = 2\mathbf{b}_2$。由于 $\mathbf{B}$ 的每个输出都是两列的加权和，所有输出全部坍缩为 $\mathbf{b}_2$ 的标量倍：
@@ -197,7 +197,7 @@
 妙的是，经映射幸存的维数与被压扁为零的维数之和，永远等于输入空间的维数。
 
 <!--en:dba456de-->
-**命题（秩–零度定理）**。*对 $m \times n$ 矩阵 $\mathbf{A}$，*
+**命题**（秩–零度定理）。*对 $m \times n$ 矩阵 $\mathbf{A}$，*
 
 <!--en:8a3871ca-->
 **证明**。取 $\ker\mathbf{A}$ 的一组基 $\mathbf{w}_1, \ldots, \mathbf{w}_k$，并将其扩充为 $\mathbb{R}^n$ 的一组基 $\mathbf{w}_1, \ldots, \mathbf{w}_k, \mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$。（任意线性无关组皆可扩充为基，且同一子空间所有基长度相等，此处直接引用这些标准事实。）像向量 $\mathbf{A}\mathbf{u}_1, \ldots, \mathbf{A}\mathbf{u}_{n-k}$ 张成 $\operatorname{col}\mathbf{A}$，因为任意输入 $\mathbf{x} \in \mathbb{R}^n$ 都是整组基的线性组合，而各 $\mathbf{w}_j$ 在 $\mathbf{A}$ 下归零。它们同样线性无关：若 $\sum_i c_i \mathbf{A}\mathbf{u}_i = \mathbf{0}$，则 $\sum_i c_i \mathbf{u}_i$ 落在 $\ker\mathbf{A}$ 中，因而可写成 $\mathbf{w}_1, \ldots, \mathbf{w}_k$ 的线性组合；在同一组基内部，这唯有当每个 $c_i = 0$ 时才可能发生。因此 $\operatorname{col}\mathbf{A}$ 的维数为 $n - k$。$\blacksquare$
@@ -209,7 +209,7 @@
 ![秩–零度定理证明中所构造的基。$k$ 个向量 $\mathbf{w}_1, \ldots, \mathbf{w}_k$ 张成 $\ker\mathbf{A}$ 并被送往 $\mathbf{0}$；$n-k$ 个向量 $\mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$ 将其补全为 $\mathbb{R}^n$ 的基，它们的像构成 $\operatorname{col}\mathbf{A}$ 的基。](../img/mdl-la-rank-nullity.svg)
 
 <!--en:dbe21616-->
-在我们的算例上检验这一维度守恒。对 $\mathbf{B}$ 有 $1 + 1 = 2$。对开篇的 $256 \times 784$ Fashion-MNIST 网络层，秩不可能超过 $256$ 个输出坐标，因此零空间维数至少为 $784 - 256 = 528$。对 $\mathbf{C}$，零空间维数必为 $5 - 2 = 3$，意味着任意三个线性无关的零向量即构成 $\ker\mathbf{C}$ 的基。下面我们验证 $(3, -1, 3, 0, 0)$、$(1, 0, 0, 1, 0)$ 与 $(0, 0, 1, 0, 1)$ 在 $\mathbf{C}$ 下均映至零，并检验以它们为列的矩阵 `Z` 的秩。
+在上述算例上检验这一维度守恒。对 $\mathbf{B}$ 有 $1 + 1 = 2$。对开篇的 $256 \times 784$ Fashion-MNIST 网络层，秩不可能超过 $256$ 个输出坐标，因此零空间维数至少为 $784 - 256 = 528$。对 $\mathbf{C}$，零空间维数必为 $5 - 2 = 3$，意味着任意三个线性无关的零向量即构成 $\ker\mathbf{C}$ 的基。下面我们验证 $(3, -1, 3, 0, 0)$、$(1, 0, 0, 1, 0)$ 与 $(0, 0, 1, 0, 1)$ 在 $\mathbf{C}$ 下均映至零，并检验以它们为列的矩阵 `Z` 的秩。
 
 <!--en:fd672a89-->
 $\mathbf{B}$ 与 $\mathbf{C}$ 的秩分别为 $1$ 与 $2$，$|\mathbf{C}\mathbf{Z}|$ 的最大元素为零，且 `Z` 的三列秩为 $3$，证实了 $2 + 3 = 5$。
@@ -218,7 +218,7 @@ $\mathbf{B}$ 与 $\mathbf{C}$ 的秩分别为 $1$ 与 $2$，$|\mathbf{C}\mathbf{
 若按行而非按列审视矩阵呢？*行秩*（线性无关行的最大数目）记录了矩阵执行多少次独立的超平面检验。在 $\mathbf{C}$ 中，第 3 行等于第 1 行加第 2 行，第 4 行等于第 1 行减第 2 行，因此行秩为 $2$，与列秩相等。这种一致放诸四海而皆准。
 
 <!--en:4459dcaf-->
-**命题（行秩等于列秩）**。*对任意矩阵 $\mathbf{A}$，线性无关行的最大数目等于线性无关列的最大数目。*
+**命题**（行秩等于列秩）。*对任意矩阵 $\mathbf{A}$，线性无关行的最大数目等于线性无关列的最大数目。*
 
 <!--en:bb6e9dc3-->
 **证明**。令 $r = \operatorname{rank}\mathbf{A}$，将 $\operatorname{col}\mathbf{A}$ 的一组基排作 $m \times r$ 矩阵 $\mathbf{G}$ 的各列。由于 $\mathbf{A}$ 的每一列都是 $\mathbf{G}$ 各列的线性组合，将表示 $\mathbf{A}$ 第 $j$ 列的系数存入 $r \times n$ 矩阵 $\mathbf{H}$ 的第 $j$ 列，即得分解
@@ -254,7 +254,7 @@ $\mathbf{B}$ 与 $\mathbf{C}$ 的秩分别为 $1$ 与 $2$，$|\mathbf{C}\mathbf{
 一般而言逆矩阵何时存在？对方阵，答案只需零空间与秩–零度定理，而本章其余部分对它的倚重超过本节其他任何结论。
 
 <!--en:4dbfadfc-->
-**命题（可逆矩阵）**。*对 $n \times n$ 矩阵 $\mathbf{A}$，以下各条等价：*
+**命题**（可逆矩阵）。*对 $n \times n$ 矩阵 $\mathbf{A}$，以下各条等价：*
 （i）*$\mathbf{A}$ 可逆；*
 （ii）*$\mathbf{A}$ 的各列线性无关；*
 （iii）*$\ker\mathbf{A} = \{\mathbf{0}\}$；*
@@ -270,7 +270,7 @@ $\mathbf{B}$ 与 $\mathbf{C}$ 的秩分别为 $1$ 与 $2$，$|\mathbf{C}\mathbf{
 这立刻解决了 :numref:`subsec_mdl-orthogonal-matrices` 留下的悬念。对满足 $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$ 的正交方阵 $\mathbf{Q}$，若 $\mathbf{Q}\mathbf{c} = \mathbf{0}$，则 $\mathbf{c} = \mathbf{Q}^\top\mathbf{Q}\mathbf{c} = \mathbf{0}$，即 $\ker\mathbf{Q} = \{\mathbf{0}\}$。由上述命题，$\mathbf{Q}$ 可逆，其左逆 $\mathbf{Q}^\top$ 必等于 $\mathbf{Q}^{-1}$，从而 $\mathbf{Q}\mathbf{Q}^\top = \mathbf{I}$。
 
 <!--en:80f54214-->
-没有逆矩阵的方阵称为*奇异*（singular）矩阵；$\mathbf{B}$ 是我们的标准反例。矩形矩阵根本不存在双侧逆。$m \times n$ 矩阵的秩至多为 $\min(m, n)$：当 $m > n$ 时，列空间维数至多为 $n < m$，映射不是*满射*（onto），$\mathbb{R}^m$ 中某些目标永不可达；当 $n > m$ 时，秩–零度定理迫使零空间维数至少为 $n - m > 0$，映射不是*单射*（one-to-one），不同输入必然碰撞。反向运行映射需要同时具备这两个性质，而上述命题的美妙之处在于：对方阵而言，具备其一即自动保证另一条。
+没有逆矩阵的方阵称为*奇异*（singular）矩阵；$\mathbf{B}$ 是本章的标准示例。矩形矩阵根本不存在双侧逆。$m \times n$ 矩阵的秩至多为 $\min(m, n)$：当 $m > n$ 时，列空间维数至多为 $n < m$，映射不是*满射*（onto），$\mathbb{R}^m$ 中某些目标永不可达；当 $n > m$ 时，秩–零度定理迫使零空间维数至少为 $n - m > 0$，映射不是*单射*（one-to-one），不同输入必然碰撞。反向运行映射需要同时具备这两个性质，而上述命题的美妙之处在于：对方阵而言，具备其一即自动保证另一条。
 
 <!--en:80ba2e75-->
 ### 实践中的线性方程组求解
@@ -279,13 +279,13 @@ $\mathbf{B}$ 与 $\mathbf{C}$ 的秩分别为 $1$ 与 $2$，$|\mathbf{C}\mathbf{
 矩阵逆在代数与证明中不可或缺，但在数值计算中我们几乎从不显式构造它。需要求解 $\mathbf{A}\mathbf{x} = \mathbf{b}$ 时，应调用 `np.linalg.solve(A, b)` 而非 `np.linalg.inv(A) @ b`。
 
 <!--en:afc834f5-->
-主要原因有二：速度与精度。第一，`solve` 将 $\mathbf{A}$ 一次分解为三角矩阵（*LU 分解*，约需 $n^3/3$ 次乘加）再解两个快速的三角方程组；而显式求 $\mathbf{A}^{-1}$ 在尚未乘以 $\mathbf{b}$ 之前便已耗费约 $n^3$ 次乘加，计算量是前三倍。第二，`solve` 具有*后向稳定性*：它算出的解是某个微小扰动方程组的精确解，该扰动方程组的元素与 $\mathbf{A}$、$\mathbf{b}$ 仅差浮点舍入量级。因此，其残差 $\|\mathbf{A}\mathbf{x} - \mathbf{b}\|$ 保持在机器精度乘以 $\|\mathbf{A}\|\,\|\mathbf{x}\|$ 的量级（采用 :numref:`subsec_lin-algebra-norms` 的谱范数）。而计算 `inv(A) @ b` 并无此类保证，其残差可能被放大至多*条件数* $\kappa(\mathbf{A})$ 倍——条件数衡量 $\mathbf{A}$ 距奇异有多近（:numref:`subsec_mdl-condition-number`）。
+主要原因有二：速度与精度。第一，`solve` 将 $\mathbf{A}$ 一次分解为三角矩阵（*LU 分解*，约需 $n^3/3$ 次乘加）再解两个快速的三角方程组；而显式求 $\mathbf{A}^{-1}$ 在尚未乘以 $\mathbf{b}$ 之前便已耗费约 $n^3$ 次乘加，计算量是前者的三倍。第二，`solve` 具有*后向稳定性*：它算出的解是某个微小扰动方程组的精确解，该扰动方程组的元素与 $\mathbf{A}$、$\mathbf{b}$ 仅差浮点舍入量级。因此，其残差 $\|\mathbf{A}\mathbf{x} - \mathbf{b}\|$ 保持在机器精度乘以 $\|\mathbf{A}\|\,\|\mathbf{x}\|$ 的量级（采用 :numref:`subsec_lin-algebra-norms` 的谱范数）。而计算 `inv(A) @ b` 并无此类保证，其残差至多可放大*条件数* $\kappa(\mathbf{A})$ 倍——条件数衡量 $\mathbf{A}$ 距奇异有多近（:numref:`subsec_mdl-condition-number`）。
 
 <!--en:e22b1ab1-->
 矩阵距奇异有多近是问题自身的属性，与算法无关。在双精度（约十六位十进制有效数字）下，两种方法在解 $\mathbf{x}$ 中都可能损失至多约 $\log_{10}\kappa(\mathbf{A})$ 位精度。这是最坏情况上界而非针对任意单个右端项的精确预测，下面看一个臭名昭著的例子离该上界有多近。元素为 $h_{ij} = 1/(i + j - 1)$ 的 *Hilbert 矩阵*是经典的近奇异测试矩阵。我们对 $10 \times 10$ Hilbert 矩阵 $\mathbf{H}$ 取 $\mathbf{x}_{\textrm{true}} = \mathbf{1}$、构造 $\mathbf{b} = \mathbf{H}\mathbf{1}$，再分别用两种方式尝试复原 $\mathbf{x}$。
 
 <!--en:38fe2c05-->
-条件数高达 $\kappa(\mathbf{H}) \approx 1.6 \cdot 10^{13}$，警示我们可能损失多达十三位精度。如期所示，`solve` 将残差维持在机器精度附近，而 `inv` 的残差大了约十一个数量级，与因子 $\kappa$ 一致。不过请注意，微小残差并不保证解本身精确：两条路径都在十六位中损失了十二位以上，逼近最坏情况上界，且 `inv` 依然差出一个多数量级。
+条件数高达 $\kappa(\mathbf{H}) \approx 1.6 \cdot 10^{13}$，警示我们可能损失多达十三位精度。如期所示，`solve` 将残差维持在机器精度附近，而 `inv` 的残差大了约十一个数量级，与因子 $\kappa$ 一致。不过需要注意，微小残差并不保证解本身精确：两条路径都在十六位中损失了十二位以上，逼近最坏情况上界，且 `inv` 依然差出一个多数量级。
 
 <!--en:54f467c6-->
 稀疏矩阵提供了永不求逆的第三条决定性理由。一个百万乘百万、仅含五百万个非零元的矩阵可以轻松放进内存，而它的逆矩阵通常是完全稠密的，需要约 $10^{12}$ 个元素。
@@ -414,7 +414,7 @@ $\mathbf{B}$ 与 $\mathbf{C}$ 的秩分别为 $1$ 与 $2$，$|\mathbf{C}\mathbf{
 一幅简单的铺砖图景解释了为何该性质普遍成立。用细密的小正方形网格铺满平面上任意区域。由于线性映射在全空间均匀作用，它把每个小正方形都映为面积是原正方形 $|\det\mathbf{A}|$ 倍的平行四边形，因此线性映射将*任意*形状的面积缩放 $|\det\mathbf{A}|$ 倍。将 $\mathbf{B}$ 作用于面积为 $V$ 的区域得面积 $|\det\mathbf{B}|\,V$，再施 $\mathbf{A}$ 缩放为 $|\det\mathbf{A}|\,|\det\mathbf{B}|\,V$。既然复合 $\mathbf{A}\mathbf{B}$ 本身是单个线性映射，其缩放因子必等于此乘积。借助 :numref:`subsec_mdl-determinant-general` 的刻画，我们可将这一直觉化作连符号一并处理的三行证明。
 
 <!--en:d7840a6a-->
-**命题（行列式的可乘性）**。*对同尺寸方阵 $\mathbf{A}$ 与 $\mathbf{B}$，*
+**命题**（行列式的可乘性）。*对同尺寸方阵 $\mathbf{A}$ 与 $\mathbf{B}$，*
 
 <!--en:4f47ae0f-->
 **证明**。固定 $\mathbf{A}$，将 $D(\mathbf{B}) = \det(\mathbf{A}\mathbf{B})$ 视作 $\mathbf{B}$ 各列的函数。由 :numref:`subsec_mdl-composition`，$\mathbf{A}\mathbf{B}$ 的第 $j$ 列为 $\mathbf{A}\mathbf{b}_j$。因 $\mathbf{A}$ 线性且 $\det$ 多重线性，$D$ 关于 $\mathbf{B}$ 的各列多重线性。若 $\mathbf{B}$ 有两列重合，则 $\mathbf{A}\mathbf{B}$ 的对应两列亦重合，于是 $D(\mathbf{B}) = 0$，$D$ 具交替性。各列的任意多重线性交替函数都是行列式的标量倍（:numref:`subsec_mdl-determinant-general`），因此
@@ -448,7 +448,7 @@ $\mathbf{B}$ 与 $\mathbf{C}$ 的秩分别为 $1$ 与 $2$，$|\mathbf{C}\mathbf{
 行列式为 :numref:`subsec_mdl-inverses` 的可逆性定理补上了第五条等价条件，也是唯一由单个数值表达的条件。二维情形一目了然：有向面积 $ps - qr$ 为零当且仅当两列落在同一过原点直线上（或其中一列为 $\mathbf{0}$），即当且仅当两列线性相关。任意维度均同理。
 
 <!--en:e980c79b-->
-**命题（可逆性与行列式）**。*$n \times n$ 矩阵 $\mathbf{A}$ 可逆当且仅当 $\det\mathbf{A} \neq 0$。等价地，$\det\mathbf{A} = 0$ 当且仅当 $\mathbf{A}$ 的各列线性相关。*
+**命题**（可逆性与行列式）。*$n \times n$ 矩阵 $\mathbf{A}$ 可逆当且仅当 $\det\mathbf{A} \neq 0$。等价地，$\det\mathbf{A} = 0$ 当且仅当 $\mathbf{A}$ 的各列线性相关。*
 
 <!--en:b77b5779-->
 **证明**。若 $\mathbf{A}$ 可逆，由可乘性推论 3 有 $\det\mathbf{A}\,\det\mathbf{A}^{-1} = 1$，因此 $\det\mathbf{A} \neq 0$。反之，设 $\mathbf{A}$ 不可逆。由 :numref:`subsec_mdl-inverses` 中的命题，其各列线性相关，从而某一列是其余列的线性组合：$\mathbf{a}_j = \sum_{i \neq j} c_i\mathbf{a}_i$。按多重线性展开第 $j$ 列得 $\det\mathbf{A} = \sum_{i \neq j} c_i\det(\ldots, \mathbf{a}_i, \ldots)$，其中 $\mathbf{a}_i$ 同时出现在第 $i$ 列与第 $j$ 列。每一项都含两列相同，由交替性全部归零。$\blacksquare$
@@ -493,7 +493,7 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 如期所示，`det` 在 $0.1\,\mathbf{I}_{400}$ 上下溢为 `0.0`，而 `slogdet` 轻松算出 $400 \ln 0.1 \approx -921.03$。未改动错切的行列式为 $1$，扰动错切在舍入误差内行列式为 $0$，然而 `matrix_rank` 对*两者*都报告秩为 $1$。精确算术下未改动错切的秩为 $2$，但它的两个奇异值约为 $10^8$ 与 $10^{-8}$。NumPy 将低于“最大奇异值乘以矩阵尺寸乘以机器精度”（此处为 $10^8 \cdot 2 \cdot 2.2 \cdot 10^{-16} \approx 4 \cdot 10^{-8}$）的奇异值视作零。即便错切矩阵的元素精确存储，涉及 $10^8$ 量级数值的浮点运算也会引入 $10^{-8}$ 量级的舍入误差，因此在数值上该错切与奇异矩阵无法区分。
 
 <!--en:9b1a240e-->
-单个数值根本无法刻画矩阵沿不同方向如何拉伸与压缩空间。要看清这些方向，我们需要特征值与奇异值。对贯穿矩阵 $\mathbf{A}$，特征值为 $2 \pm i$，乘积为 $5 = \det\mathbf{A}$（:numref:`sec_mdl-eigendecompositions`）；奇异值约为 $3.618$ 与 $1.382$，乘积为 $5 = |\det\mathbf{A}|$（:numref:`sec_mdl-svd-low-rank`）。事实上，对任意方阵，行列式等于全体特征值（计入重数与复共轭对）之积，而 $|\det\mathbf{A}|$ 等于全体奇异值之积。真正衡量矩阵距折叠空间有多近的是最大奇异值与最小奇异值之*比*而非行列式，而寻找这些方向因子正是我们的下一项任务。
+单个数值根本无法刻画矩阵沿不同方向如何拉伸与压缩空间。要看清这些方向，我们需要特征值与奇异值。对贯穿矩阵 $\mathbf{A}$，特征值为 $2 \pm i$，乘积为 $5 = \det\mathbf{A}$（:numref:`sec_mdl-eigendecompositions`）；奇异值约为 $3.618$ 与 $1.382$，乘积为 $5 = |\det\mathbf{A}|$（:numref:`sec_mdl-svd-low-rank`）。事实上，对任意方阵，行列式等于全体特征值（计入重数与复共轭对）之积，而 $|\det\mathbf{A}|$ 等于全体奇异值之积。真正衡量矩阵距折叠空间有多近的是最大奇异值与最小奇异值之*比*而非行列式，而寻找这些方向因子正是接下来的任务。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -502,7 +502,7 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 矩阵是由其各列完全决定的线性映射，各列记录标准坐标轴的落点，而矩阵乘法正是从右向左读的线性映射复合。爱因斯坦记号与 `einsum` 用同一套索引规则统一了点积、矩阵乘法、迹以及 Transformer 注意力等多轴张量缩并。
 
 <!--en:65a75cea-->
-每个 $m \times n$ 矩阵都定义了一个可达输出的列空间与一个被送往零的零空间，二者由秩–零度定理 $\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$ 相连：$256 \times 784$ 的网络层必然抹去至少 $528$ 个输入维度。对方阵而言，各列线性无关、零空间平凡、满秩、行列式非零与存在逆矩阵五者等价。行列式衡量映射缩放体积的有向倍数，在复合下满足可乘性，且对任意三角矩阵等于对角元之积。一步分块消元导出 Schur 补，它给出了分块矩阵的行列式与逆，并通过 Woodbury 恒等式给出矩阵经低秩改动后的逆。然而，非零行列式虽保证逆矩阵存在，却无法告诉我们矩阵离奇异有多近——这一问题直接引出特征值与奇异值。
+每个 $m \times n$ 矩阵都定义了一个可达输出的列空间与一个映为零向量的零空间，二者由秩–零度定理 $\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$ 相连：$256 \times 784$ 的网络层必然抹去至少 $528$ 个输入维度。对方阵而言，各列线性无关、零空间平凡、满秩、行列式非零与存在逆矩阵五者等价。行列式衡量映射缩放体积的有向倍数，在复合下满足可乘性，且对任意三角矩阵等于对角元之积。一步分块消元导出 Schur 补，它给出了分块矩阵的行列式与逆，并通过 Woodbury 恒等式给出矩阵经低秩改动后的逆。然而，非零行列式虽保证逆矩阵存在，却无法告诉我们矩阵离奇异有多近——这一问题直接引出特征值与奇异值。
 
 <!--en:2294243a-->
 ## 练习
@@ -608,7 +608,7 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 - **满秩对比秩亏映射**：缩放、旋转 $\mathbf{R}_{90} = \left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$、错切 $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ 与反射将单位正方形映为二维平行四边形，而投影（e）与线性相关列（f）将整个平面压扁到一维直线上。
 
 <!--en:cde0f5df-->
-- **仿射层（$\mathbf{W}\mathbf{x} + \mathbf{b}$）**：非零偏置平移移动原点（$\mathbf{0} \mapsto \mathbf{b}$），使仿射层成为线性映射加一次平移。
+- **仿射层**（$\mathbf{W}\mathbf{x} + \mathbf{b}$）：非零偏置平移移动原点（$\mathbf{0} \mapsto \mathbf{b}$），使仿射层成为线性映射加一次平移。
 
 <!--en:92d5d6a9-->
 ::: {.slide title="矩阵乘法即映射复合"}
@@ -621,7 +621,7 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
   $$\bigl(\mathbf{A}(\mathbf{B}\mathbf{v})\bigr)_i = \sum_k \Bigl(\sum_j a_{ij} b_{jk}\Bigr) v_k = \bigl((\mathbf{A}\mathbf{B})\mathbf{v}\bigr)_i$$
 
 <!--en:1c505a47-->
-- **顺序至关重要（$\mathbf{R}_{90}\mathbf{T} \neq \mathbf{T}\mathbf{R}_{90}$）**：先错切再旋转将 $\mathbf{e}_1 \mapsto (0, 1)$，而先旋转再错切将 $\mathbf{e}_1 \mapsto (1, 1)$。
+- **顺序至关重要**（$\mathbf{R}_{90}\mathbf{T} \neq \mathbf{T}\mathbf{R}_{90}$）：先错切再旋转将 $\mathbf{e}_1 \mapsto (0, 1)$，而先旋转再错切将 $\mathbf{e}_1 \mapsto (1, 1)$。
 
 <!--en:3dc4cd27-->
 - **结合律**：由于函数复合满足结合律，$(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$ 自动成立。
@@ -633,10 +633,10 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 [刚体运动]{.kicker}
 
 <!--en:a4cbebd2-->
-- **标准正交列（$\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$）**：方阵 $\mathbf{Q}$ 保持点积 $(\mathbf{Q}\mathbf{x})\cdot(\mathbf{Q}\mathbf{y}) = \mathbf{x}^\top\mathbf{Q}^\top\mathbf{Q}\mathbf{y} = \mathbf{x}\cdot\mathbf{y}$、长度与夹角。
+- **标准正交列**（$\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$）：方阵 $\mathbf{Q}$ 保持点积 $(\mathbf{Q}\mathbf{x})\cdot(\mathbf{Q}\mathbf{y}) = \mathbf{x}^\top\mathbf{Q}^\top\mathbf{Q}\mathbf{y} = \mathbf{x}\cdot\mathbf{y}$、长度与夹角。
 
 <!--en:a02cd1ee-->
-- **双侧逆（$\mathbf{Q}^{-1} = \mathbf{Q}^\top$）**：在 $\mathbb{R}^2$ 中，仅有旋转 $\mathbf{R}_\phi$ 与反射是正交矩阵。
+- **双侧逆**（$\mathbf{Q}^{-1} = \mathbf{Q}^\top$）：在 $\mathbb{R}^2$ 中，仅有旋转 $\mathbf{R}_\phi$ 与反射是正交矩阵。
 
 <!--en:d8d9bdc3-->
 - **等长不可或缺**：$\operatorname{diag}(1, 10)$ 两列垂直，却将 $90^\circ$ 弯折为 $169^\circ$。
@@ -672,10 +672,10 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 [基本子空间]{.kicker}
 
 <!--en:5dac562f-->
-- **列空间（$\operatorname{col}\mathbf{A} \subseteq \mathbb{R}^m$）**：$\mathbf{A}$ 各列的张成，即全部可达输出的集合 $\{\mathbf{A}\mathbf{x} : \mathbf{x} \in \mathbb{R}^n\}$。
+- **列空间**（$\operatorname{col}\mathbf{A} \subseteq \mathbb{R}^m$）：$\mathbf{A}$ 各列的张成，即全部可达输出的集合 $\{\mathbf{A}\mathbf{x} : \mathbf{x} \in \mathbb{R}^n\}$。
 
 <!--en:fffa38c6-->
-- **零空间 / 核（$\ker\mathbf{A} \subseteq \mathbb{R}^n$）**：被压扁为零的输入子空间 $\{\mathbf{x} \in \mathbb{R}^n : \mathbf{A}\mathbf{x} = \mathbf{0}\}$，由与 $\mathbf{A}$ 每一行都正交的所有向量组成。
+- **零空间 / 核**（$\ker\mathbf{A} \subseteq \mathbb{R}^n$）：被压扁为零的输入子空间 $\{\mathbf{x} \in \mathbb{R}^n : \mathbf{A}\mathbf{x} = \mathbf{0}\}$，由与 $\mathbf{A}$ 每一行都正交的所有向量组成。
 
 <!--en:9562901d-->
 - **奇异算例 $\mathbf{B} = \left(\begin{smallmatrix}2&1\\4&2\end{smallmatrix}\right)$**：因 $\mathbf{b}_1 = 2\mathbf{b}_2$，$\operatorname{col}\mathbf{B}$ 为直线 $y = 2x$，$\ker\mathbf{B}$ 为过 $(1, -2)$ 的直线：输入 $(1, 1)$ 与 $(0, 3)$ 相差 $(1, -2)$ 并在 $(3, 6)$ 处碰撞。
@@ -702,7 +702,7 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 [秩与瓶颈]{.kicker}
 
 <!--en:666c3ae6-->
-- **秩 $r$ 分解（$\mathbf{A} = \mathbf{G}\mathbf{H}$）**：$\mathbf{G} \in \mathbb{R}^{m \times r}$ 存放列空间基，$\mathbf{H} \in \mathbb{R}^{r \times n}$ 存放行空间基系数，直接证明行秩等于列秩。
+- **秩 $r$ 分解**（$\mathbf{A} = \mathbf{G}\mathbf{H}$）：$\mathbf{G} \in \mathbb{R}^{m \times r}$ 存放列空间基，$\mathbf{H} \in \mathbb{R}^{r \times n}$ 存放行空间基系数，直接证明行秩等于列秩。
 
 <!--en:da617ab1-->
 - **低秩存储**：$\mathbf{G}\mathbf{H}$ 仅存 $r(m+n)$ 个数而非 $mn$ 个。
@@ -714,7 +714,7 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 [可逆性]{.kicker}
 
 <!--en:2a2425ac-->
-- **双侧逆（$\mathbf{A}^{-1}\mathbf{A} = \mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$）**：通过 $\mathbf{x} = \mathbf{A}^{-1}(\mathbf{A}\mathbf{x})$ 唯一复原输入。
+- **双侧逆**（$\mathbf{A}^{-1}\mathbf{A} = \mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$）：通过 $\mathbf{x} = \mathbf{A}^{-1}(\mathbf{A}\mathbf{x})$ 唯一复原输入。
 
 <!--en:3803a2fc-->
 - **显式 $2 \times 2$ 规则**：当 $ps - qr \neq 0$ 时，$\mathbf{A}^{-1} = \frac{1}{ps - qr}\left(\begin{smallmatrix}s & -q \\ -r & p\end{smallmatrix}\right)$。
@@ -732,7 +732,7 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 对 $n \times n$ 方阵 $\mathbf{A}$，单射与满射至 $\mathbb{R}^n$ 彼此等价，将各子空间条件串联起来：
 
 <!--en:41657c37-->
-**命题（可逆矩阵）**。对 $n \times n$ 矩阵 $\mathbf{A}$，以下等价：（i）$\mathbf{A}$ 可逆；（ii）$\mathbf{A}$ 的各列线性无关；（iii）$\ker\mathbf{A} = \{\mathbf{0}\}$；（iv）$\operatorname{rank}\mathbf{A} = n$。
+**命题**（可逆矩阵）。对 $n \times n$ 矩阵 $\mathbf{A}$，以下等价：（i）$\mathbf{A}$ 可逆；（ii）$\mathbf{A}$ 的各列线性无关；（iii）$\ker\mathbf{A} = \{\mathbf{0}\}$；（iv）$\operatorname{rank}\mathbf{A} = n$。
 
 <!--en:b4af9dcc-->
 - **逐列构造 $\mathbf{A}^{-1}$**：当 $\operatorname{rank}\mathbf{A} = n$ 时，$\operatorname{col}\mathbf{A} = \mathbb{R}^n$ 且 $\ker\mathbf{A} = \{\mathbf{0}\}$，因此每条轴的 $\mathbf{A}\mathbf{x} = \mathbf{e}_j$ 存在唯一解 $\mathbf{x}_j$；拼装 $\mathbf{X} = [\mathbf{x}_1 \cdots \mathbf{x}_n]$ 即得 $\mathbf{A}\mathbf{X} = \mathbf{I}$ 与 $\mathbf{X}\mathbf{A} = \mathbf{I}$。
@@ -766,7 +766,7 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
   $$\det\begin{bmatrix}p & q \\ r & s\end{bmatrix} = \|\mathbf{u}\|(\mathbf{w}\cdot\mathbf{n}) = ps - qr$$
 
 <!--en:1410ea70-->
-- **贯穿矩阵（$\det\mathbf{A} = 5$）**：包围盒面积 $12$ 减去四个外围直角三角形面积 $7$ 等于 $5$，与 $1(3) - 2(-1) = 5$ 吻合。
+- **贯穿矩阵**（$\det\mathbf{A} = 5$）：包围盒面积 $12$ 减去四个外围直角三角形面积 $7$ 等于 $5$，与 $1(3) - 2(-1) = 5$ 吻合。
 
 <!--en:d63303c8-->
 ::: {.slide title="定向符号与体积坍缩"}
@@ -787,10 +787,10 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 - **1. 对每一列多重线性**：缩放或相加第 $j$ 列，有向体积随之缩放或相加。
 
 <!--en:8598049d-->
-- **2. 交替性（等列时 $\det = 0$）**：重合的列压扁盒子；交换任意两列反转符号。
+- **2. 交替性**（等列时 $\det = 0$）：重合的列压扁盒子；交换任意两列反转符号。
 
 <!--en:b22da505-->
-- **3. 归一化（$\det\mathbf{I} = 1$）**：唯一确定 $n!$ 项置换求和 $\det\mathbf{A} = \sum_\sigma \operatorname{sgn}(\sigma)\prod_j a_{\sigma(j)j}$。
+- **3. 归一化**（$\det\mathbf{I} = 1$）：唯一确定 $n!$ 项置换求和 $\det\mathbf{A} = \sum_\sigma \operatorname{sgn}(\sigma)\prod_j a_{\sigma(j)j}$。
 
 <!--en:da3abd08-->
 ::: {.slide title="三角矩阵、分块规则与余子式"}
@@ -814,7 +814,7 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 [可乘性]{.kicker}
 
 <!--en:b86c4527-->
-- **可乘性（$\det(\mathbf{A}\mathbf{B}) = \det\mathbf{A}\det\mathbf{B}$）**：$D(\mathbf{B}) = \det(\mathbf{A}\mathbf{B})$ 关于 $\mathbf{B}$ 的各列多重线性且交替，因此 $D(\mathbf{B}) = D(\mathbf{I})\det\mathbf{B}$。
+- **可乘性**（$\det(\mathbf{A}\mathbf{B}) = \det\mathbf{A}\det\mathbf{B}$）：$D(\mathbf{B}) = \det(\mathbf{A}\mathbf{B})$ 关于 $\mathbf{B}$ 的各列多重线性且交替，因此 $D(\mathbf{B}) = D(\mathbf{I})\det\mathbf{B}$。
 
 <!--en:453372a8-->
 - **关键推论**：标量交换性 $\det(\mathbf{A}\mathbf{B}) = \det(\mathbf{B}\mathbf{A})$、相似不变性 $\det(\mathbf{V}\mathbf{A}\mathbf{V}^{-1}) = \det\mathbf{A}$、$\det(\mathbf{A}^{-1}) = 1/\det\mathbf{A}$ 以及 $\det\mathbf{Q} = \pm 1$。
@@ -826,10 +826,10 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 [可逆性与体积]{.kicker}
 
 <!--en:2639c398-->
-**命题（由行列式判别可逆性）**。$n \times n$ 矩阵 $\mathbf{A}$ 可逆当且仅当 $\det\mathbf{A} \neq 0$。等价地，$\det\mathbf{A} = 0$ 当且仅当 $\mathbf{A}$ 的各列线性相关。
+**命题**（由行列式判别可逆性）。$n \times n$ 矩阵 $\mathbf{A}$ 可逆当且仅当 $\det\mathbf{A} \neq 0$。等价地，$\det\mathbf{A} = 0$ 当且仅当 $\mathbf{A}$ 的各列线性相关。
 
 <!--en:70050730-->
-- **证明（双向）**：
+- **证明**（双向）：
   - 若 $\mathbf{A}$ 可逆，则 $\det(\mathbf{A})\det(\mathbf{A}^{-1}) = \det\mathbf{I} = 1$，不可能有 $\det\mathbf{A} = 0$。
   - 若 $\mathbf{A}$ 不可逆，则某一列是其余列的线性组合 $\mathbf{a}_j = \sum_{i \neq j} c_i \mathbf{a}_i$；按多重线性展开第 $j$ 列，所得每项行列式都含两列相同的 $\mathbf{a}_i$，因而全部为零。
 
@@ -866,10 +866,10 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 - **距奇异的真正尺度**：比值 $\kappa(\mathbf{A}) = \sigma_1/\sigma_n$ 而非 $\det\mathbf{A}$，才是衡量矩阵距折叠空间远近的标尺。
 
 <!--en:bb2516b3-->
-::: {.slide title="概念检验：线性映射、秩与行列式"}
+::: {.slide title="概念自测：线性映射、秩与行列式"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:104562fe-->
 1. **交换性检验**：$\mathbf{D} = \operatorname{diag}(2, 1)$ 与 $90^\circ$ 旋转 $\mathbf{R}_{90} = \left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 是否可交换？在 $\mathbf{e}_1 = (1, 0)$ 上检验两种乘积。
@@ -881,10 +881,10 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 3. **自编码器瓶颈**：线性自编码器 $\mathbf{W}_2\mathbf{W}_1$ 执行映射 $\mathbb{R}^{100} \to \mathbb{R}^{16} \to \mathbb{R}^{100}$。$\ker(\mathbf{W}_2\mathbf{W}_1)$ 的最小可能维数是多少？
 
 <!--en:7cbf5152-->
-**解答**：
-**1.** 不可交换：$\mathbf{R}_{90}\mathbf{D}\mathbf{e}_1 = \mathbf{R}_{90}(2, 0) = (0, 2)$，而 $\mathbf{D}\mathbf{R}_{90}\mathbf{e}_1 = \mathbf{D}(0, 1) = (0, 1)$。
-**2.** 两列均为 $(1, 2)$，因此 $\operatorname{col}\mathbf{M}$ 为直线 $y = 2x$，$\ker\mathbf{M} = \operatorname{span}\{(1, -1)\}$，$\operatorname{rank}\mathbf{M} = 1$，$\det\mathbf{M} = 2 - 2 = 0$。
-**3.** 中间空间维数为 $16$，因此 $\operatorname{rank}(\mathbf{W}_2\mathbf{W}_1) \le 16$，$\dim\ker(\mathbf{W}_2\mathbf{W}_1) \ge 100 - 16 = 84$。
+**答案**：
+**1**. 不可交换：$\mathbf{R}_{90}\mathbf{D}\mathbf{e}_1 = \mathbf{R}_{90}(2, 0) = (0, 2)$，而 $\mathbf{D}\mathbf{R}_{90}\mathbf{e}_1 = \mathbf{D}(0, 1) = (0, 1)$。
+**2**. 两列均为 $(1, 2)$，因此 $\operatorname{col}\mathbf{M}$ 为直线 $y = 2x$，$\ker\mathbf{M} = \operatorname{span}\{(1, -1)\}$，$\operatorname{rank}\mathbf{M} = 1$，$\det\mathbf{M} = 2 - 2 = 0$。
+**3**. 中间空间维数为 $16$，因此 $\operatorname{rank}(\mathbf{W}_2\mathbf{W}_1) \le 16$，$\dim\ker(\mathbf{W}_2\mathbf{W}_1) \ge 100 - 16 = 84$。
 
 <!--en:1d9ec1c6-->
 ::: {.slide title="小结：作为线性映射的矩阵"}

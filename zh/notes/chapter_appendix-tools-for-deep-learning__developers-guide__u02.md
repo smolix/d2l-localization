@@ -1,0 +1,10 @@
+- `aef59e43`: §1.1/§6 Bare imperative without 请 in exercise
+- `aa3d4c70`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `4b89f284`: §6 Drop second-person pronoun 你 on slide
+- `492c98d5`: §9.2 Canonical slide title '概念自测：'
+- `d2ba5df3`: §6 Drop second-person pronoun 你 on slide
+- `a1b5094f`: §6 Drop second-person pronoun 你 on slide
+- `20cb6c50`: §9.2 Canonical slide title '概念自测：'
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `2094fec8`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `50a4fc51`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

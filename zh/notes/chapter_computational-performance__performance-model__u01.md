@@ -1,0 +1,10 @@
+- `cf8ca2bf`: Retain singular Latin proper noun Tensor Core (§3.1) and canonical glossary terms 张量 / 矩阵乘法.
+- `b26d632e`: Retain singular Latin proper noun Tensor Core (§3.1) while preserving 张量.
+- `789d5633`: Retain singular Latin proper noun Tensor Core (§3.1) and canonical 矩阵乘法.
+- `e9c96704`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `a0f57dd4`: Tighten slide_title to <= 20 CJK-equivalent characters per zh/style.md §9.1.
+- `38e385eb`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `607f77ec`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `60d2d297`: Use canonical glossary term 吞吐量 for 'throughput'.
+- `dd156e83`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `7e57fa08`: Use canonical glossary term 矩阵乘法 for 'matrix multiplication'.

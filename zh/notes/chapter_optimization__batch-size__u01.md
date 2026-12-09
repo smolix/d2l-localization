@@ -1,0 +1,11 @@
+- `2d22cced`: glossary alignment: 'batch size' -> '批量大小'
+- `62c64e47`: §9.2 harmonize 'Empirical Verification' heading to '实验验证'
+- `d180120e`: glossary alignment: 'batch size' -> '批量大小'
+- `dd7a785c`: glossary alignment: 'batch size' -> '批量大小'
+- `362b9bed`: glossary alignment: 'batch size' -> '批量大小'
+- `0ab6a809`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `ce4492b4`: glossary alignment: 'batch size' -> '批量大小'
+- `c5a222f8`: §9.2/§12.6 canonical kicker '核心要点'
+- `0802a335`: glossary alignment: 'batch sizes' -> '批量大小'
+- `9dab49bd`: glossary alignment: 'batch-size' -> '批量大小'

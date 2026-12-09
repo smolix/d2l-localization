@@ -1,0 +1,3 @@
+- `7e2ec036`: §3.2 Align 'local maximum / local minimum' to canonical '局部最大值 / 局部最小值'
+- `6e3a5872`: §1.1/§6 Bare imperative without 请 in exercise
+- `fffb6fde`: §3.2/§4 Use canonical '标准正态分布' and unambiguous '缩小为原来的几分之一'

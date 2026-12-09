@@ -1,0 +1,5 @@
+- `10d38d0b`: 精确译出 two hidden layers of 64 units（区分两层网络与两个隐藏层）并对齐术语表 hidden layers -> 隐藏层
+- `65d58b37`: 忠实译出 adds the model's error to the prediction 并对齐术语表 prediction -> 预测
+- `94fac2ce`: 保留阿拉伯数字 2
+- `94fac2ce-2`: 保留阿拉伯数字 2
+- `33cd0acb`: 中文加粗标记紧贴汉字，不留多余空格（§1.2/§2.3）

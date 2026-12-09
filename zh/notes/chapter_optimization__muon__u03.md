@@ -1,0 +1,2 @@
+- `79bec545`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `6560717a`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)

@@ -41,7 +41,7 @@
 第一个学生用 Adam 最小化平方误差，学习率在 2,000 步内按余弦从 0.01 衰减至零。我们无需实验就能预知其终点：由 :eqref:`eq_beyond_condmean`，它必沿直线 $x = c$ 延伸，距两条带各差一个单位。它作为第二个学生的对照。
 
 <!--en:d37088af-->
-第二个学生运行对数损失博弈，采用 :numref:`sec_gan_convergence` 中的 `d2l.gan_loss_D` 与 `d2l.gan_loss_G`。每一步评判器先在真实对 $(x, c)$ 与预测对 $(\hat x, c)$ 上执行一步 logistic 回归更新，随后学生针对更新后的评判器在 $-\log \sigma\big(D(\hat x, c)\big)$ 上执行一步更新。预测值带着与数据相同的观测噪声进入博弈，即 $\hat x = g(c) + 0.05\,\xi'$（每次新采 $\xi' \sim \mathcal{N}(0, 1)$），使两个分布的差异仅在于概率质量所处位置而非平滑程度。博弈比回归推进更慢，因此该学生训练 8,000 步；平方误差学生在 2,000 步时已达最优，继续训练也不会再移动。
+第二个学生运行对数损失博弈，采用 :numref:`sec_gan_convergence` 中的 `d2l.gan_loss_D` 与 `d2l.gan_loss_G`。每一步评判器先在真实对 $(x, c)$ 与预测对 $(\hat x, c)$ 上执行一步 逻辑回归更新，随后学生针对更新后的评判器在 $-\log \sigma\big(D(\hat x, c)\big)$ 上执行一步更新。预测值带着与数据相同的观测噪声进入博弈，即 $\hat x = g(c) + 0.05\,\xi'$（每次新采 $\xi' \sim \mathcal{N}(0, 1)$），使两个分布的差异仅在于概率质量所处位置而非平滑程度。博弈比回归推进更慢，因此该学生训练 8,000 步；平方误差学生在 2,000 步时已达最优，继续训练也不会再移动。
 
 <!--en:9e6ab311-->
 在 201 个输入网格点上，用三个指标汇总每个学生：曲线到较近数据带的平均距离、到条件均值 $x = c$ 的平均距离，以及曲线距两条带均超过 0.25 的输入比例。
@@ -53,7 +53,7 @@
 正如预测，平方误差模型 `g_mse` 沿空白走廊紧贴条件均值 $\mu(c) = c$（距任一数据带约一个单位，$100\%$ 的预测偏离数据带）。对抗模型 `g_adv` 则贴合有效数据带（到较近带的平均距离仅百分之几，至多 $2\%$ 的点在分支切换处穿过走廊）。
 
 <!--en:331c5c23-->
-注意此处根本性的感知–失真权衡 :cite:`Blau.Michaeli.2017`：即便是理想随机采样器 $\hat x \sim p(x \mid c)$，其期望平方误差也是 $2\,\operatorname{Var}(x \mid c)$——模糊条件均值 $\mu(c)$ 的两倍 MSE（或低 $3\text{ dB}$ 的 PSNR；练习 :exref:`ex_adversarial-losses-perfect-sampler`）。此外，由于确定性函数 $g(c)$ 对每个输入 $c$ 只能输出一个值，要同时覆盖*两条*数据带，必须与 $c$ 一同传入随机潜变量 $z$：$\hat x = g(c, z)$（练习 :exref:`ex_adversarial-losses-latent-bit`）。
+注意此处根本性的感知–失真权衡 :cite:`Blau.Michaeli.2017`：即便是理想随机采样器 $\hat x \sim p(x \mid c)$，其期望平方误差也是 $2\,\operatorname{Var}(x \mid c)$——模糊条件均值 $\mu(c)$ 的两倍 MSE（或低 $3\text{ dB}$ 的 PSNR；练习 :exref:`ex_adversarial-losses-perfect-sampler`）。此外，由于确定性函数 $g(c)$ 对每个输入 $c$ 只能输出一个值，要同时覆盖*两条*数据带，必须与 $c$ 一同传入随机潜在变量 $z$：$\hat x = g(c, z)$（练习 :exref:`ex_adversarial-losses-latent-bit`）。
 
 <!--en:e69310a1-->
 ## 扩散蒸馏中的判别器
@@ -74,7 +74,7 @@
 在双带问题 :eqref:`eq_beyond_twoband` 上，噪声水平 $\tau$ 下的精确贝叶斯最优去噪教师存在闭式解。给定数据带 $b \in \{-1, +1\}$ 上某点的加噪观测 $\tilde x = x + \tau\xi$，有 $\tilde x \mid c, b \sim \mathcal{N}(c + b, \tau^2 + 0.05^2)$。由贝叶斯法则，$b = +1$ 相对 $b = -1$ 的后验对数几率为 $2(\tilde x - c)/(\tau^2 + 0.05^2)$，从而给出后验平均带中心：
 
 <!--en:4e6b54b8-->
-现在我们为每个学生 $g(c, z)$ 配备一维高斯潜变量 $z \sim \mathcal{N}(0, 1)$ 使其具备覆盖两条带的能力，并在教师噪声水平 $\tau = 2$ 下对比三种训练目标：
+现在我们为每个学生 $g(c, z)$ 配备一维高斯潜在变量 $z \sim \mathcal{N}(0, 1)$ 使其具备覆盖两条带的能力，并在教师噪声水平 $\tau = 2$ 下对比三种训练目标：
 
 <!--en:6d009697-->
 1. *仅回归*：最小化 $\|\hat x - \operatorname{stop\_grad}(\text{teacher}(\hat x + \tau\xi, c, \tau))\|^2$。由于 $\tau = 2$ 时 :eqref:`eq_beyond_teacher` 关于 $\tilde x$ 的斜率至多为 $(\tau^2 + 0.05^2)^{-1} \approx \tfrac14 < 1$，偏移量 $u = g(c, z) - c$ 的不动点方程 $u = \mathbb{E}_\xi[\tanh((u + \sqrt{\tau^2 + 0.05^2}\,\xi)/(\tau^2 + 0.05^2))]$ 具有唯一压缩不动点 $u = 0$（空白走廊）。
@@ -83,10 +83,10 @@
 2. *仅评判器*：使用 `d2l.gan_loss_D` 与 `d2l.gan_loss_G` 针对条件判别器 $D(x, c)$ 训练 $g(c, z)$。
 
 <!--en:6cfad6c8-->
-3. *评判器 + 回归*：将对抗损失与教师回归损失等权相加（如同对抗扩散蒸馏 ADD，:citet:`Sauer.Lorenz.Blattmann.ea.2023`）。
+3. *评判器 + 回归*：将对抗损失与教师回归损失以相等权重相加（如同对抗扩散蒸馏 ADD，:citet:`Sauer.Lorenz.Blattmann.ea.2023`）。
 
 <!--en:f689ab33-->
-学生现在在每个 $c$ 处输出一个分布。函数 `band_shares` 在第一个实验的 201 个输入及潜变量的 64 个等距分位数上评估学生，返回到较近带的平均距离，以及落在上带与下带 0.25 范围内的输出占比。
+学生现在在每个 $c$ 处输出一个分布。函数 `band_shares` 在第一个实验的 201 个输入及潜在变量的 64 个等距分位数上评估学生，返回到较近带的平均距离，以及落在上带与下带 0.25 范围内的输出占比。
 
 <!--en:caa1cc83-->
 每个学生均运行三个随机种子。在同一随机种子内，三个学生从相同权重出发并见到相同数据。
@@ -95,10 +95,10 @@
 三随机种子实验结果印证了不动点分析：
 
 <!--en:7663dd9c-->
-- *仅向高噪声教师回归*将 $100\%$ 的输出坍缩进空白走廊（距任一带约一个单位），完全忽略潜变量 $z$。
+- *仅向高噪声教师回归*将 $100\%$ 的输出坍缩进空白走廊（距任一带约一个单位），完全忽略潜在变量 $z$。
 
 <!--en:2cb0e85b-->
-- *仅评判器*与*评判器 + 回归*都将 $98\text{--}99\%$ 的输出直接落在两条数据带上（平均距离百分之几，始终低于 $0.1$），并通过潜变量 $z$ 将概率质量均匀分配在上下两条带（$\sim 49\% / 49\%$）。由于数据带宽度极窄（$\sigma = 0.05$），最优评判器的恢复斜率（$\delta / 0.05^2 = 400\delta$）轻松压倒高噪声教师微弱的向内拉力。
+- *仅评判器*与*评判器 + 回归*都将 $98\text{--}99\%$ 的输出直接落在两条数据带上（平均距离百分之几，始终低于 $0.1$），并通过潜在变量 $z$ 将概率质量均匀分配在上下两条带（$\sim 49\% / 49\%$）。由于数据带宽度极窄（$\sigma = 0.05$），最优评判器的恢复斜率（$\delta / 0.05^2 = 400\delta$）轻松压倒高噪声教师微弱的向内拉力。
 
 <!--en:5b6daf8c-->
 ### 大规模蒸馏、自编码器与声码器
@@ -107,10 +107,10 @@
 这种“回归/感知锚点 + 对抗判别器”的组合广泛出现在三大类现代生成系统中：
 
 <!--en:f2960c5f-->
-1. **对抗扩散蒸馏（ADD 与 DMD2）**：ADD :cite:`Sauer.Lorenz.Blattmann.ea.2023` 将去噪教师回归损失与建立在冻结 DINOv2 特征上的判别器结合，训练单步图像生成器，观察到与上述实验相同的排序（仅用教师回归产生模糊图像，加入判别器后产出锐利单步样本）。分布匹配蒸馏（DMD，:citet:`Yin.Gharbi.Zhang.ea.2024`）利用冻结教师分数 $\nabla_x \log p_\tau$ 与伪分布扩散模型分数 $\nabla_x \log q_\tau$ 之差沿 $D_{\textrm{KL}}(q_\tau \,\|\, p_\tau)$ 下降。我们此前已见过这一差值：$\nabla_x \log p_\tau - \nabla_x \log q_\tau = \nabla_x \lambda_\tau$ 正是加噪分布间最优评判器 $\lambda_\tau = \log(p_\tau/q_\tau)$ 的输入梯度。因此，DMD 的生成器更新正是练习 :exref:`ex_gan-generator-weight-divergences` 中的无权重（$w = 1$）反向 KL 更新，只不过评判器斜率由两个分数网络而非判别器提供。由于两个分布均已加噪，它们的支集在每个噪声水平 $\tau > 0$ 下都重叠——这正是 :numref:`subsec_gan_disjoint_supports` 中的实例噪声。DMD2 :cite:`Yin.Gharbi.Park.ea.2024` 进一步加入针对真实图像的对抗判别器，使单步学生的质量能够超越教师。
+1. **对抗扩散蒸馏**（ADD 与 DMD2）：ADD :cite:`Sauer.Lorenz.Blattmann.ea.2023` 将去噪教师回归损失与建立在冻结 DINOv2 特征上的判别器结合，训练单步图像生成器，观察到与上述实验相同的排序（仅用教师回归产生模糊图像，加入判别器后产出锐利单步样本）。分布匹配蒸馏（DMD，:citet:`Yin.Gharbi.Zhang.ea.2024`）利用冻结教师分数 $\nabla_x \log p_\tau$ 与伪分布扩散模型分数 $\nabla_x \log q_\tau$ 之差沿 $D_{\textrm{KL}}(q_\tau \,\|\, p_\tau)$ 下降。我们此前已见过这一差值：$\nabla_x \log p_\tau - \nabla_x \log q_\tau = \nabla_x \lambda_\tau$ 正是加噪分布间最优评判器 $\lambda_\tau = \log(p_\tau/q_\tau)$ 的输入梯度。因此，DMD 的生成器更新正是练习 :exref:`ex_gan-generator-weight-divergences` 中的无权重（$w = 1$）反向 KL 更新，只不过评判器斜率由两个分数网络而非判别器提供。由于两个分布均已加噪，它们的支集在每个噪声水平 $\tau > 0$ 下都重叠——这正是 :numref:`subsec_gan_disjoint_supports` 中的实例噪声。DMD2 :cite:`Yin.Gharbi.Park.ea.2024` 进一步加入针对真实图像的对抗判别器，使单步学生的质量能够超越教师。
 
 <!--en:f4fd6c32-->
-2. **潜在图像自编码器（词元化器）**：潜在扩散模型（:numref:`sec_diffusion-latent`）借助自编码器（如 VQGAN 或 Stable Diffusion VAE，:citet:`Esser.Rombach.Ommer.2021,Rombach.Blattmann.Lorenz.ea.2022`）将图像压缩至低维潜空间。由于压缩后的潜在编码无法唯一确定细粒度局部纹理，解码器训练除逐像素 $L_1/L_2$ 与感知（LPIPS）损失外，还叠加图块级判别器（PatchGAN）以确保清晰的高频纹理。
+2. **潜在图像自编码器**（词元化器）：潜在扩散模型（:numref:`sec_diffusion-latent`）借助自编码器（如 VQGAN 或 Stable Diffusion VAE，:citet:`Esser.Rombach.Ommer.2021,Rombach.Blattmann.Lorenz.ea.2022`）将图像压缩至低维潜在空间。由于压缩后的潜在编码无法唯一确定细粒度局部纹理，解码器训练除逐像素 $L_1/L_2$ 与感知（LPIPS）损失外，还叠加图像块级判别器（PatchGAN）以确保清晰的高频纹理。
 
 <!--en:5984b9f1-->
 3. **神经语音声码器**：文本转语音流水线通常先预测梅尔频谱图（给出帧级频率幅度但丢弃相位），再由 HiFi-GAN :cite:`Kong.Kim.Bae.2020` 等声码器将频谱图反演为音频波形。由于正弦波 $\sin(\omega n + \vartheta)$ 在未知相位 $\vartheta \sim \textrm{Uniform}[-a, a]$ 上的期望幅值衰减为 $\sin(a)/a$（当 $\vartheta \sim \textrm{Uniform}[-\pi, \pi]$ 时彻底归零，见练习 :exref:`ex_adversarial-losses-phase`），直接波形回归会坍缩为静音；HiFi-GAN 改为将梅尔频谱图 $L_1$ 损失和判别器激活上的特征匹配损失与多周期、多尺度波形判别器配对。
@@ -122,7 +122,7 @@
 :numref:`tab_gan_games` 从三个维度综合对比了本章研究的六种对抗表述：最优评判器估计什么、它如何对输入打分，以及评判器函数类如何正则化。
 
 <!--en:f65f7f1c-->
-:本章分析的对抗目标函数汇总。
+: 本章分析的对抗目标函数汇总。
 
 <!--en:8d2e8696-->
 | 目标函数 | 最优评判器估计 | 打分规则 | 评判器约束 / 正则化 | 不相交支集上的表现（最优评判器处） |
@@ -172,13 +172,13 @@
    :exlabel:`ex_adversarial-losses-mean-and-median`
 
 <!--en:66b6e921-->
-1. [code] **加入二元潜在变量**。● 为 :numref:`subsec_gan_beyond_capacity` 中的学生增加独立的均匀二元潜变量 $z \in \{-1, +1\}$ 使 $\hat x = g(c, z)$，而评判器仍对 $(x, c)$ 样本对打分。
+1. [code] **加入二元潜在变量**。● 为 :numref:`subsec_gan_beyond_capacity` 中的学生增加独立的均匀二元潜在变量 $z \in \{-1, +1\}$ 使 $\hat x = g(c, z)$，而评判器仍对 $(x, c)$ 样本对打分。
     1. 分别用平方误差与对抗方式各训练一个学生，检查 $z = -1$ 与 $z = +1$ 分别映射到哪条带。为何平方误差学生忽略了 $z$？
     1. 隐式最大似然估计（IMLE，:citet:`Li.Malik.2018`）无需评判器，直接最小化 $\mathbb{E}_{(c, x)}[\min_{z \in \{-1, +1\}} (g(c, z) - x)^2]$。用该损失训练一个学生，并解释为何对每个数据点在 $z$ 上取最小值会迫使两个潜在状态覆盖不同的数据带。
    :exlabel:`ex_adversarial-losses-latent-bit`
 
 <!--en:8ff341bf-->
-1. **直接判别优化（DDO）**。DDO :cite:`Zheng.Chen.Chen.ea.2025` 从 $\theta = \theta_{\textrm{ref}}$ 出发，通过将评判器直接参数化为对数似然比 $D_\theta(x) = \log(q_\theta(x) / q_{\textrm{ref}}(x))$，并最小化 logistic 判别器损失 $J(\theta) = -\mathbb{E}_{x \sim p}[\log \sigma(D_\theta(x))] - \mathbb{E}_{x \sim q_{\textrm{ref}}}[\log \sigma(-D_\theta(x))]$，相对冻结参考副本 $q_{\textrm{ref}}$ 微调似然模型 $q_\theta$。
+1. **直接判别优化**（DDO）。DDO :cite:`Zheng.Chen.Chen.ea.2025` 从 $\theta = \theta_{\textrm{ref}}$ 出发，通过将评判器直接参数化为对数似然比 $D_\theta(x) = \log(q_\theta(x) / q_{\textrm{ref}}(x))$，并最小化 logistic 判别器损失 $J(\theta) = -\mathbb{E}_{x \sim p}[\log \sigma(D_\theta(x))] - \mathbb{E}_{x \sim q_{\textrm{ref}}}[\log \sigma(-D_\theta(x))]$，相对冻结参考副本 $q_{\textrm{ref}}$ 微调似然模型 $q_\theta$。
     1. 证明若 $q_\theta = p$，则 $D_\theta(x)$ 等于 $p$ 与 $q_{\textrm{ref}}$ 之间的最优评判器 $D^\star(x)$。
     1. 利用 $\mathbb{E}_{x \sim q_\theta}[\nabla_\theta \log q_\theta(x)] = 0$，证明在初始化（$\theta = \theta_{\textrm{ref}}$，此时 $D_\theta(x) = 0$）处，梯度 $\nabla_\theta J(\theta)$ 等于负对数似然梯度 $-\nabla_\theta \mathbb{E}_{x \sim p}[\log q_\theta(x)]$ 的 $\tfrac12$ 倍。
    :exlabel:`ex_adversarial-losses-ddo-plays-log-loss`
@@ -194,7 +194,7 @@
 [讨论](https://d2l.discourse.group/t/36814)
 
 <!--en:17e6e862-->
-超越独立 GAN 的对抗损失<br>**条件均值模糊 · 感知–失真权衡 · 扩散蒸馏（ADD 与 DMD2） · VQGAN 图块评判器 · HiFi-GAN 语音声码器**
+超越独立 GAN 的对抗损失<br>**条件均值模糊 · 感知–失真权衡 · 扩散蒸馏（ADD 与 DMD2） · VQGAN 图像块评判器 · HiFi-GAN 语音声码器**
 
 <!--en:6090b2ea-->
 ::: {.slide title="为何逐像素回归会模糊多峰目标"}
@@ -242,7 +242,7 @@
 [受控代码对比]{.kicker}
 
 <!--en:1b7a5132-->
-我们从相同初始权重训练两个完全相同的双隐藏层 $\tanh$ MLP（`g_mse` 与 `g_adv`，$1 \to 32 \to 32 \to 1$）。`g_adv` 加上数据观测噪声 $0.05\,\xi'$，并用 `gan_loss_D` 与 `gan_loss_G` 对抗 leaky-ReLU 评判器 $D(x, c)$：
+从相同初始权重训练两个完全相同的双隐藏层 $\tanh$ MLP（`g_mse` 与 `g_adv`，$1 \to 32 \to 32 \to 1$）。`g_adv` 加上数据观测噪声 $0.05\,\xi'$，并用 `gan_loss_D` 与 `gan_loss_G` 对抗 leaky-ReLU 评判器 $D(x, c)$：
 
 <!--en:54069185-->
 ::: {.slide title="训练平方误差与对抗预测器" only="jax"}
@@ -251,7 +251,7 @@
 [受控代码对比]{.kicker}
 
 <!--en:1b7a5132-2-->
-我们从相同初始权重训练两个完全相同的双隐藏层 $\tanh$ MLP（`g_mse` 与 `g_adv`，$1 \to 32 \to 32 \to 1$）。`g_adv` 加上数据观测噪声 $0.05\,\xi'$，并用 `gan_loss_D` 与 `gan_loss_G` 对抗 leaky-ReLU 评判器 $D(x, c)$：
+从相同初始权重训练两个完全相同的双隐藏层 $\tanh$ MLP（`g_mse` 与 `g_adv`，$1 \to 32 \to 32 \to 1$）。`g_adv` 加上数据观测噪声 $0.05\,\xi'$，并用 `gan_loss_D` 与 `gan_loss_G` 对抗 leaky-ReLU 评判器 $D(x, c)$：
 
 <!--en:dd8e650d-->
 ::: {.slide title="训练平方误差与对抗预测器（续）" only="jax"}
@@ -302,7 +302,7 @@
 - **2. 模型容量上限**：即便存在确定性映射（如扩散 ODE），小型单步网络在 $L_2$ 回归下仍会在陡峭跳变处取平均。
 
 <!--en:c75a42b1-->
-- **随机潜变量路由**：为学生配备 $z \sim \mathcal{N}(0, 1)$，使 $\hat{x} = g(c, z)$ 将 $z > 0$ 与 $z < 0$ 均匀路由至两条数据带。
+- **随机潜在变量路由**：为学生配备 $z \sim \mathcal{N}(0, 1)$，使 $\hat{x} = g(c, z)$ 将 $z > 0$ 与 $z < 0$ 均匀路由至两条数据带。
 
 <!--en:949d1c4f-->
 ::: {.slide title="扩散去噪器与单步蒸馏"}
@@ -326,7 +326,7 @@
 - **精确后验教师**：对 $\tilde{x} = x + \tau\xi$ 应用贝叶斯法则，最优去噪器施加斜率为 $(\tau^2 + 0.05^2)^{-1}$ 的 $\tanh$。
 
 <!--en:672be39e-->
-- **$\tau = 2$ 时压缩至空白走廊**：由于处处斜率 $\le (4.0025)^{-1} \approx 0.25 < 1$，不动点方程 $u = \mathbb{E}_\xi[\tanh(\frac{u + \sqrt{\tau^2 + 0.05^2}\xi}{\tau^2 + 0.05^2})]$ 将每个潜变量 $z$ 压缩到唯一不动点 $u^\star = 0$（空白走廊）。
+- **$\tau = 2$ 时压缩至空白走廊**：由于处处斜率 $\le (4.0025)^{-1} \approx 0.25 < 1$，不动点方程 $u = \mathbb{E}_\xi[\tanh(\frac{u + \sqrt{\tau^2 + 0.05^2}\xi}{\tau^2 + 0.05^2})]$ 将每个潜在变量 $z$ 压缩到唯一不动点 $u^\star = 0$（空白走廊）。
 
 <!--en:c430154b-->
 ::: {.slide title="实现带评判器的单步蒸馏" only="pytorch"}
@@ -404,7 +404,7 @@
 - **三项互补解码器损失**：
   1. **逐像素 $L_1$/$L_2$** 锚定低频色彩与布局。
   2. **感知 LPIPS** 匹配中层 VGG 特征统计量。
-  3. **PatchGAN 评判器** 对局部 $N \times N$ 图块打分，保证锐利高频纹理。
+  3. **PatchGAN 评判器** 对局部 $N \times N$ 图像块打分，保证锐利高频纹理。
 
 <!--en:7218a351-->
 ::: {.slide title="语音声码器（HiFi-GAN）与相位歧义"}
@@ -446,13 +446,13 @@
 | **R3GAN（§{sec_gan_convergence}–§{num:sec_gan_conditional}）** | 尺度 $2\sqrt{\gamma}$ 以下低通滤波的 $\log(p/q)$ | 成对 Bradley–Terry 排序 | $p, q$ 上的零中心 $R_1 + R_2$ | 阻尼评判器平滑插值 |
 
 <!--en:e7534d5d-->
-::: {.slide title="概念检验：模糊、蒸馏与相位"}
+::: {.slide title="概念自测：模糊、蒸馏与相位"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:2456dca4-->
-检验你对条件均值模糊及现代生成流水线中对抗损失的理解：
+自测对条件均值模糊及现代生成流水线中对抗损失的理解：
 
 <!--en:bb6e08c1-->
 1. **精确采样的 PSNR 代价**：利用 Blau 与 Michaeli 恒等式 $\mathbb{E}[\|x - \hat{x}\|^2] = 2\,\mathbb{E}[\|x - \mu(c)\|^2]$（针对理想采样器 $\hat{x} \sim p(x \mid c)$），完美逼真的生成器相比模糊条件均值 $\mu(c)$ 会损失多少分贝的峰值信噪比（$\mathrm{PSNR} = 10\log_{10}(x_{\max}^2 / \mathrm{MSE})$）？
@@ -461,7 +461,7 @@
 2. **声码器中的部分相位不确定性**：在正弦音频帧模型 $x_n = \sin(\omega n + \vartheta)$ 中，相位 $\vartheta \sim \textrm{Uniform}[-\pi/2, \pi/2]$，则 $L_2$ 波形回归会将信号幅值衰减为真实幅值的几分之几？若声码器仅最小化帧级 DFT 幅度误差而无时域波形评判器，会产生何种伪影？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:b8ddbd7a-->
 1. MSE 翻倍使 $\mathrm{PSNR} = 10\log_{10}(x_{\max}^2 / \mathrm{MSE})$ 降低 $10\log_{10}(2) \approx \mathbf{3.01\text{ dB}}$。
@@ -470,7 +470,7 @@
 2. 在 $a = \pi / 2$ 处，幅值衰减为 $\frac{\sin(\pi/2)}{\pi/2} = \mathbf{\frac{2}{\pi} \approx 0.637}$。仅最小化帧级 DFT 幅度误差会使各帧相位 $\vartheta_k$ 相互独立，在每个帧边界造成**相位不连续咔哒声**，而时域波形判别器会立即惩罚这种伪影。
 
 <!--en:ef20a051-->
-::: {.slide title="概念检验：模糊、蒸馏与相位（续）"}
+::: {.slide title="概念自测：模糊、蒸馏与相位（续）"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
@@ -479,7 +479,7 @@
 3. **选择合适的训练范式**：在（a）从零预训练通用文生图基础模型、（b）将 50 步扩散模型蒸馏为 1 步生成器，以及（c）训练潜在扩散图像词元化器解码器这三项任务中，哪些如今使用对抗评判器？
 
 <!--en:23db34b8-->
-**解答**：
+**答案**：
 
 <!--en:e49cd810-->
 3. （**a**）使用多步扩散/流回归（以获广泛覆盖与稳定扩展），而（**b**）单步扩散蒸馏（ADD/DMD2）与（**c**）潜在自编码器解码器（VQGAN/SD-VAE）均将回归/感知锚点与**对抗评判器**配对，以防条件均值模糊。
@@ -503,7 +503,7 @@
 | **单步扩散蒸馏** | $D_\tau^\star(x_\tau) = \mathbb{E}[x_0 \mid x_\tau]$（教师后验均值） | 高噪声教师目标将单步学生压缩回条件均值 | ADD 与 DMD2 将教师/分数回归与真实图像特征评判器配对 |
 
 <!--en:7be03784-->
-| **图像词元化器（VQGAN / VAE）** | $\mathcal{L}_{L_1} + \lambda_{\textrm{perc}}\mathcal{L}_{\textrm{LPIPS}}$ $+ \lambda_{\textrm{adv}}\mathcal{L}_{\textrm{PatchGAN}}$ | $8\times$ 潜在瓶颈使细粒度局部纹理在 $L_1$/LPIPS 下存在歧义 | PatchGAN 评判器在局部图块上保证锐利高频纹理 |
+| **图像词元化器（VQGAN / VAE）** | $\mathcal{L}_{L_1} + \lambda_{\textrm{perc}}\mathcal{L}_{\textrm{LPIPS}}$ $+ \lambda_{\textrm{adv}}\mathcal{L}_{\textrm{PatchGAN}}$ | $8\times$ 潜在瓶颈使细粒度局部纹理在 $L_1$/LPIPS 下存在歧义 | PatchGAN 评判器在局部图像块上保证锐利高频纹理 |
 
 <!--en:8bc862a1-->
 | **语音声码器（HiFi-GAN）** | $\mathbb{E}_\vartheta[\sin(\omega n + \vartheta)] = \frac{\sin a}{a}\sin(\omega n)$ | 未知相位（$a = \pi$）使 $L_2$ 波形预测坍缩为静音（$0$） | 多周期与多尺度波形评判器保证幅值与相位连续 |

@@ -1,0 +1,16 @@
+- `a5efbb5a`: §4 idiomatic Chinese 万 numeral unit while preserving protected $3.3$ math token
+- `d46501c2`: §6/§12.2 Quarto table caption leading ': '
+- `0d0dc48b`: §6/§12.2 Quarto table caption leading ': '
+- `46cd5967`: glossary alignment: 'exploding gradient' -> '梯度爆炸'
+- `c44b9075`: d2l-zh glossary alignment: 'calibration' -> '校准'
+- `9fcc0871`: d2l-zh glossary alignment: 'calibration' -> '校准'
+- `49367563`: decisions.md & §3.1 retain singular lowercase 'logit' (glossed once at first chapter prose mention); §3.1 retain lowercase 'softmax'
+- `abde942d`: §9.2 omit conversational '我们' + calqued '一个' on slide
+- `a90f6af5`: d2l-zh glossary alignment: 'calibration' -> '校准'
+- `d3df39b0`: d2l-zh glossary alignment: 'calibration' -> '校准'
+- `e567b1b3`: §9.2 omit conversational '我们' on slide
+- `f17a0e1d`: d2l-zh glossary alignment: 'calibration' -> '校准'
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `929b7671-2`: §9.2/§12.6 canonical kicker '检验理解'
+- `c5a222f8`: §9.2/§12.6 canonical kicker '核心要点'
+- `298f512f`: d2l-zh glossary alignment: 'calibration' -> '校准'; glossary alignment: 'training' -> '训练'

@@ -1,0 +1,1 @@
+- `201710d9`: §2.1 GB/T 15834-2011 omit顿号 between adjacent quoted items; glossary alignment: 'label' -> '标签'

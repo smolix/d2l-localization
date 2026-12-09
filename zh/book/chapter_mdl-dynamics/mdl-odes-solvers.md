@@ -80,7 +80,7 @@
 迭代序列收敛到解 $e^t$。此处每次迭代为 $e^t$ 添上一项泰勒展开项；对其他向量场，迭代项形式不同，但只要向量场在点与点之间变化不过于剧烈，序列依然收敛。下面的定理将“过于剧烈”精确化。
 
 <!--en:cb1256c8-->
-**定理（Picard–Lindelöf）**。*设 $\mathbf{f}(\mathbf{x}, t)$ 关于 $t$ 连续且关于 $\mathbf{x}$ 全局利普希茨连续：存在常数 $L$ 使得*
+**定理**（Picard–Lindelöf）。*设 $\mathbf{f}(\mathbf{x}, t)$ 关于 $t$ 连续且关于 $\mathbf{x}$ 全局利普希茨连续：存在常数 $L$ 使得*
 
 <!--en:62a8e952-->
 *则对任意 $\mathbf{x}_0$ 与任意 $T>0$，初值问题 :eqref:`eq_mdl-ode-ivp` 在 $[0, T]$ 上恰有唯一解* :cite:`Coddington.Levinson.1955`。
@@ -128,7 +128,7 @@
 原因在于箭头不随时间变化：路径 $\tau\mapsto\mathbf x(s+\tau)$ 从 $\Phi_s(\mathbf x_0)$ 出发并遵循相同的箭头，由唯一性它就是从该点出发的轨迹。衰减的例子还暗示该规律对负时间同样成立。事实确实如此，因为逆向运行向量场无非是将同一定理应用于另一个向量场。
 
 <!--en:f53277a2-->
-**推论（流映射是双射）**。*设 $\mathbf f(\mathbf x)$ 自治且全局利普希茨连续，则 $\Phi_t$ 对任意 $t\in\mathbb R$ 存在，且每个 $\Phi_t$ 都是 $\mathbb R^d$ 上的双射，其逆为 $\Phi_{-t}$。若 $\mathbf f(\mathbf x,t)$ 依赖时间并满足上述定理的假设，则对任意 $T>0$，将时刻 $0$ 的状态映至时刻 $T$ 状态的映射也是 $\mathbb R^d$ 上的双射。*
+**推论**（流映射是双射）。*设 $\mathbf f(\mathbf x)$ 自治且全局利普希茨连续，则 $\Phi_t$ 对任意 $t\in\mathbb R$ 存在，且每个 $\Phi_t$ 都是 $\mathbb R^d$ 上的双射，其逆为 $\Phi_{-t}$。若 $\mathbf f(\mathbf x,t)$ 依赖时间并满足上述定理的假设，则对任意 $T>0$，将时刻 $0$ 的状态映至时刻 $T$ 状态的映射也是 $\mathbb R^d$ 上的双射。*
 
 <!--en:e3cd9d92-->
 **证明**。向量场 $\mathbf g(\mathbf y)=-\mathbf f(\mathbf y)$ 具有相同的利普希茨常数 $L$。路径 $\mathbf x(t)$ 在 $[-T,0]$ 上满足 $\dot{\mathbf x}=\mathbf f$ 当且仅当 $\mathbf y(s)=\mathbf x(-s)$ 在 $[0,T]$ 上满足 $\dot{\mathbf y}=\mathbf g$，因为 $\dot{\mathbf y}(s)=-\dot{\mathbf x}(-s)=-\mathbf f(\mathbf y(s))$。对 $\mathbf g$ 应用定理即得从任意起点逆时出发的唯一解，因此 $\Phi_t$ 对所有实数 $t$ 有定义。组合律 :eqref:`eq_mdl-ode-flow-group` 的论证并未用到 $s$ 与 $t$ 的正负号，由此立刻得到 $\Phi_{-t}\circ\Phi_t=\Phi_t\circ\Phi_{-t}=\Phi_0=\mathrm{id}$。
@@ -167,7 +167,7 @@
 该级数对任意矩阵均收敛。先经一个矩阵拉伸再经另一个矩阵拉伸，总拉伸倍数至多为两者之积，即 $\|\mathbf C\mathbf D\|\le\|\mathbf C\|\,\|\mathbf D\|$，因此 $\|\mathbf C^k\| \le \|\mathbf C\|^k$，该级数逐项受收敛的标量级数 $e^{\|\mathbf C\|}$ 控制。
 
 <!--en:43a6e932-->
-**命题（矩阵指数求解线性常微分方程）**。*$\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ 是 $\dot{\mathbf{x}} = \mathbf A\mathbf{x}$、$\mathbf{x}(0) = \mathbf{x}_0$ 的唯一解。*
+**命题**（矩阵指数求解线性常微分方程）。*$\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ 是 $\dot{\mathbf{x}} = \mathbf A\mathbf{x}$、$\mathbf{x}(0) = \mathbf{x}_0$ 的唯一解。*
 
 <!--en:ee7a9e8c-->
 **证明**。对 $\mathbf C = \mathbf At$ 将级数 :eqref:`eq_mdl-ode-matrix-exp-series` 逐项求导（这是合法的：由相同的控制级数，求导后的级数在任意有界 $t$ 区间上仍一致收敛）：
@@ -408,13 +408,13 @@
 [动机]{.kicker}
 
 <!--en:654a794b-->
-- **全局利普希茨（$\dot{x} = -x, x_0 = 1$）**：在整个 $[0, T]$ 上存在唯一解 $x(t) = e^{-t}$，定义可逆流 $\Phi_t(x_0) = e^{-t}x_0$。
+- **全局利普希茨**（$\dot{x} = -x, x_0 = 1$）：在整个 $[0, T]$ 上存在唯一解 $x(t) = e^{-t}$，定义可逆流 $\Phi_t(x_0) = e^{-t}x_0$。
 
 <!--en:1979111b-->
-- **非利普希茨（$\dot{x} = \sqrt{|x|}, x_0 = 0$）**：无穷多条解 $x_c(t) = (t-c)^2/4$ 从 $0$ 处分叉，破坏唯一性与可逆性。
+- **非利普希茨**（$\dot{x} = \sqrt{|x|}, x_0 = 0$）：无穷多条解 $x_c(t) = (t-c)^2/4$ 从 $0$ 处分叉，破坏唯一性与可逆性。
 
 <!--en:90374138-->
-- **仅局部利普希茨（$\dot{x} = x^2, x_0 > 0$）**：局部唯一，但在有限时间 $t^\star = 1/x_0$ 爆破至 $\infty$。
+- **仅局部利普希茨**（$\dot{x} = x^2, x_0 > 0$）：局部唯一，但在有限时间 $t^\star = 1/x_0$ 爆破至 $\infty$。
 
 <!--en:09fd35c3-->
 ::: {.slide title="基本运动：指数衰减与旋转"}
@@ -423,13 +423,13 @@
 [基本构件]{.kicker}
 
 <!--en:b2ec6167-->
-- **径向衰减（$\dot{x} = -x$）**：速度朝原点方向且与距离成正比，将长度收缩为 $|x(t)| = e^{-t}|x_0|$。
+- **径向衰减**（$\dot{x} = -x$）：速度朝原点方向且与距离成正比，将长度收缩为 $|x(t)| = e^{-t}|x_0|$。
 
 <!--en:942c478a-->
-- **正交旋转（$\dot{\mathbf{x}} = \mathbf{K}\mathbf{x}$，$\mathbf{K} = \left(\begin{smallmatrix}0 & -1 \\ 1 & 0\end{smallmatrix}\right)$）**：因 $\mathbf{x}^\top\mathbf{K}\mathbf{x} = 0$，速度垂直于位置，以单位角速度旋转且保持长度 $\frac{d}{dt}\|\mathbf{x}\|^2 = 0$。
+- **正交旋转**（$\dot{\mathbf{x}} = \mathbf{K}\mathbf{x}$，$\mathbf{K} = \left(\begin{smallmatrix}0 & -1 \\ 1 & 0\end{smallmatrix}\right)$）：因 $\mathbf{x}^\top\mathbf{K}\mathbf{x} = 0$，速度垂直于位置，以单位角速度旋转且保持长度 $\frac{d}{dt}\|\mathbf{x}\|^2 = 0$。
 
 <!--en:c054243a-->
-- **合成平面螺旋（$\mathbf{A} = -\tfrac12\mathbf{I} + \mathbf{K}$）**：特征值 $\lambda = -0.5 \pm \mathrm{i}$，按 $e^{-t/2}$ 衰减并以 $1\text{ rad/s}$ 旋转。
+- **合成平面螺旋**（$\mathbf{A} = -\tfrac12\mathbf{I} + \mathbf{K}$）：特征值 $\lambda = -0.5 \pm \mathrm{i}$，按 $e^{-t/2}$ 衰减并以 $1\text{ rad/s}$ 旋转。
 
 <!--en:d33fce0d-->
 ::: {.slide title="贯穿算例：衰减加旋转构成螺旋"}
@@ -463,10 +463,10 @@
 一般一阶常微分方程在每个时空点指定速度向量，并配以初始状态：
 
 <!--en:8e5d6e64-->
-- **向量场（$\mathbf{f}: \mathbb{R}^d \times \mathbb{R} \to \mathbb{R}^d$）**：为时刻 $t$ 的每个位置 $\mathbf{x}$ 赋予速度箭头 $\mathbf{f}(\mathbf{x}, t)$。当 $\mathbf{f}(\mathbf{x})$ 不依赖 $t$ 时，系统为**自治系统**（箭头静止而粒子运动）。
+- **向量场**（$\mathbf{f}: \mathbb{R}^d \times \mathbb{R} \to \mathbb{R}^d$）：为时刻 $t$ 的每个位置 $\mathbf{x}$ 赋予速度箭头 $\mathbf{f}(\mathbf{x}, t)$。当 $\mathbf{f}(\mathbf{x})$ 不依赖 $t$ 时，系统为**自治系统**（箭头静止而粒子运动）。
 
 <!--en:b783c574-->
-- **轨迹（$\mathbf{x}(t)$）**：通过 $\mathbf{x}_0$ 的可微曲线，每一瞬时的切向量 $\dot{\mathbf{x}}(t)$ 与局部箭头 $\mathbf{f}(\mathbf{x}(t), t)$ 吻合。
+- **轨迹**（$\mathbf{x}(t)$）：通过 $\mathbf{x}_0$ 的可微曲线，每一瞬时的切向量 $\dot{\mathbf{x}}(t)$ 与局部箭头 $\mathbf{f}(\mathbf{x}(t), t)$ 吻合。
 
 <!--en:fee421ef-->
 - **等价积分形式**：由微积分基本定理将两边从 $0$ 积分到 $t$，状态即初值加累积速度：
@@ -516,7 +516,7 @@
 向量场变化速率的全局上界使 Picard 算子 $P$ 成为严格压缩映射：
 
 <!--en:e5fa8317-->
-**定理（Picard–Lindelöf）**：若 $\mathbf{f}(\mathbf{x}, t)$ 关于 $t$ 连续且关于 $\mathbf{x}$ **全局 $L$-利普希茨**，
+**定理**（Picard–Lindelöf）：若 $\mathbf{f}(\mathbf{x}, t)$ 关于 $t$ 连续且关于 $\mathbf{x}$ **全局 $L$-利普希茨**，
 $$\|\mathbf{f}(\mathbf{x}, t) - \mathbf{f}(\mathbf{y}, t)\| \le L\,\|\mathbf{x} - \mathbf{y}\| \qquad \text{for all } \mathbf{x}, \mathbf{y} \in \mathbb{R}^d,\; t \in [0, T],$$
 则对任意 $\mathbf{x}_0$ 与任意 $T > 0$，$\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, t)$、$\mathbf{x}(0) = \mathbf{x}_0$ 在 $[0, T]$ 上**恰有唯一**解。
 
@@ -613,10 +613,10 @@ $$\|\mathbf{f}(\mathbf{x}, t) - \mathbf{f}(\mathbf{y}, t)\| \le L\,\|\mathbf{x} 
 将每个特征值写作 $\lambda_j = a_j + \mathrm{i}\,b_j$，模态幅值按 $|e^{\lambda_j t}| = e^{a_j t}$ 缩放并以角速度 $b_j$ 旋转：
 
 <!--en:1043917c-->
-- **渐近稳定（$\max_j a_j < 0$）**：所有模态衰减至 $\mathbf{0}$，速率由最慢特征值 $-\max_j \operatorname{Re}\lambda_j$ 决定。
+- **渐近稳定**（$\max_j a_j < 0$）：所有模态衰减至 $\mathbf{0}$，速率由最慢特征值 $-\max_j \operatorname{Re}\lambda_j$ 决定。
 
 <!--en:57be10ce-->
-- **不稳定（$\max_j a_j > 0$）**：任何沿扩张特征向量 $\mathbf{v}_j$ 有分量的初值都呈指数逃逸。
+- **不稳定**（$\max_j a_j > 0$）：任何沿扩张特征向量 $\mathbf{v}_j$ 有分量的初值都呈指数逃逸。
 
 <!--en:53ba49e5-->
 - **梯度流与博弈对比**：连续梯度下降 $\dot{\mathbf{x}} = -\mathbf{H}\mathbf{x}$ 的海森矩阵 $\mathbf{H}$ 对称，特征值全为实数（只产生节点与鞍点，上排）；GAN 等极小极大博弈具有复特征值，围绕均衡形成中心或螺旋（下排）。
@@ -631,7 +631,7 @@ $$\|\mathbf{f}(\mathbf{x}, t) - \mathbf{f}(\mathbf{y}, t)\| \le L\,\|\mathbf{x} 
 在连续时间状态空间模型（SSM）中，外部输入序列 $\mathbf{u}(t)$ 通过输入矩阵 $\mathbf{B}$ 驱动隐状态：
 
 <!--en:98b5fe48-->
-- **积分因子（$e^{-\mathbf{A}t}$）**：沿自由运动将状态拉回 $t = 0$，利用乘积法则消去 $\mathbf{A}\mathbf{x}$ 项：
+- **积分因子**（$e^{-\mathbf{A}t}$）：沿自由运动将状态拉回 $t = 0$，利用乘积法则消去 $\mathbf{A}\mathbf{x}$ 项：
   $$\frac{d}{dt}\left(e^{-\mathbf{A}t}\mathbf{x}(t)\right) = e^{-\mathbf{A}t}\big(\dot{\mathbf{x}}(t) - \mathbf{A}\mathbf{x}(t)\big) = e^{-\mathbf{A}t}\mathbf{B}\mathbf{u}(t)$$
 
 <!--en:7e4e36fb-->
@@ -687,16 +687,16 @@ $$\|\mathbf{f}(\mathbf{x}, t) - \mathbf{f}(\mathbf{y}, t)\| \le L\,\|\mathbf{x} 
 - **Hartman–Grobman 定理**：若 $\mathbf{x}^\star$ 为**双曲不动点**（对所有 $j$ 有 $\operatorname{Re}\lambda_j \neq 0$），则局部非线性流拓扑共轭于 $\dot{\boldsymbol{\delta}} = \mathbf{J}\boldsymbol{\delta}$。
 
 <!--en:2dec53fc-->
-- **阻尼单摆（$\ddot{\phi} + 0.5\dot{\phi} + \sin\phi = 0$）**：底部悬垂点 $(0, 0)$ 的特征值为 $\lambda = -0.25 \pm 0.97\mathrm{i}$（稳定螺旋）；顶部倒立点 $(\pi, 0)$ 的特征值为 $\lambda = +0.78, -1.28$（不稳定鞍点）。
+- **阻尼单摆**（$\ddot{\phi} + 0.5\dot{\phi} + \sin\phi = 0$）：底部悬垂点 $(0, 0)$ 的特征值为 $\lambda = -0.25 \pm 0.97\mathrm{i}$（稳定螺旋）；顶部倒立点 $(\pi, 0)$ 的特征值为 $\lambda = +0.78, -1.28$（不稳定鞍点）。
 
 <!--en:2a22073e-->
-::: {.slide title="概念检验：唯一性、谱与离散化"}
+::: {.slide title="概念自测：唯一性、谱与离散化"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:807395a5-->
-检验你对向量场、矩阵指数与局部稳定性的掌握：
+检验对向量场、矩阵指数与局部稳定性的掌握：
 
 <!--en:9936dd28-->
 1. **全局存在唯一性**：标量场 $\dot{x} = \tanh(x)$、$\dot{x} = x^3$ 与 $\dot{x} = |x|^{1/3}$ 中，哪一个能保证从任意起点 $x_0 \in \mathbb{R}$ 出发在 $[0, T]$ 上存在唯一轨迹？
@@ -708,7 +708,7 @@ $$\|\mathbf{f}(\mathbf{x}, t) - \mathbf{f}(\mathbf{y}, t)\| \le L\,\|\mathbf{x} 
 3. **SSM 步长稳定性**：对 $\dot{x} = -100x + u(t)$ 以步长 $h = 0.1$ 离散化，比较精确 ZOH 状态乘子 $\bar{a}$ 与朴素线性乘子 $1 + h\lambda$。
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:812de3bd-->
 1. 只有 $\dot{x} = \tanh(x)$（全局利普希茨，常数 $L = \max \operatorname{sech}^2(x) = 1$）。$x^3$ 对 $x_0 \ne 0$ 在有限时间内爆破，而 $|x|^{1/3}$ 在 $x_0 = 0$ 处违反利普希茨唯一性。
@@ -741,7 +741,7 @@ $$\|\mathbf{f}(\mathbf{x}, t) - \mathbf{f}(\mathbf{y}, t)\| \le L\,\|\mathbf{x} 
 | **特征值稳定性** | $\lambda_j = a_j + \mathrm{i}b_j \implies |e^{\lambda_j t}| = e^{a_j t}$ | 实部 $a_j < 0$ 决定衰减速率；虚部 $b_j$ 决定旋转 |
 
 <!--en:3bf046c9-->
-| **零阶保持（ZOH）** | $\mathbf{x}_{n+1} = e^{\mathbf{A}h}\mathbf{x}_n + \mathbf{A}^{-1}(e^{\mathbf{A}h}-\mathbf{I})\mathbf{B}\mathbf{u}_n$ | 状态空间模型的精确、无条件稳定递推 |
+| **零阶保持**（ZOH） | $\mathbf{x}_{n+1} = e^{\mathbf{A}h}\mathbf{x}_n + \mathbf{A}^{-1}(e^{\mathbf{A}h}-\mathbf{I})\mathbf{B}\mathbf{u}_n$ | 状态空间模型的精确、无条件稳定递推 |
 
 <!--en:50dcccbc-->
 | **雅可比线性化** | $\dot{\boldsymbol{\delta}} = \mathbf{J}(\mathbf{x}^\star)\boldsymbol{\delta} + o(\|\boldsymbol{\delta}\|)$ | 分类不动点（如梯度流中的极小点与鞍点） |

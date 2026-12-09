@@ -20,7 +20,7 @@
 我们能否在不计算特征值的情况下，大致判断矩阵特征值的位置？对于对角矩阵，特征值就是对角元素。直觉告诉我们，若非对角元素很小，特征值应当停留在这些对角元素附近。下面这一定理将这一直觉精确化，而它的证明只有三行。
 
 <!--en:13b558b5-->
-**定理（Gershgorin** :cite:`Gershgorin.1931`）。*设 $\mathbf{A}=(a_{ij})$ 为任意 $n\times n$ 矩阵，对每一行 $i$ 令 $r_i=\sum_{j\neq i}|a_{ij}|$ 为该行所有非对角元素绝对值之和。设 $\mathcal{D}_i$ 为复平面上以 $a_{ii}$ 为圆心、$r_i$ 为半径的闭圆盘。则 $\mathbf{A}$ 的每个特征值都位于并集 $\bigcup_i\mathcal{D}_i$ 中。*
+**定理**（Gershgorin :cite:`Gershgorin.1931`）。*设 $\mathbf{A}=(a_{ij})$ 为任意 $n\times n$ 矩阵，对每一行 $i$ 令 $r_i=\sum_{j\neq i}|a_{ij}|$ 为该行所有非对角元素绝对值之和。设 $\mathcal{D}_i$ 为复平面上以 $a_{ii}$ 为圆心、$r_i$ 为半径的闭圆盘。则 $\mathbf{A}$ 的每个特征值都位于并集 $\bigcup_i\mathcal{D}_i$ 中。*
 
 <!--en:f0b641ba-->
 **证明**。设 $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ 且 $\mathbf{v}\neq\mathbf 0$，选取 $\mathbf{v}$ 中绝对值最大的分量下标 $i$，使得对所有 $j$ 有 $|v_i|\ge|v_j|$ 且 $v_i\neq0$。写出 $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ 的第 $i$ 行，得
@@ -71,7 +71,7 @@ Gershgorin 圆盘只能粗略定位特征值。如果我们想求一个十亿行
 ![对 $\mathbf S=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 从 $\mathbf e_1$ 出发执行幂迭代。方向误差每步缩小为原来的 1/3，而特征值估计每步改进 9 倍，这一平方速率源于特征向量的正交性。虚线表示 $3^{-k}$ 与 $2\cdot9^{-k}$。](../img/mdl-la-power-iter.svg)
 
 <!--en:60bc8016-->
-幂迭代何时可能失效？:eqref:`eq_mdl-power-iter` 中的两条假设至关重要。第一，初始向量沿 $\mathbf{v}_1$ 方向必须有非零分量（$c_1\neq 0$）；随机选取 $\mathbf{v}_0$ 能以概率 1 保证这一点。第二，最大特征值必须严格占优。若最大模长由一对共轭复特征值共享，迭代向量的主分量便会永无止境地旋转，而不会稳定在某一条直线上。相邻范数之比也随之永久振荡，正如 :numref:`subsec_mdl-complex-rotation` 中的贯穿示例矩阵一样。即便如此，几何平均 $\|\mathbf A^k\mathbf v_0\|^{1/k}$ 仍然会收敛到最大模长。
+幂迭代何时可能失效？:eqref:`eq_mdl-power-iter` 中的两条假设至关重要。第一，初始向量沿 $\mathbf{v}_1$ 方向必须有非零分量（$c_1\neq 0$）；随机选取 $\mathbf{v}_0$ 能以概率 1 保证这一点。第二，最大特征值必须严格占优。若最大模长由一对共轭复特征值共享，迭代向量的主分量便会永无止境地旋转，而不会稳定在某一条直线上。相邻范数之比也随之永久振荡，正如 :numref:`subsec_mdl-complex-rotation` 中的贯穿矩阵一样。即便如此，几何平均 $\|\mathbf A^k\mathbf v_0\|^{1/k}$ 仍然会收敛到最大模长。
 
 <!--en:57f7afb6-->
 元素严格为正的矩阵完全避免了这一麻烦：正如 :numref:`subsec_mdl-pagerank` 所示，Perron–Frobenius 定理保证了它存在实数、单重且严格占优的特征值。让我们做个实验：对一个元素独立均匀取自 $[0,1]$ 的随机 $5\times 5$ 矩阵，从随机向量出发运行 200 步幂迭代，并将最终的范数比与真实最大特征值模长作比较。
@@ -98,7 +98,7 @@ Google 最初的 PageRank 算法 :cite:`Brin.Page.1998` 正是将网页排序转
 事实上，*每个*列随机矩阵都以 $1$ 作为最大模长特征值。首先，由于每列元素之和为 $1$，有 $\mathbf{1}^\top\mathbf{P}=\mathbf{1}^\top$，这意味着 $1$ 是 $\mathbf{P}^\top$ 的特征值，因而也是 $\mathbf{P}$ 的特征值（因为 $\det\mathbf{X}^\top=\det\mathbf{X}$，矩阵与其转置共享相同的特征多项式）。其次，对 $\mathbf{P}^\top$（其行即 $\mathbf{P}$ 的列）应用 Gershgorin 定理，可将每个特征值限定在圆心为 $p_{ii}\ge 0$、半径为 $1-p_{ii}$ 的圆盘内；每个这样的圆盘都完全落在单位圆盘内部。
 
 <!--en:5a014a71-->
-然而真实万维网比我们的三页面示例复杂得多：它包含链接环以及冲浪者无法逃离的孤立页面群。修补后的矩阵 $\mathbf{P}$ 因而可能不再不可约，或者存在多个模长为 $1$ 的特征值。例如，由四个页面构成的简单环路具有特征值 $\pm 1$ 与 $\pm i$，因此不加阻尼的幂迭代在它上面永远不会稳定（练习 :exref:`ex_mdl-eigendecomposition-pagerank-damping`）。PageRank 通过对*阻尼*矩阵做迭代一次性解决了这两个问题：
+然而真实万维网比上述三页面示例复杂得多：它包含链接环以及冲浪者无法逃离的孤立页面群。修补后的矩阵 $\mathbf{P}$ 因而可能不再不可约，或者存在多个模长为 $1$ 的特征值。例如，由四个页面构成的简单环路具有特征值 $\pm 1$ 与 $\pm i$，因此不加阻尼的幂迭代在它上面永远不会稳定（练习 :exref:`ex_mdl-eigendecomposition-pagerank-damping`）。PageRank 通过对*阻尼*矩阵做迭代一次性解决了这两个问题：
 
 <!--en:59a39ac2-->
 它描述的冲浪者以 $0.85$ 的概率随机跟随一条链接，以 $0.15$ 的概率等概率瞬移到任意页面。由于 $\mathbf{G}$ 的每个元素都严格为正，Perron–Frobenius 定理自然适用。更妙的是，:citet:`Haveliwala.Kamvar.2003` 证明了 $|\lambda_2(\mathbf{G})|\le\alpha$，因此无论链接图多么错综复杂，幂迭代的误差每步都至少缩小为原来的 $0.85$ 倍。仅凭这一上界就让万维网规模的 PageRank 成为现实：无论图中有多少十亿个页面，五十轮扫描就能将误差压低超过 $3000$ 倍（$0.85^{50}\approx 3\times 10^{-4}$）。
@@ -125,10 +125,10 @@ Gelfand 公式*没有*告诉我们的是任意给定有限步 $k$ 会发生什�
 ### 正规矩阵
 
 <!--en:709d24c4-->
-我们的两个反例——错切矩阵与 Jordan 块——都是亏损矩阵：它们没有足够多的特征向量来构成一组基。让我们直接转向另一个极端，考察允许*标准正交*特征向量基的矩阵。这类矩阵沿彼此垂直的方向独立作用，因此它们的特征值理应在每一步都完整刻画矩阵的行为。
+前文的两个反例——错切矩阵与 Jordan 块——都是亏损矩阵：它们没有足够多的特征向量来构成一组基。让我们直接转向另一个极端，考察允许*标准正交*特征向量基的矩阵。这类矩阵沿彼此垂直的方向独立作用，因此它们的特征值理应在每一步都完整刻画矩阵的行为。
 
 <!--en:f288ab87-->
-若实矩阵与其转置可交换，即 $\mathbf{A}^\top\mathbf{A}=\mathbf{A}\mathbf{A}^\top$，则称其为*正规矩阵*（对复矩阵，用共轭转置 $\mathbf{A}^*$ 代替转置，要求 $\mathbf{A}^*\mathbf{A}=\mathbf{A}\mathbf{A}^*$）。对称矩阵、正交矩阵以及 :numref:`subsec_mdl-complex-rotation` 中的旋转–缩放块 $r\mathbf{R}_\theta$ 都是正规矩阵。相比之下，我们的贯穿示例 $\mathbf{A}=\left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ 不是正规矩阵：$\mathbf{A}\mathbf{A}^\top=\left(\begin{smallmatrix}5&5\\5&10\end{smallmatrix}\right)$，而 $\mathbf{A}^\top\mathbf{A}=\left(\begin{smallmatrix}2&-1\\-1&13\end{smallmatrix}\right)$。正是这种不可交换性导致它的迭代点沿椭圆而非圆周螺旋运动。
+若实矩阵与其转置可交换，即 $\mathbf{A}^\top\mathbf{A}=\mathbf{A}\mathbf{A}^\top$，则称其为*正规矩阵*（对复矩阵，用共轭转置 $\mathbf{A}^*$ 代替转置，要求 $\mathbf{A}^*\mathbf{A}=\mathbf{A}\mathbf{A}^*$）。对称矩阵、正交矩阵以及 :numref:`subsec_mdl-complex-rotation` 中的旋转–缩放块 $r\mathbf{R}_\theta$ 都是正规矩阵。相比之下，本章的贯穿矩阵 $\mathbf{A}=\left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ 不是正规矩阵：$\mathbf{A}\mathbf{A}^\top=\left(\begin{smallmatrix}5&5\\5&10\end{smallmatrix}\right)$，而 $\mathbf{A}^\top\mathbf{A}=\left(\begin{smallmatrix}2&-1\\-1&13\end{smallmatrix}\right)$。正是这种不可交换性导致它的迭代点沿椭圆而非圆周螺旋运动。
 
 <!--en:8c40641f-->
 *复谱定理* :cite:`Horn.Johnson.2012` 完整刻画了这一类矩阵：一个矩阵是正规矩阵，当且仅当它在 $\mathbb{C}$ 上拥有标准正交特征基，即 $\mathbf{A}=\mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^*$，其中 $\mathbf{U}$ 为酉矩阵（$\mathbf{U}^*\mathbf{U}=\mathbf{I}$）。其证明沿用 :numref:`subsec_mdl-spectral-theorem` 中实谱定理的同一归纳论证。
@@ -197,13 +197,13 @@ Gelfand 公式*没有*告诉我们的是任意给定有限步 $k$ 会发生什�
 $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此任一矩阵的二次幂即归零。然而它们的乘积却有 $\rho=4$：$\mathbf{D}_1$ 把第二坐标复制到第一坐标并翻倍，而 $\mathbf{D}_2$ 又将其复制回去并再次翻倍。
 
 <!--en:a8f2515a-->
-因此，研究迭代线性映射时，分清三个不同的量非常有益。*谱半径*给出单个固定矩阵高次幂的渐近增长率。*谱范数*为任意变化矩阵的有限乘积提供上界，因为次乘性给出 $\|\mathbf{D}_T\cdots\mathbf{D}_1\|_2\le\prod_t\|\mathbf{D}_t\|_2$（在我们的例子中为 $4\le 2\cdot 2$）。最后，*最大 Lyapunov 指数*
+因此，研究迭代线性映射时，分清三个不同的量非常有益。*谱半径*给出单个固定矩阵高次幂的渐近增长率。*谱范数*为任意变化矩阵的有限乘积提供上界，因为次乘性给出 $\|\mathbf{D}_T\cdots\mathbf{D}_1\|_2\le\prod_t\|\mathbf{D}_t\|_2$（在本例中为 $4\le 2\cdot 2$）。最后，*最大 Lyapunov 指数*
 
 <!--en:f2ae87c8-->
 衡量变化矩阵长乘积中每步的平均对数增长率。当各因子为独立同分布随机矩阵时，在温和条件下该极限以概率 1 存在 :cite:`Furstenberg.Kesten.1960`。
 
 <!--en:fbe5d67d-->
-当梯度反向穿过 $\mu>0$ 的雅可比矩阵序列时，它会指数增长并发生爆炸；当 $\mu<0$ 时，它会指数收缩并发生消失 :cite:`bengio1994learning,Pascanu.Mikolov.Bengio.2013`。请注意，深度学习中的标准对策瞄准的是范数与雅可比矩阵，而非特征值。正交初始化 :cite:`Saxe.McClelland.Ganguli.2014` 选用正交权重矩阵，使线性循环在每一步都保持每个向量的欧氏长度，这是比 $\rho=1$ 强得多的保证。梯度裁剪在反向传播后直接截断梯度范数。LSTM 与 GRU 等门控架构则直接改变雅可比矩阵本身，为特定方向开辟出缩放因子接近 $1$ 的通道（:numref:`subsec_bptt-gradient-pathologies`）。
+当梯度反向穿过 $\mu>0$ 的雅可比矩阵序列时，它会指数增长并发生爆炸；当 $\mu<0$ 时，它会指数收缩并发生消失 :cite:`bengio1994learning,Pascanu.Mikolov.Bengio.2013`。注意，深度学习中的标准对策瞄准的是范数与雅可比矩阵，而非特征值。正交初始化 :cite:`Saxe.McClelland.Ganguli.2014` 选用正交权重矩阵，使线性循环在每一步都保持每个向量的欧氏长度，这是比 $\rho=1$ 强得多的保证。梯度裁剪在反向传播后直接截断梯度范数。LSTM 与 GRU 等门控架构则直接改变雅可比矩阵本身，为特定方向开辟出缩放因子接近 $1$ 的通道（:numref:`subsec_bptt-gradient-pathologies`）。
 
 <!--en:3f1f985e-->
 ### 初始化时的随机矩阵
@@ -218,7 +218,7 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
 在 $n$ 较大时，谱半径落在 $\sqrt{n}$ 的百分之几以内，而最大拉伸倍数紧贴 $2\sqrt{n}$：随机高斯矩阵对某些向量的拉伸是其特征值所暗示的两倍。标准初始化方案将随机权重除以 $\sqrt{\textrm{fan-in}}$ 出于截然不同的原因。当元素方差为 $1/n$ 时，对任意固定向量 $\mathbf{x}$ 都有 $\mathbb{E}\|\mathbf{A}\mathbf{x}\|^2=\|\mathbf{x}\|^2$，即平方长度在平均意义下得以保持。谱半径接近 $1$ 只是一个副作用，正如 :numref:`subsec_mdl-jacobian-products` 所示，它并不能控制不同矩阵的乘积。出人意料的是，采用这一精确缩放的独立矩阵长乘积反而会*压缩*典型向量，给出 $\mu<0$，尽管每个单独因子都在平均意义下保持平方长度。原因在于对数函数的凹性：对单位向量 $\mathbf{x}$，$\log\|\mathbf{A}\mathbf{x}\|^2$ 的期望严格低于 $\|\mathbf{A}\mathbf{x}\|^2$ 期望的对数（即 $\log 1 = 0$），而沿深层乘积累加的正是对数（练习 :exref:`ex_mdl-eigendecomposition-lyapunov-random-products`）。
 
 <!--en:167805fb-->
-非正规矩阵 $\mathbf{M}$ 与随机高斯矩阵共同指向同一个结论：特征值几乎无法告诉我们矩阵在有限步内会将向量拉伸多少，而且对长方形矩阵，特征值甚至不存在。为了直接度量任意形状、任意矩阵的拉伸程度，我们接下来转向 :numref:`sec_mdl-svd-low-rank` 的奇异值。
+非正规矩阵 $\mathbf{M}$ 与随机高斯矩阵共同指向同一个结论：特征值几乎无法告诉我们矩阵在有限步内会将向量拉伸多少，而且对矩形矩阵，特征值甚至不存在。为了直接度量任意形状、任意矩阵的拉伸程度，我们接下来转向 :numref:`sec_mdl-svd-low-rank` 的奇异值。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -253,7 +253,7 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
        \sup_{k\ge0}\|\mathbf{A}^k\|_2\;\ge\;K(\mathbf{A})=\sup_{|z|>1}\,(|z|-1)\,\|(z\mathbf{I}-\mathbf{A})^{-1}\|_2 .
        $$
 
-       量 $K(\mathbf{A})$ 称为 Kreiss 常数。请用伪谱重新表述这一不等式：若 $\Lambda_\varepsilon(\mathbf{A})$ 包含位于单位圆外距离 $\delta$ 处的点，则 $\mathbf{A}$ 的某次幂至少必须多大？
+       量 $K(\mathbf{A})$ 称为 Kreiss 常数。用伪谱重新表述这一不等式：若 $\Lambda_\varepsilon(\mathbf{A})$ 包含位于单位圆外距离 $\delta$ 处的点，则 $\mathbf{A}$ 的某次幂至少必须多大？
     1. 在满足 $|z|>1$ 的点 $z$ 网格上数值计算 $K(\mathbf{M})$，并与 :numref:`subsec_mdl-transient-growth` 中打印的最大 $\|\mathbf{M}^k\|_2$ 作比较。手算求出 $K(\boldsymbol\Lambda)$。
    :exlabel:`ex_mdl-eigendecomposition-pseudospectra-transient-growth`
 
@@ -262,7 +262,7 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
     1. 设 $\mathbf{P}\mathbf{x}=\lambda\mathbf{x}$。证明只要 $\lambda\neq1$ 就有 $\mathbf{1}^\top\mathbf{x}=0$，且只要 $\mathbf{1}^\top\mathbf{x}=0$ 就有 $\mathbf{G}\mathbf{x}=\alpha\lambda\mathbf{x}$。
     1. $\mathbf{P}$ 的特征值 $1$ 可能重根，例如链接分裂为互不连通的孤立群时。你可以直接使用这一事实：每个列随机矩阵 $\mathbf P$ 对特征值 1 都有一个非负特征向量（平稳分布）。证明该特征子空间中满足 $\mathbf{1}^\top\mathbf{x}=0$ 的向量 $\mathbf{x}$ 构成一个维数比原特征子空间小 1 的子空间。由此推出，对可对角化的 $\mathbf{P}$，$\mathbf{G}$ 的特征值为 $1$ 以及 $\alpha\lambda_2(\mathbf{P}),\ldots,\alpha\lambda_n(\mathbf{P})$，从而得到 :citet:`Haveliwala.Kamvar.2003` 的上界 $|\lambda_2(\mathbf{G})|\le\alpha$。
     1. 四个页面连成一个环，$1\to2\to3\to4\to1$。求其链接矩阵 $\mathbf{P}$ 的特征值。为何从页面 $1$ 出发的不加阻尼幂迭代永不收敛？
-    1. 取 $\alpha=0.85$ 和 (c) 中的环，从页面 $1$ 出发在 $\mathbf{G}$ 上运行幂迭代，统计直到与平稳分布的 $\ell_1$ 距离小于 $10^{-8}$ 所需的迭代次数，并与 (b) 中的预测 $0.85^k\le10^{-8}$ 比较。
+    1. 取 $\alpha=0.85$ 和（c）中的环，从页面 $1$ 出发在 $\mathbf{G}$ 上运行幂迭代，统计直到与平稳分布的 $\ell_1$ 距离小于 $10^{-8}$ 所需的迭代次数，并与（b）中的预测 $0.85^k\le10^{-8}$ 比较。
     1. 在 :numref:`subsec_mdl-pagerank` 的三页面示例上数值验证：除特征值 1 外，$\mathbf G$ 的其余特征值均为 $\mathbf P$ 对应特征值的 $\alpha$ 倍，且平稳分布从 $(0.3,0.4,0.3)$ 移动至约 $(0.303,0.394,0.303)$。为何阻尼会使其向均匀分布靠拢？
    :exlabel:`ex_mdl-eigendecomposition-pagerank-damping`
 
@@ -281,8 +281,8 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
        \mu=\tfrac12\bigl(\psi(n/2)+\log2-\log n\bigr).
        $$
 
-    1. 证明尽管 (a) 成立，对每个 $n$ 仍有 $\mu<0$。利用 $\psi(1/2)=-\gamma_{\textrm{E}}-2\log2$（其中欧拉常数 $\gamma_{\textrm{E}}\approx0.5772$）求 $n=1$ 时 $\mu$ 的闭式值。利用 $\psi(x)=\log x-\tfrac1{2x}+O(x^{-2})$，证明对较大的 $n$ 有 $\mu\approx-1/(2n)$。
-    1. 对 $n\in\{1,2,5,50\}$ 模拟 $T=10^4$ 步带重归一化的迭代，将实测指数与 (b) 的结果以及单个因子的谱半径对数、最大奇异值对数作比较。在该初始化下，一个宽度 $50$、深度 $100$ 的线性网络会将典型输入压缩多少倍？这一比较说明了 :numref:`subsec_mdl-jacobian-products` 中三个量的什么特点？
+    1. 证明尽管（a）成立，对每个 $n$ 仍有 $\mu<0$。利用 $\psi(1/2)=-\gamma_{\textrm{E}}-2\log2$（其中欧拉常数 $\gamma_{\textrm{E}}\approx0.5772$）求 $n=1$ 时 $\mu$ 的闭式值。利用 $\psi(x)=\log x-\tfrac1{2x}+O(x^{-2})$，证明对较大的 $n$ 有 $\mu\approx-1/(2n)$。
+    1. 对 $n\in\{1,2,5,50\}$ 模拟 $T=10^4$ 步带重归一化的迭代，将实测指数与（b）的结果以及单个因子的谱半径对数、最大奇异值对数作比较。在该初始化下，一个宽度 $50$、深度 $100$ 的线性网络会将典型输入压缩多少倍？这一比较说明了 :numref:`subsec_mdl-jacobian-products` 中三个量的什么特点？
    :exlabel:`ex_mdl-eigendecomposition-lyapunov-random-products`
 
 <!--en:fb71d175-->
@@ -345,10 +345,10 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
   $$\mathbf{A}^k\mathbf{v}_0 = \lambda_1^k\Bigl(c_1\mathbf{v}_1 + \sum_{i \ge 2} c_i\Bigl(\frac{\lambda_i}{\lambda_1}\Bigr)^k \mathbf{v}_i\Bigr)$$
 
 <!--en:905f40ba-->
-- **线性方向收敛率（$|\lambda_2/\lambda_1|^k$）**：归一化 $\mathbf{v}_{k+1} = \mathbf{A}\mathbf{v}_k / \|\mathbf{A}\mathbf{v}_k\|$ 使 $\mathbf{v}_k$ 以几何速率 $|\lambda_2/\lambda_1|$ 对齐到 $\mathbf{v}_1$（对 $\mathbf{S} = \left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 为每步 $1/3$）。
+- **线性方向收敛率**（$|\lambda_2/\lambda_1|^k$）：归一化 $\mathbf{v}_{k+1} = \mathbf{A}\mathbf{v}_k / \|\mathbf{A}\mathbf{v}_k\|$ 使 $\mathbf{v}_k$ 以几何速率 $|\lambda_2/\lambda_1|$ 对齐到 $\mathbf{v}_1$（对 $\mathbf{S} = \left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 为每步 $1/3$）。
 
 <!--en:9d267347-->
-- **平方 Rayleigh 收敛率（$|\lambda_2/\lambda_1|^{2k}$）**：对对称矩阵 $\mathbf{A}$，正交特征向量使 $\delta$ 角度误差仅令 $R(\mathbf{v}_k)$ 偏移 $O(\delta^2)$（对 $\mathbf{S}$ 为每步 $1/9$）。
+- **平方 Rayleigh 收敛率**（$|\lambda_2/\lambda_1|^{2k}$）：对对称矩阵 $\mathbf{A}$，正交特征向量使 $\delta$ 角度误差仅令 $R(\mathbf{v}_k)$ 偏移 $O(\delta^2)$（对 $\mathbf{S}$ 为每步 $1/9$）。
 
 <!--en:d9168e09-->
 ::: {.slide title="幂迭代的代码实现及其失效情形"}
@@ -372,7 +372,7 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
 - **Perron–Frobenius 定理**：任意严格正矩阵都有唯一的、严格占优的实特征值 $\lambda_1 = \rho(\mathbf{A})$，对应一个正特征向量。
 
 <!--en:00a3ec43-->
-- **阻尼 Google 矩阵（$\alpha = 0.85$）**：将列随机矩阵 $\mathbf{P}$ 与均匀瞬移混合 $\mathbf{G} = \alpha\mathbf{P} + (1-\alpha)\tfrac{1}{n}\mathbf{1}\mathbf{1}^\top$，消除死胡同与环路，并界定 $|\lambda_2(\mathbf{G})| \le 0.85$。
+- **阻尼 Google 矩阵**（$\alpha = 0.85$）：将列随机矩阵 $\mathbf{P}$ 与均匀瞬移混合 $\mathbf{G} = \alpha\mathbf{P} + (1-\alpha)\tfrac{1}{n}\mathbf{1}\mathbf{1}^\top$，消除死胡同与环路，并界定 $|\lambda_2(\mathbf{G})| \le 0.85$。
 
 <!--en:a0b7fd87-->
 - **稀疏扫描**：以 $O(\text{edges})$ 开销计算 $\mathbf{G}\mathbf{p} = \alpha\mathbf{P}\mathbf{p} + \tfrac{1-\alpha}{n}\mathbf{1}$。
@@ -396,7 +396,7 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
 [正规与非正规映射]{.kicker}
 
 <!--en:1f9bb4bd-->
-- **正规矩阵（$\mathbf{A}^\top\mathbf{A} = \mathbf{A}\mathbf{A}^\top$）**：酉特征基 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^*$ 保证每一步 $k$ 都有 $\|\mathbf{A}^k\|_2 = \rho(\mathbf{A})^k$。
+- **正规矩阵**（$\mathbf{A}^\top\mathbf{A} = \mathbf{A}\mathbf{A}^\top$）：酉特征基 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^*$ 保证每一步 $k$ 都有 $\|\mathbf{A}^k\|_2 = \rho(\mathbf{A})^k$。
 
 <!--en:9f12ec49-->
 - **非正规上界**：当特征向量不正交时，仅有 $\|\mathbf{A}^k\|_2 \le \kappa_2(\mathbf{V})\rho(\mathbf{A})^k$。
@@ -464,7 +464,7 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
 - **谱半径 $\rho(\mathbf{A})$**：*单个固定*矩阵高次幂的 $k \to \infty$ 渐近增长率。
 
 <!--en:f330e47e-->
-- **谱范数 $\|\mathbf{A}\|_2 = \sigma_1$**：最坏单步拉伸；界定有限乘积 $\|\mathbf{D}_T\cdots\mathbf{D}_1\|_2 \le \prod_t \|\mathbf{D}_t\|_2$。
+- **谱范数 $\|\mathbf{A}\|_2 = \sigma_1$**：最坏 1 步拉伸；界定有限乘积 $\|\mathbf{D}_T\cdots\mathbf{D}_1\|_2 \le \prod_t \|\mathbf{D}_t\|_2$。
 
 <!--en:362b268a-->
 - **最大 Lyapunov 指数 $\mu$**：变化矩阵序列的长期指数速率 $\lim_{T\to\infty}\frac{1}{T}\log\|\mathbf{D}_T\cdots\mathbf{D}_1\mathbf{x}_0\|$。
@@ -479,7 +479,7 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
 - **圆律与 $2\times$ 拉伸**：$n \times n$ 高斯矩阵的 $\rho(\mathbf{A}) \approx \sqrt{n}$，但最大拉伸 $\|\mathbf{A}\|_2 \approx 2\sqrt{n}$。
 
 <!--en:bcc5f510-->
-- **深层乘积悖论（$\mu < 0$）**：扇入缩放 $\mathcal{N}(0, 1/n)$ 保持 $\mathbb{E}\|\mathbf{D}\mathbf{x}\|^2 = \|\mathbf{x}\|^2$，但 $\log$ 的凹性使深层乘积以速率 $\mu \approx -1/(2n)$ 收缩。
+- **深层乘积悖论**（$\mu < 0$）：扇入缩放 $\mathcal{N}(0, 1/n)$ 保持 $\mathbb{E}\|\mathbf{D}\mathbf{x}\|^2 = \|\mathbf{x}\|^2$，但 $\log$ 的凹性使深层乘积以速率 $\mu \approx -1/(2n)$ 收缩。
 
 <!--en:7f1e7b86-->
 ::: {.slide title="为何深度学习下一步需要奇异值"}
@@ -488,16 +488,16 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
 [通向 SVD 的桥梁]{.kicker}
 
 <!--en:5718d64b-->
-- **特征值无法填补的四个缺口**：长方形层（$m \neq n$）、亏损错切矩阵、非正规瞬态增长，以及随机高斯权重中的 $2\times$ 拉伸差距。
+- **特征值无法填补的四个缺口**：矩形层（$m \neq n$）、亏损错切矩阵、非正规瞬态增长，以及随机高斯权重中的 $2\times$ 拉伸差距。
 
 <!--en:1a3806a6-->
-- **SVD 解法（§{sec_mdl-svd-low-rank}）**：分离的标准正交输入基（$\mathbf{V}$）与输出基（$\mathbf{U}$）将*任意*矩阵分解为非负拉伸 $\sigma_1 \ge \sigma_2 \ge \cdots \ge 0$。
+- **SVD 解法**（§{sec_mdl-svd-low-rank}）：分离的标准正交输入基（$\mathbf{V}$）与输出基（$\mathbf{U}$）将*任意*矩阵分解为非负拉伸 $\sigma_1 \ge \sigma_2 \ge \cdots \ge 0$。
 
 <!--en:c1b2f971-->
-::: {.slide title="概念检验：圆盘、幂迭代与稳定性"}
+::: {.slide title="概念自测：圆盘、幂迭代与稳定性"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:548ea2c8-->
 1. **Gershgorin 可逆性**：不计算行列式，仅用 Gershgorin 圆盘一眼说明为何 $\mathbf{A} = \left(\begin{smallmatrix}5&-1&1\\2&6&-1\\0&1&4\end{smallmatrix}\right)$ 必然可逆。
@@ -509,7 +509,7 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
 3. **谱半径与范数**：$\rho(\mathbf{A}) \le 1$ 是否保证 $\|\mathbf{A}^k\|_2$ 对所有 $k \ge 1$ 有界？给出一个 $2 \times 2$ 反例。
 
 <!--en:32f0878e-->
-**解答**：
+**答案**：
 **1**. 三行对应的圆盘圆心为 $5, 6, 4$，半径为 $2, 3, 1$；由于每行均有 $a_{ii} > r_i$，所有圆盘都严格位于 $\operatorname{Re}(z) \ge 3 > 0$，因此 $0$ 不可能是特征值，$\mathbf{A}$ 可逆。
 **2**. 方向误差每步按 $|\lambda_2/\lambda_1| = 1/3$ 缩小，而 Rayleigh 商误差以平方速率 $(1/3)^2 = 1/9$ 每步缩小。
 **3**. 否：亏损错切矩阵 $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ 满足 $\rho(\mathbf{T}) = 1$，但 $\mathbf{T}^k = \left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$ 满足 $\|\mathbf{T}^k\|_2 \sim k \to \infty$。

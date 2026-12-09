@@ -41,7 +41,7 @@
 余项 $\mathbf r_n$ 称为**局部误差**（local error）：从真解出发走一步所产生的偏差。但我们关心的是**全局误差**（global error），即走到固定终止时间 $T$ 后与真解的距离。单步 $h^2$ 量级的局部误差并不意味着全局误差也是 $h^2$ 量级：抵达 $T$ 需要 $T/h$ 步，局部误差不断累积，而且每一步都可能放大先前已经犯下的误差，于是丢掉了一次 $h$ 的幂次。下面的证明很短，其结构比常数更重要。
 
 <!--en:81759ae2-->
-**命题（欧拉法以一阶收敛）**。*设 $\mathbf{f}$ 关于 $\mathbf{x}$ 满足 $L$-利普希茨条件，即对所有 $\mathbf x$、$\mathbf y$ 与 $t$ 有 $\|\mathbf f(\mathbf x,t)-\mathbf f(\mathbf y,t)\|\le L\|\mathbf x-\mathbf y\|$，且从 $\mathbf x(0)=\mathbf x_0$ 出发的 $\dot{\mathbf x}=\mathbf f(\mathbf x,t)$ 的解在 $[0, T]$ 上满足 $\|\ddot{\mathbf{x}}(t)\| \le M$。则从同一起点出发的欧拉迭代 :eqref:`eq_mdl-ode-euler-update` 满足*
+**命题**（欧拉法以一阶收敛）。*设 $\mathbf{f}$ 关于 $\mathbf{x}$ 满足 $L$-利普希茨条件，即对所有 $\mathbf x$、$\mathbf y$ 与 $t$ 有 $\|\mathbf f(\mathbf x,t)-\mathbf f(\mathbf y,t)\|\le L\|\mathbf x-\mathbf y\|$，且从 $\mathbf x(0)=\mathbf x_0$ 出发的 $\dot{\mathbf x}=\mathbf f(\mathbf x,t)$ 的解在 $[0, T]$ 上满足 $\|\ddot{\mathbf{x}}(t)\| \le M$。则从同一起点出发的欧拉迭代 :eqref:`eq_mdl-ode-euler-update` 满足*
 
 <!--en:b42bdd0e-->
 **证明**。令 $\varepsilon_n = \|\mathbf{x}_n - \mathbf{x}(t_n)\|$，将上述泰勒恒等式从更新公式（:eqref:`eq_mdl-ode-euler-update`）中减去：
@@ -83,7 +83,7 @@
 如果说中点法对应数值积分的中点法则，Heun 法就对应梯形法则。同样的一行泰勒展开赋予它相同的阶数 $2$ 与相同的两次求值代价。两者之中最值得记住的是 Heun 法，因为许多扩散采样器都采用它（:numref:`sec_diffusion-samplers`）。
 
 <!--en:7943ba0a-->
-四次斜率测量给出科学计算的标准通用方法——**经典四阶龙格–库塔法（RK4）**，可追溯至 Kutta 于 1901 年的工作：
+四次斜率测量给出科学计算的标准通用方法——**经典四阶龙格–库塔法**（RK4），可追溯至 Kutta 于 1901 年的工作：
 
 <!--en:e6175620-->
 更新公式平均了四次斜率测量，并给中点处的两次测量赋予双倍权重。这正是辛普森法则 $\int_a^b g \approx \tfrac{b-a}{6}\bigl(g(a) + 4g(\tfrac{a+b}{2}) + g(b)\bigr)$ 的权重（该法则对三次多项式精确积分），只是把中点所占份额平分给了两次测量。
@@ -95,7 +95,7 @@
 为什么是 $4$ 阶？在线性场上只需一次计算就能看清。考虑标量方程 $\dot y=\lambda y$（$\lambda$ 可为实数或复数），它称为*测试方程*（test equation），同时代表一切线性场：$\dot{\mathbf x}=\mathbf A\mathbf x$ 的每个模态都服从该方程，其中 $\lambda$ 是 $\mathbf A$ 的特征值（:numref:`sec_mdl-odes-solvers`）。其真解经过时间 $h$ 获得因子 $e^{h\lambda}$。每种数值方法每步则将 $y$ 乘以 $z=h\lambda$ 的一个固定函数，我们直接把该函数与 $e^z$ 对比。
 
 <!--en:c529b63f-->
-**命题（稳定性函数）**。*在测试方程上，记 $z=h\lambda$，每种方法走一步将 $y$ 乘以其**稳定性函数**（stability function）$R(z)$：*
+**命题**（稳定性函数）。*在测试方程上，记 $z=h\lambda$，每种方法走一步将 $y$ 乘以其**稳定性函数**（stability function）$R(z)$：*
 
 <!--en:e2bd3ed2-->
 **证明**。对 RK4，四次斜率测量依次代入得 $k_1=\lambda y$、$k_2=\lambda y(1+\tfrac z2)$、$k_3=\lambda y(1+\tfrac z2+\tfrac{z^2}4)$ 与 $k_4=\lambda y(1+z+\tfrac{z^2}2+\tfrac{z^3}4)$。更新结果为 $y+\tfrac z6\left(6+3z+z^2+\tfrac{z^3}4\right)y$，即所述多项式乘以 $y$。对欧拉法得 $y+zy$；对中点法得 $y+h\lambda(y+\tfrac z2y)$，对 Heun 法得 $y+\tfrac z2(y+(1+z)y)$，两者均为 $(1+z+\tfrac{z^2}2)y$。$\blacksquare$
@@ -158,7 +158,7 @@
 这就是**后向欧拉法**（backward Euler）。未知量 $\mathbf x_{n+1}$ 同时出现在等式两边，这个麻烦我们暂且搁置，先看看它换来了什么。
 
 <!--en:1b9fb10a-->
-**命题（后向欧拉法在任意步长下均稳定）**。*在 $\operatorname{Re}\lambda<0$ 的测试方程上，后向欧拉法的稳定性函数为 $R(z)=1/(1-z)$，且对任意步长 $h>0$ 均有 $|R(z)|<1$。*
+**命题**（后向欧拉法在任意步长下均稳定）。*在 $\operatorname{Re}\lambda<0$ 的测试方程上，后向欧拉法的稳定性函数为 $R(z)=1/(1-z)$，且对任意步长 $h>0$ 均有 $|R(z)|<1$。*
 
 <!--en:a485a3d3-->
 **证明**。单步更新为 $y_{n+1}=y_n+h\lambda y_{n+1}$，解得 $y_{n+1}=y_n/(1-z)$；当 $\operatorname{Re}z<0$ 时有 $|1-z|\ge\operatorname{Re}(1-z)=1-\operatorname{Re}z>1$。$\blacksquare$
@@ -185,7 +185,7 @@
 前向欧拉有步长上限，后向欧拉则没有。其他方法处在什么位置？一张复 $z$ 平面图就能同时展示全部方法。数值方法的**稳定域**（stability region）是其更新衰减的集合 $\{z:|R(z)|<1\}$。若某方法的稳定域包含整个开左半平面 $\operatorname{Re}z<0$——即无论步长多大，每个衰减模态在数值上都衰减——则称该方法是 **A-稳定的**（A-stable）:cite:`Dahlquist.1963`。后向欧拉是 A-稳定的，因为其稳定域是 $+1$ 处闭单位圆盘的整个外部。
 
 <!--en:a0efdaf4-->
-:numref:`fig_mdl-dyn-stability-regions` 标出了前述算例。开篇 $\dot x=-50x$ 上的 $h=0.05$ 对应点 $z=-2.5$（落在欧拉圆盘之外），$h=0.01$ 对应 $z=-0.5$（落在圆盘之内）。特征值为 $\lambda=-0.5\pm\mathrm i$ 的螺旋方程满足 $|1+z|^2=(1-h/2)^2+h^2$，它小于 $1$ 当且仅当 $h<0.8$；在 $h=0.8$ 处两点 $-0.4\pm0.8\,\mathrm i$ 恰好落在圆周上。纯旋转的 $z$ 位于虚轴上，仅在原点与欧拉圆盘相切，因此前向欧拉在任意步长下都会使无阻尼振荡向外发散（练习 :exref:`ex_mdl-odes-solvers-rotating-modes` 与 :exref:`ex_mdl-odes-solvers-symplectic-euler`）。:numref:`subsec_mdl-ode-driven-linear` 中的精确步长因子 $e^{z}$ 在整个左半平面上模长小于 1，这正是后向欧拉所模仿而前向欧拉未能做到的性质。
+:numref:`fig_mdl-dyn-stability-regions` 标出了前述算例。开篇 $\dot x=-50x$ 上的 $h=0.05$ 对应点 $z=-2.5$（落在欧拉圆盘之外），$h=0.01$ 对应 $z=-0.5$（落在圆盘之内）。特征值为 $\lambda=-0.5\pm\mathrm i$ 的螺旋方程满足 $|1+z|^2=(1-h/2)^2+h^2$，它小于 $1$ 当且仅当 $h<0.8$；在 $h=0.8$ 处两点 $-0.4\pm0.8\,\mathrm i$ 恰好落在圆周上。纯旋转的 $z$ 位于虚轴上，仅在原点与欧拉圆盘相切，因此前向欧拉在任意步长下都会使无阻尼振荡向外发散（练习 :exref:`ex_mdl-odes-solvers-rotating-modes` 与练习 :exref:`ex_mdl-odes-solvers-symplectic-euler`）。:numref:`subsec_mdl-ode-driven-linear` 中的精确步长因子 $e^{z}$ 在整个左半平面上模长小于 1，这正是后向欧拉所模仿而前向欧拉未能做到的性质。
 
 <!--en:88e11a72-->
 ![测试方程 $\dot{y} = \lambda y$ 在复平面 $z = h\lambda$ 上的稳定域；衰减模态位于左半平面。前向欧拉仅在圆盘 $\lvert 1 + z \rvert < 1$ 内衰减，实轴截段为 $-2 < h\lambda < 0$；RK4 将其扩大为瓣状区域，在实轴上延伸至 $\approx -2.79$；后向欧拉在以 $+1$ 为心的圆盘之外处处稳定，特别地覆盖整个左半平面，即 A-稳定。标出的点为开篇的 $h=0.05$ 与 $h=0.01$ 步，以及落在欧拉圆盘边界上的螺旋方程 $h=0.8$ 步。](../img/mdl-dyn-stability-regions.svg)
@@ -252,7 +252,7 @@
 
 <!--en:2313d4b8-->
 1. **旋转模态**。● 刚性例子具有实特征值。复特征值 $\lambda$ 通过 $z = h\lambda$（即 :numref:`fig_mdl-dyn-stability-regions` 的坐标）进入稳定性分析，其虚部可以决定某一步长是否稳定。
-    1. 对于 :numref:`fig_mdl-dyn-ode-field` 中的螺旋场（特征值为 $-0.5 \pm \mathrm i$），正文得出前向欧拉法在 $h < 0.8$ 时衰减。利用 :eqref:`eq_mdl-ode-stability-function` 中的稳定性函数，求 Heun 法满足这一条件的最大步长（该条件是关于 $h$ 的三次不等式，请数值求解），并求 RK4 的对应最大步长。Heun 法每步求值向量场两次，RK4 为四次。三种方法中，哪一种在不增长的前提下平均每次向量场求值推进的时间最长？
+    1. 对于 :numref:`fig_mdl-dyn-ode-field` 中的螺旋场（特征值为 $-0.5 \pm \mathrm i$），正文得出前向欧拉法在 $h < 0.8$ 时衰减。利用 :eqref:`eq_mdl-ode-stability-function` 中的稳定性函数，求 Heun 法满足这一条件的最大步长（该条件是关于 $h$ 的三次不等式，用数值方法求解），并求 RK4 的对应最大步长。Heun 法每步求值向量场两次，RK4 为四次。三种方法中，哪一种在不增长的前提下平均每次向量场求值推进的时间最长？
     1. 对于旋转场 $\dot{\mathbf{x}} = \left(\begin{smallmatrix}0&-b\\b&0\end{smallmatrix}\right)\mathbf{x}$，证明前向欧拉法每步将 $\|\mathbf{x}\|$ 乘以 $\sqrt{1 + h^2 b^2}$，而后向欧拉法将其除以同一因子。当 $hb = 0.1$ 时，经过完整一圈（即 $2\pi/(hb)$ 步），两种方法各将 $\|\mathbf{x}\|$ 改变了多少倍？
     1. RK4 的稳定性函数是 :eqref:`eq_mdl-ode-stability-function` 中的最后一个公式，其在虚轴上的模平方决定了旋转稳定性。证明对实数 $y$ 有 $|R(\mathrm iy)|^2 = 1 - y^6/72 + y^8/576$，并求出使 RK4 不放大旋转的 $hb$ 取值范围。
     1. 一个 $s$ 级显式龙格–库塔法按 $\mathbf{k}_i = \mathbf{f}\big(\mathbf{x}_n + h\sum_{j<i} a_{ij}\mathbf{k}_j\big)$（$i = 1, \ldots, s$）和 $\mathbf{x}_{n+1} = \mathbf{x}_n + h\sum_{i} b_i\mathbf{k}_i$ 计算，如 :eqref:`eq_mdl-ode-rk4-update` 中的 RK4 所示。证明其稳定性函数是关于 $z$ 的至多 $s$ 次多项式。为什么这就排除了显式方法的 A-稳定性？
@@ -272,7 +272,7 @@
     1. 证明 $\mathbf S_h$ 的特征值互异且位于单位圆上当且仅当 $0<h<2$。当 $h=2$ 以及 $h>2$ 时会发生什么？
     1. 证明 $q^2+p^2+hqp$ 在该更新下精确守恒。过 $(1,0)$ 的等值线是什么形状？在 $h=0.5$ 和 $h=1$ 时，计算轨道离原点最远能达到多少？（提示：该二次型的长短轴长度之比为 $\sqrt{(2+h)/(2-h)}$。）
     1. 分别取 $h=0.1$ 和 $h=1$，用前向欧拉法、后向欧拉法和辛欧拉法从 $(1,0)$ 积分到 $T=200$，并报告每次运行中 $\|(q,p)\|$ 的最大值与最小值。
-    1. 该更新等价于先冻结 $p$ 沿 $\dot q=p$ 的精确流推进时间 $h$，再冻结 $q$ 沿 $\dot p=-q$ 的精确流推进相同时长。写出两个生成元 $\mathbf P$ 和 $\mathbf Q$（二者之和为振子的系统矩阵），计算 $e^{h\mathbf P}$、$e^{h\mathbf Q}$ 和 $e^{h(\mathbf P+\mathbf Q)}$，并证明 $e^{h\mathbf Q}e^{h\mathbf P}=\mathbf S_h$ 与 $e^{h(\mathbf P+\mathbf Q)}$ 相差 $h^2$ 阶项。:numref:`sec_mdl-odes-solvers` 中螺旋场的闭式解在拆分矩阵指数时没有产生任何误差；它所依赖的哪条性质在这里失效了？对称分裂 $e^{h\mathbf Q/2}e^{h\mathbf P}e^{h\mathbf Q/2}$ 是哈密顿蒙特卡洛中的*蛙跳*（leapfrog）积分器 :cite:`Neal.2011`，它的阶数是多少？
+    1. 该更新等价于先冻结 $p$ 沿 $\dot q=p$ 的精确流推进时间 $h$，再冻结 $q$ 沿 $\dot p=-q$ 的精确流推进相同时长。写出两个生成元 $\mathbf P$ 和 $\mathbf Q$（二者之和为振子的系统矩阵），计算 $e^{h\mathbf P}$、$e^{h\mathbf Q}$ 和 $e^{h(\mathbf P+\mathbf Q)}$，并证明 $e^{h\mathbf Q}e^{h\mathbf P}=\mathbf S_h$ 与 $e^{h(\mathbf P+\mathbf Q)}$ 相差 $h^2$ 阶项。:numref:`sec_mdl-odes-solvers` 中螺旋场的闭式解在拆分矩阵指数时没有产生任何误差；它所依赖的哪条性质在这里失效了？对称分裂 $e^{h\mathbf Q/2}e^{h\mathbf P}e^{h\mathbf Q/2}$ 是哈密顿蒙特卡罗中的*蛙跳*（leapfrog）积分器 :cite:`Neal.2011`，它的阶数是多少？
    :exlabel:`ex_mdl-odes-solvers-symplectic-euler`
 
 <!--en:2302f9cb-->
@@ -335,7 +335,7 @@
 - **$\dot{x} = x$（$x_0 = 1, T = 1$）上的复利**：$n$ 步算出 $x_n = (1 + 1/n)^n \to e \approx 2.7183$。
 
 <!--en:9f2059d6-->
-- **一阶精度（$p = 1$）**：步数 $n$ 翻倍将终点误差 $|x_n - e| \approx \frac{e}{2n} \approx 1.36\,h$ 减半。
+- **一阶精度**（$p = 1$）：步数 $n$ 翻倍将终点误差 $|x_n - e| \approx \frac{e}{2n} \approx 1.36\,h$ 减半。
 
 <!--en:2f40e769-->
 ::: {.slide title="局部截断误差与全局误差累积"}
@@ -344,7 +344,7 @@
 [误差分析 I]{.kicker}
 
 <!--en:740bea4f-->
-- **局部截断误差（$\|\mathbf{r}_n\| \le \frac12 M h^2$）**：从真解出发走一步欧拉产生的误差为 $O(h^2)$。
+- **局部截断误差**（$\|\mathbf{r}_n\| \le \frac12 M h^2$）：从真解出发走一步欧拉产生的误差为 $O(h^2)$。
 
 <!--en:c04dd962-->
 - **单步误差递推**：对 $L$-利普希茨场，全局误差 $\varepsilon_n = \|\mathbf{x}_n - \mathbf{x}(t_n)\|$ 满足 $\varepsilon_{n+1} \le (1 + hL)\varepsilon_n + \frac12 M h^2$。
@@ -397,7 +397,7 @@
   $$x + h f\!\left(x + \tfrac{h}{2}f\right) = x + hf + \tfrac{h^2}{2}f'f + O(h^3)$$
 
 <!--en:7ff0d111-->
-- **Heun 法（显式梯形法）**：试走完整欧拉步并平均起点与终点斜率：
+- **Heun 法**（显式梯形法）：试走完整欧拉步并平均起点与终点斜率：
   $$\mathbf{x}_{n+1} = \mathbf{x}_n + \frac{h}{2}\Big[\mathbf{f}(\mathbf{x}_n) + \mathbf{f}\big(\mathbf{x}_n + h\mathbf{f}(\mathbf{x}_n)\big)\Big]$$
 
 <!--en:d264344f-->
@@ -413,7 +413,7 @@
 **经典 RK4** 每步探测四个斜率（起点 $\mathbf{k}_1$、两个中点 $\mathbf{k}_2, \mathbf{k}_3$ 与终点 $\mathbf{k}_4$），按辛普森权重组合：
 
 <!--en:a5848813-->
-- **四阶精度（$O(h^4)$）**：以每步 $4$ 次场求值为代价，将 $h$ 减半可把全局误差压低 $2^4 = 16\times$（欧拉为 $2\times$，Heun 为 $4\times$）。
+- **四阶精度**（$O(h^4)$）：以每步 $4$ 次场求值为代价，将 $h$ 减半可把全局误差压低 $2^4 = 16\times$（欧拉为 $2\times$，Heun 为 $4\times$）。
 
 <!--en:82dc0d4a-->
 ::: {.slide title="测试方程上的稳定性函数 R(z)"}
@@ -452,7 +452,7 @@
 - **实测双对数斜率**：线性回归证实欧拉为 $1.04$ 阶，RK4 为 $4.02$ 阶。
 
 <!--en:f15f84e0-->
-- **等预算对比（512 次求值）**：$512$ 步欧拉误差为 $3.6 \times 10^{-3}$，而 $128$ 步 RK4（$4 \times 128 = 512$ 次求值）达到 $1.3 \times 10^{-9}$——精度高出六个数量级。
+- **等预算对比**（512 次求值）：$512$ 步欧拉误差为 $3.6 \times 10^{-3}$，而 $128$ 步 RK4（$4 \times 128 = 512$ 次求值）达到 $1.3 \times 10^{-9}$——精度高出六个数量级。
 
 <!--en:31451ab8-->
 - **欧拉追平 RK4 的代价**：欧拉达到 $1.3 \times 10^{-9}$ 需 $n \approx 1.4 \times 10^9$ 次求值。
@@ -464,10 +464,10 @@
 [专用求解器]{.kicker}
 
 <!--en:7a5786de-->
-- **自适应步长控制（Dormand–Prince RK45）**：利用同一组级求值比较嵌入式 $p$ 阶与 $p+1$ 阶解（$\Delta = \|\hat{\mathbf{x}} - \mathbf{x}\|$），并缩放 $h \leftarrow 0.9\,h(\text{tol}/\Delta)^{1/(p+1)}$。
+- **自适应步长控制**（Dormand–Prince RK45）：利用同一组级求值比较嵌入式 $p$ 阶与 $p+1$ 阶解（$\Delta = \|\hat{\mathbf{x}} - \mathbf{x}\|$），并缩放 $h \leftarrow 0.9\,h(\text{tol}/\Delta)^{1/(p+1)}$。
 
 <!--en:f2c8eea6-->
-- **辛欧拉与蛙跳法（HMC）**：在哈密顿振子上先更新 $q_{n+1} = q_n + h p_n$ 再更新 $p_{n+1} = p_n - h q_{n+1}$，对任意 $h$ 精确保持相空间面积（$\det\mathbf{S}_h = 1$），并在 $h < 2$ 时保持轨道有界。
+- **辛欧拉与蛙跳法**（HMC）：在哈密顿振子上先更新 $q_{n+1} = q_n + h p_n$ 再更新 $p_{n+1} = p_n - h q_{n+1}$，对任意 $h$ 精确保持相空间面积（$\det\mathbf{S}_h = 1$），并在 $h < 2$ 时保持轨道有界。
 
 <!--en:f4bd28f2-->
 ::: {.slide title="刚性：早已消逝的快模态仍锁死步长"}
@@ -476,7 +476,7 @@
 [刚性瓶颈]{.kicker}
 
 <!--en:b76babdd-->
-当快速衰减模态在自身早已消逝后仍迫使显式求解器采用极小步长时，称系统是**刚性的**（stiff）：
+当快速衰减模态在自身早已消逝后仍迫使显式求解器采用极小步长时，称系统是**刚性的**：
 
 <!--en:9e46467c-->
 - **稳定性陷阱**：到 $t = 0.1$ 时 $x_1(t) = e^{-50t}$ 已消逝，$h = 0.1$ 足以将 $e^{-t}$ 追踪至 $5\%$ 以内；然而前向欧拉每步把 $x_1$ 乘以 $1 - 50(0.1) = -4$，除非 $h < 2/50 = 0.04$ 否则立刻爆破。
@@ -518,7 +518,7 @@
 求解器的**稳定域** $\{z \in \mathbb{C} : |R(z)| < 1\}$ 标明了哪些步长 $h$ 与特征值 $\lambda$ 的组合会衰减：
 
 <!--en:136fe23c-->
-- **前向欧拉圆盘（$|1 + z| < 1$）**：以 $-1$ 为心的单位圆盘，实轴左端至 $z = -2$。无阻尼旋转（$z = \mathrm{i}hb$）落在圆盘外，对任意 $h > 0$ 向外螺旋发散。
+- **前向欧拉圆盘**（$|1 + z| < 1$）：以 $-1$ 为心的单位圆盘，实轴左端至 $z = -2$。无阻尼旋转（$z = \mathrm{i}hb$）落在圆盘外，对任意 $h > 0$ 向外螺旋发散。
 
 <!--en:bac227e0-->
 - **RK4 瓣状区域**：在负实轴延伸至 $z \approx -2.79$，并覆盖虚轴的一段区间。
@@ -570,10 +570,10 @@
 - **动量改变了 ODE**：重球动量离散化二阶阻尼振子 $m\ddot{\mathbf{x}} + c\dot{\mathbf{x}} = -\nabla\mathcal{L}$，以每步 $1$ 次梯度实现 $\sqrt{\kappa}$ 缩放。
 
 <!--en:397ebff9-->
-::: {.slide title="概念检验：阶数、刚性与稳定域"}
+::: {.slide title="概念自测：阶数、刚性与稳定域"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:1e5981e1-->
 完成以下三道求解器练习：
@@ -588,7 +588,7 @@
 3. **发散模式**：当 $\eta$ 在 $\dot{x} = -10x$ 上略微超过稳定上限时，**欧拉法**在 $\eta = 0.21$ 处的发散与 **RK4** 在 $\eta = 0.29$ 处的发散在形态上有何不同？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:65ad4bbd-->
 1. Heun 法（2 阶）误差缩小 $2^2 = 4\times$；RK4（4 阶）误差缩小 $2^4 = 16\times$。

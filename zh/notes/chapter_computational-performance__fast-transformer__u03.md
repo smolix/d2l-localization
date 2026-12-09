@@ -1,0 +1,4 @@
+- `95040ba4`: Trim possessive 我们 (§1.1), use invariant Tensor Core (§3.1), and harmonize 访存带宽受限 in prose.
+- `04793dfa`: Use canonical glossary term 前向传播 and drop gratuitous 被 per zh/style.md §1.1.
+- `83fc8f10`: Retain singular lowercase Latin invariant logit instead of 对数几率 per zh/style.md §3.1, decisions.md & zh-Hans.jsonl.
+- `e4357aea`: Eliminate empty dummy verb 进行分类 in favor of concise active verb 逐一归类 per zh/style.md §1.1.

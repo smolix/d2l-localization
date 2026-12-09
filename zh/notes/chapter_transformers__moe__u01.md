@@ -1,0 +1,11 @@
+- `aa179bba`: Harmonize GPU VRAM -> 显存 and include 混合专家（MoE）
+- `2c19b664`: Harmonize stored in GPU memory -> 保存在显存中 per zh/style.md §7.1
+- `307a0d85`: Use unspaced en dash – in 词元–专家; acknowledge math token order
+- `93613a2b`: Harmonize router logits -> 路由器 logit per zh/style.md §3.1
+- `3f0fa347`: Use unspaced en dash – in 路由器–专家; acknowledge code token order
+- `3c250a3e`: Remove empty 进行对比 per zh/style.md §1
+- `61921192`: Harmonize GPU memory -> 显存 per zh/style.md §7.1
+- `3dc567eb`: Remove empty 进行 and tighten slide_title per zh/style.md §1 & §6
+- `83ebf274`: Harmonize compiled GPU/TPU kernels -> GPU/TPU 内核 per zh/style.md §7.1
+- `fbf5fe9d`: Harmonize logits -> logit per zh/style.md §3.1
+- `d448e109`: Remove 我们 from slide_text per zh/style.md §6

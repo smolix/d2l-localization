@@ -1,0 +1,7 @@
+- `93d32511`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `900e34e7`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `0f64085d`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `d75344c7`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `8c725c8f`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `71672a77`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `584dadfc`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter

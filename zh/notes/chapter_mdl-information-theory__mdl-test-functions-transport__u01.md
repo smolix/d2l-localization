@@ -1,0 +1,4 @@
+- `611c687f`: Remove spurious ASCII space between Chinese characters (§2.3)
+- `4a747d74`: Remove unmotivated '被' (§1.2)
+- `688c35cf`: Remove spurious space and restore full '柯西–施瓦茨不等式' (§2.3/§5)
+- `575e5de5`: Remove spurious spaces and restore full '柯西–施瓦茨不等式' (§2.3/§5)

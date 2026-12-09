@@ -1,0 +1,4 @@
+- `1bdba575`: Tier-1 eponym Cauchy–Schwarz -> 柯西–施瓦茨 (§5.3)
+- `61e61a8c`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `bec4deb2`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `059b19c9`: Drop 我们 on slide_text (§6)

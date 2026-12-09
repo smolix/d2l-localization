@@ -11,7 +11,7 @@
 我们从门控开始——它让网络学会保留什么——并回顾 2014 年的编码器-解码器，其单一状态向量形成了可供度量的瓶颈。随后三项变革让状态变得快速且具有选择性：可在所有位置上并行求值并与注意力对比耗时的线性更新（:numref:`subsec_linear-recurrence-cost`）；由连续时间离散化而来的多时间尺度衰减；以及让每个词元自行决定写入与遗忘程度的输入相关步长。将状态从向量扩展为矩阵，使其成为键值对的联想记忆，我们既能计算其容量，又能用 Delta 法则锐化其写入规则。最后，交错插入少量全注意力层即可恢复固定状态无法具备的精确回忆——这一混合模式已被多款生产级语言模型采纳 :cite:`Lieber.Lenz.Bata.ea.2024,Qwen.Team.2025`。
 
 <!--en:dfa95979-->
-初次阅读时，:numref:`sec_seq2seq`、:numref:`sec_ssm` 中的连续时间推导，以及 :numref:`sec_matrix-state` 与 :numref:`sec_deltanet` 中的分块算法可以先跳过。每项机制都将由专门隔离单一记忆能力的小型合成任务加以检验，而 :numref:`sec_gpt` 的字节级文本基准则检验每种混合器在语言建模上的表现。
+初次阅读时，:numref:`sec_seq2seq`、:numref:`sec_ssm` 中的连续时间推导，以及 :numref:`sec_matrix-state` 与 :numref:`sec_deltanet` 中的分块算法可以先跳过。每项机制都将由专门隔离单一记忆能力的小型合成任务检验，而 :numref:`sec_gpt` 的字节级文本基准则检验每种混合器在语言建模上的表现。
 
 <!--en:23491531-->
 状态空间模型与现代循环架构<br>**门控循环 · 并行结合扫描 · 结构化与选择性 SSM · 矩阵记忆 · Delta 法则 · 混合架构**
@@ -23,7 +23,7 @@
 [动机]{.kicker}
 
 <!--en:083abb07-->
-- **因果注意力（$O(T)$ KV 缓存）**：每词元存储 4 KB（$8$ 个 KV 头 $\times 128$ fp16），在 $T = 128\text{K}$ 时膨胀至每层 **$512\text{ MB}$**，且注意力打分需 $O(T^2 d)$ FLOPs。
+- **因果注意力（$O(T)$ KV 缓存）**：每词元存储 4 KB（$8$ 个 KV 头 $\times 128$ fp16），在 $T = 128\text{K}$ 时膨胀至每层 **$512\text{ MB}$**，且注意力评分需 $O(T^2 d)$ FLOPs。
 
 <!--en:c82e955b-->
 - **循环状态（$O(1)$ 内存）**：将历史压缩进固定的 **$2\text{ MB}$** 状态（Mamba-2，$d=4{,}096$），在 $T = 512$ 词元处与 KV 缓存交叉。
@@ -38,10 +38,10 @@
 [核心挑战]{.kicker}
 
 <!--en:7a0f3109-->
-- **障碍 1——$O(T)$ 顺序深度**：非线性 $\tanh(\mathbf{W}_{\textrm{hh}}\mathbf{h}_{t-1})$ 阻塞 GPU 并行度；仿射转移（§{sec_linear-recurrence}–§{num:sec_mamba}）可在 $O(\log_2 T)$ 轮并行扫描内完成。
+- **障碍 1——$O(T)$ 顺序深度**：非线性 $\tanh(\mathbf{W}_{\textrm{hh}}\mathbf{h}_{t-1})$ 阻塞 GPU 并行度；仿射转移（§{sec_linear-recurrence}～§{num:sec_mamba}）可在 $O(\log_2 T)$ 轮并行扫描内完成。
 
 <!--en:d6715935-->
-- **障碍 2——固定向量衰减**：一维状态 $\mathbf{h}_t \in \mathbb{R}^d$ 会模糊事实；多时间尺度 $\Delta_t$、矩阵状态 $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$ 与 Delta 法则（§{sec_ssm}–§{num:sec_deltanet}）引入键值对寻址。
+- **障碍 2——固定向量衰减**：一维状态 $\mathbf{h}_t \in \mathbb{R}^d$ 会模糊事实；多时间尺度 $\Delta_t$、矩阵状态 $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$ 与 Delta 法则（§{sec_ssm}～§{num:sec_deltanet}）引入键值对寻址。
 
 <!--en:3508a84f-->
 - **统一的状态空间视角**：每个混合器都包含**状态**、**写入更新**与**读出**。
@@ -53,10 +53,10 @@
 [本章路线图]{.kicker}
 
 <!--en:11633585-->
-- **从门控到线性扫描（§{sec_lstm}–§{num:sec_mamba}）**：从顺序 LSTM/GRU 门控与 Seq2Seq 瓶颈演进至并行 `minGRU` 扫描、多时间尺度 `S4D` 与选择性 `Mamba`。
+- **从门控到线性扫描（§{sec_lstm}～§{num:sec_mamba}）**：从顺序 LSTM/GRU 门控与 Seq2Seq 瓶颈演进至并行 `minGRU` 扫描、多时间尺度 `S4D` 与选择性 `Mamba`。
 
 <!--en:2157051e-->
-- **从向量到矩阵记忆（§{sec_matrix-state}–§{num:sec_deltanet}）**：将状态扩展为外积键值矩阵（`GLA`），并用在线先读后写误差校正（`GatedDeltaNet`）加以锐化。
+- **从向量到矩阵记忆（§{sec_matrix-state}～§{num:sec_deltanet}）**：将状态扩展为外积键值矩阵（`GLA`），并用在线先读后写误差校正（`GatedDeltaNet`）加以锐化。
 
 <!--en:be69c8fa-->
 - **稀疏注意力混合架构（§{sec_hybrids}）**：每 3 个循环层交错 1 个全注意力层，打破 Welch 重叠上限。
@@ -65,7 +65,7 @@
 ::: {.slide title="合成压力测试与语言基准"}
 
 <!--en:48261854-->
-[实证方法]{.kicker}
+[实验方法]{.kicker}
 
 <!--en:37e19683-->
 - **五项定向能力探针**：延迟回忆（半衰期视界）、字符串反转（每浮点数比特容量）、选择性复制（词元相关 $\Delta_t$）、联想回忆（Welch 秩上限）与键重绑定（Delta 法则擦除）。
@@ -80,13 +80,13 @@
 [学习指南]{.kicker}
 
 <!--en:778f6c8d-->
-- **核心架构主线**：沿 **§{sec_lstm}（门控）** $\to$ **§{sec_linear-recurrence}（线性循环与并行扫描）** $\to$ **§{sec_mamba}（选择性 SSM / Mamba）** $\to$ **§{sec_matrix-state}–§{num:sec_deltanet}（矩阵记忆与 DeltaNet）** $\to$ **§{sec_hybrids}（混合架构）** 推进。
+- **核心架构主线**：沿 **§{sec_lstm}（门控）** $\to$ **§{sec_linear-recurrence}（线性循环与并行扫描）** $\to$ **§{sec_mamba}（选择性 SSM / Mamba）** $\to$ **§{sec_matrix-state}～§{num:sec_deltanet}（矩阵记忆与 DeltaNet）** $\to$ **§{sec_hybrids}（混合架构）** 推进。
 
 <!--en:09476881-->
 - **历史与信息论基础（§{sec_seq2seq}）**：重温 2014 年编码器-解码器与翻译指标（`chrF`、`BLEU`），度量单一状态向量随输入增长而饱和的速度。
 
 <!--en:303c4c1a-->
-- **初读可暂缓的数学推导**：**§{sec_ssm}** 中的连续时间零阶保持离散化，以及 **§{sec_matrix-state}–§{num:sec_deltanet}** 中的块半可分分块算法。
+- **初读可暂缓的数学推导**：**§{sec_ssm}** 中的连续时间零阶保持离散化，以及 **§{sec_matrix-state}～§{num:sec_deltanet}** 中的块半可分分块算法。
 
 <!--en:8560637e-->
 - **受控代码对比**：每种混合器都接入采用 LeCun 初始化的同一前置规范化残差 `SeqLM` 骨干，使差异仅反映序列混合器本身。

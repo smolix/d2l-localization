@@ -1,0 +1,21 @@
+- `d37088af`: Align 'logistic-regression step' with 逻辑回归 (matching further-reading.md)
+- `331c5c23`: §7.1: latent variable -> 潜在变量
+- `4e6b54b8`: §7.1: latent variable -> 潜在变量
+- `6cfad6c8`: Align 'with equal weight' with 权重
+- `f689ab33`: §7.1: latent variable -> 潜在变量
+- `7663dd9c`: §7.1: latent variable -> 潜在变量
+- `2cb0e85b`: §7.1: latent variable -> 潜在变量
+- `f2960c5f`: §2.3: move parenthetical outside **...**
+- `f4fd6c32`: §2.3: move parenthetical outside **...**; §7.1: image patch -> 图像块; §7.1: latent space -> 潜在空间
+- `17e6e862`: §7.1: image patch -> 图像块
+- `1b7a5132`: §6: concise impersonal slide register (drop 我们)
+- `1b7a5132-2`: §6: concise impersonal slide register (drop 我们)
+- `c75a42b1`: §7.1: latent variable -> 潜在变量
+- `672be39e`: §7.1: latent variable -> 潜在变量
+- `c36c9bf1`: §7.1: image patch -> 图像块
+- `e7534d5d`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `2456dca4`: §6: concise impersonal slide register (drop 你)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `ef20a051`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `23db34b8`: §6: Concept Check answer header -> **答案**：
+- `7be03784`: §7.1: image patch -> 图像块

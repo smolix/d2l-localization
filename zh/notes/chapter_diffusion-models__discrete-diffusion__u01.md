@@ -1,0 +1,9 @@
+- `26a59434`: §3.2/§12.7: masked language model -> 掩蔽语言模型
+- `3c1676ba`: §1.1: remove empty 加以 wrapper
+- `44d7502f`: §2.3/§5: move theorem title parenthetical outside **...**
+- `1acf3433`: §2.3: place Chinese full stop outside *...*
+- `bf6e837c`: §2.3/§5: move proposition parenthetical outside **...**
+- `e834479c`: §3.2/§12.7: masked language model -> 掩蔽语言模型
+- `e87b8afb`: §1.1: remove empty 进行 wrapper
+- `8f35283e`: §1.1: trim calqued possessive 我们的
+- `ea924ed9`: §2.3: place Chinese quotation marks outside *...*

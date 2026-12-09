@@ -2,7 +2,7 @@
 # 线性分类
 
 <!--en:0bb62bb9-->
-在 :numref:`chap_regression` 中，我们的目标是预测连续量，例如房屋售价。但许多任务要求预测的是离散类别：网店目录中的一张照片拍的是衬衫、外套或凉鞋，绝不可能是某种商品的“5.5”。如果只是把类别编号为 1 到 10 再套用线性回归，效果会非常糟糕——这会强行施加人为的顺序（仿佛套衫正好介于裤子和连衣裙之间），同时也让模型无法表达经过校准的不确定性（“最可能是衬衫，也可能是套衫”）。
+在 :numref:`chap_regression` 中，目标是预测连续量，例如房屋售价。但许多任务要求预测离散类别：网店目录中的一张照片拍的是衬衫、外套或凉鞋，绝不可能是某种商品的“5.5”。如果只是把类别编号为 1 到 10 再套用线性回归，效果会非常糟糕——这会强行施加人为的顺序（仿佛套衫正好介于裤子和连衣裙之间），同时也让模型无法表达经过校准的不确定性（“最可能是衬衫，也可能是套衫”）。
 
 <!--en:586df2de-->
 令人欣慰的是，回归训练的几乎整套基础设施——小批量数据加载器、向量化前向传播、自动微分和小批量 SGD——都可以直接沿用到*分类*（classification）任务中。需要改变的只有三个要素：用*独热向量*（one-hot vector）表示无序类别；为每个类别计算一个线性分数（*logit*，对数几率，即未规范化的预测分数）并通过 *softmax* 函数将其归一化为概率分布；用*交叉熵损失*（cross-entropy loss）取代平方误差（它由类别标签模型下的最大似然导出，正如平方误差源于高斯噪声）。本书中几乎所有神经分类器，一直到大语言模型，都以这个 softmax 层收尾，并在这一损失下训练。
@@ -11,7 +11,7 @@
 我们首先形式化定义 softmax 回归和交叉熵损失，推导其残差梯度 $\hat{\mathbf{y}} - \mathbf{y}$，并将其与 Shannon 的信息论联系起来（:numref:`sec_softmax`）。接着构建可复用的 `FashionMNIST` 图像流水线（:numref:`sec_fashion_mnist`），并给出 softmax 回归的从零开始实现与简洁实现（:numref:`sec_softmax_scratch`），利用混淆矩阵和学得的 $28 \times 28$ 模板诊断错误，同时借助融合的 log-sum-exp 损失解决浮点数上溢与下溢问题。
 
 <!--en:3a0e3086-->
-分类与回归差异最显著之处在于*评估*与*部署*，这也是本章后半部分的主题。当正例稀少或各类错误代价不等时，原始准确率会产生误导，由此引出精确率、召回率、代价敏感阈值以及校准诊断（:numref:`sec_classification`）。即使类别均衡，有限测试集也存在统计误差棒，反复复用测试集会不断削弱其效力，从而引出霍夫丁界、自适应过拟合与 Vapnik–Chervonenkis（VC）理论（:numref:`chap_classification_generalization`）。最后，:numref:`sec_environment-and-distribution-shift` 探讨部署数据偏离训练分布时的后果，并介绍基于重要性加权的协变量偏移校正、基于混淆矩阵的标签偏移估计，以及抵御失控反馈循环的方法。
+分类与回归差异最显著之处在于*评估*与*部署*，这也是本章后半部分的主题。当正例稀少或各类错误代价不等时，原始准确率会产生误导，由此引出精确率、召回率、代价敏感阈值以及校准诊断（:numref:`sec_classification`）。即使类别均衡，有限测试集也存在统计误差棒，反复复用测试集会不断削弱其效力，从而引出霍夫丁界、自适应过拟合与 Vapnik–Chervonenkis（VC）理论（:numref:`chap_classification_generalization`）。最后，:numref:`sec_environment-and-distribution-shift` 探讨部署数据偏离训练分布时的后果，并介绍基于重要性加权的协变量偏移纠正、基于混淆矩阵的标签偏移估计，以及抵御失控反馈循环的方法。
 
 <!--en:53a3d02e-->
 用于分类的线性神经网络：从 logit 到可信决策<br>**独热标签 · softmax · 交叉熵 · Fashion-MNIST · 校准 · 泛化 · 分布偏移**
@@ -53,7 +53,7 @@
 - **相同的残差梯度形式**：logit 梯度化简为 $\nabla_{\mathbf{o}}\, l = \hat{\mathbf{y}} - \mathbf{y}$（预测减目标）。
 
 <!--en:5ae0c3fe-->
-::: {.slide title="第 §{num:chap_classification} 章架构与路线图"}
+::: {.slide title="第 §{num:chap_classification} 章路线图"}
 
 <!--en:99e0030a-->
 [本章路线图]{.kicker}
@@ -65,7 +65,7 @@
 - **模型与流水线**（§{sec_softmax}–§{sec_softmax_scratch}）：softmax 概率、交叉熵损失、Fashion-MNIST `DataModule`（$60\text{k} + 10\text{k}$ 件服饰）、`Classifier` 基类、$10\times 10$ 混淆矩阵与融合 LogSumExp 损失。
 
 <!--en:7f5ddf9f-->
-- **决策、界与偏移**（§{sec_classification}–§{sec_environment-and-distribution-shift}）：精确率/召回率、贝叶斯代价阈值、ECE 校准、测试集误差棒（$\le 0.5/\sqrt{n}$）、自适应过拟合、VC 维以及协变量/标签偏移校正。
+- **决策、界与偏移**（§{sec_classification}–§{sec_environment-and-distribution-shift}）：精确率/召回率、贝叶斯代价阈值、ECE 校准、测试集误差棒（$\le 0.5/\sqrt{n}$）、自适应过拟合、VC 维以及协变量/标签偏移纠正。
 
 <!--en:268ead54-->
 ::: {.slide title="贯通全章的实证基准"}
@@ -101,4 +101,4 @@
 3. **评估精度**：若两个模型在 $10{,}000$ 张图像的测试集上准确率约 $83\%$ 且相差 $0.3$ 个百分点，该差距在统计上能与抽样噪声区分开吗？
 
 <!--en:c5f3f3eb-->
-**答案**：**(1)** $q = 10$ 个类别各自都需要独立的 $784$ 像素权重向量 $\mathbf{w}_j$ 与偏置 $b_j$ 来为第 $j$ 类打分（$784 \times 10 + 10 = 7{,}850$）。**(2)** `float32` 在 $\exp(88.7) \approx 3.4 \times 10^{38}$ 附近上溢为 `inf`，使比值变为 $\infty / \infty = \texttt{NaN}$；先减去 $\max_k o_k = 1000$ 可使所有指数 $\le 0$。**(3)** 不能：当 $\epsilon = 0.17$、$n = 10{,}000$ 时，单个模型的标准误为 $\sqrt{0.17 \times 0.83 / 10{,}000} \approx 0.38$ 个百分点（$95\%$ 置信半径为 $\pm 0.74$ 个百分点）。
+**答案**：**(1)** $q = 10$ 类各需独立的 $784$ 维权重向量 $\mathbf{w}_j$ 与偏置 $b_j$ 为第 $j$ 类打分（$784 \times 10 + 10 = 7{,}850$）。**(2)** `float32` 在 $\exp(88.7) \approx 3.4 \times 10^{38}$ 上溢为 `inf`，比值变 $\infty / \infty = \texttt{NaN}$；先减 $\max_k o_k = 1000$ 使指数 $\le 0$。**(3)** 不能：$\epsilon = 0.17$、$n = 10{,}000$ 时单模型标准误为 $\sqrt{0.17 \times 0.83 / 10{,}000} \approx 0.38$ 个百分点（$95\%$ 半径 $\pm 0.74$ 个百分点）。

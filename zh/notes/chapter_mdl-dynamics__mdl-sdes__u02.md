@@ -1,0 +1,4 @@
+- `7cf34bb8`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `f76364ea`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `b9dfa6b4`: §1.2 Replace light-verb '进行计算' with '做微积分运算'
+- `7e9636b5`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header

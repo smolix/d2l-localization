@@ -53,10 +53,10 @@
 ![$[0,2]$ 上 $f(x)=x/(1+x^2)$ 下方的左端点矩形，薄片宽度分别为 $\epsilon=0.5$、$0.2$ 和 $0.05$。每片取 $f$ 在其左端点的高度，当 $\epsilon\to0$ 时矩形和趋近于面积 $\tfrac12\log 5$。](../img/mdl-cal-riemann.svg)
 
 <!--en:33d74fb0-->
-左端点和收敛到 $\tfrac12\log5$ 有多快？对于 $[0,1]$ 上的 $x^2$，误差是 $\tfrac1{2N}=\tfrac\epsilon2$。如果一阶收敛具有普遍性，将薄片变薄十倍应使误差缩小十倍。让我们将误差与 $0.2\,\epsilon$ 并排打印出来检验。
+左端点和收敛到 $\tfrac12\log5$ 有多快？对于 $[0,1]$ 上的 $x^2$，误差是 $\tfrac1{2N}=\tfrac\epsilon2$。如果一阶收敛具有普遍性，将薄片宽度缩至十分之一应使误差也缩至十分之一。让我们将误差与 $0.2\,\epsilon$ 并排打印出来检验。
 
 <!--en:2246bccb-->
-$\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于真实值。常数 $0.2$ 恰好是 $f(2)-f(0)=0.4$ 的一半。这绝非巧合，一旦基本定理就位，我们就会推导出它背后的公式。
+$\epsilon$ 每缩至十分之一，误差也随之缩至十分之一，且每个和都低于真实值。常数 $0.2$ 恰好是 $f(2)-f(0)=0.4$ 的一半。这绝非巧合，一旦基本定理就位，我们就会推导出它背后的公式。
 
 <!--en:20ce65d1-->
 ### 有向面积
@@ -95,7 +95,7 @@ $\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于
 ![$f(y)=y/(1+y^2)$ 从 $a=0$ 到 $x=1.2$ 的累积面积 $F(x)$（浅色），以及移至 $x+\epsilon$ 新增的细条（深色）。该细条接近高为 $f(x)$ 的虚线矩形，因此 $F(x+\epsilon)-F(x)\approx\epsilon f(x)$。](../img/mdl-cal-ftc-sliver.svg)
 
 <!--en:e11e10e8-->
-**定理（微积分基本定理）**。*设 $f$ 在 $[a,b]$ 上黎曼可积，令 $F(x)=\int_a^x f(y)\,dy$，且设 $f$ 在点 $x\in(a,b)$ 处连续。则 $F$ 在 $x$ 处可微，且*
+**定理**（微积分基本定理）。*设 $f$ 在 $[a,b]$ 上黎曼可积，令 $F(x)=\int_a^x f(y)\,dy$，且设 $f$ 在点 $x\in(a,b)$ 处连续。则 $F$ 在 $x$ 处可微，且*
 
 <!--en:168c283b-->
 *用语言来说，面积累积的速率等于曲线当前的高度。*
@@ -266,7 +266,7 @@ $\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于
 在局部，光滑非线性映射看起来像线性映射，其雅可比矩阵充当线性近似；体积缩放因子只是随位置变化。设 $\Omega\subseteq\mathbb{R}^n$ 为开集，且 $\boldsymbol{\phi}:\Omega\to\mathbb{R}^n$ 是到其像上的 **$C^1$-微分同胚**（diffeomorphism）：$\boldsymbol{\phi}$ 连续可微、单射，且其雅可比矩阵 $\mathbf J_{\boldsymbol\phi}$（见 :numref:`sec_mdl-matrix-calculus` 中的偏导数矩阵）在 $\Omega$ 上处处满足 $\det\mathbf J_{\boldsymbol\phi}(\mathbf{x})\neq 0$。单射性防止映射把空间折叠到自身之上，非零行列式防止它把区域压扁到更低维度。在这些条件下，对任意绝对可积的 $f$，有
 
 <!--en:584659ed-->
-位于 $\mathbf x$ 处、体积为 $d\mathbf x$ 的无穷小立方体被映射到 $\mathbf y=\boldsymbol\phi(\mathbf x)$ 处体积为 $|\det\mathbf J_{\boldsymbol\phi}(\mathbf x)|\,d\mathbf x$ 的无穷小平行多面体，雅可比行列式正是针对这种局部形变对被积函数所做的校正。:numref:`fig_mdl-cov-jacobian` 将一维与二维图景并排展示。
+位于 $\mathbf x$ 处、体积为 $d\mathbf x$ 的无穷小立方体映射为 $\mathbf y=\boldsymbol\phi(\mathbf x)$ 处体积为 $|\det\mathbf J_{\boldsymbol\phi}(\mathbf x)|\,d\mathbf x$ 的无穷小平行多面体，雅可比行列式正是针对这种局部形变对被积函数所做的校正。:numref:`fig_mdl-cov-jacobian` 将一维与二维图景并排展示。
 
 <!--en:6c4f198b-->
 ![左：一维换元将长度为 $\epsilon$ 的线段缩放 $u'(x)$ 倍。右：在二维中，线性映射 $\boldsymbol\phi$ 将单位正方形映为平行四边形，其面积正是体积因子 $|\det\mathbf J_{\boldsymbol\phi}|$。](../img/mdl-cal-cov-jacobian.svg)
@@ -429,7 +429,7 @@ $\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于
 [收敛速率]{.kicker}
 
 <!--en:fcb33cec-->
-在贯穿全节的积分 $\int_0^2 \frac{x}{1 + x^2}\,dx = \tfrac{1}{2}\log 5 \approx 0.804719$ 上，将薄片宽度 $\epsilon$ 缩小十倍会使左端点和误差缩小十倍：
+在贯穿全节的积分 $\int_0^2 \frac{x}{1 + x^2}\,dx = \tfrac{1}{2}\log 5 \approx 0.804719$ 上，将薄片宽度 $\epsilon$ 缩至十分之一，左端点和误差也随之缩至十分之一：
 
 <!--en:f234c9c0-->
 **为何误差等于 $\tfrac{\epsilon}{2}(f(a) - f(b)) = -0.2\epsilon$**：将每个左端点矩形上方的高出三角形 $\tfrac{\epsilon^2}{2}f'(x_i)$ 求和，得到 $\tfrac{\epsilon}{2}\int_a^b f'(x)\,dx = \tfrac{\epsilon}{2}(f(b) - f(a))$。
@@ -472,7 +472,7 @@ $\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于
 [面积累积速率]{.kicker}
 
 <!--en:c5b466c7-->
-- **定理（FTC 第一部分）**：设 $f$ 在 $[a, b]$ 上黎曼可积，定义 $F(x) = \int_a^x f(y)\,dy$。在 $f$ 连续的任意内点 $x \in (a, b)$ 处，$F$ 可微且
+- **定理**（FTC 第 1 部分）：设 $f$ 在 $[a, b]$ 上黎曼可积，定义 $F(x) = \int_a^x f(y)\,dy$。在 $f$ 连续的任意内点 $x \in (a, b)$ 处，$F$ 可微且
   $$\frac{dF}{dx}(x) = f(x)$$
 
 <!--en:cce2750c-->
@@ -487,7 +487,7 @@ $\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于
 [计算积分]{.kicker}
 
 <!--en:a4e99498-->
-- **求值法则（FTC 第二部分）**：若 $f$ 在 $[a, b]$ 上连续且对**所有** $x \in [a, b]$ 有 $G'(x) = f(x)$，则 $\int_a^b f(x)\,dx = G(b) - G(a)$。
+- **求值法则**（FTC 第 2 部分）：若 $f$ 在 $[a, b]$ 上连续且对**所有** $x \in [a, b]$ 有 $G'(x) = f(x)$，则 $\int_a^b f(x)\,dx = G(b) - G(a)$。
 
 <!--en:da638df0-->
 - **贯穿例**：$\int_0^2 \frac{x}{1+x^2}\,dx = [\tfrac{1}{2}\log(1+x^2)]_0^2 = \tfrac{1}{2}\log 5$。
@@ -553,7 +553,7 @@ $\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于
   $$\int_{u(a)}^{u(b)} f(y)\,dy = \int_a^b f(u(x))\,\frac{du}{dx}\,dx$$
 
 <!--en:e4d8fa37-->
-- **几何拉伸因子 $du/dx$**：位于 $x$ 处宽为 $\epsilon$ 的薄片被映射到 $y = u(x)$ 处宽约 $\Delta y \approx u'(x)\epsilon$、高为 $f(u(x))$ 的像薄片。
+- **几何拉伸因子 $du/dx$**：位于 $x$ 处宽为 $\epsilon$ 的薄片映射为 $y = u(x)$ 处宽约 $\Delta y \approx u'(x)\epsilon$、高为 $f(u(x))$ 的像薄片。
 
 <!--en:d3a0c459-->
 - **示例**：在 $\int_0^1 x e^{-x^2}\,dx$ 中，令 $y = u(x) = x^2$（$dy = 2x\,dx$）恰好提供导数因子 $u'(x)$，得到 $\tfrac{1}{2}\int_0^1 e^{-y}\,dy = \tfrac{1 - e^{-1}}{2} \approx 0.316$。
@@ -628,7 +628,7 @@ $\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于
 [√(2π) 归一化常数]{.kicker}
 
 <!--en:b29c4bfb-->
-由于 $e^{-x^2}$ 没有初等原函数，我们将 $I = \int_{-\infty}^\infty e^{-x^2}\,dx$ 平方化为二重积分并切换到极坐标 $\boldsymbol{\phi}(r, \theta) = (r\cos\theta, r\sin\theta)$：
+由于 $e^{-x^2}$ 没有初等原函数，可将 $I = \int_{-\infty}^\infty e^{-x^2}\,dx$ 平方化为二重积分并切换到极坐标 $\boldsymbol{\phi}(r, \theta) = (r\cos\theta, r\sin\theta)$：
 
 <!--en:4676b943-->
 - **1. 平方并合并（Fubini）**：$I^2 = \iint_{\mathbb{R}^2} e^{-x^2-y^2}\,dx\,dy$。
@@ -654,13 +654,13 @@ $\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于
 尽管左端点法则通常是 $O(\epsilon)$ 精度，为何在 $[-b, b]^2$ 上取 $\epsilon = 0.01$ 的二维网格和能与 $\pi\operatorname{erf}(b)^2$ 吻合到 6 位数字？对于对称区间 $[-b, b]$ 上的偶被积函数，一阶偏差 $\tfrac{\epsilon}{2}(f(-b) - f(b))$ 恒等抵消为零。
 
 <!--en:a165e868-->
-::: {.slide title="概念检验：积分学"}
+::: {.slide title="概念自测：积分学"}
 
 <!--en:b6d9a92f-->
-[检验理解]{.kicker}
+[复习与练习]{.kicker}
 
 <!--en:f1702164-->
-检验你对微积分基本定理、变量替换与高斯矩的理解：
+检验对微积分基本定理、变量替换与高斯矩的理解：
 
 <!--en:d7287dae-->
 1. **作为积分的 GELU 与 ReLU**：设 $\phi(t) = \frac{1}{\sqrt{2\pi}}e^{-t^2/2}$ 为标准正态密度，$\Phi(x) = \int_{-\infty}^x \phi(t)\,dt$ 为其累积分布函数。利用基本定理与乘积法则，$\mathrm{GELU}$ 激活函数 $\mathrm{GELU}(x) = x\Phi(x)$ 的导数是什么？
@@ -672,7 +672,7 @@ $\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于
 3. **多元高斯归一化常数**：对于 $d$ 维协方差矩阵 $\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}^\top$（$\det \mathbf{L} > 0$），利用 $\mathbf{x} = \mathbf{L}\mathbf{z}$ 计算 $\int_{\mathbb{R}^d} \exp(-\tfrac{1}{2}\mathbf{x}^\top\boldsymbol{\Sigma}^{-1}\mathbf{x})\,d\mathbf{x}$。
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:8f1e644c-->
 1. 由基本定理，$\Phi'(x) = \phi(x)$，因此乘积法则给出 $\mathrm{GELU}'(x) = \Phi(x) + x\phi(x)$。

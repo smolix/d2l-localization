@@ -1,0 +1,2 @@
+- `f452c86c`: Trim empty 进行比较 -> 比较 and harmonize 软阈值化 across chapter
+- `e208cbb4`: Include 范数 per glossary and avoid 缩小了多少倍 (§4)

@@ -1,0 +1,3 @@
+- `2ee9485f`: §4 avoid 缩减 N 倍
+- `7e974109`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `baa5f505`: §9.1 concise impersonal slide register (omit 我们/你)

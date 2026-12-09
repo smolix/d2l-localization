@@ -26,7 +26,7 @@
 1. **数据并行**（DDP）在每块 GPU 上复制整份模型，给每块卡喂入批量的不同切片，并在每次反向传播后平均梯度。只要模型、梯度与优化器状态能装入单卡，它就是正确选择。
 
 <!--en:e2839387-->
-1. **全分片数据并行**（FSDP）即 ZeRO 家族的第 3 阶段，将参数、梯度与优化器状态分片到各 GPU 上，仅在某层实际参与计算时收集该层参数（:numref:`subsec_mgp-fsdp`）。它将单卡状态显存除以 GPU 数量，通信量约为 DDP 的 1.5 倍。
+1. **完全分片数据并行**（FSDP）即 ZeRO 家族的第 3 阶段，将参数、梯度与优化器状态分片到各 GPU 上，仅在某层实际参与计算时收集该层参数（:numref:`subsec_mgp-fsdp`）。它将单卡状态显存除以 GPU 数量，通信量约为 DDP 的 1.5 倍。
 
 <!--en:2d06d5b3-->
 1. **张量并行、流水线并行、上下文并行与专家并行**分别切分单个网络层、连续多层组成的阶段、序列维度以及混合专家模型的各个专家（:numref:`sec_moe`）。大型系统会同时组合其中多种策略，因为单一维度无法无限扩展。
@@ -44,7 +44,7 @@
 阶梯上的每一级都遵守同一条恒等式：优化器看到的批量大小为
 
 <!--en:00a1b670-->
-即单卡批量乘以数据并行进程数再乘以每次优化器更新累积的微批量数。因此，改变 GPU 数量而不相应调整单卡批量或学习率，实际上改变了优化问题本身。关于数据还有两条准则：分布式采样器不得重复样本，评测时必须按正确分母汇总指标。违反任一条，都是多卡训练报告出不同准确率的常见原因。
+即单卡批量大小乘以数据并行进程数再乘以每次优化器更新累积的微批量数。因此，改变 GPU 数量而不相应调整单卡批量大小或学习率，实际上改变了优化问题本身。关于数据还有两条准则：分布式采样器不得重复样本，评测时必须按正确分母汇总指标。违反任一条，都是多卡训练报告出不同准确率的常见原因。
 
 <!--en:1b9865b8-->
 ### 训练显存
@@ -83,19 +83,19 @@
 **Megatron Core 与 TorchTitan**。面向大规模预训练的框架。NVIDIA 的 Megatron Core 实现了张量、流水线、上下文与专家并行并支持 FP8/FP4 训练，Megatron-LM 是其参考训练栈。TorchTitan 则是 PyTorch 原生对应方案：一个精炼的参考栈，将 FSDP2 与张量、流水线、上下文及专家并行组合在一起，内置 Llama 3 405B 与 DeepSeek-V3 等模型定义，并公开了最高 512 卡的实测数据。两者都适合需要同时启用多种并行形式的超大规模模型。
 
 <!--en:55007933-->
-**微调前端**。Unsloth 起步于通过融合核函数加速单卡 LoRA/QLoRA，如今也覆盖全量微调、GRPO 与多 GPU，实际加速幅度取决于模型、序列长度与硬件。Axolotl 通过单份 YAML 文件驱动单节点或多节点上的全量与参数高效微调，支持 FSDP2 与 DeepSpeed 后端。LLaMA-Factory 覆盖相似范围并提供网页界面。PyTorch 团队的 `torchtune` 已于 2025 年停止活跃开发。
+**微调前端**。Unsloth 起步于通过融合内核加速单卡 LoRA/QLoRA，如今也覆盖全量微调、GRPO 与多 GPU，实际加速幅度取决于模型、序列长度与硬件。Axolotl 通过单份 YAML 文件驱动单节点或多节点上的全量与参数高效微调，支持 FSDP2 与 DeepSpeed 后端。LLaMA-Factory 覆盖相似范围并提供网页界面。PyTorch 团队的 `torchtune` 已于 2025 年停止活跃开发。
 
 <!--en:dc2faa5a-->
-**JAX**。MaxText 是在 TPU 与 GPU 上进行预训练与后训练的参考栈。基于 Levanter 训练的 Marin 全程记录从原始数据到最终模型的完整训练轨迹（包括失败实验），并公开代码、数据流水线与日志供社区复现。
+**JAX**。MaxText 是面向 TPU 与 GPU 预训练与后训练的参考栈。基于 Levanter 训练的 Marin 全程记录从原始数据到最终模型的完整训练轨迹（包括失败实验），并公开代码、数据流水线与日志供社区复现。
 
 <!--en:7c97c656-->
-**强化学习后训练**。veRL 将 FSDP、FSDP2 或 Megatron 训练与 vLLM 或 SGLang 的 rollout 生成结合起来；OpenRLHF 则构建于 Ray、DeepSpeed 与 vLLM 之上。
+**强化学习后训练**。veRL 将 FSDP、FSDP2 或 Megatron 训练与 vLLM 或 SGLang 的推演（rollout）生成结合起来；OpenRLHF 则构建于 Ray、DeepSpeed 与 vLLM 之上。
 
 <!--en:d0d1298e-->
 ### 按规模选择工具
 
 <!--en:9ff3d72f-->
-:按规模划分的训练工具（截至 2026 年 11 月）
+: 按规模划分的训练工具（截至 2026 年 11 月）
 
 <!--en:a4983b78-->
 | 规模 | 典型任务 | 推荐工具 |
@@ -196,16 +196,16 @@
 [讨论](https://d2l.discourse.group/t/36846)
 
 <!--en:4b9e61de-->
-分布式模型训练：DDP、FSDP/ZeRO、3D 并行与容错<br>**扩展阶梯 · DDP vs. FSDP2 · 张量与流水线并行 · 全局批量不变量 · 显存分片 · ZeRO-Offload · 原子检查点**
+分布式模型训练：DDP、FSDP/ZeRO、3D 并行与容错<br>**扩展阶梯 · DDP 与 FSDP2 · 张量与流水线并行 · 全局批量不变量 · 显存分片 · ZeRO-Offload · 原子检查点**
 
 <!--en:4333579a-->
 ::: {.slide title="为何单加速器训练会撞墙"}
 
 <!--en:e02fdbdc-->
-[研究动机]{.kicker}
+[动机]{.kicker}
 
 <!--en:a10504d6-->
-- **7B 单卡显存墙（$112\text{ GB}$）**：混合精度 Adam 需保存 BF16 权重（$14\text{ GB}$）、BF16 梯度（$14\text{ GB}$）、FP32 主权重（$28\text{ GB}$）与 FP32 Adam $m, v$（$56\text{ GB}$）——尚未存下激活值就已超出 $80\text{ GB}$ H100。
+- **7B 单卡显存墙**（$112\text{ GB}$）：混合精度 Adam 需保存 BF16 权重（$14\text{ GB}$）、BF16 梯度（$14\text{ GB}$）、FP32 主权重（$28\text{ GB}$）与 FP32 Adam $m, v$（$56\text{ GB}$）——尚未存下激活值就已超出 $80\text{ GB}$ H100。
 
 <!--en:010aba3a-->
 - **四个切分维度**：切分批量（DDP）、训练状态（FSDP/ZeRO）、层矩阵/阶段（TP/PP）或序列/专家（CP/EP）。
@@ -226,25 +226,25 @@
 1. **单加速器基线**：验证损失收敛、tok/s 吞吐量、峰值显存与检查点恢复。
 
 <!--en:049fa70e-->
-2. **数据并行（DDP）**：每卡复制完整模型、切分批量，每步对梯度做一次 `all_reduce`。只要状态装得进单卡就始终用 DDP。
+2. **数据并行**（DDP）：每卡复制完整模型、切分批量，每步对梯度做一次 `all_reduce`。只要状态装得进单卡就始终用 DDP。
 
 <!--en:021cf049-->
-3. **全分片数据并行（FSDP / ZeRO-3）**：将参数、梯度与优化器状态分片到 $W$ 块 GPU；计算时按层 `all_gather`（通信量为 DDP 的 $\sim 1.5\times$）。
+3. **完全分片数据并行**（FSDP / ZeRO-3）：将参数、梯度与优化器状态分片到 $W$ 块 GPU；计算时按层 `all_gather`（通信量为 DDP 的 $\sim 1.5\times$）。
 
 <!--en:e65169f9-->
-4. **组合 3D/4D 并行（TP / PP / CP / EP）**：当单层或激活值超出单卡容量时，切分单个层、层阶段、序列或专家。
+4. **组合 3D/4D 并行**（TP / PP / CP / EP）：当单层或激活值超出单卡容量时，切分单个层、层阶段、序列或专家。
 
 <!--en:7a5961de-->
-::: {.slide title="数据并行（DDP）vs. FSDP2 / NamedSharding"}
+::: {.slide title="数据并行（DDP）与 FSDP2 / NamedSharding"}
 
 <!--en:4fe76198-->
 [第 2 级与第 3 级]{.kicker}
 
 <!--en:2b492f7e-->
-- **第 2 级：DDP（`DistributedDataParallel`）**：在每块 GPU 复制全部 $16N$ 状态，通过 `all_reduce` 平均分桶梯度（通信量 $\approx 2S$）；状态装得下时的最佳选择。
+- **第 2 级：DDP**（`DistributedDataParallel`）：在每块 GPU 复制全部 $16N$ 状态，通过 `all_reduce` 平均分桶梯度（通信量 $\approx 2S$）；状态装得下时的最佳选择。
 
 <!--en:8969e8c6-->
-- **第 3 级：FSDP2（`fully_shard` / `DTensor` 与 JAX `NamedSharding`）**：将参数、梯度与 Adam 矩除以 $W$（$16N/W$），并重叠逐层 `all_gather` 与 `reduce_scatter`（通信量 $\approx 3S = 1.5\times$ DDP）。
+- **第 3 级：FSDP2**（`fully_shard` / `DTensor` 与 JAX `NamedSharding`）：将参数、梯度与 Adam 矩除以 $W$（$16N/W$），并重叠逐层 `all_gather` 与 `reduce_scatter`（通信量 $\approx 3S = 1.5\times$ DDP）。
 
 <!--en:feb12591-->
 ::: {.slide title="张量、流水线、上下文与专家并行"}
@@ -253,19 +253,19 @@
 [第 4 级：模型与序列维度]{.kicker}
 
 <!--en:7dd7bf96-->
-- **层内切分 vs. 层间切分**：张量并行（TP）切分每个块内部的矩阵（关键路径上每层 2 次集合通信），而流水线并行（PP）仅在阶段边界点对点传递激活值。
+- **层内切分与层间切分**：张量并行（TP）切分每个块内部的矩阵（关键路径上每层 2 次集合通信），而流水线并行（PP）仅在阶段边界点对点传递激活值。
 
 <!--en:5faef273-->
-- **硬件拓扑准则（*Ultra-Scale Playbook*）**：将高频的 **TP 留在 8 卡 NVLink 节点内**（$450\text{--}900\text{ GB/s}$；跨节点拉长 TP 会损失 $-43\%$），跨节点则用 **PP + FSDP/DDP** 扩展。
+- **硬件拓扑准则**（*Ultra-Scale Playbook*）：将高频 **TP 留在 8 卡 NVLink 节点内**（$450\text{--}900\text{ GB/s}$；跨节点拉长 TP 会损失 $-43\%$），跨节点则用 **PP + FSDP/DDP** 扩展。
 
 <!--en:83d4d72a-->
-::: {.slide title="流水线调度：GPipe vs. 1F1B 气泡与显存"}
+::: {.slide title="流水线调度：GPipe 与 1F1B 气泡及显存"}
 
 <!--en:b208fad1-->
 [流水线机制]{.kicker}
 
 <!--en:a9bf4ba1-->
-- **GPipe（先全部 $m$ 次前向，再全部 $m$ 次反向）**：需要 $m \gg p$ 才能压缩气泡，迫使第 1 阶段同时保存**全部 $m$ 个微批量的激活值**（$O(m)$ 显存）。
+- **GPipe**（先全部 $m$ 次前向，再全部 $m$ 次反向）：需要 $m \gg p$ 才能压缩气泡，迫使第 1 阶段同时保存**全部 $m$ 个微批量的激活值**（$O(m)$ 显存）。
 
 <!--en:1d99dac9-->
 - **1F1B 调度**：预热后交替执行 1 次前向与 1 次反向，在保持相同 $(p-1)/m$ 气泡的同时将活跃激活值封顶在 **$\le p$ 个微批量**。
@@ -304,7 +304,7 @@
 单卡峰值显存等于模型状态、保留的激活值、临时通信缓冲区与分配器碎片之和：
 
 <!--en:c26dbe97-->
-- **7B 模型的混合精度 Adam 状态（$16\text{ B/param} = 112\text{ GB}$）**：
+- **7B 模型的混合精度 Adam 状态**（$16\text{ B/param} = 112\text{ GB}$）：
   - BF16 参数：$2N = 14\text{ GB}$
   - BF16 梯度：$2N = 14\text{ GB}$
   - FP32 主参数：$4N = 28\text{ GB}$
@@ -314,7 +314,7 @@
 - **动态项**：激活值随 $B_{\text{device}} \times T$ 线性增长，集合通信暂存缓冲区再占 $4\text{--}8\text{ GiB}$。
 
 <!--en:966b2c09-->
-::: {.slide title="单卡显存建模：DDP vs. FSDP" layout="tight"}
+::: {.slide title="单卡显存建模：DDP 对比 FSDP" layout="tight"}
 
 <!--en:866d757c-->
 [可执行显存模型]{.kicker}
@@ -323,16 +323,16 @@
 即便略去 $28\text{ GB}$ 主权重副本（$84\text{ GiB}$ 状态 $+ 18\text{ GiB}$ 激活值 $+ 5\text{ GiB}$ 临时缓冲区），估算脚本仍清晰揭示为何 DDP 无法在 80 GB GPU 上装下 7B 全量微调：
 
 <!--en:5c1dbd2b-->
-- **单卡普通训练（$107.0\text{ GiB}$）**：超出 $80\text{ GB}$ H100。
+- **单卡普通训练**（$107.0\text{ GiB}$）：超出 $80\text{ GB}$ H100。
 
 <!--en:61b01a6c-->
-- **8 卡 DDP + 激活检查点（$95.3\text{ GiB/GPU}$）**：激活检查点把激活值从 $18\text{ GiB}$ 压到 $6.3\text{ GiB}$，但 DDP 在每卡**复制全部 $84\text{ GiB}$ 模型状态**——仍然 OOM。
+- **8 卡 DDP + 激活检查点**（$95.3\text{ GiB/GPU}$）：激活检查点把激活值从 $18\text{ GiB}$ 压到 $6.3\text{ GiB}$，但 DDP 在每卡**复制全部 $84\text{ GiB}$ 模型状态**——仍然 OOM。
 
 <!--en:fb57d3ee-->
-- **8 卡 FSDP + 激活检查点（$21.8\text{ GiB/GPU}$）**：将状态按 $8$ 分片使单卡状态降至 $10.5\text{ GiB}$，留出近 $60\text{ GiB}$ 余量给更大微批量。
+- **8 卡 FSDP + 激活检查点**（$21.8\text{ GiB/GPU}$）：将状态按 $8$ 分片使单卡状态降至 $10.5\text{ GiB}$，留出近 $60\text{ GiB}$ 余量给更大微批量。
 
 <!--en:858b6f84-->
-::: {.slide title="单卡显存建模：DDP vs. FSDP（代码）" layout="tight"}
+::: {.slide title="单卡显存建模：DDP 对比 FSDP（代码）" layout="tight"}
 
 <!--en:866d757c-2-->
 [可执行显存模型]{.kicker}
@@ -353,10 +353,10 @@
 ::: {.slide title="CPU 优化器卸载（ZeRO-Offload）算术"}
 
 <!--en:3ab8c8de-->
-[主机–设备屋顶线]{.kicker}
+[主机–设备 Roofline]{.kicker}
 
 <!--en:64d40f17-->
-- **7B 单步卸载开销（$1.54\text{ s}$）**：经 $50\text{ GB/s}$ PCIe 发回 $14\text{ GB}$ BF16 梯度并取回 $14\text{ GB}$ BF16 权重耗时 $0.56\text{ s}$，加上在 $200\text{ GB/s}$ CPU DDR 上流式处理 $196\text{ GB}$（$28\text{ B/param}$）耗时 $0.98\text{ s}$。
+- **7B 单步卸载开销**（$1.54\text{ s}$）：经 $50\text{ GB/s}$ PCIe 发回 $14\text{ GB}$ BF16 梯度并取回 $14\text{ GB}$ BF16 权重耗时 $0.56\text{ s}$，加上在 $200\text{ GB/s}$ CPU DDR 上流式处理 $196\text{ GB}$（$28\text{ B/param}$）耗时 $0.98\text{ s}$。
 
 <!--en:0fb8ac44-->
 - **摊薄与延迟更新**：在 $400\text{ TFLOP/s}$ 下将卸载控制在单步耗时 $< 20\%$ 以内需要 $\ge 58{,}700\text{ tok/step}$（或采用滞后 1 步的 CPU 更新）。
@@ -368,10 +368,10 @@
 [软件生态]{.kicker}
 
 <!--en:f3656b79-->
-- **单卡至单节点（2–8 卡）**：单卡 LoRA/QLoRA 用 **Unsloth** 或 **HF PEFT**，单节点 DDP/FSDP2 用 **HF Accelerate**、**Axolotl** 或 **LLaMA-Factory**。
+- **单卡至单节点**（2–8 卡）：单卡 LoRA/QLoRA 用 **Unsloth** 或 **HF PEFT**，单节点 DDP/FSDP2 用 **HF Accelerate**、**Axolotl** 或 **LLaMA-Factory**。
 
 <!--en:fe21b2ca-->
-- **多节点与强化学习后训练**：少数节点用 **PyTorch FSDP2（`fully_shard`）** 或 **DeepSpeed**，64–512+ 卡用 **TorchTitan / Megatron Core / MaxText**，DPO/GRPO 用 **TRL / veRL / OpenRLHF**。
+- **多节点与强化学习后训练**：少数节点用 **PyTorch FSDP2**（`fully_shard`） 或 **DeepSpeed**，64–512+ 卡用 **TorchTitan / Megatron Core / MaxText**，DPO/GRPO 用 **TRL / veRL / OpenRLHF**。
 
 <!--en:27fd5c3f-->
 ::: {.slide title="容错：完整且原子的检查点"}
@@ -405,10 +405,10 @@
 
 <!--en:d4c6663d-->
 - **3. 将收敛性与系统吞吐量一并监控**：
-  - 每行日志都带上**进程号（rank）与主机名**，记录 `(step, loss, grad_norm, tok/s, collective_ms, ckpt_ms)`；按 $1\text{ process}$ $\to$ $1\text{ node}$ $\to$ $N\text{ nodes}$ 逐级隔离故障。
+  - 每行日志都带上**进程号与主机名**，记录 `(step, loss, grad_norm, tok/s, collective_ms, ckpt_ms)`；按 $1\text{ process}$ $\to$ $1\text{ node}$ $\to$ $N\text{ nodes}$ 逐级隔离故障。
 
 <!--en:0cbe457f-->
-::: {.slide title="概念检验：分片、批量不变量与恢复"}
+::: {.slide title="概念自测：分片、批量不变量与恢复"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -426,22 +426,22 @@
 3. 为什么 FSDP2 每步的通信量大约是 DDP 的 $1.5\times$？
 
 <!--en:ea89a84b-->
-::: {.slide title="概念检验：分片、批量不变量与恢复（续）"}
+::: {.slide title="概念自测：分片、批量不变量与恢复（续）"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:9cf4ce3b-->
 1. 在 64 卡且 $B_{\text{device}} = 4$ 时，$N_{\text{accumulation}} = 1024 / (64 \times 4) = \mathbf{4}$。纯数据并行的最大规模（$B_{\text{device}} = 1, N_{\text{accumulation}} = 1$）为 **$N_{\text{ranks}} = 1{,}024$ 块 GPU**（若保持 $B_{\text{device}} = 4$ 则为 $256$ 块 GPU）。
 
 <!--en:228b99e7-->
-2. **绝不会抛出异常**，但学习率会重置到第 0 步（重跑预热或跳回峰值 $\eta_{\max}$），**引发损失骤升或静默的精度退化**。
+2. **绝不会抛出异常**，但学习率会重置到第 0 步（重跑预热或跳回峰值 $\eta_{\max}$），**引发损失骤升或静默的准确率退化**。
 
 <!--en:f3292fb3-->
-3. 对大小为 $S = 2N$ 字节的 $N$ 个参数，DDP 每步执行一次梯度 `all_reduce`（每卡收发 $\approx 2S$ 字节）。FSDP 在前向做一次权重 `all_gather`（$S$）、反向再做一次权重 `all_gather`（$S$），再对梯度做一次 `reduce_scatter`（$S$）——总计 **$3S$ 字节（DDP 的 $1.5\times$）**。
+3. 对大小为 $S = 2N$ 字节的 $N$ 个参数，DDP 每步执行一次梯度 `all_reduce`（每卡收发 $\approx 2S$ 字节）。FSDP 在前向做一次权重 `all_gather`（$S$）、反向再做一次权重 `all_gather`（$S$），再对梯度做一次 `reduce_scatter`（$S$）——总计 **$3S$ 字节**（DDP 的 $1.5\times$）。
 
 <!--en:5074c86a-->
 ::: {.slide title="小结：多 GPU 与分布式训练系统"}

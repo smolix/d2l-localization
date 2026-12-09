@@ -1,0 +1,17 @@
+- `b84b4541`: Replace possessive calque 我们的代价模型 with 上述代价模型 per zh/style.md §1.1.
+- `ced4e3e3`: Trim possessive calque 我们的 per zh/style.md §1.1.
+- `363b5d96`: Eliminate gratuitous 被 passives in figure caption per zh/style.md §1.1.
+- `05f02a8e`: Eliminate gratuitous 被 in 隐藏在…背后 per zh/style.md §1.1.
+- `fabf84c6`: Trim possessive calque 我们的 per zh/style.md §1.1.
+- `627c56f7`: Eliminate empty dummy verb 进行 in slide_title per zh/style.md §1.1 & §9.1.
+- `966ce62e`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.
+- `ac235475`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.
+- `a25d5f46`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.
+- `338f8c3e`: Remove first-person possessive 我们的 from slide_text per zh/style.md §1.2 & §9.1.
+- `338f8c3e-2`: Remove first-person possessive 我们的 from slide_text per zh/style.md §1.2 & §9.1.
+- `94b9cc06`: Use canonical slide title prefix 概念自测： for Concept Check slides per zh/style.md §9.2.
+- `1ee91468`: Remove second-person pronoun 你 from slide_text per zh/style.md §1.2 & §9.1.
+- `4b6706f7`: Remove first-person possessive 我们的 from slide_text per zh/style.md §1.2 & §9.1.
+- `2de9da18`: Use canonical slide title prefix 概念自测： for Concept Check slides per zh/style.md §9.2.
+- `1ee91468-2`: Remove second-person pronoun 你 from slide_text per zh/style.md §1.2 & §9.1.
+- `a1825221`: Remove first-person possessive 我们的 from slide_text per zh/style.md §1.2 & §9.1.

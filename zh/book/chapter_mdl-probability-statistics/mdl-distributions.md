@@ -8,16 +8,16 @@
 令人惊讶的是，单次抛硬币几乎就能带我们走完整个答案。假设一枚硬币在 13 次抛掷中出现 9 次正面。如果硬币是均匀的，这一结果有多罕见？回答这个问题需要重复抛掷中正面次数的分布，而它恰好与决定分类器在测试集上答对多少样本的分布完全相同。我们很快就会看到，出现 9 次正面的概率约为 9%。
 
 <!--en:c4e90364-->
-本节的核心思想是：寥寥几种基本分布全都生长自那一次抛硬币。在固定次数抛掷中数正面次数，得到二项分布；取极多次各自极少出现正面的抛掷，引出 Poisson 分布，而等待下一次罕见事件的时间给出指数分布；把许多普通抛掷加起来再重新缩放，就得到高斯分布。正因为每种分布都由更简单的构件搭成，它的均值和方差都直接出自其构造，每一次只需一段简短而富有启发的推导。
+本节的核心思想是：寥寥几种基本分布全都生长自那一次抛硬币。在固定次数抛掷中数正面次数，得到二项分布；取极多次各自极少出现正面的抛掷，引出泊松分布，而等待下一次罕见事件的时间给出指数分布；把许多普通抛掷加起来再重新缩放，就得到高斯分布。正因为每种分布都由更简单的构件搭成，它的均值和方差都直接出自其构造，每一次只需一段简短而富有启发的推导。
 
 <!--en:2ce2354e-->
-选对分布绝不仅仅是记号问题。例如，一个方差过小的计数模型会让据此算出的每根误差棒都虚窄得具有欺骗性。本节有三个结论的影响远远超出本节本身：Poisson 极限及其等待时间、中心极限定理，以及高斯向量的条件化公式。相比之下，离散均匀分布、Gamma 分布与 Laplace 分布可在初读时略读。
+选对分布绝不仅仅是记号问题。例如，一个方差过小的计数模型会让据此算出的每根误差棒都虚窄得具有欺骗性。本节有三个结论的影响远远超出本节本身：泊松极限及其等待时间、中心极限定理，以及高斯向量的条件化公式。相比之下，离散均匀分布、Gamma 分布与拉普拉斯分布可在初读时略读。
 
 <!--en:da4f12a7-->
 :numref:`fig_mdl-prob-family-tree` 勾勒了本节将要学习的各种分布如何彼此构造而来。
 
 <!--en:3f030837-->
-![本节中的每一种分布都生长自单次抛硬币。实线箭头构造新分布（通过求和、等待时间、随机符号、坐标向量或等概率），虚线箭头则在试验次数或点数增大时取极限。Poisson 分布与指数分布刻画的是同一条事件流，前者按时间窗计数，后者度量到达间隔。](../img/mdl-prob-family-tree.svg)
+![本节中的每一种分布都生长自单次抛硬币。实线箭头构造新分布（通过求和、等待时间、随机符号、坐标向量或等概率），虚线箭头则在试验次数或点数增大时取极限。泊松分布与指数分布刻画的是同一条事件流，前者按时间窗计数，后者度量到达间隔。](../img/mdl-prob-family-tree.svg)
 
 <!--en:3ff3f687-->
 ## 离散分布
@@ -26,16 +26,16 @@
 离散随机变量在可数集合（例如 $\{0,1\}$ 或 $\{0,1,2,\dots\}$）中取值。它的分布由满足 $\sum_k P(X=k)=1$ 的概率质量函数（PMF）$P(X=k)\ge0$ 指定。其均值为 $\mathbb{E}[X]=\sum_k k\,P(X=k)$，方差为 $\textrm{Var}(X)=\mathbb{E}[X^2]-\mathbb{E}[X]^2$。:numref:`fig_mdl-prob-discrete-pmfs` 预览了本部分将遇到的离散分布，并以我们的贯穿算例呈现。
 
 <!--en:9b48a888-->
-![贯穿算例上的四种概率质量函数。Bernoulli$(9/13)$：与观测到的正面频率相匹配的硬币单次抛掷。Binomial$(13,\frac{1}{2})$：13 次均匀抛掷中的正面次数，橙色竖线高亮标出 $P(X=9)=715/8192\approx0.087$。Poisson$(4)$：平均速率为每分钟四次的服务器请求数。由 logit $(2, 1, 0.1, -1)$ 产生的四分类类别分布，并与均匀概率 $1/4$ 对比。二项分布与 Poisson 分布在均值附近（$6.5$ 与 $4$）达到峰值并共用同一纵轴尺度；结果数较少的两幅图共用另一纵轴尺度。](../img/mdl-prob-discrete-pmfs.svg)
+![贯穿算例上的四种概率质量函数。Bernoulli$(9/13)$：与观测到的正面频率相匹配的硬币单次抛掷。Binomial$(13,\frac{1}{2})$：13 次均匀抛掷中的正面次数，橙色竖线高亮标出 $P(X=9)=715/8192\approx0.087$。Poisson$(4)$：平均速率为每分钟四次的服务器请求数。由 logit $(2, 1, 0.1, -1)$ 产生的四分类类别分布，并与均匀概率 $1/4$ 对比。二项分布与泊松分布在均值附近（$6.5$ 与 $4$）达到峰值并共用同一纵轴尺度；结果数较少的两幅图共用另一纵轴尺度。](../img/mdl-prob-discrete-pmfs.svg)
 
 <!--en:0c1a3cab-->
-### Bernoulli 分布
+### 伯努利分布
 
 <!--en:ed5d7b19-->
 最简单的随机量只有两种结果：硬币落地为正面或反面，用户点击或忽略广告，分类器答对或答错一个样本。单个数字就能完整描述这一试验：我们标记为 $1$ 的结果出现的概率 $p$。
 
 <!--en:c658080b-->
-*Bernoulli* 随机变量 $X\sim\mathrm{Bernoulli}(p)$ 以概率 $p$ 取值 $1$，以概率 $1-p$ 取值 $0$，其中 $0\le p\le1$。两种情形可以优雅地合并为单一公式：
+*伯努利*随机变量 $X\sim\mathrm{Bernoulli}(p)$ 以概率 $p$ 取值 $1$，以概率 $1-p$ 取值 $0$，其中 $0\le p\le1$。两种情形可以优雅地合并为单一公式：
 
 <!--en:7ae0cbce-->
 这里的指数起开关作用：当 $x=1$ 时公式退化为 $p$，当 $x=0$ 时退化为 $1-p$。
@@ -44,7 +44,7 @@
 各阶矩极易计算（如 :numref:`sec_prob` 所示）。均值就是 $\mathbb{E}[X]=1\cdot p + 0\cdot(1-p)=p$。由于 $X$ 只取 $0$ 和 $1$，有 $X^2=X$，因此 $\mathbb{E}[X^2]=p$。于是方差为 $\textrm{Var}(X)=p-p^2=p(1-p)$，即两种结果概率之积。当结果确定时（$p=0$ 或 $p=1$）方差为零，而在均匀硬币（$p=\tfrac12$）处达到最大值 $\tfrac14$。
 
 <!--en:ea17f015-->
-在深度学习中，二分类器输出对标签 $y$ 等于 $1$ 的概率估计 $\hat p$。由 :eqref:`eq_mdl-bernoulli_pmf`，它赋予观测标签的负对数概率为 $-\log P(y)=-y\log\hat p-(1-y)\log(1-\hat p)$，这正是*二元交叉熵*损失。因此，用二元交叉熵训练分类器等价于为每个标签拟合一个 Bernoulli 分布。
+在深度学习中，二分类器输出对标签 $y$ 等于 $1$ 的概率估计 $\hat p$。由 :eqref:`eq_mdl-bernoulli_pmf`，它赋予观测标签的负对数概率为 $-\log P(y)=-y\log\hat p-(1-y)\log(1-\hat p)$，这正是*二元交叉熵*损失。因此，用二元交叉熵训练分类器等价于为每个标签拟合一个伯努利分布。
 
 <!--en:4ae3db6c-->
 后文会出现两枚不同的硬币，值得把它们区分清楚。开篇问题问的是均匀硬币 $p=\tfrac12$；相比之下，与我们观测数据相匹配的硬币具有 $p=9/13\approx0.69$，单次抛掷的方差为 $\tfrac{9}{13}\cdot\tfrac{4}{13}\approx0.21$。
@@ -92,13 +92,13 @@ $P(X=1)$ 中的因子 $2$ 统计了“一正一反”的两种排列方式，由
 这一比值有直接的组合意义。从一组 $k$ 次正面出发，可以从剩余 $n-k$ 次反面中任选一次翻成正面；由此得到的每组 $k+1$ 次正面都会被到达 $k+1$ 次，而因子 $p/(1-p)$ 则把一次反面的概率换成了正面的概率。从 $P(X=0)=(1-p)^n$ 出发反复乘以该比值，即可生成整个 PMF。此外，当 $k+1<(n+1)p$ 时比值大于 $1$，此后小于 $1$，证明二项 PMF 平滑上升到均值附近的单一峰值后再回落。
 
 <!--en:f6012660-->
-这一递推只需三行 Python。我们把它封装成可复用函数，因为下文还会把 Poisson 极限和高斯钟形曲线都拿来与它对比。
+这一递推只需三行 Python。我们把它封装成可复用函数，因为下文还会把泊松极限和高斯钟形曲线都拿来与它对比。
 
 <!--en:96648dab-->
 不出所料，比值递推精确复现了 $715/8192\approx0.0873$ 以及尾部概率 $0.1334$。
 
 <!--en:151ade6a-->
-### Poisson 分布
+### 泊松分布
 
 <!--en:86ed125c-->
 现实中许多计数并没有天然的上限 $n$。假设一台网络服务器平均每分钟收到 $\lambda=4$ 个请求，对可能到达的请求总数并无固定上限。一整分钟完全寂静无声，或突然涌入 10 个以上请求的概率有多大？
@@ -110,31 +110,31 @@ $P(X=1)$ 中的因子 $2$ 统计了“一正一反”的两种排列方式，由
 **极限推导**。固定计数 $k$，考察 $n\to\infty$ 时的 $\mathrm{Binomial}(n,\lambda/n)$。改写二项 PMF 可露出四个因子，其中三个有初等极限：
 
 <!--en:2231b7a7-->
-第一个因子是 $k$ 个各自趋于 $1$ 的分式之积；第三个是定义指数函数的经典极限 $(1-\lambda/n)^n\to e^{-\lambda}$；最后一个因 $k$ 固定而趋于 $1$。只要成功概率序列 $p_n$ 满足 $np_n\to\lambda$，由于 $(1-p_n)^n\to e^{-\lambda}$ 依然成立，同样论证完全适用。这一结果称为*罕见事件定律*，留存的因子给出速率为 $\lambda>0$ 的 *Poisson* PMF：
+第一个因子是 $k$ 个各自趋于 $1$ 的分式之积；第三个是定义指数函数的经典极限 $(1-\lambda/n)^n\to e^{-\lambda}$；最后一个因 $k$ 固定而趋于 $1$。只要成功概率序列 $p_n$ 满足 $np_n\to\lambda$，由于 $(1-p_n)^n\to e^{-\lambda}$ 依然成立，同样论证完全适用。这一结果称为*罕见事件定律*，留存的因子给出速率为 $\lambda>0$ 的 *泊松* PMF：
 
 <!--en:c042841d-->
-记作 $X\sim\mathrm{Poisson}(\lambda)$。每当一个计数源于大量彼此独立、各自极不可能发生、但期望总数固定为 $\lambda$ 的机会时，Poisson 分布就会出现。由 Taylor 级数 $\sum_{k\ge0}\lambda^k/k!=e^{\lambda}$，其概率之和立刻等于一。
+记作 $X\sim\mathrm{Poisson}(\lambda)$。每当一个计数源于大量彼此独立、各自极不可能发生、但期望总数固定为 $\lambda$ 的机会时，泊松分布就会出现。由泰勒级数 $\sum_{k\ge0}\lambda^k/k!=e^{\lambda}$，其概率之和立刻等于一。
 
 <!--en:6e361b0a-->
-**均值与方差**。两个矩都可以直接从 PMF 读出。在 $\mathbb{E}[X]$ 的求和中，$k=0$ 项为零，因子 $k$ 与 $k!$ 约去，再令指标平移 $j=k-1$ 便剩下 Poisson 变量的总概率：
+**均值与方差**。两个矩都可以直接从 PMF 读出。在 $\mathbb{E}[X]$ 的求和中，$k=0$ 项为零，因子 $k$ 与 $k!$ 约去，再令指标平移 $j=k-1$ 便剩下泊松变量的总概率：
 
 <!--en:41a10812-->
 对 $k(k-1)$ 施以完全相同的技巧得 $\mathbb{E}[X(X-1)]=\lambda^2$，由此立即得方差：
 
 <!--en:fb21a712-->
-Poisson 分布的标志性特征是均值等于方差。对我们的网络服务器，$P(X=0)=e^{-4}\approx0.018$，$P(X=4)=\tfrac{4^4}{4!}e^{-4}\approx0.195$，$P(X\ge10)\approx0.008$：大约每小时出现一次寂静分钟，大约每两小时出现一次十个以上请求的突发。均值等于方差也是一把锋利的诊断标尺。如果观测多分钟请求数所得的方差是均值的数倍，说明至少有一条建模假设已经破裂（也许流量在一小时内有起伏，或者请求会触发级联后续请求），此时 Poisson 模型给出的误差棒将危险地偏窄。标准补救办法是让 Poisson 速率本身也成为随机变量，练习 :exref:`ex_mdl-distributions-gamma-poisson-mixture` 将探讨这一做法。
+泊松分布的标志性特征是均值等于方差。对我们的网络服务器，$P(X=0)=e^{-4}\approx0.018$，$P(X=4)=\tfrac{4^4}{4!}e^{-4}\approx0.195$，$P(X\ge10)\approx0.008$：大约每小时出现一次寂静分钟，大约每两小时出现一次十个以上请求的突发。均值等于方差也是一把锋利的诊断标尺。如果观测多分钟请求数所得的方差是均值的数倍，说明至少有一条建模假设已经破裂（也许流量在一小时内有起伏，或者请求会触发级联后续请求），此时泊松模型给出的误差棒将危险地偏窄。标准补救办法是让泊松速率本身也成为随机变量，练习 :exref:`ex_mdl-distributions-gamma-poisson-mixture` 将探讨这一做法。
 
 <!--en:4798a581-->
-**Poisson 过程**。把上述切片图像以单位时间速率 $\lambda$ 铺展到整条时间轴上，就得到连续时间中事件到达的模型。任意长度为 $t$ 的时间窗包含 $nt$ 个切片，因此其事件数服从 $\mathrm{Binomial}(nt,\lambda/n)$，极限为 $\mathrm{Poisson}(\lambda t)$。互不重叠的时间窗取自不相交的切片，因而它们的计数相互独立。这条连续时间事件流就是速率为 $\lambda$ 的 *Poisson 过程*。在下一部分我们会看到，其相邻事件之间的等待时间服从指数分布。
+**泊松过程**。把上述切片图像以单位时间速率 $\lambda$ 铺展到整条时间轴上，就得到连续时间中事件到达的模型。任意长度为 $t$ 的时间窗包含 $nt$ 个切片，因此其事件数服从 $\mathrm{Binomial}(nt,\lambda/n)$，极限为 $\mathrm{Poisson}(\lambda t)$。互不重叠的时间窗取自不相交的切片，因而它们的计数相互独立。这条连续时间事件流就是速率为 $\lambda$ 的 *泊松过程*。在下一部分我们会看到，其相邻事件之间的等待时间服从指数分布。
 
 <!--en:c30b6d84-->
-与二项分布一样，Poisson PMF 也满足简单的相邻比值 $P(X=k+1)/P(X=k)=\lambda/(k+1)$。下面我们用它计算服务器概率，并与 $100{,}000$ 分钟的模拟结果核对各阶矩。
+与二项分布一样，泊松 PMF 也满足简单的相邻比值 $P(X=k+1)/P(X=k)=\lambda/(k+1)$。下面我们用它计算服务器概率，并与 $100{,}000$ 分钟的模拟结果核对各阶矩。
 
 <!--en:17082123-->
 模拟计数的均值与方差果然都落在 $4$ 附近。
 
 <!--en:a2115e8a-->
-**二项到 Poisson 的极限**。$\mathrm{Binomial}(n,4/n)$ 收敛到 $\mathrm{Poisson}(4)$ 有多快？我们叠加两者的 PMF，并用*总变差距离* $\tfrac12\sum_k|P_{\mathrm{Bin}}(k)-P_{\mathrm{Poi}}(k)|$ 度量差异——它等于两个分布赋予任意事件的最大概率之差。
+**二项分布到泊松分布的极限**。$\mathrm{Binomial}(n,4/n)$ 收敛到 $\mathrm{Poisson}(4)$ 有多快？我们叠加两者的 PMF，并用*总变差距离* $\tfrac12\sum_k|P_{\mathrm{Bin}}(k)-P_{\mathrm{Poi}}(k)|$ 度量差异——它等于两个分布赋予任意事件的最大概率之差。
 
 <!--en:05ec967c-->
 在 $n=5$ 时，二项分布无法超过五个请求，且峰值明显过高。到了 $n=100$，两条 PMF 在视觉上已难以分辨。总变差距离从 $n=20$ 时的 $0.056$ 降至 $n=100$ 时的 $0.010$，再到 $n=1000$ 时的 $0.001$，大致按 $1/n$ 比例缩小。
@@ -149,10 +149,10 @@ $K$ 类分类器或从词表中预测下一个词元的语言模型，需要在�
 *类别*随机变量在 $\{1,\dots,K\}$ 中取值，其概率由满足 $p_k\ge0$ 与 $\sum_k p_k=1$ 的向量 $\mathbf p=(p_1,\dots,p_K)$ 指定：
 
 <!--en:d36501a7-->
-当 $K=2$ 时，它退化为 Bernoulli 分布。在神经网络中，我们很少直接预测概率；相反，网络输出称为 *logit* 的无约束实数得分 $z_1,\dots,z_K$，再通过 *softmax* 函数将其转化为类别分布：
+当 $K=2$ 时，它退化为伯努利分布。在神经网络中，我们很少直接预测概率；相反，网络输出称为 *logit* 的无约束实数得分 $z_1,\dots,z_K$，再通过 *softmax* 函数将其转化为类别分布：
 
 <!--en:4eca3589-->
-取指数保证每个分量严格为正，除以总和保证各项之和为一。例如，logit $\mathbf z=(2,1,0.1,-1)$ 给出 $\mathbf p\approx(0.638,0.235,0.095,0.032)$。将真实类别写成独热向量 $\mathbf y$，模型赋予观测标签的负对数概率为 $-\log p_y=-\sum_k y_k\log p_k$，正是 :numref:`subsec_softmax-regression-loss-func` 中的 *softmax 交叉熵*损失。正如二元交叉熵拟合 Bernoulli 分布一样，softmax 交叉熵为每个标签拟合一个类别分布。
+取指数保证每个分量严格为正，除以总和保证各项之和为一。例如，logit $\mathbf z=(2,1,0.1,-1)$ 给出 $\mathbf p\approx(0.638,0.235,0.095,0.032)$。将真实类别写成独热向量 $\mathbf y$，模型赋予观测标签的负对数概率为 $-\log p_y=-\sum_k y_k\log p_k$，正是 :numref:`subsec_softmax-regression-loss-func` 中的 *softmax 交叉熵*损失。正如二元交叉熵拟合伯努利分布一样，softmax 交叉熵为每个标签拟合一个类别分布。
 
 <!--en:ce7e4082-->
 **离散均匀分布**。最简单的类别分布赋予每个结果相同的概率。在 $\{1,\dots,n\}$ 上取 $p_k=1/n$，即为*离散均匀分布* $\mathrm{Unif}\{1,\dots,n\}$：一枚均匀骰子，或均匀随机抽取的索引。由标准求和公式 $\sum_{i=1}^n i=\tfrac{n(n+1)}2$ 与 $\sum_{i=1}^n i^2=\tfrac{n(n+1)(2n+1)}6$，可得其均值与方差：
@@ -161,7 +161,7 @@ $K$ 类分类器或从词表中预测下一个词元的语言模型，需要在�
 均值恰好落在中点，而方差按 $n^2$ 增长，因为取值横跨长度为 $n-1$ 的范围。对均匀六面骰子，均值为 $3.5$，方差为 $35/12\approx2.92$。
 
 <!--en:cbd92dc5-->
-**多项分布**。正如重复 $n$ 次 Bernoulli 试验得到二项分布，从类别分布独立抽取 $n$ 个样本并统计各类别出现的次数，便得到*多项分布*。满足 $\sum_k x_k=n$ 的计数向量 $\mathbf x=(x_1,\dots,x_K)$ 的 PMF 为
+**多项分布**。正如重复 $n$ 次伯努利试验得到二项分布，从类别分布独立抽取 $n$ 个样本并统计各类别出现的次数，便得到*多项分布*。满足 $\sum_k x_k=n$ 的计数向量 $\mathbf x=(x_1,\dots,x_K)$ 的 PMF 为
 
 <!--en:c66d664d-->
 与二项分布相同，开头的多项式系数统计了产生计数 $\mathbf x$ 的 $n$ 次抽样的排列数，后面的连乘给出单种排列的概率。当 $K=2$ 时，该系数退化为 $\binom{n}{x_1}$，还原二项分布（$13!/(9!\,4!)=715$）。单独考察任意一个类别 $k$，每次抽样要么落入类别 $k$ 要么不落入，因此 $x_k\sim\mathrm{Binomial}(n,p_k)$，均值 $\mathbb{E}[x_k]=np_k$，方差 $\textrm{Var}(x_k)=np_k(1-p_k)$。联合考察所有类别时，计数向量的均值为 $n\mathbf p$，协方差矩阵为 $n\bigl(\operatorname{diag}(\mathbf p)-\mathbf p\mathbf p^\top\bigr)$（练习 :exref:`ex_mdl-distributions-multinomial-covariance` 给出推导）。注意所有非对角元素均为负：因为总抽样次数 $n$ 固定，某个类别的计数增多必然以其他类别减少为代价。当 $n=1$ 时，计数向量就是单次类别抽样的独热编码。
@@ -176,28 +176,28 @@ $K$ 类分类器或从词表中预测下一个词元的语言模型，需要在�
 ## 连续分布
 
 <!--en:6b46beb6-->
-连续随机变量由满足 $\int p(x)\,dx=1$ 的概率密度函数 $p(x)\ge0$ 刻画。概率是密度曲线下的面积，期望和方差是积分，如 :numref:`sec_mdl-random_variables` 所述。我们从指数分布开始，因为 Poisson 过程已经将它送到了我们手里。
+连续随机变量由满足 $\int p(x)\,dx=1$ 的概率密度函数 $p(x)\ge0$ 刻画。概率是密度曲线下的面积，期望和方差是积分，如 :numref:`sec_mdl-random_variables` 所述。我们从指数分布开始，因为泊松过程已经将它送到了我们手里。
 
 <!--en:339bd65f-->
 ### 指数分布
 
 <!--en:bddaf459-->
-回到我们的网络服务器。Poisson 分布告诉我们一分钟内到达多少请求；而配置超时阈值的工程师会对同一条流量提出一个紧密相关的问题：还要等多久才会收到下一个请求？
+回到我们的网络服务器。泊松分布告诉我们一分钟内到达多少请求；而配置超时阈值的工程师会对同一条流量提出一个紧密相关的问题：还要等多久才会收到下一个请求？
 
 <!--en:141a480d-->
-奇妙的是，两个问题共享同一个答案。等待下一个请求超过一分钟，与那一分钟内观测到零个请求完全是同一个事件，因此 $P(\text{wait}>1)=P(N=0)=e^{-4}\approx0.018$，正是我们刚刚算过的 Poisson 概率。:numref:`fig_mdl-prob-poisson-timeline` 展示了这两种分布如何从不同角度刻画同一条事件流。
+奇妙的是，两个问题共享同一个答案。等待下一个请求超过一分钟，与那一分钟内观测到零个请求完全是同一个事件，因此 $P(\text{wait}>1)=P(N=0)=e^{-4}\approx0.018$，正是我们刚刚算过的泊松概率。:numref:`fig_mdl-prob-poisson-timeline` 展示了这两种分布如何从不同角度刻画同一条事件流。
 
 <!--en:d04011d2-->
 ![以平均每分钟四次的速率到达的一条请求流，从两种视角观察。(a) 三分钟内的事件时刻：三个单位时间窗分别包含 $N = 4$、$2$、$5$ 个请求，而 $T_1$、$T_2$、$T_3$ 为前三个等待时间。(b) 一分钟内的请求数服从 Poisson$(4)$，寂静一分钟的概率为 $e^{-4}\approx0.018$。(c) 等待超过 $t$ 分钟的概率为 $e^{-4t}$，在对数坐标轴上是一条直线；等待超过一分钟与看到寂静一分钟是同一事件。](../img/mdl-prob-poisson-timeline.svg)
 
 <!--en:7944805a-->
-完全相同的推理适用于任意时长 $t\ge0$。在速率为 $\lambda$ 的 Poisson 过程中，从时刻 $0$ 到第一个事件到达的等待时间 $T$ 超过 $t$，当且仅当区间 $[0,t]$ 内包含零个事件。由于 $[0,t]$ 内的计数服从 $\mathrm{Poisson}(\lambda t)$，于是有
+完全相同的推理适用于任意时长 $t\ge0$。在速率为 $\lambda$ 的泊松过程中，从时刻 $0$ 到第一个事件到达的等待时间 $T$ 超过 $t$，当且仅当区间 $[0,t]$ 内包含零个事件。由于 $[0,t]$ 内的计数服从 $\mathrm{Poisson}(\lambda t)$，于是有
 
 <!--en:8d6f9c1f-->
 因此 CDF 为 $F(t)=1-e^{-\lambda t}$，对其求导即得速率为 $\lambda>0$ 的*指数分布*密度：
 
 <!--en:38bd3834-->
-换言之，该密度衡量的就是空窗口概率衰减的速率。由于任意事件到达之后 Poisson 过程的后续切片都是全新的独立试验，每次事件之后的等待时间都服从相同分布：相邻到达之间的间隔是相互独立的 $\mathrm{Exp}(\lambda)$ 随机变量。
+换言之，该密度衡量的就是空窗口概率衰减的速率。由于任意事件到达之后泊松过程的后续切片都是全新的独立试验，每次事件之后的等待时间都服从相同分布：相邻到达之间的间隔是相互独立的 $\mathrm{Exp}(\lambda)$ 随机变量。
 
 <!--en:7aca24db-->
 **均值与方差**。两次简单的分部积分即可得出各阶矩。利用 $\int_0^\infty u\,e^{-u}\,du=[-ue^{-u}]_0^\infty+\int_0^\infty e^{-u}\,du=1$ 与 $\int_0^\infty u^2e^{-u}\,du=[-u^2e^{-u}]_0^\infty+2\int_0^\infty u\,e^{-u}\,du=2$，作代换 $u=\lambda t$ 得
@@ -212,7 +212,7 @@ $K$ 类分类器或从词表中预测下一个词元的语言模型，需要在�
 已经等待的时间丝毫不透露剩余等待时间的任何信息。在 $(0,\infty)$ 上的所有连续分布中，指数分布是唯一具有这种*无记忆*性质的分布，练习 :exref:`ex_mdl-distributions-memoryless-converse` 将给出证明。无记忆性也划定了该模型的适用边界：灯丝随使用不断老化的灯泡用得越久，在下一小时烧断的可能性越高，因此它的寿命不服从指数分布。
 
 <!--en:fe468cfb-->
-**Gamma 分布**。如果我们问第 $k$ 个请求到达所需的时间 $T_k$ 呢？因为 $T_k$ 是 $k$ 个独立指数等待时间之和，期望的线性性与独立性立刻给出其均值 $k/\lambda$ 与方差 $k/\lambda^2$。它的密度同样直接出自 Poisson 过程：第 $k$ 次到达发生在时刻 $t$ 之后，当且仅当 $[0,t]$ 内至多发生 $k-1$ 次事件，因此
+**Gamma 分布**。如果我们问第 $k$ 个请求到达所需的时间 $T_k$ 呢？因为 $T_k$ 是 $k$ 个独立指数等待时间之和，期望的线性性与独立性立刻给出其均值 $k/\lambda$ 与方差 $k/\lambda^2$。它的密度同样直接出自泊松过程：第 $k$ 次到达发生在时刻 $t$ 之后，当且仅当 $[0,t]$ 内至多发生 $k-1$ 次事件，因此
 
 <!--en:f9766818-->
 对第 $j$ 项关于 $t$ 求导，乘积法则给出 $-\lambda e^{-\lambda t}\frac{(\lambda t)^j}{j!}+\lambda e^{-\lambda t}\frac{(\lambda t)^{j-1}}{(j-1)!}$。注意后半部分恰好抵消前一项的前半部分。整个求和发生裂项相消，只剩下最后一项（$j=k-1$）的前半部分：
@@ -227,10 +227,10 @@ $K$ 类分类器或从词表中预测下一个词元的语言模型，需要在�
 **采样**。回想 :numref:`sec_mdl-random_variables` 中的逆变换法：对任意具有可逆 CDF $F$ 的连续分布，只需计算 $X=F^{-1}(U)$ 即可将均匀抽样 $U$ 转化为目标分布的样本。对指数分布，$F^{-1}(q)=-\log(1-q)/\lambda$，因此 $T=-\log(1-U)/\lambda$。虽然 $1-U$ 与 $U$ 同分布，但在实践中写成 $1-U$ 至关重要：随机数生成器返回 $[0,1)$ 中的值，可能出现 $U=0$，导致 $-\log U$ 溢出为无穷大。
 
 <!--en:e6984394-->
-如果 Poisson 过程与指数分布之间的联系天衣无缝，我们应当能反向运行这一构造：生成独立的指数间隔，累加为到达时刻，并还原出每分钟的 Poisson 计数。下面以速率 $4$ 生成 $60{,}000$ 个间隔并检验前 $10{,}000$ 分钟。
+如果泊松过程与指数分布之间的联系天衣无缝，我们应当能反向运行这一构造：生成独立的指数间隔，累加为到达时刻，并还原出每分钟的泊松计数。下面以速率 $4$ 生成 $60{,}000$ 个间隔并检验前 $10{,}000$ 分钟。
 
 <!--en:996cf679-->
-模拟计数的均值与方差确实都接近 $4$。寂静分钟的比例与超过一分钟的等待比例都紧贴 $e^{-4}$，而请求数至多为三个的分钟比例也吻合 Gamma 预测 $P(T_4>1)\approx0.43$。生成指数间隔确实重现了 Poisson 计数。
+模拟计数的均值与方差确实都接近 $4$。寂静分钟的比例与超过一分钟的等待比例都紧贴 $e^{-4}$，而请求数至多为三个的分钟比例也吻合 Gamma 预测 $P(T_4>1)\approx0.43$。生成指数间隔确实重现了泊松计数。
 
 <!--en:e561bed1-->
 ### 均匀分布
@@ -266,13 +266,13 @@ $K$ 类分类器或从词表中预测下一个词元的语言模型，需要在�
 当 $x$ 增加 $1$ 时，这与 $\log P$ 的步进增量完全吻合，至多相差一个微小常数 $(p-q)/(2npq)$——对均匀硬币该常数为零，一般情形下在峰值附近 $\sqrt{npq}$ 步内也仅累积到 $O(1/\sqrt n)$。由此得出
 
 <!--en:5c45b19f-->
-其中 $C$ 为常数，对均值附近若干标准差内的每个计数 $k=np+x$ 均成立，无论 $np$ 是否为整数（在 13 次抛掷中 $np=6.5$）。两边取指数可见，二项分布在峰值附近呈钟形曲线 $e^{C}e^{-x^2/(2npq)}$，以均值为中心，宽度由标准差 $\sqrt{npq}$ 决定。由于我们非正式地略去了高阶余项，这里只是一个推导草图而非严格证明；严格版本即*de Moivre–Laplace 定理*，也是中心极限定理最早的形式。
+其中 $C$ 为常数，对均值附近若干标准差内的每个计数 $k=np+x$ 均成立，无论 $np$ 是否为整数（在 13 次抛掷中 $np=6.5$）。两边取指数可见，二项分布在峰值附近呈钟形曲线 $e^{C}e^{-x^2/(2npq)}$，以均值为中心，宽度由标准差 $\sqrt{npq}$ 决定。由于我们非正式地略去了高阶余项，这里只是一个推导草图而非严格证明；严格版本即 *de Moivre–Laplace 定理*，也是中心极限定理最早的形式。
 
 <!--en:9ec62950-->
 **归一化常数**。为了确定常数 $C$，我们利用概率总和为一的条件。由于整数计数间距为 $1$，钟形曲线在所有 $k$ 上的求和可由积分 $e^C\int_{-\infty}^\infty e^{-x^2/(2npq)}\,dx$ 精确近似。一切于是归结为计算 $I=\int_{-\infty}^\infty e^{-x^2/2}\,dx$。乍看之下这个积分毫无头绪，因为 $e^{-x^2/2}$ 没有初等原函数。经典技巧是转而计算 $I^2$：将其写成平面上的二重积分，再换到极坐标 $x=r\cos\theta$、$y=r\sin\theta$（面积微元 $dx\,dy=r\,dr\,d\theta$），被积函数立刻变得初等：
 
 <!--en:2e3a9f10-->
-因此 $I=\sqrt{2\pi}$。极坐标 Jacobian 送来的额外因子 $r$ 让 $r\,e^{-r^2/2}$ 拥有了初等原函数 $-e^{-r^2/2}$，这正是单独的 $e^{-x^2/2}$ 所缺少的。再作变量替换 $x=\sqrt{npq}\,u$ 得 $\int_{-\infty}^\infty e^{-x^2/(2npq)}\,dx=\sqrt{2\pi npq}$，从而确定 $e^C=1/\sqrt{2\pi npq}$，留下
+因此 $I=\sqrt{2\pi}$。极坐标雅可比行列式送来的额外因子 $r$ 让 $r\,e^{-r^2/2}$ 拥有了初等原函数 $-e^{-r^2/2}$，这正是单独的 $e^{-x^2/2}$ 所缺少的。再作变量替换 $x=\sqrt{npq}\,u$ 得 $\int_{-\infty}^\infty e^{-x^2/(2npq)}\,dx=\sqrt{2\pi npq}$，从而确定 $e^C=1/\sqrt{2\pi npq}$，留下
 
 <!--en:54780370-->
 拿我们的 13 次均匀抛掷检验一下：这里 $npq=3.25$，$k=9$ 对应 $x=2.5$，钟形公式给出 $e^{-2.5^2/6.5}/\sqrt{2\pi\cdot3.25}\approx0.0846$，即便在如此小的 $n$ 下，也惊人地接近精确值 $0.0873$。下面我们测量钟形近似随 $n$ 增大变精确的速度。
@@ -296,7 +296,7 @@ $K$ 类分类器或从词表中预测下一个词元的语言模型，需要在�
 **中心极限定理**。回顾刚才的推导，关于抛硬币本身的细节几乎没有进入最终形状，留下的只有均值和方差。事实上，一般定理也不需要任何其他条件。设 $X_1,X_2,\dots$ 为独立同分布随机变量，具有均值 $\mu$ 与有限方差 $0<\sigma^2<\infty$，令 $S_n=\sum_{i=1}^n X_i$。则对任意实数 $y$，
 
 <!--en:38d99fba-->
-换言之，*任意*具有有限方差的分布的大量独立副本，其标准化和都收敛到标准高斯分布。对 Bernoulli 加项，这就是 de Moivre–Laplace 定理；一般证明可参见 :cite:`Wasserman.2013`。极限中唯独保留了各个加项的均值与方差，这正是为何由众多微小独立效应叠加而成的量（如传感器噪声或测量误差）总是如此可靠地呈现高斯形态。
+换言之，*任意*具有有限方差的分布的大量独立副本，其标准化和都收敛到标准高斯分布。对伯努利加项，这就是 de Moivre–Laplace 定理；一般证明可参见 :cite:`Wasserman.2013`。极限中唯独保留了各个加项的均值与方差，这正是为何由众多微小独立效应叠加而成的量（如传感器噪声或测量误差）总是如此可靠地呈现高斯形态。
 
 <!--en:f342f020-->
 **均匀变量之和**。亲眼观看中心极限定理发挥作用更加震撼。我们从完全平坦、边缘锐利、毫无尾部的 $U(0,1)$ 出发，将 $n$ 个独立抽样相加，按均值 $n/2$ 与标准差 $\sqrt{n/12}$ 标准化，再把所得直方图与 $\phi$ 对比。
@@ -305,19 +305,19 @@ $K$ 类分类器或从词表中预测下一个词元的语言模型，需要在�
 $n=1$ 时呈现均匀分布的平坦平台，$n=2$ 时变成尖锐三角形；到 $n=8$ 时直方图已紧贴高斯钟形曲线，而到 $n=32$ 时两条曲线在绘图分辨率下已难分彼此。
 
 <!--en:90e00c2f-->
-不过，方差有限的假设绝不能去掉。正如我们在 :numref:`sec_mdl-random_variables` 所见，无论平均多少个 Cauchy 抽样，其均值都不会稳定下来；而 $n$ 个标准高斯变量的均值服从 $\mathcal N(0,1/n)$，紧密集中在零附近。
+不过，方差有限的假设绝不能去掉。正如我们在 :numref:`sec_mdl-random_variables` 所见，无论平均多少个柯西抽样，其均值都不会稳定下来；而 $n$ 个标准高斯变量的均值服从 $\mathcal N(0,1/n)$，紧密集中在零附近。
 
 <!--en:1d98deb6-->
 **高斯噪声与平方误差**。当回归网络预测 $\hat y$ 并将观测标签建模为 $y\sim\mathcal N(\hat y,\sigma^2)$ 时，它赋予 $y$ 的负对数概率为 $-\log p(y)=(y-\hat y)^2/(2\sigma^2)+\tfrac12\log(2\pi\sigma^2)$。除去一个正缩放因子和一个加性常数，这正是平方误差损失（:numref:`subsec_normal_distribution_and_squared_loss`）。
 
 <!--en:6c4a1f43-->
-### Laplace 分布
+### 拉普拉斯分布
 
 <!--en:84a4d796-->
 由于平方误差呈二次增长，大小为 $10$ 的残差受到的惩罚是大小为 $1$ 的残差的一百倍，导致寥寥几个异常值就能把拟合拉偏很远。只呈线性增长的损失——绝对误差——对应一种尾部更厚的噪声分布（:numref:`subsec_linreg-loss-menu`）。
 
 <!--en:ec329098-->
-为了构造它，取满足 $P(S=1)=P(S=-1)=\tfrac12$ 的均匀随机符号 $S$，再取与之独立的均值 $b>0$（速率 $1/b$）的指数变量 $E$，令 $X=\mu+SE$。当 $S=1$ 时，$X$ 位于 $\mu$ 上方且 $X-\mu=E$，因此对 $x>\mu$ 密度为 $\tfrac12\cdot\tfrac1b e^{-(x-\mu)/b}$。由对称性，$\mu$ 下方的表达式相同，只需将 $x-\mu$ 换为 $|x-\mu|$。这就得到 *Laplace 分布*：
+为了构造它，取满足 $P(S=1)=P(S=-1)=\tfrac12$ 的均匀随机符号 $S$，再取与之独立的均值 $b>0$（速率 $1/b$）的指数变量 $E$，令 $X=\mu+SE$。当 $S=1$ 时，$X$ 位于 $\mu$ 上方且 $X-\mu=E$，因此对 $x>\mu$ 密度为 $\tfrac12\cdot\tfrac1b e^{-(x-\mu)/b}$。由对称性，$\mu$ 下方的表达式相同，只需将 $x-\mu$ 换为 $|x-\mu|$。这就得到 *拉普拉斯分布*：
 
 <!--en:740a4a1a-->
 分布的左右两半各承载一个指数分布的一半质量。该密度在 $\mu$ 处对称且形成尖峰，并在两侧按指数规律衰减。
@@ -326,16 +326,16 @@ $n=1$ 时呈现均匀分布的平坦平台，$n=2$ 时变成尖锐三角形；�
 **均值与方差**。两个矩都直接出自 $X=\mu+SE$。由独立性，$\mathbb{E}[SE]=\mathbb{E}[S]\,\mathbb{E}[E]=0$，因此 $\mathbb{E}[X]=\mu$。又因恒有 $S^2=1$，方差就是速率 $\lambda=1/b$ 的指数变量的二阶矩 $2/\lambda^2$：
 
 <!--en:80fc47d2-->
-**Laplace 噪声与绝对误差**。如果回归网络将标签建模为 $y\sim\mathrm{Laplace}(\hat y,b)$，其负对数概率为 $-\log p(y)=|y-\hat y|/b+\log 2b$，除去缩放与常数即为绝对误差。若将其用作模型权重的先验，Laplace 密度会产生 LASSO 的 $\ell_1$ 惩罚项 $\|\mathbf w\|_1$ :cite:`Tibshirani.1996`。此外，当为数据 $x_1,\dots,x_m$ 拟合位置参数 $\mu$ 时，最大化 Laplace 概率等价于最小化 $\sum_i|x_i-\mu|$，其极小值在样本中位数处取到。单个受损数据点可以把样本均值拖到任意远，却至多让中位数移动一个秩次。
+**拉普拉斯噪声与绝对误差**。如果回归网络将标签建模为 $y\sim\mathrm{Laplace}(\hat y,b)$，其负对数概率为 $-\log p(y)=|y-\hat y|/b+\log 2b$，除去缩放与常数即为绝对误差。若将其用作模型权重的先验，拉普拉斯密度会产生 LASSO 的 $\ell_1$ 惩罚项 $\|\mathbf w\|_1$ :cite:`Tibshirani.1996`。此外，当为数据 $x_1,\dots,x_m$ 拟合位置参数 $\mu$ 时，最大化拉普拉斯概率等价于最小化 $\sum_i|x_i-\mu|$，其极小值在样本中位数处取到。单个受损数据点可以把样本均值拖到任意远，却至多让中位数移动一个秩次。
 
 <!--en:7a17b1b5-->
-**尾部**。:numref:`fig_mdl-prob-continuous-pdfs` 对比了缩放到相同方差的均匀分布、高斯分布与 Laplace 分布密度。在匹配方差 $\sigma^2=2b^2$ 下，Laplace 变量落在距中心三倍标准差之外的概率为 $P(|X-\mu|>3\sigma)=e^{-3\sigma/b}=e^{-3\sqrt2}\approx0.014$，而高斯分布为 $0.0027$：前者尾部质量约为后者的五倍。
+**尾部**。:numref:`fig_mdl-prob-continuous-pdfs` 对比了缩放到相同方差的均匀分布、高斯分布与拉普拉斯分布密度。在匹配方差 $\sigma^2=2b^2$ 下，拉普拉斯变量落在距中心三倍标准差之外的概率为 $P(|X-\mu|>3\sigma)=e^{-3\sigma/b}=e^{-3\sqrt2}\approx0.014$，而高斯分布为 $0.0027$：前者尾部质量约为后者的五倍。
 
 <!--en:129b7ccf-->
-![三种单位方差的密度：$[-\sqrt{3},\sqrt{3}]$ 上的均匀分布、标准高斯分布以及 $b=1/\sqrt{2}$ 的 Laplace 分布。(a) 线性坐标下的密度。(b) 对数坐标下的同一组密度：高斯为抛物线，Laplace 为两条直线，均匀分布为终止于 $\pm\sqrt{3}$ 的平坦平台。在三倍标准差之外，Laplace 承载的尾部概率约为高斯的五倍。](../img/mdl-prob-continuous-pdfs.svg)
+![三种单位方差的密度：$[-\sqrt{3},\sqrt{3}]$ 上的均匀分布、标准高斯分布以及 $b=1/\sqrt{2}$ 的拉普拉斯分布。(a) 线性坐标下的密度。(b) 对数坐标下的同一组密度：高斯为抛物线，拉普拉斯为两条直线，均匀分布为终止于 $\pm\sqrt{3}$ 的平坦平台。在三倍标准差之外，拉普拉斯承载的尾部概率约为高斯的五倍。](../img/mdl-prob-continuous-pdfs.svg)
 
 <!--en:708bcbc5-->
-让我们按构造方式（随机符号乘以指数变量）直接采样 Laplace 分布，并统计样本超过三倍标准差的频率来验证这一尾部对比。
+让我们按构造方式（随机符号乘以指数变量）直接采样拉普拉斯分布，并统计样本超过三倍标准差的频率来验证这一尾部对比。
 
 <!--en:09370717-->
 两者的样本方差都恰好落在 $2$ 附近，而超过三倍标准差的比例分别接近 $0.014$ 与 $0.003$。
@@ -380,7 +380,7 @@ $\mathbb R^d$ 上的*多元高斯分布* $\mathcal N(\boldsymbol\mu,\boldsymbol\
 在实践中，我们经常通过混合坐标或投影到子空间，从已有高斯向量构造新的高斯向量。两者都是线性映射，而高斯分布如此便利的关键原因之一，正是线性映射保持高斯性。我们先对可逆方阵证明这一点——采样只需要用到这一情况；长方形投影将在下一小节证明“高斯向量的任意子向量仍是高斯”后顺势得出。
 
 <!--en:6e87cd8e-->
-**命题（可逆线性映射）**。设 $\mathbf x\sim\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ 在 $\mathbb R^d$ 中，$\mathbf A$ 为可逆 $d\times d$ 矩阵，$\mathbf b\in\mathbb R^d$。则
+**命题**（可逆线性映射）。设 $\mathbf x\sim\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ 在 $\mathbb R^d$ 中，$\mathbf A$ 为可逆 $d\times d$ 矩阵，$\mathbf b\in\mathbb R^d$。则
 
 <!--en:b647e172-->
 **证明**。由期望线性性，所述均值和协方差对任意具有有限二阶矩的分布都成立：$\mathbb{E}[(\mathbf A\mathbf x-\mathbf A\boldsymbol\mu)(\mathbf A\mathbf x-\mathbf A\boldsymbol\mu)^\top]$ 等于 $\mathbf A\,\mathbb{E}[(\mathbf x-\boldsymbol\mu)(\mathbf x-\boldsymbol\mu)^\top]\,\mathbf A^\top =\mathbf A\boldsymbol\Sigma\mathbf A^\top$。只需再验证变换后的密度仍为高斯即可。由 :numref:`sec_mdl-joint-distributions` 的变量替换公式，$\mathbf y=\mathbf A\mathbf x+\mathbf b$ 的密度为 $p_{\mathbf y}(\mathbf y)=p_{\mathbf x}(\mathbf A^{-1}(\mathbf y-\mathbf b))/|\det\mathbf A|$。令 $\mathbf c=\mathbf y-\mathbf A\boldsymbol\mu-\mathbf b$，指数可改写为 $-\tfrac12\mathbf c^\top\mathbf A^{-\top}\boldsymbol\Sigma^{-1}\mathbf A^{-1}\mathbf c =-\tfrac12\mathbf c^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}\mathbf c$，而归一化因子满足 $|\det\mathbf A|\,|\boldsymbol\Sigma|^{1/2}=|\mathbf A\boldsymbol\Sigma\mathbf A^\top|^{1/2}$。因此 $p_{\mathbf y}$ 正是具有所述均值与协方差的高斯密度。$\blacksquare$
@@ -389,7 +389,7 @@ $\mathbb R^d$ 上的*多元高斯分布* $\mathcal N(\boldsymbol\mu,\boldsymbol\
 此处可逆性不可或缺。若 $\mathbf A=\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$，两个输出坐标永远相等，且 $\mathbf A\boldsymbol\Sigma\mathbf A^\top=\left(\begin{smallmatrix}6&6\\6&6\end{smallmatrix}\right)$ 是奇异的。所得随机向量完全落在直线 $y_1=y_2$ 上，在平面上不存在二维密度。
 
 <!--en:886ec9f6-->
-**通过矩阵因子采样**。当随机数生成器只能产生独立标准正态变量时，如何从 $\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ 中采样？将 $d$ 个独立抽样堆叠成 $\mathbf z\sim\mathcal N(\mathbf 0,\mathbf I_d)$，其联合密度是 $d$ 份 $\phi$ 的乘积。对任意满足 $\mathbf L\mathbf L^\top=\boldsymbol\Sigma$ 的方阵 $\mathbf L$，由于 $\boldsymbol\Sigma$ 正定，$\mathbf L$ 必然可逆，而上述命题保证 $\mathbf x=\boldsymbol\mu+\mathbf L\mathbf z$ 服从均值为 $\boldsymbol\mu$、协方差为 $\mathbf L\,\mathbf I\,\mathbf L^\top=\boldsymbol\Sigma$ 的高斯分布。
+**通过矩阵因子采样**。当随机数生成器只能产生来自标准正态分布的独立变量时，如何从 $\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ 中采样？将 $d$ 个独立抽样堆叠成 $\mathbf z\sim\mathcal N(\mathbf 0,\mathbf I_d)$，其联合密度是 $d$ 份 $\phi$ 的乘积。对任意满足 $\mathbf L\mathbf L^\top=\boldsymbol\Sigma$ 的方阵 $\mathbf L$，由于 $\boldsymbol\Sigma$ 正定，$\mathbf L$ 必然可逆，而上述命题保证 $\mathbf x=\boldsymbol\mu+\mathbf L\mathbf z$ 服从均值为 $\boldsymbol\mu$、协方差为 $\mathbf L\,\mathbf I\,\mathbf L^\top=\boldsymbol\Sigma$ 的高斯分布。
 
 <!--en:5a35df12-->
 简言之，乘以一个矩阵因子就把独立噪声变成了相关噪声。由于对固定抽样 $\mathbf z$，$\mathbf x$ 是关于 $\boldsymbol\mu$ 和 $\mathbf L$ 的光滑可微函数，同一构造也正是让变分自编码器得以穿过随机层反向传播的*重参数化技巧*（:numref:`subsec_mdl-stochastic-gradient-estimators`）。计算最快的因子是 *Cholesky 因子*：每个对称正定矩阵都有唯一分解 $\boldsymbol\Sigma=\mathbf L\mathbf L^\top$，其中 $\mathbf L$ 是对角元素为正的下三角矩阵。对我们的贯穿算例，按元素比对 $\mathbf L\mathbf L^\top$ 与 $\boldsymbol\Sigma$ 得 $L_{11}=\sqrt2$，接着 $L_{21}=\Sigma_{21}/L_{11}=1/\sqrt2$，最后 $L_{22}=\sqrt{\Sigma_{22}-L_{21}^2}=\sqrt{3/2}$；确实，$L_{21}^2+L_{22}^2=\tfrac12+\tfrac32=2$。
@@ -413,7 +413,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 高斯条件化背后的技巧几何直观且干净利落：从 $\mathbf x_1$ 中减去基于 $\mathbf x_2$ 对 $\mathbf x_1$ 的线性预测，剩下的残差不携带关于 $\mathbf x_2$ 的任何信息。
 
 <!--en:3d445012-->
-**命题（残差与边缘分布）**。令 $\mathbf B=\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}$。则残差 $\mathbf r=\mathbf x_1-\mathbf B\mathbf x_2$ 独立于 $\mathbf x_2$，且第二块的边缘分布为 $\mathbf x_2\sim\mathcal N(\boldsymbol\mu_2,\boldsymbol\Sigma_{22})$。
+**命题**（残差与边缘分布）。令 $\mathbf B=\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}$。则残差 $\mathbf r=\mathbf x_1-\mathbf B\mathbf x_2$ 独立于 $\mathbf x_2$，且第二块的边缘分布为 $\mathbf x_2\sim\mathcal N(\boldsymbol\mu_2,\boldsymbol\Sigma_{22})$。
 
 <!--en:ff0701ca-->
 **证明**。因为 $\boldsymbol\Sigma_{22}$ 是正定矩阵的主对角块，它必然正定从而可逆。按构造，残差与 $\mathbf x_2$ 不相关：$\textrm{Cov}(\mathbf r,\mathbf x_2)=\boldsymbol\Sigma_{12}-\mathbf B\boldsymbol\Sigma_{22}=\mathbf 0$。线性映射 $\mathbf x\mapsto(\mathbf r,\mathbf x_2)$ 对应行列式为 $1$ 的分块方阵 $\left(\begin{smallmatrix}\mathbf I&-\mathbf B\\\mathbf 0&\mathbf I\end{smallmatrix}\right)$，因此由可逆线性映射命题，$(\mathbf r,\mathbf x_2)$ 联合服从高斯分布。由于其非对角协方差块为零（$\textrm{Cov}(\mathbf r,\mathbf x_2)=\mathbf 0$），其协方差矩阵为分块对角阵。相应地，逆协方差矩阵也是分块对角阵，指数中的二次型干净地拆成 $\mathbf r$ 的函数与 $\mathbf x_2$ 的函数之和，行列式分解为两块行列式之积。因此联合密度分解为关于 $\mathbf r$ 的高斯密度与关于 $\mathbf x_2$ 的高斯密度之积：两块相互独立，且 $\mathbf x_2$ 的均值为 $\boldsymbol\mu_2$、协方差为 $\boldsymbol\Sigma_{22}$。$\blacksquare$
@@ -422,7 +422,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 整个证明的关键在于选取 $\mathbf B$ 使残差与 $\mathbf x_2$ 不相关。作为附带收获，第二个结论证明了高斯向量的任意边缘子向量本身仍是高斯分布（对第一块只需交换两块顺序，这也是可逆线性映射）。这立刻解决了前面暂缓的长方形线性映射问题。
 
 <!--en:03dcaa03-->
-**推论（宽矩阵）**。若 $\mathbf A$ 是满行秩的 $m\times d$ 矩阵（$m\le d$）且 $\mathbf b\in\mathbb R^m$，则 $\mathbf A\mathbf x+\mathbf b\sim\mathcal N(\mathbf A\boldsymbol\mu+\mathbf b,\mathbf A\boldsymbol\Sigma\mathbf A^\top)$。确实，我们可以为 $\mathbf A$ 增补 $d-m$ 行构成可逆的 $d\times d$ 矩阵；$\mathbf x$ 在其下的像服从高斯分布，而 $\mathbf A\mathbf x+\mathbf b$ 正是该像的第一块。
+**推论**（宽矩阵）。若 $\mathbf A$ 是满行秩的 $m\times d$ 矩阵（$m\le d$）且 $\mathbf b\in\mathbb R^m$，则 $\mathbf A\mathbf x+\mathbf b\sim\mathcal N(\mathbf A\boldsymbol\mu+\mathbf b,\mathbf A\boldsymbol\Sigma\mathbf A^\top)$。确实，我们可以为 $\mathbf A$ 增补 $d-m$ 行构成可逆的 $d\times d$ 矩阵；$\mathbf x$ 在其下的像服从高斯分布，而 $\mathbf A\mathbf x+\mathbf b$ 正是该像的第一块。
 
 <!--en:3707674d-->
 现在对 $\mathbf x_2$ 做条件化就水到渠成了。因为 $\mathbf x_1=\mathbf r+\mathbf B\mathbf x_2$ 且 $\mathbf r$ 独立于 $\mathbf x_2$，固定 $\mathbf x_2$ 只是把高斯变量 $\mathbf r$ 平移了已知向量 $\mathbf B\mathbf x_2$。残差的均值为 $\boldsymbol\mu_1-\mathbf B\boldsymbol\mu_2$，协方差为 $\boldsymbol\Sigma_{11}-\mathbf B\boldsymbol\Sigma_{21}-\boldsymbol\Sigma_{12}\mathbf B^\top+\mathbf B\boldsymbol\Sigma_{22}\mathbf B^\top$，即 $\boldsymbol\Sigma_{11}-\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}\boldsymbol\Sigma_{21}$，因此 $\mathbf x_1\mid\mathbf x_2$ 服从高斯分布，参数为
@@ -491,7 +491,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 | $\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ | :eqref:`eq_mdl-mvn_pdf` | $\boldsymbol\mu$ | $\boldsymbol\Sigma$ | 联合高斯坐标 |
 
 <!--en:02c88fab-->
-其他几种重要分布出现在本章各处：Cauchy 分布见 :numref:`sec_mdl-random_variables`，对数正态分布见 :numref:`sec_mdl-joint-distributions`，Beta 分布与 Dirichlet 分布见 :numref:`sec_mdl-exponential-family`，而负二项分布、几何分布与 Student-$t$ 分布分别见练习 :exref:`ex_mdl-distributions-gamma-poisson-mixture`、:exref:`ex_mdl-distributions-memoryless-converse` 与 :exref:`ex_mdl-distributions-student-t`。
+其他几种重要分布出现在本章各处：柯西分布见 :numref:`sec_mdl-random_variables`，对数正态分布见 :numref:`sec_mdl-joint-distributions`，Beta 分布与 Dirichlet 分布见 :numref:`sec_mdl-exponential-family`，而负二项分布、几何分布与 Student-$t$ 分布分别见练习 :exref:`ex_mdl-distributions-gamma-poisson-mixture`、练习 :exref:`ex_mdl-distributions-memoryless-converse` 与练习 :exref:`ex_mdl-distributions-student-t`。
 
 <!--en:a38d50f7-->
 一个紧凑的分布家族就能为绝大多数机器学习系统的标签与噪声建模，而每种分布的负对数概率都会导出一种标准训练损失。它们全都可以从单次抛硬币出发，通过求和、取极限、等待时间、随机符号或相关向量构造出来；这些构造仅用寥寥数行便给出了各自的均值、方差与采样算法。中心极限定理解释了为何每当大量微小独立的有限方差效应叠加时，高斯分布总会浮现。最后，多元高斯分布在线性变换与条件化下均保持封闭，其中一块对另一块的条件化直接归约为线性回归。
@@ -500,14 +500,14 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 ## 练习
 
 <!--en:8c32e9de-->
-1. **Gamma–Poisson 混合**。设 Poisson 速率本身是随机的，$\lambda\sim\mathrm{Gamma}(\alpha,\beta)$，密度由 :eqref:`eq_mdl-gamma_pdf` 给出，且 $X\mid\lambda\sim\mathrm{Poisson}(\lambda)$。
+1. **Gamma–泊松混合**。设泊松速率本身是随机的，$\lambda\sim\mathrm{Gamma}(\alpha,\beta)$，密度由 :eqref:`eq_mdl-gamma_pdf` 给出，且 $X\mid\lambda\sim\mathrm{Poisson}(\lambda)$。
     1. 利用全期望公式 $\mathbb{E}[X]=\mathbb{E}\bigl[\mathbb{E}[X\mid\lambda]\bigr]$ 与全方差公式
 
        $$
        \textrm{Var}(X)=\mathbb{E}\bigl[\textrm{Var}(X\mid\lambda)\bigr]+\textrm{Var}\bigl(\mathbb{E}[X\mid\lambda]\bigr)
        $$
 
-       计算 $\mathbb{E}[X]$ 与 $\textrm{Var}(X)$。用均值 $m=\alpha/\beta$ 与形状参数 $\alpha$ 表示方差。在 $\alpha$ 与 $\beta$ 的何种极限下 Poisson 分布重新出现？
+       计算 $\mathbb{E}[X]$ 与 $\textrm{Var}(X)$。用均值 $m=\alpha/\beta$ 与形状参数 $\alpha$ 表示方差。在 $\alpha$ 与 $\beta$ 的何种极限下泊松分布重新出现？
     1. 借助 Gamma 分布的归一化常数对 $\lambda$ 积分消去，证明 $X$ 具有*负二项* PMF：
 
        $$P(X=k)=\frac{\Gamma(k+\alpha)}{k!\,\Gamma(\alpha)}\Bigl(\frac{\beta}{1+\beta}\Bigr)^{\alpha}\Bigl(\frac{1}{1+\beta}\Bigr)^{k},\qquad k=0,1,2,\dots,$$
@@ -522,10 +522,10 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
    :exlabel:`ex_mdl-distributions-memoryless-converse`
 
 <!--en:df3f37e2-->
-1. [extended] **词频的突发性**。●● :citet:`Church.Gale.1995` 发现，文本中的词频在不同文档间的波动大于 Poisson 模型所允许的范围，而负二项等 Poisson 混合模型拟合得更好。请在《时光机器》（:numref:`sec_text-sequence`）上小规模复现这一发现。用 `d2l.download(d2l.DATA_URL + 'timemachine.txt')` 下载文本，像 `d2l.TimeMachine._preprocess` 那样只保留字母并切分成词，再把词序列切成每段 $L=500$ 个词的连续块，作为“文档”。
-    1. 对单词“the”、“and”、“of”、“time”、“traveller”、“weena”与“morlocks”，分别统计其在每个块中的出现次数，并计算计数的样本方差与样本均值之比。Poisson 模型预测该比值是多少？哪些词偏离最远？
-    1. 用最大似然分别对每个词的计数拟合 Poisson 模型与负二项模型（练习 :exref:`ex_mdl-distributions-gamma-poisson-mixture`b），并比较最大化后的对数似然。用均值 $m$ 与形状 $\alpha$ 参数化负二项分布：最大似然 $m$ 就是样本均值，因此只有 $\alpha$ 需要一维搜索（例如在对数网格上搜索）。
-    1. 对每个词，比较不含该词的块比例以及经验*适应度* $P(X\ge2\mid X\ge1)$ 与两个拟合模型的预测值。适应度衡量的是什么？为何 Poisson 模型会低估像“traveller”这样的名称词的适应度？
+1. [extended] **词频的突发性**。●● :citet:`Church.Gale.1995` 发现，文本中的词频在不同文档间的波动大于泊松模型所允许的范围，而负二项等泊松混合模型拟合得更好。在《时光机器》（:numref:`sec_text-sequence`）上小规模复现这一发现。用 `d2l.download(d2l.DATA_URL + 'timemachine.txt')` 下载文本，像 `d2l.TimeMachine._preprocess` 那样只保留字母并切分成词，再把词序列切成每段 $L=500$ 个词的连续块，作为“文档”。
+    1. 对单词“the”、“and”、“of”、“time”、“traveller”、“weena”与“morlocks”，分别统计其在每个块中的出现次数，并计算计数的样本方差与样本均值之比。泊松模型预测该比值是多少？哪些词偏离最远？
+    1. 用最大似然分别对每个词的计数拟合泊松模型与负二项模型（练习 :exref:`ex_mdl-distributions-gamma-poisson-mixture`b），并比较最大化后的对数似然。用均值 $m$ 与形状 $\alpha$ 参数化负二项分布：最大似然 $m$ 就是样本均值，因此只有 $\alpha$ 需要一维搜索（例如在对数网格上搜索）。
+    1. 对每个词，比较不含该词的块比例以及经验*适应度* $P(X\ge2\mid X\ge1)$ 与两个拟合模型的预测值。适应度衡量的是什么？为何泊松模型会低估像“traveller”这样的名称词的适应度？
     1. 对块长 $L\in\{100,250,500,2000\}$ 重复 (a)。假设某词在一个块中的速率等于 $L$ 乘以从固定形状参数的 Gamma 分布中抽取的逐词速率。用练习 :exref:`ex_mdl-distributions-gamma-poisson-mixture`a 预测方差均值比如何随 $L$ 增长，并将预测与实测结果对比。
    :exlabel:`ex_mdl-distributions-word-burstiness`
 
@@ -556,11 +556,11 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
    :exlabel:`ex_mdl-distributions-two-factors`
 
 <!--en:a7502904-->
-1. **叠加、稀疏化与到达次序**。● 请求从两个独立源到达服务器，分别是速率为 $\lambda_1$ 与 $\lambda_2$ 的 Poisson 过程。
-    1. 证明合并后的事件流是速率为 $\lambda_1+\lambda_2$ 的 Poisson 过程。可用切片图像，或用二项式定理证明独立的 $\mathrm{Poisson}(\lambda_1)$ 与 $\mathrm{Poisson}(\lambda_2)$ 计数之和服从 $\mathrm{Poisson}(\lambda_1+\lambda_2)$。
-    1. 速率为 $\lambda$ 的过程中的每个请求以概率 $q$ 独立记录日志。证明被记录的请求构成速率为 $q\lambda$ 的 Poisson 过程：以请求总数为条件，对 Poisson 上的二项分布求和。若每分钟 $\lambda=4$ 且 $q=\tfrac14$，一分钟内没有任何日志记录的概率是多少？
+1. **叠加、稀疏化与到达次序**。● 请求从两个独立源到达服务器，分别是速率为 $\lambda_1$ 与 $\lambda_2$ 的泊松过程。
+    1. 证明合并后的事件流是速率为 $\lambda_1+\lambda_2$ 的泊松过程。可用切片图像，或用二项式定理证明独立的 $\mathrm{Poisson}(\lambda_1)$ 与 $\mathrm{Poisson}(\lambda_2)$ 计数之和服从 $\mathrm{Poisson}(\lambda_1+\lambda_2)$。
+    1. 速率为 $\lambda$ 的过程中的每个请求以概率 $q$ 独立记录日志。证明被记录的请求构成速率为 $q\lambda$ 的泊松过程：以请求总数为条件，对泊松分布上的二项分布求和。若每分钟 $\lambda=4$ 且 $q=\tfrac14$，一分钟内没有任何日志记录的概率是多少？
     1. 已知 $[0,t]$ 内恰好落入 $n$ 个事件，证明它们的到达时刻与 $n$ 个独立 $U(0,t)$ 抽样排序后的分布相同。利用切片图像：每个切片容纳事件的概率相等。
-    1. [code] 用指数间隔模拟 $1{,}000$ 分钟的速率 $4$ 过程，以 $q=\tfrac14$ 进行稀疏化，检验稀疏化后每分钟计数的均值与方差接近 $1$。收集恰好包含三个事件的分钟内各事件在分钟内的位置，检验其直方图平坦。
+    1. [code] 用指数间隔模拟 $1{,}000$ 分钟的速率 $4$ 过程，以 $q=\tfrac14$ 做稀疏化，检验稀疏化后每分钟计数的均值与方差接近 $1$。收集恰好包含三个事件的分钟内各事件在分钟内的位置，检验其直方图平坦。
    :exlabel:`ex_mdl-distributions-poisson-process`
 
 <!--en:d9980e62-->
@@ -584,7 +584,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 [讨论](https://d2l.discourse.group/t/1099)
 
 <!--en:2f695721-->
-常见概率分布：从单次抛硬币到多元高斯分布<br>**Bernoulli 与二项 · Poisson 与指数 · 类别与 softmax · 高斯与 CLT · Laplace · 多元高斯与条件化**
+常见概率分布：从单次抛硬币到多元高斯分布<br>**伯努利与二项 · 泊松与指数 · 类别与 softmax · 高斯与 CLT · 拉普拉斯分布 · 多元高斯与条件化**
 
 <!--en:9b8b90e5-->
 ::: {.slide title="每个训练损失背后都是一种概率分布"}
@@ -599,7 +599,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 - **四组经典对应**：Bernoulli $\to$ 二元交叉熵；类别分布 $\to$ 多类交叉熵；高斯 $\to$ 平方误差（$L_2$）；Laplace $\to$ 绝对误差（$L_1$）。
 
 <!--en:a83a377c-->
-- **超越点预测**：若方差设定失准（例如用 Poisson 建模突发计数），置信区间会危险地过度自信。
+- **超越点预测**：若方差设定失准（例如用泊松分布建模突发计数），置信区间会危险地过度自信。
 
 <!--en:9ffb2dc0-->
 ::: {.slide title="一次抛硬币衍生出整棵分布家族树"}
@@ -610,10 +610,10 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 <!--en:a7d556f8-->
 - 本节的每一种分布都由单次 $\mathrm{Bernoulli}(p)$ 抛硬币构造而来：
   - **$n$ 次抛掷的有限和**：$\mathrm{Binomial}(n, p)$。
-  - **罕见事件极限（$n \to \infty, np \to \lambda$）**：$\mathrm{Poisson}(\lambda)$。
-  - **Poisson 流中的等待时间**：$\mathrm{Exp}(\lambda)$（第 $1$ 次到达）与 $\mathrm{Gamma}(k, \lambda)$（第 $k$ 次到达）。
+  - **罕见事件极限**（$n \to \infty, np \to \lambda$）：$\mathrm{Poisson}(\lambda)$。
+  - **泊松流中的等待时间**：$\mathrm{Exp}(\lambda)$（第 $1$ 次到达）与 $\mathrm{Gamma}(k, \lambda)$（第 $k$ 次到达）。
   - **随机符号 $\times$ 指数分布**：$\mathrm{Laplace}(\mu, b)$。
-  - **标准化和（$n \to \infty$）**：$\mathcal{N}(\mu, \sigma^2)$（CLT）与相关向量 $\mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$。
+  - **标准化和**（$n \to \infty$）：$\mathcal{N}(\mu, \sigma^2)$（CLT）与相关向量 $\mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$。
 
 <!--en:cba8f502-->
 ::: {.slide title="贯穿算例上的四种离散分布"}
@@ -629,7 +629,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
   4. **$\mathrm{Categorical}(\mathbf{p})$**：由 logit $\mathbf{z} = (2, 1, 0.1, -1)$ 经 softmax 得到的四类分布。
 
 <!--en:cae9762b-->
-::: {.slide title="Bernoulli 分布：单次二元试验"}
+::: {.slide title="伯努利分布：单次二元试验"}
 
 <!--en:de672da8-->
 [单个 0/1 结果]{.kicker}
@@ -644,7 +644,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 ::: {.slide title="二项分布：统计 n 次抛掷中的正面次数"}
 
 <!--en:bfc2813e-->
-[独立 Bernoulli 试验之和]{.kicker}
+[独立伯努利试验之和]{.kicker}
 
 <!--en:6c7af69d-->
 - **组合结构**：$k$ 次正面与 $n-k$ 次反面共有 $\binom{n}{k}$ 种不同排列，每种概率均为 $p^k(1-p)^{n-k}$。
@@ -671,7 +671,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 [数值稳定性与单峰性]{.kicker}
 
 <!--en:11435805-->
-::: {.slide title="罕见事件定律：从二项分布到 Poisson 分布"}
+::: {.slide title="罕见事件定律：从二项分布到泊松分布"}
 
 <!--en:3d389bf4-->
 [连续时间中的无界计数]{.kicker}
@@ -683,7 +683,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 - **均值等于方差**：对 $X \sim \mathrm{Poisson}(\lambda)$，有 $\mathbb{E}[X] = \mathrm{Var}(X) = \lambda$。
 
 <!--en:cb872ee5-->
-::: {.slide title="收敛到 Poisson 极限与过度离散"}
+::: {.slide title="收敛到泊松极限与过度离散"}
 
 <!--en:557274fa-->
 [近似速率与建模诊断]{.kicker}
@@ -698,7 +698,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
   - 突发（$\ge 10$）：$P(X \ge 10) \approx 0.008$。
 
 <!--en:45b7e73b-->
-- **过度离散诊断**：若经验计数方差远大于均值（$\mathrm{Var} \gg \mathbb{E}$），说明到达率存在波动或聚集（应改用 Gamma–Poisson / 负二项混合模型）。
+- **过度离散诊断**：若经验计数方差远大于均值（$\mathrm{Var} \gg \mathbb{E}$），说明到达率存在波动或聚集（应改用 Gamma–泊松 / 负二项混合模型）。
 
 <!--en:3e8061e0-->
 ::: {.slide title="类别分布、Softmax 与多项分布"}
@@ -707,29 +707,29 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
 [多类标签与词元计数]{.kicker}
 
 <!--en:475605e7-->
-$K$ 类分类器或语言模型将 Bernoulli 硬币推广到 $K$ 种结果：
+$K$ 类分类器或语言模型将伯努利硬币推广到 $K$ 种结果：
 
 <!--en:a13991bc-->
-- **类别分布与 Softmax（$n = 1$ 次抽样）**：将无约束 logit $\mathbf{z} \in \mathbb{R}^K$ 映射为概率 $P(X = k) = p_k$：
+- **类别分布与 Softmax**（$n = 1$ 次抽样）：将无约束 logit $\mathbf{z} \in \mathbb{R}^K$ 映射为概率 $P(X = k) = p_k$：
   $$p_k = \frac{e^{z_k}}{\sum_{j=1}^K e^{z_j}}, \qquad -\log P(\mathbf{y}) = -\sum_{k=1}^K y_k \log p_k$$
 
 <!--en:7b1f2f5f-->
-- **离散均匀分布（$\mathrm{Unif}\{1, \dots, n\}$）**：$p_k = 1/n$ 的均值为 $\frac{n+1}{2}$，方差为 $\frac{n^2 - 1}{12}$（骰子为 $3.5$ 与 $\frac{35}{12}$）。
+- **离散均匀分布**（$\mathrm{Unif}\{1, \dots, n\}$）：$p_k = 1/n$ 的均值为 $\frac{n+1}{2}$，方差为 $\frac{n^2 - 1}{12}$（骰子为 $3.5$ 与 $\frac{35}{12}$）。
 
 <!--en:9ac16832-->
-- **多项分布（$n$ 次独立抽样）**：满足 $\sum_k x_k = n$ 的计数向量 $\mathbf{x} = (x_1, \dots, x_K)$ 的 PMF 为 $\frac{n!}{x_1!\cdots x_K!}\prod_{k=1}^K p_k^{x_k}$，均值为 $n\mathbf{p}$，协方差为 $n(\mathrm{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top)$（非对角元素 $-np_j p_k < 0$）。
+- **多项分布**（$n$ 次独立抽样）：满足 $\sum_k x_k = n$ 的计数向量 $\mathbf{x} = (x_1, \dots, x_K)$ 的 PMF 为 $\frac{n!}{x_1!\cdots x_K!}\prod_{k=1}^K p_k^{x_k}$，均值为 $n\mathbf{p}$，协方差为 $n(\mathrm{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top)$（非对角元素 $-np_j p_k < 0$）。
 
 <!--en:b6cea9aa-->
 在 logit $\mathbf{z} = (2, 1, 0.1, -1)$ 上计算 softmax，并用 $10{,}000$ 次抽样核对经验频率：
 
 <!--en:fa812af6-->
-::: {.slide title="Poisson 过程与指数等待时间"}
+::: {.slide title="泊松过程与指数等待时间"}
 
 <!--en:750d1371-->
 [窗口内计数与到达间隔对比]{.kicker}
 
 <!--en:a9f0bcf8-->
-- 在速率为 $\lambda$ 的连续时间 **Poisson 过程**中，任意长度为 $t$ 的窗口内计数满足 $N(t) \sim \mathrm{Poisson}(\lambda t)$。
+- 在速率为 $\lambda$ 的连续时间 **泊松过程**中，任意长度为 $t$ 的窗口内计数满足 $N(t) \sim \mathrm{Poisson}(\lambda t)$。
 
 <!--en:5d6b5cb8-->
 - **基本对偶性**：首次请求前的等待时间 $T$ 超过 $t$ *当且仅当* $[0, t]$ 内零请求到达：
@@ -753,10 +753,10 @@ $K$ 类分类器或语言模型将 Bernoulli 硬币推广到 $K$ 种结果：
   $$P(T > s + t \mid T > s) = \frac{P(T > s + t)}{P(T > s)} = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = e^{-\lambda t} = P(T > t)$$
 
 <!--en:16ff41d5-->
-- **第 $k$ 次到达时间（$T_k \sim \mathrm{Gamma}(k, \lambda)$）**：因 $T_k > t \iff N(t) \le k - 1$，对 $\sum_{j=0}^{k-1} e^{-\lambda t}\frac{(\lambda t)^j}{j!}$ 求导并裂项相消得 **Gamma 密度** $p(t) = \frac{\beta^\alpha t^{\alpha-1}e^{-\beta t}}{\Gamma(\alpha)}$，均值 $\frac{\alpha}{\beta}$，方差 $\frac{\alpha}{\beta^2}$。
+- **第 $k$ 次到达时间**（$T_k \sim \mathrm{Gamma}(k, \lambda)$）：因 $T_k > t \iff N(t) \le k - 1$，对 $\sum_{j=0}^{k-1} e^{-\lambda t}\frac{(\lambda t)^j}{j!}$ 求导并裂项相消得 **Gamma 密度** $p(t) = \frac{\beta^\alpha t^{\alpha-1}e^{-\beta t}}{\Gamma(\alpha)}$，均值 $\frac{\alpha}{\beta}$，方差 $\frac{\alpha}{\beta^2}$。
 
 <!--en:b7421a70-->
-- **逆变换采样（$T = -\log(1 - U)/\lambda$）**：对 $U \in [0, 1)$ 写作 $1 - U$ 可防止出现 $-\log(0) = \infty$：
+- **逆变换采样**（$T = -\log(1 - U)/\lambda$）：对 $U \in [0, 1)$ 写作 $1 - U$ 可防止出现 $-\log(0) = \infty$：
 
 <!--en:19f004aa-->
 ::: {.slide title="连续均匀分布"}
@@ -789,10 +789,10 @@ $\mathrm{Binomial}(n, p)$ 在均值 $np$ 附近呈什么形状？令 $q = 1 - p$
 [极坐标积分技巧]{.kicker}
 
 <!--en:8e47c401-->
-为归一化标准高斯密度 $\phi(y) = \frac{1}{\sqrt{2\pi}}e^{-y^2/2}$，我们将 $I = \int_{-\infty}^\infty e^{-x^2/2}\,dx$ 平方化为二重积分，再换到极坐标 $(x, y) = (r\cos\theta, r\sin\theta)$（$dx\,dy = r\,dr\,d\theta$）：
+为归一化标准高斯密度 $\phi(y) = \frac{1}{\sqrt{2\pi}}e^{-y^2/2}$，先将 $I = \int_{-\infty}^\infty e^{-x^2/2}\,dx$ 平方化为二重积分，再换到极坐标 $(x, y) = (r\cos\theta, r\sin\theta)$（$dx\,dy = r\,dr\,d\theta$）：
 
 <!--en:44758ccc-->
-- **分部积分证单位方差（$u = x, dv = xe^{-x^2/2}dx$）**：
+- **分部积分证单位方差**（$u = x, dv = xe^{-x^2/2}dx$）：
   $$\int_{-\infty}^{\infty} x^2 \phi(x)\,dx = \frac{1}{\sqrt{2\pi}}\left(\bigl[-xe^{-x^2/2}\bigr]_{-\infty}^{\infty} + \int_{-\infty}^{\infty} e^{-x^2/2}\,dx\right) = 0 + 1 = 1$$
 
 <!--en:35df7c38-->
@@ -805,17 +805,17 @@ $\mathrm{Binomial}(n, p)$ 在均值 $np$ 附近呈什么形状？令 $q = 1 - p$
 [标准化和的普适收敛]{.kicker}
 
 <!--en:fe29a608-->
-- **中心极限定理（CLT）**：对*任意*具有均值 $\mu$ 与有限方差 $0 < \sigma^2 < \infty$ 的独立同分布序列 $X_1, X_2, \dots$，标准化和 $S_n = \sum_{i=1}^n X_i$ 依分布收敛于 $\mathcal{N}(0, 1)$：
+- **中心极限定理**（CLT）：对*任意*具有均值 $\mu$ 与有限方差 $0 < \sigma^2 < \infty$ 的独立同分布序列 $X_1, X_2, \dots$，标准化和 $S_n = \sum_{i=1}^n X_i$ 依分布收敛于 $\mathcal{N}(0, 1)$：
   $$\lim_{n \to \infty} P\!\left(\frac{S_n - n\mu}{\sigma\sqrt{n}} \le y\right) = \Phi(y) = \int_{-\infty}^y \phi(u)\,du$$
 
 <!--en:cd32a8f3-->
 - **目睹均匀分布变为高斯分布**：单个 $U(0, 1)$（$n=1$）是平坦矩形；$n=2$ 为三角形；到 $n=8$ 和 $n=32$ 时，标准化和在视觉上已与 $\phi(y)$ 难分彼此。
 
 <!--en:5fb95017-->
-- **为何方差有限不可或缺**：Cauchy 抽样（$\sigma^2 = \infty$）在求平均下永不收敛。
+- **为何方差有限不可或缺**：柯西抽样（$\sigma^2 = \infty$）在求平均下永不收敛。
 
 <!--en:8d930244-->
-::: {.slide title="Laplace 分布、L1 损失与重尾"}
+::: {.slide title="拉普拉斯分布、L1 损失与重尾"}
 
 <!--en:c946b0c7-->
 [随机符号乘以指数变量]{.kicker}
@@ -833,16 +833,16 @@ $\mathrm{Binomial}(n, p)$ 在均值 $np$ 附近呈什么形状？令 $q = 1 - p$
   - 作为权重先验，给出 **LASSO $\ell_1$ 正则化** $\|\mathbf{w}\|_1$。
 
 <!--en:9c7f896b-->
-::: {.slide title="模拟对比 Laplace 与高斯的尾部质量"}
+::: {.slide title="模拟对比拉普拉斯与高斯分布的尾部"}
 
 <!--en:a7c77eb4-->
 [3σ 之外高出五倍的概率质量]{.kicker}
 
 <!--en:bfbc0379-->
-在匹配方差 $\sigma^2 = 2b^2$ 下，Laplace 尾部按 $e^{-|x|/\sigma \cdot \sqrt{2}}$ 而非 $e^{-x^2/(2\sigma^2)}$ 衰减，使 $3\sigma$ 之外的概率达到 $P(|X - \mu| > 3\sigma) = e^{-3\sqrt{2}} \approx 1.43\%$，对比高斯的 $0.27\%$（厚重 $5.3\times$）：
+在匹配方差 $\sigma^2 = 2b^2$ 下，拉普拉斯尾部按 $e^{-|x|/\sigma \cdot \sqrt{2}}$ 而非 $e^{-x^2/(2\sigma^2)}$ 衰减，使 $3\sigma$ 之外的概率达到 $P(|X - \mu| > 3\sigma) = e^{-3\sqrt{2}} \approx 1.43\%$，对比高斯的 $0.27\%$（厚重 $5.3\times$）：
 
 <!--en:9164cba8-->
-**为何平方损失对异常值敏感**：对一个 $10\sigma$ 异常值，高斯 NLL 施加 $\frac{1}{2}(10)^2 = 50$ 的惩罚，而 Laplace NLL 仅施加 $10\sqrt{2} \approx 14.1$ 且梯度恒有界 $\pm 1/b$。
+**为何平方损失对异常值敏感**：对一个 $10\sigma$ 异常值，高斯 NLL 施加 $\frac{1}{2}(10)^2 = 50$ 的惩罚，而拉普拉斯 NLL 仅施加 $10\sqrt{2} \approx 14.1$ 且梯度恒有界 $\pm 1/b$。
 
 <!--en:44c3b3bf-->
 ::: {.slide title="多元高斯分布与特征椭球"}
@@ -868,10 +868,10 @@ $\mathrm{Binomial}(n, p)$ 在均值 $np$ 附近呈什么形状？令 $q = 1 - p$
 [仿射封闭性与相关向量采样]{.kicker}
 
 <!--en:8194fac0-->
-**命题（仿射封闭性）**：若 $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ 在 $\mathbb{R}^d$ 中且 $\mathbf{A} \in \mathbb{R}^{m \times d}$ 满行秩（$m \le d$），则
+**命题**（仿射封闭性）：若 $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ 在 $\mathbb{R}^d$ 中且 $\mathbf{A} \in \mathbb{R}^{m \times d}$ 满行秩（$m \le d$），则
 
 <!--en:b9c84239-->
-- **借助 Cholesky 分解（$\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}^\top$）采样**：抽取标准正态噪声 $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_d)$ 并令 $\mathbf{x} = \boldsymbol{\mu} + \mathbf{L}\mathbf{z}$，其中 $\mathbf{L}$ 为下三角矩阵（$\mathbf{L}\mathbf{I}\mathbf{L}^\top = \boldsymbol{\Sigma}$）。对 $\boldsymbol{\Sigma} = \begin{pmatrix}2&1\\1&2\end{pmatrix}$，$\mathbf{L} = \begin{pmatrix}\sqrt{2} & 0 \\ 1/\sqrt{2} & \sqrt{3/2}\end{pmatrix}$。
+- **借助 Cholesky 分解（$\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}^\top$）采样**：从标准正态分布抽取噪声 $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_d)$ 并令 $\mathbf{x} = \boldsymbol{\mu} + \mathbf{L}\mathbf{z}$，其中 $\mathbf{L}$ 为下三角矩阵（$\mathbf{L}\mathbf{I}\mathbf{L}^\top = \boldsymbol{\Sigma}$）。对 $\boldsymbol{\Sigma} = \begin{pmatrix}2&1\\1&2\end{pmatrix}$，$\mathbf{L} = \begin{pmatrix}\sqrt{2} & 0 \\ 1/\sqrt{2} & \sqrt{3/2}\end{pmatrix}$。
 
 <!--en:b91e9ff2-->
 - **VAE 重参数化技巧**：因为对固定 $\mathbf{z}$，$\mathbf{x} = \boldsymbol{\mu} + \mathbf{L}\mathbf{z}$ 关于 $\boldsymbol{\mu}$ 与 $\mathbf{L}$ 可微，梯度可以干净地穿过随机高斯层反向传播。
@@ -890,10 +890,10 @@ $\mathrm{Binomial}(n, p)$ 在均值 $np$ 附近呈什么形状？令 $q = 1 - p$
   $$\boldsymbol{\mu}_{1\mid 2} = \boldsymbol{\mu}_1 + \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}(\mathbf{x}_2 - \boldsymbol{\mu}_2), \qquad \boldsymbol{\Sigma}_{1\mid 2} = \boldsymbol{\Sigma}_{11} - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\boldsymbol{\Sigma}_{21}$$
 
 <!--en:672eaee2-->
-- **贯穿算例（$x_2 = 2$，$B = 1/2$）**：$x_1 \mid x_2 = 2 \sim \mathcal{N}\!\left(0 + \frac{1}{2}(2),\ 2 - \frac{1^2}{2}\right) = \mathcal{N}\!\left(1,\ \frac{3}{2}\right)$：
+- **贯穿算例**（$x_2 = 2$，$B = 1/2$）：$x_1 \mid x_2 = 2 \sim \mathcal{N}\!\left(0 + \frac{1}{2}(2),\ 2 - \frac{1^2}{2}\right) = \mathcal{N}\!\left(1,\ \frac{3}{2}\right)$：
 
 <!--en:2af70ca3-->
-::: {.slide title="概念检验：Poisson 等待时间、CLT 与条件化"}
+::: {.slide title="概念自测：泊松等待时间、CLT 与条件化"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -902,7 +902,7 @@ $\mathrm{Binomial}(n, p)$ 在均值 $np$ 附近呈什么形状？令 $q = 1 - p$
 用三道分布目录中的计算检验直觉：
 
 <!--en:7d8a7109-->
-1. **Poisson 计数与指数等待时间**：请求以每分钟 $\lambda = 4$ 的 Poisson 速率到达。寂静一分钟（$0$ 个请求）的概率是多少？等待下一个请求超过 $30$ 秒（$t = 0.5\text{ min}$）的概率是多少？
+1. **泊松计数与指数等待时间**：请求以每分钟 $\lambda = 4$ 的泊松速率到达。寂静一分钟（$0$ 个请求）的概率是多少？等待下一个请求超过 $30$ 秒（$t = 0.5\text{ min}$）的概率是多少？
 
 <!--en:77c42351-->
 2. **二元高斯条件化**：设 $(X_1, X_2)$ 联合服从均值为 $\mathbf{0}$ 的高斯分布，单位方差 $\Sigma_{11} = \Sigma_{22} = 1$，相关系数 $\rho \in (-1, 1)$。条件分布 $X_1 \mid X_2 = x_2$ 是什么？
@@ -911,7 +911,7 @@ $\mathrm{Binomial}(n, p)$ 在均值 $np$ 附近呈什么形状？令 $q = 1 - p$
 3. **为何联合高斯性重要**：若 $Z \sim \mathcal{N}(0, 1)$ 且 $S \in \{\pm 1\}$ 为均匀随机符号，$Z$ 与 $Y = SZ$ 的边缘分布都是 $\mathcal{N}(0, 1)$ 且 $\mathrm{Cov}(Y, Z) = 0$。为什么 $Y \mid Z = 2$ 不服从 $\mathcal{N}(0, 1)$？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:276a51a7-->
 1. $P(N(1) = 0) = \mathbf{e^{-4} \approx 0.0183}$。等待超过 $t = 0.5\text{ min}$ 即事件 $N(0.5) = 0$，概率为 $e^{-4(0.5)} = \mathbf{e^{-2} \approx 0.1353}$。
@@ -932,7 +932,7 @@ $\mathrm{Binomial}(n, p)$ 在均值 $np$ 附近呈什么形状？令 $q = 1 - p$
 | 分布 | PMF $P(X = k)$ | 均值 $\mathbb{E}[X]$ | 方差 $\mathrm{Var}(X)$ | 深度学习与建模作用 |
 
 <!--en:b9c61cb7-->
-| **$\mathrm{Bernoulli}(p)$** | $p^x(1-p)^{1-x}$，$x \in \{0,1\}$ | $p$ | $p(1-p)$ | 二分类与二元交叉熵 |
+| **$\mathrm{Bernoulli}(p)$** | $p^x(1-p)^{1-x}$，$x \in \{0,1\}$ | $p$ | $p(1-p)$ | 二元分类与二元交叉熵 |
 
 <!--en:48830141-->
 | **$\mathrm{Binomial}(n, p)$** | $\binom{n}{k}p^k(1-p)^{n-k}$ | $np$ | $np(1-p)$ | $n$ 样本测试集上的正确预测数 |

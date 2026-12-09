@@ -1,0 +1,12 @@
+- `cc5898f1`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `8d797dd7`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `3f14d969`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `2c869620`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `859946c7`: §5.4 theorem/proposition header uses **命题**。
+- `ece735db`: §5.4 proof header uses **证明**。
+- `75e169c3`: glossary alignment: positive semidefinite -> 半正定的
+- `ea20b190`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `e9abe0bc`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `63718f6d`: §9.2 canonical kicker Empirical Verification -> 实验验证
+- `ddaf6310`: §9.1 concise impersonal slide register (omit 我们/你)
+- `55afb9a1`: glossary alignment: transposes -> 转置

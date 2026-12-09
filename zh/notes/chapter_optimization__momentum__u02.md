@@ -1,0 +1,4 @@
+- `5c602bb3`: §9.2 omit conversational '我们的' on slide
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `929b7671-2`: §9.2/§12.6 canonical kicker '检验理解'
+- `c5a222f8`: §9.2/§12.6 canonical kicker '核心要点'

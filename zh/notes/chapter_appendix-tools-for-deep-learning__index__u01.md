@@ -1,0 +1,16 @@
+- `5dd576ec`: §9.1 Canonical heading '资源与延伸阅读 {.unnumbered}'
+- `3474c6d3`: §3.1/§7.1 Use canonical 'Roofline 模型' instead of '屋顶线模型'
+- `98115f0f`: §7.1 Disambiguate GPU/CUDA/XLA execution '内核' from math kernel function '核函数'
+- `e76fff19`: §3.1/§7.1 Use canonical '硬件 Roofline' instead of '硬件屋顶线'
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `6a02baab`: §1.2 Smoother Chinese clause
+- `7fd2b1d8`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `50b9507a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `46b2f579`: §3.1/§7.1 Use canonical 'Roofline' instead of '屋顶线'
+- `06cebc8a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `f26e36ed`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e6bc6299`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `33b7fe08`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `50ebd20b`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `ecb18b1a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `05480b67`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

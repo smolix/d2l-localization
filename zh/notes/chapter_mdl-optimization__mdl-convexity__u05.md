@@ -1,0 +1,9 @@
+- `6a58ade7`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `7fdb4db3`: Move full-width parenthetical outside **...** (§2.3)
+- `de626095`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `65b591a7`: Move full-width parenthetical outside **...** (§2.3)
+- `c812d48e`: Canonical slide title Concept Check -> 概念自测： (§9.2)
+- `26a317d8`: Canonical kicker Concept Check -> 概念自测 (§9.2)
+- `a36280b3`: Drop 你 on slide_text (§6)
+- `5a73af4e`: Fix mathematical mistranslation 缩小 10^{-6} 倍 -> 缩至原来的 10^{-6} (§4)
+- `ca5ab381`: Canonical **Answers:** -> **答案**： (§6)

@@ -1,0 +1,9 @@
+- `6a93b6e6`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `49e2a7bf`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `794b3b72`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `12301ce5`: §6/§12.2 Quarto table caption leading ': '
+- `de8e941a`: §3.3 Strip unprompted English gloss '（Reflow）' on slide cover
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `d5ed02ce`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `7442a4e5`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `96f0d904`: §6 Replace 'vs.' with '与' on slide

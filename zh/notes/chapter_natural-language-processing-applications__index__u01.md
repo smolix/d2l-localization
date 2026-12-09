@@ -1,0 +1,4 @@
+- `44bafb73`: Polish awkward '通过不同模型架构，放入...'
+- `b25c4dce`: Unify 表征学习 -> 表示学习 per style.md §3.2 & §11.1
+- `f1681912`: Add terminal period matching EN caption and polish phrasing
+- `b8118670`: Fix typo '描述然后使用' -> '介绍如何使用' and drop 对...进行微调

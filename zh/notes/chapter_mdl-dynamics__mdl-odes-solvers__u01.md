@@ -1,0 +1,11 @@
+- `cb1256c8`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `f53277a2`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `654a794b`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `1979111b`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `90374138`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `b2ec6167`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `942c478a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `c054243a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `8e5d6e64`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `b783c574`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e5fa8317`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header

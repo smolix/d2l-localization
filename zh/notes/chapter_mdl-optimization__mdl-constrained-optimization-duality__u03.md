@@ -1,0 +1,10 @@
+- `a4eeda9a`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `a472c276`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `9d0550fe`: Tier-1 eponym Cauchy–Schwarz -> 柯西–施瓦茨 (§5.3)
+- `642a6c04`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `f0a903c8`: Tier-1 eponym Cauchy–Schwarz -> 柯西–施瓦茨 (§5.3)
+- `e01cc0fe`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `7a541b5f`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter; Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `732dfb84`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `1be411be`: Replace 请注意 with 需要注意 (§7.2)
+- `460011a7`: Tier-1 eponym Shannon -> 香农 (§5.3)

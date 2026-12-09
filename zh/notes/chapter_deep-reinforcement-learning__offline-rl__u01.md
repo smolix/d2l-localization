@@ -1,0 +1,8 @@
+- `63bd9e2f`: 跨章统一 slippery lake 译法为“湿滑冰湖”（与第 14 章一致，避免误译为“光滑”）
+- `382edc4e`: 跨章统一 slippery lake 译法为“湿滑冰湖”
+- `cb0e9a43`: 跨章统一 slippery lake 译法为“湿滑冰湖”
+- `b35c598f`: 跨章统一 slippery FrozenLake 译法为“湿滑 FrozenLake”
+- `d925f941`: 跨章统一“湿滑 FrozenLake”，并去除幻灯片第一人称“我们”（§6）
+- `97670018`: 幻灯片精简第一人称“我们可以”（§6）
+- `343fa0a9`: 统一 Empirical Comparison 眉题为标准译法“实验对比”（§9.2/§12.6）
+- `32ec57e8`: 跨章统一 bandit 译法为“老虎机”

@@ -1,0 +1,4 @@
+- `fc1c77db`: Fix mistranslated 'Given rich text...' ('比如' -> '面对')
+- `aa33238b`: Fix 其它 -> 其他 and broken grammar '通过有监督地'
+- `299fa791`: Fix typo '预先训练每个词元的词元' -> '预训练每个词元的表示'
+- `28e23d6e`: Restore '文本表示预训练' and terminal period matching EN caption

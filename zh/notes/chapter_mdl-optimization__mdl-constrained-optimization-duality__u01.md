@@ -1,0 +1,5 @@
+- `e2aca00f`: Tier-1 eponym Karush–Kuhn–Tucker -> 卡鲁什–库恩–塔克条件（KKT 条件） (§5.3); Capitalize Lasso (decisions.md)
+- `00542f2e`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `942b48ff`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `2b5a606c`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `46fd58d2`: Place parenthetical outside bold slide lead-in (§2.3, §6)

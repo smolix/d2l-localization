@@ -1,0 +1,13 @@
+- `3d5148b0`: Harmonize 'bandwidth-bound' as 访存带宽受限 in prose across Chapter 13.
+- `055566b3`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `ae6bb8ee`: Retain singular Latin proper noun Tensor Core (§3.1) while preserving 张量.
+- `2e904c80`: Retain singular Latin proper noun Tensor Core (§3.1) while preserving 张量.
+- `a4e9d5bf`: Retain singular Latin proper noun Tensor Core (§3.1) while preserving 张量.
+- `4684f3ff`: Retain singular Latin proper noun Tensor Core (§3.1) while preserving 张量.
+- `710b060c`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `03b7cff0`: Insert required space after Quarto table caption leading colon per zh/style.md §2.1 & §6. Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `878b1873`: Trim possessive 我们的 per §1.1 and use canonical glossary term 吞吐量 for 'throughput'.
+- `a97066dd`: Insert required space after Quarto table caption leading colon per zh/style.md §2.1 & §6.
+- `9809da66`: Use canonical slide title prefix 概念自测： for Concept Check slides per zh/style.md §9.2.
+- `034b037c`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `ebf9d672`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).

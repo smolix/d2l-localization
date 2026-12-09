@@ -1,0 +1,9 @@
+- `4c312377`: Layer 1: prose numeric range uses full-width wave dash ～ (§4)
+- `0c208b2e`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)
+- `993006ea`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)
+- `da7fdbe1`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)
+- `ac96ef2b`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4); intentional Chinese token order
+- `12aa9087`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4); intentional Chinese token order
+- `26cf7121`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)
+- `04292743`: Layer 1: replace ASCII ~ in Chinese slide title with idiomatic 约 and tighten length (§4, §7.2)
+- `74dac4f5`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)

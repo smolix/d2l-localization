@@ -1,0 +1,2 @@
+- `63696e68`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `b2ebf13c`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')

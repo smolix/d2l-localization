@@ -53,7 +53,7 @@ MMD 与 $W_1$ 都不依赖密度比 $p/q$。相反，MMD 比较 $P$ 与 $Q$ 对�
 先从最简单的选择开始：线性检验函数 $g(x) = w\, x$（$|w| \leq 1$）。此处 $\mathbb{E}_P g - \mathbb{E}_Q g = w\,(\mathbb{E}_P X - \mathbb{E}_Q X)$，对 $|w| \leq 1$ 取上确界得 $|\mathbb{E}_P X - \mathbb{E}_Q X|$，即两个均值之间的距离。这个审计团对方差视而不见，在我们的测试对上报告 $0$。
 
 <!--en:611c687f-->
-为了既看位置又看展宽，加入第二个特征。定义特征映射 $\boldsymbol{\varphi}(x) = (x, x^2)$ 并取线性组合 $g(x) = \mathbf{w}^\top \boldsymbol{\varphi}(x)$（$\|\mathbf{w}\| \leq 1$）。记 $\mathbf{m}_P = \mathbb{E}_P[\boldsymbol{\varphi}(x)]$ 为 $P$ 的*均值特征*（类似地记 $\mathbf{m}_Q$ 为 $Q$ 的均值特征），则平均值差距为 $\mathbb{E}_P g - \mathbb{E}_Q g = \mathbf{w}^\top(\mathbf{m}_P - \mathbf{m}_Q)$。由 柯西–施瓦茨不等式，线性函数在单位球上的最大值正是其系数向量的欧氏范数：
+为了既看位置又看展宽，加入第二个特征。定义特征映射 $\boldsymbol{\varphi}(x) = (x, x^2)$ 并取线性组合 $g(x) = \mathbf{w}^\top \boldsymbol{\varphi}(x)$（$\|\mathbf{w}\| \leq 1$）。记 $\mathbf{m}_P = \mathbb{E}_P[\boldsymbol{\varphi}(x)]$ 为 $P$ 的*均值特征*（类似地记 $\mathbf{m}_Q$ 为 $Q$ 的均值特征），则平均值差距为 $\mathbb{E}_P g - \mathbb{E}_Q g = \mathbf{w}^\top(\mathbf{m}_P - \mathbf{m}_Q)$。由柯西–施瓦茨不等式，线性函数在单位球上的最大值正是其系数向量的欧氏范数：
 
 <!--en:d370aecb-->
 因此 MMD 就是 $P$ 与 $Q$ 的均值特征向量之间的距离，上确界彻底消失了。在我们的测试对上，均值特征分别为 $\mathbf{m}_P = (0, 1)$ 与 $\mathbf{m}_Q = (0, 4)$，得 $\textrm{MMD}^2 = 0^2 + 3^2 = 9$：该比较度量如今能同时察觉均值与二阶矩的差异。
@@ -80,7 +80,7 @@ MMD 与 $W_1$ 都不依赖密度比 $p/q$。相反，MMD 比较 $P$ 与 $Q$ 对�
 ### 从样本估计
 
 <!--en:4a747d74-->
-核函数大放异彩之处在于第一条要求：从样本中可靠估计。给定来自 $P$ 与 $Q$ 的有限样本，:eqref:`eq_mdl-mmd2` 中的每个期望都变成点对上的平均。为获得无偏估计量 :cite:`Gretton.Borgwardt.Rasch.ea.2012`，我们剔除点与自身配对的对角项，否则组内平均会被向上偏置。下面我们在来自 $\mathcal{N}(0, 1)$ 的 $N = 1{,}000$ 个样本与来自 $\mathcal{N}(0, 4)$ 的 $1{,}000$ 个样本上，用线性核、二次核和 RBF 核评估这一估计量（它们的总体值刚算过，分别为 $0$、$9$ 和 $0.094$）。对 RBF 核，我们还测试另两组样本对：来自 $\mathcal{N}(0, 1)$ 的第二组独立样本（总体值 $0$），以及来自 $\mathcal{N}(0.5, 1)$ 的平移样本（开篇表格中总体值 $0.047$）。目标是观察样本估计紧跟总体值的程度。
+核函数大放异彩之处在于第一条要求：从样本中可靠估计。给定来自 $P$ 与 $Q$ 的有限样本，:eqref:`eq_mdl-mmd2` 中的每个期望都变成点对上的平均。为获得无偏估计量 :cite:`Gretton.Borgwardt.Rasch.ea.2012`，我们剔除点与自身配对的对角项，否则组内平均会向上偏置。下面我们在来自 $\mathcal{N}(0, 1)$ 的 $N = 1{,}000$ 个样本与来自 $\mathcal{N}(0, 4)$ 的 $1{,}000$ 个样本上，用线性核、二次核和 RBF 核评估这一估计量（它们的总体值刚算过，分别为 $0$、$9$ 和 $0.094$）。对 RBF 核，我们还测试另两组样本对：来自 $\mathcal{N}(0, 1)$ 的第二组独立样本（总体值 $0$），以及来自 $\mathcal{N}(0.5, 1)$ 的平移样本（开篇表格中总体值 $0.047$）。目标是观察样本估计紧跟总体值的程度。
 
 <!--en:bcfb3752-->
 线性核返回接近零的数，因为两个均值相同。具体来说，它的无偏估计等于两个样本均值之差的平方减去该差值方差的估计（大约 $(1 + 4)/1{,}000 = 0.005$）；因此它很少低于 $-0.005$，而约有二十分之一的运行会超过 $+0.015$。二次核落在 $9$ 附近、上下浮动约 $3$，因为四次方放大了采样噪声。在 RBF 核下，方差变化对的估计约为 $0.094 \pm 0.03$，均值平移对约为 $0.047 \pm 0.02$，采样误差占信号的相当比例。然而在采自*同一个* $\mathcal{N}(0, 1)$ 分布的两组独立样本之间，RBF 估计惊人地紧致，始终停在零附近千分之几以内（偶尔略微跌破零），因为三个平均中的一阶采样误差相互抵消。在全变差对同分布两组样本报出 $1$ 的虚假差距之处，RBF 核完全看不到任何差距。
@@ -128,7 +128,7 @@ MMD 与 $W_1$ 都不依赖密度比 $p/q$。相反，MMD 比较 $P$ 与 $Q$ 对�
 作为计算配方，:eqref:`eq_mdl-w1-primal` 看起来令人生畏：它要在联合分布 $\gamma$ 上求极小，仅凭样本连参数化都很棘手。然而在有限点集上，它是一个再熟悉不过的优化问题——线性规划。未知量是计划矩阵的各项，而传输代价与边缘约束关于这些项都是线性的。每个线性规划都有一个在约束乘子上求极大的*对偶*问题（:numref:`subsec_mdl-dual-problem`）。对最优传输而言，对偶问题将联合分布上的搜索替换为单个函数上的最大化，正是这一改写让 $W_1$ 在深度学习中变得切实可用。
 
 <!--en:48bd65fc-->
-**命题（Kantorovich–Rubinstein 对偶）**。 *对 $\mathbb{R}^n$ 上具有有限一阶矩的分布 $P$ 与 $Q$，有*
+**命题（Kantorovich–Rubinstein 对偶）**。*对 $\mathbb{R}^n$ 上具有有限一阶矩的分布 $P$ 与 $Q$，有*
 
 <!--en:fdaf3b32-->
 *其中上确界遍及所有 1-Lipschitz 函数 $g$，即对所有 $x, y$ 满足 $|g(x) - g(y)| \leq \|x - y\|$。*
@@ -137,7 +137,7 @@ MMD 与 $W_1$ 都不依赖密度比 $p/q$。相反，MMD 比较 $P$ 与 $Q$ 对�
 耦合上的下确界化作了单个检验函数上的上确界：$W_1$ 正是斜率不超过 $1$ 的函数类上的 IPM :eqref:`eq_mdl-ipm-def`，也就是前面预告的第三类函数。1-Lipschitz 审计员无法产生剧烈跳变，因此不能像示性函数那样死记单个样本点；同时，不同于有界函数或 RBF 核，它可以无界增长，满足了第二条要求。例如在开篇表格的两个平移高斯上，$g(x) = -x$ 是 1-Lipschitz 函数，在 $P$ 下期望为 $0$、在 $Q$ 下期望为 $-d$，恰好达到差距 $d = W_1(P, Q)$。更妙的是，无论模型样本离数据多远，其梯度处处指向数据且幅值恒为 $1$。
 
 <!--en:b4d4c1bf-->
-因为神经网络可以逼近这样的检验函数，**WGAN** :cite:`Arjovsky.Chintala.Bottou.2017` 直接训练对偶目标 :eqref:`eq_mdl-kr-dual`，用近似受限于 1-Lipschitz 的神经评判器充当 $g$。:numref:`sec_gan_objectives` 将这一目标与其他对抗损失对比，并训练由梯度惩罚将斜率拉向 1 的此类评判器。:numref:`sec_gan_convergence` 说明了为何后来的配方改将惩罚中心设在零：偏爱单位斜率的惩罚会在生成器已经匹配数据时继续推动它，而以零为中心的惩罚仅使评判器梯度在样本处保持较小，并不施加 Lipschitz 约束。请记住，当评判器只是近似 Lipschitz 且受限于神经架构时，它报告的得分已不再是精确的 $W_1$。
+因为神经网络可以逼近这样的检验函数，**WGAN** :cite:`Arjovsky.Chintala.Bottou.2017` 直接训练对偶目标（:eqref:`eq_mdl-kr-dual`），用近似受限于 1-Lipschitz 的神经评判器充当 $g$。:numref:`sec_gan_objectives` 将这一目标与其他对抗损失对比，并训练由梯度惩罚将斜率拉向 1 的此类评判器。:numref:`sec_gan_convergence` 说明了为何后来的配方改将惩罚中心设在零：偏爱单位斜率的惩罚会在生成器已经匹配数据时继续推动它，而以零为中心的惩罚仅使评判器梯度在样本处保持较小，并不施加 Lipschitz 约束。切记，当评判器只是近似 Lipschitz 且受限于神经架构时，它报告的得分已不再是精确的 $W_1$。
 
 <!--en:676af8d2-->
 ### 实轴上的传输
@@ -146,19 +146,19 @@ MMD 与 $W_1$ 都不依赖密度比 $p/q$。相反，MMD 比较 $P$ 与 $Q$ 对�
 我们在维数为 1 时证明 Kantorovich–Rubinstein 对偶，这一论证顺便给出完全无需优化的闭式公式；高维证明见 :citet:`Peyre.Cuturi.2019`。直觉上只需数清有多少质量穿过实轴上的每个点 $t \in \mathbb{R}$。在 $t$ 左侧（含 $t$），$P$ 持有质量 $F_P(t)$，$Q$ 持有质量 $F_Q(t)$，因此任何有效传输计划都必须把至少 $|F_P(t) - F_Q(t)|$ 的质量搬过 $t$。此外，从 $x$ 搬到 $y$ 的一份质量会穿过 $x$ 与 $y$ 之间的每一个 $t$，因此它的搬运距离 $|x - y|$ 等于所穿过点构成区间的长度。对所有质量求和，总传输代价就是穿过 $t$ 的总质量对 $t$ 的积分。
 
 <!--en:02e24dd9-->
-**命题（实轴上的 $W_1$）**。 *对 $\mathbb{R}$ 上具有累积分布函数 $F_P$、$F_Q$ 与有限一阶矩的分布 $P$ 和 $Q$，有*
+**命题（实轴上的 $W_1$）**。*对 $\mathbb{R}$ 上具有累积分布函数 $F_P$、$F_Q$ 与有限一阶矩的分布 $P$ 和 $Q$，有*
 
 <!--en:fbeadf87-->
 *从而 Kantorovich–Rubinstein 对偶在实轴上成立。*
 
 <!--en:e6036242-->
-**证明**。 *步骤 1：任何计划的代价都不低于 CDF 之间的面积。* 对 $(X, Y) \sim \gamma$，写作 $|X - Y| = \int \mathbf{1}(t \textrm{ lies between } X \textrm{ and } Y)\, dt$。因为被积函数非负，可以交换期望与积分：
+**证明**。*步骤 1：任何计划的代价都不低于 CDF 之间的面积*。对 $(X, Y) \sim \gamma$，写作 $|X - Y| = \int \mathbf{1}(t \textrm{ lies between } X \textrm{ and } Y)\, dt$。因为被积函数非负，可以交换期望与积分：
 
 <!--en:7addd8a0-->
 关键一步是化简最后一个积分内的差值。加上再减去 $\gamma(X \leq t, Y \leq t)$ 得 $\gamma(X \leq t < Y) - \gamma(Y \leq t < X) = \gamma(X \leq t) - \gamma(Y \leq t) = F_P(t) - F_Q(t)$，因为 $\gamma$ 的边缘分布为 $P$ 与 $Q$。因此任何传输计划的代价至少为 $\int |F_P - F_Q|$。
 
 <!--en:7ed0c138-->
-*步骤 2：存在一个计划达到该下界。* 直接匹配分位数：把 $P$ 最低的十分之一送往 $Q$ 最低的十分之一，沿实轴依次推进。形式地，令 $U$ 在 $(0, 1)$ 上均匀分布，置 $X = F_P^{-1}(U)$、$Y = F_Q^{-1}(U)$，其中分位数函数 $F^{-1}(\lambda) = \inf\{x : F(x) \geq \lambda\}$（$\lambda \in (0, 1)$）满足 $F^{-1}(\lambda) \leq t$ 当且仅当 $\lambda \leq F(t)$。这定义了一个有效耦合，因为 $\Pr(X \leq t) = \Pr(U \leq F_P(t)) = F_P(t)$，$Y$ 同理。我们称它为*单调计划*（monotone plan），因为 $X$ 与 $Y$ 同向递增。在此耦合下，$\gamma(X \leq t < Y) = \Pr\big(F_Q(t) < U \leq F_P(t)\big)$ 且 $\gamma(Y \leq t < X) = \Pr\big(F_P(t) < U \leq F_Q(t)\big)$。在每个 $t$ 处，这两个概率至少有一个为零，意味着单调计划绝不会在同一点处双向搬运质量。因此步骤 1 中的不等号取等，最小传输代价等于 CDF 之间的面积。
+*步骤 2：存在一个计划达到该下界*。直接匹配分位数：把 $P$ 最低的十分之一送往 $Q$ 最低的十分之一，沿实轴依次推进。形式地，令 $U$ 在 $(0, 1)$ 上均匀分布，置 $X = F_P^{-1}(U)$、$Y = F_Q^{-1}(U)$，其中分位数函数 $F^{-1}(\lambda) = \inf\{x : F(x) \geq \lambda\}$（$\lambda \in (0, 1)$）满足 $F^{-1}(\lambda) \leq t$ 当且仅当 $\lambda \leq F(t)$。这定义了一个有效耦合，因为 $\Pr(X \leq t) = \Pr(U \leq F_P(t)) = F_P(t)$，$Y$ 同理。我们称它为*单调计划*（monotone plan），因为 $X$ 与 $Y$ 同向递增。在此耦合下，$\gamma(X \leq t < Y) = \Pr\big(F_Q(t) < U \leq F_P(t)\big)$ 且 $\gamma(Y \leq t < X) = \Pr\big(F_P(t) < U \leq F_Q(t)\big)$。在每个 $t$ 处，这两个概率至少有一个为零，意味着单调计划绝不会在同一点处双向搬运质量。因此步骤 1 中的不等号取等，最小传输代价等于 CDF 之间的面积。
 
 <!--en:3f1db409-->
 *步骤 3：任何 1-Lipschitz 检验函数都不超过任何计划的代价。* 这条*弱对偶*论证在任意维度都成立。对任意 1-Lipschitz 函数 $g$ 与任意耦合 $\gamma$，逐点有 $g(x) - g(y) \leq \|x - y\|$；在 $\gamma$ 下取期望立刻得 $\mathbb{E}_P[g] - \mathbb{E}_Q[g] \leq \mathbb{E}_\gamma\|x - y\|$（对照 :numref:`subsec_mdl-dual-problem` 中的弱对偶）。
@@ -185,10 +185,10 @@ MMD 与 $W_1$ 都不依赖密度比 $p/q$。相反，MMD 比较 $P$ 与 $Q$ 对�
 ### 熵正则化与 Sinkhorn 迭代
 
 <!--en:d4fd933b-->
-初读时可跳过本小节。超越一维后，一般不存在闭式 CDF 公式，且两侧各有 $N$ 个点的线性规划包含 $N^2$ 个变量。使最优传输变得快速且可微的标准方法是**熵正则化**（entropic regularization）:cite:`Cuturi.2013`：给定代价矩阵 $\mathbf{C}$ 与正则化强度 $\varepsilon > 0$，我们在传输代价 $\sum_{ij} \gamma_{ij} C_{ij}$ 上加上 $\varepsilon \sum_{ij} \gamma_{ij} (\log \gamma_{ij} - 1)$。由于任何有效计划满足 $\sum_{ij}\gamma_{ij} = 1$，这一附加项等于 $-\varepsilon$ 乘以 $\gamma$ 的熵加一个常数，它抑制计划将全部质量集中在少数尖锐路径上。正是熵正则化把最优传输变成了深度学习中实用的损失函数，使生成模型能够直接基于正则化传输代价进行训练 :cite:`Genevay.Peyre.Cuturi.2018`。
+初读时可跳过本小节。超越一维后，一般不存在闭式 CDF 公式，且两侧各有 $N$ 个点的线性规划包含 $N^2$ 个变量。使最优传输变得快速且可微的标准方法是**熵正则化**（entropic regularization）:cite:`Cuturi.2013`：给定代价矩阵 $\mathbf{C}$ 与正则化强度 $\varepsilon > 0$，我们在传输代价 $\sum_{ij} \gamma_{ij} C_{ij}$ 上加上 $\varepsilon \sum_{ij} \gamma_{ij} (\log \gamma_{ij} - 1)$。由于任何有效计划满足 $\sum_{ij}\gamma_{ij} = 1$，这一附加项等于 $-\varepsilon$ 乘以 $\gamma$ 的熵加一个常数，它抑制计划将全部质量集中在少数尖锐路径上。正是熵正则化把最优传输变成了深度学习中实用的损失函数，使生成模型能够直接基于正则化传输代价训练 :cite:`Genevay.Peyre.Cuturi.2018`。
 
 <!--en:f28246a0-->
-令人惊喜的是，正则化问题几乎可以闭式求解。构造 拉格朗日函数（:numref:`subsec_mdl-dual-problem`），为每个行和约束 $\sum_j \gamma_{ij} = p_i$ 引入乘子 $\xi_i$，为每个列和约束 $\sum_i \gamma_{ij} = q_j$ 引入乘子 $\zeta_j$，令关于 $\gamma_{ij}$ 的导数为零得 $C_{ij} + \varepsilon \log \gamma_{ij} - \xi_i - \zeta_j = 0$，即 $\gamma_{ij} = e^{-(C_{ij} - \xi_i - \zeta_j)/\varepsilon}$。每条路径承载的质量随其代价 $C_{ij}$ 超出 $\xi_i + \zeta_j$ 的幅度（以 $\varepsilon$ 为单位）呈指数衰减。写成矩阵形式为
+令人惊喜的是，正则化问题几乎可以闭式求解。构造拉格朗日函数（:numref:`subsec_mdl-dual-problem`），为每个行和约束 $\sum_j \gamma_{ij} = p_i$ 引入乘子 $\xi_i$，为每个列和约束 $\sum_i \gamma_{ij} = q_j$ 引入乘子 $\zeta_j$，令关于 $\gamma_{ij}$ 的导数为零得 $C_{ij} + \varepsilon \log \gamma_{ij} - \xi_i - \zeta_j = 0$，即 $\gamma_{ij} = e^{-(C_{ij} - \xi_i - \zeta_j)/\varepsilon}$。每条路径承载的质量随其代价 $C_{ij}$ 超出 $\xi_i + \zeta_j$ 的幅度（以 $\varepsilon$ 为单位）呈指数衰减。写成矩阵形式为
 
 <!--en:4fe4f3a8-->
 其中 $\mathbf{a} = e^{\boldsymbol{\xi}/\varepsilon}$ 与 $\mathbf{b} = e^{\boldsymbol{\zeta}/\varepsilon}$ 是正缩放向量。正则化计划无非是将 *Gibbs 核* $\mathbf{K}$（一个正权重矩阵，与 MMD 的核函数无关）逐行逐列重新缩放。剩下的唯一未知量是 $\mathbf{a}$ 与 $\mathbf{b}$，而每组边缘约束各自确定其中一个：固定 $\mathbf{b}$ 时，按元素置 $\mathbf{a} = \mathbf{p} / (\mathbf{K}\mathbf{b})$ 可满足行和 $\mathbf{p}$；固定 $\mathbf{a}$ 时，置 $\mathbf{b} = \mathbf{q} / (\mathbf{K}^\top \mathbf{a})$ 可满足列和 $\mathbf{q}$。
@@ -224,21 +224,21 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
 ## 练习
 
 <!--en:f1169e0a-->
-1. [code] **闭式 MMD**。 对长度尺度为 $\ell$ 的 RBF 核以及 $P = \mathcal{N}(0, 1)$、$Q = \mathcal{N}(d, 1)$，利用高斯积分 :eqref:`eq_mdl-rbf-gaussian-integral`。
+1. [code] **闭式 MMD**。对长度尺度为 $\ell$ 的 RBF 核以及 $P = \mathcal{N}(0, 1)$、$Q = \mathcal{N}(d, 1)$，利用高斯积分（:eqref:`eq_mdl-rbf-gaussian-integral`）。
     1. 证明 $\textrm{MMD}^2 = \frac{2\ell}{\sqrt{\ell^2 + 2}} \big(1 - e^{-d^2/(2(\ell^2 + 2))}\big)$，并检验 $\ell = 1$ 给出开篇表格的 $\textrm{MMD}^2$ 列。对小平移 $d$，哪个长度尺度使 $\textrm{MMD}^2$ 最大？当 $\ell \to 0$ 和 $\ell \to \infty$ 时分别会发生什么？
     1. 计算 $d = 8$ 处 $\ell = 1$、$4$ 和 $16$ 时关于 $d$ 的斜率。这三个数值对于从远离数据处启动训练的模型选择长度尺度有何启示？
    :exlabel:`ex_mdl-divergences-distances-q-mathcaln-delta`
 
 <!--en:4ee24eea-->
-1. [code] **一维最优传输**。 ● 在实轴上，$W_1$ 是两条 CDF 之间的面积 :eqref:`eq_mdl-w1-cdf`。
+1. [code] **一维最优传输**。● 在实轴上，$W_1$ 是两条 CDF 之间的面积（:eqref:`eq_mdl-w1-cdf`）。
     1. 对规模相同的两组样本 $x_1, \ldots, x_N$ 与 $y_1, \ldots, y_N$ 的经验分布，利用证明中的单调计划证明 $W_1 = \tfrac{1}{N} \sum_i |x_{(i)} - y_{(i)}|$，即排序后数值绝对差的均值。在两组大小为 $7$ 的随机样本上，将它与六点算例的线性规划结果核对。
     1. 计算 MMD 实验中 `x_p` 与 `y_shift` 以及 `x_p` 与 `y_same` 之间的排序样本 $W_1$。随后对 $N \in \{10^2, 10^3, 10^4\}$，在来自 $\mathcal{N}(0, 1)$ 的 $20$ 对大小为 $N$ 的独立样本上对其取平均，找出其衰减速率。该估计永不为负；为什么这排除了它在 $P = Q$ 时的无偏性？
     1. 将 `q_w` 改为 $(0.40, 0.05, 0.05, 0.10, 0.10, 0.30)$ 使两条 CDF 相交，并重新运行计算 $W_1$ 的代码单元。仿照证明步骤 4，构造满足 $g(0) = 0$ 且在相邻原子间斜率为 $\textrm{sign}\big(F_Q(t) - F_P(t)\big)$ 的检验函数 $g$，检验 $\mathbb{E}_P[g] - \mathbb{E}_Q[g]$ 等于线性规划的值。对线性规划解 `plan_lp` 中每条承载正质量的路径 $(i, j)$，比较 $g(x_i) - g(x_j)$ 与 $|x_i - x_j|$。为什么对任意最优计划与任意最优检验函数，两者在每条此类路径上都必须相等？
-    1. *平方代价下的唯一性。* 设某计划将质量从 $x$ 搬到 $y'$、从 $x'$ 搬到 $y$，其中 $x < x'$ 且 $y < y'$，两条色带相交。证明在平方代价下，改为将相同质量从 $x$ 搬到 $y$、从 $x'$ 搬到 $y'$ 每单位质量可节省 $2(x' - x)(y' - y)$，从而单调计划是唯一最优的。当四段搬运全向右进行时，在代价 $|x - y|$ 下同一交换能节省多少？在六点算例线性规划返回的计划 `plan_lp` 中找出两条相交色带并验证你的结论。
+    1. *平方代价下的唯一性*。设某计划将质量从 $x$ 搬到 $y'$、从 $x'$ 搬到 $y$，其中 $x < x'$ 且 $y < y'$，两条色带相交。证明在平方代价下，改为将相同质量从 $x$ 搬到 $y$、从 $x'$ 搬到 $y'$ 每单位质量可节省 $2(x' - x)(y' - y)$，从而单调计划是唯一最优的。当四段搬运全朝右时，在代价 $|x - y|$ 下同一交换能节省多少？在六点算例线性规划返回的计划 `plan_lp` 中找出两条相交色带并验证你的结论。
    :exlabel:`ex_mdl-divergences-distances-eqref-eq-mdl-w1`
 
 <!--en:fbd0a3ed-->
-1. **实轴上的最优评判器**。 :eqref:`eq_mdl-w1-cdf` 证明的步骤 4 表明斜率为 $g'(t) = \textrm{sign}\big(F_Q(t) - F_P(t)\big)$ 的检验函数达到 $W_1$。
+1. **实轴上的最优评判器**。:eqref:`eq_mdl-w1-cdf` 证明的步骤 4 表明斜率为 $g'(t) = \textrm{sign}\big(F_Q(t) - F_P(t)\big)$ 的检验函数达到 $W_1$。
     1. 对 $P = \mathcal{N}(0, 1)$ 与 $Q = \mathcal{N}(d, 1)$（$d > 0$），证明处处 $F_P > F_Q$，从而步骤 4 返回正文凭直觉找到的评判器 $g(x) = -x$。
     1. 对 $P = \mathcal{N}(0, 1)$ 与 $Q = \mathcal{N}(0, 4)$，证明两条 CDF 仅在 $0$ 处相交，$g(x) = -|x|$ 最优，且 $W_1 = \sqrt{2/\pi} \approx 0.80$。（对 $X \sim \mathcal{N}(0, \sigma^2)$ 有 $\mathbb{E}|X| = \sigma\sqrt{2/\pi}$。）线性核在这一分布对上报告 $0$；该评判器朝什么方向推动 $Q$ 的样本？
     1. 设 $P = \tfrac12 \delta_0 + \tfrac12 \delta_3$ 与 $Q = \tfrac12 \delta_1 + \tfrac12 \delta_3$。求 $W_1(P, Q)$，并刻画步骤 4 形式的全部最优评判器。随后在一般情形下证明，此类评判器最优当且仅当在几乎每个满足 $F_P(t) \neq F_Q(t)$ 的 $t$（即质量必须穿过的点）处有 $g'(t) = \textrm{sign}\big(F_Q(t) - F_P(t)\big)$，而在其余各处斜率自由。
@@ -246,7 +246,7 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
    :exlabel:`ex_mdl-test-functions-transport-optimal-critics`
 
 <!--en:c17f05cf-->
-1. [code] **高斯间的 $W_2$ 与 Fréchet 距离**。 在实轴上，单调计划 $X = F_P^{-1}(U)$、$Y = F_Q^{-1}(U)$ 在平方代价下最优。
+1. [code] **高斯间的 $W_2$ 与 Fréchet 距离**。在实轴上，单调计划 $X = F_P^{-1}(U)$、$Y = F_Q^{-1}(U)$ 在平方代价下最优。
     1. 证明对 $P = \mathcal{N}(\mu_1, \sigma_1^2)$ 与 $Q = \mathcal{N}(\mu_2, \sigma_2^2)$，单调计划为 $Y = \mu_2 + (\sigma_2/\sigma_1)(X - \mu_1)$，并由此推出 $W_2^2(P, Q) = (\mu_1 - \mu_2)^2 + (\sigma_1 - \sigma_2)^2$。用同一计划还原等方差情形下的 $W_1 = |\mu_1 - \mu_2|$，即开篇表格的 $W_1$ 列。
     1. 设两个标准差均为 $\sigma$、均值相距 $d$。则对任意 $\sigma$ 有 $W_2^2 = d^2$，而两高斯间的 KL 散度为 $d^2/(2\sigma^2)$。当 $\sigma \to 0$（高斯退化为 :numref:`tab_mdl-point-mass-table` 中的点质量）时，两者分别报告什么？
     1. 在 $\mathbb{R}^n$ 中，$\mathcal{N}(\boldsymbol{\mu}_1, \boldsymbol{\Sigma}_1)$ 与 $\mathcal{N}(\boldsymbol{\mu}_2, \boldsymbol{\Sigma}_2)$ 之间的平方 $W_2$ 是平方 *Fréchet 距离* $\|\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2\|^2 + \textrm{tr}\big(\boldsymbol{\Sigma}_1 + \boldsymbol{\Sigma}_2 - 2\,(\boldsymbol{\Sigma}_1^{1/2} \boldsymbol{\Sigma}_2 \boldsymbol{\Sigma}_1^{1/2})^{1/2}\big)$ :cite:`Dowson.Landau.1982`。检验它在 $n = 1$ 时退化为 (a)，在对角协方差矩阵情形下退化为各坐标上 (a) 之和。直接证明对角情形：平方代价是各坐标之和，因此没有计划比逐坐标最优值之和更低，而各坐标的单调计划合在一起恰好达到该下界。
@@ -254,7 +254,7 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
    :exlabel:`ex_mdl-test-functions-transport-w2-gaussians`
 
 <!--en:f58c2eb6-->
-1. [code] **熵正则化传输与 Sinkhorn 散度**。 ●● 用到独立计划的散度来正则化六点算例的传输线性规划：
+1. [code] **熵正则化传输与 Sinkhorn 散度**。●● 用到独立计划的散度来正则化六点算例的传输线性规划：
 
    $$
    \textrm{OT}_\varepsilon(P, Q) = \min_{\gamma}\, \sum_{i, j} \gamma_{ij} C_{ij}
@@ -267,10 +267,10 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
    :exlabel:`ex_mdl-divergences-distances-sinkhorn-divergences`
 
 <!--en:5c27582e-->
-1. [code] **小 $\varepsilon$ 下的 Sinkhorn 迭代**。 ● 使用六点算例的 `sinkhorn`、`p_w` 与 `q_w`。
-    1. *提前停止。* 用平方代价 `C2` 在 $\varepsilon = 0.1$ 且 `max_iters=5000` 下调用 `sinkhorn`，使循环在列和收敛前终止。它返回的代价低于最优值 $3.5$。打印返回矩阵的列和减去 `q_w`。哪些目标点收到的质量过少？为什么这会压低代价？为什么没有任何行和为 `p_w`、列和为 `q_w` 的矩阵代价能低于 $3.5$？
-    1. *迭代次数。* 统计 `sinkhorn` 在 `C2` 上对 $\varepsilon \in \{2, 1, 0.5, 0.3, 0.2, 0.15, 0.1\}$ 所需的迭代次数，并画出次数的对数随 $1/\varepsilon$ 的变化图。小 $\varepsilon$ 处的点呈现怎样的增长规律？它预测 $\varepsilon = 0.05$ 需要多少次迭代？
-    1. *并列最优解。* 在绝对代价 `C` 下，每个只向右搬运质量的计划对 `p_w` 与 `q_w` 都是最优的。在 $\varepsilon = 0.1$ 与 $0.02$ 下用 `C` 运行 `sinkhorn`。有多少条路径承载正质量？证明极限计划具有形式：对 $j \geq i$ 为 $\gamma_{ij} = a_i b_j$，其余为 $0$。在计划上正则化项等于 $-\varepsilon$ 乘以熵加常数，据此解释为何该极限是所有最优计划中熵最大的一个。
+1. [code] **小 $\varepsilon$ 下的 Sinkhorn 迭代**。● 使用六点算例的 `sinkhorn`、`p_w` 与 `q_w`。
+    1. *提前停止*。用平方代价 `C2` 在 $\varepsilon = 0.1$ 且 `max_iters=5000` 下调用 `sinkhorn`，使循环在列和收敛前终止。它返回的代价低于最优值 $3.5$。打印返回矩阵的列和减去 `q_w`。哪些目标点收到的质量过少？为什么这会压低代价？为什么没有任何行和为 `p_w`、列和为 `q_w` 的矩阵代价能低于 $3.5$？
+    1. *迭代次数*。统计 `sinkhorn` 在 `C2` 上对 $\varepsilon \in \{2, 1, 0.5, 0.3, 0.2, 0.15, 0.1\}$ 所需的迭代次数，并画出次数的对数随 $1/\varepsilon$ 的变化图。小 $\varepsilon$ 处的点呈现怎样的增长规律？它预测 $\varepsilon = 0.05$ 需要多少次迭代？
+    1. *并列最优解*。在绝对代价 `C` 下，每个只向右搬运质量的计划对 `p_w` 与 `q_w` 都是最优的。在 $\varepsilon = 0.1$ 与 $0.02$ 下用 `C` 运行 `sinkhorn`。有多少条路径承载正质量？证明极限计划具有形式：对 $j \geq i$ 为 $\gamma_{ij} = a_i b_j$，其余为 $0$。在计划上正则化项等于 $-\varepsilon$ 乘以熵加常数，据此解释为何该极限是所有最优计划中熵最大的一个。
    :exlabel:`ex_mdl-test-functions-transport-sinkhorn-iterations`
 
 <!--en:2270e891-->
@@ -337,7 +337,7 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
 [构造最大均值差异]{.kicker}
 
 <!--en:688c35cf-->
-给定特征映射 $\boldsymbol{\varphi}(x)$ 与均值嵌入 $\mathbf{m}_P = \mathbb{E}_{x \sim P}[\boldsymbol{\varphi}(x)]$，柯西–施瓦茨 解析求解 $\|\mathbf{w}\|_2 \le 1$ 上的上确界：
+给定特征映射 $\boldsymbol{\varphi}(x)$ 与均值嵌入 $\mathbf{m}_P = \mathbb{E}_{x \sim P}[\boldsymbol{\varphi}(x)]$，柯西–施瓦茨不等式解析求解 $\|\mathbf{w}\|_2 \le 1$ 上的上确界：
 
 <!--en:ad70793a-->
 - **特征丰富度**：线性 $\varphi(x) = x$ 在 $\mathcal{N}(0,1)$ 对 $\mathcal{N}(0,4)$ 上对方差盲视，而 $\boldsymbol{\varphi}(x) = (x, x^2)$ 可区分两者（$\|\mathbf{m}_P - \mathbf{m}_Q\|_2 = 3$），特征核 RBF 则嵌入全部各阶矩 $j = 0, \ldots, \infty$。
@@ -393,7 +393,7 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
 哪一个检验函数 $g^\star \in \mathcal{G}$ 在 $\textrm{MMD}(P, Q)$ 中达到最大差距？
 
 <!--en:575e5de5-->
-- **闭式见证函数**：由 柯西–施瓦茨 有 $\mathbf{w}^\star \propto \mathbf{m}_P - \mathbf{m}_Q$，因此最优审计员（**见证函数**）为：
+- **闭式见证函数**：由柯西–施瓦茨不等式有 $\mathbf{w}^\star \propto \mathbf{m}_P - \mathbf{m}_Q$，因此最优审计员（**见证函数**）为：
   $$g^\star(x) \propto \mathbb{E}_{X \sim P}[k(x, X)] - \mathbb{E}_{Y \sim Q}[k(x, Y)]$$
 
 <!--en:2d769f81-->
@@ -459,7 +459,7 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
 - **步骤 3 与 4（最优 1-Lipschitz 对偶评判器）**：由 Fubini 定理，$\mathbb{E}_P[g] - \mathbb{E}_Q[g] = \int_{-\infty}^\infty g'(t)(F_Q(t) - F_P(t))\,dt$，在斜率 $g'(t) = \textrm{sign}(F_Q(t) - F_P(t)) \in \{\pm 1\}$ 处达到 $\int |F_P(t) - F_Q(t)|\,dt$。$\blacksquare$
 
 <!--en:fd129a4b-->
-::: {.slide title="验证一维传输：CDF 面积对 36 变量线性规划"}
+::: {.slide title="验证一维传输：CDF 面积与 36 变量线性规划"}
 
 <!--en:e0b5c40b-->
 [六点算例]{.kicker}
@@ -517,7 +517,7 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
 ::: {.slide title="6 点网格上随 ε 变化的 Sinkhorn 收敛"}
 
 <!--en:45dde93b-->
-[清晰度对迭代预算]{.kicker}
+[清晰度与迭代预算]{.kicker}
 
 <!--en:944cae14-->
 在平方代价 $C_{ij} = (x_i - x_j)^2$（$10$ 条单调路径上 $W_2^2 = 3.50000$）下，将 $\varepsilon$ 从 $2.0$ 降至 $0.1$ 把热力图锐化成精确阶梯，同时将迭代次数从 $50$ 推升至 $\sim 150{,}000$：
@@ -535,7 +535,7 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
 - **Wasserstein-1（$W_1$）**：在所有距离 $d$ 上保持单位梯度，但样本间经验 $W_1$ 在 $n > 2$ 时遭遇**维度灾难 $\mathcal{O}(N^{-1/n})$**（因此 WGAN 需要限制在神经评判器类内）。
 
 <!--en:4d28ff36-->
-::: {.slide title="概念检验：经验 TV、一维 W₁ 与评判器"}
+::: {.slide title="概念自测：经验 TV、一维 W₁ 与评判器"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -553,13 +553,13 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
 3. **方差偏移的最优评判器**：对 $P = \mathcal{N}(0, 1)$ 与 $Q = \mathcal{N}(0, 4)$，一维单调耦合映射 $X \mapsto Y = 2X$。利用该耦合计算 $W_1(P, Q)$ 并指出最优 1-Lipschitz 评判器 $g^\star(x)$。
 
 <!--en:7d39c680-->
-::: {.slide title="概念检验：经验 TV、一维 W₁ 与评判器（续）"}
+::: {.slide title="概念自测：经验 TV、一维 W₁ 与评判器（续）"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:a4ccc99b-->
 1. **经验 TV**：因为连续抽样几乎必然没有公共点，第一组样本的示性函数给出 $\textrm{TV}(\hat{P}_N, \hat{Q}_N) = 1.0$，而无偏 RBF-$\textrm{MMD}^2$ 抵消了一阶噪声，报告 $\approx 0.000 \pm 0.002$。

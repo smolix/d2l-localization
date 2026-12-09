@@ -1,0 +1,7 @@
+- `4bc28830`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `bcbf2838`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `6bdf1eea`: §6 Replace 'vs.' with '对比' in slide_title
+- `438bd955`: §6 Drop authorial 我们 on slide
+- `375ab9e9`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `4f8a437d`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `ef5e0dcb`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

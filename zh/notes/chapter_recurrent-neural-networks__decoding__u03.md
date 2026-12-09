@@ -1,0 +1,4 @@
+- `b8e3a8a0`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `2be1a899`: §9.2 omit conversational '我们' on slide
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `929b7671-2`: §9.2/§12.6 canonical kicker '检验理解'

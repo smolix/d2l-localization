@@ -98,10 +98,10 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 这里 $\eta$ 是学习率，$\epsilon$ 是小常数（通常取 $10^{-8}$），除法与开方均按元素执行，带帽符号表示补偿零初始化的偏差校正因子（推导见 :numref:`sec_adam`）。关键在于，$\mathbf{m}$ 和 $\mathbf{v}$ 编码了优化历史：一旦丢弃它们，Adam 就会表现得仿佛训练刚刚从零开始。
 
 <!--en:aee1de8b-->
-因此，真正可恢复的训练检查点打包了五个独立组件（:numref:`fig_bg_checkpoint_contents`）：（1）模型状态（参数与缓冲区），（2）优化器状态（$\mathbf{m}$ 和 $\mathbf{v}$），（3）随机数生成器状态，使小批量打乱与暂退法无缝延续，（4）控制 Adam 偏差校正及学习率调度的步数计数器，以及（5）重建架构所需的模型配置。梯度不必保存，因为下一步会立即重新计算。由此，fp32 Adam 训练期间每参数占用的 16 字节（:numref:`sec_parameters`）中需保存 12 字节（权重加两阶矩），因此 80 亿参数模型的可恢复检查点重达 96 GB：是其 32 GB fp32 权重的三倍、16 GB bf16 推理文件的六倍（:numref:`sec_numerics`）。
+因此，真正可恢复的训练检查点打包了五个独立组成部分（:numref:`fig_bg_checkpoint_contents`）：（1）模型状态（参数与缓冲区），（2）优化器状态（$\mathbf{m}$ 和 $\mathbf{v}$），（3）随机数生成器状态，使小批量打乱与暂退法无缝延续，（4）控制 Adam 偏差校正及学习率调度的步数计数器，以及（5）重建架构所需的模型配置。梯度不必保存，因为下一步会立即重新计算。由此，fp32 Adam 训练期间每参数占用的 16 字节（:numref:`sec_parameters`）中需保存 12 字节（权重加两阶矩），因此 80 亿参数模型的可恢复检查点重达 96 GB：是其 32 GB fp32 权重的三倍、16 GB bf16 推理文件的六倍（:numref:`sec_numerics`）。
 
 <!--en:616348d0-->
-![检查点文件的五个分区，各自通过箭头与恢复时还原的对象对应：模型状态对应权重，优化器状态对应 Adam 的两个滑动平均，RNG 状态对应数据顺序与暂退法，步数对应调度器位置，配置对应网络架构。](../img/bg-checkpoint-contents.svg)
+![检查点文件的五个组成部分，各自通过箭头与恢复时还原的对象对应：模型状态对应权重，优化器状态对应 Adam 的两个滑动平均，RNG 状态对应数据顺序与暂退法，步数对应调度器位置，配置对应网络架构。](../img/bg-checkpoint-contents.svg)
 
 <!--en:770bd138-->
 检查点保存还必须具备*防崩溃能力*：原地覆盖已有检查点时，若作业在写入中途终止，新旧版本可能双双损毁。为此，我们先写入临时文件，写完后再原子重命名覆盖目标路径，保证读取方看到的要么是完整的旧检查点，要么是完整的新检查点。重命名可防范进程崩溃；若要抵御断电，还需对文件及其所在目录调用 `os.fsync`，练习将展开这一细节。
@@ -128,7 +128,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 现在我们模拟在全新进程中重启：`resume` 根据保存的配置重建模型与优化器，在恢复权重的同时按需恢复优化器与 RNG 状态，并运行剩余步数至 `num_steps`；`max_diff` 则报告两个模型之间按元素的最大权重差异：
 
 <!--en:ee5793df-->
-由于 Keras 的 `Adam` 会在首次更新时延迟创建动量变量，因此 `resume` 在恢复优化器状态前先调用 `opt.build(model.trainable_variables)`。
+由于 Keras 的 `Adam` 会在首次更新时延迟创建矩变量，因此 `resume` 在恢复优化器状态前先调用 `opt.build(model.trainable_variables)`。
 
 <!--en:3341a913-->
 下面比较完整恢复检查点与仅省略随机生成器（`restore_rng=False`，相当于脚本直接重新以 `0` 设种子）的结果，并测量与未中断的 205 步 `net` 之间的最大权重差异：
@@ -161,7 +161,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 我们通过模型参数路径与检查点键之间的集合差计算缺失键与多余键：
 
 <!--en:2a347227-->
-新 10 分类输出头的权重和偏置出现在缺失键中符合预期，因为该输出头本就要从随机初始化起步。骨干网络最后阶段的缺失键则是危险信号：如果盲目执行部分加载，“预训练”的 ResNet-50 就会有一大片悄无声息地停留在随机噪声上。这里的多余键集合为空；非空的多余键通常意味着某个模块被重命名，导致其权重根本没有加载。在生产代码中，务必显式断言缺失键与多余键集合*仅*匹配你有意替换或丢弃的层，遇到其他任何差异都直接报错。
+新 10 分类输出头的权重和偏置出现在缺失键中符合预期，因为该输出头本就要从随机初始化起步。骨干网络最后阶段的缺失键则是危险信号：如果盲目执行部分加载，“预训练”的 ResNet-50 就会有一大片悄无声息地停留在随机噪声上。这里的多余键集合为空；非空的多余键通常意味着某个模块改了名称，导致其权重根本未加载。在生产代码中，务必显式断言缺失键与多余键集合*仅*匹配你有意替换或丢弃的层，遇到其他任何差异都直接报错。
 
 <!--en:49f5938e-->
 核查无误后，迁移学习通常会先*冻结*预训练骨干（:numref:`subsec_freezing`），让初期更新只训练新输出头，随后再选择性地解冻更深层（:numref:`sec_fine_tuning`）。
@@ -173,7 +173,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 ## 小结
 
 <!--en:da6ca64c-->
-持久化模型即保存其*状态*（将模块树路径映射到参数和缓冲区张量的字典），而架构本身保留在代码中。由于 Python 的 `pickle` 在加载时会执行任意代码，跨信任边界共享的权重应采用无代码格式，例如 `safetensors`（8 字节长度前缀、JSON 头部与紧凑排列的张量字节）。防崩溃训练检查点通过临时文件原子写入，包含五个组件：模型状态、优化器状态、RNG 状态、步数计数器和配置。恢复全部五项可逐位一致地续训；丢弃 RNG 状态会导致数据流偏移，而丢弃 Adam 的矩估计会使恢复后的第一步将每个参数移动完整学习率，令损失飙升数个数量级。将预训练权重加载到修改后的架构时，务必对照预期审计缺失键与多余键集合，切勿静默忽略不匹配项。
+持久化模型即保存其*状态*（将模块树路径映射到参数和缓冲区张量的字典），而架构本身保留在代码中。由于 Python 的 `pickle` 在加载时会执行任意代码，跨信任边界共享的权重应采用无代码格式，例如 `safetensors`（8 字节长度前缀、JSON 头部与紧凑排列的张量字节）。防崩溃训练检查点通过临时文件原子写入，包含五个组成部分：模型状态、优化器状态、RNG 状态、步数计数器和配置。恢复全部五项可逐位一致地续训；丢弃 RNG 状态会导致数据流偏移，而丢弃 Adam 的矩估计会使恢复后的第一步将每个参数移动完整学习率，令损失飙升数个数量级。将预训练权重加载到修改后的架构时，务必对照预期审计缺失键与多余键集合，切勿静默忽略不匹配项。
 
 <!--en:2294243a-->
 ## 练习
@@ -189,28 +189,28 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
     1. 使用 `load_dict(..., allow_missing=True, ignore_extra=True)` 将 `mlp.safetensors` 加载到 `MLP2` 中。计算缺失键与多余键集合，并解释每一项。
     1. 加载前将文件中的键重命名为 `MLP2` 使用的名称。确认只有 `hidden2` 保持全新初始化，并让加载逻辑在遇到任何多余键或 `hidden2` 之外的缺失键时抛出异常。
 
-    *改编自 Matthew Inkawhich，[Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)，“Warmstarting Model Using Parameters from a Different Model”。*
+    *改编自 Matthew Inkawhich，[Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)，“Warmstarting Model Using Parameters from a Different Model”*。
 
 <!--en:5f64d242-->
 2. [code] **部分加载**。定义 `MLP2`，作为 `MLP` 的副本，在输出层之前插入宽度为 256 的第二个隐藏层 `hidden2`，并将属性 `output` 重命名为 `head`。
     1. 使用 `load_state_dict(..., strict=False)` 将 `mlp.safetensors` 加载到 `MLP2` 中。读取返回的报告，并解释每个缺失键与多余键。
     1. 加载前将文件中的键重命名为 `MLP2` 使用的名称。确认只有 `hidden2` 保持全新初始化，并让加载逻辑在遇到任何多余键或 `hidden2` 之外的缺失键时抛出异常。
 
-    *改编自 Matthew Inkawhich，[Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)，“Warmstarting Model Using Parameters from a Different Model”。*
+    *改编自 Matthew Inkawhich，[Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)，“Warmstarting Model Using Parameters from a Different Model”*。
 
 <!--en:5512be56-->
 2. [code] **部分加载**。定义 `MLP2`，作为 `MLP` 的副本，在输出层之前插入名为 `hidden2`、宽度为 256 的第二个隐藏层，并将输出层命名为 `head` 而非 `output`。
     1. 通过为文件中出现 `path` 的每个变量赋值，将 `mlp.safetensors` 加载到 `MLP2` 中。列出保持全新初始化的变量以及未找到对应变量的文件条目，并逐一解释。
     1. 赋值前将文件中的键重命名为 `MLP2` 使用的路径。确认只有 `hidden2` 保持全新初始化，并让加载逻辑在遇到任何多余键或 `hidden2` 之外的缺失路径时抛出异常。
 
-    *改编自 Matthew Inkawhich，[Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)，“Warmstarting Model Using Parameters from a Different Model”。*
+    *改编自 Matthew Inkawhich，[Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)，“Warmstarting Model Using Parameters from a Different Model”*。
 
 <!--en:9e06d3d0-->
 2. [code] **部分加载**。定义 `MLP2`，作为 `MLP` 的副本，在输出层之前插入宽度为 256 的第二个隐藏层 `hidden2`，并将属性 `output` 重命名为 `head`。
     1. 使用与加载受损 ResNet-50 状态类似的键集合并逻辑将 `mlp.safetensors` 加载到 `MLP2` 中。报告缺失键与多余键集合，并解释每一项。
     1. 合并前将文件中的键重命名为 `MLP2` 使用的名称。确认只有 `hidden2` 保持全新初始化，并让合并逻辑在遇到任何多余键或 `hidden2` 之外的缺失键时抛出异常。
 
-    *改编自 Matthew Inkawhich，[Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)，“Warmstarting Model Using Parameters from a Different Model”。*
+    *改编自 Matthew Inkawhich，[Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)，“Warmstarting Model Using Parameters from a Different Model”*。
 
 <!--en:d67c819b-->
 3. [code] **数据类型往返转换**。● `float16` 用 5 位指数和 10 位尾数存储数值，而 `float32` 为 8 位和 23 位（:numref:`sec_numerics`）。将 `MLP` 的参数转换为 `float16` 保存，再加载回 `float32` 的 `MLP`。
@@ -297,7 +297,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 [safetensors 存取往返与头部检查]{.kicker}
 
 <!--en:7a24503e-->
-- 我们将 MLP 保存到 `mlp.safetensors`，验证逐位还原，并使用标准库 `struct` 和 `json` 解析其头部。
+- 将 MLP 保存到 `mlp.safetensors`，验证逐位还原，并使用标准库 `struct` 和 `json` 解析其头部。
 
 <!--en:87dcc2cb-->
 ::: {.slide title="保存与还原 safetensors 文件"}
@@ -330,7 +330,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 [完整检查点剖析]{.kicker}
 
 <!--en:df68c80d-->
-- **五项必需状态**：模型状态（参数 + 缓冲区）、优化器状态（$\mathbf{m}, \mathbf{v}$）、PRNG 状态（CPU、GPU、数据加载器）、步数计数器 $t$ 以及架构配置。
+- **五个必需组成部分**：模型状态（参数 + 缓冲区）、优化器状态（$\mathbf{m}, \mathbf{v}$）、PRNG 状态（CPU、GPU、数据加载器）、步数计数器 $t$ 以及架构配置。
 
 <!--en:247646e6-->
 - **防崩溃原子写入**：始终先写入临时文件（`path + '.tmp'`），再调用 `os.replace(tmp, path)`，确保写入中途崩溃也不会损坏先前的检查点。
@@ -354,7 +354,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 [代码中的防崩溃检查点]{.kicker}
 
 <!--en:007b6414-->
-- 我们的 `save_checkpoint` 辅助函数将全部五个组成部分打包，并通过 `os.replace` 原子提交。
+- 辅助函数 `save_checkpoint` 将全部五个组成部分打包，并通过 `os.replace` 原子提交。
 
 <!--en:72fb02b4-->
 ::: {.slide title="代码中的原子保存与加载辅助函数" only="pytorch,mxnet"}
@@ -369,7 +369,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 [实验验证]{.kicker}
 
 <!--en:2dec6088-->
-- 恢复全部五个分区可逐位一致地复现第 201–205 步（差异为 `0.0`），而省略 RNG 状态会重放早期小批量：
+- 恢复全部五个组成部分可逐位一致地复现第 201～205 步（差异为 `0.0`），而省略 RNG 状态会重放早期小批量：
 
 <!--en:06532e50-->
 ::: {.slide title="丢弃优化器状态会摧毁近乎收敛的模型"}
@@ -387,7 +387,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 [迁移学习设置]{.kicker}
 
 <!--en:7cd6e837-->
-将 ImageNet 预训练的 ResNet-50（$\sim 25\text{M}$ 参数，$1{,}000$ 类）适配到 10 分类数据集时，我们保留预训练骨干并替换最后的线性输出头（`2048 -> 10`）：
+将 ImageNet 预训练的 ResNet-50（$\sim 25\text{M}$ 参数，$1{,}000$ 类）适配到 10 分类数据集时，保留预训练骨干并替换最后的线性输出头（`2048 -> 10`）：
 
 <!--en:2f8523ea-->
 ::: {.slide title="部分加载时审计缺失键与多余键"}
@@ -417,7 +417,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 1. 假设保存为 `mlp.safetensors` 的 MLP（$20 \to 256 \to 10$，`float32`）包含 $n = 296$ 字节的 JSON 头部（精确长度取决于框架写入的张量名）。文件总大小精确为多少字节？
 
 <!--en:f2885448-->
-2. 我们的 $20 \to 64 \to 1$ 回归器共有 $20 \times 64 + 64 + 64 \times 1 + 1 = 1{,}409$ 个参数。若以 $\eta = 0.05$ 配全新 Adam 优化器（$\mathbf{m}=\mathbf{v}=\mathbf{0}$）恢复训练且每个梯度分量非零，第一步参数更新的欧氏范数 $\|\Delta \mathbf{w}\|_2$ 为多少？
+2. 本节的 $20 \to 64 \to 1$ 回归器共有 $20 \times 64 + 64 + 64 \times 1 + 1 = 1{,}409$ 个参数。若以 $\eta = 0.05$ 配全新 Adam 优化器（$\mathbf{m}=\mathbf{v}=\mathbf{0}$）恢复训练且每个梯度分量非零，第一步参数更新的欧氏范数 $\|\Delta \mathbf{w}\|_2$ 为多少？
 
 <!--en:b7b4e128-->
 3. 在 ResNet-50 中将 `self.fc` 重命名为 `self.classifier`，并用 `strict=False` 加载原始预训练检查点。`missing_keys` 和 `unexpected_keys` 中分别会出现什么？
@@ -432,7 +432,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 2. **$\|\Delta \mathbf{w}\|_2 \approx 0.05 \sqrt{1{,}409} \approx 1.88$**：无论 $\|\mathbf{g}\|_2$ 多小，每个坐标都会移动 $\pm \eta = \pm 0.05$。
 
 <!--en:977ea09b-->
-3. **`missing_keys` 列出 `classifier.weight, classifier.bias`（保持随机初始化）；`unexpected_keys` 列出 `fc.weight, fc.bias`（从文件中忽略）。**
+3. **`missing_keys` 列出 `classifier.weight, classifier.bias`（保持随机初始化）；`unexpected_keys` 列出 `fc.weight, fc.bias`（从文件中忽略）**。
 
 <!--en:a83bda2d-->
 ::: {.slide title="小结：保存、加载与预训练权重"}
@@ -444,7 +444,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 - **状态字典与 `safetensors`**：按键路径保存张量数据；使用 `safetensors`（8 字节长度 + JSON + 原始字节）实现零 RCE、零拷贝 `mmap` 共享。
 
 <!--en:01cde870-->
-- **五组件原子检查点**：通过 `.tmp` + `os.replace` 保存模型状态、优化器 $\mathbf{m}, \mathbf{v}$、PRNG 状态、步数 $t$ 和配置（8B 模型为 $12\text{ B/param} = 96\text{ GB}$）。
+- **五部分原子检查点**：通过 `.tmp` + `os.replace` 保存模型状态、优化器 $\mathbf{m}, \mathbf{v}$、PRNG 状态、步数 $t$ 和配置（8B 模型为 $12\text{ B/param} = 96\text{ GB}$）。
 
 <!--en:89ede936-->
 - **预训练键审计**：断言 `missing_keys` 和 `unexpected_keys` *仅*匹配有意替换的层。

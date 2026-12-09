@@ -14,7 +14,7 @@
 这类导数在手算时出奇地容易出错。如果在方阵权重上漏写了一个转置，维度仍然匹配，不会触发任何报错，训练却会悄然偏离正轨。矩阵求导参考表往往长达数百条，但靠查表几乎无法避免这种疏漏。
 
 <!--en:1fb10f31-->
-本节用单个对象与单条原则同时回答上述三个问题。向量值映射的导数是一个矩阵——*雅可比矩阵*（Jacobian），它被定义为该映射的最佳线性近似。映射的复合对应其雅可比矩阵的相乘，因此网络的导数变成每层一个矩阵的连乘积。各层所需的每一种梯度（线性型、二次型、最小二乘、矩阵乘积与 softmax）都遵循同一种方法：写出函数的一阶变化量，并将其系数直接读作梯度。同样的方法既能推导出 :numref:`sec_backprop` 中每层的反向传播规则，也能给出 :numref:`subsec_softmax_and_derivatives` 中的分类器梯度 $\mathbf p-\mathbf y$。
+本节用单个对象与单条原则同时回答上述三个问题。向量值映射的导数是一个矩阵——*雅可比矩阵*（Jacobian），定义为该映射的最佳线性近似。映射的复合对应其雅可比矩阵的相乘，因此网络的导数变成每层一个矩阵的连乘积。各层所需的每一种梯度（线性型、二次型、最小二乘、矩阵乘积与 softmax）都遵循同一种方法：写出函数的一阶变化量，并将其系数直接读作梯度。同样的方法既能推导出 :numref:`sec_backprop` 中每层的反向传播规则，也能给出 :numref:`subsec_softmax_and_derivatives` 中的分类器梯度 $\mathbf p-\mathbf y$。
 
 <!--en:da468fe6-->
 有三个结论值得牢记：雅可比矩阵的乘积 :eqref:`eq_mdl-jacobian-product`、梯度总是与其变量形状相同的规则，以及矩阵乘积的反向传播规则 :eqref:`eq_mdl-matmul-vjp`。初读时可以跳过链式法则的证明，但不要跳过微分法（:numref:`subsec_mdl-differential-method`），因为后续所有内容都依赖于它。
@@ -50,22 +50,22 @@
 仅有偏导数的存在并不足以保证可微性。考虑 :numref:`subsec_mdl-gradient` 中的函数 $f(x,y)=2xy/(x^2+y^2)$（$f(0,0)=0$）：原点处两个偏导数均为 $0$，但沿对角线 $x=y$ 上 $f$ 恒等于 $1$。唯一候选的雅可比矩阵是零行向量，它在对角线上的近似误差无论 $\boldsymbol\delta$ 多小都保持为 $1$，因此 $f$ 在原点没有雅可比矩阵。偏导数的连续性足以排除这种病态情形：若每个偏导数 $\partial f_i/\partial x_j$ 都在 $\mathbf x$ 的某个邻域内存在且在 $\mathbf x$ 处连续，则 $\mathbf f$ 在 $\mathbf x$ 处可微 :cite:`Rudin.1976`。
 
 <!--en:d6346454-->
-:numref:`fig_mdl-cal-jacobian-ellipse` 从几何上展示了这一定义：在 $\mathbf x_0$ 附近，映射的行为就像它的雅可比矩阵。以 $\mathbf x_0$ 为圆心、半径为 $r$ 的圆几乎被映射到椭圆 $\mathbf f(\mathbf x_0)+\mathbf J\boldsymbol\delta$（$\|\boldsymbol\delta\|=r$）上，该椭圆的半轴长为 $r$ 乘以 $\mathbf J$ 的奇异值（如 :numref:`sec_mdl-svd-low-rank` 所示，任意矩阵都将单位圆映射为具有这些半轴长的椭圆）。这里奇异值为 $1.706$ 和 $0.329$，因此半径 $0.35$ 的圆变为半轴长 $0.60$ 与 $0.12$ 的椭圆。真实像与椭圆之间的最大差距在 $r=0.35$ 时为 $0.061$，在 $r=0.175$ 时为 $0.015$：半径减半，差距缩小为原来的四分之一。
+:numref:`fig_mdl-cal-jacobian-ellipse` 从几何上展示了这一定义：在 $\mathbf x_0$ 附近，映射的行为就像它的雅可比矩阵。以 $\mathbf x_0$ 为圆心、半径为 $r$ 的圆几乎映射为椭圆 $\mathbf f(\mathbf x_0)+\mathbf J\boldsymbol\delta$（$\|\boldsymbol\delta\|=r$）上，该椭圆的半轴长为 $r$ 乘以 $\mathbf J$ 的奇异值（如 :numref:`sec_mdl-svd-low-rank` 所示，任意矩阵都将单位圆映射为具有这些半轴长的椭圆）。这里奇异值为 $1.706$ 和 $0.329$，因此半径 $0.35$ 的圆变为半轴长 $0.60$ 与 $0.12$ 的椭圆。真实像与椭圆之间的最大差距在 $r=0.35$ 时为 $0.061$，在 $r=0.175$ 时为 $0.015$：半径减半，差距缩小为原来的四分之一。
 
 <!--en:6e36b754-->
 ![可微映射在局部就是它的雅可比矩阵。以 $\mathbf x_0=(0.5,0.5)$ 为圆心、半径为 $0.35$ 和 $0.175$ 的两个圆（左），以及它们在 $\mathbf f(x,y)=(x+\sin y,\ y+x^2/2)$ 下的像（右，蓝色）与椭圆 $\mathbf f(\mathbf x_0)+\mathbf J(\mathbf x_0)\boldsymbol\delta$（橙色虚线）的对比。每个椭圆的半轴长为半径乘以 $\mathbf J$ 的奇异值 $1.71$ 和 $0.33$。半径减半使像与椭圆之间的最大差距从 $0.061$ 降至 $0.015$，这正是 $o(\|\boldsymbol\delta\|)$ 余项的体现。](../img/mdl-cal-jacobian-ellipse.svg)
 
 <!--en:52fa1559-->
-定义只保证线性模型的误差除以 $\|\boldsymbol\delta\|$ 趋于零，但没有说明它衰减得多快。让我们将扰动每次缩小十倍，观察该比值的变化。
+定义只保证线性模型的误差除以 $\|\boldsymbol\delta\|$ 趋于零，但没有说明它衰减得多快。让我们每次将扰动缩至十分之一，观察该比值的变化。
 
 <!--en:c916787b-->
-比值从 $0.09$ 降至 $0.009$、$0.0009$ 与 $0.00009$。它趋于零，印证了定义中的 $o(\|\boldsymbol\delta\|)$ 余项。同时注意，$\|\boldsymbol\delta\|$ 每缩小十倍，该比值也缩小十倍，这意味着误差本身缩小一百倍，即具有 $O(\|\boldsymbol\delta\|^2)$ 阶。定义只承诺了第一条性质；更快的二次衰减成立是因为 $\mathbf f$ 具有连续的二阶导数。
+比值从 $0.09$ 降至 $0.009$、$0.0009$ 与 $0.00009$。它趋于零，印证了定义中的 $o(\|\boldsymbol\delta\|)$ 余项。同时注意，$\|\boldsymbol\delta\|$ 每缩至十分之一，该比值也缩至十分之一，这意味着误差本身缩至百分之一，即具有 $O(\|\boldsymbol\delta\|^2)$ 阶。定义只承诺了第一条性质；更快的二次衰减成立是因为 $\mathbf f$ 具有连续的二阶导数。
 
 <!--en:aaee95f0-->
-### 梯度、Hessian 矩阵与导数的形状
+### 梯度、海森矩阵与导数的形状
 
 <!--en:99eab6cd-->
-:numref:`sec_mdl-multivariable_calculus` 中的梯度与 Hessian 矩阵都是雅可比矩阵的特例。从这一视角出发，可以一劳永逸地解决每次手算推导都会遇到的形状问题：导数究竟是行向量还是列向量，以及关于矩阵的导数应当如何排布。
+:numref:`sec_mdl-multivariable_calculus` 中的梯度与 海森矩阵都是雅可比矩阵的特例。从这一视角出发，可以一劳永逸地解决每次手算推导都会遇到的形状问题：导数究竟是行向量还是列向量，以及关于矩阵的导数应当如何排布。
 
 <!--en:3c0fda6b-->
 对于标量值函数 $f:\mathbb R^n\to\mathbb R$（$m=1$），雅可比矩阵是单行 $\partial f/\partial\mathbf x=[\partial f/\partial x_1,\ldots,\partial f/\partial x_n]$，此时 :eqref:`eq_mdl-jacobian-linearization` 化为一阶展开 $f(\mathbf x+\boldsymbol\delta)\approx f(\mathbf x)+(\partial f/\partial\mathbf x)\,\boldsymbol\delta$。在 :numref:`sec_mdl-multivariable_calculus` 中，我们将梯度写为列向量。两者互为转置：
@@ -80,7 +80,7 @@
 其中内积 $\langle\cdot,\cdot\rangle$ 将两个同形矩阵按元素相乘再求和，与把矩阵展平为向量后的普通点积完全相同。用语言来说，$f$ 的一阶变化等于所有元素上“灵敏度乘以微调量”之和。在开篇的例子中，$\nabla_{\mathbf W_1}g$ 是 $2\times2$ 矩阵 $\left(\begin{smallmatrix}2&2\\0&0\end{smallmatrix}\right)$，而 $\langle\nabla_{\mathbf W_1}g,\Delta\mathbf W_1\rangle=2\,\Delta W_{11}+2\,\Delta W_{12}$ 正好复现了我们先前得到的变化量。这为本节中的每一个公式都提供了一条统一的合理性检验：梯度永远与其变量具有相同的形状。如果推导出的梯度形状不匹配，一定是漏了转置。
 
 <!--en:485f2187-->
-再求一次导便引出 Hessian 矩阵。梯度场 $\nabla f:\mathbb R^n\to\mathbb R^n$ 本身是一个向量值映射，其雅可比矩阵正是由二阶偏导数构成的 Hessian 矩阵 $\mathbf H_f$，元素为 $[\mathbf H_f]_{ij}=\partial^2 f/\partial x_i\partial x_j$。严格来说，$[\mathbf J_{\nabla f}]_{ij}=\partial^2 f/\partial x_j\partial x_i$ 的两次求导顺序恰好相反，但只要混合偏导数连续，两者相等且 $\mathbf H_f$ 对称（见 :numref:`sec_mdl-multivariable_calculus` 中的 Clairaut–Schwarz 定理）。
+再求一次导便引出 海森矩阵。梯度场 $\nabla f:\mathbb R^n\to\mathbb R^n$ 本身是一个向量值映射，其雅可比矩阵正是由二阶偏导数构成的 海森矩阵 $\mathbf H_f$，元素为 $[\mathbf H_f]_{ij}=\partial^2 f/\partial x_i\partial x_j$。严格来说，$[\mathbf J_{\nabla f}]_{ij}=\partial^2 f/\partial x_j\partial x_i$ 的两次求导顺序恰好相反，但只要混合偏导数连续，两者相等且 $\mathbf H_f$ 对称（见 :numref:`sec_mdl-multivariable_calculus` 中的 Clairaut–Schwarz 定理）。
 
 <!--en:c2908534-->
 ## 雅可比矩阵的链式法则
@@ -92,7 +92,7 @@
 ### 复合即矩阵乘积
 
 <!--en:58801f19-->
-**命题（链式法则）**。*若 $\mathbf f:\mathbb R^n\to\mathbb R^p$ 在 $\mathbf x$ 处可微，且 $\mathbf g:\mathbb R^p\to\mathbb R^m$ 在 $\mathbf f(\mathbf x)$ 处可微，则 $\mathbf g\circ\mathbf f$ 在 $\mathbf x$ 处可微，且*
+**命题**（链式法则）。*若 $\mathbf f:\mathbb R^n\to\mathbb R^p$ 在 $\mathbf x$ 处可微，且 $\mathbf g:\mathbb R^p\to\mathbb R^m$ 在 $\mathbf f(\mathbf x)$ 处可微，则 $\mathbf g\circ\mathbf f$ 在 $\mathbf x$ 处可微，且*
 
 <!--en:70d285b2-->
 **证明**。记 $\mathbf y=\mathbf f(\mathbf x)$、$\mathbf A=\mathbf J_{\mathbf f}(\mathbf x)$ 以及 $\mathbf B=\mathbf J_{\mathbf g}(\mathbf y)$。核心思路只是把 $\mathbf f$ 的线性模型代入 $\mathbf g$ 的线性模型。由 :eqref:`eq_mdl-jacobian-linearization`，有 $\mathbf f(\mathbf x+\boldsymbol\delta)=\mathbf y+\mathbf A\boldsymbol\delta +o(\|\boldsymbol\delta\|)$。将该位移记作 $\boldsymbol\eta=\mathbf A\boldsymbol\delta+o(\|\boldsymbol\delta\|)$ 并送入 $\mathbf g$，得
@@ -122,7 +122,7 @@
 其中每个因子都在各自层的输入处求值。对于全连接层与激活层交替的网络，这变为 $\mathbf J=\operatorname{diag}(\boldsymbol\varphi_K')\,\mathbf W_K\cdots \operatorname{diag}(\boldsymbol\varphi_1')\,\mathbf W_1$：权重矩阵与对角矩阵交错相乘。由于向量乘以对角矩阵只是按元素缩放，每个激活因子只需 $O(n)$ 次运算而非 $O(n^2)$ 次。
 
 <!--en:d9a0f71e-->
-现在让我们在代码中定义这个 2-2-1 网络（本节稍后还会复用它），并将乘积 $\mathbf w_2^\top\operatorname{diag}(\mathbf m)\mathbf W_1$ 与自动微分返回的梯度进行对比。
+现在让我们在代码中定义这个 2-2-1 网络（本节稍后还会复用它），并将乘积 $\mathbf w_2^\top\operatorname{diag}(\mathbf m)\mathbf W_1$ 与自动微分返回的梯度对比。
 
 <!--en:d7a68f3f-->
 两行输出均为 $(2,4)$，与预期相符。
@@ -131,7 +131,7 @@
 连乘积 :eqref:`eq_mdl-jacobian-product` 还揭示了导数穿过深层网络时会放大或缩小到何种程度。当每个因子都是同一个矩阵 $\mathbf W$（就像循环网络在忽略激活函数时于每一步施加同一个权重矩阵）时，连乘积简化为 $\mathbf W^K$。对于可对角化矩阵 $\mathbf W=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}$，有 $\mathbf W^K=\mathbf V\boldsymbol\Lambda^K\mathbf V^{-1}$，因此当 $K$ 很大时其范数按 $|\lambda_{\max}|^K$ 增长或衰减，其中 $\lambda_{\max}$ 是模最大的特征值：$0.9^{50}\approx0.005$，而 $1.1^{50}\approx117$。这种指数标度正是深层网络与循环网络中的梯度消失和梯度爆炸问题（:numref:`sec_numerical_stability`、:numref:`sec_bptt`）。请记住，$|\lambda_{\max}|^K$ 只描述长期速率。当 $\mathbf V$ 中的特征向量远非正交时，乘积可能在最终衰减之前先增长许多步（:numref:`subsec_mdl-transient-growth`）；而不同因子的乘积则由奇异值而非特征值主导（:numref:`subsec_mdl-jacobian-products`）。
 
 <!--en:9b2e77ec-->
-不过请注意 :eqref:`eq_mdl-jacobian-product` 在训练中的一个重要局限：它给出的是关于*输入*的导数。权重矩阵 $\mathbf W_k$ 在其中是作为固定因子而非变量出现的，因此它还不能告诉我们当权重变化时输出如何改变。计算权重梯度需要为每一层再补充一条规则，:numref:`subsec_mdl-layer-vjp` 将推导该规则并将其应用于同一个网络。
+不过注意 :eqref:`eq_mdl-jacobian-product` 在训练中的一个重要局限：它给出的是关于*输入*的导数。权重矩阵 $\mathbf W_k$ 在其中是作为固定因子而非变量出现的，因此它还不能告诉我们当权重变化时输出如何改变。计算权重梯度需要为每一层再补充一条规则，:numref:`subsec_mdl-layer-vjp` 将推导该规则并将其应用于同一个网络。
 
 <!--en:79443745-->
 ### 乘法顺序
@@ -185,7 +185,7 @@
 展开下标提供了第二条路径。逐分量计算同一个导数得到 $\partial\bigl(\sum_{ij}x_iA_{ij}x_j\bigr)/\partial x_k=\sum_jA_{kj}x_j+\sum_ix_iA_{ik}$，正好还原出 $(\mathbf A+\mathbf A^\top)\mathbf x$ 的第 $k$ 个分量。下标推导更长，但绝不会在转置上留有疑问；:numref:`sec_backprop` 正是用它推导矩阵乘积规则的。
 
 <!--en:a9834374-->
-检验任意矩阵恒等式的一个快捷方法是把所有矩阵都设为 $1\times1$，此时公式必须退化为熟悉的标量规则。我们的二次型梯度通过了这项检验，因为 $\frac{d}{dx}(ax^2)=2ax=(a+a)x$。这种 *$1\times1$ 检验*能可靠地发现系数错误或漏项，但对转置和因子顺序视而不见，因为 $1\times1$ 矩阵满足交换律且等于自身转置。形状规则能捕获大多数转置错误，但遗憾的是当因子为方阵时却无能为力——这正是本节开头警告过的陷阱。对于方阵因子，只有数值检验才能揪出错误。取 $\mathbf A=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ 与 $\mathbf x=(1,2)$，则 $\mathbf x^\top\mathbf A\mathbf x=x_1x_2$，其真实梯度 $(x_2,x_1)=(2,1)$ 等于 $(\mathbf A+\mathbf A^\top)\mathbf x$。而受标量规则 $2ax$ 诱导做出的朴素猜测 $2\mathbf A\mathbf x=(4,0)$ 既通过了 $1\times1$ 检验，又具有正确形状，却仍然是错的。
+检验任意矩阵恒等式的一个快捷方法是把所有矩阵都设为 $1\times1$，此时公式必须退化为熟悉的标量规则。我们的二次型梯度通过了这项检验，因为 $\frac{d}{dx}(ax^2)=2ax=(a+a)x$。这种 *$1\times1$ 检验*能可靠地发现系数错误或漏项，但对转置和因子顺序视而不见，因为 $1\times1$ 矩阵满足交换律且等于自身转置。形状规则能捕获大多数转置错误，但遗憾的是当因子为方阵时却无能为力——这正是本节开头警告过的陷阱。对于方阵因子，只有数值检验才能揪出错误。取 $\mathbf A=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ 与 $\mathbf x=(1,2)$，则 $\mathbf x^\top\mathbf A\mathbf x=x_1x_2$，其真实梯度 $(x_2,x_1)=(2,1)$ 等于 $(\mathbf A+\mathbf A^\top)\mathbf x$。而受标量规则 $2ax$ 诱导的朴素猜测 $2\mathbf A\mathbf x=(4,0)$ 既通过了 $1\times1$ 检验，又具有正确形状，却仍然是错的。
 
 <!--en:67c6a4bd-->
 微分法处理矩阵变量毫不费力。对于残差为 $\mathbf r=\mathbf W\mathbf x-\mathbf y$ 的最小二乘损失 $\ell=\|\mathbf W\mathbf x-\mathbf y\|^2$，令 $\mathbf W$ 变动得 $d\mathbf r=d\mathbf W\,\mathbf x$，移动法则将 $\mathbf x$ 移到另一侧：$d\ell=2\mathbf r^\top d\mathbf r=\langle 2\mathbf r,\ d\mathbf W\,\mathbf x\rangle =\langle2\mathbf r\mathbf x^\top,\ d\mathbf W\rangle$。因此，
@@ -200,7 +200,7 @@
 在网络内部，层 $\mathbf Y=\mathbf F(\mathbf X)$ 只是通向标量损失 $\ell$ 的长计算中的一步。构造它的完整雅可比矩阵完全不可行：将 $1000\times1000$ 权重矩阵应用于包含 $1000$ 个样本的小批量，会由 $10^6$ 个权重生成 $10^6$ 个输出，输出关于权重的雅可比矩阵将包含 $10^{12}$ 个元素。幸运的是，反向传播所需的远比这少得多。一层网络只需将损失关于其输出的梯度转化为损失关于其输入和权重的梯度。沿用 :numref:`subsec_mdl-backpropagation` 的记号，我们记 $\bar{\mathbf Y}=\nabla_{\mathbf Y}\ell$ 为 $\mathbf Y$ 的伴随量——现在它是一个与 $\mathbf Y$ 同形的矩阵，保存损失关于 $\mathbf Y$ 每个元素的全导数。
 
 <!--en:04dfef0b-->
-**命题（层的反向传播规则）**。*设 $\mathbf Y=\mathbf F(\mathbf X)$ 在 $\mathbf X$ 处可微，且 $\ell$ 是关于 $\mathbf Y$ 的可微标量函数。则复合函数 $\ell(\mathbf F(\mathbf X))$ 的伴随量 $\bar{\mathbf X}$ 是满足下式的唯一矩阵：*
+**命题**（层的反向传播规则）。*设 $\mathbf Y=\mathbf F(\mathbf X)$ 在 $\mathbf X$ 处可微，且 $\ell$ 是关于 $\mathbf Y$ 的可微标量函数。则复合函数 $\ell(\mathbf F(\mathbf X))$ 的伴随量 $\bar{\mathbf X}$ 是满足下式的唯一矩阵：*
 
 <!--en:601c1b10-->
 *其中 $d\mathbf Y$ 是由 $d\mathbf X$ 引起的 $\mathbf F$ 的一阶变化。*
@@ -209,7 +209,7 @@
 **证明**。由链式法则 :eqref:`eq_mdl-jacobian-chain`（将矩阵视作展平的向量），复合函数的线性部分等于 $\ell$ 的线性部分作用于 $\mathbf F$ 的线性部分：$d\ell=\langle\bar{\mathbf Y},d\mathbf Y\rangle$。由于 $d\mathbf Y$ 关于 $d\mathbf X$ 线性，$d\ell$ 也是如此，这意味着它可以对唯一的矩阵 $\mathbf M$ 写成 $\langle\mathbf M,d\mathbf X\rangle$。由 :eqref:`eq_mdl-differential-rule`，有 $\mathbf M=\bar{\mathbf X}$。$\blacksquare$
 
 <!--en:cafb61c0-->
-在实践中，应用该命题归结为应用移动法则。对于满足 $d\mathbf y=\mathbf J\,d\mathbf x$ 的向量层，它给出 $\langle\bar{\mathbf y},\mathbf J\,d\mathbf x\rangle=\langle\mathbf J^\top\bar{\mathbf y},d\mathbf x\rangle$，因此 $\bar{\mathbf x}=\mathbf J^\top\bar{\mathbf y}$：层的反向规则正是其线性化的转置。线性映射的转置也称为其伴随算子，“伴随量”这一名称正由此而来。写作 $\bar{\mathbf x}^\top=\bar{\mathbf y}^\top\mathbf J$，它恰好就是 :eqref:`eq_mdl-jacobian-product` 从左向右顺序中的一步。行向量乘以雅可比矩阵称为*向量–雅可比积*（vector–Jacobian product，VJP）。上述命题让我们无需构造雅可比矩阵就能直接对矩阵变量计算它。
+在实践中，应用该命题归结为应用移动法则。对于满足 $d\mathbf y=\mathbf J\,d\mathbf x$ 的向量层，它给出 $\langle\bar{\mathbf y},\mathbf J\,d\mathbf x\rangle=\langle\mathbf J^\top\bar{\mathbf y},d\mathbf x\rangle$，因此 $\bar{\mathbf x}=\mathbf J^\top\bar{\mathbf y}$：层的反向规则正是其线性化的转置。线性映射的转置也称为其伴随算子，“伴随量”这一名称正由此而来。写作 $\bar{\mathbf x}^\top=\bar{\mathbf y}^\top\mathbf J$，它恰好就是 :eqref:`eq_mdl-jacobian-product` 从左向右顺序中的一步。行向量乘以雅可比矩阵称为*向量雅可比积*（vector–Jacobian product，VJP）。上述命题让我们无需构造雅可比矩阵就能直接对矩阵变量计算它。
 
 <!--en:0eaf380a-->
 深度学习中最常出现的导数就是矩阵乘积的导数。根据我们处理的是小批量还是单个向量，权重位于数据的右侧或左侧，因此我们同时推导两种布局。每行一个样本的小批量 $\mathbf X\in\mathbb R^{n\times d}$（正文通篇采用此约定）乘以权重矩阵 $\mathbf W\in\mathbb R^{d\times q}$ 得到 $\mathbf Y=\mathbf X\mathbf W$。乘积法则给出 $d\mathbf Y=d\mathbf X\,\mathbf W+\mathbf X\,d\mathbf W$，移动法则将内积拆分为每个变量一项：$\langle\bar{\mathbf Y},d\mathbf X\,\mathbf W\rangle+\langle\bar{\mathbf Y},\mathbf X\,d\mathbf W\rangle =\langle\bar{\mathbf Y}\mathbf W^\top,d\mathbf X\rangle+\langle\mathbf X^\top\bar{\mathbf Y},d\mathbf W\rangle$。读出两个系数即得
@@ -251,19 +251,19 @@
 推导出的规则均打印 `True`，而错误猜测均打印 `False`。这里测试的设计甚至比结果本身更重要。若采用矩形因子，比如 $3\times4$ 的 $\mathbf X$ 与 $4\times2$ 的 $\mathbf W$，矩阵乘积的两个错误猜测甚至无法运行：错位的转置会在比较任何数值之前就触发形状报错，这正是形状规则在发挥作用。同样，若 $\mathbf A$ 对称，错误猜测 $2\mathbf A\mathbf x$ 会与真实梯度吻合从而蒙混过关。最棘手的情形是方阵且非对称的因子，因此数值检验必须抽取这类矩阵。
 
 <!--en:d0ceddc4-->
-矩阵乘积规则同样能轻松处理两个因子均未知的损失，例如练习 :exref:`ex_mdl-matrix-calculus-matmul-rules` 中的矩阵分解损失 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$。在每种情形下，反向规则都将传入的伴随量乘以前向传播中与该变量相乘的因子的转置。同时请注意每条规则需要哪些前向值：矩阵乘积需要 $\mathbf X$ 与 $\mathbf W$，激活层需要 $\varphi'(\mathbf X)$，偏置层则什么都不需要。反向传播必须保留来自前向传播的这些中间值，这一内存开销将在 :numref:`sec_mdl-matrix-calculus-autodiff` 中直接度量。
+矩阵乘积规则同样能轻松处理两个因子均未知的损失，例如练习 :exref:`ex_mdl-matrix-calculus-matmul-rules` 中的矩阵分解损失 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$。在每种情形下，反向规则都将传入的伴随量乘以前向传播中与该变量相乘的因子的转置。同时注意每条规则需要哪些前向值：矩阵乘积需要 $\mathbf X$ 与 $\mathbf W$，激活层需要 $\varphi'(\mathbf X)$，偏置层则什么都不需要。反向传播必须保留来自前向传播的这些中间值，这一内存开销将在 :numref:`sec_mdl-matrix-calculus-autodiff` 中直接度量。
 
 <!--en:5acc5c1a-->
 ### Softmax 与交叉熵
 
 <!--en:d092ce06-->
-分类器最常计算的导数是 softmax 与交叉熵损失复合后的导数。Softmax 将得分向量 $\mathbf z$——即 *logit*——转换为概率向量：令 $S=\sum_k e^{z_k}$，则 $p_i=e^{z_i}/S$。与 :numref:`sec_mdl-multivariable_calculus` 中给出二元对数求和指数 Hessian 矩阵完全相同的商法则，对任意类别数都能给出 softmax 的雅可比矩阵。记 $i=j$ 时 $\delta_{ij}=1$、否则为 $0$，有
+分类器最常计算的导数是 softmax 与交叉熵损失复合后的导数。Softmax 将得分向量 $\mathbf z$——即 *logit*——转换为概率向量：令 $S=\sum_k e^{z_k}$，则 $p_i=e^{z_i}/S$。与 :numref:`sec_mdl-multivariable_calculus` 中给出二元对数求和指数的海森矩阵完全相同的商法则，对任意类别数都能给出 softmax 的雅可比矩阵。记 $i=j$ 时 $\delta_{ij}=1$、否则为 $0$，有
 
 <!--en:3d2707f7-->
 换言之，增大第 $i$ 个 logit 会以 $p_i(1-p_i)$ 的速率提高 $p_i$，并以 $p_ip_j$ 的速率降低其他每个概率 $p_j$。作为快速检验，由于概率之和为一，$\mathbf J\mathbf 1=\mathbf p-\mathbf p(\mathbf p^\top\mathbf 1)=\mathbf 0$。这必然成立，因为给每个 logit 加上同一个常数不会改变 $\mathbf p$；因此，softmax 的雅可比矩阵总是奇异的。
 
 <!--en:9bcc8f9a-->
-注意 $\mathbf J_{\operatorname{softmax}}$ 还是对称的，这是任意雅可比矩阵未必具备的性质。原因在于它实际上是一个 Hessian 矩阵：softmax 正是本章贯穿例子——对数求和指数函数 $\operatorname{LSE}(\mathbf z)=\log\sum_k e^{z_k}$——的梯度，因为 $\partial\operatorname{LSE}/\partial z_i=e^{z_i}/S=p_i$，而梯度的雅可比矩阵正是其 Hessian 矩阵。与二元公式相比，:eqref:`eq_mdl-softmax-jacobian` 为该矩阵增添了清晰的统计含义。它是以概率 $\mathbf p$ 抽取的独热向量的协方差矩阵，因此对任意 $\mathbf z$ 和任意向量 $\mathbf v$，二次型 $\mathbf v^\top\mathbf J\mathbf v=\sum_ip_iv_i^2-\bigl(\sum_ip_iv_i\bigr)^2$ 就是 $\mathbf v$ 的各分量在分布 $\mathbf p$ 下的方差。由于方差永不为负，这一 Hessian 矩阵处处半正定，从而证明了对数求和指数函数是凸函数。常数向量 $\mathbf v$ 的方差为零，再次还原了零空间向量 $\mathbf 1$。
+注意 $\mathbf J_{\operatorname{softmax}}$ 还是对称的，这是任意雅可比矩阵未必具备的性质。原因在于它实际上是一个 海森矩阵：softmax 正是本章贯穿例子——对数求和指数函数 $\operatorname{LSE}(\mathbf z)=\log\sum_k e^{z_k}$——的梯度，因为 $\partial\operatorname{LSE}/\partial z_i=e^{z_i}/S=p_i$，而梯度的雅可比矩阵正是其 海森矩阵。与二元公式相比，:eqref:`eq_mdl-softmax-jacobian` 为该矩阵增添了清晰的统计含义。它是以概率 $\mathbf p$ 抽取的独热向量的协方差矩阵，因此对任意 $\mathbf z$ 和任意向量 $\mathbf v$，二次型 $\mathbf v^\top\mathbf J\mathbf v=\sum_ip_iv_i^2-\bigl(\sum_ip_iv_i\bigr)^2$ 就是 $\mathbf v$ 的各分量在分布 $\mathbf p$ 下的方差。由于方差永不为负，这一 海森矩阵处处半正定，从而证明了对数求和指数函数是凸函数。常数向量 $\mathbf v$ 的方差为零，再次还原了零空间向量 $\mathbf 1$。
 
 <!--en:a37d3975-->
 现在将 softmax 与针对目标分布 $\mathbf y$ 的交叉熵损失 $\ell=-\sum_i y_i\log p_i$ 复合。链式法则将行向量 $\partial\ell/\partial\mathbf p=(-y_i/p_i)_i$ 与 :eqref:`eq_mdl-softmax-jacobian` 相乘，代数式随即大幅化简：
@@ -284,7 +284,7 @@
 ## 小结
 
 <!--en:e9db935f-->
-映射 $\mathbf f:\mathbb R^n\to\mathbb R^m$ 的雅可比矩阵是其最佳线性近似对应的 $m\times n$ 矩阵，元素为 $[\mathbf J_{\mathbf f}]_{ij}=\partial f_i/\partial x_j$；梯度（单行向量，写作列向量）与 Hessian 矩阵（梯度的雅可比矩阵）都是它的特例。网络关于输入的导数是各层雅可比矩阵的连乘积 $\mathbf J_K\cdots\mathbf J_1$，而乘法顺序决定了计算代价：对于三层宽度为 $1000$ 的网络，分别是三百万次与二十亿次乘法。微分法则 $df=\langle\nabla f,d\mathbf x\rangle$ 以变量的原形状自动推导出每层所需的全部梯度，包括矩阵乘积的反向传播规则 $\bar{\mathbf X}=\bar{\mathbf Y}\mathbf W^\top$ 与 $\bar{\mathbf W}=\mathbf X^\top\bar{\mathbf Y}$，以及 softmax 与交叉熵复合后化简为 $\mathbf p-\mathbf y$。虽然形状规则与 $1\times1$ 检验能捕获手算推导中的绝大多数失误，但方阵因子上的错位转置会同时逃过这两项检查，必须在非对称矩阵上进行数值测试。
+映射 $\mathbf f:\mathbb R^n\to\mathbb R^m$ 的雅可比矩阵是其最佳线性近似对应的 $m\times n$ 矩阵，元素为 $[\mathbf J_{\mathbf f}]_{ij}=\partial f_i/\partial x_j$；梯度（单行向量，写作列向量）与 海森矩阵（梯度的雅可比矩阵）都是它的特例。网络关于输入的导数是各层雅可比矩阵的连乘积 $\mathbf J_K\cdots\mathbf J_1$，而乘法顺序决定了计算代价：对于三层宽度为 $1000$ 的网络，分别是三百万次与二十亿次乘法。微分法则 $df=\langle\nabla f,d\mathbf x\rangle$ 以变量的原形状自动推导出每层所需的全部梯度，包括矩阵乘积的反向传播规则 $\bar{\mathbf X}=\bar{\mathbf Y}\mathbf W^\top$ 与 $\bar{\mathbf W}=\mathbf X^\top\bar{\mathbf Y}$，以及 softmax 与交叉熵复合后化简为 $\mathbf p-\mathbf y$。虽然形状规则与 $1\times1$ 检验能捕获手算推导中的绝大多数失误，但方阵因子上的错位转置会同时逃过这两项检查，必须在非对称矩阵上做数值测试。
 
 <!--en:2294243a-->
 ## 练习
@@ -306,33 +306,33 @@
 <!--en:9ab95190-->
 3. [code] **矩阵乘积的反向传播规则**。
     1. 对 $\mathbf Y=\mathbf X\mathbf W$，用微分法推导 :eqref:`eq_mdl-matmul-vjp`，再按元素下标重新推导一次以确认转置。
-    1. 在 $\mathbf X\in\mathbb R^{3\times4}$、$\mathbf W\in\mathbb R^{4\times2}$ 与随机伴随量 $\bar{\mathbf Y}$ 上，使用向量–雅可比积 `backward(head_grad)` 验证两条规则。统计前向乘积与两个反向乘积的乘法次数。
+    1. 在 $\mathbf X\in\mathbb R^{3\times4}$、$\mathbf W\in\mathbb R^{4\times2}$ 与随机伴随量 $\bar{\mathbf Y}$ 上，使用向量雅可比积 `backward(head_grad)` 验证两条规则。统计前向乘积与两个反向乘积的乘法次数。
     1. 对于残差为 $\mathbf R=\mathbf X-\mathbf U\mathbf V$ 的矩阵分解损失 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$，数值检验 $\nabla_{\mathbf U}=-2\mathbf R\mathbf V^\top$ 与 $\nabla_{\mathbf V}=-2\mathbf U^\top\mathbf R$。然后写出固定一个因子、令另一个因子梯度为零的交替最小二乘步，并证明每一步都是一次线性方程组求解。
    :exlabel:`ex_mdl-matrix-calculus-matmul-rules`
 
 <!--en:099dd688-->
 3. [code] **矩阵乘积的反向传播规则**。
     1. 对 $\mathbf Y=\mathbf X\mathbf W$，用微分法推导 :eqref:`eq_mdl-matmul-vjp`，再按元素下标重新推导一次以确认转置。
-    1. 在 $\mathbf X\in\mathbb R^{3\times4}$、$\mathbf W\in\mathbb R^{4\times2}$ 与随机伴随量 $\bar{\mathbf Y}$ 上，使用向量–雅可比积 `torch.func.vjp` 验证两条规则。统计前向乘积与两个反向乘积的乘法次数。
+    1. 在 $\mathbf X\in\mathbb R^{3\times4}$、$\mathbf W\in\mathbb R^{4\times2}$ 与随机伴随量 $\bar{\mathbf Y}$ 上，使用向量雅可比积 `torch.func.vjp` 验证两条规则。统计前向乘积与两个反向乘积的乘法次数。
     1. 对于残差为 $\mathbf R=\mathbf X-\mathbf U\mathbf V$ 的矩阵分解损失 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$，数值检验 $\nabla_{\mathbf U}=-2\mathbf R\mathbf V^\top$ 与 $\nabla_{\mathbf V}=-2\mathbf U^\top\mathbf R$。然后写出固定一个因子、令另一个因子梯度为零的交替最小二乘步，并证明每一步都是一次线性方程组求解。
    :exlabel:`ex_mdl-matrix-calculus-matmul-rules`
 
 <!--en:c364a51f-->
 3. [code] **矩阵乘积的反向传播规则**。
     1. 对 $\mathbf Y=\mathbf X\mathbf W$，用微分法推导 :eqref:`eq_mdl-matmul-vjp`，再按元素下标重新推导一次以确认转置。
-    1. 在 $\mathbf X\in\mathbb R^{3\times4}$、$\mathbf W\in\mathbb R^{4\times2}$ 与随机伴随量 $\bar{\mathbf Y}$ 上，使用向量–雅可比积 `tape.gradient(..., output_gradients=...)` 验证两条规则。统计前向乘积与两个反向乘积的乘法次数。
+    1. 在 $\mathbf X\in\mathbb R^{3\times4}$、$\mathbf W\in\mathbb R^{4\times2}$ 与随机伴随量 $\bar{\mathbf Y}$ 上，使用向量雅可比积 `tape.gradient(..., output_gradients=...)` 验证两条规则。统计前向乘积与两个反向乘积的乘法次数。
     1. 对于残差为 $\mathbf R=\mathbf X-\mathbf U\mathbf V$ 的矩阵分解损失 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$，数值检验 $\nabla_{\mathbf U}=-2\mathbf R\mathbf V^\top$ 与 $\nabla_{\mathbf V}=-2\mathbf U^\top\mathbf R$。然后写出固定一个因子、令另一个因子梯度为零的交替最小二乘步，并证明每一步都是一次线性方程组求解。
    :exlabel:`ex_mdl-matrix-calculus-matmul-rules`
 
 <!--en:c0ec462d-->
 3. [code] **矩阵乘积的反向传播规则**。
     1. 对 $\mathbf Y=\mathbf X\mathbf W$，用微分法推导 :eqref:`eq_mdl-matmul-vjp`，再按元素下标重新推导一次以确认转置。
-    1. 在 $\mathbf X\in\mathbb R^{3\times4}$、$\mathbf W\in\mathbb R^{4\times2}$ 与随机伴随量 $\bar{\mathbf Y}$ 上，使用向量–雅可比积 `jax.vjp` 验证两条规则。统计前向乘积与两个反向乘积的乘法次数。
+    1. 在 $\mathbf X\in\mathbb R^{3\times4}$、$\mathbf W\in\mathbb R^{4\times2}$ 与随机伴随量 $\bar{\mathbf Y}$ 上，使用向量雅可比积 `jax.vjp` 验证两条规则。统计前向乘积与两个反向乘积的乘法次数。
     1. 对于残差为 $\mathbf R=\mathbf X-\mathbf U\mathbf V$ 的矩阵分解损失 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$，数值检验 $\nabla_{\mathbf U}=-2\mathbf R\mathbf V^\top$ 与 $\nabla_{\mathbf V}=-2\mathbf U^\top\mathbf R$。然后写出固定一个因子、令另一个因子梯度为零的交替最小二乘步，并证明每一步都是一次线性方程组求解。
    :exlabel:`ex_mdl-matrix-calculus-matmul-rules`
 
 <!--en:871cc9b3-->
-4. **Softmax 向量–雅可比积**。反向传播从不构造 softmax 雅可比矩阵 :eqref:`eq_mdl-softmax-jacobian`。它将概率的伴随量 $\mathbf u=\bar{\mathbf p}$ 直接映射为 logit 的伴随量 $\bar{\mathbf z}=\mathbf J_{\operatorname{softmax}}^\top\mathbf u$。
+4. **Softmax 向量雅可比积**。反向传播从不构造 softmax 雅可比矩阵 :eqref:`eq_mdl-softmax-jacobian`。它将概率的伴随量 $\mathbf u=\bar{\mathbf p}$ 直接映射为 logit 的伴随量 $\bar{\mathbf z}=\mathbf J_{\operatorname{softmax}}^\top\mathbf u$。
     1. 证明 $\mathbf J_{\operatorname{softmax}}^\top\mathbf u=\mathbf p\odot\bigl(\mathbf u-(\mathbf p^\top\mathbf u)\,\mathbf 1\bigr)$，其中 $\odot$ 为按元素乘法。对于 $n$ 个类别，比较该公式的运算量与构造 $\mathbf J_{\operatorname{softmax}}$ 再乘以 $\mathbf u$ 的运算量。
     1. 自注意力对 $n\times n$ 得分矩阵 $\mathbf S$ 的每一行施加 softmax 并产生权重矩阵 $\mathbf P$。$\mathbf P$ 关于 $\mathbf S$ 的雅可比矩阵共有多少个元素？其中最多有多少个非零元素？在 float32 下取 $n=4096$ 个词元，比较完整雅可比矩阵、其非零元素以及按行应用 (a) 中公式所返回的 $\mathbf S$ 伴随量各自占用的内存。
 
@@ -343,18 +343,18 @@
     1. 对随机 $\mathbf x\in\mathbb R^5$，将 (a) 及两个零空间向量与自动微分计算的雅可比矩阵核对，并打印 $\mathbf J$ 的特征值。
 
 <!--en:d89dd310-->
-1. **对数行列式的梯度**。● 归一化流（normalizing flow）:cite:`rezende2015variational` 让随机向量 $\mathbf X$ 穿过若干可逆层。对于单层 $\mathbf Y=\mathbf g(\mathbf X)$，由概率密度的变量替换公式，$\mathbf Y$ 在 $\mathbf g(\mathbf x)$ 处的对数密度为 $\log p_{\mathbf X}(\mathbf x)-\log|\det\mathbf J_{\mathbf g}(\mathbf x)|$。对于线性层 $\mathbf x\mapsto\mathbf A\mathbf x$，修正项为 $-\log|\det\mathbf A|$，因此最大似然训练需要对 $\log|\det\mathbf A|$ 关于 $\mathbf A$ 求导。
+1. **对数行列式的梯度**。● 归一化流 :cite:`rezende2015variational` 让随机向量 $\mathbf X$ 穿过若干可逆层。对于单层 $\mathbf Y=\mathbf g(\mathbf X)$，由概率密度的变量替换公式，$\mathbf Y$ 在 $\mathbf g(\mathbf x)$ 处的对数密度为 $\log p_{\mathbf X}(\mathbf x)-\log|\det\mathbf J_{\mathbf g}(\mathbf x)|$。对于线性层 $\mathbf x\mapsto\mathbf A\mathbf x$，修正项为 $-\log|\det\mathbf A|$，因此最大似然训练需要对 $\log|\det\mathbf A|$ 关于 $\mathbf A$ 求导。
     1. 将 $\det(\mathbf I+t\mathbf M)$ 展开至 $t$ 的一阶，并利用 $\det(\mathbf A+d\mathbf A)=\det\mathbf A\,\det(\mathbf I+\mathbf A^{-1}d\mathbf A)$ 为可逆矩阵 $\mathbf A$ 推导 Jacobi 公式 $d\det\mathbf A=\det\mathbf A\,\operatorname{tr}(\mathbf A^{-1}d\mathbf A)$。结合 :eqref:`eq_mdl-differential-rule` 推出 $\nabla_{\mathbf A}\log|\det\mathbf A|=\mathbf A^{-\top}$。为什么 $\det\mathbf A$ 的符号无关紧要？
     1. 在随机可逆 $3\times3$ 矩阵上，通过对 `np.linalg.slogdet` 做中心差分来验证该恒等式。
     1. 当 $\mathbf A$ 趋近奇异矩阵时，梯度的范数如何变化？这对权重矩阵接近奇异的流层意味着什么？
 
 <!--en:7e8e86cf-->
-1. **谱范数的梯度**。● 谱规范化（spectral normalization）:cite:`Miyato.Kataoka.Koyama.ea.2018` 将网络的每个权重矩阵 $\mathbf W$ 除以其最大奇异值 $\sigma_1(\mathbf W)$，因此训练需要对 $\sigma_1$ 求导。
+1. **谱范数的梯度**。● 谱规范化 :cite:`Miyato.Kataoka.Koyama.ea.2018` 将网络的每个权重矩阵 $\mathbf W$ 除以其最大奇异值 $\sigma_1(\mathbf W)$，因此训练需要对 $\sigma_1$ 求导。
     1. 设 $\mathbf S$ 为实对称矩阵，具有单特征值 $\lambda$ 及单位特征向量 $\mathbf q$，将其扰动为 $\mathbf S+t\mathbf E$（$\mathbf E$ 对称）。已知由 $(\mathbf S+t\mathbf E)\mathbf q=\lambda\mathbf q$ 与 $\mathbf q^\top\mathbf q=1$ 定义的 $\lambda(t)$ 与 $\mathbf q(t)$ 在 $t=0$ 附近可微（因为 $\lambda$ 是单特征值，由隐函数定理保证）。在 $t=0$ 处对两式求导，证明 Hellmann–Feynman 定理 $\lambda'(0)=\mathbf q^\top\mathbf E\,\mathbf q$，并给出内积 $\operatorname{tr}(\mathbf A^\top\mathbf B)$ 下的 $\nabla_{\mathbf S}\lambda$。
     1. 将 (a) 应用于 $\sigma_1(\mathbf W)^2=\lambda_{\max}(\mathbf W^\top\mathbf W)$，证明当 $\sigma_1>0$ 为单奇异值时有 $\nabla_{\mathbf W}\sigma_1=\mathbf u_1\mathbf v_1^\top$，其中 $\mathbf u_1$ 与 $\mathbf v_1$ 分别为最大左、右奇异向量。为什么需要 $\sigma_1>0$？考虑 $\mathbf w=\mathbf 0$ 附近的 $\mathbf W=\mathbf w\in\mathbb R^{n\times1}$。在 NumPy 中对随机 $5\times3$ 矩阵用中心差分检验该公式。
     1. 对正负微小 $t$ 计算 $\sigma_1(\mathbf I+t\operatorname{diag}(1,-1))$。$\sigma_1$ 在 $2\times2$ 单位矩阵处可微吗？(a) 中的哪条假设在该处失效了？
 
-    *改编自 Alan Edelman 与 Steven G. Johnson，[《面向机器学习及更广领域的矩阵微积分》习题集 2](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_pset2.pdf)，MIT 18.S096，IAP 2023，第 3 题。*
+    *改编自 Alan Edelman 与 Steven G. Johnson，[*Matrix Calculus for Machine Learning and Beyond*, problem set 2](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_pset2.pdf)，MIT 18.S096，IAP 2023，第 3 题。*
 
 <!--en:37006531-->
 [讨论](https://d2l.discourse.group/t/36857)
@@ -405,16 +405,16 @@
 - **奇异值决定半轴长**：任意矩阵都将半径为 $r$ 的圆映射为半轴长为 $r\sigma_1$ 与 $r\sigma_2$ 的椭圆，其中 $\sigma_1 \approx 1.706$ 和 $\sigma_2 \approx 0.329$ 是 $\mathbf{J}(\mathbf{x}_0)$ 的奇异值。
 
 <!--en:fb9bbdf0-->
-- **差距的二次收敛**：半径 $r = 0.35$ 时，真实像（蓝色）与雅可比椭圆（橙色虚线）的最大偏差为 $0.061$；半径减半至 $r = 0.175$，差距缩小四倍至 $0.015$。
+- **差距的二次收敛**：半径 $r = 0.35$ 时，真实像（蓝色）与雅可比椭圆（橙色虚线）的最大偏差为 $0.061$；半径减半至 $r = 0.175$，差距缩至四分之一（$0.015$）。
 
 <!--en:03a44dab-->
 ::: {.slide title="验证雅可比矩阵的二次余项衰减"}
 
 <!--en:7484a6ca-->
-[经验检验]{.kicker}
+[实验检验]{.kicker}
 
 <!--en:3f8fcdd9-->
-将步长 $\boldsymbol{\delta}$ 每次缩小十倍，证实相对线性近似误差 $\|\mathbf{f}(\mathbf{x}_0 + \boldsymbol{\delta}) - \mathbf{f}(\mathbf{x}_0) - \mathbf{J}(\mathbf{x}_0)\boldsymbol{\delta}\| / \|\boldsymbol{\delta}\|$ 随 $\|\boldsymbol{\delta}\|$ 线性趋于零：
+每次将步长 $\boldsymbol{\delta}$ 缩至十分之一，证实相对线性近似误差 $\|\mathbf{f}(\mathbf{x}_0 + \boldsymbol{\delta}) - \mathbf{f}(\mathbf{x}_0) - \mathbf{J}(\mathbf{x}_0)\boldsymbol{\delta}\| / \|\boldsymbol{\delta}\|$ 随 $\|\boldsymbol{\delta}\|$ 线性趋于零：
 
 <!--en:5c404f30-->
 **雅可比矩阵存在的充分条件**：正如 §{sec_mdl-multivariable_calculus} 所示，仅有偏导数存在并不够（$2xy/(x^2+y^2)$ 在 $\mathbf{0}$ 处无雅可比矩阵）；若所有偏导数 $\partial f_i / \partial x_j$ 在 $\mathbf{x}$ 附近**连续**，则 $\mathbf{f}$ 在 $\mathbf{x}$ 处可微，且光滑（$C^2$）映射具有 $O(\|\boldsymbol{\delta}\|^2)$ 误差。
@@ -432,7 +432,7 @@
 - **梯度 $\nabla_{\mathbf{X}} f$（黄金形状不变量）**：通过 $df = \langle \nabla_{\mathbf{X}} f, d\mathbf{X}\rangle$ 始终与 $\mathbf{X}$ 形状完全一致（列向量 $\mathbb{R}^{n \times 1}$ 或矩阵 $\mathbb{R}^{p \times q}$）。
 
 <!--en:0f5e69ed-->
-- **Hessian 矩阵 $\mathbf{H}_f = \mathbf{J}_{\nabla f} \in \mathbb{R}^{n \times n}$**：梯度映射的雅可比矩阵。
+- **海森矩阵 $\mathbf{H}_f = \mathbf{J}_{\nabla f} \in \mathbb{R}^{n \times n}$**：梯度映射的雅可比矩阵。
 
 <!--en:9297b85f-->
 ::: {.slide title="雅可比矩阵的链式法则：矩阵乘法"}
@@ -496,7 +496,7 @@
 [乘法顺序]{.kicker}
 
 <!--en:db9d17e9-->
-- **同一乘积，不同加括号方式**：为对标量损失 $\ell$ 求导，我们将 $1 \times h$ 行向量 $\mathbf{u}^\top = \partial\ell/\partial\mathbf{h}_3$ 乘入 $\mathbf{J}_3\mathbf{J}_2\mathbf{J}_1$（$h = n = 1000$）。
+- **同一乘积，不同加括号方式**：为对标量损失 $\ell$ 求导，将 $1 \times h$ 行向量 $\mathbf{u}^\top = \partial\ell/\partial\mathbf{h}_3$ 乘入 $\mathbf{J}_3\mathbf{J}_2\mathbf{J}_1$（$h = n = 1000$）。
 
 <!--en:d649d55e-->
 - **从左向右（反向模式 / VJP）**：$(((\mathbf{u}^\top \mathbf{J}_3)\mathbf{J}_2)\mathbf{J}_1)$ 使每个中间结果保持为 $1 \times h$ 行向量：三次矩阵–向量乘法共需 $h^2 + h^2 + hn = 3 \times 10^6$ 次乘法。
@@ -592,7 +592,7 @@
 [数值验证]{.kicker}
 
 <!--en:53ac6452-->
-我们可以通过在随机**非对称方阵**（$3 \times 3$）上对标量探针 $s = \langle \bar{\mathbf{Y}}, \mathbf{X}\mathbf{W}\rangle$ 求导，并将结果与同形的似是而非转置错误并排比较，来直接检验矩阵乘积的反向规则：
+可在随机**非对称方阵**（$3 \times 3$）上对标量探针 $s = \langle \bar{\mathbf{Y}}, \mathbf{X}\mathbf{W}\rangle$ 求导，并将结果与同形的似是而非转置错误并排比较，来直接检验矩阵乘积的反向规则：
 
 <!--en:16ad2ee2-->
 每条推导出的规则均打印 `True`，而每个看似合理的错误猜测（`2 A x`、`Ybar W` 与 `(X^T Ybar)^T`）均打印 `False`。务必在非对称矩阵上测试自定义反向规则。
@@ -649,10 +649,10 @@
 在 logit $\mathbf{z} = (1, -0.5, 2)^\top$ 处，softmax 雅可比矩阵有一个零特征值（沿 $\mathbf{1}$）和两个正特征值；而未归一化的双热目标 $\mathbf{y} = (1, 1, 0)^\top$（$\sum_i y_i = 2$）的梯度为 $2\mathbf{p} - \mathbf{y}$ 而非 $\mathbf{p} - \mathbf{y}$：
 
 <!--en:43215298-->
-::: {.slide title="概念检验：矩阵微积分"}
+::: {.slide title="概念自测：矩阵微积分"}
 
 <!--en:b6d9a92f-->
-[检验理解]{.kicker}
+[复习与练习]{.kicker}
 
 <!--en:712482ed-->
 运用微分法、迹移动法则与雅可比链式法则回答以下三个问题：
@@ -664,10 +664,10 @@
 2. **Softmax VJP 复杂度**：在涵盖 $C$ 个类别/词元的自注意力中，构造 $\mathbf{J}_{\operatorname{softmax}} \in \mathbb{R}^{C \times C}$ 再乘以 $\mathbf{u}$ 需要 $O(C^2)$ 次运算。在不构造 $\mathbf{J}$ 的情况下，计算 $\mathbf{J}_{\operatorname{softmax}}^\top\mathbf{u} = (\operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top)\mathbf{u}$ 最快能有多快？
 
 <!--en:043b5c49-->
-3. **失活 ReLU 参数**：在我们位于 $\mathbf{x} = (1, 1)^\top$ 的 2-2-1 $\mathrm{ReLU}$ 网络中，隐藏单元 2 的预激活值为 $a_2 = -2 < 0$。单元 2 的哪些参数在该样本上收到了非零梯度？
+3. **失活 ReLU 参数**：在位于 $\mathbf{x} = (1, 1)^\top$ 的 2-2-1 $\mathrm{ReLU}$ 网络中，隐藏单元 2 的预激活值为 $a_2 = -2 < 0$。单元 2 的哪些参数在该样本上收到了非零梯度？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:bef67de6-->
 1. 应用迹移动法则得 $d\ell = \langle \mathbf{R}\mathbf{V}^\top, d\mathbf{U}\rangle + \langle \mathbf{U}^\top\mathbf{R}, d\mathbf{V}\rangle$，因此 $\nabla_{\mathbf{U}}\ell = \mathbf{R}\mathbf{V}^\top \in \mathbb{R}^{m \times r}$ 且 $\nabla_{\mathbf{V}}\ell = \mathbf{U}^\top\mathbf{R} \in \mathbb{R}^{r \times n}$（两者均与各自变量形状一致）。

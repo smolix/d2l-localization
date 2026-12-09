@@ -1,0 +1,34 @@
+- `a53c9ef7`: Harmonize logit vector -> logit 向量; acknowledge math token order
+- `c3194b5d`: Place（KV 缓存）outside bold delimiters per zh/style.md §2.3
+- `1062e509`: Harmonize 显存容量与访存带宽, 矩阵–向量乘法, and Roofline 模型 per zh/style.md §2.1 & §7.1
+- `27b3595e`: Use 显存 for GPU KV-cache memory reads per zh/style.md §7.1
+- `55fda0b8`: Harmonize logits -> logit; acknowledge code token order
+- `a5cbd2bb`: Render positional embeddings as 位置嵌入; acknowledge token order
+- `4b5ab363`: Harmonize log--log axes -> 双对数坐标 (matching scaling-laws.md)
+- `cd91e1c8`: Harmonize GPU memory capacity & Roofline -> 显存容量与硬件 Roofline per zh/style.md §7.1
+- `a97d9621`: Harmonize Roofline per zh/style.md §7.1
+- `a6320d44`: Harmonize Roofline 模型 per zh/style.md §7.1
+- `765b16fe`: Harmonize 计算受限, 屋脊拐点, and Tensor Core（张量核心） per zh/style.md §3.1 & §7.1; acknowledge math order
+- `40694422`: Harmonize 访存带宽受限 and 矩阵–向量 per zh/style.md §2.1 & §7.1
+- `4c39b888`: Harmonize Roofline, 显存带宽, and 屋脊拐点 in Roofline figure caption per zh/style.md §7.1
+- `dcb9f087`: Harmonize memory-bandwidth ceiling -> 访存带宽上限 per zh/style.md §7.1
+- `684fbc1b`: Harmonize HBM 访存带宽 and 访存带宽受限 per zh/style.md §7.1
+- `d03e0ba6`: Use canonical glossary term 批量大小 for batch sizes
+- `003eaccb`: Harmonize Roofline per zh/style.md §7.1
+- `8f1123af`: Fix ungrammatical 减少 250× -> 压缩 250× per zh/style.md §4
+- `05debd3e`: Harmonize Logit in slide title per zh/style.md §3.1
+- `f630b905`: Harmonize logits -> logit per zh/style.md §3.1
+- `ae501d39`: Harmonize GPU KV cache memory footprint -> 显存占用 per zh/style.md §7.1
+- `55c7ed9c`: Harmonize GPU KV cache memory accounting -> 显存核算 per zh/style.md §7.1
+- `2c081b7b`: Harmonize memory-bandwidth bound -> 受访存带宽限制 per zh/style.md §7.1
+- `e7761e84`: Harmonize GPU HBM memory transfer -> 显存传输 per zh/style.md §7.1; acknowledge math order
+- `efcc2cae`: Harmonize Roofline per zh/style.md §7.1
+- `eacee862`: Harmonize Roofline 模型 per zh/style.md §7.1
+- `ef22d533`: Harmonize HBM 显存带宽 and 屋脊拐点 per zh/style.md §7.1
+- `09c131c4`: Harmonize 屋脊拐点 and 访存带宽受限 per zh/style.md §7.1; acknowledge math order
+- `e0900634`: Harmonize 屋脊拐点 and 计算受限 per zh/style.md §7.1
+- `d66f3092`: Harmonize Roofline per zh/style.md §7.1
+- `0939a94e`: Harmonize 计算受限 and 访存带宽受限 per zh/style.md §7.1
+- `cba7b250`: Remove empty 进行压缩 per zh/style.md §1
+- `c768d884`: Fix ungrammatical 缩小 H× -> 压缩 H× per zh/style.md §4
+- `0cfd992d`: Fix ungrammatical 缩小 G× -> 压缩 G× per zh/style.md §4

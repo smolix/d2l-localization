@@ -1,0 +1,16 @@
+- `3854aee8`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `c62c5daf`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `2f678452`: §9.1 concise impersonal slide register (omit 我们/你)
+- `ea14933f`: §9.1 concise impersonal slide register (omit 我们/你)
+- `2ea6e4f5`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `dfdf448d`: §9.2 unify Empirical -> 实验
+- `f02ff73c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `c0c2dc4d`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `99503069`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `376d2625`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `f849879b`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `7f673778`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `557b98b6`: §6 canonical Answers label on Concept Check slides -> **答案**：
+- `448fd2e5`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `9bf0431c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `10618da9`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

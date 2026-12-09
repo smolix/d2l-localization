@@ -1,0 +1,6 @@
+- `f2105440`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `fb34963d`: Fix 缩小 10 倍 -> 按因子 10 同步缩减 (§4) preserving $10$ math token
+- `05131c66`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `29cba9ab`: Fix 缩小 10 倍 (twice) -> 按因子 10 缩减 (§4) preserving both $10$ math tokens
+- `4fc00667`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `5b2143c3`: Canonical Mainland eponym 蒙特卡罗 (§5.3); Place parenthetical outside bold slide lead-in (§2.3, §6)

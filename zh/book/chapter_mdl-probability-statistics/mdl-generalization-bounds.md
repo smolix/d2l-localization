@@ -23,13 +23,13 @@
 首先用本节通篇使用的记号写出单函数保证。样本 $S=\{(\mathbf x_1,y_1),\ldots,(\mathbf x_n,y_n)\}$ 由来自未知分布的 $n$ 次独立抽样组成，取值于 $[0,1]$ 的损失 $\ell$ 为每次预测打分，例如 0-1 损失（预测错误取 $1$，否则取 $0$）。
 
 <!--en:43122124-->
-函数 $f$ 的*经验风险*（empirical risk）是它在样本上的平均损失 $\hat R(f)=\frac1n\sum_{i=1}^n\ell(f(\mathbf x_i),y_i)$，而其*风险*（risk）是在新抽样上的期望损失 $R(f)=\mathbb{E}[\ell(f(\mathbf x),y)]$。（对于 0-1 损失，它们分别对应正文中的经验误差 $\epsilon_\mathcal{S}(f)$ 与总体误差 $\epsilon(f)$。）当 $f$ 在抽取 $S$ 之前固定时，$\hat R(f)$ 是 $n$ 个取值于 $[0,1]$、均值为 $R(f)$ 的独立项的均值。因此由 Hoeffding 不等式（:numref:`sec_mdl-concentration-generalization`），$P(|\hat R(f)-R(f)|\ge t)$ 不超过 $2e^{-2nt^2}$。令失败概率为 $\delta=0.05$ 并解出 $t$，得到半宽 $\sqrt{\log(2/\delta)/(2n)}$，正文称之为 Hoeffding 半径。当 $n=10{,}000$ 时该值为 $0.0136$，即上文提到的 1.4 个百分点。
+函数 $f$ 的*经验风险*（empirical risk）是它在样本上的平均损失 $\hat R(f)=\frac1n\sum_{i=1}^n\ell(f(\mathbf x_i),y_i)$，而其*风险*（risk）是在新抽样上的期望损失 $R(f)=\mathbb{E}[\ell(f(\mathbf x),y)]$。（对于 0-1 损失，它们分别对应正文中的经验误差 $\epsilon_\mathcal{S}(f)$ 与总体误差 $\epsilon(f)$。）当 $f$ 在抽取 $S$ 之前固定时，$\hat R(f)$ 是 $n$ 个取值于 $[0,1]$、均值为 $R(f)$ 的独立项的均值。因此由霍夫丁不等式（:numref:`sec_mdl-concentration-generalization`），$P(|\hat R(f)-R(f)|\ge t)$ 不超过 $2e^{-2nt^2}$。令失败概率为 $\delta=0.05$ 并解出 $t$，得到半宽 $\sqrt{\log(2/\delta)/(2n)}$，正文称之为霍夫丁半径。当 $n=10{,}000$ 时该值为 $0.0136$，即上文提到的 1.4 个百分点。
 
 <!--en:650361e3-->
 学习器则颠倒了事件顺序：它在函数类 $\mathcal F$ 中搜索，并返回在观测样本上经验风险 $\hat R$ 最小的预测器 $\hat f$。每个 $\hat R(f)$ 都会在真实风险 $R(f)$ 附近波动，而学习器自然会挑中那个恰好出现有利随机波动的函数。由于 $\hat R(\hat f)$ 是众多随机波动量中的最小值，逐个对固定 $f$ 成立的不等式不再覆盖它。
 
 <!--en:431042e8-->
-我们的抛硬币实验直观展示了这种选择效应可以有多大。假设把 $k=1{,}000$ 枚均匀硬币各抛 $m=100$ 次。对于事先指定的单枚硬币，在 $\delta=0.05$ 下 Hoeffding 不等式允许正面比例偏离 $\sqrt{\log 40/200}=0.136$，因此该硬币以至少 95% 的概率落在 37 到 63 次正面之间（精确概率为 99.3%）。然而 1,000 枚硬币中的最优者并不享有这种保证。让我们将实验重复 2,000 次，测量胜出硬币偏离了多远，以及它逃出单硬币置信带的频率有多高。
+我们的抛硬币实验直观展示了这种选择效应可以有多大。假设把 $k=1{,}000$ 枚均匀硬币各抛 $m=100$ 次。对于事先指定的单枚硬币，在 $\delta=0.05$ 下霍夫丁不等式允许正面比例偏离 $\sqrt{\log 40/200}=0.136$，因此该硬币以至少 95% 的概率落在 37 到 63 次正面之间（精确概率为 99.3%）。然而 1,000 枚硬币中的最优者并不享有这种保证。让我们将实验重复 2,000 次，测量胜出硬币偏离了多远，以及它逃出单硬币置信带的频率有多高。
 
 <!--en:b11c94e4-->
 在典型一次实验中，表现最好的硬币会出现 66 次正面；十次实验中有九次落在 64 到 69 次之间。它在 96% 到 97% 的运行中都会逃出单硬币置信带——也就是说，对每枚事先指定的硬币都成立的保证，用在事后挑选的硬币上几乎次次失效。这些硬币没有一枚有偏；胜出者之所以偏离 16 个百分点，纯粹是因为我们检视了 1,000 次随机波动并留下了最大的那一次。
@@ -38,7 +38,7 @@
 :numref:`fig_mdl-gen-best-of-many` 让原因一目了然。任意单枚硬币越过置信带上沿的概率只有 $0.0033$，单独看是罕见事件；但在 1,000 枚硬币中，期望会有约 $3.3$ 枚越过上沿。单枚硬币几乎永不触及的尾部，一旦抛出一千枚硬币，就会变得拥挤不堪。
 
 <!--en:f40b6f2c-->
-![1,000 枚均匀硬币各抛 100 次后正面比例的期望直方图（对数坐标）。尽管单硬币 95% Hoeffding 置信带覆盖了 99% 的硬币，但期望仍有约 3.3 枚硬币越过其上沿，且最优硬币通常落在 0.66 附近。覆盖全部 1,000 枚硬币的更宽并集界置信带则能涵盖最优硬币。](../img/mdl-prob-gen-best-of-many.svg)
+![1,000 枚均匀硬币各抛 100 次后正面比例的期望直方图（对数坐标）。尽管单硬币 95% 霍夫丁置信带覆盖了 99% 的硬币，但期望仍有约 3.3 枚硬币越过其上沿，且最优硬币通常落在 0.66 附近。覆盖全部 1,000 枚硬币的更宽并集界置信带则能涵盖最优硬币。](../img/mdl-prob-gen-best-of-many.svg)
 
 <!--en:d5b4d039-->
 在验证集上做模型选择只是换了标签的同一个实验：每种配置就是一枚硬币，每个验证样本就是一次抛掷。尽管不同验证配置共享同一批样本且真实错误率各不相同，与我们相互独立的均匀硬币有所区别，但我们接下来推导的界既不要求候选模型之间相互独立，也不要求它们均值相等。
@@ -56,13 +56,13 @@
 ### 有限函数类与并集界
 
 <!--en:7ff93c45-->
-最简单的情形是事先固定的有限候选列表，例如预先设定的超参数网格。正文在 :numref:`chap_classification_generalization` 中已经给出了这一情形的结果，而其证明只需两行。Hoeffding 不等式将单个固定 $f$ 偏离 $t$ 或更多的概率界定为不超过 $2e^{-2nt^2}$。对全部 $|\mathcal F|$ 个候选函数套用并集界（:numref:`sec_mdl-concentration-generalization`），可知*任意*一个候选函数偏离 $t$ 或更多的概率不超过 $2|\mathcal F|e^{-2nt^2}$。令这一总失败概率等于 $\delta$ 并解出 $t$，便得到第一条一致收敛定理：对于取值于 $[0,1]$ 的损失和大小为 $n$ 的独立同分布样本，以至少 $1-\delta$ 的概率，
+最简单的情形是事先固定的有限候选列表，例如预先设定的超参数网格。正文在 :numref:`chap_classification_generalization` 中已经给出了这一情形的结果，而其证明只需两行。霍夫丁不等式将单个固定 $f$ 偏离 $t$ 或更多的概率界定为不超过 $2e^{-2nt^2}$。对全部 $|\mathcal F|$ 个候选函数套用并集界（:numref:`sec_mdl-concentration-generalization`），可知*任意*一个候选函数偏离 $t$ 或更多的概率不超过 $2|\mathcal F|e^{-2nt^2}$。令这一总失败概率等于 $\delta$ 并解出 $t$，便得到第一条一致收敛定理：对于取值于 $[0,1]$ 的损失和大小为 $n$ 的独立同分布样本，以至少 $1-\delta$ 的概率，
 
 <!--en:77248975-->
 与评估单个固定函数相比，在 $|\mathcal F|$ 个候选函数中挑选，仅仅是在根号内多加了一项 $\log|\mathcal F|$，仅此而已。
 
 <!--en:c8457aa8-->
-在我们的抛硬币实验中，取 $|\mathcal F|=1{,}000$ 和 $n=100$，得半宽 $\sqrt{\log(2{,}000/0.05)/200}=0.230$，因此以至少 95% 的概率，每一枚硬币（包括胜出硬币）都落在 27 到 73 次正面之间。诚然，这个界偏保守：至少有一枚硬币落出 27 到 73 次之外的真实概率约为 0.17%，远低于 5% 的预算。这 30 倍的余量几乎全部来自单硬币上的 Hoeffding 不等式——单枚硬币落出该范围的真实概率为 $1.7\times10^{-6}$，而 Hoeffding 允许 $5\times10^{-5}$；对于罕见的独立事件，并集界本身其实非常紧致。无论保守与否，这条置信带是有效的，而单硬币置信带则无效。
+在我们的抛硬币实验中，取 $|\mathcal F|=1{,}000$ 和 $n=100$，得半宽 $\sqrt{\log(2{,}000/0.05)/200}=0.230$，因此以至少 95% 的概率，每一枚硬币（包括胜出硬币）都落在 27 到 73 次正面之间。诚然，这个界偏保守：至少有一枚硬币落出 27 到 73 次之外的真实概率约为 0.17%，远低于 5% 的预算。这 30 倍的余量几乎全部来自单硬币上的霍夫丁不等式——单枚硬币落出该范围的真实概率为 $1.7\times10^{-6}$，而霍夫丁界允许 $5\times10^{-5}$；对于罕见的独立事件，并集界本身其实非常紧致。无论保守与否，这条置信带是有效的，而单硬币置信带则无效。
 
 <!--en:f5523c2f-->
 对于包含 10,000 个样本的验证集，正文记录了对应的半宽：单个函数为 $0.014$，一百万个函数为 $0.030$。从 :eqref:`eq_mdl-finite-class` 解出样本量 $n$，能让搜索的代价更加一目了然：
@@ -71,7 +71,7 @@
 $\log|\mathcal F|$ 每增加 1 个单位，就需要多出 $1/(2t^2)$ 个样本。在容差 $t=0.01$ 下，候选模型数量翻倍只需额外付出 $\log 2/(2\cdot 10^{-4})\approx3{,}500$ 个验证样本。
 
 <!--en:c5452f15-->
-这种对数依赖正是 Hoeffding 指数尾部的直接馈赠。倘若改用 Chebyshev 不等式（注意 $[0,1]$ 损失的方差至多为 $\tfrac14$），同样的并集界只会给出 $t=\sqrt{|\mathcal F|/(4n\delta)}$。对于 10,000 个样本、$\delta=0.05$ 下的 2,000 种配置，Chebyshev 给出 $t=1$，横跨整个损失范围、毫无信息量；而 Hoeffding 给出的是 $t=0.024$。
+这种对数依赖正是霍夫丁指数尾部的直接馈赠。倘若改用切比雪夫不等式（注意 $[0,1]$ 损失的方差至多为 $\tfrac14$），同样的并集界只会给出 $t=\sqrt{|\mathcal F|/(4n\delta)}$。对于 10,000 个样本、$\delta=0.05$ 下的 2,000 种配置，切比雪夫界给出 $t=1$，横跨整个损失范围、毫无信息量；而霍夫丁界给出的是 $t=0.024$。
 
 <!--en:a950a4c0-->
 该证明在第一步就依赖一条关键假设：候选类 $\mathcal F$ 必须在抽取样本之前固定。公开基准排行榜一旦出现每次新提交都参考了先前提交测试分数的情形，就会违反这一假设 :cite:`Dwork.Feldman.Hardt.ea.2015`。只要候选模型自适应于留出集，误差保证就会从 $k$ 个固定候选时的 $\sqrt{\log k/n}$ 量级退化为由 $k$ 个随机猜测器构造自适应多数投票时的 $\sqrt{k/n}$ 量级（练习 :exref:`ex_mdl-concentration-generalization-leaderboard-attack`）。
@@ -122,7 +122,7 @@ $\log|\mathcal F|$ 每增加 1 个单位，就需要多出 $1/(2t^2)$ 个样本�
 其函数取值于 $[0,1]$。记带标签样本为 $z=(\mathbf x,y)$，对 $g\in\mathcal G$ 定义 $R(g)=\mathbb{E}[g(z)]$ 与 $\hat R_S(g)=\frac1n\sum_ig(z_i)$。预测器的风险就是其对应损失函数的风险。
 
 <!--en:6262cf92-->
-**命题（基于 Rademacher 复杂度的一致收敛）**:cite:`Bartlett.Mendelson.2002`。*设 $S=(z_1,\ldots,z_n)$ 为独立同分布样本，$\mathcal G$ 是取值于 $[0,1]$ 的函数类。则以至少 $1-\delta$ 的概率，*
+**命题**（基于 Rademacher 复杂度的一致收敛）:cite:`Bartlett.Mendelson.2002`。*设 $S=(z_1,\ldots,z_n)$ 为独立同分布样本，$\mathcal G$ 是取值于 $[0,1]$ 的函数类。则以至少 $1-\delta$ 的概率，*
 
 <!--en:e1bcacc5-->
 注意，这一上界与有限类界具有完全相同的三段式结构：训练样本上的经验风险、度量函数类丰富程度的复杂度项，以及哪怕只评估单个固定函数也会出现的置信项。此处丰富度项正是函数类拟合随机符号能力的两倍。
@@ -146,16 +146,16 @@ III. *拆分*。由于和的上确界不超过上确界之和，右端以如下�
 因为 $-\boldsymbol\varepsilon$ 与 $\boldsymbol\varepsilon$ 同分布，两个期望都等于 $\mathfrak R_n(\mathcal G)$。因子 $2$ 正源于这次拆分。
 
 <!--en:c06c8e6e-->
-为了从期望过渡到高概率界，定义 $\Phi(S)=\sup_g(R(g)-\hat R_S(g))$。替换单个样本点 $z_i$ 最多使每个经验风险 $\hat R_S(g)$ 变化 $1/n$（因为 $g$ 取值于 $[0,1]$），从而最多使上确界 $\Phi(S)$ 变化 $1/n$。*McDiarmid 不等式* :cite:`McDiarmid.1989` 将 Hoeffding 不等式从求和推广到任何单个输入变动幅度有限的函数，直接给出 $P(\Phi-\mathbb{E}\Phi\ge t)\le e^{-2nt^2}$（练习 :exref:`ex_mdl-concentration-generalization-mcdiarmid-s-inequality`）。令右端等于 $\delta$ 并结合 $\mathbb{E}\Phi\le2\mathfrak R_n(\mathcal G)$，即得 :eqref:`eq_mdl-rademacher-bound`。$\blacksquare$
+为了从期望过渡到高概率界，定义 $\Phi(S)=\sup_g(R(g)-\hat R_S(g))$。替换单个样本点 $z_i$ 最多使每个经验风险 $\hat R_S(g)$ 变化 $1/n$（因为 $g$ 取值于 $[0,1]$），从而最多使上确界 $\Phi(S)$ 变化 $1/n$。*麦克迪尔米德不等式* :cite:`McDiarmid.1989` 将霍夫丁不等式从求和推广到任何单个输入变动幅度有限的函数，直接给出 $P(\Phi-\mathbb{E}\Phi\ge t)\le e^{-2nt^2}$（练习 :exref:`ex_mdl-concentration-generalization-mcdiarmid-s-inequality`）。令右端等于 $\delta$ 并结合 $\mathbb{E}\Phi\le2\mathfrak R_n(\mathcal G)$，即得 :eqref:`eq_mdl-rademacher-bound`。$\blacksquare$
 
 <!--en:b40be63d-->
 这一*对称化*（symmetrization）论证的直觉异常清晰。幽灵样本充当总体的替身。由于真实样本点与幽灵样本点可交换，对调任意一对都不改变分布；一旦将这些对调随机化，剩下的就只有抛硬币：训练风险与总体风险之间的最坏差距，完全由函数类追逐随机符号的能力所支配。
 
 <!--en:48dc4a70-->
-还有一个实践细节需要补齐。定理用期望复杂度 $\mathfrak R_n(\mathcal G)$ 陈述，但在真实数据集上我们只能计算手头样本上的经验复杂度 $\widehat{\mathfrak R}_S(\mathcal G)$。由于改变单个样本点同样最多使 $\widehat{\mathfrak R}_S(\mathcal G)$ 变动 $1/n$，再次应用 McDiarmid 不等式即可在 :eqref:`eq_mdl-rademacher-bound` 中用 $\widehat{\mathfrak R}_S(\mathcal G)$ 替代 $\mathfrak R_n(\mathcal G)$，代价是将置信项放宽为 $3\sqrt{\log(2/\delta)/(2n)}$。下文的数值检验采用的正是这一经验形式。
+还有一个实践细节需要补齐。定理用期望复杂度 $\mathfrak R_n(\mathcal G)$ 陈述，但在真实数据集上我们只能计算手头样本上的经验复杂度 $\widehat{\mathfrak R}_S(\mathcal G)$。由于改变单个样本点同样最多使 $\widehat{\mathfrak R}_S(\mathcal G)$ 变动 $1/n$，再次应用麦克迪尔米德不等式即可在 :eqref:`eq_mdl-rademacher-bound` 中用 $\widehat{\mathfrak R}_S(\mathcal G)$ 替代 $\mathfrak R_n(\mathcal G)$，代价是将置信项放宽为 $3\sqrt{\log(2/\delta)/(2n)}$。下文的数值检验采用的正是这一经验形式。
 
 <!--en:0615e51f-->
-在极端情形下检验定理总是有益的。对于单点类，$\mathfrak R_n=0$，:eqref:`eq_mdl-rademacher-bound` 直接退化为单侧 Hoeffding 界。对于有限类，Massart 引理还原了 :eqref:`eq_mdl-finite-class` 的形式，只是常数偏松：对 10,000 个样本上的 2,000 种配置，单是复杂度项就达 $2\sqrt{2\log 2000/n}=0.078$，而并集界的整个半宽只有 $0.024$。Rademacher 复杂度在有限类上付出常数倍代价，换取的是轻松处理无穷类的能力。对于二元分类器，计算在 $n$ 个点上可实现的标注数可将 $\mathfrak R_n$ 界定为常数乘以 $\sqrt{d_{\mathrm{VC}}\log n/n}$ :cite:`boucheron2005theory`，其中 $d_{\mathrm{VC}}$ 是正文中的 VC 维，即该函数类能够实现全部可能标注的最大点数。
+在极端情形下检验定理总是有益的。对于单点类，$\mathfrak R_n=0$，:eqref:`eq_mdl-rademacher-bound` 直接退化为单侧霍夫丁界。对于有限类，Massart 引理还原了 :eqref:`eq_mdl-finite-class` 的形式，只是常数偏松：对 10,000 个样本上的 2,000 种配置，单是复杂度项就达 $2\sqrt{2\log 2000/n}=0.078$，而并集界的整个半宽只有 $0.024$。Rademacher 复杂度在有限类上付出常数倍代价，换取的是轻松处理无穷类的能力。对于二元分类器，计算在 $n$ 个点上可实现的标注数可将 $\mathfrak R_n$ 界定为常数乘以 $\sqrt{d_{\mathrm{VC}}\log n/n}$ :cite:`boucheron2005theory`，其中 $d_{\mathrm{VC}}$ 是正文中的 VC 维，即该函数类能够实现全部可能标注的最大点数。
 
 <!--en:c8ad57b7-->
 在另一极端，任意取值于 $[0,1]$ 的损失类都满足 $\mathfrak R_n(\mathcal G)\le\tfrac12$。一旦取等，复杂度项 $2\mathfrak R_n(\mathcal G)$ 等于 $1$，界就变得空洞，允许任意不超过 100% 的风险。对于取值于 $\{-1,+1\}$、采用 0-1 损失 $g(\mathbf x,y)=(1-yf(\mathbf x))/2$ 的二元分类器，损失复杂度与预测器复杂度之间恰好差一个因子 2。展开相关性得 $\sum_i\varepsilon_ig(z_i)=\tfrac12\sum_i\varepsilon_i+\tfrac12\sum_i(-\varepsilon_iy_i)f(\mathbf x_i)$。第一项均值为零且与 $f$ 无关，而在固定标签 $y_i\in\{-1,+1\}$ 下，乘积 $-\varepsilon_iy_i$ 仍然是独立的均匀随机符号。取上确界再取期望即得
@@ -170,10 +170,10 @@ III. *拆分*。由于和的上确界不超过上确界之和，右端以如下�
 泛化定理的实用价值取决于我们能否在真正关心的函数类上算出其复杂度项。对于权重范数有界的线性预测器，计算仅需四行，而且结果出人意料地与输入维度无关。
 
 <!--en:6afe7784-->
-**命题（范数有界线性类的 Rademacher 复杂度）**。*设 $\mathcal F=\{\mathbf x\mapsto\langle\mathbf w,\mathbf x\rangle : \|\mathbf w\|_2\le B\}$，且每个样本输入都满足 $\|\mathbf x_i\|_2\le r$。则*
+**命题**（范数有界线性类的 Rademacher 复杂度）。*设 $\mathcal F=\{\mathbf x\mapsto\langle\mathbf w,\mathbf x\rangle : \|\mathbf w\|_2\le B\}$，且每个样本输入都满足 $\|\mathbf x_i\|_2\le r$。则*
 
 <!--en:80a2f5f6-->
-**证明**。内层上确界有闭式解。由内积线性性与 Cauchy–Schwarz 不等式，最大值在长度为 $B$ 且指向带符号和方向的权重向量 $\mathbf w$ 处取到：
+**证明**。内层上确界有闭式解。由内积线性性与柯西–施瓦茨不等式，最大值在长度为 $B$ 且指向带符号和方向的权重向量 $\mathbf w$ 处取到：
 
 <!--en:179161aa-->
 对 $\boldsymbol\varepsilon$ 取期望即得命题中的等式。为求上界，利用平方根的凹性（$\mathbb{E}\|\cdot\|\le\sqrt{\mathbb{E}\|\cdot\|^2}$）并展开平方范数：
@@ -194,10 +194,10 @@ III. *拆分*。由于和的上确界不超过上确界之和，右端以如下�
 细心的读者可能会提出一个合理的质疑：命题要求在看到数据*之前*固定半径 $B$，而训练后权重向量的范数只有在训练*之后*才知道。这个质疑完全成立，而对一系列阶梯半径取并集界即可化解。对每个半径 $B_j=2^j$ 以失败概率 $\delta_j=\delta/(j(j+1))$（其和为 $\delta$）应用定理，再在包含拟合权重向量的最小 $B_j$ 处取值。对于 $\|\mathbf w\|>1$，这至多在复杂度项上付出 $2$ 倍因子，并附加一项温和的 $\sqrt{\log\log\|\mathbf w\|/n}$ 惩罚（练习 :exref:`ex_mdl-concentration-generalization-margin-bound`）。
 
 <!--en:6ea4c509-->
-要将 :eqref:`eq_mdl-linear-rademacher` 转化为线性分类器的泛化界，还差最后一环：一致收敛定理需要的是*损失*类 $\mathcal G$ 的复杂度，而我们的命题界定的是*预测器*类 $\mathcal F$。Lipschitz 损失架起了两者之间的桥梁。
+要将 :eqref:`eq_mdl-linear-rademacher` 转化为线性分类器的泛化界，还差最后一环：一致收敛定理需要的是*损失*类 $\mathcal G$ 的复杂度，而我们的命题界定的是*预测器*类 $\mathcal F$。利普希茨损失架起了两者之间的桥梁。
 
 <!--en:35cd9970-->
-**引理（收缩引理）**:cite:`Boucheron.Lugosi.Massart.2013`。*设 $\phi_1,\ldots,\phi_n:\mathbb{R}\to\mathbb{R}$ 均为 $L$-Lipschitz 函数。则对任意函数类 $\mathcal F$ 与样本点 $\mathbf x_1,\ldots,\mathbf x_n$，*
+**引理**（收缩引理）:cite:`Boucheron.Lugosi.Massart.2013`。*设 $\phi_1,\ldots,\phi_n:\mathbb{R}\to\mathbb{R}$ 均为 $L$-利普希茨函数。则对任意函数类 $\mathcal F$ 与样本点 $\mathbf x_1,\ldots,\mathbf x_n$，*
 
 <!--en:41a6b654-->
 通俗地说，把函数类与最多将距离拉伸 $L$ 倍的变换复合，最多只把其 Rademacher 复杂度放大 $L$ 倍。允许每个 $\phi_i$ 各不相同，恰好契合监督学习损失的形式：在样本 $i$ 处，$\phi_i$ 就是在固定标签 $y_i$ 下的映射 $u\mapsto\ell(u,y_i)$。这里不需要中心化条件，因为给 $\phi_i$ 加上常数 $c$ 只会给求和增加 $c\,\varepsilon_i$，其期望为零。我们不加证明地给出收缩引理。
@@ -206,7 +206,7 @@ III. *拆分*。由于和的上确界不超过上确界之和，右端以如下�
 一致收敛定理还要求损失有界于 $[0,1]$。常见的训练损失（如合页损失和逻辑损失）是无界的：在我们的范数有界线性类上它们可达约 $1+Br$，直接套用定理必须先除以该最大值并对缩放后的损失求界。在分析中更干净的选择是天生有界的损失——作用于分类间隔 $u=yf(\mathbf x)$ 的*斜坡损失*（ramp loss）：
 
 <!--en:699da616-->
-斜坡损失在预测错误时（$u\le0$）等于 $1$，当预测正确且至少达到间隔 $\gamma$ 时（$u\ge\gamma$）降为 $0$，在两者之间线性插值。如 :numref:`fig_mdl-gen-ramp-margin` 所示，它处处控制 0-1 损失，且是 $(1/\gamma)$-Lipschitz 的。
+斜坡损失在预测错误时（$u\le0$）等于 $1$，当预测正确且至少达到间隔 $\gamma$ 时（$u\ge\gamma$）降为 $0$，在两者之间线性插值。如 :numref:`fig_mdl-gen-ramp-margin` 所示，它处处控制 0-1 损失，且是 $(1/\gamma)$-利普希茨的。
 
 <!--en:3a4471fa-->
 ![作为间隔 $u=yf(\mathbf{x})$ 函数的斜坡损失 $\phi_\gamma$（蓝色）以及 0-1 损失 $\mathbf{1}\{u\le0\}$（虚线）。两者除 $0<u<\gamma$（阴影区）外完全重合；在该区间内预测虽正确但未达间隔，斜坡损失以斜率 $-1/\gamma$ 线性下降。](../img/mdl-prob-gen-ramp-margin.svg)
@@ -224,7 +224,7 @@ III. *拆分*。由于和的上确界不超过上确界之和，右端以如下�
 由于 :eqref:`eq_mdl-linear-rademacher` 将线性类的经验 Rademacher 复杂度表达为期望欧几里得范数，我们可以直接对随机符号向量取平均来估计它。下面我们对 $d=2$、$20$ 和 $1{,}000$ 维中的 50 个单位范数点执行这一计算。根据前文的松弛分析，在二维中估计值应比上界 $Br/\sqrt n=1/\sqrt{50}$ 低约 11%，而在达到二十维后应落在上界的约 1% 以内。
 
 <!--en:90c584b1-->
-蒙特卡洛 估计在平面上落在 $0.125$ 附近，在 20 维和 1,000 维中则落在 $0.139$ 到 $0.141$ 之间，紧贴上界 $0.141$，与预测完全吻合。将维度从 20 扩大五十倍到 1,000，复杂度纹丝不动。
+蒙特卡洛估计在平面上落在 $0.125$ 附近，在 20 维和 1,000 维中则落在 $0.139$ 到 $0.141$ 之间，紧贴上界 $0.141$，与预测完全吻合。将维度从 20 扩大五十倍到 1,000，复杂度纹丝不动。
 
 <!--en:6e331220-->
 在光谱的另一端，是丰富到足以*插值*的函数类——即能够精确复现训练样本上的任意标签分配。考虑在 $p=2n$ 个标准高斯特征上做最小二乘，特征矩阵 $\boldsymbol\Phi\in\mathbb{R}^{n\times p}$ 以 $n$ 个点的特征向量为行。使用 :numref:`subsec_mdl-pseudoinverse` 中的伪逆，解 $\mathbf w=\boldsymbol\Phi^+\boldsymbol\varepsilon$ 对每个符号向量 $\boldsymbol\varepsilon$ 返回最小范数插值解，按构造对每种模式都达到相关性 $1$。我们的命题告诉我们，容纳所有这些拟合需要多大的权重球：能插值每种符号模式的类必有 $\widehat{\mathfrak R}_S\ge1$，而 :eqref:`eq_mdl-linear-rademacher` 将其界定为不超过 $Br/\sqrt n$，因此包含所有插值解的任意权重球都必须满足 $Br/\sqrt n\ge1$。实际拟合离这一理论下限有多近？下面我们拟合 2,000 个随机符号向量，将其权重范数与理论预测 $\sqrt{n/(p-n-1)}$（推导见练习 :exref:`ex_mdl-concentration-generalization-fitting-random-signs`）对比，并计算包络它们的最小权重球所对应的 $Br/\sqrt n$。
@@ -233,7 +233,7 @@ III. *拆分*。由于和的上确界不超过上确界之和，右端以如下�
 每次拟合的权重范数接近 $1$，而 $\boldsymbol\Phi$ 各行的平均长度接近 $\sqrt p=10$，使典型拟合落在 $\|\mathbf w\|r/\sqrt n\approx1.4$。在 2,000 种符号模式下，最大权重范数落在 $1.3$ 到 $1.8$ 之间，最长行落在 $11$ 到 $12.5$ 之间，因此包络全部 2,000 个拟合的权重球对应的 $Br/\sqrt n$ 介于 $2$ 与 $3$ 之间。可见插值纯噪声所需的范数仅比理论下限高出 1.5 到 3 倍：线性类界 $Br/\sqrt n$ 即使在不再具信息量的区域里依然相当紧致。
 
 <!--en:7b58756d-->
-同样的算术直接适用于神经网络。考虑某一给定架构所能表示的全体分类器组成的类。每当在随机符号 $\boldsymbol\varepsilon$ 上训练能找到几乎在每个点都匹配它们的函数时，:eqref:`eq_mdl-rademacher` 中的上确界对该 $\boldsymbol\varepsilon$ 就接近 $1$；如果对典型符号向量皆如此，Rademacher 复杂度本身也就接近 $1$。在 :numref:`subsec_random_labels` 中，多层感知机以零误差拟合了训练图像上的随机标签，复现了 :citet:`zhang2021understanding` 的图像分类实验。（那些实验在十类问题上测试了若干组随机标注，因而属于实证证据而非形式证明。）此时两倍损失类复杂度接近 $1$，:eqref:`eq_mdl-rademacher-bound` 允许任意大小的测试误差。然而，同一个网络在真实标签上训练时却泛化良好。由此可见，真正决定其测试误差的机制对整个函数类上的任何最坏情况界都是不可见的：它依赖于数据、优化器，以及训练最终抵达的特定解。为了看清其中的机理，我们转向一个可对所学解进行闭式分析的模型。
+同样的算术直接适用于神经网络。考虑某一给定架构所能表示的全体分类器组成的类。每当在随机符号 $\boldsymbol\varepsilon$ 上训练能找到几乎在每个点都匹配它们的函数时，:eqref:`eq_mdl-rademacher` 中的上确界对该 $\boldsymbol\varepsilon$ 就接近 $1$；如果对典型符号向量皆如此，Rademacher 复杂度本身也就接近 $1$。在 :numref:`subsec_random_labels` 中，多层感知机以零误差拟合了训练图像上的随机标签，复现了 :citet:`zhang2021understanding` 的图像分类实验。（那些实验在十类问题上测试了若干组随机标注，因而属于实证证据而非形式证明。）此时两倍损失类复杂度接近 $1$，:eqref:`eq_mdl-rademacher-bound` 允许任意大小的测试误差。然而，同一个网络在真实标签上训练时却泛化良好。由此可见，真正决定其测试误差的机制对整个函数类上的任何最坏情况界都是不可见的：它依赖于数据、优化器，以及训练最终抵达的特定解。为了看清其中的机理，我们转向一个可对所学解作闭式分析的模型。
 
 <!--en:205cc8f0-->
 ## 插值与双下降
@@ -260,7 +260,7 @@ $\mathbf y$ 沿左奇异向量 $\mathbf u_i$ 的每个分量都要除以对应�
 当 $p<n$ 时，拟合预测 $\boldsymbol\Phi\mathbf w$ 只是将 $\mathbf y$ 投影到 $\mathbf u_i$ 张成的 $p$ 维子空间上，剩余部分留作训练残差。然而在 $p=n$ 处，这 $n$ 个方向张成了整个 $\mathbb{R}^n$：拟合变得精确，不再有残差来吸收难以表示的分量。一个随机 ReLU 特征方阵几乎必然可逆，但极少*良态*：其最小奇异值通常极小，根据 :numref:`subsec_mdl-condition-number` 中的条件数分析，解会沿着 $\mathbf v_q$ 猛冲出去。当越过 $p=n$ 继续增加特征时，矩阵拥有了更多张成 $\mathbb{R}^n$ 的空间，$\sigma_{\min}$ 随之重新回升。
 
 <!--en:3f81429f-->
-越过阈值之后，只要特征集是嵌套的（即 $(p+1)$-特征模型保留此前全部 $p$ 个特征并再追加一个），随着特征增加，解的范数就只会减小而不会增大。这源于 :numref:`subsec_double_descent` 的补零论证：给新特征赋予零权重，就能把最小范数 $p$-特征插值解变成一个范数完全相同的合法 $(p+1)$-特征插值解，因此新的最小范数不可能更大。请注意，这种单调性依赖精确插值。在 $p=n$ 以下，最小二乘拟合并不插值，其范数实际上随 $p$ *增长*：在下面的扫描中，它从 $p=2$ 时的约 $0.5$ 攀升到 $p=15$ 时的近 $2$。
+越过阈值之后，只要特征集是嵌套的（即 $(p+1)$-特征模型保留此前全部 $p$ 个特征并再追加一个），随着特征增加，解的范数就只会减小而不会增大。这源于 :numref:`subsec_double_descent` 的补零论证：给新特征赋予零权重，就能把最小范数 $p$-特征插值解变成一个范数完全相同的合法 $(p+1)$-特征插值解，因此新的最小范数不可能更大。注意，这种单调性依赖精确插值。在 $p=n$ 以下，最小二乘拟合并不插值，其范数实际上随 $p$ *增长*：在下面的扫描中，它从 $p=2$ 时的约 $0.5$ 攀升到 $p=15$ 时的近 $2$。
 
 <!--en:c33a0f68-->
 我们的线性类界提示了一个在扫描过程中值得监测的自然量：*容量乘积*（capacity product）$\|\mathbf w\|\cdot\max_i\|\boldsymbol\phi(\mathbf x_i)\|/\sqrt n$，它对应包含拟合权重的最小权重球的 $Br/\sqrt n$。我们纯粹将其用作诊断量而非形式上界，因为本次扫描在无界回归目标上使用平方损失，而非有界分类损失。越过阈值后，特征半径按 $\sqrt p$ 增长而 $\|\mathbf w\|$ 缩小，因此该乘积的净变化事先并不显而易见。
@@ -284,19 +284,19 @@ $\mathbf y$ 沿左奇异向量 $\mathbf u_i$ 的每个分量都要除以对应�
 *阈值以下*，模型表现得非常经典，参数少于训练点。其测试误差先从 $p=2$ 时的约 $1$ 降至 $p=15$ 附近的约 $0.65$–$0.85$，随后在 $p$ 逼近 $40$ 时再度攀升，描出熟悉的经典 U 形曲线。在与该区域作任何比较之前，必须注意两点。第一，即便在最佳点，这个经典拟合也很弱：目标本身的方差为 $1$（恒预测零的误差），因此 U 形曲线最低点至多只消除了约三分之一的方差。第二，存在好得多的经典模型。因为真实教师在 15 个原始输入上是线性的，直接在原始输入上做普通最小二乘的期望测试误差为 $0.01\cdot15/(40-15-1)\approx0.006$（对 $d=15$ 为噪声方差乘以 $d/(n-d-1)$），输出的最后一行印证了这一点。随机特征模型在设计上就背着包袱：它必须用 ReLU 脊函数去重构线性函数，而四十个点远远不够。
 
 <!--en:2a9de28e-->
-*阈值处*，有三列步调一致地剧变。训练误差从 $p=38$ 时的几倍 $10^{-3}$ 暴跌至约 $10^{-28}$，达到浮点精度下的精确插值。与此同时，最小奇异值跌至约 $0.01$–$0.04$，比 $p=38$ 或 $p=42$ 时小了好几倍。由于 :eqref:`eq_mdl-svd-interpolant` 要除以 $\sigma_{\min}$，解随之爆破：$\|\mathbf w\|$ 跃升至 $10$ 到 $30$ 之间，测试 MSE 飙升至 $10$ 到 $70$ 之间，比 U 形曲线最低点高出一到两个数量级。这些区间之所以很宽，是因为峰值服从重尾分布（正如随机高斯方阵有 $\mathbb{E}[1/\sigma_{\min}^2]=\infty$）；即便取 20 次试验的中位数，每次运行之间仍会明显波动。
+*阈值处*，有三列步调一致地剧变。训练误差从 $p=38$ 时的几倍 $10^{-3}$ 暴跌至约 $10^{-28}$，达到浮点精度下的精确插值。与此同时，最小奇异值跌至约 $0.01$–$0.04$，仅为 $p=38$ 或 $p=42$ 时的几分之一。由于 :eqref:`eq_mdl-svd-interpolant` 要除以 $\sigma_{\min}$，解随之爆破：$\|\mathbf w\|$ 跃升至 $10$ 到 $30$ 之间，测试 MSE 飙升至 $10$ 到 $70$ 之间，比 U 形曲线最低点高出一到两个数量级。这些区间之所以很宽，是因为峰值服从重尾分布（正如随机高斯方阵有 $\mathbb{E}[1/\sigma_{\min}^2]=\infty$）；即便取 20 次试验的中位数，每次运行之间仍会明显波动。
 
 <!--en:4046b56c-->
 *阈值以上*，先前飙升的一切全又回落。最小奇异值在 $p=400$ 时恢复到约 $2.8$。正如补零论证所保证的，$\|\mathbf w\|$ 在每次试验中都单调下降（不只是中位数如此），降至约 $0.4$。测试 MSE 紧随其后下降，在 $p=80$ 时降至约 $0.2$，在 $p=400$ 时降至 $0.04$–$0.07$。与此同时，有一列彻底沉默了：在 $p=40$ 之后的每一处，训练误差都停在浮点意义下的零，因此任何基于训练损失的准则都无法区分 $p=42$ 与 $p=400$，尽管两者的测试误差相差一个多数量级。而解范数、$\sigma_{\min}$ 与容量乘积全都把它们区分得清清楚楚。
 
 <!--en:e1f9c350-->
-那么，这次扫描究竟证明了什么？比乍看这条戏剧性曲线时的直觉要少。在嵌套随机特征族内部，最宽的模型击败了所有更窄的模型——包括最佳欠参数化模型——优势约为十倍，哪怕早已远超记住所有标签噪声的阈值。这确实是一个真实而令人惊讶的现象。但它仍然比原始输入上的普通最小二乘差了整整十倍。插值模型能否胜过设定得当的小模型是另一个独立问题，在这里答案是否定的。
+那么，这次扫描究竟证明了什么？比乍看这条戏剧性曲线时的直觉要少。在嵌套随机特征族内部，最宽模型的误差约为最佳欠参数化模型等更窄模型的十分之一，哪怕早已远超记住所有标签噪声的阈值。这确实是一个真实而令人惊讶的现象。但它的误差仍是原始输入上普通最小二乘的十倍。插值模型能否胜过设定得当的小模型是另一个独立问题，在这里答案是否定的。
 
 <!--en:8fd4a639-->
 容量乘积在 $p=40$ 处达到 10 到 35 的峰值，到 $p=400$ 时回落至约 $1.2$–$1.3$。它映射了测试曲线的形态，但我们不应将其误认为泛化证书：本节没有任何定理涵盖无界平方损失，该乘积在目标缩放下不具不变性，而且 $B$ 是从拟合解中读出的，而非在看到数据前固定的。
 
 <!--en:206b889c-->
-最后请注意，标签噪声*并非*峰值产生的原因。以 `noise = 0` 重新运行扫描会产生几乎同样高的峰值，而表格解释了缘由：在 $p=40$ 处，测试误差的干净部分本来就大于噪声部分，通常还大上好几倍。因为线性教师无法写成有限个 ReLU 特征的线性组合，$\sigma_{\min}$ 放大的是沿 $\mathbf u_q$ 方向的逼近误差。如果把教师换成前十个特征的精确线性组合并去掉噪声，峰值就会彻底消失（练习 :exref:`ex_mdl-generalization-bounds-square-case`）。
+最后注意，标签噪声*并非*峰值产生的原因。以 `noise = 0` 重新运行扫描会产生几乎同样高的峰值，而表格解释了缘由：在 $p=40$ 处，测试误差的干净部分本来就大于噪声部分，通常还大上好几倍。因为线性教师无法写成有限个 ReLU 特征的线性组合，$\sigma_{\min}$ 放大的是沿 $\mathbf u_q$ 方向的逼近误差。如果把教师换成前十个特征的精确线性组合并去掉噪声，峰值就会彻底消失（练习 :exref:`ex_mdl-generalization-bounds-square-case`）。
 
 <!--en:fdd6b019-->
 ### 良性过拟合
@@ -323,32 +323,32 @@ $\mathbf y$ 沿左奇异向量 $\mathbf u_i$ 的每个分量都要除以对应�
 ## 小结
 
 <!--en:ef788a32-->
-针对数据到来前固定的单个函数所建立的集中界，无法覆盖因在样本上表现最佳而被挑出的模型。一致收敛通过同时界定函数类中每一个函数的估计误差来填补这一缺口。对于有限类 $\mathcal F$，Hoeffding 不等式与并集界在容差 $t$ 下仅需额外 $\log|\mathcal F|/(2t^2)$ 个样本即可实现这一点。对于无穷类，借助幽灵样本的对称化论证将最坏差距归结为与随机符号的相关性，从而在经验风险上加上损失类 Rademacher 复杂度的两倍。对于范数有界的线性模型（$\|\mathbf w\|_2\le B$、$\|\mathbf x_i\|_2\le r$），该复杂度至多为 $Br/\sqrt n$，与维度无关。当函数类灵活到足以插值任意符号模式（如拟合随机标签的深度网络）时，一致收敛抵达边界，上界变得空洞。我们的随机特征扫描说明了为何在该区域内泛化仍能成功：测试误差在 $\sigma_{\min}$ 坍缩处飙升，并随着最小范数插值解收缩而下降——这些是所学特定解的性质，而非整个函数类的性质。
+针对数据到来前固定的单个函数所建立的集中界，无法覆盖因在样本上表现最佳而被挑出的模型。一致收敛通过同时界定函数类中每一个函数的估计误差来填补这一缺口。对于有限类 $\mathcal F$，霍夫丁不等式与并集界在容差 $t$ 下仅需额外 $\log|\mathcal F|/(2t^2)$ 个样本即可实现这一点。对于无穷类，借助幽灵样本的对称化论证将最坏差距归结为与随机符号的相关性，从而在经验风险上加上损失类 Rademacher 复杂度的两倍。对于范数有界的线性模型（$\|\mathbf w\|_2\le B$、$\|\mathbf x_i\|_2\le r$），该复杂度至多为 $Br/\sqrt n$，与维度无关。当函数类灵活到足以插值任意符号模式（如拟合随机标签的深度网络）时，一致收敛抵达边界，上界变得空洞。我们的随机特征扫描说明了为何在该区域内泛化仍能成功：测试误差在 $\sigma_{\min}$ 坍缩处飙升，并随着最小范数插值解收缩而下降——这些是所学特定解的性质，而非整个函数类的性质。
 
 <!--en:2294243a-->
 ## 练习
 
 <!--en:a03642eb-->
-1. **McDiarmid 不等式**。● :citet:`McDiarmid.1989` 的不等式将 Hoeffding 不等式从求和推广到具有*有界差分*（bounded differences）的函数。假设仅改变 $g(x_1,\ldots,x_n)$ 的第 $i$ 个自变量最多使其取值变动 $c_i$，且 $X_1,\ldots,X_n$ 相互独立。则
+1. **麦克迪尔米德不等式**。● :citet:`McDiarmid.1989` 的不等式将霍夫丁不等式从求和推广到具有*有界差分*（bounded differences）的函数。假设仅改变 $g(x_1,\ldots,x_n)$ 的第 $i$ 个自变量最多使其取值变动 $c_i$，且 $X_1,\ldots,X_n$ 相互独立。则
 
    $$P\bigl(g(X_1,\ldots,X_n)-\mathbb{E}[g(X_1,\ldots,X_n)]\ge t\bigr)\le\exp\left(-\frac{2t^2}{\sum_{i=1}^n c_i^2}\right),$$
 
    且下尾服从同样的界。本题暂且直接接受这一结论，其证明需用到鞅论。
-    1. 从该不等式推导出独立项 $X_i\in[a_i,b_i]$ 均值的 Hoeffding 不等式。
-    1. 设损失类 $\mathcal G$ 取值于 $[0,1]$，令 $\Phi(S)=\sup_{g\in\mathcal G}\bigl(R(g)-\hat R_S(g)\bigr)$。证明 $\Phi$ 具有有界差分 $c_i=1/n$。将 McDiarmid 不等式与正文中的对称化界 $\mathbb{E}_S[\Phi(S)]\le 2\mathfrak R_n(\mathcal G)$ 结合，推导 :eqref:`eq_mdl-rademacher-bound`。
-    1. 对 $[0,1]$ 中的数据，样本均值具有有界差分 $1/n$。请构造一个 $[0,1]$ 中奇数样本量 $n$ 的样本，使得改变单个点即可让样本中位数移动 $1$。这对用 McDiarmid 不等式为 :numref:`sec_mdl-statistics` 中的中位数自助法估计添加误差棒意味着什么？
+    1. 从该不等式推导出独立项 $X_i\in[a_i,b_i]$ 均值的霍夫丁不等式。
+    1. 设损失类 $\mathcal G$ 取值于 $[0,1]$，令 $\Phi(S)=\sup_{g\in\mathcal G}\bigl(R(g)-\hat R_S(g)\bigr)$。证明 $\Phi$ 具有有界差分 $c_i=1/n$。将麦克迪尔米德不等式与正文中的对称化界 $\mathbb{E}_S[\Phi(S)]\le 2\mathfrak R_n(\mathcal G)$ 结合，推导 :eqref:`eq_mdl-rademacher-bound`。
+    1. 对 $[0,1]$ 中的数据，样本均值具有有界差分 $1/n$。构造一个 $[0,1]$ 中奇数样本量 $n$ 的样本，使得改变单个点即可让样本中位数移动 $1$。这对用麦克迪尔米德不等式为 :numref:`sec_mdl-statistics` 中的中位数自助法估计添加误差棒意味着什么？
    :exlabel:`ex_mdl-concentration-generalization-mcdiarmid-s-inequality`
 
 <!--en:89033090-->
 1. **Massart 引理与 $\ell_1$ 球**。● 有限类的 Massart 引理与 $\ell_1$ 有界线性类的 Rademacher 复杂度，都建立在同一条关于次高斯变量最大值期望的上界之上。
     1. 设 $Z_1,\ldots,Z_N$ 是中心化、方差代理为 $\sigma^2$ 的次高斯变量（即对一切 $\lambda$ 有 $\mathbb{E}[e^{\lambda Z_j}]\le e^{\lambda^2\sigma^2/2}$），但不要求相互独立。通过用 $\sum_j \mathbb{E}[e^{\lambda Z_j}]$ 界定 $e^{\lambda \mathbb{E}[\max_j Z_j]}$ 并对 $\lambda>0$ 优化，证明 $\mathbb{E}[\max_j Z_j]\le\sigma\sqrt{2\log N}$。由此推出取值于 $[-1,1]$ 的有限类满足 Massart 引理：$\widehat{\mathfrak R}_S(\mathcal F)\le\sqrt{2\log|\mathcal F|/n}$。
-    1. 设 $\mathcal F=\{\mathbf x\mapsto\langle\mathbf w,\mathbf x\rangle: \|\mathbf w\|_1\le B\}$，且对所有 $i$ 有 $\|\mathbf x_i\|_\infty\le r$。仿照 :eqref:`eq_mdl-linear-rademacher` 的证明，用对偶关系 $\sup_{\|\mathbf w\|_1\le B}\langle\mathbf w,\mathbf v\rangle=B\|\mathbf v\|_\infty$ 替换 Cauchy–Schwarz 不等式，证明 $\widehat{\mathfrak R}_S(\mathcal F)\le Br\sqrt{2\log(2d)/n}$。为什么此时维度 $d$ 出现在了界中，且为何仅以对数形式出现？
+    1. 设 $\mathcal F=\{\mathbf x\mapsto\langle\mathbf w,\mathbf x\rangle: \|\mathbf w\|_1\le B\}$，且对所有 $i$ 有 $\|\mathbf x_i\|_\infty\le r$。仿照 :eqref:`eq_mdl-linear-rademacher` 的证明，用对偶关系 $\sup_{\|\mathbf w\|_1\le B}\langle\mathbf w,\mathbf v\rangle=B\|\mathbf v\|_\infty$ 替换柯西–施瓦茨不等式，证明 $\widehat{\mathfrak R}_S(\mathcal F)\le Br\sqrt{2\log(2d)/n}$。为什么此时维度 $d$ 出现在了界中，且为何仅以对数形式出现？
     1. 设输入位于 $\{-1,+1\}^d$，目标权重向量有 $k$ 个非零元素，每个等于 $\pm1$。分别取包含目标的最小半径 $B$，比较 (b) 中的界与 :eqref:`eq_mdl-linear-rademacher`。当 $d=10^4$ 时，对哪些 $k$ 而言 $\ell_1$ 界更小？
    :exlabel:`ex_mdl-concentration-generalization-massart-l1`
 
 <!--en:0eb0b0ad-->
 1. **间隔界**。● 设 $\mathcal F=\{\mathbf x\mapsto\langle\mathbf w,\mathbf x\rangle:\|\mathbf w\|_2\le B\}$ 且 $\|\mathbf x\|_2\le r$，标签 $y\in\{-1,+1\}$，令固定 $\gamma>0$ 下的斜坡损失 $\phi_\gamma(u)=\min\{1,\max\{0,1-u/\gamma\}\}$ 作用于间隔 $u=yf(\mathbf x)$。
-    1. 证明 $\phi_\gamma(yf(\mathbf x))$ 不小于 0-1 损失 $\mathbf 1\{yf(\mathbf x)\le 0\}$，且 $\phi_\gamma$ 是 $(1/\gamma)$-Lipschitz 的。证明将每个预测 $f(\mathbf x_i)$ 乘以固定标签 $y_i$ 不改变 $\widehat{\mathfrak R}_S(\mathcal F)$。
+    1. 证明 $\phi_\gamma(yf(\mathbf x))$ 不小于 0-1 损失 $\mathbf 1\{yf(\mathbf x)\le 0\}$，且 $\phi_\gamma$ 是 $(1/\gamma)$-利普希茨的。证明将每个预测 $f(\mathbf x_i)$ 乘以固定标签 $y_i$ 不改变 $\widehat{\mathfrak R}_S(\mathcal F)$。
     1. 结合 (a)、收缩引理 :eqref:`eq_mdl-contraction`、:eqref:`eq_mdl-rademacher-bound` 与 :eqref:`eq_mdl-linear-rademacher` 推出 :eqref:`eq_mdl-margin-bound`。当 $n=50{,}000$、$\delta=0.05$ 时，求使复杂度项与置信项之和保持在 $0.1$ 以下的最大比值 $Br/\gamma$。
     1. 该界要求半径 $B$ 在抽取数据前固定，而训练后权重向量的范数事后才知晓。对每个 $j\ge1$ 以半径 $B_j=2^j$ 与置信参数 $\delta_j=\delta/(j(j+1))$ 应用该界，并对 $j$ 取并集界。写出对看到数据后选出的满足 $\|\mathbf w\|>1$ 的权重向量成立的上界。证明自由选择半径的代价至多是复杂度项乘以因子 $2$，加上一项 $\sqrt{\log\log\|\mathbf w\|/n}$ 量级的附加项。
    :exlabel:`ex_mdl-concentration-generalization-margin-bound`
@@ -363,7 +363,7 @@ $\mathbf y$ 沿左奇异向量 $\mathbf u_i$ 的每个分量都要除以对应�
 <!--en:dbecd714-->
 1. [code] **排行榜攻击**。●● 某排行榜在包含 $n=4{,}000$ 个样本、标签为 $\mathbf y\in\{0,1\}^n$ 的留出集上报告每次提交标签向量的 0-1 损失。:citet:`Blum.Hardt.2015` 提出的*提升攻击*（boosting attack）不依赖任何任务知识：提交 $k$ 个均匀随机标签向量，保留报告损失不超过 $\tfrac12$ 者，并提交它们的逐坐标多数投票。在新数据上，该多数投票的损失仍为 $\tfrac12$。
     1. 对均匀随机的 $\mathbf y$ 与 $k\in\{10,30,100,300,1000,3000\}$ 实现该攻击，并记录多数投票的报告损失。将其与 $\tfrac12$ 的差距和 :eqref:`eq_mdl-finite-class` 在 $\delta=0.05$ 下对预注册的 $k+1$ 个模型池所允许的偏差作比较。从哪个 $k$ 开始攻击超过了该偏差？它违反了命题中的哪条假设？
-    1. :citet:`Blum.Hardt.2015` 证明报告损失为 $\tfrac12-\Omega(\sqrt{k/n})$，但未给出常数。请用高斯近似启发式地推导出该常数：先估计保留向量与 $\mathbf y$ 的期望超额一致数，再估计约 $k/2$ 个此类向量的多数投票在单个坐标上正确的概率。将该常数与 (a) 中的测量结果对比。
+    1. :citet:`Blum.Hardt.2015` 证明报告损失为 $\tfrac12-\Omega(\sqrt{k/n})$，但未给出常数。用高斯近似启发式地推导出该常数：先估计保留向量与 $\mathbf y$ 的期望超额一致数，再估计约 $k/2$ 个此类向量的多数投票在单个坐标上正确的概率。将该常数与 (a) 中的测量结果对比。
     1. :citet:`Blum.Hardt.2015` 的*阶梯*（Ladder）机制仅在提交结果优于当前最佳发布分数超过步长 $\eta$ 时才发布新分数，并将其舍入为 $\eta$ 的倍数，否则重复上一次分数。面对阶梯机制，攻击者只能保留拉低了发布分数的向量。对 $\eta\in\{0.005,0.01\}$ 和 $k\in\{100,1000,3000\}$ 实现两者。此时多数投票能降到 $\tfrac12$ 以下多远？与 (a) 中的偏差相比如何？
    :exlabel:`ex_mdl-concentration-generalization-leaderboard-attack`
 
@@ -403,7 +403,7 @@ $\mathbf y$ 沿左奇异向量 $\mathbf u_i$ 的每个分量都要除以对应�
 [动机与选择偏差]{.kicker}
 
 <!--en:dc098f08-->
-- **事先指定的一枚硬币（$m = 100$ 次抛掷）**：由 Hoeffding 不等式，单枚均匀硬币以至少 $95\%$ 概率（精确为 $99.3\%$）落在 $50 \pm 13.6$ 次正面（$[37, 63]$）之内。
+- **事先指定的一枚硬币**（$m = 100$ 次抛掷）：由霍夫丁不等式，单枚均匀硬币以至少 $95\%$ 概率（精确为 $99.3\%$）落在 $50 \pm 13.6$ 次正面（$[37, 63]$）之内。
 
 <!--en:67fec8a6-->
 - **从 $k = 1{,}000$ 枚均匀硬币中挑选胜者**：尽管单枚硬币超过 $63$ 次正面的概率仅为 $0.0033$，但在 $1{,}000$ 枚硬币中期望约有 $3.3$ 枚越过该阈值。
@@ -424,7 +424,7 @@ $\mathbf y$ 沿左奇异向量 $\mathbf u_i$ 的每个分量都要除以对应�
 - **验证集就是抛硬币锦标赛**：每个超参数配置或训练检查点都是一枚硬币，每个验证样本都是一次抛掷。
 
 <!--en:5a42a8cb-->
-- **颠倒选择与抽样的顺序**：当我们在看到样本 $S$ *之后*挑选 $\hat{f} = \operatorname{argmin}_{f \in \mathcal{F}} \hat{R}_S(f)$ 时，就会系统性地收割最有利的向下波动。
+- **颠倒选择与抽样的顺序**：在看到样本 $S$ *之后*挑选 $\hat{f} = \operatorname{argmin}_{f \in \mathcal{F}} \hat{R}_S(f)$ 时，就会系统性地收割最有利的向下波动。
 
 <!--en:e6cfd0f2-->
 ::: {.slide title="从逐点集中到一致收敛"}
@@ -445,22 +445,22 @@ $\mathbf y$ 沿左奇异向量 $\mathbf u_i$ 的每个分量都要除以对应�
 [搜索的对数代价]{.kicker}
 
 <!--en:ccfb2568-->
-- **搜索的对数惩罚**：在 Hoeffding 指数尾部下，在 $n = 10{,}000$ 个样本上搜索 $\lvert\mathcal{F}\rvert$ 个固定模型，仅使 $95\%$ 置信带平缓放宽：从 $\pm 1.36\%$（$1$ 个模型）到 $\pm 2.38\%$（$2{,}000$ 个模型）再到 $\pm 2.96\%$（$10^6$ 个模型）。
+- **搜索的对数惩罚**：在霍夫丁指数尾部下，在 $n = 10{,}000$ 个样本上搜索 $\lvert\mathcal{F}\rvert$ 个固定模型，仅使 $95\%$ 置信带平缓放宽：从 $\pm 1.36\%$（$1$ 个模型）到 $\pm 2.38\%$（$2{,}000$ 个模型）再到 $\pm 2.96\%$（$10^6$ 个模型）。
 
 <!--en:fe5849fc-->
-- **多项式尾部坍缩**：在 Chebyshev 的 $1/n$ 尾部下，对 $2{,}000$ 个模型取并集界会给出空洞的 $\pm 100\%$ 界。
+- **多项式尾部坍缩**：在切比雪夫界的 $1/n$ 尾部下，对 $2{,}000$ 个模型取并集界会给出空洞的 $\pm 100\%$ 界。
 
 <!--en:a9fd9b2e-->
 ::: {.slide title="陷阱：自适应排行榜会破坏并集界"}
 
 <!--en:e7a166e0-->
-[非自适应 vs. 自适应查询]{.kicker}
+[非自适应与自适应查询]{.kicker}
 
 <!--en:f46833e8-->
-- **非自适应候选池（$\sqrt{\log k / n}$）**：在查看留出集分数*之前*固定全部 $k$ 个候选，即使 $k = 10^6$ 也能保持对数并集界。
+- **非自适应候选池**（$\sqrt{\log k / n}$）：在查看留出集分数*之前*固定全部 $k$ 个候选，即使 $k = 10^6$ 也能保持对数并集界。
 
 <!--en:dab51e40-->
-- **自适应 Blum–Hardt 攻击（$\sqrt{k / n}$）**：每次查询后查看排行榜，攻击者提交 $k$ 个随机抛硬币向量、保留错误率 $\le 1/2$ 者并取多数投票——在真实错误率保持 $50\%$ 的同时将留出集错误率压低至 $\frac{1}{2} - \Omega(\sqrt{k/n})$。
+- **自适应 Blum–Hardt 攻击**（$\sqrt{k / n}$）：每次查询后查看排行榜，攻击者提交 $k$ 个随机抛硬币向量、保留错误率 $\le 1/2$ 者并取多数投票——在真实错误率保持 $50\%$ 的同时将留出集错误率压低至 $\frac{1}{2} - \Omega(\sqrt{k/n})$。
 
 <!--en:b9e878a6-->
 ::: {.slide title="Rademacher 复杂度：与抛硬币噪声的相关性"}
@@ -511,13 +511,13 @@ Rademacher 复杂度从固定函数的零平滑上升到在 $S = (\mathbf{x}_1, 
 [无穷函数类的泛化界]{.kicker}
 
 <!--en:84db3e25-->
-为界定泛化风险，我们将 Rademacher 复杂度应用于 **$[0, 1]$ 值损失类** $\mathcal{G} = \{z = (\mathbf{x}, y) \mapsto \ell(f(\mathbf{x}), y) : f \in \mathcal{F}\}$。对于大小为 $n$ 的独立同分布样本 $S$，以至少 $1 - \delta$ 的概率对所有 $g \in \mathcal{G}$ 同时有：
+为界定泛化风险，将 Rademacher 复杂度应用于 **$[0, 1]$ 值损失类** $\mathcal{G} = \{z = (\mathbf{x}, y) \mapsto \ell(f(\mathbf{x}), y) : f \in \mathcal{F}\}$。对于大小为 $n$ 的独立同分布样本 $S$，以至少 $1 - \delta$ 的概率对所有 $g \in \mathcal{G}$ 同时有：
 
 <!--en:7940ea2f-->
-- **依赖数据的经验形式**：再应用一次 McDiarmid 不等式，可用可计算的样本量 $\widehat{\mathfrak{R}}_S(\mathcal{G})$ 替换总体期望 $\mathfrak{R}_n(\mathcal{G})$，代价是将置信项放宽为 $3\sqrt{\frac{\log(2/\delta)}{2n}}$。
+- **依赖数据的经验形式**：再应用一次麦克迪尔米德不等式，可用可计算的样本量 $\widehat{\mathfrak{R}}_S(\mathcal{G})$ 替换总体期望 $\mathfrak{R}_n(\mathcal{G})$，代价是将置信项放宽为 $3\sqrt{\frac{\log(2/\delta)}{2n}}$。
 
 <!--en:aa8ec4b0-->
-- **二元 $0\text{--}1$ 分类的精确关系**：对预测器 $f(\mathbf{x}) \in \{-1, +1\}$ 与标签 $y \in \{-1, +1\}$，$0\text{--}1$ 损失为 $g(\mathbf{x}, y) = \frac{1 - yf(\mathbf{x})}{2}$。由于 $-\varepsilon_i y_i$ 与 $\varepsilon_i$ 同分布，有 $\widehat{\mathfrak{R}}_S(\mathcal{G}) = \frac{1}{2}\widehat{\mathfrak{R}}_S(\mathcal{F})$ 及 $2\widehat{\mathfrak{R}}_S(\mathcal{G}) = \widehat{\mathfrak{R}}_S(\mathcal{F})$。
+- **$0\text{--}1$ 二元分类的精确关系**：对预测器 $f(\mathbf{x}) \in \{-1, +1\}$ 与标签 $y \in \{-1, +1\}$，$0\text{--}1$ 损失为 $g(\mathbf{x}, y) = \frac{1 - yf(\mathbf{x})}{2}$。由于 $-\varepsilon_i y_i$ 与 $\varepsilon_i$ 同分布，有 $\widehat{\mathfrak{R}}_S(\mathcal{G}) = \frac{1}{2}\widehat{\mathfrak{R}}_S(\mathcal{F})$ 及 $2\widehat{\mathfrak{R}}_S(\mathcal{G}) = \widehat{\mathfrak{R}}_S(\mathcal{F})$。
 
 <!--en:0ac40014-->
 ::: {.slide title="对称化证明：幽灵样本与符号交换"}
@@ -529,7 +529,7 @@ Rademacher 复杂度从固定函数的零平滑上升到在 $S = (\mathbf{x}_1, 
 - **1. 幽灵样本 $S'$**：利用 Jensen 不等式将期望 $R(g) = \mathbb{E}_{S'}[\hat{R}_{S'}(g)]$ 提到上确界之外。
 
 <!--en:4535b4c8-->
-- **2. 可交换的符号翻转（$z_i \leftrightarrow z'_i$）**：将每项差 $g(z'_i) - g(z_i)$ 乘以独立 Rademacher 符号 $\varepsilon_i \in \{\pm 1\}$，并将上确界拆分为 $2\,\mathfrak{R}_n(\mathcal{G})$。
+- **2. 可交换的符号翻转**（$z_i \leftrightarrow z'_i$）：将每项差 $g(z'_i) - g(z_i)$ 乘以独立 Rademacher 符号 $\varepsilon_i \in \{\pm 1\}$，并将上确界拆分为 $2\,\mathfrak{R}_n(\mathcal{G})$。
 
 <!--en:0909e3a4-->
 ::: {.slide title="线性模型 Rademacher 复杂度的几何意义"}
@@ -541,7 +541,7 @@ Rademacher 复杂度从固定函数的零平滑上升到在 $S = (\mathbf{x}_1, 
 - **范数有界线性类**：考虑样本输入满足 $\|\mathbf{x}_i\|_2 \le r$ 时的 $\mathcal{F} = \bigl\{\mathbf{x} \mapsto \langle\mathbf{w}, \mathbf{x}\rangle : \|\mathbf{w}\|_2 \le B\bigr\}$。
 
 <!--en:e25908f2-->
-- **经 Cauchy–Schwarz 求精确内层上确界**：由内积线性性，$\frac{1}{n}\sum_{i=1}^n \varepsilon_i \langle\mathbf{w}, \mathbf{x}_i\rangle = \bigl\langle\mathbf{w},\, \frac{1}{n}\sum_{i=1}^n \varepsilon_i \mathbf{x}_i\bigr\rangle$，当 $\mathbf{w}^*$ 指向带符号向量和 $\mathbf{s} = \sum_{i=1}^n \varepsilon_i \mathbf{x}_i$ 方向时取最大：
+- **经柯西–施瓦茨不等式求精确内层上确界**：由内积线性性，$\frac{1}{n}\sum_{i=1}^n \varepsilon_i \langle\mathbf{w}, \mathbf{x}_i\rangle = \bigl\langle\mathbf{w},\, \frac{1}{n}\sum_{i=1}^n \varepsilon_i \mathbf{x}_i\bigr\rangle$，当 $\mathbf{w}^*$ 指向带符号向量和 $\mathbf{s} = \sum_{i=1}^n \varepsilon_i \mathbf{x}_i$ 方向时取最大：
   $$\widehat{\mathfrak{R}}_S(\mathcal{F}) = \frac{B}{n}\,\mathbb{E}_{\boldsymbol{\varepsilon}}\Biggl[\Biggl\|\sum_{i=1}^n \varepsilon_i \mathbf{x}_i\Biggr\|_2\Biggr]$$
 
 <!--en:ddb902b2-->
@@ -569,19 +569,19 @@ Rademacher 复杂度从固定函数的零平滑上升到在 $S = (\mathbf{x}_1, 
 [从实值打分到分类风险]{.kicker}
 
 <!--en:6b666fb0-->
-- **斜坡损失 $\phi_\gamma(u)$**：处处控制 $0\text{--}1$ 阶跃损失，且在 $[0, \gamma]$ 上是 $(1/\gamma)$-Lipschitz 的。
+- **斜坡损失 $\phi_\gamma(u)$**：处处控制 $0\text{--}1$ 阶跃损失，且在 $[0, \gamma]$ 上是 $(1/\gamma)$-利普希茨的。
 
 <!--en:d4aa5625-->
 - **Talagrand 收缩**：将线性 Rademacher 复杂度 $Br/\sqrt{n}$ 乘以 $1/\gamma$，证明在任意维度 $d$ 下大间隔 $\gamma / B$ 都能保证低测试误差。
 
 <!--en:a7b4efd2-->
-::: {.slide title="与维度无关复杂度的 蒙特卡洛 验证"}
+::: {.slide title="与维度无关复杂度的蒙特卡洛验证"}
 
 <!--en:fae9edc0-->
 [代码中的经验 Rademacher 复杂度]{.kicker}
 
 <!--en:53cf799e-->
-对 $d \in \{2, 20, 1000\}$ 维中的 $n = 50$ 个单位向量（$B = r = 1$），在 $2{,}000$ 个随机符号向量上平均精确上确界 $\frac{B}{n}\bigl\|\sum_{i=1}^n \varepsilon_i \mathbf{x}_i\bigr\|_2$，验证了我们的理论：
+对 $d \in \{2, 20, 1000\}$ 维中的 $n = 50$ 个单位向量（$B = r = 1$），在 $2{,}000$ 个随机符号向量上平均精确上确界 $\frac{B}{n}\bigl\|\sum_{i=1}^n \varepsilon_i \mathbf{x}_i\bigr\|_2$，验证了理论预测：
 
 <!--en:6720488c-->
 - **为何高维下界更紧**：证明中唯一的不等式是 Jensen 不等式 $\mathbb{E}\|\mathbf{s}\|_2 \le \sqrt{\mathbb{E}\|\mathbf{s}\|_2^2}$。在 $d = 2$ 时，二维高斯的平均长度是均方根长度的 $\frac{\sqrt{\pi}}{2} \approx 0.89$ 倍（$0.125$ 对比 $0.141$）；在 $d \ge 20$ 时，薄球壳范数集中（§{sec_mdl-concentration-generalization}）使 $\|\mathbf{s}\|_2$ 在不同符号模式下近乎恒定，松弛度降至 $< 1\%$。
@@ -620,13 +620,13 @@ Rademacher 复杂度从固定函数的零平滑上升到在 $S = (\mathbf{x}_1, 
 [代码中的三个区域]{.kicker}
 
 <!--en:3010b370-->
-- **实验设置（$n = 40, d_{\mathrm{in}} = 15, \sigma_\xi = 0.1$）**：在 $20$ 次试验中扫描 $p \in [2, 400]$ 个嵌套随机 ReLU 特征，描出完整的双下降曲线。
+- **实验设置**（$n = 40, d_{\mathrm{in}} = 15, \sigma_\xi = 0.1$）：在 $20$ 次试验中扫描 $p \in [2, 400]$ 个嵌套随机 ReLU 特征，描出完整的双下降曲线。
 
 <!--en:20253ebb-->
-- **欠参数化（$p < 40$）**：经典 U 形曲线在 $p = 15$ 附近触底（$\mathrm{MSE} \approx 0.7$），随后随 $\|\mathbf{w}\|_2$ 增大而向阈值攀升。
+- **欠参数化**（$p < 40$）：经典 U 形曲线在 $p = 15$ 附近触底（$\mathrm{MSE} \approx 0.7$），随后随 $\|\mathbf{w}\|_2$ 增大而向阈值攀升。
 
 <!--en:5e3740f1-->
-- **插值峰值（$p = n = 40$）与二次下降（$p > 40$）**：测试 MSE 在 $p = 40$ 处飙升至约 $10\text{--}70$，高出 U 形谷底一到两个数量级，随后随 $\|\mathbf{w}\|_2$ 收缩至 $0.4$ 单调回落到 $p = 400$ 时的 $\approx 0.06$。
+- **插值峰值（$p = n = 40$）与二次下降**（$p > 40$）：测试 MSE 在 $p = 40$ 处飙升至约 $10\text{--}70$，高出 U 形谷底一到两个数量级，随后随 $\|\mathbf{w}\|_2$ 收缩至 $0.4$ 单调回落到 $p = 400$ 时的 $\approx 0.06$。
 
 <!--en:cca2c9a5-->
 ::: {.slide title="剖析双下降扫描表"}
@@ -644,13 +644,13 @@ Rademacher 复杂度从固定函数的零平滑上升到在 $S = (\mathbf{x}_1, 
 - **仅靠目标设定失配即可触发尖峰**：即使在 $p = 40$ 处，无噪声 `clean` 误差也大于 `noise` 误差，因为 $40$ 个 ReLU 脊函数沿 $\mathbf{u}_n$ 难以逼近线性教师。
 
 <!--en:8d50675e-->
-- **设定得当的小模型依然胜出**：尽管 $p = 400$ 击败了所有更小的 ReLU 模型，直接在 $15$ 个原始输入上做普通最小二乘可达 $\mathrm{MSE} \approx 0.006$，还要低 $10\times$。
+- **设定得当的小模型依然胜出**：尽管 $p = 400$ 击败了所有更小的 ReLU 模型，直接在 $15$ 个原始输入上做普通最小二乘可达 $\mathrm{MSE} \approx 0.006$（前者误差仍是它的 $10\times$）。
 
 <!--en:a2b8ee5f-->
 ::: {.slide title="插值拟合的偏差–方差分解"}
 
 <!--en:ea128bdb-->
-[干净误差 vs. 噪声误差]{.kicker}
+[干净误差与噪声误差]{.kicker}
 
 <!--en:3fce2bad-->
 - **$\boldsymbol{\Phi}^+$ 的线性性**：写出 $\mathbf{w} = \boldsymbol{\Phi}^+\mathbf{y}_0 + \boldsymbol{\Phi}^+\boldsymbol{\xi}$，即可把无噪声目标逼近误差与标签噪声放大分离开来。
@@ -665,13 +665,13 @@ Rademacher 复杂度从固定函数的零平滑上升到在 $S = (\mathbf{x}_1, 
 [测试与训练特征能量比]{.kicker}
 
 <!--en:49638831-->
-- **阈值 $p = n = 40$（灾难性）**：$\mathbf{v}_n$ 是 $40$ 个训练点上的偶然挤压方向（$\sigma_{\min}^2/n \approx 10^{-5}$），而测试输入携有 $O(1)$ 能量，导致能量比高达 $\sim 10^4\times$。
+- **阈值 $p = n = 40$**（灾难性）：$\mathbf{v}_n$ 是 $40$ 个训练点上的偶然挤压方向（$\sigma_{\min}^2/n \approx 10^{-5}$），而测试输入携有 $O(1)$ 能量，导致能量比高达 $\sim 10^4\times$。
 
 <!--en:5532095f-->
-- **宽极限 $p = 400$（良性过拟合）**：标签噪声被吸收到测试输入投影*同样*很小的低方差方向中，使平均能量比保持在 $\approx 0.9\times$。
+- **宽极限 $p = 400$**（良性过拟合）：标签噪声被吸收到测试输入投影*同样*很小的低方差方向中，使平均能量比保持在 $\approx 0.9\times$。
 
 <!--en:0b4839fe-->
-::: {.slide title="诊断量 vs. 保证书：一致界的局限"}
+::: {.slide title="诊断量与保证书：一致界的局限"}
 
 <!--en:a201c34f-->
 [理论能保证什么、什么依然开放]{.kicker}
@@ -716,7 +716,7 @@ Rademacher 复杂度从固定函数的零平滑上升到在 $S = (\mathbf{x}_1, 
 | **最小范数插值解** | $\sigma_{\min}(\boldsymbol{\Phi})$ 与有效秩 | 噪声误差 $\frac{\sigma_\xi^2}{n}\sum_i \frac{\|\boldsymbol{\Phi}_{\mathrm{te}}\mathbf{v}_i\|^2/n_{\mathrm{te}}}{\|\boldsymbol{\Phi}\mathbf{v}_i\|^2/n}$ | 依赖算法；在 $p = n$ 处飙升，$p \gg n$ 时良性 |
 
 <!--en:81c25b55-->
-::: {.slide title="概念检验：一致收敛与双下降"}
+::: {.slide title="概念自测：一致收敛与双下降"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -728,10 +728,10 @@ Rademacher 复杂度从固定函数的零平滑上升到在 $S = (\mathbf{x}_1, 
 2. **插值分类器的 Rademacher 复杂度**：假设二元分类器族 $\mathcal{F} \subseteq \{\pm 1\}^{\mathcal{X}}$ 能打散训练集 $S$（即拟合任意符号模式 $\boldsymbol{\varepsilon} \in \{\pm 1\}^n$）。$\widehat{\mathfrak{R}}_S(\mathcal{F})$ 以及相应的 Rademacher $0\text{--}1$ 风险界分别是多少？
 
 <!--en:3db094a8-->
-3. **区分两个零训练误差拟合**：在随机特征扫描中，$p = 42$ 与 $p = 400$ 的训练 MSE 均 $\approx 10^{-28}$。请列举 SVD 分析中能够区分两者泛化表现的三个量。
+3. **区分两个零训练误差拟合**：在随机特征扫描中，$p = 42$ 与 $p = 400$ 的训练 MSE 均 $\approx 10^{-28}$。列举 SVD 分析中能够区分两者泛化表现的三个量。
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:58e81bc1-->
 1. 将 $\lvert\mathcal{F}\rvert$ 翻倍使 $\log\lvert\mathcal{F}\rvert$ 增加 $\log 2 \approx 0.693$，无论当前候选池多大，都只需额外 $\frac{\log 2}{2(0.01)^2} \approx 3{,}466$ 个验证样本。

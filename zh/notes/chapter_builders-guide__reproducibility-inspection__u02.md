@@ -1,0 +1,14 @@
+- `b227241b`: Layer 1: prose numeric range uses full-width wave dash ～ (§4)
+- `1dab14a0`: Layer 1: remove duplicate file gloss （hook） already introduced at #79b67299 (§3.3, §12.5)
+- `17ec0ccf`: Layer 1: use canonical glossary term 标准正态分布
+- `1972d24e`: Layer 1: prose numeric range uses full-width wave dash ～ (§4)
+- `2686433e`: Layer 1: place full-width ？ outside *...* delimiters and remove stray ASCII space in Chinese (§5, §12.4)
+- `7ae18d83`: Layer 1: use canonical glossary term 标准正态分布
+- `eb11f34b`: Layer 1: remove slide pronoun 我们 and calqued 一个 (§1.2, §7.2)
+- `2bbaf4b9`: Layer 1: use canonical glossary term 标准正态分布
+- `7b218dd3`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)
+- `1bc33552`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)
+- `5e0d0375`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)
+- `50a73e0a`: Layer 1: remove slide pronoun 你的 (§7.2)
+- `bcceb214`: Layer 1: remove slide pronoun 我们的 (§7.2)
+- `b49f938b`: Layer 2: place full-width parenthetical and period outside **...** bold delimiters (§12.4)

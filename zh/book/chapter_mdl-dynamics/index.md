@@ -14,13 +14,13 @@
 直奔 :numref:`chap_diffusion` 的读者初读时可跳过连续伴随法（:numref:`sec_mdl-adjoint-method`）与最优传输（:numref:`sec_mdl-ot-connection`）。本章大多数实验在闭式向量场上测试采样器，以便干净地分离出离散化误差。我们假定读者已熟悉特征分解（:numref:`sec_mdl-eigendecompositions`）、雅可比矩阵（:numref:`subsec_mdl-jacobian`）与高斯条件分布，不要求测度论基础。
 
 <!--en:5f1d3268-->
-## 符号 {.unnumbered}
+## 符号说明 {.unnumbered}
 
 <!--en:a2267486-->
 :numref:`tab_mdl-dyn-notation` 列出了在各节间反复出现的符号。每一节都会重申它所需的符号，并定义仅使用一次的字母。若表中某个字母承担两种含义，其所在行会注明各自适用的位置。
 
 <!--en:78248bb3-->
-:动力学一章的符号说明。
+: 动力学一章的符号说明。
 
 <!--en:969fc472-->
 | 符号 | 含义 | 首次出现位置 |
@@ -119,7 +119,7 @@
 | $\mathbf u_t$; $\mathbf u_{\boldsymbol\theta}$ | 传输 $p_t$ 的速度场（概率流速度），与输入 $\mathbf u(t)$ 无关；学得的速度 | :numref:`sec_mdl-fokker-planck-probability-flow`；:numref:`sec_mdl-flow-matching-transport` |
 
 <!--en:89139d0b-->
-| $\mathbf j$ | 概率流密度（probability current） | :numref:`sec_mdl-fokker-planck-probability-flow` |
+| $\mathbf j$ | 概率流密度 | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:fff21276-->
 | $\bar t=T-t$ | 反向时钟 | :numref:`sec_mdl-fokker-planck-probability-flow` |
@@ -164,13 +164,13 @@
 [本章结构]{.kicker}
 
 <!--en:6cc56c3f-->
-- **第一阶段：确定性常微分方程与流（§§{sec_mdl-odes-solvers}–§{num:sec_mdl-neural-odes-cnf}）**：Picard–Lindelöf 唯一性、矩阵指数 $e^{\mathbf{A}t}$、龙格–库塔稳定性 $R(h\lambda)$、连续伴随 ODE 与 Liouville 迹法则 $\frac{d}{dt}\log p_t = -\operatorname{tr}\mathbf{J}$。
+- **第一阶段：确定性常微分方程与流**（§§{sec_mdl-odes-solvers}–§{num:sec_mdl-neural-odes-cnf}）：Picard–Lindelöf 唯一性、矩阵指数 $e^{\mathbf{A}t}$、龙格–库塔稳定性 $R(h\lambda)$、连续伴随 ODE 与 Liouville 迹法则 $\frac{d}{dt}\log p_t = -\operatorname{tr}\mathbf{J}$。
 
 <!--en:fd6d1ff6-->
-- **第二阶段：随机微积分与密度流（§§{sec_mdl-sdes}–§{num:sec_mdl-fokker-planck-probability-flow}）**：二次变差 $(dW)^2 = dt$、伊藤引理、OU 高斯核、福克–普朗克偏微分方程、Anderson 反向时间 SDE 与概率流 ODE。
+- **第二阶段：随机微积分与密度流**（§§{sec_mdl-sdes}–§{num:sec_mdl-fokker-planck-probability-flow}）：二次变差 $(dW)^2 = dt$、伊藤引理、OU 高斯核、福克–普朗克偏微分方程、Anderson 反向时间 SDE 与概率流 ODE。
 
 <!--en:6aa66c40-->
-- **第三阶段：学习生成向量场（§§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}）**：Vincent 去噪分数匹配、Tweedie 公式、DDPM/DDIM、条件流匹配与重流（Reflow）。
+- **第三阶段：学习生成向量场**（§§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}）：Vincent 去噪分数匹配、Tweedie 公式、DDPM/DDIM、条件流匹配与重流。
 
 <!--en:23ef19e0-->
 ::: {.slide title="贯穿全章的具体基准算例"}
@@ -185,7 +185,7 @@
 - **随机与多峰基准**：Ornstein–Uhlenbeck SDE（$dX = -\theta X\,dt + g\,dW$）与双峰高斯混合用于检验精确转移核、分数、反向时间 SDE 与 DDIM 大步长。
 
 <!--en:83aba0c8-->
-- **二维传输基准**：双月分布配对 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 用于检验相交线段、CFM 误差下界 $C$ 与重流（Reflow）拉直。
+- **二维传输基准**：双月分布配对 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 用于检验相交线段、CFM 误差下界 $C$ 与重流拉直。
 
 <!--en:3cbdd1b1-->
 ::: {.slide title="统一的核心方程：粒子、密度与反演"}
@@ -212,7 +212,7 @@
 - **数学前置**：特征分解与谱范数（§{chap_mdl-linear-algebra}）、多元雅可比矩阵、散度与分部积分（§{chap_mdl-calculus}），以及高斯条件期望（§{chap_mdl-probability-statistics}）。无需测度论。
 
 <!--en:f4de0fea-->
-- **优化与 SSM 路径（§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}）**：涵盖状态空间模型（Mamba/S4）的精确零阶保持离散化、动量法中的非正规瞬态增长以及梯度下降的数值刚性。
+- **优化与 SSM 路径**（§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}）：涵盖状态空间模型（Mamba/S4）的精确零阶保持离散化、动量法中的非正规瞬态增长以及梯度下降的数值刚性。
 
 <!--en:07b6eb34-->
 - **扩散与流模型速通路径**：阅读 **§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}** 掌握流与龙格–库塔求解器，**§{sec_mdl-sdes}** 掌握伊藤引理与 Ornstein–Uhlenbeck 核，**§{sec_mdl-fokker-planck-probability-flow}** 掌握反向时间 SDE 与概率流 ODE，以及 **§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}** 掌握分数匹配与流匹配。

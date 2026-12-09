@@ -1,0 +1,29 @@
+- `81c8f7a4`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `9437f17f`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `588907e2`: §2.3/§5.4 move parens outside **命题** and use period
+- `1e186a78`: §5.4 proof header uses **证明**。
+- `ff9ec4d9`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `31aead68`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `c5810dcc`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `71e13ed8`: decisions.md 旋转位置编码 while preserving glossary term 嵌入; harmonize chapter terminology, ranges (～), and prose concision
+- `20be502d`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `a32739ea`: §7.3 #5 keep English logit with concise Chinese gloss on first mention
+- `bc8f79b0`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `cd2e6a1f`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `4bcb9820`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `5b235496`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `7ffa190c`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `7484a6ca`: §9.2 canonical kicker Empirical Check -> 实验检验
+- `973e861d`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `07b02b83`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `12c12710`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `f19504de`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `aebe575f`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `4e1116ab`: §9.1 concise impersonal slide register (omit 我们/你)
+- `f8f859e3`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `041727e7`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `929b7671`: §9.2 canonical kicker Check Your Understanding -> 检验理解
+- `fbc3c5d2`: §9.1 concise impersonal slide register (omit 我们/你)
+- `c5a222f8`: §9.2 canonical kicker Key Takeaways -> 核心要点
+- `037bce8a`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `037bbfdf`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

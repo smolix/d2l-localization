@@ -1,0 +1,15 @@
+- `e85f95c2`: Harmonize 均方根层规范化, 查询–键规范化 (with parens outside bold), 访存带宽, and logit; acknowledge code order
+- `9135e9ae`: Harmonize 表征 -> 表示 per zh/style.md §3.2; acknowledge math order
+- `cbbe1c47`: Use unspaced en dash – in paired term 查询–键规范化 per zh/style.md §2.1
+- `beb09a8e`: Harmonize logits -> logit per zh/style.md §3.1 & §7.3 #5
+- `37339a69`: Use en dash – in 柯西–施瓦茨不等式 and harmonize logit; acknowledge math order
+- `3cc4f5fd`: Harmonize logit per zh/style.md §3.1
+- `a9005933`: Harmonize 表征 -> 表示 per zh/style.md §3.2
+- `45f2a54f`: Remove 我们 from slide_text per zh/style.md §6
+- `63718f6d`: Canonical kicker 实验验证 for Empirical Verification per zh/style.md §9.2
+- `36fa3566`: Harmonize 查询–键规范化 en dash and Logit per zh/style.md §2.1 & §3.1
+- `f7c75717`: Harmonize logit per zh/style.md §3.1
+- `0d385a2e`: Use unspaced en dash – in 柯西–施瓦茨不等式 per zh/style.md §2.1
+- `71030f11`: Harmonize Logit and Empirical -> 实验 per zh/style.md §3.1 & §9.2
+- `1175030b`: Harmonize Logit in slide title per zh/style.md §3.1
+- `df5cff3c`: Harmonize logit per zh/style.md §3.1

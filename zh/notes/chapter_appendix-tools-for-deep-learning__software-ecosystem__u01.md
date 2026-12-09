@@ -1,0 +1,12 @@
+- `288c3869`: §5.2 Keep people's names in Latin script ('Andrew Ng') as in English source
+- `76552394`: §6 Replace 'vs.' with '与' on slide cover
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `14a8fba9`: §6 Drop second-person pronoun 你 on slide
+- `77cfe49d`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `70a153c2`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `0d249d00`: §6 Drop second-person pronoun 你 on slide
+- `490035e7`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `33d6d0b8`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `da602b6f`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e544f7a4`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `ab1c100a`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

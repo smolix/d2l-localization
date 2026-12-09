@@ -1,0 +1,3 @@
+- `bfa66923`: §1.1: trim calqued possessive 我们的
+- `bd265ff0`: §1.1: tighten slide prose
+- `a36fd7ae`: decisions.md: reverse-time SDE -> 反向时间 SDE

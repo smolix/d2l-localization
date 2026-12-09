@@ -1,0 +1,4 @@
+- `7d9b893f`: Layer 1: remove unmotivated 被 (§1.2); 80亿 numeral conversion (§4)
+- `67d15464`: Layer 1: remove unmotivated passive 被 (§1.2)
+- `39321cce`: Layer 1: remove unmotivated passive 被 (§1.2)
+- `62645375`: Layer 1: faithful to 'stay frozen at initialization' and use canonical 初始化

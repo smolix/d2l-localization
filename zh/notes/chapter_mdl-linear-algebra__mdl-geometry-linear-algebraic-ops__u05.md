@@ -1,0 +1,3 @@
+- `95f216a3`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式
+- `eef7d563`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式
+- `582ab067`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式

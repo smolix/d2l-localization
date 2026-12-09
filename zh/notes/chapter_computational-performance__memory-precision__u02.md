@@ -1,0 +1,16 @@
+- `e4019812`: Retain singular Latin proper noun Tensor Core (§3.1) while preserving 张量.
+- `c8b05511`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `6f1afe07`: Retain singular Latin proper noun Tensor Core (§3.1) while preserving 张量.
+- `05212c61`: Use canonical glossary term 矩阵乘法 for 'matrix-multiplication'.
+- `31bd2f6f`: Fix forbidden 缩减四倍 construction ('drops fourfold' -> 降至原来的四分之一) per zh/style.md §4. Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `f18fdde4`: Insert required space after Quarto table caption leading colon per zh/style.md §2.1 & §6.
+- `d75918ce`: Clarify phrasing and preserve canonical glossary term 向量 for 'saved vectors'.
+- `58b27eb4`: Use invariant Tensor Core (§3.1) and tighten slide_title to <= 20 CJK-equiv chars (§9.1).
+- `3f095723`: Use canonical glossary term 吞吐量 for 'Throughput' in kicker.
+- `c78cfbc1`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `46c13e10`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `7b5ae469`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `ab201ab3`: Use canonical glossary term 矩阵乘法 for 'Matrix multiplications'.
+- `e15ef5d1`: Fix forbidden 缩减四倍 construction ('cutting fourfold' -> 降至原来的四分之一) per zh/style.md §4.
+- `e7c89f71`: Use canonical slide title prefix 概念自测： for Concept Check slides per zh/style.md §9.2.
+- `2615a70a`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).

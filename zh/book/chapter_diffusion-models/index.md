@@ -8,7 +8,7 @@
 这一视角统一了三条研究主线：非平衡热力学与去噪扩散概率模型（DDPM）:cite:`sohl2015deep,ho2020denoising`、基于分数的生成建模 :cite:`song2019generative,song2021score`，以及流匹配或随机插值 :cite:`Lipman.Chen.BenHamu.ea.2022,Liu.Gong.Liu.2022,Albergo.Boffi.VandenEijnden.2023`。在这三种表述中，单个神经网络在每个噪声水平 $t \in [0, 1]$ 上学习预测干净数据（或等价地预测所加噪声、分数 $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$ 或沿路径的速度），随后由数值采样器将这些预测从 $t = 1$ 处的纯噪声反向积分回 $t = 0$ 处的数据。
 
 <!--en:d29c91cc-->
-以回归取代对抗极小极大目标解决了 GAN 的三项局限：训练只需单个由平方误差优化的网络；加权回归损失给出了对数似然的变分界（并通过概率流 ODE 得到精确对数似然）；似然目标会惩罚遗漏模式。全章中，我们的默认表述沿线性路径 $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ 回归速度 :cite:`Esser.Kulal.Blattmann.ea.2024`，同时并行介绍 DDPM 在保方差路径上的噪声预测器。
+以回归取代对抗极小极大目标解决了 GAN 的三项局限：训练只需单个由平方误差优化的网络；加权回归损失给出了对数似然的变分界（并通过概率流 ODE 得到精确对数似然）；似然目标会惩罚遗漏模式。全章中，默认表述沿线性路径 $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ 回归速度 :cite:`Esser.Kulal.Blattmann.ea.2024`，同时并行介绍 DDPM 在保方差路径上的噪声预测器。
 
 <!--en:bcfb3e03-->
 前三节在二维三峰高斯混合分布上展开完整的数学与算法核心，该分布的真实密度、分数、后验均值与速度场均具有闭式解。:numref:`sec_diffusion-images` 转向 Fashion-MNIST 图像，引入时间条件 U-Net、Fréchet 距离评估与无分类器引导。接下来的四节依次考察采样器（:numref:`sec_diffusion-samplers`）、似然界与设计空间（:numref:`sec_diffusion-design-space`）、潜在扩散与 Transformer 主干（:numref:`sec_diffusion-latent`），以及基于流映射的少步蒸馏（:numref:`sec_diffusion-few-step`）。最后，:numref:`sec_diffusion-discrete` 以词元掩码取代高斯噪声，将扩散推广至离散词元。更详尽的数学证明见 :numref:`chap_mdl-dynamics`，外部教程、课程与参考实现汇总于 :numref:`sec_diffusion-further-reading`。
@@ -69,7 +69,7 @@
 - **仿射目标等价性**：由于 $\mathbf{x}_t = \alpha_t \hat{\mathbf{x}}_0 + \sigma_t \hat{\boldsymbol\epsilon}$，干净预测 $\hat{\mathbf{x}}_0$、噪声 $\hat{\boldsymbol\epsilon}$、分数 $\nabla \log p_t$ 与边缘速度 $\mathbf{u}_t = \dot\alpha_t \hat{\mathbf{x}}_0 + \dot\sigma_t \hat{\boldsymbol\epsilon}$ 互为仿射重参数化。
 
 <!--en:e8d2cc35-->
-- **逆时积分**：数值 ODE 或 SDE 求解器将 $\mathbf{u}_t(\mathbf{x})$ 从 $\mathbf{x}_1 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 积分至 $\mathbf{x}_0$。
+- **反向时间积分**：数值 ODE 或 SDE 求解器将 $\mathbf{u}_t(\mathbf{x})$ 从 $\mathbf{x}_1 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 积分至 $\mathbf{x}_0$。
 
 <!--en:9f3d2260-->
 ::: {.slide title="跨文献转换时间约定"}
@@ -117,7 +117,7 @@
 - **§§{sec_diffusion-denoising}–§{num:sec_diffusion-integration} 核心理论**：去噪分数匹配、Tweedie 公式、高斯路径（$\lambda_t$）与逆向 ODE/SDE 输运（训练好的 MLP 在 $0.004$ 内匹配二维精确权重）。
 
 <!--en:a2ad194e-->
-- **§§{sec_diffusion-images}–§{num:sec_diffusion-design-space} 图像、快速求解器与设计空间**：U-Net + CFG（$\approx 90\%$ 类别一致性）、20-NFE Heun 与多步求解器、连续 ELBO（$w(\lambda) \equiv 1$）与 EDM 预处理。
+- **§§{sec_diffusion-images}–§{num:sec_diffusion-design-space} 图像、快速求解器与设计空间**：U-Net + CFG（$\approx 90\%$ 类别一致性）、20-NFE Heun 与多步求解器、连续 ELBO（$w(\lambda) \equiv 1$）与 EDM 预条件。
 
 <!--en:1d327088-->
 - **§§{sec_diffusion-latent}–§{num:sec_diffusion-discrete} 潜在空间、少步蒸馏与离散词元**：KL-自编码器 + `adaLN-Zero` DiT（FLOPs 降低 $>10\times$）、双时间流映射蒸馏（$2$ 次跳跃匹敌 $15$ 步 Euler）与吸收态掩码扩散（$0.17$ bpp）。

@@ -1,0 +1,2 @@
+- `204174d9`: §1.2 trim calqued '我们的' in technical prose
+- `64d83061`: §9.2 omit conversational '我们的' on slide

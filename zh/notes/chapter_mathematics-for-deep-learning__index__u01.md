@@ -1,0 +1,7 @@
+- `ab2fa164`: decisions.md: avoid calqued 配方 for recipe; unify reverse-time -> 反向时间
+- `0bd48f3c`: §2.3 move parenthetical outside **...** to prevent CommonMark CJK flanking hazard
+- `ea02b58a`: §2.3 move parenthetical outside **...**; §8.1 align with canonical chapter title
+- `88c78389`: §7.1/decisions.md preconditioning -> 预条件 (never 预处理); §5.3 Tier-1 KKT; §2.3 parens outside bold
+- `5d0cddcb`: §5.3/decisions.md Tier-1 eponyms (马尔可夫/切比雪夫/霍夫丁/费希尔信息/克拉美–罗下界); categorical -> 类别; §8.1 title; §2.3 bold
+- `12c65ffa`: decisions.md optimal transport -> 最优传输; restore 'compare probability distributions' (概率分布); §2.3/§8.1
+- `c0af717c`: §5.3/decisions.md restore kanji 伊藤 and Tier-1 欧拉法/龙格–库塔法/福克–普朗克方程; reverse-time -> 反向时间; transport -> 传输; §8.1/§2.3

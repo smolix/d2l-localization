@@ -1,0 +1,10 @@
+- `2a347227`: Layer 1: remove unmotivated passive 被 (§1.2)
+- `da6ca64c`: Layer 2: unify checkpoint components as 五个组成部分 across saving-loading.md
+- `48b2b6fe`: Layer 1: place full-width period outside *...* italic delimiters (§12.4); intentional Chinese code token order
+- `5f64d242`: Layer 1: place full-width period outside *...* italic delimiters (§12.4); intentional Chinese code token order
+- `5512be56`: Layer 1: place full-width period outside *...* italic delimiters (§12.4); intentional Chinese code token order
+- `9e06d3d0`: Layer 1: place full-width period outside *...* italic delimiters (§12.4)
+- `7cd6e837`: Layer 1: remove slide pronoun 我们 (§7.2)
+- `f2885448`: Layer 1: remove slide pronoun 我们的 (§7.2)
+- `977ea09b`: Layer 2: place full-width period outside **...** bold delimiters (§12.4)
+- `01cde870`: Layer 2: unify 5-part atomic checkpoints as 五部分原子检查点 with #9571056e and index.md (§4)

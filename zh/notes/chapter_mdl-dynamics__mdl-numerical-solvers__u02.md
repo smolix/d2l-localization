@@ -1,0 +1,6 @@
+- `7943ba0a`: §2.3 Move parenthetical '(RK4)' outside **...**
+- `c529b63f`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `f15f84e0`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7a5786de`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `f2c8eea6`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `b76babdd`: §3.3/§12.5 Strip duplicate English gloss '（stiff）' on slide

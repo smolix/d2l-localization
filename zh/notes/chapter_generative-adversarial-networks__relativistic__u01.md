@@ -1,0 +1,5 @@
+- `2014a401`: §2.3: place Chinese full stop outside *...*
+- `76b6ed17`: §2.3/§5: move parenthetical & trailing colon outside **...** / *...*
+- `a0795b87`: §2.3: place Chinese full stop outside *...*
+- `e04eeeb6`: §2.3: place Chinese full stop outside *...*
+- `35739379`: §2.3: place Chinese full stop outside *...*

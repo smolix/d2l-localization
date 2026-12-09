@@ -1,0 +1,6 @@
+- `f1169e0a`: Wrap appositive :eqref: in full-width parentheses (§2.4); Remove spurious space after full-width punctuation (§2.3)
+- `4ee24eea`: Parenthesize appositive :eqref: (§2.4) and tighten '进行'; Move full-width punctuation outside *...* and strip spurious space (§2.3); Remove spurious space after full-width punctuation (§2.3)
+- `fbd0a3ed`: Remove spurious space after full-width punctuation (§2.3)
+- `c17f05cf`: Remove spurious space after full-width punctuation (§2.3)
+- `f58c2eb6`: Remove spurious space after full-width punctuation (§2.3)
+- `5c27582e`: Move full-width punctuation outside *...* and strip spurious space (§2.3); Remove spurious space after full-width punctuation (§2.3)

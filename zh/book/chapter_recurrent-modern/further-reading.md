@@ -20,13 +20,13 @@
 ### 从 Transformer 蒸馏
 
 <!--en:0d2fecc1-->
-与其从零预训练循环或混合模型，还可以用预训练 Transformer 的注意力投影初始化矩阵状态层（:numref:`sec_matrix-state`）并进行蒸馏转换。:citet:`Wang.Paliotta.May.ea.2024` 保留一部分注意力层构成混合模型，而 :citet:`Bick.Li.Xing.ea.2024` 则用 3B–5B 词元（不到原预训练预算的 1%）循序渐进地对齐注意力图、隐藏状态与最终输出。
+与其从零预训练循环或混合模型，还可以用预训练 Transformer 的注意力投影初始化矩阵状态层（:numref:`sec_matrix-state`）并蒸馏转换。:citet:`Wang.Paliotta.May.ea.2024` 保留一部分注意力层构成混合模型，而 :citet:`Bick.Li.Xing.ea.2024` 则用 3B～5B 词元（不到原预训练预算的 1%）循序渐进地对齐注意力图、隐藏状态与最终输出。
 
 <!--en:c931a33c-->
 ### 介于固定状态与完整缓存之间
 
 <!--en:b73440ae-->
-两类设计在固定大小状态与完整 KV 缓存之间插值。Based :cite:`Arora.Eyuboglu.Zhang.ea.2024` 将 $\exp(\mathbf{q}^\top\mathbf{k})$ 的二阶泰勒近似与精确滑动窗口注意力配对，直接在状态大小与回忆能力之间权衡。对数线性注意力（Log-linear attention） :cite:`Guo.Yang.Goel.ea.2025` 为每个二进历史块（越往过去长度翻倍）维护一个矩阵状态，使内存按 $O(\log T)$ 增长，并可直接应用于 Mamba-2 与门控 DeltaNet。
+两类设计在固定大小状态与完整 KV 缓存之间插值。Based :cite:`Arora.Eyuboglu.Zhang.ea.2024` 将 $\exp(\mathbf{q}^\top\mathbf{k})$ 的二阶泰勒近似与精确滑动窗口注意力配对，直接在状态大小与回忆能力之间权衡。对数线性注意力（log-linear attention）:cite:`Guo.Yang.Goel.ea.2025` 为每个二进历史块（越往过去长度翻倍）维护一个矩阵状态，使内存按 $O(\log T)$ 增长，并可直接应用于 Mamba-2 与门控 DeltaNet。
 
 <!--en:7cbafdb7-->
 ## 写入矩阵记忆
@@ -83,7 +83,7 @@
 ## 参考实现与教程
 
 <!--en:471ed40c-->
-- **实现**：[The Annotated S4](https://srush.github.io/annotated-s4/)（Rush 与 Karamcheti，2022）逐行构建完整的 S4；[state-spaces/mamba](https://github.com/state-spaces/mamba)（Gu 与 Dao）提供参考 Mamba 与 Mamba-2 的 `ssd_minimal` 实现，[mamba-minimal](https://github.com/johnma2006/mamba-minimal) 提供单文件 PyTorch 版 Mamba（:numref:`sec_mamba`）；[flash-linear-attention](https://github.com/fla-org/flash-linear-attention) 提供 GLA、DeltaNet 与门控 DeltaNet 的 Triton 核（:numref:`sec_matrix-state` 与 :numref:`sec_deltanet`）；[Gated DeltaNet for Linear Attention](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch04/08_deltanet)（Raschka，2025）提供从零构建门控 DeltaNet 混合模型的教程；[zoology](https://github.com/HazyResearch/zoology) 提供 :numref:`sec_matrix-state` 与 :numref:`sec_hybrids` 所用的合成联想回忆测试套件。
+- **实现**：[The Annotated S4](https://srush.github.io/annotated-s4/)（Rush 与 Karamcheti，2022）逐行构建完整的 S4；[state-spaces/mamba](https://github.com/state-spaces/mamba)（Gu 与 Dao）提供参考 Mamba 与 Mamba-2 的 `ssd_minimal` 实现，[mamba-minimal](https://github.com/johnma2006/mamba-minimal) 提供单文件 PyTorch 版 Mamba（:numref:`sec_mamba`）；[flash-linear-attention](https://github.com/fla-org/flash-linear-attention) 提供 GLA、DeltaNet 与门控 DeltaNet 的 Triton 内核（:numref:`sec_matrix-state` 与 :numref:`sec_deltanet`）；[Gated DeltaNet for Linear Attention](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch04/08_deltanet)（Raschka，2025）提供从零构建门控 DeltaNet 混合模型的教程；[zoology](https://github.com/HazyResearch/zoology) 提供 :numref:`sec_matrix-state` 与 :numref:`sec_hybrids` 所用的合成联想回忆测试套件。
 
 <!--en:46cc938d-->
 - **解读与综述**：[On the Tradeoffs of SSMs and Transformers](https://goombalab.github.io/blog/2025/tradeoffs/) 与 [State Space Duality (Mamba-2), parts I–IV](https://goombalab.github.io/blog/2024/mamba2-part1-model/)（Gu 与 Dao，2024–2025）；[A Visual Guide to Mamba and State Space Models](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mamba-and-state)（Grootendorst，2024）；[DeltaNet Explained, parts I–III](https://sustcsonglin.github.io/blog/2024/deltanet-1/)（Yang，2024）；以及阐释 :numref:`sec_deltanet` 末尾统一回归记忆视角的 [Test-Time Regression](https://arxiv.org/abs/2501.12352)（Wang、Shi 与 Fox，2025）。

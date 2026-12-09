@@ -1,0 +1,9 @@
+- `504dc123`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `a0132ae6`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `c17b2812`: §9.1 concise impersonal slide register (omit 我们/你)
+- `667d2e70`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `ac5f68bf`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `d9a85aa2`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `b1fef131`: §9.1 concise impersonal slide register (omit 我们/你)
+- `557b98b6`: §6 canonical Answers label on Concept Check slides -> **答案**：
+- `8c964813`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars

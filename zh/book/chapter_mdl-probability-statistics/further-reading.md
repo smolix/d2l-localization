@@ -23,7 +23,7 @@
 ### 重尾与稳定律
 
 <!--en:995d4630-->
-正如 :numref:`sec_mdl-random_variables` 指出，独立 Cauchy 抽样的均值仍服从完全相同的 Cauchy 分布，而练习 :exref:`ex_mdl-random-variables-heavy-tail-averages` 表明，幂律尾部变量的均值收敛速度远慢于熟悉的 $1/\sqrt{n}$ 速率。既然它们不趋近于高斯分布，那会收敛到什么？当尾部 $P(|X| > x)$ 按 $x^{-\alpha}$（$0 < \alpha < 2$）衰减时，方差无穷大，经适当中心化并按 $n^{1/\alpha}$（而非 $\sqrt{n}$）缩放的和会收敛到 *$\alpha$-稳定律*（alpha-stable law）。Cauchy 分布是 $\alpha = 1$ 的对称稳定律，而高斯分布处于边界 $\alpha = 2$。:citet:`Gnedenko.Kolmogorov.1954` 建立了这些极限定律的经典理论。
+正如 :numref:`sec_mdl-random_variables` 指出，独立柯西抽样的均值仍服从完全相同的柯西分布，而练习 :exref:`ex_mdl-random-variables-heavy-tail-averages` 表明，幂律尾部变量的均值收敛速度远慢于熟悉的 $1/\sqrt{n}$ 速率。既然它们不趋近于高斯分布，那会收敛到什么？当尾部 $P(|X| > x)$ 按 $x^{-\alpha}$（$0 < \alpha < 2$）衰减时，方差无穷大，经适当中心化并按 $n^{1/\alpha}$（而非 $\sqrt{n}$）缩放的和会收敛到 *$\alpha$-稳定律*（alpha-stable law）。柯西分布是 $\alpha = 1$ 的对称稳定律，而高斯分布处于边界 $\alpha = 2$。:citet:`Gnedenko.Kolmogorov.1954` 建立了这些极限定律的经典理论。
 
 <!--en:4875a291-->
 在深度学习中，重尾现象在两个方向引起了关注：一是小批量梯度噪声，:citet:`Simsekli.Sagun.Gurbuzbalaban.2019` 将其建模为 $\alpha$-稳定分布；二是训练后权重矩阵的特征值谱 :cite:`Martin.Mahoney.2021`。不过应当保持一分审慎：这类实证主张都依赖对尾部指数 $\alpha$ 的估计，而观测尾部延伸到多远会极大地改变估计结果。
@@ -71,19 +71,19 @@
 在 :numref:`sec_mdl-bayesian-computation` 中，我们用单条马尔可夫链（随机游走 Metropolis 算法）处理了一个双参数后验。真实的贝叶斯模型拥有成千上万乃至数百万参数，这需要更敏锐的采样器和可扩展的近似方法。
 
 <!--en:33fc1c76-->
-### Gibbs 采样与 Hamiltonian 蒙特卡洛
+### 吉布斯采样与 Hamiltonian 蒙特卡洛
 
 <!--en:4fe7ca5e-->
-随机游走 Metropolis（:numref:`sec_mdl-bayes-mcmc`）需要在每个方向上调节提议尺度，并靠微小的扩散步缓慢前行。当后验维度很高或高度相关时，链会把大部分时间浪费在原地来回徘徊上。*Gibbs 采样*每次按精确条件分布更新一个坐标，因此每一步都被接受，免去了调节提议的麻烦；代价是这些条件分布必须易于采样，且坐标间的强相关性仍会拖慢它 :cite:`Geman.Geman.1984`。
+随机游走 Metropolis（:numref:`sec_mdl-bayes-mcmc`）需要在每个方向上调节提议尺度，并靠微小的扩散步缓慢前行。当后验维度很高或高度相关时，链会把大部分时间浪费在原地来回徘徊上。*吉布斯采样*每次按精确条件分布更新一个坐标，因此每一步都被接受，免去了调节提议的麻烦；代价是这些条件分布必须易于采样，且坐标间的强相关性仍会拖慢它 :cite:`Geman.Geman.1984`。
 
 <!--en:ee0fee8d-->
-*Hamiltonian 蒙特卡洛*（HMC）采用了更具物理色彩的思路：将 $-\log\tilde{p}$ 视作势能，注入随机动量，并利用梯度模拟多步轨迹。由于动力学几乎守恒能量，单次提议就能跨越后验滑行很远且仍以高概率被接受。:citet:`Neal.2011` 对该方法及其调参给出了透彻介绍，而 :citet:`Hoffman.Gelman.2014` 借助无掉头采样器（No-U-Turn Sampler，NUTS）自动化了轨迹长度选择，使其成为 Stan 背后的默认引擎。
+*Hamiltonian 蒙特卡洛*（HMC）采用了更具物理色彩的思路：将 $-\log\tilde{p}$ 视作势能，注入随机动量，并利用梯度模拟多步轨迹。由于动力学几乎守恒能量，单次提议就能跨越后验滑行很远且仍以高概率被接受。:citet:`Neal.2011` 对该方法及其调参给出了透彻介绍，而 :citet:`Hoffman.Gelman.2014` 借助无掉头采样器（no-U-turn sampler，NUTS）自动化了轨迹长度选择，使其成为 Stan 背后的默认引擎。
 
 <!--en:87c7a178-->
 ### 神经网络的后验
 
 <!--en:9d5b75e9-->
-:numref:`sec_mdl-bayesian-computation` 中的每一种算法在每一步都要在整个数据集上计算完整对数联合密度，而 Laplace 近似还需要存储并求逆 $d \times d$ 的 Hessian 矩阵。对于拥有数百万参数和数百万训练样本的神经网络，这两者都不可行。*随机梯度 Langevin 动力学*（SGLD）改造了练习 :exref:`ex_mdl-bayesian-computation-mala` 中的未调整 Langevin 更新，代入小批量梯度与衰减步长，以放弃 Metropolis 接受检验换取与普通 SGD 相同的单步开销 :cite:`Welling.Teh.2011`。Laplace 近似则以另一种方式扩展规模，只保留曲率中最具信息量的片段：每层一个 Kronecker 分解块，或者仅仅最后一层 Hessian 矩阵。:citet:`Daxberger.Kristiadi.Immer.ea.2021` 表明，这些轻量级近似往往只需极小比例的计算量，就能媲美昂贵得多的贝叶斯方法。
+:numref:`sec_mdl-bayesian-computation` 中的每一种算法在每一步都要在整个数据集上计算完整对数联合密度，而拉普拉斯近似还需要存储并求逆 $d \times d$ 的海森矩阵。对于拥有数百万参数和数百万训练样本的神经网络，这两者都不可行。*随机梯度朗之万动力学*（SGLD）改造了练习 :exref:`ex_mdl-bayesian-computation-mala` 中的未调整朗之万更新，代入小批量梯度与衰减步长，以放弃 Metropolis 接受检验换取与普通 SGD 相同的单步开销 :cite:`Welling.Teh.2011`。拉普拉斯近似则以另一种方式扩展规模，只保留曲率中最具信息量的片段：每层一个 Kronecker 分解块，或者仅仅最后一层海森矩阵。:citet:`Daxberger.Kristiadi.Immer.ea.2021` 表明，这些轻量级近似往往只需极小比例的计算量，就能媲美昂贵得多的贝叶斯方法。
 
 <!--en:2323a87b-->
 ## 集中性与学习理论
@@ -92,13 +92,13 @@
 下面前两个主题将 :numref:`sec_mdl-concentration-generalization` 与 :numref:`sec_mdl-generalization-bounds` 的工具推广到简单均值和 Rademacher 复杂度之外。后两个主题则直面理论小节结尾留下的谜题：如何为算法实际找到的特定解——而非潜伏在假设类中的最坏函数——证明泛化保证。
 
 <!--en:e0b68a2d-->
-### 有界差分与 Lipschitz 函数
+### 有界差分与利普希茨函数
 
 <!--en:f1d9fa26-->
-:numref:`sec_mdl-concentration-generalization` 中的 Chernoff 方法依赖于独立项之和。许多我们关心的量（例如整个模型类上真实风险与经验风险的最大差距）依赖于独立输入，却并非简单求和。*McDiarmid 不等式*将 Hoeffding 界推广到这类函数：把“每项落在长度为 $c_i$ 的区间内”替换为“仅改变第 $i$ 个输入最多使函数变动 $c_i$”，同样的尾部界 $e^{-2t^2/\sum_i c_i^2}$ 依然成立，其证明是用鞅替代矩母函数的乘积。
+:numref:`sec_mdl-concentration-generalization` 中的 Chernoff 方法依赖于独立项之和。许多我们关心的量（例如整个模型类上真实风险与经验风险的最大差距）依赖于独立输入，却并非简单求和。*麦克迪尔米德不等式*将霍夫丁界推广到这类函数：把“每项落在长度为 $c_i$ 的区间内”替换为“仅改变第 $i$ 个输入最多使函数变动 $c_i$”，同样的尾部界 $e^{-2t^2/\sum_i c_i^2}$ 依然成立，其证明是用鞅替代矩母函数的乘积。
 
 <!--en:616e9323-->
-高斯向量享有更简洁的性质：对任意维度 $d$ 的标准高斯向量，每个 $L$-Lipschitz 函数 $f$ 都满足 $P(|f - \mathbb{E}f| \ge t) \le 2e^{-t^2/(2L^2)}$。因为欧几里得范数是 $1$-Lipschitz 的，所以无论 $d$ 增长到多大，它围绕薄球壳的波动都保持在 $1$ 的量级。:citet:`Boucheron.Lugosi.Massart.2013` 对这两条结果及其背后工具给出了全面阐述。
+高斯向量享有更简洁的性质：对任意维度 $d$ 的标准高斯向量，每个 $L$-利普希茨函数 $f$ 都满足 $P(|f - \mathbb{E}f| \ge t) \le 2e^{-t^2/(2L^2)}$。因为欧几里得范数是 $1$-利普希茨的，所以无论 $d$ 增长到多大，它围绕薄球壳的波动都保持在 $1$ 的量级。:citet:`Boucheron.Lugosi.Massart.2013` 对这两条结果及其背后工具给出了全面阐述。
 
 <!--en:9780de59-->
 ### VC 维与覆盖数
@@ -116,7 +116,7 @@
 ### 算法稳定性
 
 <!--en:418d2157-->
-随机标签实验（:numref:`subsec_random_labels`）清楚表明，神经网络*能够*表示的函数类远远大于 SGD 在真实数据上实际访问的子集。*算法稳定性*界定的是学习算法本身而非假设类。如果替换任意单个训练样本最多使学得模型在任意测试点上的损失改变 $\beta$，那么期望泛化差距也在 $\beta$ 量级，而 McDiarmid 不等式能将该期望界提升为高概率界 :cite:`Bousquet.Elisseeff.2002`。对于光滑的 Lipschitz 凸损失，SGD 的稳定性参数 $\beta$ 正比于其步长总和除以 $n$，从而在训练步数更少或步长更小时给出更紧的保证 :cite:`Hardt.Recht.Singer.2016`。
+随机标签实验（:numref:`subsec_random_labels`）清楚表明，神经网络*能够*表示的函数类远远大于 SGD 在真实数据上实际访问的子集。*算法稳定性*界定的是学习算法本身而非假设类。如果替换任意单个训练样本最多使学得模型在任意测试点上的损失改变 $\beta$，那么期望泛化差距也在 $\beta$ 量级，而麦克迪尔米德不等式能将该期望界提升为高概率界 :cite:`Bousquet.Elisseeff.2002`。对于光滑的利普希茨凸损失，SGD 的稳定性参数 $\beta$ 正比于其步长总和除以 $n$，从而在训练步数更少或步长更小时给出更紧的保证 :cite:`Hardt.Recht.Singer.2016`。
 
 <!--en:c6669a52-->
 ## 基于计数的分类器
@@ -155,16 +155,16 @@
 - [Computer Age Statistical Inference — Efron & Hastie](https://hastie.su.domains/CASI/)：探讨自助法、大规模假设检验以及频率学派与贝叶斯推断之间的关系，可作为 :numref:`sec_mdl-statistics` 的补充。
 
 <!--en:88cd4628-->
-- [Pattern Recognition and Machine Learning — Bishop](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)：涵盖指数族、混合模型与 EM 算法（:numref:`sec_mdl-latent-em-elbo`），以及 :numref:`sec_mdl-bayesian-computation` 中的 Laplace 与变分近似；微软研究院提供免费 PDF。
+- [Pattern Recognition and Machine Learning — Bishop](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)：涵盖指数族、混合模型与 EM 算法（:numref:`sec_mdl-latent-em-elbo`），以及 :numref:`sec_mdl-bayesian-computation` 中的拉普拉斯近似与变分近似；微软研究院提供免费 PDF。
 
 <!--en:6e73de1a-->
 - [Probabilistic Machine Learning: An Introduction — Murphy](https://probml.github.io/pml-book/book1.html)：从概率论与决策论角度展开机器学习，包含 MAP 估计（:numref:`sec_mdl-maximum_likelihood`）与生成式分类器（:numref:`sec_mdl-naive_bayes`），提供免费书稿与可运行笔记本。
 
 <!--en:e2cdd7ce-->
-- [Information Theory, Inference, and Learning Algorithms — MacKay](https://www.inference.org.uk/itila/book.html)：将统计推断与信息论融为一体；其中关于 Laplace 方法、蒙特卡洛 方法与变分推断的章节与 :numref:`sec_mdl-bayesian-computation` 相呼应。
+- [Information Theory, Inference, and Learning Algorithms — MacKay](https://www.inference.org.uk/itila/book.html)：将统计推断与信息论融为一体；其中关于拉普拉斯方法、蒙特卡洛方法与变分推断的章节与 :numref:`sec_mdl-bayesian-computation` 相呼应。
 
 <!--en:f053e7e6-->
-- [Bayesian Data Analysis — Gelman et al.](https://sites.stat.columbia.edu/gelman/book/)：系统讲授先验、后验、马尔可夫链 蒙特卡洛 及其诊断，以及实用贝叶斯工作流，对应 :numref:`sec_mdl-bayesian-computation`；第 3 版提供免费 PDF。
+- [Bayesian Data Analysis — Gelman et al.](https://sites.stat.columbia.edu/gelman/book/)：系统讲授先验、后验、马尔可夫链蒙特卡洛及其诊断，以及实用贝叶斯工作流，对应 :numref:`sec_mdl-bayesian-computation`；第 3 版提供免费 PDF。
 
 <!--en:69719ecd-->
 - [High-Dimensional Probability — Vershynin](https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html)：深入展开集中不等式、次高斯变量与高维几何，延伸了 :numref:`sec_mdl-concentration-generalization` 的内容。

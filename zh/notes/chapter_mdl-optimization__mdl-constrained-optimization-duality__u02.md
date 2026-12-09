@@ -1,0 +1,19 @@
+- `4e5d4527`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `c8995615`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `1430fa5b`: Tier-1 eponym Karush–Kuhn–Tucker -> 卡鲁什–库恩–塔克条件 (§5.3)
+- `06da237d`: Tier-1 eponym 卡鲁什–库恩–塔克条件 (§5.3) and parens outside bold (§2.3); Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `426e7ac3`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `98f28c69`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `7a5416b2`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `166c0f5e`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `4aad0c89`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `e34b34f1`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter; Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `5342166d`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `5fe45b2c`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `e2295582`: Tier-1 eponym Karush–Kuhn–Tucker -> 卡鲁什–库恩–塔克 (§5.3)
+- `0f8b3ad5`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `561d1d6d`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `5ab442db`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `3174f87d`: Place parenthetical outside bold slide lead-in (§2.3, §6)
+- `ea213e18`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `ba347460`: Tier-1 eponym Cauchy–Schwarz -> 柯西–施瓦茨 (§5.3)

@@ -1,0 +1,9 @@
+- `45be31d4`: Place parenthetical outside bold delimiters per zh/style.md §2.3
+- `2fed3239`: Use 编码器-解码器 en dash and remove empty 进行 per zh/style.md §1 & §2.1
+- `2d8e016e`: Remove translationese 让我们...进行对比 per zh/style.md §1
+- `8cdd20b6`: Tighten slide_title to <=16 CJK chars per zh/style.md §6
+- `801e2e2d`: Remove 我们的 from slide_text per zh/style.md §6
+- `801e2e2d-2`: Remove 我们的 from slide_text per zh/style.md §6
+- `089fe715`: Canonical Concept Check slide title 概念自测：X per zh/style.md §9.2
+- `8ef5f784`: Remove 你 from slide_text per zh/style.md §6
+- `2fc3049d`: Fix ungrammatical 减少 734× -> 压缩 734× per zh/style.md §4

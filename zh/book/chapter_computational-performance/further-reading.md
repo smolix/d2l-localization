@@ -23,7 +23,7 @@
 ### 输入流水线
 
 <!--en:e06cf234-->
-训练图像或音频模型的读者往往在遭遇 Python 开销之前先遇到饥饿的数据加载器：GPU 停下来等待 CPU 解码与增强下一个小批量。当主机的空闲核心数不足以喂饱 GPU 时（:numref:`subsec_hw-cpu`），可以将解码移至 GPU（例如借助 NVIDIA DALI）。:citet:`Mohan.Phanishayee.Raniwala.ea.2021` 分析了各类训练作业中的数据停顿，并通过训练感知缓存与跨超参数扫描共享预处理消除了大部分停顿时间。
+训练图像或音频模型的读者往往在遭遇 Python 开销之前先遇到饥饿的数据加载器：GPU 停下来等待 CPU 解码并增广下一个小批量。当主机的空闲核心数不足以喂饱 GPU 时（:numref:`subsec_hw-cpu`），可以将解码移至 GPU（例如借助 NVIDIA DALI）。:citet:`Mohan.Phanishayee.Raniwala.ea.2021` 分析了各类训练作业中的数据停顿，并通过训练感知缓存与跨超参数扫描共享预处理消除了大部分停顿时间。
 
 <!--en:62ae0657-->
 ### 利用率与达到目标损失的耗时
@@ -62,7 +62,7 @@ Roofline 分析原封不动地适用于 :numref:`tab_gpu_specs` 之外的加速�
 ### 编写融合内核
 
 <!--en:342bd9f6-->
-:numref:`sec_compilation` 中的编译器能够融合按元素链与归约（PyTorch 2 见 :cite:`Ansel.Yang.He.ea.2024`），但无法自动发现如 FlashAttention 这类分块算法重写。Triton :cite:`Tillet.Kung.Cox.2019`（以及 JAX 的 Pallas）以张量分块作为编程单元：作者指定分块方式与片上缓冲，而编译器负责管理线程、向量指令与共享内存。FlashAttention-2 :cite:`Dao.2024` 跨查询分块并行，FlashAttention-3 :cite:`Shah.Bikshandi.Zhang.ea.2024` 则在 Hopper GPU 上将数据搬运与张量核心乘加及指数运算重叠，并加入了 fp8 支持。
+:numref:`sec_compilation` 中的编译器能够融合按元素链与归约（PyTorch 2 见 :cite:`Ansel.Yang.He.ea.2024`），但无法自动发现如 FlashAttention 这类分块算法重写。Triton :cite:`Tillet.Kung.Cox.2019`（以及 JAX 的 Pallas）以张量分块作为编程单元：作者指定分块方式与片上缓冲，而编译器负责管理线程、向量指令与共享内存。FlashAttention-2 :cite:`Dao.2024` 跨查询分块并行，FlashAttention-3 :cite:`Shah.Bikshandi.Zhang.ea.2024` 则在 Hopper GPU 上将数据搬运与 Tensor Core 乘加及指数运算重叠，并加入了 fp8 支持。
 
 <!--en:090623ed-->
 ### 大规模编译耗时

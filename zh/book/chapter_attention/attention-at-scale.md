@@ -5,10 +5,10 @@
 长上下文语言模型单次前向传播就要处理数万乃至数十万词元。由于稠密自注意力为每对位置计算得分，其运算量与朴素显存占用均随序列长度 $n$ 二次方增长。在 $n = 8{,}192$ 处，单个头就要评估 $6.7 \times 10^7$ 个查询–键对（float32 下占 256 MiB）。
 
 <!--en:c0082157-->
-多年间，人们普遍以为 $O(n^2)$ 显存是精确注意力无法回避的代价。随后 :citet:`Rabe.Staats.2021` 基于 :citet:`Milakov.Gimelshein.2018` 的*在线 softmax* 算法证明，精确注意力从不需要物化 $n \times n$ 得分矩阵；而 *FlashAttention* :cite:`Dao.Fu.Ermon.ea.2022` 将分块在线 softmax 变为 IO 感知 GPU 核函数，既快于朴素注意力，又只占线性显存。
+多年间，人们普遍以为 $O(n^2)$ 显存是精确注意力无法回避的代价。随后 :citet:`Rabe.Staats.2021` 基于 :citet:`Milakov.Gimelshein.2018` 的*在线 softmax* 算法证明，精确注意力从不需要物化 $n \times n$ 得分矩阵；而 *FlashAttention* :cite:`Dao.Fu.Ermon.ea.2022` 将分块在线 softmax 变为 IO 感知 GPU 内核，既快于朴素注意力，又只占线性显存。
 
 <!--en:48391ea4-->
-本节统计稠密注意力的浮点运算与显存，在 GPU 上做基准测试，推导分块在线 softmax，并将分块实现及融合 FlashAttention 核函数与朴素矩阵物化对比。
+本节统计稠密注意力的浮点运算与显存，在 GPU 上做基准测试，推导分块在线 softmax，并将分块实现及融合 FlashAttention 内核与朴素矩阵物化对比。
 
 <!--en:7029e66f-->
 ## 二次方时间与显存
@@ -38,7 +38,7 @@
 ### 测量耗时
 
 <!--en:ade9406e-->
-用 `d2l.Benchmark`（:numref:`sec_use_gpu`）对同一前向传播计时，证实一旦 $n$ 足以摊薄核函数启动延迟（$n \ge 8{,}192$），运行时间呈二次方增长：
+用 `d2l.Benchmark`（:numref:`sec_use_gpu`）对同一前向传播计时，证实一旦 $n$ 足以摊薄内核启动延迟（$n \ge 8{,}192$），运行时间呈二次方增长：
 
 <!--en:046ed865-->
 ## 无需矩阵的精确注意力
@@ -47,7 +47,7 @@
 ### 分块在线 Softmax
 
 <!--en:9e4ecd91-->
-乍看之下，softmax 分母 $\sum_{j'} \exp(a_{j'})$ 与数值稳定的行最大值 $\max_{j'} a_{j'}$（:numref:`subsec_softmax-implementation-revisited`）似乎要求在加权任何值之前先拿到全部 $n$ 个得分。*在线 softmax* :cite:`Milakov.Gimelshein.2018` 通过以大小 $c$ 分块处理键，并为每个查询维护三个运行统计量，规避了这一两遍扫描需求：运行最大得分 $m$、运行分母和 $s = \sum_j e^{a_j - m}$，以及未规范化输出累加器 $\mathbf{o} = \sum_j e^{a_j - m} \mathbf{v}_j$。
+乍看之下，softmax 分母 $\sum_{j'} \exp(a_{j'})$ 与用于数值稳定性的行最大值 $\max_{j'} a_{j'}$（:numref:`subsec_softmax-implementation-revisited`）似乎要求在加权任何值之前先拿到全部 $n$ 个得分。*在线 softmax* :cite:`Milakov.Gimelshein.2018` 通过以大小 $c$ 分块处理键，并为每个查询维护三个运行统计量，规避了这一两遍扫描需求：运行最大得分 $m$、运行分母和 $s = \sum_j e^{a_j - m}$，以及未规范化输出累加器 $\mathbf{o} = \sum_j e^{a_j - m} \mathbf{v}_j$。
 
 <!--en:020f3bc1-->
 当新一块得分 $\{a_j\}$ 与值 $\{\mathbf{v}_j\}$ 到达时，将运行最大值更新为 $m' = \max(m, \max_j a_j)$，只需将此前累加的 $s$ 与 $\mathbf{o}$ 按 $e^{m - m'}$ 重缩放：
@@ -71,25 +71,25 @@
 跨 $n \in \{2048, 4096, 8192, 16384\}$ 对比 `d2l.peak_memory`，证实 `chunked_attention` 用线性 $O(nc)$ 缩放取代了 `causal_attention` 的二次方 $O(n^2)$ 显存曲线：
 
 <!--en:764ff8bd-->
-### 显存流量与融合核函数
+### 显存流量与融合内核
 
 <!--en:d72194f6-->
-GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快出几个数量级（例如 RTX 4090 上 float16 算力 $\sim 165$ TFLOP/s，显存带宽仅 $\sim 1$ TB/s；见 :numref:`chap_performance`）。数据中心加速卡以高带宽显存（HBM）构建设备显存，RTX 4090 则采用 GDDR6X；我们沿用 FlashAttention 论文的惯例，统称二者为 HBM。朴素注意力受*显存带宽制约*：它把 $n \times n$ 得分矩阵写入 HBM，再读回做 softmax，将 $n \times n$ 权重写回 HBM，再读出乘以 $\mathbf{V}$——以极低算术强度在 HBM 上搬运了 $4n^2$ 个浮点数（练习 :exref:`ex_attention-at-scale-arithmetic-intensity` 与 :exref:`ex_attention-at-scale-tiled-traffic`）。由于像 `chunked_attention` 这样的 Python 循环依然逐个启动 GPU 核函数、把每条 $n \times c$ 条带读写到 HBM，它只降低了峰值显存分配，却未减少总 HBM 流量。
+GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快出几个数量级（例如 RTX 4090 上 float16 算力 $\sim 165$ TFLOP/s，显存带宽仅 $\sim 1$ TB/s；见 :numref:`chap_performance`）。数据中心加速卡以高带宽显存（HBM）构建设备显存，RTX 4090 则采用 GDDR6X；我们沿用 FlashAttention 论文的惯例，统称二者为 HBM。朴素注意力属于*访存带宽受限*（memory-bandwidth bound）：它把 $n \times n$ 得分矩阵写入 HBM，再读回做 softmax，将 $n \times n$ 权重写回 HBM，再读出乘以 $\mathbf{V}$——以极低算术强度在 HBM 上搬运了 $4n^2$ 个浮点数（练习 :exref:`ex_attention-at-scale-arithmetic-intensity` 和练习 :exref:`ex_attention-at-scale-tiled-traffic`）。由于像 `chunked_attention` 这样的 Python 循环依然逐个启动 GPU 内核、把每条 $n \times c$ 条带读写到 HBM，它只降低了峰值显存分配，却未减少总 HBM 流量。
 
 <!--en:ed6b492c-->
 *FlashAttention* :cite:`Dao.Fu.Ermon.ea.2022` 同时对查询与键分片，使每个得分块及其运行统计量 $(m, s, \mathbf{o})$ 在整个循环中完全驻留在高速片上 SRAM 中，从不触碰 HBM。针对反向传播，前向传播不再保存 $n \times n$ 注意力权重，仅对每个查询存储标量对数规范化因子 $\ell = m + \log s$（$O(n)$ 显存），反向传播时再在片上重算得分瓦片。
 
 <!--en:2713da21-->
-我们在 float16、$B = 2$ 条序列、$H = 8$ 个头、$d_h = 64$、$n = 8{,}192$ 上，将框架提供的融合 FlashAttention 核函数与 `causal_attention` 对比。同时纳入无掩码融合运行，以把消除 $O(n^2)$ HBM 流量的加速与跳过上三角因果瓦片带来的 $\sim 1.5\times$ 加速区分开来：
+我们在 float16、$B = 2$ 条序列、$H = 8$ 个头、$d_h = 64$、$n = 8{,}192$ 上，将框架提供的融合 FlashAttention 内核与 `causal_attention` 对比。同时纳入无掩码融合运行，以把消除 $O(n^2)$ HBM 流量的加速与跳过上三角因果瓦片带来的 $\sim 1.5\times$ 加速区分开来：
 
 <!--en:65dda751-->
-融合核函数为 `F.scaled_dot_product_attention`。
+融合内核为 `F.scaled_dot_product_attention`。
 
 <!--en:2eb60036-->
-融合核函数为指定 `implementation='cudnn'` 的 `jax.nn.dot_product_attention`。
+融合内核为指定 `implementation='cudnn'` 的 `jax.nn.dot_product_attention`。
 
 <!--en:68692f2e-->
-融合核函数将临时显存从 $\sim 4$ GiB（$16 \cdot 4n^2$ 字节）压低至 16 MiB 输出张量的小倍数，并贴近 GPU 峰值矩阵吞吐率提速数倍。然而，即便使用融合核函数，精确注意力仍需执行 $\Theta(n^2 d)$ 次算术运算；要实现线性时间复杂度，必须改变注意力机制本身（:numref:`sec_windowed-linear-attention`）。
+融合内核将临时显存从 $\sim 4$ GiB（$16 \cdot 4n^2$ 字节）压低至 16 MiB 输出张量的小倍数，并贴近 GPU 峰值矩阵吞吐量提速数倍。然而，即便使用融合内核，精确注意力仍需执行 $\Theta(n^2 d)$ 次算术运算；要实现线性时间复杂度，必须改变注意力机制本身（:numref:`sec_windowed-linear-attention`）。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -104,7 +104,7 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 1. **手算在线 softmax**。单个查询在两块各含两个键的输入上计算注意力。第一块得分为 $(0, 2)$，第二块得分为 $(1, 3)$；第一块值为 $1, 2$，第二块值为 $3, 4$。
     1. 从 $m = -\infty$、$s = 0$、$o = 0$ 出发，逐块套用 :eqref:`eq_online-softmax`。记录每块后的 $m$、$s$ 与 $o$，并相除得到输出。
     1. 直接计算四个 softmax 权重，检验它们给出相同的输出。
-    1. 最后一块结束后，构造 $\ell = m + \log s$，仅凭各自得分按 $e^{a_j - \ell}$ 重新计算四个权重。检验它们与上一问的权重一致且和为一，并解释为何融合核函数的反向传播只需保存 $\ell$ 而非 $m$ 与 $s$。
+    1. 最后一块结束后，构造 $\ell = m + \log s$，仅凭各自得分按 $e^{a_j - \ell}$ 重新计算四个权重。检验它们与上一问的权重一致且和为一，并解释为何融合内核的反向传播只需保存 $\ell$ 而非 $m$ 与 $s$。
 
 <!--en:c6f562c4-->
 1. [code] **运行最大值**。从 `chunked_attention` 中移除运行最大值，使状态直接累加原始的 $e^{a_j}$ 之和。将 $\mathbf{Q}$、$\mathbf{K}$、$\mathbf{V}$ 以及状态 $s$、$\mathbf{O}$ 设为 float16，在放大 $10$ 倍的查询上运行。
@@ -124,13 +124,13 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 1. **注意力的算术强度**。考虑单个头，含 $n$ 个宽度为 $d_h$ 的查询与键，以及宽度为 $d_v$ 的值。两次矩阵乘法 $\mathbf{Q}\mathbf{K}^\top$ 与权重乘以 $\mathbf{V}$ 分别耗费 $2n^2 d_h$ 与 $2n^2 d_v$ 次浮点运算，softmax 每个得分耗费若干次运算。
     1. 设得分矩阵写入主存一次、被 softmax 读一次，其输出写入主存一次、再被值乘法读一次，全程单精度。统计这四遍搬运以及读取 $\mathbf{Q}$、$\mathbf{K}$、$\mathbf{V}$ 和写出输出共移动的字节数。
     1. 忽略 softmax 算术运算，写出运算量与字节数之比，并在固定 $d_h$ 与 $d_v$ 下令 $n \to \infty$。证明该极限为 $(d_h + d_v)/8$，并说明 softmax 算术如何改变它。
-    1. 对 16 位格式的输入与得分重求该极限。从 :numref:`tab_gpu_specs` 查取 H100 或 B200 的 16 位吞吐率与显存带宽，计算每字节运算比，并判断 $d_h = d_v = 64$ 的注意力在其上受算力限制还是受显存流量限制。
+    1. 对 16 位格式的输入与得分重求该极限。从 :numref:`tab_gpu_specs` 查取 H100 或 B200 的 16 位吞吐量与显存带宽，计算每字节运算比，并判断 $d_h = d_v = 64$ 的注意力在其上受算力限制还是受显存流量限制。
    :exlabel:`ex_attention-at-scale-arithmetic-intensity`
 
 <!--en:54636535-->
 1. **分片调度的流量**。● 由练习 :exref:`ex_attention-at-scale-arithmetic-intensity`a，除关于 $n$ 线性的项外，朴素层还在主存间搬运 $4n^2$ 个浮点数（得分矩阵与权重矩阵各写一次、读一次）。忽略所有关于 $n$ 线性的流量。
     1. 设 `chunked_attention` 逐个执行操作，每次从主存读入输入并将输出写回主存。以 $n$、$c$ 与 $d_h$ 的函数形式统计：得分条带搬运的浮点数、$\mathbf{Q}$ 与累加器 $\mathbf{O}$ 搬运的浮点数，以及启动的操作次数。相对朴素层，分块减少了其中哪些量？
-    1. 融合核函数改为在容量为 $M$ 个浮点数的高速内存中保存一块 $b$ 个查询的瓦片、其输出累加器，以及 $b$ 个键与 $b$ 个值各一块瓦片（满足 $4bd_h \leq M$）；瓦片得分与运行 $m$、$s$ 也留在高速内存中。它每个查询瓦片只加载一次，流式扫过所有键与值瓦片，每个输出瓦片只写出一次。证明除线性项外其流量为 $2n^2 d_h / b$ 个浮点数，取最大允许瓦片即得 $\Theta(n^2 d_h^2 / M)$——正是 :citet:`Dao.Fu.Ermon.ea.2022` 为 FlashAttention 证明的界。
+    1. 融合内核改为在容量为 $M$ 个浮点数的高速内存中保存一块 $b$ 个查询的瓦片、其输出累加器，以及 $b$ 个键与 $b$ 个值各一块瓦片（满足 $4bd_h \leq M$）；瓦片得分与运行 $m$、$s$ 也留在高速内存中。它每个查询瓦片只加载一次，流式扫过所有键与值瓦片，每个输出瓦片只写出一次。证明除线性项外其流量为 $2n^2 d_h / b$ 个浮点数，取最大允许瓦片即得 $\Theta(n^2 d_h^2 / M)$——正是 :citet:`Dao.Fu.Ermon.ea.2022` 为 FlashAttention 证明的界。
     1. 在 $M = 2^{16}$ 下，对 $d_h \in \{64, 128, 256\}$ 计算融合流量与朴素流量之比，并说明头宽度如何限制分片带来的收益。
    :exlabel:`ex_attention-at-scale-tiled-traffic`
 
@@ -169,7 +169,7 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 - **交叉比值**：二次方打分与混合（$4n^2d$）除以线性投影（$8nd^2$）等于 $n / (2d)$。
 
 <!--en:d13ad3d5-->
-- **短上下文对比长上下文**：在 $d = 768, n = 1{,}024$ 处投影占主导（$n/2d = 0.67$）；在 $d = 4{,}096, n = 131{,}072$ 处，注意力打分与混合的浮点运算是全部投影总和的 **$16\times$**。
+- **短上下文对比长上下文**：在 $d = 768, n = 1{,}024$ 处投影占主导（$n/2d = 0.67$）；在 $d = 4{,}096, n = 131{,}072$ 处，注意力评分与混合的浮点运算是全部投影总和的 **$16\times$**。
 
 <!--en:09b52f6b-->
 ::: {.slide title="统计显存：8n² 字节临时占用"}
@@ -190,13 +190,13 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 ::: {.slide title="在 GPU 上测量二次方显存与耗时"}
 
 <!--en:05c5a477-->
-[实证基准]{.kicker}
+[实验基准]{.kicker}
 
 <!--en:25e85e8e-->
 在单个 `float32` 头（$d_h = 64$）上测量峰值临时显存（`d2l.peak_memory`）与挂钟时间（`d2l.Benchmark`），证实精确的 $8n^2$ 字节占用，且在 $n \ge 8{,}192$ 后 $n$ 每翻倍耗时跃升 $4\times$：
 
 <!--en:8f6533fb-->
-::: {.slide title="为何朴素 Softmax 看似需要两遍扫描"}
+::: {.slide title="为何朴素 softmax 似需两遍扫描"}
 
 <!--en:04fd6f49-->
 [两遍扫描瓶颈]{.kicker}
@@ -214,7 +214,7 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 ::: {.slide title="推导分块在线 Softmax"}
 
 <!--en:3fefa837-->
-[在线 Softmax 递推]{.kicker}
+[在线 softmax 递推]{.kicker}
 
 <!--en:1080ebdb-->
 - **每查询三个运行统计量**：运行最大值 $m$、未规范化和 $s = \sum_j e^{a_j - m}$ 以及未规范化输出 $\mathbf{o} = \sum_j e^{a_j - m}\mathbf{v}_j$。
@@ -291,13 +291,13 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 - **二次方 $\to$ 线性显存**：在 $n = 16{,}384$ 处，全矩阵注意力耗费 $2{,}048\text{--}2{,}308\text{ MiB}$（$>2\text{ GiB}$），而 `chunked_attention`（$c = 512$）仅用 $\approx 36\text{--}132\text{ MiB}$（省 $>17\times$）。
 
 <!--en:dd7ffd54-->
-::: {.slide title="硬件瓶颈：GPU HBM 对比片上 SRAM"}
+::: {.slide title="硬件瓶颈：HBM 与片上 SRAM"}
 
 <!--en:8b98d8a8-->
 [GPU 显存层次]{.kicker}
 
 <!--en:f8d7fed5-->
-- **Tensor Core 对比 HBM**：GPU 的 16 位矩阵算力达 $\sim 165$–$1{,}000\text{ TFLOP/s}$，而片外设备显存带宽仅 $\sim 1.0\text{ TB/s}$（GDDR6X，RTX 4090）至 $3.35\text{ TB/s}$（HBM，H100）：RTX 4090 上每搬运一字节对应 $\sim 164$ 次浮点运算。以下统称二者为 HBM。
+- **Tensor Core 对比 HBM**：GPU 的 16 位矩阵算力达 $\sim 165$～$1{,}000\text{ TFLOP/s}$，而片外设备显存带宽仅 $\sim 1.0\text{ TB/s}$（GDDR6X，RTX 4090）至 $3.35\text{ TB/s}$（HBM，H100）：RTX 4090 上每搬运一字节对应 $\sim 164$ 次浮点运算。以下统称二者为 HBM。
 
 <!--en:c858d87b-->
 - **片上 SRAM（数十 $\text{TB/s}$）**：寄存器与 L1/共享内存比设备显存快一个数量级，但总容量仅 $\sim 0.1\text{ GB}$。
@@ -309,7 +309,7 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 ::: {.slide title="朴素注意力的算术强度"}
 
 <!--en:7a3f7d8a-->
-[屋顶线分析]{.kicker}
+[Roofline 分析]{.kicker}
 
 <!--en:2ed823a4-->
 - **对 $n^2$ 浮点数的四次 HBM 读写**：朴素注意力向 HBM 写 $\mathbf{S}$、读 $\mathbf{S}$ 做 softmax、向 HBM 写 $\mathbf{A}$、再读 $\mathbf{A}$ 乘以 $\mathbf{V}$。
@@ -319,13 +319,13 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
   $$\textrm{Intensity} \;\xrightarrow{n \to \infty}\; \frac{d_h + d_v}{4}\;\textrm{FLOPs/byte (fp16)}$$
 
 <!--en:89f5080f-->
-- **显存受限区间**：在 FP16 下 $d_h = d_v = 64$ 的算术强度仅 $32\text{ FLOPs/byte}$——远低于 RTX 4090 $\sim 164\text{ FLOPs/byte}$ 的脊点。
+- **访存受限区间**：在 FP16 下 $d_h = d_v = 64$ 的算术强度仅 $32\text{ FLOPs/byte}$——远低于 RTX 4090 $\sim 164\text{ FLOPs/byte}$ 的屋脊拐点。
 
 <!--en:35fa42c4-->
-::: {.slide title="FlashAttention：在 SRAM 中分片查询与键"}
+::: {.slide title="FlashAttention 分片机制"}
 
 <!--en:fbf0f657-->
-[IO 感知核函数融合]{.kicker}
+[IO 感知内核融合]{.kicker}
 
 <!--en:fb37b88c-->
 - **零 HBM 得分流量**：FlashAttention 将一块查询瓦片 $\mathbf{Q}_i$ 与 $(m_i, s_i, \mathbf{O}_i)$ 载入片上 SRAM，从 HBM 流式读入 $(\mathbf{K}_j, \mathbf{V}_j)$ 瓦片，最后仅将 $\mathbf{O}_i / s_i$ 写回 HBM 一次。
@@ -337,25 +337,25 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 - **$O(n)$ 反向重计算**：仅保存 $\ell_i = m_i + \log s_i$（每查询 $1$ 个浮点数），反向传播时在片上重算 $\alpha_{ij} = \exp(a_{ij} - \ell_i)$。
 
 <!--en:e59d5454-->
-::: {.slide title="基准测试：融合 FlashAttention 对比朴素注意力" except="jax"}
+::: {.slide title="FlashAttention 基准对比" except="jax"}
 
 <!--en:9e2a9d20-->
 [代码与挂钟加速]{.kicker}
 
 <!--en:4bd9411a-->
-我们在 `float16`、$B = 2$ 条序列、$H = 8$ 个头、$d_h = 64$、$n = 8{,}192$ 上对比 `causal_attention` 与框架融合 FlashAttention 核函数：
+在 `float16`、$B = 2$ 条序列、$H = 8$ 个头、$d_h = 64$、$n = 8{,}192$ 上对比 `causal_attention` 与框架融合 FlashAttention 内核：
 
 <!--en:28347c77-->
-::: {.slide title="基准测试：融合 FlashAttention 对比朴素注意力" only="jax"}
+::: {.slide title="FlashAttention 基准对比" only="jax"}
 
 <!--en:9e2a9d20-2-->
 [代码与挂钟加速]{.kicker}
 
 <!--en:5d907989-->
-我们对比 `causal_attention` 与框架融合 FlashAttention 核函数。融合 cuDNN 核函数要求 (batch, length, heads, width) 布局，因此包装函数在输入输出处交换轴：
+对比 `causal_attention` 与框架融合 FlashAttention 内核。融合 cuDNN 内核要求 (batch, length, heads, width) 布局，因此包装函数在输入输出处交换轴：
 
 <!--en:d293a506-->
-::: {.slide title="基准测试：融合 FlashAttention 对比朴素注意力（续）" only="jax"}
+::: {.slide title="FlashAttention 基准（续）" only="jax"}
 
 <!--en:9e2a9d20-3-->
 [代码与挂钟加速]{.kicker}
@@ -373,16 +373,16 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 对比 `naive`、`fused`（因果）与 `fused, no mask` 分离出两个独立的加速来源：
 
 <!--en:6d83682e-->
-- **1. 消除 HBM 得分流量（`naive` $\to$ `fused, no mask`）**：将峰值临时显存从 $\sim 4{,}096\text{ MiB}$（$16 \times 4n^2$ 字节）压低至 $16\text{ MiB}$ 输出张量的小倍数（显存缩减 $> 80\times$），并贴近 Tensor Core 峰值吞吐率（$2.7 \times 10^{11}\text{ FLOPs}$）提速数倍。
+- **1. 消除 HBM 得分流量（`naive` $\to$ `fused, no mask`）**：将峰值临时显存从 $\sim 4{,}096\text{ MiB}$（$16 \times 4n^2$ 字节）压低至 $16\text{ MiB}$ 输出张量的小倍数（显存缩减 $> 80\times$），并贴近 Tensor Core 峰值吞吐量（$2.7 \times 10^{11}\text{ FLOPs}$）提速数倍。
 
 <!--en:b50ce8b4-->
-- **2. 因果瓦片跳过（`fused, no mask` $\to$ `fused`）**：由于因果掩码将对角线以上（$j > i$）全部置零，分片核函数直接跳过整个空上三角瓦片而不予计算。
+- **2. 因果瓦片跳过（`fused, no mask` $\to$ `fused`）**：由于因果掩码将对角线以上（$j > i$）全部置零，分片内核直接跳过整个空上三角瓦片而不予计算。
 
 <!--en:7a45ae72-->
 - **为何因果跳过加速 $\sim 1.5\times$ 而非 $2\times$**：对角线瓦片横跨 $j = i$ 仍需按元素掩码，且变长因果行上的线程块调度存在轻微负载均衡开销。
 
 <!--en:25efbe7f-->
-::: {.slide title="融合核函数解决了什么——以及什么仍是 O(n²)"}
+::: {.slide title="融合内核所解与仍为 O(n²) 之处"}
 
 <!--en:ad5ae2a9-->
 [架构视角]{.kicker}
@@ -394,10 +394,10 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 - **什么仍是 $\Theta(n^2)$**：总算术浮点运算仍按 $\Theta(n^2 d)$ 缩放，自回归 KV 缓存仍按 $O(n d)$ 增长——这催生了**滑动窗口**与**线性注意力**（§{sec_windowed-linear-attention}）。
 
 <!--en:142a7c07-->
-::: {.slide title="概念自测：在线 Softmax 与显存流量"}
+::: {.slide title="概念自测：在线 softmax 与流量"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:e0943ca8-->
 演练以下三道系统与算法问题：
@@ -412,10 +412,10 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 3. **瓦片尺寸对比头宽度**：根据 FlashAttention 在片上 SRAM 大小 $M$ 下的 HBM 流量界 $\Theta(n^2 d_h^2 / M)$，在固定总宽度 $d$ 下将头宽度从 $d_h = 64$ 翻倍至 $d_h = 128$，对最大瓦片尺寸 $b$ 与 HBM 流量有何影响？
 
 <!--en:7d30ecd2-->
-::: {.slide title="概念自测：在线 Softmax 与显存流量（答案）"}
+::: {.slide title="概念自测：在线 softmax（答案）"}
 
 <!--en:929b7671-2-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:557b98b6-->
 **答案**：
@@ -433,7 +433,7 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 ::: {.slide title="小结：注意力的计算代价"}
 
 <!--en:c5a222f8-->
-[本节要点]{.kicker}
+[核心要点]{.kicker}
 
 <!--en:4f2a98da-->
 - **$O(n^2)$ HBM 墙**：朴素注意力每头分配 $8n^2$ 字节（$n = 128\text{K}$ 时达 $128\text{ GiB}$），严重受限于 HBM 带宽。

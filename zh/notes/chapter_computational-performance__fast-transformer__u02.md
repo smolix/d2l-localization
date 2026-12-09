@@ -1,0 +1,13 @@
+- `fce541e2`: Drop gratuitous 被 in 隐藏在…背后 per zh/style.md §1.1.
+- `63110679`: Trim possessive calque 我们的 per zh/style.md §1.1.
+- `2913e8a1`: Replace 请注意 with direct textbook register 注意 per zh/style.md §7.2.
+- `9b5dbffe`: Eliminate empty dummy verb 进行 before 训练 per zh/style.md §1.1.
+- `93c33b05`: Drop conversational 请 (§7.2) and use canonical glossary term 批量大小 for 'batch size'.
+- `4eba1428`: Harmonize 'bandwidth-bound' as 访存带宽受限 in prose across Chapter 13.
+- `3188afaf`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `b3724792`: Use canonical d2l-zh term 表示 instead of 表征 (§3.2, §12.7) and remove 我们 from slide_text (§9.1).
+- `3d782c87`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `a2c01b60`: Use canonical slide title prefix 概念自测： for Concept Check slides per zh/style.md §9.2.
+- `79c0bc38`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.
+- `b0f8332c`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).
+- `df8dda23`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).

@@ -2,7 +2,7 @@
 # 自动微分
 
 <!--en:0648fb11-->
-在本书“基础”部分的通篇内容中，每一个梯度都来自对框架自动微分引擎的一次调用。上一节展示了这一调用在数学上计算了什么：网络的导数是各层雅可比矩阵的乘积，而这些矩阵相乘的顺序决定了计算代价。然而，真实的程序并非一张整齐的矩阵列表，而是一系列加法、乘法与函数调用。框架如何从普通代码中提取出这些因子，又如何按廉价的顺序将它们相乘？
+在本书基础篇各章中，每一个梯度都来自对框架自动微分引擎的一次调用。上一节展示了这一调用在数学上计算了什么：网络的导数是各层雅可比矩阵的乘积，而这些矩阵相乘的顺序决定了计算代价。然而，真实的程序并非一张整齐的矩阵列表，而是一系列加法、乘法与函数调用。框架如何从普通代码中提取出这些因子，又如何按廉价的顺序将它们相乘？
 
 <!--en:1631e647-->
 廉价顺序节省的计算量在现代网络上显而易见。考虑一个拥有 $10^8$ 个参数并输出单个标量损失 $\ell$ 的模型。每一步训练都需要 $\ell$ 关于全部 $10^8$ 个参数的导数。直接的有限差分法每次微调一个参数、重新运行网络，再将 $\ell$ 的变化量除以微调量。这在每一步就需要运行 $10^8$ 次。按每次运行 10 ms 计，计算单个梯度就需要 $10^6$ s，将近十二天，而且步长的选择仍会引入截断误差和舍入误差。而反向传播返回全部 $10^8$ 个导数（精确到浮点舍入精度），其代价大约只相当于三次前向运行，约 30 ms。本节将解释这 $10^8$ 倍的差距究竟从何而来。
@@ -29,7 +29,7 @@
 我们希望通过单次运行同时得到程序的值及其导数，既不需要调节步长，也不需要提前写出 $f'$ 的符号公式。其中的技巧是对实数做一个极小的扩张：引入一个非零的新符号 $\varepsilon$，但其平方为零：
 
 <!--en:227df8ba-->
-有了这一条规则，我们就可以用普通代数法则对形如 $a+b\varepsilon$ 的表达式——称为*对偶数*（dual number）——进行运算。:numref:`sec_mdl-single_variable_calculus` 中的每一条求导法则都是通过丢弃二阶项来发挥作用的，而设定 $\varepsilon^2=0$ 直接把这种丢弃内嵌进了算术本身。
+有了这一条规则，我们就可以按普通代数法则计算形如 $a+b\varepsilon$ 的表达式（称为*对偶数*）。:numref:`sec_mdl-single_variable_calculus` 中的每一条求导法则都是通过丢弃二阶项来发挥作用的，而设定 $\varepsilon^2=0$ 直接把这种丢弃内嵌进了算术本身。
 
 <!--en:0b154256-->
 让我们看看将这条规则应用于 $3+\varepsilon$ 会发生什么。对它求平方和立方得到
@@ -50,16 +50,16 @@
 因此 $e^{a+b\varepsilon}=e^a+e^a b\,\varepsilon$ 与 $\sin(a+b\varepsilon)=\sin a+(\cos a)\,b\,\varepsilon$ 是代数本身必然导出的结果。对于在 $a$ 处仅可微而非解析的原语，我们采用上式作为它作用于对偶数的定义。无论哪种情形，$\varepsilon$ 部分都遵循链式法则：传入的自变量导数 $b$ 乘以局部导数 $\varphi'(a)$。
 
 <!--en:6b5f4848-->
-**命题（对偶数计算导数）**。*设 $f$ 是由常数、恒等函数、和、积与原语 $\varphi$（如 $\sin$、$\exp$、$\log$）构成的表达式。假设每个原语在 $f$ 于 $x$ 处求值时接收到的自变量处均可微（对于 $\log$，自变量为正）。则在对偶数 $x+\varepsilon$ 上求值同一表达式得到*
+**命题**（对偶数计算导数）。*设 $f$ 是由常数、恒等函数、和、积与原语 $\varphi$（如 $\sin$、$\exp$、$\log$）构成的表达式。假设每个原语在 $f$ 于 $x$ 处求值时接收到的自变量处均可微（对于 $\log$，自变量为正）。则在对偶数 $x+\varepsilon$ 上求值同一表达式得到*
 
 <!--en:e49bb84e-->
 **证明**。我们对表达式做结构归纳。常数 $c$ 表示为 $c+0\varepsilon$，恒等函数表示为 $x+1\varepsilon$，它们的 $\varepsilon$ 部分正是各自的导数 $0$ 与 $1$。现在假设两个子表达式满足 $g(x+\varepsilon)=g(x)+g'(x)\varepsilon$ 与 $h(x+\varepsilon)=h(x)+h'(x)\varepsilon$。它们之和的 $\varepsilon$ 部分为 $g'+h'=(g+h)'$。由 :eqref:`eq_mdl-dual-mul`，它们乘积的 $\varepsilon$ 部分为 $g'h+gh'=(gh)'$。最后，将原语 $\varphi$ 应用于 $g$，按上述规则令 $a=g(x)$、$b=g'(x)$，产生 $\varepsilon$ 部分 $\varphi'(g(x))\,g'(x)=(\varphi\circ g)'(x)$。每一种组合子表达式的方式都保持该性质，因此整个表达式满足 :eqref:`eq_mdl-dual-eval`。$\blacksquare$
 
 <!--en:6948668f-->
-因此，要对一个程序求导，我们只需在 $x+\varepsilon$ 上运行它并读出输出的 $\varepsilon$ 部分。包含循环与分支的程序也能自动处理：对于任意固定输入，程序都会执行一条具体的基本运算序列，这正是上述形式的表达式，而对偶数运行会对这条执行路径求导（:numref:`subsec_autograd_control_flow` 在各框架中演示了这一点）。不过请注意，所得结果是所执行路径的导数，仅当所有邻近输入都走相同分支时它才等于 $f'(x)$。一个在 `x != 0` 时返回 `x`、否则返回 `0.0` 的程序计算的其实是恒等函数，但在 $x=0$ 处它执行常数分支，于是对偶数运行报告斜率为 $0$。这正是我们在 :numref:`subsec_mdl-nonsmooth-training` 中遇到的 $\mathrm{ReLU}(x)-\mathrm{ReLU}(-x)$ 失效情形。输入的 $\varepsilon$ 部分（此处为 $1$）称为*种子*（seed）。整个过程既不构造 $f'$ 的符号表达式，也不需要选择步长；唯一的误差来自浮点舍入。
+因此，要对一个程序求导，我们只需在 $x+\varepsilon$ 上运行它并读出输出的 $\varepsilon$ 部分。包含循环与分支的程序也能自动处理：对于任意固定输入，程序都会执行一条具体的基本运算序列，这正是上述形式的表达式，而对偶数运行会对这条执行路径求导（:numref:`subsec_autograd_control_flow` 在各框架中演示了这一点）。不过注意，所得结果是所执行路径的导数，仅当所有邻近输入都走相同分支时它才等于 $f'(x)$。一个在 `x != 0` 时返回 `x`、否则返回 `0.0` 的程序计算的其实是恒等函数，但在 $x=0$ 处它执行常数分支，于是对偶数运行报告斜率为 $0$。这正是我们在 :numref:`subsec_mdl-nonsmooth-training` 中遇到的 $\mathrm{ReLU}(x)-\mathrm{ReLU}(-x)$ 失效情形。输入的 $\varepsilon$ 部分（此处为 $1$）称为*种子*（seed）。整个过程既不构造 $f'$ 的符号表达式，也不需要选择步长；唯一的误差来自浮点舍入。
 
 <!--en:eacd806e-->
-### 一个前向模式引擎
+### 前向模式引擎
 
 <!--en:7d348b44-->
 运算符重载可将上述代数直接转化为代码。下面的 `Dual` 类同时存储数值 $a$ 及其导数部分 $b$——我们称其为*切向量*（tangent），并对量 $v$ 记作 $\dot v$。它为 `*` 实现了 :eqref:`eq_mdl-dual-mul`，并为 `sin`、`exp` 和 `log` 配备了原语规则。类计数器 `ops` 统计执行了多少次原语运算，我们将在 :numref:`subsec_mdl-cost-asymmetry` 中用它来度量开销。
@@ -80,7 +80,7 @@
 ### 向量切向量与雅可比矩阵的列
 
 <!--en:7c11e887-->
-现在考虑具有 $m\times n$ 雅可比矩阵 $\mathbf J$ 的向量值映射 $\mathbf f:\mathbb R^n\to\mathbb R^m$。单次前向扫描计算的是什么？假设我们用任意方向 $\mathbf v$ 作为输入种子，将输入 $j$ 设为 $x_j+v_j\varepsilon$。将前面的命题应用于一维切片 $t\mapsto f_i(\mathbf x+t\mathbf v)$，可知输出 $i$ 为 $f_i(\mathbf x)+(\nabla f_i\cdot\mathbf v)\,\varepsilon$。将所有 $m$ 个输出的 $\varepsilon$ 部分收集起来，便得到向量 $\mathbf J\mathbf v$，称为*雅可比–向量积*（Jacobian–vector product，JVP）。当 $\mathbf v$ 取第 $j$ 个标准基向量 $\mathbf e_j$ 时，JVP 恰好挑出 $\mathbf J$ 的第 $j$ 列。一次前向扫描将一个输入方向携带穿过整个映射。
+现在考虑具有 $m\times n$ 雅可比矩阵 $\mathbf J$ 的向量值映射 $\mathbf f:\mathbb R^n\to\mathbb R^m$。单次前向扫描计算的是什么？假设我们用任意方向 $\mathbf v$ 作为输入种子，将输入 $j$ 设为 $x_j+v_j\varepsilon$。将前面的命题应用于一维切片 $t\mapsto f_i(\mathbf x+t\mathbf v)$，可知输出 $i$ 为 $f_i(\mathbf x)+(\nabla f_i\cdot\mathbf v)\,\varepsilon$。将所有 $m$ 个输出的 $\varepsilon$ 部分收集起来，便得到向量 $\mathbf J\mathbf v$，称为*雅可比向量积*（Jacobian–vector product，JVP）。当 $\mathbf v$ 取第 $j$ 个标准基向量 $\mathbf e_j$ 时，JVP 恰好挑出 $\mathbf J$ 的第 $j$ 列。一次前向扫描将一个输入方向携带穿过整个映射。
 
 <!--en:cc2575ea-->
 让我们在点 $(0.5,0.5)$ 处的平面映射 $\mathbf f(x,y)=(x+\sin y,\ y+x^2/2)$ 上验证这一点。其雅可比矩阵的第 $i$ 行保存第 $i$ 个输出的偏导数：
@@ -107,7 +107,7 @@
 并且该乘积的加括号方式决定了计算代价：对于左侧乘以行向量的三层宽度 $1000$ 网络，从左结合需要 $3\times10^6$ 次乘法，而从右结合需要 $2\times10^9$ 次（:numref:`fig_mdl-cal-jacobian-chain-order`）。自动微分引擎从不显式构造这些雅可比矩阵，而是将种子向量一步一步传播过去。前向模式从右侧乘入列方向 $\mathbf v$；反向模式从左侧乘入行向量 $\mathbf u^\top$：
 
 <!--en:3e2a583c-->
-由于从一开始就带着种子向量，每一步都是矩阵–向量乘法，绝不出现矩阵–矩阵乘法。左边将一个输入方向向前传播，产生 JVP $\mathbf J\mathbf v$；右边将一个输出方向向后传播，产生*向量–雅可比积*（VJP）$\mathbf u^\top\mathbf J$，即 $\mathbf J$ 各行以 $\mathbf u$ 为权重的线性组合。令 $\mathbf u=\mathbf e_i$ 即可提取 $\mathbf J$ 的第 $i$ 行。
+由于从一开始就带着种子向量，每一步都是矩阵–向量乘法，绝不出现矩阵–矩阵乘法。左边将一个输入方向向前传播，产生 JVP $\mathbf J\mathbf v$；右边将一个输出方向向后传播，产生*向量雅可比积*（vector–Jacobian product，VJP）$\mathbf u^\top\mathbf J$，即 $\mathbf J$ 各行以 $\mathbf u$ 为权重的线性组合。令 $\mathbf u=\mathbf e_i$ 即可提取 $\mathbf J$ 的第 $i$ 行。
 
 <!--en:5f2e9d3f-->
 由此对称性直接得出自动微分的基本代价法则。前向模式每个输入方向需一次扫描，反向模式每个输出方向需一次扫描，且每次扫描的代价仅为程序单次求值的小常数倍。对于由 $+,-,\times,\div$ 构成的程序，Baur 与 Strassen 证明，同时计算所有偏导数至多消耗程序自身运算次数的固定倍数——具体取决于统计哪些运算，在三到五倍之间 :cite:`Baur.Strassen.1983`。标量损失拥有 $1\times n$ 的雅可比矩阵（仅有一行），因此以 $1$ 为种子的一次反向扫描即可一次性返回完整梯度。:numref:`fig_mdl-cal-jacobian-shapes` 从矩阵形状的角度展示了这一法则。
@@ -134,7 +134,7 @@
 我们用大约四十行 Python 就能构建一个可运行的反向模式引擎。磁带上的每个节点保存其前向值、父节点以及一个小巧的反向闭包。给定节点自身的伴随量 $g$，该闭包将节点的贡献累加到每个父节点的伴随量中：对于 $c=a+b$，它向两个父节点各加上 $g$；对于 $c=ab$，它向 $\bar a$ 加上 $b\,g$，向 $\bar b$ 加上 $a\,g$。函数 `backprop` 对图做拓扑排序以使每个节点都排在其父节点之后，将输出伴随量初始化为 $1$，再按逆序调用各个闭包。与 `Dual` 一样，该类在前向与反向步骤中共同维护一个 `ops` 计数器。
 
 <!--en:02af19cd-->
-尽管 `Var` 只实现了 `+` 与 `*`，这已经足以处理我们的第三个贯穿例子 $y=(uv+u)^2$。在运行代码之前，先在 $u=2$、$v=-3$ 处完整手算追踪一次反向扫描。前向传播记录三条基本运算：$t=uv=-6$、$r=t+u=-4$，最后 $y=r\cdot r=16$。反向扫描按逆拓扑顺序（例如 $y,r,t,u,v$）访问节点，确保每个节点仅在所有依赖它的节点处理完毕后才被处理（`backprop` 恰好先访问 $v$ 再访问 $u$，同样合法）。每个伴随量都是沿其所有出边传回的贡献之和，每条贡献等于消费者伴随量乘以局部导数：
+尽管 `Var` 只实现了 `+` 与 `*`，这已经足以处理我们的第三个贯穿例子 $y=(uv+u)^2$。在运行代码之前，先在 $u=2$、$v=-3$ 处完整手算追踪一次反向扫描。前向传播记录三条基本运算：$t=uv=-6$、$r=t+u=-4$，最后 $y=r\cdot r=16$。反向扫描按逆拓扑顺序（例如 $y,r,t,u,v$）访问节点，确保每个节点仅在所有依赖它的节点处理完毕后才轮到自身（`backprop` 恰好先访问 $v$ 再访问 $u$，同样合法）。每个伴随量都是沿其所有出边传回的贡献之和，每条贡献等于消费者伴随量乘以局部导数：
 
 <!--en:c7df6e3e-->
 | 节点 | 出边及其贡献 | 伴随量 |
@@ -212,7 +212,7 @@ JAX 是一个追踪器：`jax.grad` 追踪函数并返回一个新的 Python 函
 ### 梯度检查点
 
 <!--en:d69166c9-->
-长度为 $T$ 步的记录计算会在内存中保留 $T$ 个中间值，直到反向扫描抵达它们。在深层神经网络中，这些值是批次内每个样本在每一层的激活值；制约批量大小或网络深度的往往正是激活内存，而非算术计算量。
+长度为 $T$ 步的记录计算会在内存中保留 $T$ 个中间值，直到反向扫描抵达它们。在深层神经网络中，这些值是批次内每个样本在每一层的激活值；制约批量大小或网络深度的往往正是激活显存，而非算术计算量。
 
 <!--en:0ef3f644-->
 最简单的补救方法是把磁带划分为长度为 $s$ 步的若干段。在前向传播期间，我们只保存每隔 $s$ 步的值——即 $T/s$ 个*检查点*（checkpoint），而丢弃其间的一切。当反向扫描到达某一段时，它从该段保存的检查点出发，将这 $s$ 步重新计算到一条临时磁带上，反向扫描这条短磁带，然后立刻释放它。在任意时刻，内存中只保存这 $T/s$ 个检查点加上当前活跃的 $s$ 步片段。选择 $s$ 平衡这两项即可最小化峰值内存：
@@ -236,7 +236,7 @@ JAX 是一个追踪器：`jax.grad` 追踪函数并返回一个新的 Python 函
 MXNet 的自动微分仅提供反向模式 VJP，因此下面的 MXNet 代码绕过了缺失的 JVP。
 
 <!--en:4ecc4658-->
-### 雅可比–向量积与向量–雅可比积
+### 雅可比向量积与向量雅可比积
 
 <!--en:df07a826-->
 在 :numref:`subsec_autograd_fwd_rev` 中，我们见到了两种乘积的框架 API。让我们在 $(0.5,0.5)$ 处以 $\mathbf v=\mathbf u=(1,2)$ 对平面映射求值。利用先前用 `Dual` 算出的雅可比矩阵，预期得到 $\mathbf J\mathbf v=(1+2\cdot0.8776,\ 0.5+2)=(2.7552,\ 2.5)$ 与 $\mathbf u^\top\mathbf J=(1+2\cdot0.5,\ 0.8776+2)=(2,\ 2.8776)$，而框架调用直接吻合这两个结果。
@@ -248,25 +248,25 @@ MXNet 的自动微分仅支持反向模式。本选项卡通过两次 VJP（每�
 JVP 与 VJP 都只需单次扫描且仅传播一个导数信息向量，只不过 VJP 还需在磁带上保存前向中间值。组装稠密 $m\times n$ 雅可比矩阵需要在较廉价模式下执行 $\min(m,n)$ 次扫描，并存储 $mn$ 个数。当 $n$ 较小时（如这个 $2\times2$ 例子），或当算法需要其行列式时（例如用 $|\det\mathbf J|$ 变换概率密度的归一化流），显式构造完整矩阵才是正确的选择。
 
 <!--en:ef532a0e-->
-### Hessian–向量积
+### 海森向量积
 
 <!--en:a7fa6dbb-->
-对于 $n=10^6$ 个参数的模型，Hessian 矩阵有 $10^{12}$ 个元素，在 float32 下会占用 4 TB 内存。然而二阶优化方法很少需要矩阵本身。牛顿法只用 Hessian 矩阵求解更新步 $\mathbf d$ 所满足的 $\mathbf H\mathbf d=-\nabla\ell$，而牛顿–共轭梯度法（Newton–CG，又称截断牛顿法）通过共轭梯度迭代求解该线性系统，仅通过矩阵–向量乘积 $\mathbf H\mathbf v$ 访问 $\mathbf H$ :cite:`Nocedal.Wright.2006,Martens.2010`。我们能否在不构造 $\mathbf H$ 的情况下计算 $\mathbf H\mathbf v$？
+对于 $n=10^6$ 个参数的模型，海森矩阵有 $10^{12}$ 个元素，在 float32 下会占用 4 TB 显存。然而二阶优化方法很少需要矩阵本身。牛顿法只用 海森矩阵求解更新步 $\mathbf d$ 所满足的 $\mathbf H\mathbf d=-\nabla\ell$，而牛顿–共轭梯度法（Newton–CG，又称截断牛顿法）通过共轭梯度迭代求解该线性系统，仅通过矩阵–向量乘积 $\mathbf H\mathbf v$ 访问 $\mathbf H$ :cite:`Nocedal.Wright.2006,Martens.2010`。我们能否在不构造 $\mathbf H$ 的情况下计算 $\mathbf H\mathbf v$？
 
 <!--en:63508c37-->
-答案是可以，只需将反向模式与前向模式复合。由于 Hessian 矩阵是梯度映射 $\nabla\ell$ 的雅可比矩阵，乘积 $\mathbf H\mathbf v$ 不过是梯度的 JVP，度量梯度沿 $\mathbf v$ 的变化速率：
+答案是可以，只需将反向模式与前向模式复合。由于 海森矩阵是梯度映射 $\nabla\ell$ 的雅可比矩阵，乘积 $\mathbf H\mathbf v$ 不过是梯度的 JVP，度量梯度沿 $\mathbf v$ 的变化速率：
 
 <!--en:f447f6eb-->
 一次反向扫描求值 $\nabla\ell$，再以切向量 $\mathbf v$ 为种子对该梯度计算过程执行一次前向模式扫描，即沿 $\mathbf v$ 对其求导。这种复合称为*前向套反向*（forward over reverse）:cite:`Pearlmutter.1994`。无论维度 $n$ 多大，其代价都只是计算单次梯度的小常数倍。
 
 <!--en:0e4d455a-->
-对数求和指数函数为我们提供了一个带有闭式解的干净测试。它的梯度是 softmax $\mathbf p$，因此其 Hessian 矩阵是 softmax 雅可比矩阵（:numref:`sec_mdl-matrix-calculus`，等价于按 $\mathbf p$ 抽取 $J$ 的独热向量 $\mathbf e_J$ 的协方差矩阵）。于是，
+对数求和指数函数为我们提供了一个带有闭式解的干净测试。它的梯度是 softmax $\mathbf p$，因此其 海森矩阵是 softmax 雅可比矩阵（:numref:`sec_mdl-matrix-calculus`，等价于按 $\mathbf p$ 抽取 $J$ 的独热向量 $\mathbf e_J$ 的协方差矩阵）。于是，
 
 <!--en:874d19b5-->
 其中 $\odot$ 表示按元素乘法。求值右端只需 $3n$ 次乘法，且从不构造 $n\times n$ 矩阵。在 $\mathbf x=(1,-0.5,2)$ 与 $\mathbf v=(1,0.5,-1)$ 处，有 $\mathbf p=(0.2537,0.0566,0.6897)$ 与 $\mathbf p^\top\mathbf v=-0.4077$，从而
 
 <!--en:90ad5fe4-->
-请注意，这是一项真正的检验，不同于在二次函数 $\tfrac12\mathbf x^\top\mathbf A\mathbf x$ 上测试。对于二次函数，$\mathbf v$ 处的梯度恰好等于 $\mathbf H\mathbf v$，因此有缺陷的实现也可能蒙混过关；而对于对数求和指数，$\mathbf H$ 随 $\mathbf x$ 变化，$\mathbf v$ 处的梯度 $\operatorname{softmax}(\mathbf v)=(0.574,0.348,0.078)$ 与 $\mathbf H\mathbf v$ 相去甚远。
+注意，这是一项真正的检验，不同于在二次函数 $\tfrac12\mathbf x^\top\mathbf A\mathbf x$ 上测试。对于二次函数，$\mathbf v$ 处的梯度恰好等于 $\mathbf H\mathbf v$，因此有缺陷的实现也可能蒙混过关；而对于对数求和指数，$\mathbf H$ 随 $\mathbf x$ 变化，$\mathbf v$ 处的梯度 $\operatorname{softmax}(\mathbf v)=(0.574,0.348,0.078)$ 与 $\mathbf H\mathbf v$ 相去甚远。
 
 <!--en:b9dd75ad-->
 当两种模式都可用时，前向套反向只需一行代码。
@@ -275,13 +275,13 @@ JVP 与 VJP 都只需单次扫描且仅传播一个导数信息向量，只不�
 MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本选项卡在 float64 下以步长 $h=10^{-4}$ 对反向模式梯度做中心差分来直接求值 :eqref:`eq_mdl-hvp`，与解析公式在约八位有效数字上吻合。
 
 <!--en:86cf1417-->
-算出的乘积在全部打印精度上均与 :eqref:`eq_mdl-ad-lse-hessian` 吻合，且从未构造过 $3\times3$ 的 Hessian 矩阵。在练习 :exref:`ex_mdl-matrix-calculus-autodiff-hessian-vector-product` 中，你将直接用我们的 `Dual` 和 `Var` 类构建同一乘积，并比较前向套反向与反向套反向。
+算出的乘积在全部打印精度上均与 :eqref:`eq_mdl-ad-lse-hessian` 吻合，且从未构造过 $3\times3$ 海森矩阵。在练习 :exref:`ex_mdl-matrix-calculus-autodiff-hessian-vector-product` 中，你将直接用我们的 `Dual` 和 `Var` 类构建同一乘积，并比较前向套反向与反向套反向。
 
 <!--en:7c3fde0d-->
 ### 隐式微分
 
 <!--en:4c2a45a6-->
-并非所有感兴趣的量都来自显式公式。许多量被隐式地定义为方程的解，并由迭代求解器算出：递推关系的不动点、物理系统的平衡态，或内层优化问题的极小值点。把二十步牛顿迭代记录到磁带上并对全部步骤反向传播固然可行，但它会保存每一步中间迭代值，而且求导对象是求解器碰巧走过的特定轨迹。我们能否仅从定义方程本身就求得导数？
+并非所有感兴趣的量都来自显式公式。许多量隐式地定义为方程的解，并由迭代求解器算出：递推关系的不动点、物理系统的平衡态，或内层优化问题的极小值点。把二十步牛顿迭代记录到磁带上并对全部步骤反向传播固然可行，但它会保存每一步中间迭代值，而且求导对象是求解器碰巧走过的特定轨迹。我们能否仅从定义方程本身就求得导数？
 
 <!--en:0e8cd33d-->
 从最简单的情形开始：单未知数的单个方程 $g(x,\theta)=x^2-\theta=0$，其解为 $x^\star=\sqrt\theta$。我们不对闭式解求导，而是直接对恒等式 $x^\star(\theta)^2-\theta\equiv0$ 关于 $\theta$ 求导，得到 $2x^\star\,dx^\star/d\theta-1=0$，解出导数即得
@@ -296,10 +296,10 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
 右端的两个雅可比矩阵都仅在解 $(\mathbf x^\star,\boldsymbol\theta)$ 处求值。无论求解器迭代了多少步，计算完整导数矩阵都只需对每个参数用 $\partial\mathbf g/\partial\mathbf x$ 求解一次线性方程组。更妙的是，写成 VJP 形式后，对所有参数合在一起也只需要求解一次线性方程组：$\mathbf u^\top\partial\mathbf x^\star/\partial\boldsymbol\theta =-\mathbf a^\top\partial\mathbf g/\partial\boldsymbol\theta$，其中伴随向量 $\mathbf a$ 满足 $(\partial\mathbf g/\partial\mathbf x)^\top\mathbf a=\mathbf u$。
 
 <!--en:5d2f2aea-->
-同一原理驱动着机器学习中的多项重要技术：穿过常微分方程求解器求导的伴随法（:numref:`sec_mdl-adjoint-method`）、将整层定义为不动点 $\mathbf z^\star=\mathbf f(\mathbf z^\star,\boldsymbol\theta)$ 并通过 :eqref:`eq_mdl-implicit-grad` 训练的深度平衡模型（deep equilibrium model）:cite:`Bai.Kolter.Koltun.2019`，以及穿过内层最小化进行的基于梯度的超参数调优。
+同一原理驱动着机器学习中的多项重要技术：穿过常微分方程求解器求导的伴随法（:numref:`sec_mdl-adjoint-method`）、将整层定义为不动点 $\mathbf z^\star=\mathbf f(\mathbf z^\star,\boldsymbol\theta)$ 并通过 :eqref:`eq_mdl-implicit-grad` 训练的深度平衡模型（deep equilibrium model）:cite:`Bai.Kolter.Koltun.2019`，以及穿过内层最小化的基于梯度超参数调优。
 
 <!--en:7e035981-->
-让我们在一个非线性 $2\times2$ 方程组 $g_1=x_1^2+\theta x_2-2=0$、$g_2=x_1x_2+\theta-1=0$ 上测试 :eqref:`eq_mdl-implicit-grad`：用二十步牛顿法求解，并将隐式梯度与求解器输出的中心差分进行核对。
+让我们在一个非线性 $2\times2$ 方程组 $g_1=x_1^2+\theta x_2-2=0$、$g_2=x_1x_2+\theta-1=0$ 上测试 :eqref:`eq_mdl-implicit-grad`：用二十步牛顿法求解，并将隐式梯度与求解器输出的中心差分核对。
 
 <!--en:c1d8902e-->
 两个向量在有限差分的全部精度上完全吻合，而且二十步牛顿迭代从未在隐式公式中出现过。由于导数仅依赖于 $\mathbf g$ 与解 $\mathbf x^\star$，任何收敛到同一个根的求解器都会给出相同的梯度。
@@ -317,7 +317,7 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
 ## 小结
 
 <!--en:9533ec94-->
-程序的导数是其各基本步骤雅可比矩阵的连乘积，自动微分将该乘积作用在种子向量上，使每一步都是矩阵–向量乘法而非矩阵–矩阵乘法。前向模式在对偶数上运行程序，每次扫描计算一个雅可比–向量积（一个输入方向）；反向模式在前向传播期间记录磁带并反向回放，每次扫描计算一个向量–雅可比积（一个输出方向）。雅可比矩阵的形状决定了哪种模式更廉价。由于标量损失只有单个输出，一次反向扫描即可求出所有参数梯度，代价大约仅为求值损失的三倍。在 $n=200$ 个输入的 $(\sum_j x_j^2)^2$ 上，反向模式只用了 $802$ 次运算，而前向模式用了 $80{,}200$ 次。磁带的内存占用随计算长度 $T$ 线性增长，梯度检查点以一次额外前向传播为代价将峰值内存降至 $2\sqrt T$。最后，将前向模式套在反向模式之上可以单次梯度计算的小常数倍代价算出 Hessian–向量积，而隐函数定理仅在收敛解处求解一次线性方程组即可对求解器输出求导。
+程序的导数是其各基本步骤雅可比矩阵的连乘积，自动微分将该乘积作用在种子向量上，使每一步都是矩阵–向量乘法而非矩阵–矩阵乘法。前向模式在对偶数上运行程序，每次扫描计算一个雅可比向量积（一个输入方向）；反向模式在前向传播期间记录磁带并反向回放，每次扫描计算一个向量雅可比积（一个输出方向）。雅可比矩阵的形状决定了哪种模式更廉价。由于标量损失只有单个输出，一次反向扫描即可求出所有参数梯度，代价大约仅为求值损失的三倍。在 $n=200$ 个输入的 $(\sum_j x_j^2)^2$ 上，反向模式只用了 $802$ 次运算，而前向模式用了 $80{,}200$ 次。磁带的内存占用随计算长度 $T$ 线性增长，梯度检查点以一次额外前向传播为代价将峰值内存降至 $2\sqrt T$。最后，将前向模式套在反向模式之上可以单次梯度计算的小常数倍代价算出 海森向量积，而隐函数定理仅在收敛解处求解一次线性方程组即可对求解器输出求导。
 
 <!--en:2294243a-->
 ## 练习
@@ -339,12 +339,12 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
     1. 证明 $\nabla_{\boldsymbol\lambda}V=-\mathbf a\odot\mathbf w^\star$，其中 $\mathbf a$ 求解一个系数矩阵为 $\mathbf X^\top\mathbf X+\operatorname{diag}(\boldsymbol\lambda)$ 的线性方程组，并给出其右端项。对 $d$ 个惩罚项，经由 $\partial\mathbf w^\star/\partial\boldsymbol\lambda$ 的前向路线需要多少次线性求解？伴随路线又需要多少次？
     1. 在包含 $50$ 个训练样本、$50$ 个验证样本和 $d=10$ 个特征的随机数据上用 NumPy 实现 $V$ 与伴随梯度。用 $V$ 的中心差分核对梯度。
 
-    *改编自 Alan Edelman 与 Steven G. Johnson，[《面向机器学习及更广领域的矩阵微积分》习题集 2](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_pset2.pdf)，MIT 18.S096，IAP 2023，第 1 题。*
+    *改编自 Alan Edelman 与 Steven G. Johnson，[*Matrix Calculus for Machine Learning and Beyond*, problem set 2](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_pset2.pdf)，MIT 18.S096，IAP 2023，第 1 题。*
 
 <!--en:00f5d7af-->
-1. [code] **Hessian–向量积**。● :numref:`subsec_mdl-cost-asymmetry` 中在 $n=200$ 的输入 `xs0` 处求值的函数 $f(\mathbf x)=\bigl(\sum_j x_j^2\bigr)^2$ 仅由加法与乘法构成，因此 `Dual` 和 `Var` 都能求值它。
-    1. 推导 $f$ 的梯度 $\nabla f$ 与 Hessian 矩阵 $\mathbf H$，并以不构造 $\mathbf H$ 的形式写出 $\mathbf H\mathbf v$。
-    1. 抽取随机方向 $\mathbf v$，将每个输入 $x_j$ 包装为 `Var(Dual(x_j, v_j))`，并运行 `backprop`。证明所得伴随量的实部构成 $\nabla f$，$\varepsilon$ 部分构成 $\mathbf H\mathbf v$，并将两者与 (a) 以及 :numref:`subsec_mdl-hvp` 中应用于同一 $f$ 的 Hessian–向量积进行对比。反向闭包中的哪些运算在以对偶数算术运行？为什么这使该计算在 :eqref:`eq_mdl-hvp` 的意义下成为前向套反向？
+1. [code] **海森向量积**。● :numref:`subsec_mdl-cost-asymmetry` 中在 $n=200$ 的输入 `xs0` 处求值的函数 $f(\mathbf x)=\bigl(\sum_j x_j^2\bigr)^2$ 仅由加法与乘法构成，因此 `Dual` 和 `Var` 都能求值它。
+    1. 推导 $f$ 的梯度 $\nabla f$ 与 海森矩阵 $\mathbf H$，并以不构造 $\mathbf H$ 的形式写出 $\mathbf H\mathbf v$。
+    1. 抽取随机方向 $\mathbf v$，将每个输入 $x_j$ 包装为 `Var(Dual(x_j, v_j))`，并运行 `backprop`。证明所得伴随量的实部构成 $\nabla f$，$\varepsilon$ 部分构成 $\mathbf H\mathbf v$，并将两者与 (a) 以及 :numref:`subsec_mdl-hvp` 中应用于同一 $f$ 的 海森向量积对比。反向闭包中的哪些运算在以对偶数算术运行？为什么这使该计算在 :eqref:`eq_mdl-hvp` 的意义下成为前向套反向？
     1. 改为将磁带嵌套在自身中：将每个输入包装为 `Var(Var(x_j))` 并运行 `backprop`，此时伴随量是 `Var` 对象。用它们构成 $\sum_j(\nabla f)_jv_j$ 并对其运行 `backprop`，通过反向套反向得到 $\mathbf H\mathbf v$。统计每种方法创建的 `Var` 对象数量（例如在 `Var.__init__` 中加计数器），并将两者与单次普通梯度的计数比较。哪种方法记录了反向传播过程？这在内存上付出了什么代价？
    :exlabel:`ex_mdl-matrix-calculus-autodiff-hessian-vector-product`
 
@@ -364,7 +364,7 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
     1. 证明当 $\|\mathbf W\|_2<1$ 时映射 $\mathbf z\mapsto\tanh(\mathbf W\mathbf z+\mathbf c)$ 是压缩映射，从而不动点存在且唯一，且 $\mathbf I-\mathbf D\mathbf W$ 可逆。利用 :eqref:`eq_mdl-implicit-grad` 推导 $\nabla_{\mathbf W}\ell$，证明它等于 $(\mathbf D\mathbf a)(\mathbf z^\star)^\top$，其中伴随量 $\mathbf a$ 求解 $(\mathbf I-\mathbf D\mathbf W)^\top\mathbf a=\mathbf z^\star-\mathbf y$。
     1. 取 $d=20$、标准正态矩阵 $\mathbf G\in\mathbb R^{d\times d}$、$\mathbf S=\mathbf G+\mathbf G^\top$，以及 $\mathbf W=\rho\,\mathbf S/\|\mathbf S\|_2$（$\rho\in\{0.5,0.9,0.99\}$），并从 $\mathcal N(0,0.1^2)$ 独立抽取 $\mathbf c$ 与 $\mathbf y$ 的各分量。在 NumPy 中用不动点迭代求 $\mathbf z^\star$，并用一次线性求解计算 (a) 中的梯度。用 $\ell$ 的中心差分核对其中若干元素。
     1. 展开微分从 $\mathbf z_0=\mathbf 0$ 运行 $K$ 步迭代并对全部步骤反向传播。手写这一反向扫描（每步迭代一次 VJP）。将展开梯度相对于 (b) 中梯度的误差以及前向误差 $\|\mathbf z_K-\mathbf z^\star\|$ 随 $K$ 的变化绘于同图。比较两种误差的衰减速率与 $\mathbf D\mathbf W$ 的谱半径。随着 $K$ 增大，两种误差之比如何表现？为什么？两种梯度的内存如何随 $K$ 标度？
-    1. 将线性求解替换为从 $\mathbf a=\mathbf 0$ 出发的 $m$ 步迭代 $\mathbf a\leftarrow(\mathbf z^\star-\mathbf y)+(\mathbf D\mathbf W)^\top\mathbf a$，这一截断 Neumann 级数被 :citet:`Geng.Zhang.Bai.ea.2021` 用作*幻影梯度*（phantom gradient）。证明该截断伴随量给出的梯度与从 $\mathbf z^\star$ 出发做 $m$ 步迭代再反向传播得到的梯度相同。对每个 $\rho$ 绘制截断梯度与精确梯度之间的余弦相似度随 $m$ 的变化。当 $m=1$ 时无需线性求解，这正是 :citet:`Fung.Heaton.Li.ea.2022` 的无雅可比反向传播（Jacobian-free backpropagation）。它仍然是 $\ell$ 的下降方向吗？
+    1. 将线性求解替换为从 $\mathbf a=\mathbf 0$ 出发的 $m$ 步迭代 $\mathbf a\leftarrow(\mathbf z^\star-\mathbf y)+(\mathbf D\mathbf W)^\top\mathbf a$，:citet:`Geng.Zhang.Bai.ea.2021` 将这一截断 Neumann 级数用作*幻影梯度*（phantom gradient）。证明该截断伴随量给出的梯度与从 $\mathbf z^\star$ 出发做 $m$ 步迭代再反向传播得到的梯度相同。对每个 $\rho$ 绘制截断梯度与精确梯度之间的余弦相似度随 $m$ 的变化。当 $m=1$ 时无需线性求解，这正是 :citet:`Fung.Heaton.Li.ea.2022` 的无雅可比反向传播。它仍然是 $\ell$ 的下降方向吗？
 
 <!--en:0fb82e53-->
 1. [code] **单次前向传播求二阶导数**。引入满足 $\varepsilon^3=0$（但 $\varepsilon^2\neq0$）的 $\varepsilon$，并将 $a+b\varepsilon+c\varepsilon^2$ 记为三元组 $(a,b,c)$。
@@ -380,7 +380,7 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
 自动微分<br>**对偶数与前向模式 · 反向模式与磁带 · 参数梯度 · 检查点 · HVP · 隐式微分**
 
 <!--en:bbc05a5a-->
-::: {.slide title="12 天对比 30 毫秒：10⁸ 参数的鸿沟"}
+::: {.slide title="12 天对比 30 ms：10⁸ 参数的鸿沟"}
 
 <!--en:e02fdbdc-->
 [动机]{.kicker}
@@ -434,7 +434,7 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
 函数值 $4.6622$ 与导数 $3.360101$ 在打印出的每一位数字上都与解析公式吻合，且无需调节步长。
 
 <!--en:fb520941-->
-::: {.slide title="对数求和指数上的前向模式：每个输入一次扫描"}
+::: {.slide title="对数求和指数前向模式：每输入一轮扫描"}
 
 <!--en:c192c596-->
 [O(n) 瓶颈]{.kicker}
@@ -443,7 +443,7 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
 - **每次运行仅得一个偏导数**：用 `Dual(x_j, 1.0)` 为输入 $j$ 播种仅提取 $\partial\ell/\partial x_j = p_j$，对 $n$ 个输入需要 $n$ 次扫描。
 
 <!--en:0e36160e-->
-::: {.slide title="雅可比–向量积（JVP）与向量切向量"}
+::: {.slide title="雅可比向量积（JVP）与向量切向量"}
 
 <!--en:a9290b1c-->
 [列与算术量]{.kicker}
@@ -481,7 +481,7 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
   - 伴随量 $\bar{v} = \frac{\mathrm{d}\ell}{\mathrm{d}v}$ 依赖于 $v$ **之后**的所有消费者（$\bar{v} = \sum_c \bar{c}\frac{\partial c}{\partial v}$），逆着执行流向后传播。
 
 <!--en:71f2c2b4-->
-- **两阶段执行（Wengert, 1964；Linnainmaa, 1970）**：反向模式必须先向前运行程序并将每个运算及中间值记录到**磁带**（tape）上，再从 $\bar{\ell} = 1$ 出发按逆拓扑顺序回放磁带。
+- **两阶段执行（Wengert, 1964；Linnainmaa, 1970）**：反向模式必须先向前运行程序并将每个运算及中间值记录到**磁带**上，再从 $\bar{\ell} = 1$ 出发按逆拓扑顺序回放磁带。
 
 <!--en:147356e1-->
 ::: {.slide title="剖析 40 行反向模式磁带引擎"}
@@ -522,7 +522,7 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
 [代码验证]{.kicker}
 
 <!--en:5d0bb75e-->
-我们的 40 行 `Var` 磁带与生产级框架自动微分（将 `Var` 扩展至张量 VJP）均返回 $\partial y/\partial u = 16$ 与 $\partial y/\partial v = -16$：
+40 行 `Var` 磁带与生产级框架自动微分（将 `Var` 扩展至张量 VJP）均返回 $\partial y/\partial u = 16$ 与 $\partial y/\partial v = -16$：
 
 <!--en:1e6d563a-->
 ::: {.slide title="为何参数梯度耗时约 3 次前向传播"}
@@ -590,13 +590,13 @@ $\mathbf{J}\mathbf{v} = (2.7552, 2.5)^\top$ 与 $\mathbf{u}^\top\mathbf{J} = (2.
 MXNet 的自动微分仅支持反向模式。本选项卡通过两次 VJP（每行一次）构建 $\mathbf{J}$，再将其乘以 $\mathbf{v}$；在 $2\times2$ 映射上，这并不比两次 JVP 更贵。仅当 $\min(m, n)$ 很小或需要 $\det \mathbf{J}$（如归一化流）时，才应显式构造稠密雅可比矩阵 $\mathbf{J}$。
 
 <!--en:7e9d2325-->
-::: {.slide title="不构造 H 的 Hessian–向量积（HVP）"}
+::: {.slide title="不构造 H 的海森向量积（HVP）"}
 
 <!--en:5591a93f-->
 [二阶自动微分]{.kicker}
 
 <!--en:2ef33b9a-->
-- **避开 4 TB 的 Hessian 矩阵（$n = 10^6$）**：二阶方法只需要 $\mathbf{H}\mathbf{v} = \mathbf{J}_{\nabla\ell}(\mathbf{x})\mathbf{v} = \left.\frac{d}{dt}\nabla\ell(\mathbf{x} + t\mathbf{v})\right|_{t=0}$。
+- **避开 4 TB 海森矩阵（$n = 10^6$）**：二阶方法只需要 $\mathbf{H}\mathbf{v} = \mathbf{J}_{\nabla\ell}(\mathbf{x})\mathbf{v} = \left.\frac{d}{dt}\nabla\ell(\mathbf{x} + t\mathbf{v})\right|_{t=0}$。
 
 <!--en:2a7f9002-->
 - **Pearlmutter 的前向套反向技巧**：对反向模式梯度运行一次前向模式 JVP（以切向量 $\mathbf{v}$ 播种），即可在 $O(n)$ 时间与内存内算出 $\mathbf{H}\mathbf{v}$，无需记录第二条磁带。
@@ -608,7 +608,7 @@ MXNet 的自动微分仅支持反向模式。本选项卡通过两次 VJP（每�
 [闭式检验]{.kicker}
 
 <!--en:8f7befdf-->
-对于对数求和指数 $\ell(\mathbf{x}) = \log\sum_j e^{x_j}$，梯度为 $\mathbf{p} = \operatorname{softmax}(\mathbf{x})$，Hessian 矩阵为 $\mathbf{H} = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$，因此 $\mathbf{H}\mathbf{v} = \mathbf{p} \odot \mathbf{v} - \mathbf{p}(\mathbf{p}^\top\mathbf{v})$ 仅需 $3n$ 次标量乘法：
+对于对数求和指数 $\ell(\mathbf{x}) = \log\sum_j e^{x_j}$，梯度为 $\mathbf{p} = \operatorname{softmax}(\mathbf{x})$，海森矩阵为 $\mathbf{H} = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$，因此 $\mathbf{H}\mathbf{v} = \mathbf{p} \odot \mathbf{v} - \mathbf{p}(\mathbf{p}^\top\mathbf{v})$ 仅需 $3n$ 次标量乘法：
 
 <!--en:3a726c4f-->
 在 $\mathbf{x} = (1, -0.5, 2)^\top$ 与 $\mathbf{v} = (1, 0.5, -1)^\top$ 处，前向套反向返回 $(0.3571, 0.0514, -0.4085)^\top$，无需构造 $3 \times 3$ 矩阵即可与 $\mathbf{p}\odot\mathbf{v} - \mathbf{p}(\mathbf{p}^\top\mathbf{v})$ 逐位吻合。
@@ -620,7 +620,7 @@ MXNet 的自动微分仅支持反向模式。本选项卡通过两次 VJP（每�
 [闭式检验]{.kicker}
 
 <!--en:8f7befdf-2-->
-对于对数求和指数 $\ell(\mathbf{x}) = \log\sum_j e^{x_j}$，梯度为 $\mathbf{p} = \operatorname{softmax}(\mathbf{x})$，Hessian 矩阵为 $\mathbf{H} = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$，因此 $\mathbf{H}\mathbf{v} = \mathbf{p} \odot \mathbf{v} - \mathbf{p}(\mathbf{p}^\top\mathbf{v})$ 仅需 $3n$ 次标量乘法：
+对于对数求和指数 $\ell(\mathbf{x}) = \log\sum_j e^{x_j}$，梯度为 $\mathbf{p} = \operatorname{softmax}(\mathbf{x})$，海森矩阵为 $\mathbf{H} = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$，因此 $\mathbf{H}\mathbf{v} = \mathbf{p} \odot \mathbf{v} - \mathbf{p}(\mathbf{p}^\top\mathbf{v})$ 仅需 $3n$ 次标量乘法：
 
 <!--en:b6f0d506-->
 MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本选项卡在 float64 下以步长 $h=10^{-4}$ 对反向模式梯度做中心差分来求值 $\mathbf{H}\mathbf{v}$：在 $\mathbf{x} = (1, -0.5, 2)^\top$ 与 $\mathbf{v} = (1, 0.5, -1)^\top$ 处返回 $(0.3571, 0.0514, -0.4085)^\top$，无需构造 $3 \times 3$ 矩阵即与 $\mathbf{p}\odot\mathbf{v} - \mathbf{p}(\mathbf{p}^\top\mathbf{v})$ 吻合。
@@ -668,22 +668,22 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
 [架构展望]{.kicker}
 
 <!--en:eedf1d6a-->
-- **对消失数值的精确求值**：若 50 层每层都将激活缩小为 $0.5\times$，反向模式自动微分能迅速而精确地算出 $0.5^{50} \approx 8.9 \times 10^{-16}$，但训练仍会停滞。
+- **对消失数值的精确求值**：若 50 层每层都将激活缩放 $0.5\times$，反向模式自动微分能迅速而精确地算出 $0.5^{50} \approx 8.9 \times 10^{-16}$，但训练仍会停滞。
 
 <!--en:d0f98d52-->
 - **架构补救措施**：要让 $\mathbf{J}_K \cdots \mathbf{J}_1$ 的奇异值保持在 $1$ 附近，需要 Xavier/He 初始化、LayerNorm/BatchNorm 以及残差跳跃连接。
 
 <!--en:6ba822ce-->
-::: {.slide title="概念检验：自动微分"}
+::: {.slide title="概念自测：自动微分"}
 
 <!--en:b6d9a92f-->
-[检验理解]{.kicker}
+[复习与练习]{.kicker}
 
 <!--en:2fa9c400-->
-检验你对前向与反向模式、检查点及隐式微分的掌握：
+检验对前向与反向模式、检查点及隐式微分的掌握：
 
 <!--en:247cb8b0-->
-1. **选择更廉价的模式**：假设编码器 $\mathbf{f} : \mathbb{R}^{3} \to \mathbb{R}^{1000}$ 将 3 个相机姿态参数映射为 1000 像素的渲染列，且我们需要其完整的 $1000 \times 3$ 雅可比矩阵 $\mathbf{J}$。前向模式与反向模式各需多少次扫描？
+1. **选择更廉价的模式**：假设编码器 $\mathbf{f} : \mathbb{R}^{3} \to \mathbb{R}^{1000}$ 将 3 个相机姿态参数映射为 1000 像素的渲染列，现求其完整的 $1000 \times 3$ 雅可比矩阵 $\mathbf{J}$。前向模式与反向模式各需多少次扫描？
 
 <!--en:b1d28632-->
 2. **激活检查点预算**：一个深层循环网络展开 $T = 10{,}000$ 个时间步。普通反向模式需要保存多少个中间状态？最优单级检查点实现的最小峰值内存 $2\sqrt{T}$ 是多少？
@@ -692,13 +692,13 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
 3. **伴随隐式求解**：在带有 $d = 5000$ 个正则化惩罚 $\lambda_j$ 的岭回归 $\mathbf{w}^\star(\boldsymbol{\lambda})$ 中，直接计算 $\partial\mathbf{w}^\star/\partial\boldsymbol{\lambda}$ 需要 $5000$ 次线性求解。使用 VJP 伴随路线计算标量验证损失 $V(\mathbf{w}^\star(\boldsymbol{\lambda}))$ 关于全部 $5000$ 个惩罚项的梯度，需要多少次线性求解？
 
 <!--en:27050d7c-->
-::: {.slide title="概念检验：自动微分（续）"}
+::: {.slide title="概念自测：自动微分（续）"}
 
 <!--en:b6d9a92f-2-->
-[检验理解]{.kicker}
+[复习与练习]{.kicker}
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:98a9757b-->
 1. 此处 $n = 3 \ll m = 1000$：**前向模式仅需 $3$ 次 JVP 扫描**（每个输入列 $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ 一次，且零磁带内存），而反向模式需要 $1000$ 次 VJP 扫描。
@@ -731,7 +731,7 @@ MXNet 缺少前向模式，且其二阶自动微分不支持 `exp`。因此本�
 | **梯度检查点** | 每 $s$ 步保存一次；重算长度为 $s$ 的片段 | 在 $s = \sqrt{T}$ 时将磁带内存从 $T$ 降至 $T/s + s = 2\sqrt{T}$（+1 次前向传播） |
 
 <!--en:4107acde-->
-| **前向套反向 HVP** | $\mathbf{H}\mathbf{v} = \mathbf{J}_{\nabla\ell}\mathbf{v} = \frac{d}{dt}\nabla\ell(\mathbf{x}+t\mathbf{v})\big|_{t=0}$ | 无需 $O(n^2)$ Hessian 存储，以 $O(1)$ 次扫描求精确 Hessian–向量积 |
+| **前向套反向 HVP** | $\mathbf{H}\mathbf{v} = \mathbf{J}_{\nabla\ell}\mathbf{v} = \frac{d}{dt}\nabla\ell(\mathbf{x}+t\mathbf{v})\big|_{t=0}$ | 无需 $O(n^2)$ 海森矩阵存储，以 $O(1)$ 次扫描求精确海森向量积 |
 
 <!--en:4e8aa0fe-->
 | **隐式微分** | $\mathbf{g}(\mathbf{x}^\star, \boldsymbol{\theta})=\mathbf{0}$ $\Rightarrow$ $(\frac{\partial\mathbf{g}}{\partial\mathbf{x}})^\top\mathbf{a} = \mathbf{u}$，$\nabla_{\boldsymbol{\theta}}\ell = -\mathbf{a}^\top\frac{\partial\mathbf{g}}{\partial\boldsymbol{\theta}}$ | 以 $1$ 次线性求解与 $O(1)$ 内存对收敛根求导 |

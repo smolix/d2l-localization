@@ -1,0 +1,12 @@
+- `facee8cb`: §6/§12.2: table caption must begin with ASCII ': '
+- `a6b90c4f`: §2.3: place Chinese full stop outside *...*
+- `42930edb`: §2.3: keep full-width parens outside **...**
+- `fcb77a4b`: §6: concise impersonal slide register (drop 我们)
+- `43892040`: §6: concise impersonal slide register (drop 我们)
+- `ad79f5b3`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `3d0bf752`: §6: concise impersonal slide register (drop 你)
+- `31ef847f`: §6: concise impersonal slide register (drop 你的)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `60d05002`: §2.3: move parenthetical outside **...**
+- `11d1870d`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `23db34b8`: §6: Concept Check answer header -> **答案**：

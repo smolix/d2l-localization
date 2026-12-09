@@ -1,0 +1,3 @@
+- `d646c5ec`: Harmonize 柯西–施瓦茨不等式 and logit in section summary; acknowledge math order
+- `7a60198c`: Harmonize logit per zh/style.md §3.1
+- `19742837`: Harmonize 柯西–施瓦茨 en dash and logit per zh/style.md §2.1 & §3.1

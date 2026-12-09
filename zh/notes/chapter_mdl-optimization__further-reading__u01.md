@@ -1,0 +1,6 @@
+- `02430e52`: Tier-1 eponym Fisher -> 费希尔 (§5.3) and remove unnecessary 请 in prose (§7.2)
+- `17086891`: Tier-1 Chebyshev -> 切比雪夫 (§5.3) and fix Stratum-B error 预处理 -> 预条件 for preconditioned CG (§7.1, §7.3 #17); Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `34a54772`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `1535d3a4`: Match glossary minibatches -> 小批量; Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `dda69add`: Tier-1 eponym Fisher -> 费希尔 (§5.3)
+- `a1e581a9`: Tier-1 eponym Fisher -> 费希尔 in mathematical terms while keeping quoted codebase label “Fisher” (§5.3)

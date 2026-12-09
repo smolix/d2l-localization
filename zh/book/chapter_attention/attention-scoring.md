@@ -1,8 +1,8 @@
 <!--en:eff35701-->
-# 注意力打分与掩码
+# 注意力评分与掩码
 
 <!--en:79bcc1ee-->
-在 :numref:`sec_attention-pooling` 中，注意力权重由输入空间欧氏距离上的固定高斯核决定。然而在序列模型中，相似度必须靠学习获得——寻找主语的动词需要的是扮演该句法角色的词，而非原始嵌入最接近的词。将软查找转化为可训练网络层会引出两个问题：该层应计算何种打分函数 $a(\mathbf{q}, \mathbf{k})$，以及哪些查询–键对应当被排除在查找之外？
+在 :numref:`sec_attention-pooling` 中，注意力权重由输入空间欧氏距离上的固定高斯核决定。然而在序列模型中，相似度必须靠学习获得——寻找主语的动词需要的是扮演该句法角色的词，而非原始嵌入最接近的词。将软查找转化为可训练网络层会引出两个问题：该层应计算何种评分函数 $a(\mathbf{q}, \mathbf{k})$，以及哪些查询–键对应当被排除在查找之外？
 
 <!--en:765f696d-->
 由于读取 $n = 1{,}024$ 个词元的单个头每条序列就要评估 $n^2 = 1{,}048{,}576$ 个查询–键对，打分必须开销低廉，并能干净地映射到矩阵乘法硬件上。此外，无效对——例如变长小批量中的填充词元，或自回归语言模型中的未来词元——必须在规范化前置零。
@@ -23,7 +23,7 @@
 早期的神经机器翻译模型转而采用单隐藏层多层感知机，称为*加性注意力* :cite:`Bahdanau.Cho.Bengio.2014`：
 
 <!--en:8f9827da-->
-其中 $\mathbf{W}_q \in \mathbb{R}^{r \times d_q}$、$\mathbf{W}_k \in \mathbb{R}^{r \times d_k}$ 为学得的矩阵，$\mathbf{w}_v \in \mathbb{R}^{r}$ 为权重向量。尽管加性打分与点积打分的渐近运算量相近（对 $n$ 个查询与 $m$ 个键分别为 $O(nmr)$ 对比 $O(nmd)$），但加性注意力必须物化一个 $n \times m \times r$ 的隐藏激活张量并按元素施加 $\tanh$。点积注意力则用单次矩阵乘法 $\mathbf{Q}\mathbf{K}^\top$ 即可算出全部 $n \times m$ 个得分。双线性得分的表达形式不如多层感知机一般，但当查询与键本身由学得的投影 $(\mathbf{W}_q \mathbf{q})^\top (\mathbf{W}_k \mathbf{k})$ 生成时，这一差别在实践中并无实质影响（另见练习 :exref:`ex_attention-scoring-additive-near-zero`）。
+其中 $\mathbf{W}_q \in \mathbb{R}^{r \times d_q}$、$\mathbf{W}_k \in \mathbb{R}^{r \times d_k}$ 为学得的矩阵，$\mathbf{w}_v \in \mathbb{R}^{r}$ 为权重向量。尽管加性评分与点积评分的渐近运算量相近（对 $n$ 个查询与 $m$ 个键分别为 $O(nmr)$ 对比 $O(nmd)$），但加性注意力必须物化一个 $n \times m \times r$ 的隐藏激活张量并按元素施加 $\tanh$。点积注意力则用单次矩阵乘法 $\mathbf{Q}\mathbf{K}^\top$ 即可算出全部 $n \times m$ 个得分。双线性得分的表达形式不如多层感知机一般，但当查询与键本身由学得的投影 $(\mathbf{W}_q \mathbf{q})^\top (\mathbf{W}_k \mathbf{k})$ 生成时，这一差别在实践中并无实质影响（另见练习 :exref:`ex_attention-scoring-additive-near-zero`）。
 
 <!--en:71931340-->
 还剩一个关键的缩放因子。设 $\mathbf{q}, \mathbf{k} \in \mathbb{R}^d$ 的各坐标为均值 $0$、方差 $1$ 的独立随机变量，则每一项 $q_j k_j$ 的均值为 $0$、方差为 $1$，于是总和 $\mathbf{q}^\top \mathbf{k}$ 的均值为 $0$、方差为 $d$（$d = 64$ 时标准差为 $8$）。为了防止大维度 $d$ 下的巨大点积把 softmax 推入梯度消失区间，:citet:`Vaswani.Shazeer.Parmar.ea.2017` 将其除以 $\sqrt{d}$ 以恢复单位方差，得到*缩放点积*得分：
@@ -65,7 +65,7 @@
 在 $\boldsymbol{\alpha}$ 趋近独热时收敛至零矩阵（练习 :exref:`ex_attention-scoring-softmax-jacobian`）。在饱和行中，反向传播到得分的梯度趋于消失，使未被选中的键在训练中难以重新获得权重。
 
 <!--en:347a7a9e-->
-我们可以在标准正态随机查询（$2{,}048$ 个查询，各自关注 $64$ 个随机键）上跨维度 $d \in \{4, \ldots, 512\}$ 度量这一效应，比较未缩放得分与按 $1/\sqrt{d}$ 缩放的得分。$64$ 个键上的均匀权重熵为 $\log 64 \approx 4.16$ 奈特，而独热分布的熵为 $0$。
+我们可以在服从标准正态分布的随机查询（$2{,}048$ 个查询，各自关注 $64$ 个随机键）上跨维度 $d \in \{4, \ldots, 512\}$ 度量这一效应，比较未缩放得分与按 $1/\sqrt{d}$ 缩放的得分。$64$ 个键上的均匀权重熵为 $\log 64 \approx 4.16$ 奈特，而独热分布的熵为 $0$。
 
 <!--en:8c243bad-->
 在对数轴上将头宽度 $d$ 从 $4$ 扫描至 $512$ 表明，未缩放点积注意力随 $d$ 增大迅速发生熵坍缩，而按 $1/\sqrt{d}$ 缩放在所有宽度上都能使注意力熵保持平直：
@@ -95,10 +95,10 @@
 这两种约束均由布尔*掩码*张量表示：当允许查询 $i$ 关注键 $j$ 时为 `True`。
 
 <!--en:f30dd2a1-->
-### 掩码 Softmax 操作
+### 掩蔽 softmax 操作
 
 <!--en:f87fde03-->
-为了保持稠密张量形状，*掩码 softmax* 在调用 `softmax` 之前把被排除的得分（`~mask`）替换为大负数。填充值的选择需兼顾不同浮点格式：
+为了保持稠密张量形状，*掩蔽 softmax* 在调用 `softmax` 之前把被排除的得分（`~mask`）替换为大负数。填充值的选择需兼顾不同浮点格式：
 
 <!--en:441091d6-->
 * 硬编码常数如 $-10^6$ 在 float16 中会上溢（其最大有限幅值为 $65{,}504$）。
@@ -155,7 +155,7 @@
 ### DotProductAttention 类
 
 <!--en:639f1439-->
-`DotProductAttention` 实现了 :eqref:`eq_softmax_QK_V`，支持可选掩码与注意力权重暂退（默认 $0.0$），并将最近一次的注意力权重保存在 `attention_weights` 中以便检查。
+`DotProductAttention` 实现了 :eqref:`eq_softmax_QK_V`，支持可选掩码与注意力权重暂退法（默认 $0.0$），并将最近一次的注意力权重保存在 `attention_weights` 中以便检查。
 
 <!--en:e3a903ad-->
 在 :numref:`subsec_attention-worked-example` 的向量上评估 `DotProductAttention`，精确复现了我们的手算结果：
@@ -164,7 +164,7 @@
 ### 匹配两个单词的字母
 
 <!--en:2cc0b42d-->
-为了观察无投影的内容匹配能区分什么、不能区分什么，我们为 `"attention"` 与 `"translation"` 中的每个不同字母分配随机标准正态嵌入 $\mathbf{e} \in \mathbb{R}^{32}$，并让 `"attention"` 的字母去查询 `"translation"` 的字母。相同字母的期望缩放得分为 $\mathbb{E}[\|\mathbf{e}\|^2]/\sqrt{32} = \sqrt{32} \approx 5.7$，而不同字母的期望得分为 $0$、具有单位方差。
+为了观察无投影的内容匹配能区分什么、不能区分什么，我们为 `"attention"` 与 `"translation"` 中的每个不同字母分配服从标准正态分布的随机嵌入 $\mathbf{e} \in \mathbb{R}^{32}$，并让 `"attention"` 的字母去查询 `"translation"` 的字母。相同字母的期望缩放得分为 $\mathbb{E}[\|\mathbf{e}\|^2]/\sqrt{32} = \sqrt{32} \approx 5.7$，而不同字母的期望得分为 $0$、具有单位方差。
 
 <!--en:a795a189-->
 三种行为尤为突出：
@@ -176,7 +176,7 @@
 2. 重复匹配（`a`、`t`、`n`）将权重均分到该字母在 `"translation"` 中的每一次出现上，因为纯内容键不含位置身份。
 
 <!--en:4c759120-->
-3. 未匹配查询（`e`）将概率质量分散到随机键上，因为即便没有相关键存在，softmax 权重之和也必须为一（在训练好的语言模型中，起始词元往往作为*注意力汇*吸收这些无处安放的质量，:cite:`Xiao.Tian.Chen.ea.2024`）。
+3. 未匹配查询（`e`）将概率质量分散到随机键上，因为即便没有相关键存在，softmax 权重之和也必须为一（在训练好的语言模型中，起始词元往往作为*注意力汇点*吸收这些无处安放的质量，:cite:`Xiao.Tian.Chen.ea.2024`）。
 
 <!--en:63642c6b-->
 ## 作为学得对齐的注意力
@@ -203,7 +203,7 @@
 ## 小结
 
 <!--en:a38a4d0f-->
-缩放点积打分 $a(\mathbf{q}, \mathbf{k}) = \mathbf{q}^\top \mathbf{k} / \sqrt{d}$ 舍去了高斯核的二次范数惩罚，用单次矩阵乘法 $\mathbf{Q}\mathbf{K}^\top$ 即可评估所有成对得分。除以 $\sqrt{d}$ 为单位方差输入保持单位得分方差，防止 softmax 随头宽度 $d$ 增大而饱和并导致得分梯度消失。序列填充与因果解码等结构约束通过布尔掩码施加并在逻辑与下组合，采用 `finfo(dtype).min` 配合显式空行置零以避免 `float16` 上溢与 `NaN` 传播。最后，纯内容键会在重复词元间均分注意力，而位置感知键则支持端到端学习序列对齐。
+缩放点积评分 $a(\mathbf{q}, \mathbf{k}) = \mathbf{q}^\top \mathbf{k} / \sqrt{d}$ 舍去了高斯核的二次范数惩罚，用单次矩阵乘法 $\mathbf{Q}\mathbf{K}^\top$ 即可评估所有成对得分。除以 $\sqrt{d}$ 为单位方差输入保持单位得分方差，防止 softmax 随头宽度 $d$ 增大而饱和并导致得分梯度消失。序列填充与因果解码等结构约束通过布尔掩码施加并在逻辑与下组合，采用 `finfo(dtype).min` 配合显式空行置零以避免 `float16` 上溢与 `NaN` 传播。最后，纯内容键会在重复词元间均分注意力，而位置感知键则支持端到端学习序列对齐。
 
 <!--en:2294243a-->
 ## 练习
@@ -215,7 +215,7 @@
     1. $\mathbf{b}_q$ 通过四项中的哪一项影响权重？它能表达无偏置得分所不能表达的何种键偏好？
 
 <!--en:32df9b25-->
-1. [code] **Softmax 雅可比矩阵**。`jacobian_norm` 度量雅可比矩阵 :eqref:`eq_softmax-jacobian` 的 Frobenius 范数。
+1. [code] **softmax 雅可比矩阵**。`jacobian_norm` 度量雅可比矩阵 :eqref:`eq_softmax-jacobian` 的 Frobenius 范数。
     1. 由 :eqref:`eq_attn-scoring-alpha` 推导 :eqref:`eq_softmax-jacobian`，证明对有限得分其零空间由全一向量张成，并在随机得分向量上用自动微分检验该公式。
     1. 计算权重均匀分布在 $m$ 个键中的 $k$ 个键上时的范数，找出使其最大化的 $k$，并通过采样随机权重向量确认无一超过该最大值。据此解释为何前文表格中未缩放范数从 $d = 4$ 升至 $d = 16$ 后又下降。
    :exlabel:`ex_attention-scoring-softmax-jacobian`
@@ -223,7 +223,7 @@
 <!--en:d9a976bb-->
 1. **全掩码行**。`masked_softmax` 用该数据类型的最小有限负值覆盖被排除得分，随后将没有有效键的查询行置零。
     1. 构造一行四个全被排除的得分。分别在 float16 中填入 $-10^6$、在 float32 中填入 $-\infty$ 以及在 float32 中填入 `finfo(dtype).min`，不经 `masked_softmax` 末尾的置零步骤而直接施加框架的 softmax。报告各自结果，并顺着减去行最大值的过程追踪成因。
-    1. 在查询、键与值均来自同一序列的自注意力层中，设某个填充位置的查询没有有效键（正如 :numref:`subsec_composing-masks` 的复合掩码可能造成的那样），且被排除得分被覆盖为 $-\infty$，从而该位置输出为 NaN。即便该输出被丢弃，且下一层注意力中每个有效查询都排除了该填充位置作为键，解释为何该 NaN 仍会污染该序列下一层所有有效位置的输出。
+    1. 在查询、键和值均来自同一序列的自注意力层中，设某个填充位置的查询没有有效键（正如 :numref:`subsec_composing-masks` 的复合掩码可能造成的那样），且被排除得分被覆盖为 $-\infty$，从而该位置输出为 NaN。即便该输出被丢弃，且下一层注意力中每个有效查询都排除了该填充位置作为键，解释为何该 NaN 仍会污染该序列下一层所有有效位置的输出。
 
 <!--en:f8004b14-->
 1. **复合掩码**。:numref:`subsec_composing-masks` 用逻辑与组合掩码，并提醒单独无害的掩码组合后可能使某些查询不剩有效键。宽度为 $w$ 的因果滑动窗口允许位置 $t$ 的查询关注位置 $t - w + 1, \ldots, t$ 的键。
@@ -251,15 +251,15 @@
 <!--en:c83eee72-->
 1. [code] **对齐变体**。● :numref:`subsec_learned-alignment` 中的 `ToyAligner` 依靠每个输出位置一个学得查询以及同时携带词元与位置的键来学习置换 $\pi$。
     1. 从键中移除独热位置，使其仅依赖词元。训练前预测输出位置 $j$ 是否仍能将权重落在 $\pi(j)$ 上，以及模型大致能达到多少准确率；随后训练并对比。将结果与 :numref:`subsec_cross-attention-alignment` 中的字母示例联系起来。
-    1. 将得分替换为加性规则 :eqref:`eq_additive-attn`，比较两种模型达到 $99\%$ 准确率所需的步数。训练前，利用练习 :exref:`ex_attention-scoring-additive-near-zero` 预测加性模型在投影初始化较小时的起步表现，并加以检验。
-    1. 令查询与键的宽度 $d \in \{16, 256, 1024\}$ 且采用标准正态初始化，分别在有无 $1/\sqrt{d}$ 因子下训练。将训练曲线与初始化时的权重熵联系起来。
+    1. 将得分替换为加性规则 :eqref:`eq_additive-attn`，比较两种模型达到 $99\%$ 准确率所需的步数。训练前，利用练习 :exref:`ex_attention-scoring-additive-near-zero` 预测加性模型在投影初始化较小时的起步表现，并检验该预测。
+    1. 令查询与键的宽度 $d \in \{16, 256, 1024\}$ 且采用标准正态分布初始化，分别在有无 $1/\sqrt{d}$ 因子下训练。将训练曲线与初始化时的权重熵联系起来。
     1. 证明 `ToyAligner` 无法学习依赖词元的重排，例如仅当首词元属于指定词表子集时才交换相邻两词元。（提示：其得分是所有位置共享的词元项加上位置项；比较相邻两者的得分。）说明查询或键需要依赖什么才能实现此类重排。
 
 <!--en:647c3ed8-->
 [讨论](https://d2l.discourse.group/t/36769)
 
 <!--en:6eabebea-->
-注意力打分函数、缩放点积与掩码<br>**点积对比加性打分 · 1/√d 方差缩放 · softmax 雅可比矩阵 · 布尔掩码代数 · 学得的对齐**
+注意力评分函数、缩放点积与掩码<br>**点积对比加性评分 · 1/√d 方差缩放 · softmax 雅可比矩阵 · 布尔掩码代数 · 学得的对齐**
 
 <!--en:12f3d0f5-->
 ::: {.slide title="可训练注意力层的两项要求"}
@@ -336,13 +336,13 @@
 - **缩放的效果**：省略 $1/2$ 缩放因子会将 $\mathbf{q}_1$ 在 $\mathbf{k}_1$ 上的权重从 $0.787$ 锐化至 $0.965$。
 
 <!--en:20344e8d-->
-::: {.slide title="Softmax 饱和与 Softmax 雅可比矩阵"}
+::: {.slide title="softmax 饱和与雅可比矩阵"}
 
 <!--en:1edfba85-->
 [梯度动力学]{.kicker}
 
 <!--en:8dd8a272-->
-- **对称 Softmax 雅可比矩阵**：
+- **对称 softmax 雅可比矩阵**：
   $$\frac{\partial \boldsymbol{\alpha}}{\partial \mathbf{a}} = \mathrm{diag}(\boldsymbol{\alpha}) - \boldsymbol{\alpha}\boldsymbol{\alpha}^\top$$
 
 <!--en:2ec8c15e-->
@@ -355,10 +355,10 @@
 ::: {.slide title="跨头宽度度量熵坍缩"}
 
 <!--en:63718f6d-->
-[实证验证]{.kicker}
+[实验验证]{.kicker}
 
 <!--en:06c69923-->
-- **实验设定**：$2{,}048$ 个标准正态查询在宽度 $d \in \{4, \ldots, 512\}$ 上关注 $m = 64$ 个标准正态键。
+- **实验设定**：$2{,}048$ 个标准正态分布查询在宽度 $d \in \{4, \ldots, 512\}$ 上关注 $m = 64$ 个标准正态分布键。
 
 <!--en:0fcbacf4-->
 - **缩放不变性**：加上 $1/\sqrt{d}$ 后，权重熵在全部宽度上平稳保持在 $\log 64 - \frac{1}{2} \approx 3.66$ 奈特附近（有效键池 $\approx 39$ 个键）。
@@ -400,7 +400,7 @@
 - 形状为 `(queries, keys)` 的下三角布尔矩阵排除了全部 $n(n-1)/2$ 个上三角未来对。
 
 <!--en:9d84bd89-->
-::: {.slide title="陷阱：为掩码 softmax 选取填充值"}
+::: {.slide title="陷阱：为掩蔽 softmax 选取填充值"}
 
 <!--en:15f6abbb-->
 [浮点风险]{.kicker}
@@ -415,7 +415,7 @@
 - **`finfo(dtype).min` + 置零**：在 `float16`、`bfloat16` 与 `float32` 中将排除项指数安全下溢为 `0.0`，同时用 `where(mask.any(-1))` 干净地将空行置零。
 
 <!--en:62edf891-->
-::: {.slide title="实现安全的掩码 Softmax 与填充掩码"}
+::: {.slide title="安全实现掩蔽 softmax 与填充掩码"}
 
 <!--en:ce0f4436-->
 [实现]{.kicker}
@@ -474,7 +474,7 @@
 ![小批量缩放点积注意力中的张量形状。](../img/mdl-attention-shapes.svg){.nostretch width=100%}
 
 <!--en:1b29bfcf-->
-::: {.slide title="DotProductAttention 模块"}
+::: {.slide title="点积注意力模块实现"}
 
 <!--en:f18ec381-->
 [模块实现]{.kicker}
@@ -510,7 +510,7 @@
 - **重复匹配（`a`、`t`、`n`）**：在所有副本间*均分*权重——纯内容无法区分位置。
 
 <!--en:21bc5566-->
-- **未匹配查询（`e`）**：被迫和为 $1$，将质量分散至随机键（这正是大语言模型中**注意力汇**的成因）。
+- **未匹配查询（`e`）**：被迫和为 $1$，将质量分散至随机键（这正是大语言模型中**注意力汇点**的成因）。
 
 <!--en:0c81e89e-->
 ::: {.slide title="端到端学习序列对齐"}
@@ -555,10 +555,10 @@
 ::: {.slide title="概念自测：缩放、掩码与不变性"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:5cdb4b26-->
-检验你对缩放点积打分与布尔掩码的理解：
+检验对缩放点积评分与布尔掩码的理解：
 
 <!--en:8d24e785-->
 1. **无缩放时的得分比**：在宽度 $d = 64$ 的头中，两个键的原始点积得分相差一个标准差（$\Delta = \sqrt{64} = 8$）。不加 $1/\sqrt{d}$ 与加上 $1/\sqrt{d}$ 时，它们的 softmax 权重之比分别是多少？
@@ -567,7 +567,7 @@
 2. **仿射键偏置不变性**：设键由仿射层 $\mathbf{k}_i = \mathbf{W}_k \mathbf{y}_i + \mathbf{b}_k$ 生成。为何偏置向量 $\mathbf{b}_k$ 在点积注意力中的梯度恒为零（$\nabla_{\mathbf{b}_k} \mathcal{L} = \mathbf{0}$）？
 
 <!--en:d823655e-->
-3. **窗口 + 填充复合风险**：设序列 2 在填充后长度为 $6$ 的张量中有效长度为 $3$，我们施加 `padding_mask & sliding_window(w=2)`。查询位置 $i = 5$ 的掩码行会发生什么？
+3. **窗口 + 填充复合风险**：设序列 2 在填充后长度为 $6$ 的张量中有效长度为 $3$，施加 `padding_mask & sliding_window(w=2)`。查询位置 $i = 5$ 的掩码行会发生什么？
 
 <!--en:557b98b6-->
 **答案**：
@@ -585,13 +585,13 @@
 ::: {.slide title="小结：注意力打分与掩码"}
 
 <!--en:c5a222f8-->
-[本节要点]{.kicker}
+[核心要点]{.kicker}
 
 <!--en:0f5d90b3-->
 - **缩放点积（$\mathbf{q}^\top\mathbf{k} / \sqrt{d}$）**：单次 GEMM（$2nmd$ 浮点运算）即可评估全部 $n \times m$ 对，同时保持 $\textrm{Var}(a) = 1$，防止 softmax 雅可比矩阵 $\mathrm{diag}(\boldsymbol{\alpha}) - \boldsymbol{\alpha}\boldsymbol{\alpha}^\top$ 消失。
 
 <!--en:a9850760-->
-- **加性打分**：通过 $\mathbf{w}_v^\top \tanh(\mathbf{W}_q\mathbf{q} + \mathbf{W}_k\mathbf{k})$ 处理 $d_q \neq d_k$，但付出 $O(nmr)$ 内存代价。
+- **加性评分**：通过 $\mathbf{w}_v^\top \tanh(\mathbf{W}_q\mathbf{q} + \mathbf{W}_k\mathbf{k})$ 处理 $d_q \neq d_k$，但付出 $O(nmr)$ 内存代价。
 
 <!--en:e82be382-->
 - **安全掩码代数**：以布尔 `&` 组合填充与因果掩码，并在 softmax 前填充被禁止的得分。

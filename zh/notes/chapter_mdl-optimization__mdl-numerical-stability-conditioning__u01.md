@@ -1,0 +1,4 @@
+- `31669e4b`: Convert verbal '17 million' -> '1700 万' per zh/style.md §4
+- `012e7947`: Trim empty 做出了相反的权衡 -> 采取了相反的权衡 (§1.2/§7.2)
+- `3fb63396`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `128cf7f9`: Trim empty 进行正则化 -> 正则化 (§6/§7.2)

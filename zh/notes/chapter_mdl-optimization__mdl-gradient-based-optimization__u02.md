@@ -1,0 +1,4 @@
+- `4f4ad9d4`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `65536caa`: Fix 缩小 \epsilon 倍 -> 缩至原来的 \epsilon (§4)
+- `2d254bb2`: Avoid 配方 for recipe (decisions.md)
+- `733f0037`: Trim empty 进行对照 -> 对照 (§1.2/§7.2)

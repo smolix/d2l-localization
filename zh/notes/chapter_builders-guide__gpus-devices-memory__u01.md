@@ -1,0 +1,3 @@
+- `9e7663db`: Layer 1: eliminate unmotivated passive 被 (§1.2)
+- `b739f97d`: Layer 2: place full-width parenthetical outside **...** bold delimiters (§12.4)
+- `f836778e`: Layer 1: remove slide pronoun 我们的 (§7.2) and tighten phrasing

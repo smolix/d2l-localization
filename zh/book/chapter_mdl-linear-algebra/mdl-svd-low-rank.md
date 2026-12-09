@@ -23,10 +23,10 @@
 在 :numref:`sec_linear-algebra` 中，我们看到对称矩阵 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 将单位圆映射为椭圆，其半轴沿特征向量 $(1,1)$ 与 $(-1,1)$ 方向，半轴长分别为 3 与 1。令人称奇的是，*非对称*矩阵同样将单位圆映射为椭圆（若矩阵奇异，则压扁为一条线段），我们很快就会证明这一点。区别在于，映射到椭圆轴上的正交输入方向不再是椭圆轴本身；相反，输入空间与输出空间各有一套标准正交标架，奇异值分解正是同时给出这两套标架。
 
 <!--en:58ba3010-->
-**定理（奇异值分解）**。*任意实 $m\times n$ 矩阵 $\mathbf{A}$ 都可写作*
+**定理**（奇异值分解）。*任意实 $m\times n$ 矩阵 $\mathbf{A}$ 都可写作*
 
 <!--en:065d86f6-->
-*其中 $\mathbf{U}\in\mathbb{R}^{m\times m}$ 与 $\mathbf{V}\in\mathbb{R}^{n\times n}$ 为正交矩阵（$\mathbf{U}^\top\mathbf{U}=\mathbf{I}$，$\mathbf{V}^\top\mathbf{V}=\mathbf{I}$），而 $\boldsymbol{\Sigma}\in\mathbb{R}^{m\times n}$ 除主对角线上的非负元素 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_{\min(m,n)}\ge0$ 外其余元素皆为零*。$\mathbf{V}$ 的各列 $\mathbf{v}_i$ 称为*右奇异向量*，$\mathbf{U}$ 的各列 $\mathbf{u}_i$ 称为*左奇异向量*，对角元素 $\sigma_i$ 称为*奇异值*。
+*其中 $\mathbf{U}\in\mathbb{R}^{m\times m}$ 与 $\mathbf{V}\in\mathbb{R}^{n\times n}$ 为正交矩阵（$\mathbf{U}^\top\mathbf{U}=\mathbf{I}$，$\mathbf{V}^\top\mathbf{V}=\mathbf{I}$），而 $\boldsymbol{\Sigma}\in\mathbb{R}^{m\times n}$ 除主对角线上的非负元素 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_{\min(m,n)}\ge0$ 外其余元素皆为零。*$\mathbf{V}$ 的各列 $\mathbf{v}_i$ 称为*右奇异向量*，$\mathbf{U}$ 的各列 $\mathbf{u}_i$ 称为*左奇异向量*，对角元素 $\sigma_i$ 称为*奇异值*。
 
 <!--en:5901abc9-->
 从几何上看，*任意*矩阵——无论形状如何——都只是一次正交变换、接一次对角拉伸、再接第二次正交变换。写出 $\mathbf{A}\mathbf{V}=\mathbf{U}\boldsymbol{\Sigma}$ 并读出第 $i$ 列，即可清晰看到它在每个方向上的作用：
@@ -56,10 +56,10 @@
 在 $n$ 维空间中，同样的三个阶段将单位球面变形为半轴为向量 $\sigma_i\mathbf{u}_i$ 的椭球。若只有 $r<n$ 个输入方向具有正奇异值，其余 $n-r$ 个方向便坍缩为零，其像是位于 $\mathbf{u}_1,\ldots,\mathbf{u}_r$ 张成空间内的扁平 $r$ 维椭球。
 
 <!--en:7671f562-->
-**紧凑形式与瘦形式**。设 $r$ 为正奇异值的个数（在 :numref:`subsec_mdl-svd-subspaces` 中我们将验证 $r$ 恰好等于 $\mathbf{A}$ 的秩）。$\boldsymbol{\Sigma}$ 中超出前 $r$ 行和列的所有元素均为零，因此与之配对的奇异向量对乘积毫无贡献。去掉这些零元素即得*紧凑 SVD*：$\mathbf{A}=\mathbf{U}_r\boldsymbol{\Sigma}_r\mathbf{V}_r^\top$，其中 $\mathbf{U}_r\in\mathbb{R}^{m\times r}$ 与 $\mathbf{V}_r\in\mathbb{R}^{n\times r}$ 保存前 $r$ 个奇异向量，$\boldsymbol{\Sigma}_r=\operatorname{diag}(\sigma_1,\ldots,\sigma_r)$。介于完整形式与紧凑形式之间的是*瘦 SVD*，即数值库按需返回的默认约简形式：它在 $\mathbf{U}$ 与 $\mathbf{V}$ 中保留 $\min(m,n)$ 列，并在 $r<\min(m,n)$ 时仍记录零奇异值。对秩为 2 的 $3\times2$ 矩阵，完整因子的形状为 $3\times3$、$3\times2$ 和 $2\times2$，而瘦因子的形状为 $3\times2$、$2\times2$ 和 $2\times2$（此处因矩阵列满秩，瘦形式与紧凑 SVD 一致）。只要矩阵非方阵，完整形式与瘦形式便不同；只要矩阵亏秩，瘦形式与紧凑形式便不同。:numref:`fig_mdl-la-svd-forms` 绘制了一个秩为 3 的 $6\times4$ 矩阵，此时三种形式各不相同。
+**紧凑形式与瘦形式**。设 $r$ 为正奇异值的个数（在 :numref:`subsec_mdl-svd-subspaces` 中我们将验证 $r$ 恰好等于 $\mathbf{A}$ 的秩）。$\boldsymbol{\Sigma}$ 中超出前 $r$ 行和列的所有元素均为零，因此与之配对的奇异向量对乘积毫无贡献。去掉这些零元素即得*紧凑 SVD*：$\mathbf{A}=\mathbf{U}_r\boldsymbol{\Sigma}_r\mathbf{V}_r^\top$，其中 $\mathbf{U}_r\in\mathbb{R}^{m\times r}$ 与 $\mathbf{V}_r\in\mathbb{R}^{n\times r}$ 保存前 $r$ 个奇异向量，$\boldsymbol{\Sigma}_r=\operatorname{diag}(\sigma_1,\ldots,\sigma_r)$。介于完整形式与紧凑形式之间的是*瘦 SVD*，即数值库按需返回的默认约简形式：它在 $\mathbf{U}$ 与 $\mathbf{V}$ 中保留 $\min(m,n)$ 列，并在 $r<\min(m,n)$ 时仍记录零奇异值。对秩为 2 的 $3\times2$ 矩阵，完整因子的形状为 $3\times3$、$3\times2$ 和 $2\times2$，而瘦因子的形状为 $3\times2$、$2\times2$ 和 $2\times2$（此处因矩阵列满秩，瘦形式与紧凑 SVD 一致）。只要矩阵非方阵，完整形式与瘦形式便不同；只要矩阵秩亏，瘦形式与紧凑形式便不同。:numref:`fig_mdl-la-svd-forms` 绘制了一个秩为 3 的 $6\times4$ 矩阵，此时三种形式各不相同。
 
 <!--en:3e459e71-->
-![秩为 $r$ 的 $m\times n$ 矩阵各 SVD 因子的形状，按 $m=6$、$n=4$、$r=3$ 的比例绘制：(a) 完整形式，(b) 瘦形式，(c) 紧凑形式，以及 (d) $r$ 个秩 1 项的并矢和。$\boldsymbol{\Sigma}$ 对角线上的实心方格为正奇异值，虚线方格为零奇异值。$\mathbf{U}$ 与 $\mathbf{V}^\top$ 的虚线部分只与 $\boldsymbol{\Sigma}$ 中的零相乘，因此更小的形式可以省去其中一部分而不改变乘积。](../img/mdl-la-svd-forms.svg)
+![秩为 $r$ 的 $m\times n$ 矩阵各 SVD 因子的形状，按 $m=6$、$n=4$、$r=3$ 的比例绘制：（a）完整形式，（b）瘦形式，（c）紧凑形式，以及（d）$r$ 个秩 1 项的并矢和。$\boldsymbol{\Sigma}$ 对角线上的实心方格为正奇异值，虚线方格为零奇异值。$\mathbf{U}$ 与 $\mathbf{V}^\top$ 的虚线部分只与 $\boldsymbol{\Sigma}$ 中的零相乘，因此更小的形式可以省去其中一部分而不改变乘积。](../img/mdl-la-svd-forms.svg)
 
 <!--en:d0680536-->
 **并矢和**。将紧凑 SVD 按列乘行展开，便把 $\mathbf{A}$ 写作秩 1 矩阵（常称*并矢*）的加权和：
@@ -71,10 +71,10 @@
 ### 存在性
 
 <!--en:4670fa6f-->
-$\sigma_i$、$\mathbf{v}_i$ 与 $\mathbf{u}_i$ 从何而来，输出方向又为何恰好标准正交？:numref:`subsec_mdl-spectral-theorem` 的谱定理保证每个对称矩阵都有实特征值与标准正交特征基。我们可以将其应用于 *Gram 矩阵* $\mathbf{A}^\top\mathbf{A}$——即 $\mathbf{A}$ 各列之间点积构成的 $n\times n$ 矩阵。它既对称又半正定（:numref:`subsec_mdl-psd`），因为对任意向量 $\mathbf{x}$ 都有 $\mathbf{x}^\top\mathbf{A}^\top\mathbf{A}\mathbf{x}=\|\mathbf{A}\mathbf{x}\|^2\ge0$。
+$\sigma_i$、$\mathbf{v}_i$ 与 $\mathbf{u}_i$ 从何而来，输出方向又为何恰好标准正交？:numref:`subsec_mdl-spectral-theorem` 的谱定理保证每个对称矩阵都有实特征值与标准正交特征向量基。我们可以将其应用于 *Gram 矩阵* $\mathbf{A}^\top\mathbf{A}$——即 $\mathbf{A}$ 各列之间点积构成的 $n\times n$ 矩阵。它既对称又半正定（:numref:`subsec_mdl-psd`），因为对任意向量 $\mathbf{x}$ 都有 $\mathbf{x}^\top\mathbf{A}^\top\mathbf{A}\mathbf{x}=\|\mathbf{A}\mathbf{x}\|^2\ge0$。
 
 <!--en:7a0e69fe-->
-**:eqref:`eq_mdl-svd` 的证明（存在性）**。由谱定理，$\mathbf{A}^\top\mathbf{A}$ 拥有标准正交特征向量基 $\mathbf{v}_1,\ldots,\mathbf{v}_n$，对应特征值 $\lambda_1\ge\cdots\ge\lambda_n$。每个特征值都非负，因为 $\lambda_i=\mathbf{v}_i^\top\mathbf{A}^\top\mathbf{A}\mathbf{v}_i=\|\mathbf{A}\mathbf{v}_i\|^2$。定义
+**:eqref:`eq_mdl-svd` 的证明**（存在性）。由谱定理，$\mathbf{A}^\top\mathbf{A}$ 拥有标准正交特征向量基 $\mathbf{v}_1,\ldots,\mathbf{v}_n$，对应特征值 $\lambda_1\ge\cdots\ge\lambda_n$。每个特征值都非负，因为 $\lambda_i=\mathbf{v}_i^\top\mathbf{A}^\top\mathbf{A}\mathbf{v}_i=\|\mathbf{A}\mathbf{v}_i\|^2$。定义
 
 <!--en:41a4e115-->
 因此奇异值是 Gram 矩阵特征值的平方根，$r$ 为其中正特征值的个数。对每个 $i\le r$，令 $\mathbf{u}_i = \mathbf{A}\mathbf{v}_i/\sigma_i$。最关键的一步检验是这些推前得到的向量自动标准正交，这直接源于 $\mathbf{v}_j$ 是 $\mathbf{A}^\top\mathbf{A}$ 的特征向量且 $\mathbf{v}_i$ 标准正交：
@@ -83,7 +83,7 @@ $\sigma_i$、$\mathbf{v}_i$ 与 $\mathbf{u}_i$ 从何而来，输出方向又为
 由此，输入标架的标准正交性经由 $\mathbf{A}^\top\mathbf{A}$ 直接传递到了输出标架。接着核对维度。由于这 $r$ 个标准正交向量 $\mathbf{u}_1,\ldots,\mathbf{u}_r$ 位于 $\mathbb{R}^m$ 中，有 $r\le m$；又因特征值总数为 $n$，有 $r\le n$；因此 $r\le\min(m,n)$，且对所有 $i>r$ 有 $\lambda_i=0$。将 $\mathbf{u}_1,\ldots,\mathbf{u}_r$ 扩充为 $\mathbb{R}^m$ 的一组标准正交基 $\mathbf{u}_1,\ldots,\mathbf{u}_m$（例如对任意扩充施行 Gram–Schmidt 正交化）。对 $r<i\le n$，$\|\mathbf{A}\mathbf{v}_i\|^2=\lambda_i=0$，因此 $\mathbf{A}\mathbf{v}_i=\mathbf{0}$。逐列比较 $\mathbf{A}\mathbf{V}$ 与 $\mathbf{U}\boldsymbol{\Sigma}$：对 $i\le\min(m,n)$，$\mathbf{U}\boldsymbol{\Sigma}$ 的第 $i$ 列为 $\sigma_i\mathbf{u}_i$（当 $i>r$ 时为零），而对 $i>m$（此时 $\boldsymbol{\Sigma}$ 无对角元）为 $\mathbf{0}$。无论哪种情形，$\mathbf{A}\mathbf{V}$ 的第 $i$ 列都与 $\mathbf{U}\boldsymbol{\Sigma}$ 的第 $i$ 列一致。因此 $\mathbf{A}\mathbf{V}=\mathbf{U}\boldsymbol{\Sigma}$，右乘 $\mathbf{V}^\top=\mathbf{V}^{-1}$ 即得 $\mathbf{A}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$。$\blacksquare$
 
 <!--en:9d92fdeb-->
-这个证明本身就是一套计算配方：将对称矩阵 $\mathbf{A}^\top\mathbf{A}$ 对角化，对特征值开方得到奇异值，再把特征向量经 $\mathbf{A}$ 映射过去即得左奇异向量。
+这个证明本身也给出了计算流程：将对称矩阵 $\mathbf{A}^\top\mathbf{A}$ 对角化，对特征值开方得到奇异值，再把特征向量经 $\mathbf{A}$ 映射过去即得左奇异向量。
 
 <!--en:44f04639-->
 让我们手算一遍错切矩阵，看清每一步操作。对 $\mathbf{T}=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$，其 Gram 矩阵为 $\mathbf{T}^\top\mathbf{T}=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$。它的迹为 3、行列式为 1，因此特征多项式为 $\lambda^2-3\lambda+1$，特征值为 $(3\pm\sqrt5)/2$。引入满足 $\varphi^2=\varphi+1$ 的黄金比例 $\varphi=(1+\sqrt5)/2$，这两个特征值优雅地化简为 $\varphi^2$ 与 $\varphi^{-2}$。因此奇异值为 $\sigma_1=\varphi\approx1.618$ 与 $\sigma_2=1/\varphi\approx0.618$，二者之积为 $1=|\det\mathbf{T}|$。
@@ -95,13 +95,13 @@ $\sigma_i$、$\mathbf{v}_i$ 与 $\mathbf{u}_i$ 从何而来，输出方向又为
 几何上，错切先将平面旋转 $-58.3^\circ$，再沿 $x$ 轴拉伸 $1.618$ 倍、沿 $y$ 轴拉伸 $0.618$ 倍，最后仅转回 $31.7^\circ$。两角之和为 $90^\circ$，因为 $\mathbf{u}_1$ 只是把 $\mathbf{v}_1$ 的两个坐标互换，这反映了交换矩阵 $\mathbf{J}=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ 下的对称性 $\mathbf{T}^\top=\mathbf{J}\mathbf{T}\mathbf{J}$。
 
 <!--en:36678fdf-->
-NumPy 的 `np.linalg.svd` 是否与我们的手算结果一致？由于奇异向量仅在符号意义下唯一（:numref:`subsec_mdl-svd-uniqueness`），下面的代码单元将错切矩阵存为 `A`，并先固定符号使 $\mathbf{u}_1$ 位于第一象限且 $\mathbf{U}$ 为纯旋转矩阵。
+NumPy 的 `np.linalg.svd` 是否与上述手算结果一致？由于奇异向量仅在符号意义下唯一（:numref:`subsec_mdl-svd-uniqueness`），下面的代码单元将错切矩阵存为 `A`，并先固定符号使 $\mathbf{u}_1$ 位于第一象限且 $\mathbf{U}$ 为纯旋转矩阵。
 
 <!--en:1e2c6b65-->
 完全吻合：数值库返回的正是 $\varphi$、$1/\varphi$ 以及 :eqref:`eq_mdl-shear-svd` 中的两个旋转矩阵。
 
 <!--en:88c7593a-->
-同样的构造对长方形矩阵原封不动地适用。考虑行分别为 $(3,1)$、$(1,3)$ 和 $(0,2)$ 的 $3\times2$ 矩阵。它的 Gram 矩阵为 $\left(\begin{smallmatrix}10&6\\6&14\end{smallmatrix}\right)$，特征值为 $12\pm\sqrt{40}$。下一个代码单元直接执行证明中的三步（求 $\mathbf{A}^\top\mathbf{A}$ 的特征向量、开方，以及 $\mathbf{u}_i=\mathbf{A}\mathbf{v}_i/\sigma_i$），并与 `np.linalg.svd` 的结果对比。
+同样的构造对矩形矩阵原封不动地适用。考虑行分别为 $(3,1)$、$(1,3)$ 和 $(0,2)$ 的 $3\times2$ 矩阵。它的 Gram 矩阵为 $\left(\begin{smallmatrix}10&6\\6&14\end{smallmatrix}\right)$，特征值为 $12\pm\sqrt{40}$。下一个代码单元直接执行证明中的三步（求 $\mathbf{A}^\top\mathbf{A}$ 的特征向量、开方，以及 $\mathbf{u}_i=\mathbf{A}\mathbf{v}_i/\sigma_i$），并与 `np.linalg.svd` 的结果对比。
 
 <!--en:7c62d6a9-->
 两条路径都得到 $\sigma_1=\sqrt{12+\sqrt{40}}\approx4.281$ 与 $\sigma_2=\sqrt{12-\sqrt{40}}\approx2.382$。正如证明所保证的那样，推前得到的向量 $\mathbf{u}_i$ 自动标准正交，且 $\mathbf{U}$ 与 $\mathbf{V}$ 在符号意义下均与库输出一致。
@@ -122,7 +122,7 @@ NumPy 的 `np.linalg.svd` 是否与我们的手算结果一致？由于奇异向
 * 对 $\sigma=0$，零空间向量 $\mathbf{v}_{r+1},\ldots,\mathbf{v}_n$ 与左零空间向量 $\mathbf{u}_{r+1},\ldots,\mathbf{u}_m$ 可以彼此完全独立地旋转，因为它们不出现在并矢和 :eqref:`eq_mdl-svd-dyadic` 中。
 
 <!--en:c52651fe-->
-这种自由度解释了为什么两个数值库——甚至同一个库在两台不同机器上——可能返回符号相反的奇异向量，也解释了为什么我们的代码单元在打印向量前都会先固定符号约定。
+这种自由度解释了为什么两个数值库——甚至同一个库在两台不同机器上——可能返回符号相反的奇异向量，也解释了为什么本章代码单元在打印向量前都会先固定符号约定。
 
 <!--en:96cb4a17-->
 除了分解 $\mathbf{A}$ 之外，最大奇异值还有直接的几何含义：它是 $\mathbf{A}$ 拉伸任意单位向量的最大倍数，
@@ -140,10 +140,10 @@ NumPy 的 `np.linalg.svd` 是否与我们的手算结果一致？由于奇异向
 两个式子都是对称特征分解：右奇异向量是 $\mathbf{A}^\top\mathbf{A}$ 的特征向量，左奇异向量是 $\mathbf{A}\mathbf{A}^\top$ 的特征向量，而平方 $\sigma_i^2$ 是两个 Gram 矩阵共享的非零特征值。当 $\mathbf{A}$ 为对称半正定矩阵时，其 SVD 与特征分解完全重合，且 $\mathbf{U}=\mathbf{V}$。
 
 <!--en:e2f37a27-->
-但对其他任意矩阵，两种分解并不相同，把奇异值等同于特征值模长是一个常见误区。以本章贯穿示例矩阵 $\mathbf{A}=\left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ 为例，其特征值为 $2\pm i$，模长均为 $\sqrt5\approx2.236$（:numref:`sec_mdl-eigendecompositions`）。而其 Gram 矩阵 $\mathbf{A}^\top\mathbf{A}=\left(\begin{smallmatrix}2&-1\\-1&13\end{smallmatrix}\right)$ 的迹为 15、行列式为 25，给出 $\sigma_{1,2}^2=(15\pm5\sqrt5)/2$，从而 $\sigma_{1,2}=(5\pm\sqrt5)/2\approx3.618,\,1.382$，与 $2.236$ 相去甚远。不过，对每个方阵，有一条简洁恒等式把这两组数联系在一起：
+但对其他任意矩阵，两种分解并不相同，把奇异值等同于特征值模长是一个常见误区。以本章贯穿矩阵 $\mathbf{A}=\left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ 为例，其特征值为 $2\pm i$，模长均为 $\sqrt5\approx2.236$（:numref:`sec_mdl-eigendecompositions`）。而其 Gram 矩阵 $\mathbf{A}^\top\mathbf{A}=\left(\begin{smallmatrix}2&-1\\-1&13\end{smallmatrix}\right)$ 的迹为 15、行列式为 25，给出 $\sigma_{1,2}^2=(15\pm5\sqrt5)/2$，从而 $\sigma_{1,2}=(5\pm\sqrt5)/2\approx3.618,\,1.382$，与 $2.236$ 相去甚远。不过，对每个方阵，有一条简洁恒等式把这两组数联系在一起：
 
 <!--en:ed9397d1-->
-第一个等号成立是因为正交矩阵的行列式为 $\pm1$，第二个等号成立是因为行列式等于所有特征值之积。对具有公共模长 $|\lambda|$ 的共轭特征值对的 $2\times2$ 矩阵，这迫使 $|\lambda|=\sqrt{\sigma_1\sigma_2}$；此处确实有 $\sqrt{3.618\cdot1.382}=\sqrt5$。该恒等式也重现了 :numref:`sec_mdl-linear-maps` 中行列式的体积解释：旋转保持面积，因此对角拉伸 $\boldsymbol{\Sigma}$ 承担了全部面积变化，我们的贯穿矩阵将单位正方形映射到面积为 $3.618\cdot1.382=5$ 的平行四边形。
+第一个等号成立是因为正交矩阵的行列式为 $\pm1$，第二个等号成立是因为行列式等于所有特征值之积。对具有公共模长 $|\lambda|$ 的共轭特征值对的 $2\times2$ 矩阵，这迫使 $|\lambda|=\sqrt{\sigma_1\sigma_2}$；此处确实有 $\sqrt{3.618\cdot1.382}=\sqrt5$。该恒等式也重现了 :numref:`sec_mdl-linear-maps` 中行列式的体积解释：旋转保持面积，因此对角拉伸 $\boldsymbol{\Sigma}$ 承担了全部面积变化，本章的贯穿矩阵将单位正方形映射到面积为 $3.618\cdot1.382=5$ 的平行四边形。
 
 <!--en:94ab5a4e-->
 **实践中的 SVD 计算**。虽然存在性证明从 $\mathbf{A}^\top\mathbf{A}$ 构造了 SVD，但数值库从不显式形成这一乘积。形成 $\mathbf{A}^\top\mathbf{A}$ 会使条件数平方（:numref:`subsec_mdl-condition-number`），在浮点运算中可能直接淹没较小的奇异值。相反，数值库直接对 $\mathbf{A}$ 施加正交变换将其约化为双对角形式（Golub–Kahan 双对角化），再对该双对角矩阵对角化 :cite:`Golub.Van-Loan.1996`。
@@ -182,7 +182,7 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 ![四个基本子空间。$\mathbf{A}$ 通过 $\mathbf{v}_i\mapsto\sigma_i\mathbf{u}_i$ 将行空间 $\operatorname{span}\{\mathbf{v}_1,\dots,\mathbf{v}_r\}$ 一一映射到列空间 $\operatorname{span}\{\mathbf{u}_1,\dots,\mathbf{u}_r\}$，并将零空间映射到零。伪逆 $\mathbf{A}^{+}$（虚线）反向运行该映射 $\sigma_i\mathbf{u}_i\mapsto\mathbf{v}_i$，并将左零空间映射到零。](../img/mdl-la-svd-subspaces.svg)
 
 <!--en:4cc5fccf-->
-**数值秩**。在浮点运算中，数学上亏秩的矩阵并不能指望其奇异值严格等于零；舍入误差通常会留下量级为 $\epsilon_{\text{mach}}\sigma_1$ 的微小值。因此实践中需要用阈值判定秩。NumPy 的 `np.linalg.matrix_rank` 统计大于 $\sigma_1\max(m,n)\,\epsilon_{\text{mach}}$ 的奇异值个数，这一容差随最大奇异值与矩阵尺寸自然缩放。让我们看看一个秩为 2 的 $4\times4$ 矩阵的“零”奇异值实际上长什么样。
+**数值秩**。在浮点运算中，数学上秩亏的矩阵并不能指望其奇异值严格等于零；舍入误差通常会留下量级为 $\epsilon_{\text{mach}}\sigma_1$ 的微小值。因此实践中需要用阈值判定秩。NumPy 的 `np.linalg.matrix_rank` 统计大于 $\sigma_1\max(m,n)\,\epsilon_{\text{mach}}$ 的奇异值个数，这一容差随最大奇异值与矩阵尺寸自然缩放。让我们看看一个秩为 2 的 $4\times4$ 矩阵的“零”奇异值实际上长什么样。
 
 <!--en:f4dd954c-->
 有两个奇异值为 1 量级，其余两个则是纯舍入噪声：$10^{-15}$ 或更小，远低于容差。舍入偶尔可能让其中一个恰好为零，但极少让两个同时为零。因此数精确零会错报秩，而阈值法则准确恢复了真实秩 2。
@@ -209,7 +209,7 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 既然两种范数都用奇异值表示出来了，我们便可陈述线性代数的核心近似定理。
 
 <!--en:93d32511-->
-**定理（Eckart–Young–Mirsky）**。*令 $i>r$ 时 $\sigma_i=0$。对任意 $k\ge0$，秩不超过 $k$ 的矩阵所能达到的最小谱范数误差为*
+**定理**（Eckart–Young–Mirsky）。*令 $i>r$ 时 $\sigma_i=0$。对任意 $k\ge0$，秩不超过 $k$ 的矩阵所能达到的最小谱范数误差为*
 
 <!--en:2208ecb1-->
 *而最小平方 Frobenius 误差为 $\min_{\operatorname{rank}\mathbf{B}\le k}\|\mathbf{A}-\mathbf{B}\|_F^2=\sum_{i>k}\sigma_i^2$。两个最小值均在截断 SVD $\mathbf{B}=\mathbf{A}_k$ 处取得。*
@@ -224,7 +224,7 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 ![$n=3$、$k=1$ 时 Eckart–Young 定理背后的维数计数：平面 $\ker\mathbf{B}$ 与前两个右奇异向量张成的平面必交于一条直线。在该直线上 $\mathbf{B}$ 为零，而 $\mathbf{A}$ 仍至少拉伸 $\sigma_2$ 倍。](../img/mdl-la-svd-dimension-count.svg)
 
 <!--en:900e34e7-->
-**证明（谱范数）**。*首先，截断达到 $\sigma_{k+1}$*。残差 $\mathbf{A}-\mathbf{A}_k=\sum_{i>k}\sigma_i\mathbf{u}_i\mathbf{v}_i^\top$ 本身已是紧凑 SVD 形式，最大奇异值为 $\sigma_{k+1}$，因此由 :eqref:`eq_mdl-sigma1-variational` 有 $\|\mathbf{A}-\mathbf{A}_k\|_2=\sigma_{k+1}$。同样，由 :eqref:`eq_mdl-frobenius-singular` 有 $\|\mathbf{A}-\mathbf{A}_k\|_F^2=\sum_{i>k}\sigma_i^2$。
+**证明**（谱范数）。*首先，截断达到 $\sigma_{k+1}$*。残差 $\mathbf{A}-\mathbf{A}_k=\sum_{i>k}\sigma_i\mathbf{u}_i\mathbf{v}_i^\top$ 本身已是紧凑 SVD 形式，最大奇异值为 $\sigma_{k+1}$，因此由 :eqref:`eq_mdl-sigma1-variational` 有 $\|\mathbf{A}-\mathbf{A}_k\|_2=\sigma_{k+1}$。同样，由 :eqref:`eq_mdl-frobenius-singular` 有 $\|\mathbf{A}-\mathbf{A}_k\|_F^2=\sum_{i>k}\sigma_i^2$。
 
 <!--en:7357527d-->
 *其次，没有秩不超过 $k$ 的矩阵能做得更好*。若 $k\ge r$，误差为零，无需证明；故设 $k<r$ 且 $\operatorname{rank}\mathbf{B}\le k$。由秩–零度定理（:numref:`sec_mdl-linear-maps`），零空间 $\mathcal{K}=\ker\mathbf{B}$ 的维数至少为 $n-k$。同时，前 $k+1$ 个右奇异向量的张成 $\mathcal{V}=\operatorname{span}\{\mathbf{v}_1,\ldots,\mathbf{v}_{k+1}\}$ 维数为 $k+1$。由于这两维数之和大于 $n$，两个子空间必共享一个非零向量：
@@ -242,7 +242,7 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 为了补全 Frobenius 范数下的定理，我们先从刚证完的谱范数界中收获一条一般扰动不等式。
 
 <!--en:0f64085d-->
-**引理（奇异值的 Weyl 不等式）**。*对任意两个同形状矩阵 $\mathbf{X},\mathbf{Y}$ 及满足 $i+j-1\le\min(m,n)$ 的下标 $i,j\ge1$，有*
+**引理**（奇异值的 Weyl 不等式）。*对任意两个同形状矩阵 $\mathbf{X},\mathbf{Y}$ 及满足 $i+j-1\le\min(m,n)$ 的下标 $i,j\ge1$，有*
 
 <!--en:f2c571f5-->
 **证明**。设 $\mathbf{X}_{i-1}$ 与 $\mathbf{Y}_{j-1}$ 为截断 SVD :eqref:`eq_mdl-truncated-svd`（其中 $\mathbf{X}_0=\mathbf{0}$）。它们的和 $\mathbf{X}_{i-1}+\mathbf{Y}_{j-1}$ 秩至多为 $i+j-2$，因此对 $\mathbf{X}+\mathbf{Y}$ 取 $k=i+j-2$ 应用谱范数下界，得 $\sigma_{i+j-1}(\mathbf{X}+\mathbf{Y})\le\|\mathbf{X}+\mathbf{Y}-\mathbf{X}_{i-1}-\mathbf{Y}_{j-1}\|_2$。由三角不等式与 Eckart–Young 的可达性部分，右边至多为 $\|\mathbf{X}-\mathbf{X}_{i-1}\|_2+\|\mathbf{Y}-\mathbf{Y}_{j-1}\|_2=\sigma_i(\mathbf{X})+\sigma_j(\mathbf{Y})$。$\blacksquare$
@@ -251,7 +251,7 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 换言之，给 $\mathbf{X}$ 加上 $\mathbf{Y}$ 至多把第 $(i+j-1)$ 个奇异值抬高到比 $\mathbf{X}$ 的第 $i$ 个奇异值多 $\sigma_j(\mathbf{Y})$。取 $j=1$ 并双向应用该不等式，可知用 $\mathbf{Y}$ 扰动矩阵时，任何奇异值的移动都不超过 $\|\mathbf{Y}\|_2$ :cite:`Horn.Johnson.2012`；练习 :exref:`ex_mdl-svd-low-rank-weyl-perturbation` 展开了具体细节。
 
 <!--en:d75344c7-->
-**证明（Frobenius 范数）**。取 $\mathbf{X}=\mathbf{A}-\mathbf{B}$、$\mathbf{Y}=\mathbf{B}$ 及 $j=k+1$ 应用 Weyl 引理。由于 $\operatorname{rank}\mathbf{B}\le k$，有 $\sigma_{k+1}(\mathbf{B})=0$，于是对任意 $i\ge1$ 得 $\sigma_{k+i}(\mathbf{A})\le\sigma_i(\mathbf{A}-\mathbf{B})$。两边平方并对 $i$ 求和，再应用 :eqref:`eq_mdl-frobenius-singular`，得
+**证明**（Frobenius 范数）。取 $\mathbf{X}=\mathbf{A}-\mathbf{B}$、$\mathbf{Y}=\mathbf{B}$ 及 $j=k+1$ 应用 Weyl 引理。由于 $\operatorname{rank}\mathbf{B}\le k$，有 $\sigma_{k+1}(\mathbf{B})=0$，于是对任意 $i\ge1$ 得 $\sigma_{k+i}(\mathbf{A})\le\sigma_i(\mathbf{A}-\mathbf{B})$。两边平方并对 $i$ 求和，再应用 :eqref:`eq_mdl-frobenius-singular`，得
 
 <!--en:5abcff95-->
 而截断 $\mathbf{A}_k$ 恰好达到该下界。$\blacksquare$
@@ -290,7 +290,7 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 **中心化**。先固定任意一个带有正交投影阵 $\mathbf{P}$ 的 $k$ 维子空间，问哪一个偏移 $\mathbf{c}$ 使总平方重建误差 $\sum_i\|(\mathbf{I}-\mathbf{P})(\mathbf{x}_i-\mathbf{c})\|^2$ 最小。该目标是关于 $\mathbf{c}$ 的凸二次函数，其梯度 $-2(\mathbf{I}-\mathbf{P})\sum_i(\mathbf{x}_i-\mathbf{c})$ 在样本均值 $\mathbf{c}=\bar{\mathbf{x}}$ 处为零，且与 $\mathbf{P}$ 无关。因此最佳仿射子空间总是经过样本均值，我们便先对数据做*中心化*：$\tilde{\mathbf{X}}=\mathbf{X}-\mathbf{1}\bar{\mathbf{x}}^\top$。其经验协方差是对称半正定矩阵 $\mathbf{C}=\tfrac1n\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}}$。（改用无偏因子 $\tfrac1{n-1}$ 只是将所有特征值同比例缩放，既不改变主方向，也不改变它们解释的方差比例。）
 
 <!--en:8c725c8f-->
-**命题（基于 Rayleigh 商的 PCA）**。*在所有单位向量 $\mathbf{w}$ 中，投影方差 $\tfrac1n\|\tilde{\mathbf{X}}\mathbf{w}\|^2=\mathbf{w}^\top\mathbf{C}\mathbf{w}$ 由 $\mathbf{C}$ 的主特征向量——即 $\tilde{\mathbf{X}}$ 的第一右奇异向量 $\mathbf{v}_1$——最大化，最大方差为 $\sigma_1^2/n$。*
+**命题**（基于 Rayleigh 商的 PCA）。*在所有单位向量 $\mathbf{w}$ 中，投影方差 $\tfrac1n\|\tilde{\mathbf{X}}\mathbf{w}\|^2=\mathbf{w}^\top\mathbf{C}\mathbf{w}$ 由 $\mathbf{C}$ 的主特征向量——即 $\tilde{\mathbf{X}}$ 的第一右奇异向量 $\mathbf{v}_1$——最大化，最大方差为 $\sigma_1^2/n$。*
 
 <!--en:bb618499-->
 **证明**。将中心化数据点投影到 $\mathbf{w}$ 上得到标量坐标 $\tilde{\mathbf{x}}^\top\mathbf{w}$，其经验方差为 $\tfrac1n\sum_i(\tilde{\mathbf{x}}_i^\top\mathbf{w})^2=\tfrac1n\|\tilde{\mathbf{X}}\mathbf{w}\|^2=\mathbf{w}^\top\mathbf{C}\mathbf{w}$。由 :numref:`subsec_mdl-rayleigh` 中的 Rayleigh 命题，该二次型在 $\mathbf{C}$ 的主特征向量处取最大值 $\lambda_1(\mathbf{C})$。由 :eqref:`eq_mdl-svd-gram`，$\mathbf{C}=\tfrac1n\mathbf{V}\boldsymbol{\Sigma}^\top\boldsymbol{\Sigma}\mathbf{V}^\top$，因此 $\mathbf{C}$ 的特征向量就是 $\tilde{\mathbf{X}}$ 的右奇异向量 $\mathbf{v}_i$，特征值为 $\sigma_i^2/n$。$\blacksquare$
@@ -335,7 +335,7 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 其中 $\boldsymbol{\Sigma}^{+}$ 的形状为 $n\times m$，即 $\boldsymbol{\Sigma}$ 的转置形状。几何上，$\mathbf{A}^{+}$ 逆转所有可以逆转的拉伸，并将左零空间映到零。对错切矩阵，$\mathbf{T}^{+}=\mathbf{T}^{-1}=\left(\begin{smallmatrix}1&-1\\0&1\end{smallmatrix}\right)$；对 $\mathbf{A}=(1\;\;1)$，$\mathbf{A}^{+}=\mathbf{v}_1\sigma_1^{-1}u_1=(\tfrac12,\tfrac12)^\top$，因此 $\mathbf{A}^{+}\cdot2=(1,1)$。
 
 <!--en:81e3b766-->
-**命题（最小范数最小二乘解）**。*在所有使 $\|\mathbf{A}\mathbf{x}-\mathbf{b}\|$ 最小的向量中，范数最小者唯一，即 $\hat{\mathbf{x}}=\mathbf{A}^{+}\mathbf{b}$。*
+**命题**（最小范数最小二乘解）。*在所有使 $\|\mathbf{A}\mathbf{x}-\mathbf{b}\|$ 最小的向量中，范数最小者唯一，即 $\hat{\mathbf{x}}=\mathbf{A}^{+}\mathbf{b}$。*
 
 <!--en:e0de77af-->
 **证明**。做奇异基下的变量替换 $\mathbf{y}=\mathbf{V}^\top\mathbf{x}$ 与 $\mathbf{c}=\mathbf{U}^\top\mathbf{b}$。由于 $\mathbf{U}$ 正交，它保持欧氏范数，于是
@@ -356,7 +356,7 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 **正规方程**。经典教科书求解最小二乘的路径是解正规方程 $\mathbf{A}^\top\mathbf{A}\mathbf{x}=\mathbf{A}^\top\mathbf{b}$。对任意 $\mathbf{A}$，其解正是最小二乘极小解（因为 $\mathbf{A}^\top(\mathbf{A}\mathbf{x}-\mathbf{b})=\mathbf{0}$ 表明残差与列空间正交），且当 $\mathbf{A}$ 列满秩时解唯一。然而在数值计算中，构造 $\mathbf{A}^\top\mathbf{A}$ 是糟糕的做法，因为它会使条件数平方（:numref:`subsec_mdl-condition-number`）。因此现代数值库改用 SVD 或 QR 分解求解最小二乘问题。
 
 <!--en:e3b138d3-->
-让我们在一个超定方程组和一个欠定方程组上测试伪逆。前者用直线 $b\approx x_1+x_2 t$ 拟合 $t=1,2,3,4$ 处的四个观测值 $\mathbf{b}=(6,5,7,10)$；后者则是我们的单个方程 $x_1+x_2=2$。
+让我们在一个超定方程组和一个欠定方程组上测试伪逆。前者用直线 $b\approx x_1+x_2 t$ 拟合 $t=1,2,3,4$ 处的四个观测值 $\mathbf{b}=(6,5,7,10)$；后者则是前文的单个方程 $x_1+x_2=2$。
 
 <!--en:b54fea9d-->
 伪逆与 `np.linalg.lstsq` 对拟合直线 $3.5+1.4t$（残差 $\sqrt{4.2}\approx2.049$）结果一致；对单个方程，伪逆返回的正是垂足 $(1,1)$。
@@ -374,7 +374,7 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 几何上，$\kappa(\mathbf{A})$ 度量 $\mathbf{A}$ 在不同方向上拉伸的不均匀程度：对 $\mathbf{K}$ 它约 $4\times10^4$，而对错切矩阵仅 $\varphi^2\approx2.618$。当 $\mathbf{A}$ 对称正定时，其奇异值与特征值重合，于是 $\kappa=\lambda_{\max}/\lambda_{\min}$，重现了 :numref:`subsec_mdl-rayleigh` 中二次碗的条件数。下一命题表明，$\kappa(\mathbf{A})$ 正是线性求解中相对误差的精确最坏放大倍数。
 
 <!--en:eccb035e-->
-**命题（误差放大）**。*设 $\mathbf{A}$ 为可逆方阵，$\mathbf{A}\mathbf{x}=\mathbf{b}$ 且 $\mathbf{b}\ne\mathbf{0}$，扰动 $\delta\mathbf{b}$ 使解偏移至 $\mathbf{x}+\delta\mathbf{x}$。则*
+**命题**（误差放大）。*设 $\mathbf{A}$ 为可逆方阵，$\mathbf{A}\mathbf{x}=\mathbf{b}$ 且 $\mathbf{b}\ne\mathbf{0}$，扰动 $\delta\mathbf{b}$ 使解偏移至 $\mathbf{x}+\delta\mathbf{x}$。则*
 
 <!--en:1622e42d-->
 *且对任意 $\mathbf{A}$，均存在使等号成立的 $\mathbf{b}$ 与 $\delta\mathbf{b}$。*
@@ -386,13 +386,13 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 当 $\mathbf{b}=\mathbf{u}_1$（使单位右端项对应的 $\mathbf{x}=\sigma_1^{-1}\mathbf{v}_1$ 尽可能短）且 $\delta\mathbf{b}=\varepsilon\mathbf{u}_n$（使大小为 $\varepsilon$ 的扰动对应的 $\delta\mathbf{x}=\varepsilon\sigma_n^{-1}\mathbf{v}_n$ 尽可能长）时，两处不等式同时取等。$\blacksquare$
 
 <!--en:d0aa2913-->
-因此数据的相对误差至多被放大 $\kappa$ 倍。若 $\kappa=10^4$，$\mathbf{b}$ 中 $10^{-8}$ 的相对误差就可能在 $\mathbf{x}$ 中膨胀到 $10^{-4}$，损失四位有效数字。在我们的 $2\times2$ 例子中，$\mathbf{b}$ 的相对变化为 $10^{-4}/\|\mathbf{b}\|\approx3.5\times10^{-5}$，上界允许 $\mathbf{x}$ 发生 $1.41$ 的相对变化，而实际变化为 $1.0$。扰动 $(0,10^{-4})$ 把 $1/\sqrt2$ 的长度放在了放大最剧烈的方向 $\mathbf{u}_2\approx(1,-1)/\sqrt2$ 上，而 $\mathbf{b}$ 几乎正对 $\mathbf{u}_1$。
+因此数据的相对误差至多放大 $\kappa$ 倍。若 $\kappa=10^4$，$\mathbf{b}$ 中 $10^{-8}$ 的相对误差就可能在 $\mathbf{x}$ 中膨胀到 $10^{-4}$，损失四位有效数字。在上述 $2\times2$ 例子中，$\mathbf{b}$ 的相对变化为 $10^{-4}/\|\mathbf{b}\|\approx3.5\times10^{-5}$，上界允许 $\mathbf{x}$ 发生 $1.41$ 的相对变化，而实际变化为 $1.0$。扰动 $(0,10^{-4})$ 把 $1/\sqrt2$ 的长度放在了放大最剧烈的方向 $\mathbf{u}_2\approx(1,-1)/\sqrt2$ 上，而 $\mathbf{b}$ 几乎正对 $\mathbf{u}_1$。
 
 <!--en:e21deea8-->
 在理想极端，正交矩阵的所有奇异值均为 1，因此 $\kappa=1$：旋转与反射绝不放大误差。这正是使用正交因子 $\mathbf{U}$ 和 $\mathbf{V}$ 计算在数值上安全的原因，也是正交初始化的权重矩阵能够保持每个输入向量范数的原因。在相反的极端，构造 Gram 矩阵会使条件数平方：
 
 <!--en:37296b6e-->
-因为 :eqref:`eq_mdl-svd-gram` 正是 $\mathbf{A}^\top\mathbf{A}$ 的 SVD，其奇异值为 $\sigma_i^2$（对任意形状、任意秩的矩阵 $\mathbf{A}$ 皆然）。对错切矩阵，$\kappa$ 从 $\varphi^2\approx2.62$ 跃升至 $\varphi^4\approx6.85$。下面的代码单元验证了我们的 $2\times2$ 示例，并比较了上述直线拟合矩阵的 $\kappa(\mathbf{A})$ 与 $\kappa(\mathbf{A}^\top\mathbf{A})$。
+因为 :eqref:`eq_mdl-svd-gram` 正是 $\mathbf{A}^\top\mathbf{A}$ 的 SVD，其奇异值为 $\sigma_i^2$（对任意形状、任意秩的矩阵 $\mathbf{A}$ 皆然）。对错切矩阵，$\kappa$ 从 $\varphi^2\approx2.62$ 跃升至 $\varphi^4\approx6.85$。下面的代码单元验证了上述 $2\times2$ 示例，并比较了上述直线拟合矩阵的 $\kappa(\mathbf{A})$ 与 $\kappa(\mathbf{A}^\top\mathbf{A})$。
 
 <!--en:7cd5297c-->
 输出印证了手算结果：解从 $(1,1)$ 跳到 $(0,2)$，且 $\kappa(\mathbf{K})\approx40{,}002$。即便对不起眼的 $4\times2$ 直线拟合矩阵，$\kappa=7.47$，构造正规方程就已经把条件数推高至 $\kappa^2=55.8$。
@@ -434,13 +434,13 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 这里 $\mathbf{Q}=\mathbf{U}\mathbf{V}^\top$ 为正交矩阵（两个正交矩阵之积），$\mathbf{P}=\mathbf{V}\boldsymbol{\Sigma}\mathbf{V}^\top$ 为特征值为 $\sigma_i$ 的对称半正定矩阵。于是每个方阵都分解为一次对称拉伸接一次正交映射，正是复数极坐标形式 $z=e^{i\theta}|z|$ 的矩阵类比。注意 $\mathbf{Q}$ 未必是纯旋转：当 $\mathbf{A}$ 可逆时，$\det\mathbf{Q}=\operatorname{sign}\det\mathbf{A}$，因此只要 $\det\mathbf{A}<0$，$\mathbf{Q}$ 就包含一次反射。对错切矩阵 $\mathbf{T}$，:eqref:`eq_mdl-shear-svd` 给出 $\mathbf{Q}=\mathbf{R}_{31.7^\circ}\mathbf{R}_{58.3^\circ}^\top=\mathbf{R}_{-26.6^\circ}=\tfrac{1}{\sqrt5}\left(\begin{smallmatrix}2&1\\-1&2\end{smallmatrix}\right)$（因为 $\tan26.6^\circ=\tfrac12$）以及 $\mathbf{P}=\tfrac{1}{\sqrt5}\left(\begin{smallmatrix}2&1\\1&3\end{smallmatrix}\right)$。验算乘积可得 $\mathbf{Q}\mathbf{P}=\tfrac15\left(\begin{smallmatrix}5&5\\0&5\end{smallmatrix}\right)=\mathbf{T}$ 且 $\mathbf{P}^2=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)=\mathbf{T}^\top\mathbf{T}$。
 
 <!--en:fadf1e59-->
-对具有瘦 SVD $\mathbf{M}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ 的长方形矩阵 $\mathbf{M}$，极因子依然是 $\mathbf{U}\mathbf{V}^\top$：它共享 $\mathbf{M}$ 的奇异向量且所有奇异值均为 1，因此其各列（当 $m\ge n$ 时）或各行（当 $m\le n$ 时）标准正交。当 $\mathbf{M}$ 亏秩（$r<\min(m,n)$）时，极因子不唯一，自然的典范选择是来自紧凑 SVD 的 $\mathbf{U}_r\mathbf{V}_r^\top$。练习 :exref:`ex_mdl-svd-low-rank-polar-procrustes` 证明了对方阵而言，$\mathbf{U}\mathbf{V}^\top$ 也是 Frobenius 范数下离 $\mathbf{A}$ 最近的正交矩阵。
+对具有瘦 SVD $\mathbf{M}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ 的矩形矩阵 $\mathbf{M}$，极因子依然是 $\mathbf{U}\mathbf{V}^\top$：它共享 $\mathbf{M}$ 的奇异向量且所有奇异值均为 1，因此其各列（当 $m\ge n$ 时）或各行（当 $m\le n$ 时）标准正交。当 $\mathbf{M}$ 秩亏（$r<\min(m,n)$）时，极因子不唯一，自然的典范选择是来自紧凑 SVD 的 $\mathbf{U}_r\mathbf{V}_r^\top$。练习 :exref:`ex_mdl-svd-low-rank-polar-procrustes` 证明了对方阵而言，$\mathbf{U}\mathbf{V}^\top$ 也是 Frobenius 范数下离 $\mathbf{A}$ 最近的正交矩阵。
 
 <!--en:5b1191e1-->
 **矩阵的奇多项式**。在每一步训练中对每个权重矩阵做完整 SVD 慢得难以承受。幸运的是，仅用矩阵乘法，我们就能在不触动奇异向量的前提下变换奇异值。
 
 <!--en:1356a816-->
-**命题（奇多项式作用于奇异值）**。*设 $\mathbf{X}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ 为瘦 SVD，$p(\sigma)=\sum_j c_j\sigma^{2j+1}$ 为奇多项式。则*
+**命题**（奇多项式作用于奇异值）。*设 $\mathbf{X}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ 为瘦 SVD，$p(\sigma)=\sum_j c_j\sigma^{2j+1}$ 为奇多项式。则*
 
 <!--en:7310fd38-->
 **证明**。由于 $\mathbf{X}^\top\mathbf{X}=\mathbf{V}\boldsymbol{\Sigma}^2\mathbf{V}^\top$，取幂得 $(\mathbf{X}^\top\mathbf{X})^j=\mathbf{V}\boldsymbol{\Sigma}^{2j}\mathbf{V}^\top$，左乘 $\mathbf{X}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ 得 $\mathbf{X}(\mathbf{X}^\top\mathbf{X})^j=\mathbf{U}\boldsymbol{\Sigma}^{2j+1}\mathbf{V}^\top$。对 $j$ 求和即证。$\blacksquare$
@@ -449,22 +449,22 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 因此任意奇矩阵多项式都保持 $\mathbf{U}$ 与 $\mathbf{V}$ 不变，同时把标量函数 $p$ 独立作用于每个奇异值。为了得到极因子 $\mathbf{U}\mathbf{V}^\top$，我们只需找到一个反复迭代即可将每个正奇异值推向 1 的奇多项式 $p$。
 
 <!--en:daa8383c-->
-**Newton–Schulz 迭代**。经典的 *Newton–Schulz 迭代* $\mathbf{X}\leftarrow\tfrac12(3\mathbf{X}-\mathbf{X}\mathbf{X}^\top\mathbf{X})$ 对每个奇异值施加三次多项式 $p(\sigma)=\tfrac12(3\sigma-\sigma^3)$。其不动点为 $0$ 与 $\pm1$。在 $(0,1]$ 上，$p$ 将每个值向上推且绝不超过 1，因为 $p(\sigma)-\sigma=\tfrac12\sigma(1-\sigma^2)\ge0$ 且 $p$ 在 $p(1)=1$ 处取最大值。事实上，$p$ 将整个区间 $(0,\sqrt3)$ 映入 $(0,1]$，因此落在这个 1 的*直接吸引域*内的任意初值都会收敛到 1，而更大的初值则可能行为失控（练习 :exref:`ex_mdl-svd-low-rank-newton-schulz-basin`）。按 $\mathbf{X}_0=\mathbf{M}/\|\mathbf{M}\|_F$ 缩放初始矩阵可保证所有奇异值均从 $(0,1]$ 内出发，因为 $\|\mathbf{M}\|_F\ge\sigma_1(\mathbf{M})$。任何零奇异值保持为零（因为 $p(0)=0$），因此亏秩的 $\mathbf{M}$ 会利落地收敛到 $\mathbf{U}_r\mathbf{V}_r^\top$。
+**Newton–Schulz 迭代**。经典的 *Newton–Schulz 迭代* $\mathbf{X}\leftarrow\tfrac12(3\mathbf{X}-\mathbf{X}\mathbf{X}^\top\mathbf{X})$ 对每个奇异值施加三次多项式 $p(\sigma)=\tfrac12(3\sigma-\sigma^3)$。其不动点为 $0$ 与 $\pm1$。在 $(0,1]$ 上，$p$ 将每个值向上推且绝不超过 1，因为 $p(\sigma)-\sigma=\tfrac12\sigma(1-\sigma^2)\ge0$ 且 $p$ 在 $p(1)=1$ 处取最大值。事实上，$p$ 将整个区间 $(0,\sqrt3)$ 映入 $(0,1]$，因此落在这个 1 的*直接吸引域*内的任意初值都会收敛到 1，而更大的初值则可能行为失控（练习 :exref:`ex_mdl-svd-low-rank-newton-schulz-basin`）。按 $\mathbf{X}_0=\mathbf{M}/\|\mathbf{M}\|_F$ 缩放初始矩阵可保证所有奇异值均从 $(0,1]$ 内出发，因为 $\|\mathbf{M}\|_F\ge\sigma_1(\mathbf{M})$。任何零奇异值保持为零（因为 $p(0)=0$），因此秩亏的 $\mathbf{M}$ 会利落地收敛到 $\mathbf{U}_r\mathbf{V}_r^\top$。
 
 <!--en:9fbfab92-->
 这需要多少次迭代？在 0 附近，$p(\sigma)\approx\tfrac32\sigma$，因此小奇异值 $s$ 每步按 $3/2$ 倍增长，约需 $\log_{3/2}(1/s)$ 步到达 1 量级。在 1 附近展开得 $p(1-e)=1-\tfrac32e^2+\tfrac12e^3$：误差每步大致平方，只需再经约四步即可从 1 量级缩至 $10^{-6}$。把两个阶段拼起来，总步数大约为 $\log_{3/2}(1/s_{\min})+4$，由最小归一化奇异值 $s_{\min}=\sigma_{\min}(\mathbf{M})/\|\mathbf{M}\|_F$ 主导。我们在一个充当动量的随机 $6\times4$ 矩阵上检验这一粗略估计。
 
 <!--en:099bde0f-->
-实际步数与预测相差不超过一步，迭代结果与完整 SVD 算出的精确极因子误差在 $10^{-5}$ 以内。由于不同随机抽样的 $s_{\min}$ 各异，步数也会随之变化；接近亏秩的 $\mathbf{M}$ 需要更多步。在实践中，Muon 用经过调优的五次多项式取代三次多项式，以换取更快的速度而非严格收敛到 1（:numref:`subsec_muon-newton-schulz`）。
+实际步数与预测相差不超过一步，迭代结果与完整 SVD 算出的精确极因子误差在 $10^{-5}$ 以内。由于不同随机抽样的 $s_{\min}$ 各异，步数也会随之变化；接近秩亏的 $\mathbf{M}$ 需要更多步。在实践中，Muon 用经过调优的五次多项式取代三次多项式，以换取更快的速度而非严格收敛到 1（:numref:`subsec_muon-newton-schulz`）。
 
 <!--en:e28da1fa-->
 ### 度量与控制谱
 
 <!--en:09391158-->
-我们的第三个问题问的是线性层最多能把输入拉伸多少，最大奇异值直接给出了答案。更广泛地说，完整奇异值谱告诉我们一个矩阵是否真正接近低秩。因此现代训练方案无需付出完整 SVD 的代价，就能界定、检视并近似奇异值。
+本节开篇的第三个问题问的是线性层最多能把输入拉伸多少，最大奇异值直接给出了答案。更广泛地说，完整奇异值谱告诉我们一个矩阵是否真正接近低秩。因此现代训练方案无需付出完整 SVD 的代价，就能界定、检视并近似奇异值。
 
 <!--en:87012e6f-->
-**谱规范化**。由 :eqref:`eq_mdl-sigma1-variational`，线性层 $\mathbf{x}\mapsto\mathbf{W}\mathbf{x}$ 满足 $\|\mathbf{W}\mathbf{x}-\mathbf{W}\mathbf{x}'\|\le\sigma_1\|\mathbf{x}-\mathbf{x}'\|$，当 $\mathbf{x}-\mathbf{x}'$ 与 $\mathbf{v}_1$ 对齐时取等。界定映射放大输入差异倍数的最小常数称为其 *Lipschitz 常数*，因此这里 Lipschitz 常数正是 $\sigma_1=\|\mathbf{W}\|_2$。将 $\mathbf{W}$ 除以 $\sigma_1$ 可把该层的拉伸封顶在 1，这一技术能稳定 GAN 判别器的训练 :cite:`Miyato.Kataoka.Koyama.ea.2018`。实践中不必做完整 SVD，而是通过对 $\mathbf{W}^\top\mathbf{W}$ 执行幂迭代来估计 $\sigma_1$（:numref:`subsec_mdl-power-iteration`）：交替执行 $\mathbf{u}\leftarrow\mathbf{W}\mathbf{v}$ 与 $\mathbf{v}\leftarrow\mathbf{W}^\top\mathbf{u}$ 并在每半步归一化，合起来相当于乘一次 $\mathbf{W}^\top\mathbf{W}$，以 $\|\mathbf{W}\mathbf{v}\|$ 作为 $\sigma_1$ 的估计。每轮将 $\mathbf{v}$ 拉近 $\mathbf{v}_1$，误差大致按 $(\sigma_2/\sigma_1)^2$ 缩小。:citet:`Miyato.Kataoka.Koyama.ea.2018` 通过实验发现，沿用上一步的向量做热启动时，每训练步只做一轮就足够了。（对卷积层，将卷积核重塑为二维矩阵可近似卷积的谱范数，尽管并非精确值。）
+**谱规范化**。由 :eqref:`eq_mdl-sigma1-variational`，线性层 $\mathbf{x}\mapsto\mathbf{W}\mathbf{x}$ 满足 $\|\mathbf{W}\mathbf{x}-\mathbf{W}\mathbf{x}'\|\le\sigma_1\|\mathbf{x}-\mathbf{x}'\|$，当 $\mathbf{x}-\mathbf{x}'$ 与 $\mathbf{v}_1$ 对齐时取等。界定映射放大输入差异倍数的最小常数称为其*利普希茨常数*（Lipschitz constant），因此这里的利普希茨常数正是 $\sigma_1=\|\mathbf{W}\|_2$。将 $\mathbf{W}$ 除以 $\sigma_1$ 可把该层的拉伸封顶在 1，这一技术能稳定 GAN 判别器的训练 :cite:`Miyato.Kataoka.Koyama.ea.2018`。实践中不必做完整 SVD，而是通过对 $\mathbf{W}^\top\mathbf{W}$ 执行幂迭代来估计 $\sigma_1$（:numref:`subsec_mdl-power-iteration`）：交替执行 $\mathbf{u}\leftarrow\mathbf{W}\mathbf{v}$ 与 $\mathbf{v}\leftarrow\mathbf{W}^\top\mathbf{u}$ 并在每半步归一化，合起来相当于乘一次 $\mathbf{W}^\top\mathbf{W}$，以 $\|\mathbf{W}\mathbf{v}\|$ 作为 $\sigma_1$ 的估计。每轮将 $\mathbf{v}$ 拉近 $\mathbf{v}_1$，误差大致按 $(\sigma_2/\sigma_1)^2$ 缩小。:citet:`Miyato.Kataoka.Koyama.ea.2018` 通过实验发现，沿用上一步的向量做热启动时，每训练步只做一轮就足够了。（对卷积层，将卷积核重塑为二维矩阵可近似卷积的谱范数，尽管并非精确值。）
 
 <!--en:c7346e11-->
 **度量谱衰减**。前面 0.39% 的 LoRA 数字假定了秩 8 足够。一个矩阵是否真正接近低秩完全取决于其奇异值衰减有多快，因此截断前应先测量。下面的代码单元对比了两个 $400\times500$ 矩阵：毫无结构的随机高斯矩阵，以及减去平均像素值后的猫照片。
@@ -476,7 +476,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 **随机化 SVD**。当矩阵大到无法直接分解时，*随机化 SVD* :cite:`Halko.Martinsson.Tropp.2011` 仅需少量与 $\mathbf{A}$ 的矩阵–向量乘积就能算出精确的秩 $k$ 近似。其核心部件是*值域探测器*：用列数略多于 $k$ 的随机高斯矩阵 $\boldsymbol{\Omega}$ 右乘 $\mathbf{A}$，将 $\mathbf{A}\boldsymbol{\Omega}$ 的各列标准正交化为 $\mathbf{Q}$，再对小得多的矩阵 $\mathbf{Q}^\top\mathbf{A}$ 做 SVD。只要奇异值在衰减，主奇异方向就会主导 $\mathbf{A}$ 各列的每一次随机线性组合，因此 $\mathbf{Q}$ 会以高概率捕获它们。练习 :exref:`ex_mdl-svd-low-rank-randomized-range-finder` 实现了这一算法及面向慢衰减谱的幂迭代精化，而 :numref:`sec_mdl-linear-algebra-further-reading` 将其置于更广泛的随机草图语境中。
 
 <!--en:023afb51-->
-最后，请牢记 SVD 的三个局限。第一，完整 SVD 的计算量高达 $O(mn\min(m,n))$（单个 $4096\times4096$ 权重矩阵约需 $4096^3\approx7\times10^{10}$ 次运算），因此 Newton–Schulz 和随机化值域探测器等实用算法完全依赖矩阵乘法。第二，低秩是数据的属性而非免费保证，高斯矩阵刚才已经证明了这一点。第三，SVD 只捕获*线性*结构：平面上落在圆周上的点构成秩 2 数据矩阵，尽管圆周本质上是一维的。理解弯曲函数与非线性结构需要导数，这正是我们下一章要转向的主题。
+最后，需牢记 SVD 的三个局限。第一，完整 SVD 的计算量高达 $O(mn\min(m,n))$（单个 $4096\times4096$ 权重矩阵约需 $4096^3\approx7\times10^{10}$ 次运算），因此 Newton–Schulz 和随机化值域探测器等实用算法完全依赖矩阵乘法。第二，低秩是数据的属性而非免费保证，高斯矩阵刚才已经证明了这一点。第三，SVD 只捕获*线性*结构：平面上落在圆周上的点构成秩 2 数据矩阵，尽管圆周本质上是一维的。理解弯曲函数与非线性结构需要导数，这正是我们下一章要转向的主题。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -485,39 +485,39 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 任意实矩阵 $\mathbf{A}$——无论形状如何——都存在一组标准正交输入基 $\{\mathbf{v}_i\}$ 与一组标准正交输出基 $\{\mathbf{u}_i\}$，在二者之间它的作用化为简单的非负拉伸序列 $\mathbf{A}\mathbf{v}_i=\sigma_i\mathbf{u}_i$（$\sigma_1\ge\sigma_2\ge\cdots\ge0$）。该分解通过对 Gram 矩阵 $\mathbf{A}^\top\mathbf{A}$ 应用谱定理得到，满足 $\sigma_i=\sqrt{\lambda_i(\mathbf{A}^\top\mathbf{A})}$。
 
 <!--en:4d7b1626-->
-从这一有序奇异值列表中，五个核心量随之而出：秩（正 $\sigma_i$ 的个数）、谱范数与 Frobenius 范数（$\|\mathbf{A}\|_2=\sigma_1$ 与 $\|\mathbf{A}\|_F^2=\sum_i\sigma_i^2$）、由截断 SVD $\mathbf{A}_k$ 给出的最优秩 $k$ 近似（Eckart–Young 定理，作用于中心化数据即为主成分分析）、返回最小范数最小二乘解的 Moore–Penrose 伪逆 $\mathbf{A}^{+}$，以及界定相对误差放大倍数的条件数 $\kappa=\sigma_1/\sigma_r$。在深度学习中，同一奇异值谱决定了低秩微调适配器的规模，定义了 Muon 所用的极因子，并给出了谱规范化所控制的 Lipschitz 常数。
+从这一有序奇异值列表中，五个核心量随之而出：秩（正 $\sigma_i$ 的个数）、谱范数与 Frobenius 范数（$\|\mathbf{A}\|_2=\sigma_1$ 与 $\|\mathbf{A}\|_F^2=\sum_i\sigma_i^2$）、由截断 SVD $\mathbf{A}_k$ 给出的最优秩 $k$ 近似（Eckart–Young 定理，作用于中心化数据即为主成分分析）、返回最小范数最小二乘解的 Moore–Penrose 伪逆 $\mathbf{A}^{+}$，以及界定相对误差放大倍数的条件数 $\kappa=\sigma_1/\sigma_r$。在深度学习中，同一奇异值谱决定了低秩微调适配器的规模，定义了 Muon 所用的极因子，并给出了谱规范化所控制的利普希茨常数。
 
 <!--en:2294243a-->
 ## 练习
 
 <!--en:632be335-->
 1. **范数与最大拉伸**。正文通过谱定理导出了 :eqref:`eq_mdl-sigma1-variational`。仅凭最大拉伸本身也能构造出 SVD。
-    1. 设 $\sigma_1=\max_{\|\mathbf{x}\|=1}\|\mathbf{A}\mathbf{x}\|$，假设 $\sigma_1>0$，不借助谱定理构造 SVD。(i) 证明最大值在某个单位向量 $\mathbf{v}_1$ 处取得，并令 $\mathbf{u}_1=\mathbf{A}\mathbf{v}_1/\sigma_1$。(ii) 对满足 $\mathbf{w}\perp\mathbf{v}_1$ 的单位向量，函数 $t\mapsto\|\mathbf{A}(\mathbf{v}_1+t\mathbf{w})\|^2/(1+t^2)$ 在 $t=0$ 处取最大值，因此其在该处导数为零；由此推出 $\mathbf{u}_1^\top\mathbf{A}\mathbf{w}=0$，即 $\mathbf{A}$ 将 $\mathbf{v}_1^\perp$ 映入 $\mathbf{u}_1^\perp$。(iii) 对 $\mathbf{A}$ 在 $\mathbf{v}_1^\perp$ 上的限制递归进行。单位球面的紧性在何处发挥了作用？
+    1. 设 $\sigma_1=\max_{\|\mathbf{x}\|=1}\|\mathbf{A}\mathbf{x}\|$，假设 $\sigma_1>0$，不借助谱定理构造 SVD。（i）证明最大值在某个单位向量 $\mathbf{v}_1$ 处取得，并令 $\mathbf{u}_1=\mathbf{A}\mathbf{v}_1/\sigma_1$。（ii）对满足 $\mathbf{w}\perp\mathbf{v}_1$ 的单位向量，函数 $t\mapsto\|\mathbf{A}(\mathbf{v}_1+t\mathbf{w})\|^2/(1+t^2)$ 在 $t=0$ 处取最大值，因此其在该处导数为零；由此推出 $\mathbf{u}_1^\top\mathbf{A}\mathbf{w}=0$，即 $\mathbf{A}$ 将 $\mathbf{v}_1^\perp$ 映入 $\mathbf{u}_1^\perp$。（iii）对 $\mathbf{A}$ 在 $\mathbf{v}_1^\perp$ 上的限制递归执行上述步骤。单位球面的紧性在何处发挥了作用？
     1. 证明 $\|\mathbf{A}\|_2 \le \|\mathbf{A}\|_F \le \sqrt{r}\,\|\mathbf{A}\|_2$，其中 $r = \operatorname{rank}\mathbf{A}$。哪些矩阵在两侧分别取等？
-    1. 比值 $\|\mathbf{A}\|_F^2/\|\mathbf{A}\|_2^2$ 称为 $\mathbf{A}$ 的*稳定秩*；由 (b) 可知它介于 1 与 $\operatorname{rank}\mathbf{A}$ 之间。对衰减谱 $\sigma_i=e^{-i/12}$（$i=0,\ldots,255$，几何级数）求其闭式值，并证明保留该谱 95% 能量需要秩 18。再由 $\|\mathbf{G}\|_F^2\approx mn$ 与 $\sigma_1\approx\sqrt m+\sqrt n$ 估计 :numref:`subsec_mdl-spectrum-control` 中 $400\times500$ 高斯矩阵的稳定秩，并与保留其 95% 能量所需的约 270 秩作比较。为何稳定秩可能远小于秩？
+    1. 比值 $\|\mathbf{A}\|_F^2/\|\mathbf{A}\|_2^2$ 称为 $\mathbf{A}$ 的*稳定秩*；由（b）可知它介于 1 与 $\operatorname{rank}\mathbf{A}$ 之间。对衰减谱 $\sigma_i=e^{-i/12}$（$i=0,\ldots,255$，几何级数）求其闭式值，并证明保留该谱 95% 能量需要秩 18。再由 $\|\mathbf{G}\|_F^2\approx mn$ 与 $\sigma_1\approx\sqrt m+\sqrt n$ 估计 :numref:`subsec_mdl-spectrum-control` 中 $400\times500$ 高斯矩阵的稳定秩，并与保留其 95% 能量所需的约 270 秩作比较。为何稳定秩可能远小于秩？
    :exlabel:`ex_mdl-svd-low-rank-norms-singular-values`
 
 <!--en:acf48602-->
 1. **Weyl 扰动界**。一个更新 $\boldsymbol{\Delta}$（例如秩 $k$ LoRA 更新 $\mathbf{B}\mathbf{A}$，沿用原论文记号）会改变权重矩阵 $\mathbf{W}$ 的奇异值。:numref:`subsec_mdl-eckart-young` 中证明的 Weyl 不等式（:eqref:`eq_mdl-weyl-singular`）限制了它们的移动幅度。
     1. 在 :eqref:`eq_mdl-weyl-singular` 中令 $j = 1$ 并双向应用不等式，推导对任意 $i$ 有 $|\sigma_i(\mathbf{W}+\boldsymbol{\Delta})-\sigma_i(\mathbf{W})|\le\sigma_1(\boldsymbol{\Delta})$。
     1. 取 $\mathbf{W} = \operatorname{diag}(1, 2)$ 与 $\boldsymbol{\Delta} = 0.1\,\mathbf{1}\mathbf{1}^\top$。计算 $\mathbf{W}+\boldsymbol{\Delta}$ 的奇异值，并将每次变化与 $\sigma_1(\boldsymbol{\Delta})$ 作比较。
-    1. 现在设 $\operatorname{rank}\boldsymbol{\Delta}\le k$。:numref:`subsec_mdl-eckart-young` 的 Frobenius 证明将 :eqref:`eq_mdl-weyl-singular` 取 $j = k+1$ 应用于秩不超过 $k$ 的矩阵。对 $\boldsymbol{\Delta}$ 施加同样步骤，得到交错不等式 $\sigma_{i+k}(\mathbf{W})\le\sigma_i(\mathbf{W}+\boldsymbol{\Delta})$ 与 $\sigma_{i+k}(\mathbf{W}+\boldsymbol{\Delta})\le\sigma_i(\mathbf{W})$。利用它们证明 $\mathbf{W}+\boldsymbol{\Delta}$ 与 $\mathbf{W}$ 的秩相差至多 $k$，且无论 $\sigma_1(\boldsymbol{\Delta})$ 多大，$\mathbf{W}+\boldsymbol{\Delta}$ 中超过 $\sigma_1(\mathbf{W})$ 的奇异值至多有 $k$ 个。为何 (a) 中的界无法得出这些结论？
+    1. 现在设 $\operatorname{rank}\boldsymbol{\Delta}\le k$。:numref:`subsec_mdl-eckart-young` 的 Frobenius 证明将 :eqref:`eq_mdl-weyl-singular` 取 $j = k+1$ 应用于秩不超过 $k$ 的矩阵。对 $\boldsymbol{\Delta}$ 施加同样步骤，得到交错不等式 $\sigma_{i+k}(\mathbf{W})\le\sigma_i(\mathbf{W}+\boldsymbol{\Delta})$ 与 $\sigma_{i+k}(\mathbf{W}+\boldsymbol{\Delta})\le\sigma_i(\mathbf{W})$。利用它们证明 $\mathbf{W}+\boldsymbol{\Delta}$ 与 $\mathbf{W}$ 的秩相差至多 $k$，且无论 $\sigma_1(\boldsymbol{\Delta})$ 多大，$\mathbf{W}+\boldsymbol{\Delta}$ 中超过 $\sigma_1(\mathbf{W})$ 的奇异值至多有 $k$ 个。为何（a）中的界无法得出这些结论？
    :exlabel:`ex_mdl-svd-low-rank-weyl-perturbation`
 
 <!--en:e054d0e4-->
 1. [code] **PCA 中的中心化与 Fashion-MNIST**。设 $\mathbf{X}\in\mathbb{R}^{n\times d}$ 的各行为数据点，均值行为 $\bar{\mathbf{x}}$，协方差为 $\mathbf{C}$，如 :numref:`subsec_mdl-pca` 的主成分分析所示。
     1. 证明 $\tfrac1n\mathbf{X}^\top\mathbf{X} = \mathbf{C}+\bar{\mathbf{x}}\bar{\mathbf{x}}^\top$。
     1. 生成与 :numref:`subsec_mdl-pca` 相同的点云（300 个点，沿旋转 $\pi/5$ 的坐标轴标准差为 3 和 0.8），并将每个点平移 $c\,(1,-1)/\sqrt2$，其中 $c\in\{0, 1, 3, 10, 30\}$。对每个 $c$，计算*未中心化*数据的第一右奇异向量、它与主轴 $(\cos\frac\pi5, \sin\frac\pi5)$ 的夹角，以及比值 $\sigma_1^2/\sum_i\sigma_i^2$。
-    1. 利用 (a)，由 $\mathbf{C}$ 的特征值预测第一奇异向量从主轴转向均值时的偏移量。
-    1. 再次利用 (a) 近似大 $c$ 时的比值 $\sigma_1^2/\sum_i\sigma_i^2$，并求 $c\to\infty$ 时的极限。在 $c = 10$ 处该比值接近中心化后的解释方差比；这一吻合反映的是数据本身还是所选的偏移量？
+    1. 利用（a），由 $\mathbf{C}$ 的特征值预测第一奇异向量从主轴转向均值时的偏移量。
+    1. 再次利用（a）近似大 $c$ 时的比值 $\sigma_1^2/\sum_i\sigma_i^2$，并求 $c\to\infty$ 时的极限。在 $c = 10$ 处该比值接近中心化后的解释方差比；这一吻合反映的是数据本身还是所选的偏移量？
     1. 如 :numref:`sec_mdl-geometry-linear-algebraic-ops` 那样，通过 `d2l.FashionMNIST` 载入 Fashion-MNIST 测试集中的 T 恤与长裤图像，展平为长度 784 的向量，中心化后计算前两个右奇异向量。在前两个主成分平面上绘制这两类样本。这两个方向保留了多大比例的方差？计算 $\mathbf{v}_1$ 与类均值差 $\bar{\mathbf{x}}_{\text{trouser}}-\bar{\mathbf{x}}_{\text{t-shirt}}$ 的夹角，解释为何两方向相近但并不相等。最后，用前 5、20 和 50 个主成分重建一件 T 恤并报告各自的相对误差。
    :exlabel:`ex_mdl-svd-low-rank-centering-pca`
 
 <!--en:81a78a47-->
-1. [code] **无岭极限与梯度下降**。过参数化线性模型的参数多于方程数，因此最小二乘有无穷多极小解。(a) 对任意形状与秩均成立；(b) 与 (c) 使用 $m < n$ 的 $\mathbf{A}\in\mathbb{R}^{m\times n}$。
+1. [code] **无岭极限与梯度下降**。过参数化线性模型的参数多于方程数，因此最小二乘有无穷多极小解。（a）对任意形状与秩均成立；（b）与（c）使用 $m < n$ 的 $\mathbf{A}\in\mathbb{R}^{m\times n}$。
     1. 利用滤波形式（:eqref:`eq_mdl-ridge-filter`）证明对任意形状与秩的矩阵 $\mathbf{A}$，当 $\lambda\to0^{+}$ 时 $(\mathbf{A}^\top\mathbf{A}+\lambda\mathbf{I})^{-1}\mathbf{A}^\top\to\mathbf{A}^{+}$。为何当 $m<n$ 时 $(\mathbf{A}^\top\mathbf{A})^{-1}\mathbf{A}^\top$ 不存在？
     1. 步长为 $0 < \eta < 2/\sigma_1^2$ 的梯度下降在 $\tfrac12\|\mathbf{A}\mathbf{x}-\mathbf{b}\|^2$ 上的更新为 $\mathbf{x}_{t+1} = \mathbf{x}_t-\eta\,\mathbf{A}^\top(\mathbf{A}\mathbf{x}_t-\mathbf{b})$。证明 $\mathbf{x}_t-\mathbf{x}_0$ 始终留在 $\mathbf{A}$ 的行空间中，且 $\mathbf{x}_t$ 收敛到 $\mathbf{A}^{+}\mathbf{b}+(\mathbf{I}-\mathbf{A}^{+}\mathbf{A})\mathbf{x}_0$。初始化 $\mathbf{x}_0 = \mathbf{0}$ 选出了哪一个解？
-    1. 对 $20\times50$ 高斯矩阵 $\mathbf{A}$ 与高斯向量 $\mathbf{b}$ 检验 (a) 与 (b)：分别从 $\mathbf{x}_0 = \mathbf{0}$ 与随机 $\mathbf{x}_0$ 出发运行梯度下降，并将两个极限及其范数与 $\mathbf{A}^{+}\mathbf{b}$ 作比较。
+    1. 对 $20\times50$ 高斯矩阵 $\mathbf{A}$ 与高斯向量 $\mathbf{b}$ 检验（a）与（b）：分别从 $\mathbf{x}_0 = \mathbf{0}$ 与随机 $\mathbf{x}_0$ 出发运行梯度下降，并将两个极限及其范数与 $\mathbf{A}^{+}\mathbf{b}$ 作比较。
    :exlabel:`ex_mdl-svd-low-rank-ridgeless-gradient-descent`
 
 <!--en:e3255a09-->
@@ -525,14 +525,14 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
     1. 设 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ 为瘦 SVD。不借助 :eqref:`eq_mdl-odd-polynomial` 直接证明一步迭代产生 $\mathbf{U}\,p(\boldsymbol{\Sigma})\,\mathbf{V}^\top$，其中 $p(\sigma) = \tfrac12(3\sigma-\sigma^3)$ 作用于每个对角元素。
     1. 证明 $(0,\sqrt3)$ 是 1 的直接吸引域：$p$ 将其映入 $(0, 1]$，且对每个 $\sigma_0\in(0,\sqrt3)$ 迭代 $p(p(\cdots p(\sigma_0)))$ 收敛到 1。展示某些大于 $\sqrt3$ 的初值也能到达 1（试 $2.15$），而另一些则不能（试 2）。将 $p(1-e)$ 按 $e$ 的幂展开。一旦距 1 很近，该距离收缩得有多快？
     1. 对 $6\times4$ 高斯矩阵 $\mathbf{M}$，分别从 $c = \|\mathbf{M}\|_F$ 与 $c = \sigma_1(\mathbf{M})$ 的 $\mathbf{M}/c$ 出发，统计达到 $\|\mathbf{X}-\mathbf{U}\mathbf{V}^\top\|_F < 10^{-6}$ 所需的步数，并与 $\log_{3/2}(1/s_{\min})+4$（$s_{\min}$ 为缩放后的最小奇异值）作比较。尽管 $\sigma_1(\mathbf{M})$ 能省一步，为何 Muon 仍除以 $\|\mathbf{M}\|_F$？
-    1. 分别从 $c = \sigma_1(\mathbf{M})/2$ 与 $c = \sigma_1(\mathbf{M})/2.5$ 的 $\mathbf{M}/c$ 出发运行迭代。两种情况下各收敛到什么？用 (b) 中的多项式 $p$ 解释这两种结果。
+    1. 分别从 $c = \sigma_1(\mathbf{M})/2$ 与 $c = \sigma_1(\mathbf{M})/2.5$ 的 $\mathbf{M}/c$ 出发运行迭代。两种情况下各收敛到什么？用（b）中的多项式 $p$ 解释这两种结果。
    :exlabel:`ex_mdl-svd-low-rank-newton-schulz-basin`
 
 <!--en:62944835-->
 1. [code] **极因子与 Procrustes 问题**。● 极分解 :eqref:`eq_mdl-polar` 将方阵写作 $\mathbf{A} = \mathbf{Q}\mathbf{P}$，其中 $\mathbf{Q}$ 正交、$\mathbf{P}$ 对称半正定。
     1. 证明 $\mathbf{P} = (\mathbf{A}^\top\mathbf{A})^{1/2}$ 由 $\mathbf{A}$ 唯一确定，且当 $\mathbf{A}$ 可逆时 $\mathbf{Q}$ 也由 $\mathbf{A}$ 唯一确定。给出 $\operatorname{diag}(1, 0)$ 的两个不同极分解。
     1. 证明 $\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$ 是 Frobenius 范数下离 $\mathbf{A}$ 最近的正交矩阵。将问题化归为在正交矩阵 $\mathbf{R}$ 上最大化 $\operatorname{tr}(\mathbf{R}^\top\mathbf{A})$。
-    1. 两个相差一次旋转的嵌入空间可以通过配对点 $\mathbf{X},\mathbf{Y}\in\mathbb{R}^{d\times N}$ 对齐，方法是在正交矩阵 $\mathbf{R}$ 上最小化 $\|\mathbf{R}\mathbf{X}-\mathbf{Y}\|_F$。利用 (b) 证明极小解为 $\mathbf{Y}\mathbf{X}^\top$ 的极因子。取 $d = 50$、$N = 1000$、随机正交矩阵 $\mathbf{R}$（高斯矩阵 QR 分解的 $\mathbf{Q}$ 因子）、高斯矩阵 $\mathbf{X}$ 以及 $\mathbf{Y} = \mathbf{R}\mathbf{X}+\mathbf{E}$（其中 $\mathbf{E}$ 的元素独立同分布服从 $\mathcal{N}(0, s^2)$，$s\in\{0, 0.1, 1, 3\}$）进行测试。比较该估计与无约束最小二乘估计 $\mathbf{Y}\mathbf{X}^{+}$ 的 $\|\hat{\mathbf{R}}-\mathbf{R}\|_F/\sqrt d$。
+    1. 两个相差一次旋转的嵌入空间可以通过配对点 $\mathbf{X},\mathbf{Y}\in\mathbb{R}^{d\times N}$ 对齐，方法是在正交矩阵 $\mathbf{R}$ 上最小化 $\|\mathbf{R}\mathbf{X}-\mathbf{Y}\|_F$。利用（b）证明极小解为 $\mathbf{Y}\mathbf{X}^\top$ 的极因子。取 $d = 50$、$N = 1000$、随机正交矩阵 $\mathbf{R}$（高斯矩阵 QR 分解的 $\mathbf{Q}$ 因子）、高斯矩阵 $\mathbf{X}$ 以及 $\mathbf{Y} = \mathbf{R}\mathbf{X}+\mathbf{E}$（其中 $\mathbf{E}$ 的元素独立同分布服从 $\mathcal{N}(0, s^2)$，$s\in\{0, 0.1, 1, 3\}$）测试上述结论。比较该估计与无约束最小二乘估计 $\mathbf{Y}\mathbf{X}^{+}$ 的 $\|\hat{\mathbf{R}}-\mathbf{R}\|_F/\sqrt d$。
    :exlabel:`ex_mdl-svd-low-rank-polar-procrustes`
 
 <!--en:e4bbc2a2-->
@@ -552,7 +552,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 
     1. 信号 $\theta\,\mathbf{u}\mathbf{v}^\top$ 的两个估计是秩 1 截断 $\sigma_1\hat{\mathbf{u}}\hat{\mathbf{v}}^\top$ 与零矩阵。用 $\theta$、$\sigma_1$、$\mathbf{u}^\top\hat{\mathbf{u}}$ 和 $\mathbf{v}^\top\hat{\mathbf{v}}$ 写出两者的平方 Frobenius 误差。
     1. 利用上述极限证明截断具有更小渐近误差当且仅当 $x > \sqrt3$，且 $x = \sqrt3$ 处的奇异值为 $\tfrac{4}{\sqrt3}\sqrt n\,\sigma_{\text{noise}}$。哪些信号强度会产生高于噪声边界但仍应丢弃的奇异值？
-    1. 取 $n = 500$、$\sigma_{\text{noise}} = 1/\sqrt n$ 以及 $x\in\{0.5, 1.2, 1.5, \sqrt3, 2, 3\}$（各抽样 10 次）检验 (a) 与 (b)：比较 $\sigma_1$、余弦平方及两种误差与它们的极限。
+    1. 取 $n = 500$、$\sigma_{\text{noise}} = 1/\sqrt n$ 以及 $x\in\{0.5, 1.2, 1.5, \sqrt3, 2, 3\}$（各抽样 10 次）检验（a）与（b）：比较 $\sigma_1$、余弦平方及两种误差与它们的极限。
    :exlabel:`ex_mdl-svd-low-rank-optimal-hard-threshold`
 
 <!--en:a4371b20-->
@@ -568,10 +568,10 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [动机]{.kicker}
 
 <!--en:c1455a7b-->
-- **长方形层与数据表**：权重矩阵 $\mathbf{W} \in \mathbb{R}^{m \times n}$ 与数据表 $\mathbf{X} \in \mathbb{R}^{n \times d}$ 都不是方阵，特征值根本不存在。
+- **矩形层与数据表**：权重矩阵 $\mathbf{W} \in \mathbb{R}^{m \times n}$ 与数据表 $\mathbf{X} \in \mathbb{R}^{n \times d}$ 都不是方阵，特征值根本不存在。
 
 <!--en:6cda47d3-->
-- **两组标准正交基（$\mathbf{V}$ 与 $\mathbf{U}$）**：将输入基 $\mathbf{V}$ 与输出基 $\mathbf{U}$ 配对，使*每个*矩阵都化为非负拉伸 $\mathbf{A}\mathbf{v}_i = \sigma_i\mathbf{u}_i$。
+- **两组标准正交基**（$\mathbf{V}$ 与 $\mathbf{U}$）：将输入基 $\mathbf{V}$ 与输出基 $\mathbf{U}$ 配对，使*每个*矩阵都化为非负拉伸 $\mathbf{A}\mathbf{v}_i = \sigma_i\mathbf{u}_i$。
 
 <!--en:e9c0303f-->
 - **低秩压缩**：对 $400 \times 500$ 的猫照片仅保留 $k = 20$ 个秩 1 成分，只需 $9\%$ 存储即可达到 $8\%$ 相对误差。
@@ -583,10 +583,10 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [分解]{.kicker}
 
 <!--en:5c02b670-->
-- **定理（$\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$）**：每个实 $m \times n$ 矩阵都可分解为正交矩阵 $\mathbf{U} \in \mathbb{R}^{m \times m}$（左奇异向量 $\mathbf{u}_i$）、对角阵 $\boldsymbol{\Sigma} \in \mathbb{R}^{m \times n}$（满足 $\sigma_1 \ge \sigma_2 \ge \cdots \ge 0$）以及正交矩阵 $\mathbf{V} \in \mathbb{R}^{n \times n}$（右奇异向量 $\mathbf{v}_i$）。
+- **定理**（$\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$）：每个实 $m \times n$ 矩阵都可分解为正交矩阵 $\mathbf{U} \in \mathbb{R}^{m \times m}$（左奇异向量 $\mathbf{u}_i$）、对角阵 $\boldsymbol{\Sigma} \in \mathbb{R}^{m \times n}$（满足 $\sigma_1 \ge \sigma_2 \ge \cdots \ge 0$）以及正交矩阵 $\mathbf{V} \in \mathbb{R}^{n \times n}$（右奇异向量 $\mathbf{v}_i$）。
 
 <!--en:ef55f139-->
-- **逐方向作用（$\mathbf{A}\mathbf{v}_i = \sigma_i\mathbf{u}_i$）**：从右向左读 $\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top\mathbf{x}$，先将输入标架 $\{\mathbf{v}_i\}$ 旋转至坐标轴（$\mathbf{V}^\top$），再将第 $i$ 轴拉伸 $\sigma_i$ 倍（$\boldsymbol{\Sigma}$），最后旋转至输出标架 $\{\mathbf{u}_i\}$（$\mathbf{U}$）。
+- **逐方向作用**（$\mathbf{A}\mathbf{v}_i = \sigma_i\mathbf{u}_i$）：从右向左读 $\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top\mathbf{x}$，先将输入标架 $\{\mathbf{v}_i\}$ 旋转至坐标轴（$\mathbf{V}^\top$），再将第 $i$ 轴拉伸 $\sigma_i$ 倍（$\boldsymbol{\Sigma}$），最后旋转至输出标架 $\{\mathbf{u}_i\}$（$\mathbf{U}$）。
 
 <!--en:2721299c-->
 ::: {.slide title="SVD 的完整、瘦、紧凑与并矢形式"}
@@ -598,7 +598,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 - **完整 SVD 与瘦 SVD**：完整 SVD 保留方阵正交因子 $\mathbf{U}_{m\times m}, \mathbf{V}_{n\times n}$；瘦 SVD 保留 $p = \min(m, n)$ 列（`full_matrices=False`）。
 
 <!--en:a8c3cac7-->
-- **紧凑 SVD（$r = \operatorname{rank}\mathbf{A}$）**：仅保留正拉伸 $\sigma_1 \ge \cdots \ge \sigma_r > 0$。
+- **紧凑 SVD**（$r = \operatorname{rank}\mathbf{A}$）：仅保留正拉伸 $\sigma_1 \ge \cdots \ge \sigma_r > 0$。
 
 <!--en:fb35f186-->
 - **并矢和**：$\mathbf{A} = \sum_{i=1}^r \sigma_i\mathbf{u}_i\mathbf{v}_i^\top$ 将秩 1 外积按权重从大到小排序。
@@ -613,7 +613,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 - **1. 对角化半正定 Gram 矩阵 $\mathbf{A}^\top\mathbf{A}$**：标准正交特征向量 $\mathbf{v}_1, \ldots, \mathbf{v}_n$ 具有特征值 $\lambda_1 \ge \cdots \ge \lambda_n \ge 0$。
 
 <!--en:0a5b5b14-->
-- **2. 推前映射（$\sigma_i = \sqrt{\lambda_i}$）**：对 $i \le r$ 令 $\mathbf{u}_i = \mathbf{A}\mathbf{v}_i/\sigma_i$；对 $i > r$，$\|\mathbf{A}\mathbf{v}_i\|^2 = 0 \implies \mathbf{A}\mathbf{v}_i = \mathbf{0}$。
+- **2. 推前映射**（$\sigma_i = \sqrt{\lambda_i}$）：对 $i \le r$ 令 $\mathbf{u}_i = \mathbf{A}\mathbf{v}_i/\sigma_i$；对 $i > r$，$\|\mathbf{A}\mathbf{v}_i\|^2 = 0 \implies \mathbf{A}\mathbf{v}_i = \mathbf{0}$。
 
 <!--en:3ebde1a3-->
 - **3. 自动标准正交**：$\mathbf{u}_i^\top\mathbf{u}_j = \frac{\mathbf{v}_i^\top\mathbf{A}^\top\mathbf{A}\mathbf{v}_j}{\sigma_i\sigma_j} = \delta_{ij}$。
@@ -637,13 +637,13 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [手算与数值 SVD]{.kicker}
 
 <!--en:5f55c37e-->
-::: {.slide title="在代码中由 AᵀA 构造长方形矩阵的 SVD"}
+::: {.slide title="在代码中由 AᵀA 构造矩形矩阵的 SVD"}
 
 <!--en:3edeee5b-3-->
 [手算与数值 SVD]{.kicker}
 
 <!--en:d138db82-->
-在 $3 \times 2$ 矩阵（$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}10&6\\6&14\end{smallmatrix}\right)$，$\lambda = 12 \pm \sqrt{40}$）上执行证明配方，可在联合符号翻转 $(\mathbf{u}_i, \mathbf{v}_i) \mapsto (-\mathbf{u}_i, -\mathbf{v}_i)$ 意义下复现 `np.linalg.svd`：
+在 $3 \times 2$ 矩阵（$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}10&6\\6&14\end{smallmatrix}\right)$，$\lambda = 12 \pm \sqrt{40}$）上执行证明中的构造步骤，可在联合符号翻转 $(\mathbf{u}_i, \mathbf{v}_i) \mapsto (-\mathbf{u}_i, -\mathbf{v}_i)$ 意义下复现 `np.linalg.svd`：
 
 <!--en:43def4c0-->
 **为何数值库使用 Golub–Kahan 双对角化**：虽然 $\mathbf{A}^\top\mathbf{A}$ 证明了存在性，但在浮点下显式构造 $\mathbf{A}^\top\mathbf{A}$ 会使条件数平方为 $\kappa(\mathbf{A})^2$ 并淹没小奇异值。生产级 SVD 求解器直接对 $\mathbf{A}$ 施加正交变换。
@@ -670,7 +670,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [子空间几何]{.kicker}
 
 <!--en:e24b019b-->
-- **精确秩（$r = \#\{\sigma_i > 0\}$）**：正交矩阵保持维数，因此 $\operatorname{rank}\mathbf{A} = \operatorname{rank}\boldsymbol{\Sigma} = r$。
+- **精确秩**（$r = \#\{\sigma_i > 0\}$）：正交矩阵保持维数，因此 $\operatorname{rank}\mathbf{A} = \operatorname{rank}\boldsymbol{\Sigma} = r$。
 
 <!--en:65b49f33-->
 - **四个子空间的标准正交基**：
@@ -716,7 +716,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [Eckart–Young 证明]{.kicker}
 
 <!--en:1c08f8b4-->
-- **维数计数（$\dim\mathcal{K} + \dim\mathcal{V} > n$）**：任意满足 $\operatorname{rank}\mathbf{B} \le k$ 的竞争矩阵 $\mathbf{B}$ 的零空间 $\mathcal{K} = \ker\mathbf{B}$ 维数至少为 $n - k$，而 $\mathcal{V} = \operatorname{span}\{\mathbf{v}_1, \ldots, \mathbf{v}_{k+1}\}$ 的维数为 $k + 1$。
+- **维数计数**（$\dim\mathcal{K} + \dim\mathcal{V} > n$）：任意满足 $\operatorname{rank}\mathbf{B} \le k$ 的竞争矩阵 $\mathbf{B}$ 的零空间 $\mathcal{K} = \ker\mathbf{B}$ 维数至少为 $n - k$，而 $\mathcal{V} = \operatorname{span}\{\mathbf{v}_1, \ldots, \mathbf{v}_{k+1}\}$ 的维数为 $k + 1$。
 
 <!--en:8aa8500f-->
 - **非平凡交集**：由于 $(n - k) + (k + 1) = n + 1 > n$，$\mathcal{K} \cap \mathcal{V}$ 中必含单位向量 $\mathbf{x} = \sum_{i=1}^{k+1} c_i\mathbf{v}_i$（$\sum c_i^2 = 1$）满足 $\mathbf{B}\mathbf{x} = \mathbf{0}$。
@@ -735,10 +735,10 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 - **Weyl 引理**：将 $\mathbf{X} + \mathbf{Y}$ 与秩不超过 $(i+j-2)$ 的截断 $\mathbf{X}_{i-1} + \mathbf{Y}_{j-1}$ 比较，得 $\sigma_{i+j-1}(\mathbf{X} + \mathbf{Y}) \le \sigma_i(\mathbf{X}) + \sigma_j(\mathbf{Y})$。
 
 <!--en:301f86d1-->
-- **1-Lipschitz 稳定性（$j = 1$）**：$|\sigma_i(\mathbf{A} + \mathbf{E}) - \sigma_i(\mathbf{A})| \le \|\mathbf{E}\|_2$。
+- **1-Lipschitz 稳定性**（$j = 1$）：$|\sigma_i(\mathbf{A} + \mathbf{E}) - \sigma_i(\mathbf{A})| \le \|\mathbf{E}\|_2$。
 
 <!--en:b02dc226-->
-- **Frobenius 证明（$j = k + 1$）**：$\sigma_i(\mathbf{A} - \mathbf{B}) \ge \sigma_{k+i}(\mathbf{A}) \implies \|\mathbf{A} - \mathbf{B}\|_F^2 \ge \sum_{i>k}\sigma_i^2$。
+- **Frobenius 证明**（$j = k + 1$）：$\sigma_i(\mathbf{A} - \mathbf{B}) \ge \sigma_{k+i}(\mathbf{A}) \implies \|\mathbf{A} - \mathbf{B}\|_F^2 \ge \sum_{i>k}\sigma_i^2$。
 
 <!--en:8325b921-->
 ::: {.slide title="400×500 照片上的 Eckart–Young 定理"}
@@ -747,7 +747,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [低秩压缩]{.kicker}
 
 <!--en:0401e6b4-->
-- **幂律衰减（$\sigma_i \propto i^{-1.1}$）**：自然图像的奇异值快速衰减，仅用 $k = 20$ 个并矢即可保留 $99.4\%$ 的 Frobenius 能量（$8\%$ 相对误差），参数仅占 $9\%$，误差比投影到 20 个最大图像列（$31\%$ 误差）低近 $4\times$。
+- **幂律衰减**（$\sigma_i \propto i^{-1.1}$）：自然图像的奇异值快速衰减，仅用 $k = 20$ 个并矢即可保留 $99.4\%$ 的 Frobenius 能量（$8\%$ 相对误差），参数仅占 $9\%$，误差比投影到 20 个最大图像列（$31\%$ 误差）低近 $4\times$。
 
 <!--en:ee83e44a-->
 ::: {.slide title="能量比、中心化与 SVD 去噪"}
@@ -775,7 +775,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [降维]{.kicker}
 
 <!--en:71672a77-->
-- **先中心化（$\tilde{\mathbf{X}} = \mathbf{X} - \mathbf{1}\bar{\mathbf{x}}^\top$）**：最优 $k$ 维仿射超平面总过样本均值 $\bar{\mathbf{x}}$，协方差为 $\mathbf{C} = \tfrac{1}{n}\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}} = \tfrac{1}{n}\mathbf{V}\boldsymbol{\Sigma}^\top\boldsymbol{\Sigma}\mathbf{V}^\top$。
+- **先中心化**（$\tilde{\mathbf{X}} = \mathbf{X} - \mathbf{1}\bar{\mathbf{x}}^\top$）：最优 $k$ 维仿射超平面总过样本均值 $\bar{\mathbf{x}}$，协方差为 $\mathbf{C} = \tfrac{1}{n}\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}} = \tfrac{1}{n}\mathbf{V}\boldsymbol{\Sigma}^\top\boldsymbol{\Sigma}\mathbf{V}^\top$。
 
 <!--en:870e8729-->
 - **最大方差 = 最小误差**：由 Rayleigh 与 Eckart–Young 定理，$\tilde{\mathbf{X}}$ 的主右奇异向量 $\mathbf{v}_1, \ldots, \mathbf{v}_k$ 同时最大化投影方差（$\sigma_i^2/n$）并最小化重建误差：
@@ -805,7 +805,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
   其中当 $\sigma_i > 0$ 时 $\boldsymbol{\Sigma}^+_{ii} = 1/\sigma_i$，否则为 $0$。
 
 <!--en:584dadfc-->
-- **最小范数最小二乘解（$\hat{\mathbf{x}} = \mathbf{A}^+\mathbf{b}$）**：在奇异坐标 $\mathbf{y} = \mathbf{V}^\top\mathbf{x}$ 与 $\mathbf{c} = \mathbf{U}^\top\mathbf{b}$ 下，$\|\mathbf{A}\mathbf{x} - \mathbf{b}\|^2 = \sum_{i \le r}(\sigma_i y_i - c_i)^2 + \sum_{i > r} c_i^2$。
+- **最小范数最小二乘解**（$\hat{\mathbf{x}} = \mathbf{A}^+\mathbf{b}$）：在奇异坐标 $\mathbf{y} = \mathbf{V}^\top\mathbf{x}$ 与 $\mathbf{c} = \mathbf{U}^\top\mathbf{b}$ 下，$\|\mathbf{A}\mathbf{x} - \mathbf{b}\|^2 = \sum_{i \le r}(\sigma_i y_i - c_i)^2 + \sum_{i > r} c_i^2$。
 
 <!--en:5a3a695e-->
 - **职责分离**：令 $y_i = c_i/\sigma_i$（$i \le r$）最小化残差，令零空间坐标 $y_i = 0$（$i > r$）最小化 $\|\mathbf{x}\| = \|\mathbf{y}\|$。
@@ -876,7 +876,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [正交化矩阵更新]{.kicker}
 
 <!--en:848c8ee2-->
-- **极因子（$\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$）**：最近的正交矩阵（$\sigma_i \to 1$），Muon 借此以单位尺度更新所有活跃方向。
+- **极因子**（$\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$）：最近的正交矩阵（$\sigma_i \to 1$），Muon 借此以单位尺度更新所有活跃方向。
 
 <!--en:16ebe4d9-->
 - **纯矩阵乘法 Newton–Schulz 循环**：从 $\mathbf{M}/\|\mathbf{M}\|_F$ 出发迭代 $\mathbf{X}_{t+1} = \tfrac{1}{2}(3\mathbf{X}_t - \mathbf{X}_t\mathbf{X}_t^\top\mathbf{X}_t)$，等价于对奇异值施加 $p(\sigma) = \tfrac{1}{2}(3\sigma - \sigma^3) \to 1$。
@@ -894,16 +894,16 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [控制与审视谱]{.kicker}
 
 <!--en:4324e5b6-->
-- **经由 $\sigma_1 = \|\mathbf{W}\|_2$ 控制 Lipschitz 常数**：由于 $\|\mathbf{W}\mathbf{x} - \mathbf{W}\mathbf{x}'\| \le \sigma_1\|\mathbf{x} - \mathbf{x}'\|$，谱规范化将 $\mathbf{W}$ 除以 $\sigma_1$ 的估计值，该估计通过每步更新执行 1 轮交替幂迭代（$\mathbf{u} \leftarrow \mathbf{W}\mathbf{v}$，$\mathbf{v} \leftarrow \mathbf{W}^\top\mathbf{u}$）持续追踪。
+- **经由 $\sigma_1 = \|\mathbf{W}\|_2$ 控制利普希茨常数**：由于 $\|\mathbf{W}\mathbf{x} - \mathbf{W}\mathbf{x}'\| \le \sigma_1\|\mathbf{x} - \mathbf{x}'\|$，谱规范化将 $\mathbf{W}$ 除以 $\sigma_1$ 的估计值，该估计通过每步更新执行 1 轮交替幂迭代（$\mathbf{u} \leftarrow \mathbf{W}\mathbf{v}$，$\mathbf{v} \leftarrow \mathbf{W}^\top\mathbf{u}$）持续追踪。
 
 <!--en:0cf125e8-->
 - **低秩必须实测而非假定**：对比 $400 \times 500$ 高斯噪声矩阵与中心化猫照片，可见低秩压缩依赖于谱衰减：
 
 <!--en:77589ef0-->
-::: {.slide title="概念检验：SVD、Eckart–Young 与条件数"}
+::: {.slide title="概念自测：SVD、Eckart–Young 与条件数"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:f2fddd7e-->
 1. **奇异值与特征值**：对特征值为 $2 \pm i$（$|\lambda| = \sqrt{5}$）的矩阵 $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$，其奇异值等于 $\sqrt{5}$ 吗？$\sigma_1, \sigma_2$ 与 $\det\mathbf{A} = 5$ 有何关系？
@@ -915,7 +915,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 3. **欠定伪逆**：对单个方程 $x_1 + x_2 = 2$，伪逆返回什么解 $\hat{\mathbf{x}} = \mathbf{A}^+\mathbf{b}$？为什么？
 
 <!--en:51647851-->
-**解答**：
+**答案**：
 **1**. 否：$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}2&-1\\-1&13\end{smallmatrix}\right)$ 的特征值为 $\sigma_{1,2}^2 = (15 \pm 5\sqrt{5})/2$，得 $\sigma_1 \approx 3.618$ 与 $\sigma_2 \approx 1.382$；二者之积 $\sigma_1\sigma_2 = 5 = |\det\mathbf{A}| = |\lambda_1\lambda_2|$。
 **2**. $\kappa(\mathbf{T}) = \sigma_1/\sigma_2 = \varphi / (1/\varphi) = \varphi^2 \approx 2.618$，构造 Gram 矩阵使其平方，得 $\kappa(\mathbf{T}^\top\mathbf{T}) = \varphi^4 \approx 6.854$。
 **3**. $\hat{\mathbf{x}} = (1, 1)$，即直线 $x_1 + x_2 = 2$ 上离原点唯一的最近点（沿零空间向量 $(1, -1)$ 的分量为零）。
@@ -945,4 +945,4 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 | **条件数 $\kappa(\mathbf{A})$** | $\kappa(\mathbf{A}) = \sigma_1/\sigma_r$，$\frac{\|\delta\mathbf{x}\|}{\|\mathbf{x}\|} \le \kappa\frac{\|\delta\mathbf{b}\|}{\|\mathbf{b}\|}$ | 界定误差放大与山谷狭长程度；$\kappa(\mathbf{A}^\top\mathbf{A}) = \kappa(\mathbf{A})^2$ |
 
 <!--en:a15e9770-->
-| **LoRA、Muon 与 Lipschitz** | $\Delta\mathbf{W} = \mathbf{B}\mathbf{A}$，$\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$，$\mathbf{W}/\sigma_1$ | LoRA 压缩适配器；Newton–Schulz 为 Muon 计算 $\mathbf{U}\mathbf{V}^\top$；$\sigma_1$ 界定层拉伸 |
+| **LoRA、Muon 与利普希茨常数** | $\Delta\mathbf{W} = \mathbf{B}\mathbf{A}$，$\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$，$\mathbf{W}/\sigma_1$ | LoRA 压缩适配器；Newton–Schulz 为 Muon 计算 $\mathbf{U}\mathbf{V}^\top$；$\sigma_1$ 界定层拉伸 |

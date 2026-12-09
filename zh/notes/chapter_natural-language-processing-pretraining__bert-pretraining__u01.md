@@ -7,3 +7,5 @@
 - dcbb67a2: Idiomatic Chinese word order / 万·亿 numeral conversion (numbers not found: 110 340).
 - 357b06bc: Idiomatic Chinese word order / 万·亿 numeral conversion (code tokens reordered).
 - 07f3eb62: Idiomatic Chinese word order / 万·亿 numeral conversion (code tokens reordered).
+- `d70e8a49`: Drop stacked 在...中 and 进行预训练
+- `389c1049`: Polish calqued '这支持...' -> '这印证了...'

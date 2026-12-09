@@ -1,0 +1,5 @@
+- `46798c9f`: §7.3 #2: binary classifier -> 二元分类器
+- `3fda64e0`: §7.3 #2: binary classifier -> 二元分类器
+- `42b4cb5e`: §1.1: trim calqued possessive 我们的
+- `ccf16978`: §1.1: concise active phrasing 两个网络交替训练
+- `528a3953`: §7.3 #2: binary classification -> 二元分类

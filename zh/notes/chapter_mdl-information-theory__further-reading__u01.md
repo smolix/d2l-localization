@@ -1,0 +1,3 @@
+- `b874e174`: Retain canonical 'logit' (§3.1/decisions.md) and remove unmotivated '被'
+- `aedd0e83`: Align glossary term '观测'
+- `8c0f0f75`: Remove unmotivated '被' passive (§1.2)

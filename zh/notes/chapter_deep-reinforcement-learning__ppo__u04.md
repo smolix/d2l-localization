@@ -1,0 +1,1 @@
+- `9216e3f5`: 统一 standard recipe 为“标准方案”（decisions.md）

@@ -68,7 +68,7 @@
 当 $\Delta t \to 0$ 时，时刻 $t$ 之前的步数无限增加，中心极限定理（:numref:`subsec_mdl-gaussian-clt`）使位置服从高斯分布：大量独立零均值、总方差为 $t$ 的随机项之和近似服从 $\mathcal{N}(0, t)$。
 
 <!--en:59b3439d-->
-这一极限过程称为**布朗运动**（Brownian motion）或 **Wiener 过程**（Wiener process）:cite:`Wiener.1923`，由四条性质刻画：
+这一极限过程称为**布朗运动**或 **Wiener 过程**（Wiener process）:cite:`Wiener.1923`，由四条性质刻画：
 
 <!--en:7ed5f095-->
 2. **独立增量**：对 $s < t$，增量 $W_t - W_s$ 独立于直至时刻 $s$ 的整条路径；
@@ -83,7 +83,7 @@
 满足这四条性质的过程确实存在（Wiener 定理），且重标度随机游走收敛到它（Donsker 定理）；我们直接采用这两项结论。该过程以标准差 $\sqrt{t}$ 持续向外扩散（:numref:`fig_mdl-dyn-brownian-paths`），其增量具有如下形式：
 
 <!--en:c5870210-->
-即标准正态抽样乘以 $\sqrt{\Delta t}$。
+即标准正态分布抽样乘以 $\sqrt{\Delta t}$。
 
 <!--en:258ca581-->
 ![一条包含 $1000$ 步 $\pm\sqrt{0.001}$ 的抛硬币随机游走，在 $\Delta t=0.1$、$0.01$ 和 $0.001$ 三种网格下的视图（浅灰色为完整路径）。每种视图本身都是单步方差为 $\Delta t$ 的随机游走；加密网格只是填充细节，而不改变大尺度路径。在每个固定时刻，离散程度遵循 $\pm\sqrt t$ 和 $\pm2\sqrt t$ 包络线。](../img/mdl-dyn-brownian-paths.svg)
@@ -125,7 +125,7 @@
 当网格加密时它趋于零：光滑增量的平方是 $\Delta t^2$ 阶的。而布朗增量的平方是 $\Delta t$ 阶的，因为 $\mathbb{E}[(\Delta W_i)^2] = \Delta t_i$，无论网格多细，它们的总和都等于 $t$（:numref:`fig_mdl-dyn-qv-convergence`）。这个和本身是随机的，但其涨落在极限下完全消失。
 
 <!--en:7cf34bb8-->
-**命题（布朗运动的二次变差）**。*当网格步长 $h_{\max} \to 0$ 时，*
+**命题**（布朗运动的二次变差）。*当网格步长 $h_{\max} \to 0$ 时，*
 
 <!--en:c0743fc3-->
 **证明**。每个增量都服从 $\mathcal{N}(0, \Delta t_i)$，因此 $\mathbb{E}[(\Delta W_i)^2] = \Delta t_i$，对任意分割都有 $\mathbb{E}[Q_n] = \sum_i \Delta t_i = t$。关于离散程度，高斯变量的四阶矩为 $3\,\Delta t_i^2$，因此 $\textrm{Var}\!\left((\Delta W_i)^2\right) = 3\Delta t_i^2 - \Delta t_i^2 = 2\Delta t_i^2$；由于各增量相互独立，方差直接相加：
@@ -179,7 +179,7 @@
 公平赌局论证表明它的均值为零，即 $\mathbb{E}\!\left[\int_0^t H\,dW\right] = 0$。它的方差同样可以精确计算。
 
 <!--en:f76364ea-->
-**命题（伊藤等距）**。*对简单可预测过程 $H$，有*
+**命题**（伊藤等距）。*对简单可预测过程 $H$，有*
 
 <!--en:a4fff5f4-->
 **证明**。展开 :eqref:`eq_mdl-sde-ito-integral` 中求和的平方。需要留心的是交叉项。对 $i < j$ 的交叉项，它含有因子 $\Delta W_j$，而该因子独立于时刻 $t_j$ 已知的一切信息，包括乘积 $H_i\,\Delta W_i\,H_j$。于是期望可以分解：$\mathbb{E}\!\left[H_i\,\Delta W_i\, H_j\, \Delta W_j\right] = \mathbb{E}\!\left[H_i\,\Delta W_i\, H_j\right]\mathbb{E}[\Delta W_j] = 0$。对角项以同样方式分解为 $\mathbb{E}\!\left[H_i^2\right]\mathbb{E}\!\left[(\Delta W_i)^2\right] = \mathbb{E}\!\left[H_i^2\right]\Delta t_i$。对所有对角项求和得 $\sum_i \mathbb{E}[H_i^2]\,\Delta t_i = \int_0^t \mathbb{E}[H_s^2]\,ds$。$\blacksquare$
@@ -218,7 +218,7 @@
 ### 伊藤引理
 
 <!--en:b9dfa6b4-->
-要用 SDE 进行计算，我们需要链式法则：如果 $X$ 满足某个 SDE，那么函数 $\phi(X_t, t)$ 满足什么方程？普通链式法则会给出 $d(W^2) = 2W\,dW$，而我们知道这是错的，因为由 :eqref:`eq_mdl-sde-wdw` 有 $\int_0^t 2W\,dW = W_t^2 - t$。显然漏掉了一项。
+要用 SDE 做微积分运算，我们需要链式法则：如果 $X$ 满足某个 SDE，那么函数 $\phi(X_t, t)$ 满足什么方程？普通链式法则会给出 $d(W^2) = 2W\,dW$，而我们知道这是错的，因为由 :eqref:`eq_mdl-sde-wdw` 有 $\int_0^t 2W\,dW = W_t^2 - t$。显然漏掉了一项。
 
 <!--en:ab8ee5bc-->
 随机游走的一步就能揭示漏掉的项从何而来，以及对其他函数它是什么。取 $\phi(x) = x^2$，从 $x$ 出发以各 $\tfrac12$ 的概率走一步 $\pm\sqrt{\Delta t}$。走完一步后 $\phi$ 的平均值为
@@ -242,7 +242,7 @@
 漂移平方项与交叉项消失，噪声平方项在一阶存活下来。合并同类项便得到随机微积分的链式法则。以上只是启发式推导，因此我们将结论作为定理陈述而不作证明。
 
 <!--en:7e9636b5-->
-**定理（伊藤引理）**。*设 $X$ 在上一小节的条件下满足 $dX = f\,dt + g\,dW$，且 $\phi \in C^{1,2}$（关于时间一阶连续可微、关于状态二阶连续可微）。则 $Y_t = \phi(X_t, t)$ 满足*
+**定理**（伊藤引理）。*设 $X$ 在上一小节的条件下满足 $dX = f\,dt + g\,dW$，且 $\phi \in C^{1,2}$（关于时间一阶连续可微、关于状态二阶连续可微）。则 $Y_t = \phi(X_t, t)$ 满足*
 
 <!--en:d515740c-->
 这就是本领域最常用的工作公式：普通链式法则，加上二分之一倍二阶导数乘以方差注入速率。新出现的项 $\tfrac12 g^2 \phi_{xx}\,dt$ 称为**伊藤修正**（Itô correction）。严格证明必须在均方意义下控制泰勒展开的余项（:citet:`Oksendal.2003` 第 4 章），并且需要状态的二阶导数：按此表述，该引理不能直接用于带尖点的函数，例如 $\phi(x) = |x|$。
@@ -287,7 +287,7 @@
 OU 过程是少数在任意时刻都具有闭式分布律的 SDE 之一，这正是扩散模型建立在它之上的原因。给定起点 $X_0 = x_0$ 时 $X_t$ 的分布律（视作起点的函数）称为*转移核*（transition kernel，与卷积核无关）。对 OU 过程而言，它是高斯分布。在本节的所有结论中，这是全书后续用得最多的一条。
 
 <!--en:64c36531-->
-**命题（OU 转移核）**。*对于 OU 过程 :eqref:`eq_mdl-sde-ou`，有*
+**命题**（OU 转移核）。*对于 OU 过程 :eqref:`eq_mdl-sde-ou`，有*
 
 <!--en:93858840-->
 **证明**。在 :numref:`subsec_mdl-ode-driven-linear` 中，积分因子 $e^{\theta t}$ 通过常数变易公式解出了带输入的衰减方程；当输入是噪声时它同样有效。对 $\phi(x, t) = e^{\theta t} x$ 应用伊藤引理 :eqref:`eq_mdl-sde-ito-lemma`，由于 $\phi_t = \theta e^{\theta t} x$、$\phi_x = e^{\theta t}$、$\phi_{xx} = 0$，没有伊藤修正项：
@@ -362,7 +362,7 @@ OU 过程是少数在任意时刻都具有闭式分布律的 SDE 之一，这正
 ### 欧拉–丸山格式
 
 <!--en:6a836bb8-->
-大多数 SDE 都没有闭式解，因此我们需要对它们进行数值模拟。开头的递推其实已经演示了做法。要在网格 $t_n = n\,\Delta t$ 上模拟 :eqref:`eq_mdl-sde-general`，我们像 ODE 的前向欧拉法（:numref:`sec_mdl-euler-runge-kutta`）那样在每一步冻结系数，并加上一个由增量形式（:eqref:`eq_mdl-sde-increment`）决定的高斯踢动。**欧拉–丸山**（Euler–Maruyama）更新 :cite:`Maruyama.1955` 为
+大多数 SDE 都没有闭式解，因此需要数值模拟。开头的递推其实已经演示了做法。要在网格 $t_n = n\,\Delta t$ 上模拟 :eqref:`eq_mdl-sde-general`，我们像 ODE 的前向欧拉法（:numref:`sec_mdl-euler-runge-kutta`）那样在每一步冻结系数，并加上一个由增量形式（:eqref:`eq_mdl-sde-increment`）决定的高斯踢动。**欧拉–丸山**（Euler–Maruyama）更新 :cite:`Maruyama.1955` 为
 
 <!--en:e1ff17da-->
 其中 $\hat{X}_n$ 近似 $X_{t_n}$，且 $\hat X_0 = X_0$。踢动项按 $\sqrt{\Delta t}$ 标度（因为其他任何指数都会使噪声在极限下消失或发散，见 :numref:`sec_mdl-wiener-process`）；当 $g = 0$ 时，该格式退化为前向欧拉法。
@@ -386,7 +386,7 @@ OU 过程是少数在任意时刻都具有闭式分布律的 SDE 之一，这正
 模拟路径是随机的，真实路径也是随机的。两种误差定义的区别在于比较的对象不同：是比较路径，还是比较分布律——正是前面包络线实验区分开来的两类陈述。
 
 <!--en:64820ec8-->
-设步数为 $N = T/\Delta t$，使 $\hat{X}_N$ 近似 $X_T$。用同一组布朗增量驱动数值格式与精确解。**强误差**（strong error）$\mathbb{E}\,|\hat{X}_N - X_T|$ 度量逐路径追踪精度：模拟轨迹是否紧跟由同一噪声驱动的真实轨迹？而对光滑检验函数 $\varphi$，**弱误差**（weak error）$|\mathbb{E}\,\varphi(\hat{X}_N) - \mathbb{E}\,\varphi(X_T)|$ 只度量时刻 $T$ 的分布律是否正确。生成模型只需要弱精度，因为它只使用最终时刻的样本。当路径跨分辨率耦合时，强精度才至关重要，例如多层蒙特卡洛方法——它把大部分估计交给廉价的粗路径，再用少量昂贵的细路径修正偏差（练习 :exref:`ex_mdl-sdes-multilevel-monte-carlo`）。:numref:`fig_mdl-dyn-strong-weak` 并列展示了这两种概念。
+设步数为 $N = T/\Delta t$，使 $\hat{X}_N$ 近似 $X_T$。用同一组布朗增量驱动数值格式与精确解。**强误差**（strong error）$\mathbb{E}\,|\hat{X}_N - X_T|$ 度量逐路径追踪精度：模拟轨迹是否紧跟由同一噪声驱动的真实轨迹？而对光滑检验函数 $\varphi$，**弱误差**（weak error）$|\mathbb{E}\,\varphi(\hat{X}_N) - \mathbb{E}\,\varphi(X_T)|$ 只度量时刻 $T$ 的分布律是否正确。生成模型只需要弱精度，因为它只使用最终时刻的样本。当路径跨分辨率耦合时，强精度才至关重要，例如多层蒙特卡罗方法——它把大部分估计交给廉价的粗路径，再用少量昂贵的细路径修正偏差（练习 :exref:`ex_mdl-sdes-multilevel-monte-carlo`）。:numref:`fig_mdl-dyn-strong-weak` 并列展示了这两种概念。
 
 <!--en:5afb5655-->
 ![欧拉–丸山法在 $[0,1]$ 上从 $X_0=2$ 出发的贯穿示例中的强收敛与弱收敛对比。左：由相同布朗增量驱动的一条粗路径（$16$ 步，橙色）与精细参考路径（$4096$ 步，蓝色）；下方条带放大了二者在粗网格时刻上的差距，这正是强误差所度量的量。右：两种步长下 $20{,}000$ 条路径的终点直方图彼此高度吻合，并与精确分布律（黑色）相近，尽管 $16$ 步时的方差仍偏大约 $4\%$。](../img/mdl-dyn-strong-weak.svg)
@@ -395,7 +395,7 @@ OU 过程是少数在任意时刻都具有闭式分布律的 SDE 之一，这正
 若一种格式的强误差至多为 $C\,\Delta t^{p}$，则称其具有强阶 $p$；弱阶 $p$ 的定义同理。欧拉–丸山法的收敛阶是经典结论。
 
 <!--en:4e84df19-->
-**定理（欧拉–丸山法的收敛阶，略去证明）**。*设 $f$、$g$ 和 $\varphi$ 光滑，并满足 :citet:`Kloeden.Platen.1992` 所规定的增长条件与 $X_0$ 的矩条件。*
+**定理**（欧拉–丸山法的收敛阶，略去证明）。*设 $f$、$g$ 和 $\varphi$ 光滑，并满足 :citet:`Kloeden.Platen.1992` 所规定的增长条件与 $X_0$ 的矩条件。*
 
 <!--en:29dc6d4b-->
 1. *欧拉–丸山法具有强阶 $\tfrac12$：$\mathbb{E}\,|\hat{X}_N - X_T| \le C\,\Delta t^{1/2}$。*
@@ -459,7 +459,7 @@ Milstein 格式正是把这一项补了回来 :cite:`Milstein.1975`。其中的�
 1. [code] **布朗标度不变性与首次离出时间**。
     1. 对 $c > 0$，令 $\tilde{W}_t = W_{ct}/\sqrt{c}$。验证 :numref:`sec_mdl-wiener-process` 中的性质 1–4，并得出结论：$\tilde{W}$ 也是布朗运动。这使 $\pm\sqrt{\Delta t}$ 随机游走的哪条性质变得精确？
     1. 设 $\tau_a$ 为 $|W_t|$ 首次达到阈值 $a > 0$ 的时刻。利用 (a) 证明 $\tau_a$ 与 $a^2 \tau_1$ 同分布，从而 $\mathbb{E}[\tau_a] = a^2\, \mathbb{E}[\tau_1]$。
-    1. 假定已知 $\mathbb{E}[\tau_1] = 1$（它由 $\mathbb{E}[W_{\tau}^2] = \mathbb{E}[\tau]$ 推出，而后者来自 :eqref:`eq_mdl-sde-wdw` 以及停时前伊藤积分的零均值性质）。以方差为 $\Delta t = 10^{-3}$ 的高斯步模拟 $4{,}000$ 条游走路径，估计 $a = 0.5, 1, 2$ 时的 $\mathbb{E}[\tau_a]$ 并给出蒙特卡洛标准误。估计值往往略高于 $a^2$，尤其在 $a$ 较小时最为明显。从离散游走跨越阈值的方式解释该偏差的符号，并说明它如何随 $a$ 和 $\Delta t$ 标度。
+    1. 假定已知 $\mathbb{E}[\tau_1] = 1$（它由 $\mathbb{E}[W_{\tau}^2] = \mathbb{E}[\tau]$ 推出，而后者来自 :eqref:`eq_mdl-sde-wdw` 以及停时前伊藤积分的零均值性质）。以方差为 $\Delta t = 10^{-3}$ 的高斯步模拟 $4{,}000$ 条游走路径，估计 $a = 0.5, 1, 2$ 时的 $\mathbb{E}[\tau_a]$ 并给出蒙特卡罗标准误。估计值往往略高于 $a^2$，尤其在 $a$ 较小时最为明显。从离散游走跨越阈值的方式解释该偏差的符号，并说明它如何随 $a$ 和 $\Delta t$ 标度。
     1. 正文实验中，略超一半的路径在全部 $500$ 个网格时刻都留在 $\pm 2\sqrt{t}$ 内。利用 (a) 证明该比例只依赖于网格点数 $n$，而与区间长度无关。实测 $n = 50$、$500$ 和 $5000$ 时的该比例。$n$ 每增大十倍，该比例下降多少倍？这对 $n \to \infty$ 的极限意味着什么？
    :exlabel:`ex_mdl-sdes-brownian-scaling-exit-times`
 
@@ -510,11 +510,11 @@ Milstein 格式正是把这一项补了回来 :cite:`Milstein.1975`。其中的�
    :exlabel:`ex_mdl-sdes-exact-vp-discretization`
 
 <!--en:91a99091-->
-1. [extended] **多层蒙特卡洛**。●● 通过对欧拉–丸山路径取平均来估计 $\mathbb{E}[\varphi(X_T)]$ 有两个误差来源：格式的弱偏差与抽样噪声。多层蒙特卡洛（multilevel Monte Carlo）:cite:`Giles.2008` 通过跨步长耦合路径来降低开销，这正是 :numref:`sec_mdl-sde-strong-weak` 提到的强精度的用途之一。本题全程假定均方强误差 $\mathbb{E}\big[(\hat X_N - X_T)^2\big]^{1/2}$ 具有与该节强误差相同的收敛阶。
-    1. 普通蒙特卡洛对 $M$ 条独立路径的 $\varphi(\hat X_N)$ 取平均，总开销为 $MT/\Delta t$ 步。假设弱偏差为 $c_1\,\Delta t$，$\varphi(\hat X_N)$ 的方差为 $v$。证明在最优选择 $M$ 与 $\Delta t$ 下，使均方误差低于 $\varepsilon^2$ 需要 $\varepsilon^{-3}$ 阶的步数。
+1. [extended] **多层蒙特卡罗**。●● 通过对欧拉–丸山路径取平均来估计 $\mathbb{E}[\varphi(X_T)]$ 有两个误差来源：格式的弱偏差与抽样噪声。多层蒙特卡罗（multilevel Monte Carlo）:cite:`Giles.2008` 通过跨步长耦合路径来降低开销，这正是 :numref:`sec_mdl-sde-strong-weak` 提到的强精度的用途之一。本题全程假定均方强误差 $\mathbb{E}\big[(\hat X_N - X_T)^2\big]^{1/2}$ 具有与该节强误差相同的收敛阶。
+    1. 普通蒙特卡罗对 $M$ 条独立路径的 $\varphi(\hat X_N)$ 取平均，总开销为 $MT/\Delta t$ 步。假设弱偏差为 $c_1\,\Delta t$，$\varphi(\hat X_N)$ 的方差为 $v$。证明在最优选择 $M$ 与 $\Delta t$ 下，使均方误差低于 $\varepsilon^2$ 需要 $\varepsilon^{-3}$ 阶的步数。
     1. 记 $P_l$ 为步长 $h_l = T\,2^{-l}$ 的欧拉–丸山终点处的 $\varphi$ 值，并写作 $\mathbb{E}[P_L] = \mathbb{E}[P_0] + \sum_{l=1}^{L}\mathbb{E}[P_l - P_{l-1}]$。每一项由 $M_l$ 对独立耦合路径估计，其中粗路径像强阶实验一样使用相邻细增量的两两之和。对利普希茨函数 $\varphi$，用均方强误差界定 $V_l = \textrm{Var}(P_l - P_{l-1})$。取 $\varphi(x) = x$，预测在强阶实验的参数下，OU 过程和几何布朗运动的 $V_l$ 如何随 $h_l$ 标度。用 `euler_maruyama` 测量 $l = 1, \ldots, 8$ 的 $V_l$，并在较细层级上拟合斜率。
     1. 用拉格朗日乘子法在约束 $\sum_l V_l / M_l \le \varepsilon^2 / 2$ 下最小化总开销 $\sum_l M_l / h_l$。选取最细层级 $L$ 使偏差保持在 $\varepsilon / \sqrt{2}$ 以下。假设 $V_l \propto h_l^{r}$，证明当 $r = 2$ 时总开销为 $\varepsilon^{-2}$ 阶，当 $r = 1$ 时为 $\varepsilon^{-2} (\log \varepsilon)^2$ 阶。
-    1. 针对强阶实验中的几何布朗运动，使用 (c) 中的 $M_l$ 与你测得的 $V_l$，实现上述两种估计量来估计 $\mathbb{E}[X_T] = X_0 e^{\mu T}$。对 $\varepsilon \in \{0.2, 0.1, 0.05, 0.02\}$，记录每种估计量的总步数并在数次重复中检验其误差。绘制 $\varepsilon^2$ 乘以总步数随 $\varepsilon$ 变化的曲线。将欧拉–丸山法替换为练习 :exref:`ex_mdl-sdes-milstein-correction`c 中的 Milstein 格式重复实验。`euler_maruyama` 会完整存储所有路径，因此大 $M_l$ 请分批模拟。
+    1. 针对强阶实验中的几何布朗运动，使用 (c) 中的 $M_l$ 与你测得的 $V_l$，实现上述两种估计量来估计 $\mathbb{E}[X_T] = X_0 e^{\mu T}$。对 $\varepsilon \in \{0.2, 0.1, 0.05, 0.02\}$，记录每种估计量的总步数并在数次重复中检验其误差。绘制 $\varepsilon^2$ 乘以总步数随 $\varepsilon$ 变化的曲线。将欧拉–丸山法替换为练习 :exref:`ex_mdl-sdes-milstein-correction`c 中的 Milstein 格式重复实验。`euler_maruyama` 会完整存储所有路径，因此大 $M_l$ 需分批模拟。
     1. 对不连续函数 $\varphi(x) = \mathbf{1}(x > X_0)$ 重复 (b) 的测量。为何 $V_l$ 衰减得更慢，这又会对总开销产生什么影响？
    :exlabel:`ex_mdl-sdes-multilevel-monte-carlo`
 
@@ -528,7 +528,7 @@ Milstein 格式正是把这一项补了回来 :cite:`Milstein.1975`。其中的�
 ::: {.slide title="将任意起点化为 N(0, 1) 的递推"}
 
 <!--en:e02fdbdc-->
-[研究动机]{.kicker}
+[动机]{.kicker}
 
 <!--en:667aadf1-->
 从 $x_0 = 2$ 启动 10,000 份拷贝并迭代 $x_{k+1} = 0.99\,x_k + \sqrt{0.02}\,\xi_k$（$\xi_k \sim \mathcal{N}(0, 1)$，$h = 0.01$，$t = kh$）。经过 400 步，$x_0 = 2$ 的全部痕迹都消融进了 $\mathcal{N}(0, 1)$：
@@ -546,13 +546,13 @@ Milstein 格式正是把这一项补了回来 :cite:`Milstein.1975`。其中的�
 生成扩散模型需要一个前向过程，将**任意**数据分布 $p_0 = p_{\text{data}}$ 映射到同一个易处理的先验 $p_T \approx \mathcal{N}(\mathbf{0}, \mathbf{I})$。任何可逆 ODE 流 $\Phi_T$ 都无法做到（若 $\Phi_T$ 把两个分布律 $p \ne q$ 映到同一分布律，作用 $\Phi_T^{-1}$ 必得 $p = q$）：
 
 <!--en:2fe0490c-->
-- **仅有漂移（$\dot{x} = -x$）**：将 $x_0 = \pm 2$ 坍缩至点质量 $0$（$t=3$ 时为 $\pm 0.0996$），而非高斯分布。
+- **仅有漂移**（$\dot{x} = -x$）：将 $x_0 = \pm 2$ 坍缩至点质量 $0$（$t=3$ 时为 $\pm 0.0996$），而非高斯分布。
 
 <!--en:aca2d67e-->
-- **仅有噪声（$dX = \sqrt{2}\,dW$）**：将每个起点扩散为 $\mathcal{N}(x_0, 2t)$（**方差爆炸**）；当 $\sqrt{2t} \gg |x_0|$ 时可用，但无平稳极限。
+- **仅有噪声**（$dX = \sqrt{2}\,dW$）：将每个起点扩散为 $\mathcal{N}(x_0, 2t)$（**方差爆炸**）；当 $\sqrt{2t} \gg |x_0|$ 时可用，但无平稳极限。
 
 <!--en:75cd536e-->
-- **漂移加噪声（$dX = -X\,dt + \sqrt{2}\,dW$）**：均值衰减与噪声注入在平稳分布律 $\mathcal{N}(0, 1)$ 处平衡（$t = 3$ 时已达 $\mathcal{N}(\pm 0.0996, 0.9975)$）。
+- **漂移加噪声**（$dX = -X\,dt + \sqrt{2}\,dW$）：均值衰减与噪声注入在平稳分布律 $\mathcal{N}(0, 1)$ 处平衡（$t = 3$ 时已达 $\mathcal{N}(\pm 0.0996, 0.9975)$）。
 
 <!--en:77479dd9-->
 ::: {.slide title="从随机游走到 √Δt 标度律"}
@@ -564,7 +564,7 @@ Milstein 格式正是把这一项补了回来 :cite:`Milstein.1975`。其中的�
 经过 $k = t/\Delta t$ 步独立的 $\pm c(\Delta t)^a$ 步长，时刻 $t$ 的总方差按如下规律标度：
 
 <!--en:9ade3d15-->
-- **唯一临界指数（$a = 1/2$）**：若 $a > 1/2$，方差在 $\Delta t \to 0$ 时消失；若 $a < 1/2$，方差发散至 $\infty$。只有 $\pm\sqrt{\Delta t}$ 步长能在极限 $W_t \sim \mathcal{N}(0, t)$ 下存活。
+- **唯一临界指数**（$a = 1/2$）：若 $a > 1/2$，方差在 $\Delta t \to 0$ 时消失；若 $a < 1/2$，方差发散至 $\infty$。只有 $\pm\sqrt{\Delta t}$ 步长能在极限 $W_t \sim \mathcal{N}(0, t)$ 下存活。
 
 <!--en:b95d8fc4-->
 ::: {.slide title="Wiener 过程：公理、协方差与粗糙性"}
@@ -587,7 +587,7 @@ Milstein 格式正是把这一项补了回来 :cite:`Milstein.1975`。其中的�
   $$\left|\frac{\Delta W}{\Delta t}\right| = \frac{|\xi|}{\sqrt{\Delta t}} \;\xrightarrow{\Delta t \to 0}\; \infty$$
 
 <!--en:1766f82f-->
-::: {.slide title="逐点边缘分布 vs. 整条路径包络"}
+::: {.slide title="逐点边缘分布与整条路径包络"}
 
 <!--en:06508599-->
 [模拟布朗路径]{.kicker}
@@ -596,7 +596,7 @@ Milstein 格式正是把这一项补了回来 :cite:`Milstein.1975`。其中的�
 在任意固定时刻 $t$，$W_t \sim \mathcal{N}(0, t)$ 以 $95.4\%$ 的概率落在 $\pm 2\sqrt{t}$ 的两倍标准差包络内。在 $20{,}000$ 条模拟路径中，在 $[0, 1]$ 的*所有*网格时刻都留在 $\pm 2\sqrt{t}$ 内的比例是多少？
 
 <!--en:9d52a2d8-->
-**逐点分布律 vs. 路径分布律**：每多检查一个时刻，锯齿状路径就多一次越界机会（跨越 50 个时刻有 $70\%$ 留在内，跨越 500 个时刻有 $54\%$，而在连续时间下为 $0\%$，因为布朗路径在 $t = 0$ 附近会无数次穿越 $\pm 2\sqrt{t}$）。
+**逐点分布律与路径分布律**：每多检查一个时刻，锯齿状路径就多一次越界机会（跨越 50 个时刻有 $70\%$ 留在内，跨越 500 个时刻有 $54\%$，而在连续时间下为 $0\%$，因为布朗路径在 $t = 0$ 附近会无数次穿越 $\pm 2\sqrt{t}$）。
 
 <!--en:44b26d4d-->
 ::: {.slide title="布朗运动的二次变差：(dW)² = dt"}
@@ -668,9 +668,9 @@ $$(dW)^2 = dt, \qquad dW\,dt = 0, \qquad (dt)^2 = 0$$
 - **扩散 $g(X, t)$**：决定局部方差注入速率的噪声幅度，$\operatorname{Var}(dX \mid X_t) = g(X_t, t)^2\,dt$。
 
 <!--en:980103ea-->
-- **加性噪声 vs. 乘性噪声**：
-  - **加性噪声（$g = g(t)$）**：噪声幅度仅依赖时间（所有标准扩散模型均采用此形式）。
-  - **乘性噪声（$g = g(X, t)$）**：噪声幅度随状态缩放（例如几何布朗运动 $g(X) = \nu X$）。
+- **加性噪声与乘性噪声**：
+  - **加性噪声**（$g = g(t)$）：噪声幅度仅依赖时间（所有标准扩散模型均采用此形式）。
+  - **乘性噪声**（$g = g(X, t)$）：噪声幅度随状态缩放（例如几何布朗运动 $g(X) = \nu X$）。
 
 <!--en:e6c2b101-->
 ::: {.slide title="为何普通链式法则失效：Jensen 间隙"}
@@ -701,7 +701,7 @@ $$(dW)^2 = dt, \qquad dW\,dt = 0, \qquad (dt)^2 = 0$$
 将 $\phi(X_t, t)$ 对 $dX = f\,dt + g\,dW$ 展开到二阶，并应用 $(dX)^2 = g^2(dW)^2 = g^2\,dt$，即得**伊藤引理**：
 
 <!--en:d4e551db-->
-- **多维各向同性形式（$\mathbb{R}^d$）**：$d\phi = (\partial_t\phi + \nabla\phi\cdot\mathbf{f} + \tfrac12 g(t)^2\Delta\phi)\,dt + g(t)\nabla\phi\cdot d\mathbf{W}_t$，其中 $\tfrac12 g^2\Delta\phi$ 为伊藤曲率修正。
+- **多维各向同性形式**（$\mathbb{R}^d$）：$d\phi = (\partial_t\phi + \nabla\phi\cdot\mathbf{f} + \tfrac12 g(t)^2\Delta\phi)\,dt + g(t)\nabla\phi\cdot d\mathbf{W}_t$，其中 $\tfrac12 g^2\Delta\phi$ 为伊藤曲率修正。
 
 <!--en:a3b5abee-->
 ::: {.slide title="观察伊藤修正沿单条路径的累积"}
@@ -762,11 +762,11 @@ SDE $dX_t = \mu X_t\,dt + \nu X_t\,dW_t$（$X_0 > 0$）描述噪声幅度 $g(X) 
 由于被积函数 $e^{-\theta(t-s)}$ 是确定性的，$\int_0^t e^{-\theta(t-s)}\,dW_s$ 是均值为 $0$ 的高斯随机变量，其方差直接由**伊藤等距**给出：
 
 <!--en:ff48566c-->
-**命题（OU 转移核）**：给定 $X_0 = x_0$，任意时刻 $t > 0$ 的状态精确服从高斯分布：
+**命题**（OU 转移核）：给定 $X_0 = x_0$，任意时刻 $t > 0$ 的状态精确服从高斯分布：
 $$X_t \mid X_0 = x_0 \;\sim\; \mathcal{N}\!\left(\alpha_t x_0,\; \sigma_t^2\right), \qquad \alpha_t = e^{-\theta t}, \qquad \sigma_t^2 = \frac{g^2}{2\theta}\left(1 - e^{-2\theta t}\right)$$
 
 <!--en:fba642dd-->
-- **平稳分布（$t \to \infty$）**：经过数倍弛豫时间 $1/\theta$ 后，均值 $x_0 e^{-\theta t} \to 0$，方差饱和于 $\sigma_\infty^2 = \frac{g^2}{2\theta}$，因此从任意起点 $x_0$ 出发均有 $X_t \to \mathcal{N}\!\left(0, \frac{g^2}{2\theta}\right)$。
+- **平稳分布**（$t \to \infty$）：经过数倍弛豫时间 $1/\theta$ 后，均值 $x_0 e^{-\theta t} \to 0$，方差饱和于 $\sigma_\infty^2 = \frac{g^2}{2\theta}$，因此从任意起点 $x_0$ 出发均有 $X_t \to \mathcal{N}\!\left(0, \frac{g^2}{2\theta}\right)$。
 
 <!--en:1aa97064-->
 ::: {.slide title="保方差归一化与 VP-SDE"}
@@ -778,17 +778,17 @@ $$X_t \mid X_0 = x_0 \;\sim\; \mathcal{N}\!\left(\alpha_t x_0,\; \sigma_t^2\righ
 选取 $g^2 = 2\theta$ 可将平稳方差固定为 $\frac{g^2}{2\theta} = 1$，并通过 $\sigma_t^2 = 1 - \alpha_t^2$ 将噪声方差直接绑定到信号衰减上。记 $\bar{\alpha}_t = \alpha_t^2 = e^{-2\theta t}$（DDPM 记号）：
 
 <!--en:e949f841-->
-- **为何称为保方差（VP）**：若数据分布 $X_0$ 具有均值 $0$ 与单位方差 $\operatorname{Var}(X_0) = 1$，则在**每一个**时刻 $t \ge 0$：
+- **为何称为保方差**（VP）：若数据分布 $X_0$ 具有均值 $0$ 与单位方差 $\operatorname{Var}(X_0) = 1$，则在**每一个**时刻 $t \ge 0$：
   $$\operatorname{Var}(X_t) = \bar{\alpha}_t \operatorname{Var}(X_0) + (1 - \bar{\alpha}_t) = \bar{\alpha}_t + 1 - \bar{\alpha}_t = 1$$
 
 <!--en:c61845c4-->
 - **形状重塑**：高阶矩仍演化为高斯分布——对 Rademacher 数据 $X_0 \in \{\pm 1\}$，四阶矩从 $\mathbb{E}[X_0^4] = 1$ 平滑升至 $\mathbb{E}[X_t^4] = 3 - 2\bar{\alpha}_t^2 \to 3$。
 
 <!--en:34245be2-->
-- **时变调度（VP-SDE）**：允许速率 $\beta(t) = 2\theta(t) = g(t)^2$ 随时间增大，得 $dX = -\frac{1}{2}\beta(t)X\,dt + \sqrt{\beta(t)}\,dW$，其边缘分布满足 $\bar{\alpha}_t = \exp\!\big(-\int_0^t \beta(s)\,ds\big)$。
+- **时变调度**（VP-SDE）：允许速率 $\beta(t) = 2\theta(t) = g(t)^2$ 随时间增大，得 $dX = -\frac{1}{2}\beta(t)X\,dt + \sqrt{\beta(t)}\,dW$，其边缘分布满足 $\bar{\alpha}_t = \exp\!\big(-\int_0^t \beta(s)\,ds\big)$。
 
 <!--en:b3ec95de-->
-::: {.slide title="模拟 SDE：欧拉–丸山法 vs. 精确转移"}
+::: {.slide title="模拟 SDE：欧拉–丸山法与精确转移"}
 
 <!--en:4ea66207-->
 [数值 SDE 格式]{.kicker}
@@ -797,7 +797,7 @@ $$X_t \mid X_0 = x_0 \;\sim\; \mathcal{N}\!\left(\alpha_t x_0,\; \sigma_t^2\righ
 **欧拉–丸山法**在每步 $\Delta t$ 的起点冻结 $f$ 和 $g$，并注入一个 $\sqrt{\Delta t}$ 高斯踢动：
 
 <!--en:003b6f63-->
-- **精确 OU 步 vs. 欧拉–丸山步（$\theta = 1, g = \sqrt{2}, \Delta t = 0.01$）**：精确 DDPM 步使用 $a = e^{-\theta\Delta t}$ 和 $b = 1 - e^{-2\theta\Delta t}$（$v_\infty = 1.000$），而欧拉–丸山法的 $1 - \theta\Delta t$ 会使平稳方差膨胀至 $v_\infty = 1.005$（$+0.5\%$ 偏差）。
+- **精确 OU 步对比欧拉–丸山步**（$\theta = 1, g = \sqrt{2}, \Delta t = 0.01$）：精确 DDPM 步使用 $a = e^{-\theta\Delta t}$ 和 $b = 1 - e^{-2\theta\Delta t}$（$v_\infty = 1.000$），而欧拉–丸山法的 $1 - \theta\Delta t$ 会使平稳方差膨胀至 $v_\infty = 1.005$（$+0.5\%$ 偏差）。
 
 <!--en:7b14f5c0-->
 ::: {.slide title="实现共享噪声的批量欧拉–丸山模拟器"}
@@ -806,13 +806,13 @@ $$X_t \mid X_0 = x_0 \;\sim\; \mathcal{N}\!\left(\alpha_t x_0,\; \sigma_t^2\righ
 [简洁的 SDE 模拟器]{.kicker}
 
 <!--en:32f3aee1-->
-将布朗增量 `dW` 作为显式参数传入，使我们能在测量强逐路径收敛时用**完全相同的噪声实现**驱动粗、细时间网格：
+将布朗增量 `dW` 作为显式参数传入，可在测量强逐路径收敛时用**完全相同的噪声实现**驱动粗、细时间网格：
 
 <!--en:c476c19a-->
-- **Milstein 高阶修正（$p_{\text{strong}} = 1$）**：向欧拉–丸山更新补回遗漏的步内扩散积分 $\frac{1}{2}g(\hat{X}_n)\,\partial_x g(\hat{X}_n)\big((\Delta W_n)^2 - \Delta t\big)$，即使在乘性噪声下也能恢复强阶 $1$。
+- **Milstein 高阶修正**（$p_{\text{strong}} = 1$）：向欧拉–丸山更新补回遗漏的步内扩散积分 $\frac{1}{2}g(\hat{X}_n)\,\partial_x g(\hat{X}_n)\big((\Delta W_n)^2 - \Delta t\big)$，即使在乘性噪声下也能恢复强阶 $1$。
 
 <!--en:76ffcbdc-->
-::: {.slide title="强逐路径误差 vs. 弱分布误差"}
+::: {.slide title="强逐路径误差与弱分布误差"}
 
 <!--en:8ad08df4-->
 [两种收敛概念]{.kicker}
@@ -821,13 +821,13 @@ $$X_t \mid X_0 = x_0 \;\sim\; \mathcal{N}\!\left(\alpha_t x_0,\; \sigma_t^2\righ
 由于 SDE 的解是随机变量，数值精度既可以按模拟路径紧跟特定 $W_t$ 实现的程度来评判，也可以按时刻 $T$ 的直方图逼近真实边缘分布律的程度来评判：
 
 <!--en:2d512ff9-->
-- **强误差（$\mathbb{E}\,|\hat{X}_N - X_T| \le C\,\Delta t^p$）**：用**同一条布朗路径** $W_t$ 耦合粗细运行。多层蒙特卡洛需要这一性质。
+- **强误差**（$\mathbb{E}\,|\hat{X}_N - X_T| \le C\,\Delta t^p$）：用**同一条布朗路径** $W_t$ 耦合粗细运行。多层蒙特卡罗需要这一性质。
 
 <!--en:29ce00b0-->
-- **弱误差（$|\mathbb{E}\,\varphi(\hat{X}_N) - \mathbb{E}\,\varphi(X_T)| \le C\,\Delta t^p$）**：比较独立噪声抽样下时刻 $T$ 的期望或直方图。**生成扩散采样器只需要弱收敛**。
+- **弱误差**（$|\mathbb{E}\,\varphi(\hat{X}_N) - \mathbb{E}\,\varphi(X_T)| \le C\,\Delta t^p$）：比较独立噪声抽样下时刻 $T$ 的期望或直方图。**生成扩散采样器只需要弱收敛**。
 
 <!--en:3e9a4d21-->
-::: {.slide title="强阶：加性噪声 vs. 乘性噪声"}
+::: {.slide title="强阶：加性噪声与乘性噪声"}
 
 <!--en:10d0da67-->
 [逐路径收敛]{.kicker}
@@ -852,13 +852,13 @@ $$X_t \mid X_0 = x_0 \;\sim\; \mathcal{N}\!\left(\alpha_t x_0,\; \sigma_t^2\righ
 由于所有遗漏的随机项均具有**零均值**，欧拉–丸山法的单步分布偏差为 $O(\Delta t^2)$，经 $N = T/\Delta t$ 步累积后，无论加性还是乘性噪声均为**弱阶 $1$**（$O(\Delta t)$）：
 
 <!--en:64908a6a-->
-**伊藤 vs. Stratonovich 陷阱**：不能把高阶 ODE 求解器直接套用到乘性 SDE——对 $g(X)$ 应用 Heun 预测–校正法会对左右端点取平均，从而收敛到 **Stratonovich** 解 $X_0 e^{\mu T + \nu W_T}$，而非伊藤解 $X_0 e^{(\mu - \nu^2/2)T + \nu W_T}$。
+**伊藤与 Stratonovich 陷阱**：不能把高阶 ODE 求解器直接套用到乘性 SDE——对 $g(X)$ 应用 Heun 预测–校正法会对左右端点取平均，从而收敛到 **Stratonovich** 解 $X_0 e^{\mu T + \nu W_T}$，而非伊藤解 $X_0 e^{(\mu - \nu^2/2)T + \nu W_T}$。
 
 <!--en:1cc0de35-->
-::: {.slide title="概念检验：伊藤微积分与 Ornstein–Uhlenbeck 过程"}
+::: {.slide title="概念自测：伊藤微积分与 Ornstein–Uhlenbeck 过程"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:f5ee458d-->
 尝试解答以下三道随机微积分题：
@@ -870,10 +870,10 @@ $$X_t \mid X_0 = x_0 \;\sim\; \mathcal{N}\!\left(\alpha_t x_0,\; \sigma_t^2\righ
 2. **平稳方差**：考虑从 $X_0 = 5$ 出发的 OU 过程 $dX_t = -3X_t\,dt + \sqrt{3}\,dW_t$。当 $t \to \infty$ 时它的极限分布是什么？
 
 <!--en:8e2ca0aa-->
-3. **强阶 vs. 弱阶**：在乘性噪声 SDE 上运行欧拉–丸山法时，若将步长缩小为原来的四分之一（$\Delta t \to \Delta t / 4$），**强误差**和**弱误差**各缩小多少倍？
+3. **强阶与弱阶**：在乘性噪声 SDE 上运行欧拉–丸山法时，若将步长缩小为原来的四分之一（$\Delta t \to \Delta t / 4$），**强误差**和**弱误差**分别按什么因子缩小？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:5b4fbf91-->
 1. 取 $\phi(x) = x^3$，有 $\phi' = 3x^2$、$\phi'' = 6x$，因此 $d(W_t^3) = 3W_t^2\,dW_t + \frac{1}{2}(1)^2(6W_t)\,dt = 3W_t^2\,dW_t + 3W_t\,dt$。由对称性得 $\mathbb{E}[W_t^3] = 0$，而 $d(W_t^2) = 2W_t\,dW_t + dt \implies \mathbb{E}[W_t^2] = t$。
@@ -882,7 +882,7 @@ $$X_t \mid X_0 = x_0 \;\sim\; \mathcal{N}\!\left(\alpha_t x_0,\; \sigma_t^2\righ
 2. 由 $\theta = 3$、$g^2 = 3$，平稳分布为 $\mathcal{N}\!\left(0, \frac{g^2}{2\theta}\right) = \mathcal{N}\!\left(0, \frac{1}{2}\right)$。
 
 <!--en:22daccd1-->
-3. 强误差（$1/2$ 阶）缩小 $4^{1/2} = 2\times$；弱误差（$1$ 阶）缩小 $4^1 = 4\times$。
+3. 强误差（$1/2$ 阶）按因子 $4^{1/2} = 2\times$ 减半；弱误差（$1$ 阶）按因子 $4^1 = 4\times$ 缩小为四分之一。
 
 <!--en:f2569b54-->
 ::: {.slide title="小结：布朗运动、伊藤微积分与 SDE"}

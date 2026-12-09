@@ -1,0 +1,11 @@
+- `04b63e24`: §4: use ～ for numeric ranges in Chinese prose; §7.1: latent space -> 潜在空间
+- `7f7788bc`: §6/§12.2: table caption must begin with ASCII ': '
+- `b4f11a93`: decisions.md: rectified flow -> 矫正流
+- `d2bf15aa`: §6: concise impersonal slide register (drop 我们)
+- `37500ae2`: §7.1: latent space -> 潜在空间
+- `8c841b56`: decisions.md: rectified flow -> 矫正流
+- `9174e2c5`: §7.1/§7.3 #17: Preconditioned clean point -> 经预条件的干净点
+- `c2d81b72`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `99f18c36`: §6: impersonal slide register; decisions.md reverse-time -> 反向时间
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `4ef7ab1b`: decisions.md: reverse-time integration -> 反向时间积分

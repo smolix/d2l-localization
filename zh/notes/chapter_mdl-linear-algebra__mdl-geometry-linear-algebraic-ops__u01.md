@@ -1,0 +1,14 @@
+- `cbcdeee9`: decisions.md & §5.3 Tier-1 eponym: Cauchy–Schwarz inequality -> 柯西–施瓦茨不等式
+- `0182e39c`: decisions.md & §5.3 Tier-1 eponym: Cauchy–Schwarz inequality -> 柯西–施瓦茨不等式
+- `f11f6e46`: §2.3/§5.4/§6 move parenthetical outside **...** delimiter
+- `7392742b`: glossary & cross-section consistency: squared error -> 平方误差
+- `64f6be81`: §1.1 remove calqued 我们的
+- `68c6ab69`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式
+- `5157fe18`: decisions.md & §5.3 Tier-1 eponym in heading: 柯西–施瓦茨不等式
+- `20fd32c9`: §2.3/§5.4 move parenthetical outside **...**; §5.3 Tier-1 柯西–施瓦茨不等式
+- `fa7a1120`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式
+- `6d39c8db`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式
+- `e027dd9b`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式
+- `3f9251d9`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式
+- `7e89e81d`: decisions.md & §5.3 Tier-1 eponym: 柯西–施瓦茨不等式
+- `15467fc6`: decisions.md & §5.3 Tier-1 eponym on title slide: 柯西–施瓦茨不等式

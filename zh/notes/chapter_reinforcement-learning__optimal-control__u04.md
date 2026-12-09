@@ -1,0 +1,2 @@
+- `62e380fc`: 中文练习小标题不使用英文 vs.（§1.2/§6）
+- `b2493278`: 统一 backpropagation through time 术语为“通过时间反向传播”（decisions.md / glossary）

@@ -1,0 +1,4 @@
+- `675be86d`: Align 'with the squared error averaged over the pixels' with 平方误差
+- `124974fe`: Align 'shapes' with 形状
+- `fe621354`: §6: concise impersonal slide register (drop 我们)
+- `365fdf67`: §4: use ～ for numeric ranges in Chinese prose

@@ -1,0 +1,40 @@
+- `f6561eeb`: §7.1/§7.3 #17: preconditioned clean image -> 经预条件的干净图像
+- `7e510ca4`: §7.1: image patch -> 图像块
+- `95b3ab72`: §7.1/§7.3 #17: preconditioning -> 预条件; §1.1 trim 我们的
+- `34ace9e9`: §1.1: trim calqued possessive 我们的
+- `7bc87fae`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `3f5d6a23`: Distinguish logit-normal from EDM log-normal in adjacent row #4d3eb97f
+- `2f9bbdbc`: §7.1/§7.3 #17: preconditioned -> 预条件
+- `e48d361a`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `558a9e89`: Distinguish logit-normal on t in (0,1) from EDM log-normal on sigma_bar > 0
+- `000ebe4f`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `f77f3b0c`: §7.1/§7.3 #17: preconditioned -> 经预条件的
+- `3b9a57ca`: Distinguish logit-normal from log-normal
+- `d393d409`: §7.1/§7.3 #17: preconditioning -> 预条件; decisions.md recipe -> 方案
+- `720c53b4`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `3dfb4f58`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `380c91a7`: Distinguish logit-normal from log-normal
+- `a380813f`: Distinguish logit-normal from log-normal; §7.1: latent space -> 潜在空间
+- `87a4e31b`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `4754eb46`: §7.1/§7.3 #17: EDM preconditioning -> EDM 预条件; §2.3 parens outside bold
+- `60be8586`: Distinguish logit-normal from log-normal
+- `c79081ca`: §1.1: trim calqued possessive 我们的
+- `4b2b8d49`: §7.1: latent space -> 潜在空间; decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `854aede5`: §7.1/§7.3 #17: EDM Preconditioning -> EDM 预条件
+- `4914589b`: §7.1/§7.3 #17: EDM Preconditioning -> EDM 预条件
+- `c0bc0f44`: Natural phrasing with 权重 (resolves glossary 'weights' -> 权重)
+- `cf2c37dc`: §4 numeric range ～; restore 'training' (训练种子); decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `380353a1`: Distinguish logit-normal from log-normal in slide title
+- `eff9785e`: Distinguish logit-normal from log-normal in kicker
+- `63d18fa7`: Distinguish logit-normal from log-normal
+- `72f1b51a`: Distinguish logit-normal from log-normal
+- `2d7a029d`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `f0b78cbc`: decisions.md: training/design recipe -> 方案 (avoid 配方)
+- `4a5788e4`: §7.1/§7.3 #17: EDM preconditioning -> EDM 预条件
+- `eec46856`: Distinguish logit-normal from log-normal
+- `6cb6e02d`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `d4ef7bc2`: §6: concise impersonal slide register (drop 你)
+- `557b98b6`: §6: Concept Check answer header -> **答案**：
+- `bddada72`: §9.2/§12.6: Concept Check slide title -> 概念自测：
+- `23db34b8`: §6: Concept Check answer header -> **答案**：
+- `77c44d3d`: §7.1/§7.3 #17: EDM Preconditioning -> EDM 预条件

@@ -1,0 +1,8 @@
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `994e7dbf`: §6 Drop second-person pronoun 你/你的 on slide
+- `1b1d4e1c`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7c631544`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `23b64bd5`: §6 Drop second-person pronoun 你 on slide
+- `bb884fea`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `5712e71b`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7134f784`: §6 Replace 'vs.' with '与' in slide_title

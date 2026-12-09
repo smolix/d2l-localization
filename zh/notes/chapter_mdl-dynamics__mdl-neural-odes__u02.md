@@ -1,0 +1,5 @@
+- `baa5bc0e`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `a7705efa`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `e8df48fa`: §4 Avoid ungrammatical '缩小十倍'; write '缩小为原来的十分之一'
+- `5288d26e`: §4 Avoid ungrammatical '缩小十倍'; write '缩小为原来的十分之一'
+- `277c5376`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

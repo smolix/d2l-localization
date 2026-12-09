@@ -11,13 +11,13 @@
 中间几节着力扩展网络深度与硬件效率。规范化层（:numref:`sec_batch_norm`）在小批量或单个样本内对中间激活值做标准化，使隐藏层对权重尺度不敏感，并将可用学习率范围拓宽数个数量级。残差网络（:numref:`sec_resnet`）借助加性跳跃连接 $\mathbf{x} + g(\mathbf{x})$（在 $g = 0$ 时保持恒等映射）解决了深层普通堆叠的优化退化问题，随后又通过分组卷积（ResNeXt）和特征连结（DenseNet）扩展残差块。高效卷积网络（:numref:`sec_efficient_cnns`）借助深度可分离分解、倒置瓶颈、复合缩放、挤压与激励门控以及结构重参数化，将延迟、显存与能耗提升到与准确率同等重要的位置，同时揭示了为什么运算次数常常与 GPU 实际挂钟时间背离。
 
 <!--en:e931cb7c-->
-收尾几节将训练方法与网络架构解耦。现代训练方案（:numref:`sec_training_recipes`）表明，当代优化与正则化技术——AdamW、余弦预热、标签平滑、Mixup、CutMix、随机深度与权重平均——仅靠自身就能让未改动架构的 ResNet 在 ImageNet 上提升数个百分点。固定这套训练方案后，ConvNeXt（:numref:`sec_convnext`）逐步将 ResNet 现代化，在不使用注意力的前提下追平层级视觉 Transformer；卷积设计空间（:numref:`sec_cnn-design`）则通过比较采样模型总体的经验误差分布，提炼出 RegNet 家族简洁的结构规则。
+收尾几节将训练方法与网络架构解耦。现代训练方案（:numref:`sec_training_recipes`）表明，当代优化与正则化技术——AdamW、余弦预热、标签平滑、Mixup、CutMix、随机深度与权重平均——仅靠自身就能让未改动架构的 ResNet 在 ImageNet 上将准确率提升数个百分点。固定这套训练方案后，ConvNeXt（:numref:`sec_convnext`）逐步将 ResNet 现代化，在不使用注意力的前提下追平层级视觉 Transformer；卷积设计空间（:numref:`sec_cnn-design`）则通过比较采样模型总体的经验误差分布，提炼出 RegNet 家族简洁的结构规则。
 
 <!--en:e0422d3d-->
 现代卷积神经网络<br>**AlexNet · 构建块 · 规范化 · 残差连接 · 高效卷积网络 · 训练方案 · ConvNeXt · RegNet**
 
 <!--en:c9a3fb38-->
-::: {.slide title="为什么单纯堆叠更多 LeNet 层在实践中会失效"}
+::: {.slide title="为何单纯堆叠更多 LeNet 层会失效"}
 
 <!--en:acc8203e-->
 [核心问题]{.kicker}
@@ -26,7 +26,7 @@
 - **信号衰减与退化**：Sigmoid 将梯度按 $\le 1/4^L$ 缩小；即便加上 ReLU + BN，56 层普通网络的训练效果仍不如 20 层网络（损失 $\approx 0.28$ 对比 $0.20$）。
 
 <!--en:42c9fb0c-->
-- **92% 全连接头膨胀与 FLOPs 失真**：AlexNet/VGG 将 $>92\%$ 权重塞进分类头；深度卷积将 MAC 削减 $8\times$，却撞上 GPU 访存带宽墙。
+- **92% 全连接头膨胀与 FLOPs 与延迟背离**：AlexNet/VGG 将 $>92\%$ 权重塞进分类头；深度卷积将 MAC 削减 $8\times$，却撞上 GPU 访存带宽墙。
 
 <!--en:8dc95df8-->
 - **训练方案混淆效应**：仅凭现代训练方案（LAMB、BCE 损失、RandAugment/Mixup/CutMix、600 轮）就能为原版 ResNet-50 提升 $4.3$ 个百分点（$76.1\% \to 80.4\%$）。

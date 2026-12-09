@@ -5,7 +5,7 @@
 :numref:`sec_mamba` 中的选择性状态空间模型能够逐个词元地决定保留什么以及保留多久，但我们尚未探讨固定大小的状态究竟能存储和检索多少组不同的关联。语言建模的很大一部分依赖*联想回忆*——将键与值绑定（例如 `rate = 0.05`，或“Mira 是这艘船的工程师”），并在数百个词元之后键再次出现时检索出对应的值。Transformer 通过把过去所有的键与值保存在不断增长的 KV 缓存中、并将查询与它们逐一比对来解决联想回忆。固定大小的循环状态能否同样存储和检索键值对？其容量又如何随状态规模扩展？
 
 <!--en:7f17cf58-->
-答案是肯定的——只要将状态设为*矩阵* $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$，通过累加外积 $\mathbf{v}_t \mathbf{k}_t^\top$ 更新，并通过矩阵-向量乘法 $\mathbf{S}_t \mathbf{q}_t$ 查询。我们其实已经见过这种结构的两个实例：未归一化的线性注意力（:numref:`sec_windowed-linear-attention`）以及 Mamba 中 $H \times N$ 的通道-状态矩阵（:numref:`sec_mamba`）。下文我们将推导外积矩阵记忆的精确检索误差与容量缩放律，引入输入依赖的标量衰减以遗忘陈旧键值对，建立衰减矩阵循环与因果掩码线性注意力之间的*状态空间对偶*，实现硬件高效的分块训练算法（`chunked_linear_attention`），并检验训练好的 `GatedLinearAttention` 层在多查询联想回忆任务上是否遵循理论容量律。
+答案是肯定的——只要将状态设为*矩阵* $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$，通过累加外积 $\mathbf{v}_t \mathbf{k}_t^\top$ 更新，并通过矩阵–向量乘法 $\mathbf{S}_t \mathbf{q}_t$ 查询。我们其实已经见过这种结构的两个实例：未归一化的线性注意力（:numref:`sec_windowed-linear-attention`）以及 Mamba 中 $H \times N$ 的通道–状态矩阵（:numref:`sec_mamba`）。下文我们将推导外积矩阵记忆的精确检索误差与容量缩放律，引入输入依赖的标量衰减以遗忘陈旧键值对，建立衰减矩阵循环与因果掩码线性注意力之间的*状态空间对偶*，实现硬件高效的分块训练算法（`chunked_linear_attention`），并检验训练好的 `GatedLinearAttention` 层在多查询联想回忆任务上是否遵循理论容量律。
 
 <!--en:0c392e24-->
 ## 联想记忆
@@ -81,7 +81,7 @@
 若没有衰减，曾经写入的每一对键值都会以全权重留在 $\mathbf{S}_t$ 中，干扰便随序列长度无界增长。在每次写入前用标量衰减 $a_t \in (0, 1)$ 乘以状态，即可让较早的键值对逐渐淡出：
 
 <!--en:8c2f15ff-->
-在常数衰减 $a$ 下，$\ell$ 步前写入的键值对携带权重 $a^\ell$。权重之和为 $1/(1 - a)$（相当于 $1/(1 - a)$ 对的有效窗口），而进入干扰方差的权重平方和为 $1/(1 - a^2)$，从而无论总序列多长，稳态期望干扰均以 $1 / ((1 - a^2) d_k)$ 为上界（练习 :exref:`ex_ms-sliding-window`）。根据输入词元计算 $a_t$，可让每个头在一段跨度内保持状态并在主题或从句边界处清空它。（相关变体包括 RetNet :cite:`Sun.Dong.Huang.ea.2023` 中的逐头固定衰减、Mamba-2 :cite:`Dao.Gu.2024` 中的逐头输入依赖标量衰减，以及门控线性注意力 :cite:`Yang.Wang.Shen.ea.2024` 中的逐键坐标向量衰减 $\mathbf{S}_{t-1}\textrm{diag}(\boldsymbol{\alpha}_t)$；此处我们为每个头使用单个输入依赖标量衰减。）
+在常数衰减 $a$ 下，$\ell$ 步前写入的键值对携带权重 $a^\ell$。权重之和为 $1/(1 - a)$（相当于 $1/(1 - a)$ 对的有效窗口），而进入干扰方差的权重平方和为 $1/(1 - a^2)$，从而无论总序列长度如何，稳态期望干扰均以 $1 / ((1 - a^2) d_k)$ 为上界（练习 :exref:`ex_ms-sliding-window`）。根据输入词元计算 $a_t$，可让每个头在一段跨度内保持状态并在主题或从句边界处清空它。（相关变体包括 RetNet :cite:`Sun.Dong.Huang.ea.2023` 中的逐头固定衰减、Mamba-2 :cite:`Dao.Gu.2024` 中的逐头输入依赖标量衰减，以及门控线性注意力 :cite:`Yang.Wang.Shen.ea.2024` 中的逐键坐标向量衰减 $\mathbf{S}_{t-1}\textrm{diag}(\boldsymbol{\alpha}_t)$；此处我们为每个头使用单个输入依赖标量衰减。）
 
 <!--en:f49f0942-->
 ### 将选择性状态空间模型视为矩阵记忆
@@ -170,13 +170,13 @@
 3. 对每个头的读出做 RMS 规范化，经 $\textrm{SiLU}(\mathbf{W}_g \mathbf{x}_t)$ 门控后投影回宽度 $d$ :cite:`Yang.Wang.Shen.ea.2024`。
 
 <!--en:a2fecba2-->
-![门控线性注意力层。一次投影与短因果卷积产生所有头的查询、键与值，第二次投影给出每个头的衰减 $a_t$。矩阵记忆以分块方式计算，其读出逐头进行 RMS 规范化，与由输入算出的门相乘后投影回宽度 $d$。](../img/mdl-modernrnn-gla-layer.svg)
+![门控线性注意力层。一次投影与短因果卷积产生所有头的查询、键和值，第二次投影给出每个头的衰减 $a_t$。矩阵记忆以分块方式计算，其读出逐头做 RMS 规范化，与由输入算出的门相乘后投影回宽度 $d$。](../img/mdl-modernrnn-gla-layer.svg)
 
 <!--en:a9dfdd80-->
 ### 联想回忆
 
 <!--en:3520e417-->
-训练好的神经网络是否按照随机键推导出的 $O(d_k d_v)$ 容量律来填充其矩阵状态？我们使用合成的*多查询联想回忆*基准 :cite:`Arora.Eyuboglu.Timalsina.ea.2024` 对此进行检验。每条序列先呈现 $n$ 个键值对（一个互异键词元后接一个取自 4 个类别的值词元），再接可选填充词元，最后以随机顺序再次给出全部 $n$ 个键作为查询。（选项 `num_rebound` 与 `gap` 会用新值覆盖部分键，将在 :numref:`sec_deltanet` 中使用。）
+训练好的神经网络是否按照随机键推导出的 $O(d_k d_v)$ 容量律来填充其矩阵状态？我们使用合成的*多查询联想回忆*基准 :cite:`Arora.Eyuboglu.Timalsina.ea.2024` 检验这一点。每条序列先呈现 $n$ 个键值对（一个互异键词元后接一个取自 4 个类别的值词元），再接可选填充词元，最后以随机顺序再次给出全部 $n$ 个键作为查询。（选项 `num_rebound` 与 `gap` 会用新值覆盖部分键，将在 :numref:`sec_deltanet` 中使用。）
 
 <!--en:2313cf0b-->
 我们先查看一条包含 4 对键值与 1 个重绑定键的短序列（词元 `0..3` 为值，`4..515` 为键，`516` 为填充）：
@@ -209,41 +209,41 @@
 ## 练习
 
 <!--en:17cf6afe-->
-1. **将 Mamba 视为矩阵记忆**。 在 $\mathbf{S}_t = \mathbf{E}_t \odot \mathbf{S}_{t-1} + (\boldsymbol{\Delta}_t \odot \mathbf{x}_t)\, \mathbf{B}_t^\top$（其中 $\mathbf{E}_t = \exp(\textrm{diag}(\boldsymbol{\Delta}_t)\, \boldsymbol{\Lambda})$）这一形式中，衰减的对数是将速率矩阵第 $c$ 行乘以步长 $\Delta_{t,c}$ 所得。
+1. **将 Mamba 视为矩阵记忆**。在 $\mathbf{S}_t = \mathbf{E}_t \odot \mathbf{S}_{t-1} + (\boldsymbol{\Delta}_t \odot \mathbf{x}_t)\, \mathbf{B}_t^\top$（其中 $\mathbf{E}_t = \exp(\textrm{diag}(\boldsymbol{\Delta}_t)\, \boldsymbol{\Lambda})$）这一形式中，衰减的对数是将速率矩阵第 $c$ 行乘以步长 $\Delta_{t,c}$ 所得。
     1. 对 $\boldsymbol{\Delta}_t$ 和速率 $\boldsymbol{\Lambda}$ 施加哪些条件，可使 $\mathbf{E}_t$ 成为全一矩阵的标量倍，从而使更新具有 :eqref:`eq_ms-decay` 的形式？Mamba-2 施加了其中哪些条件，又保留了哪些输入依赖项？
     1. 针对本节中的每种衰减形式（RetNet、Mamba-2、门控线性注意力、Mamba），统计每个词元决定单个 $d_v \times d_k$ 头的衰减所需的输入依赖数值个数。
    :exlabel:`ex_ms-mamba`
 
 <!--en:00d905e4-->
-1. **秩一分块**。 设 $p_t = a_1 a_2 \cdots a_t$ 为 :eqref:`eq_ms-semiseparable` 中衰减的连乘积。
+1. **秩一分块**。设 $p_t = a_1 a_2 \cdots a_t$ 为 :eqref:`eq_ms-semiseparable` 中衰减的连乘积。
     1. 用 $p_t$ 表示 $L_{ts}$，并证明 $\mathbf{L}$ 中凡是所有行索引均不小于列索引的子矩阵，其秩均为一。
     1. 推导出 $\mathbf{L} \odot \mathbf{Q}\mathbf{K}^\top$ 中将某一块耦合到更早块的每个子块秩至多为 $d_k$。指出 `chunked_linear_attention` 在何处分别施加该子块的查询侧衰减与键侧衰减。
     1. 若采用逐键坐标衰减 $\mathbf{S}_t = \mathbf{S}_{t-1} \textrm{diag}(\boldsymbol{\alpha}_t) + \mathbf{v}_t \mathbf{k}_t^\top$，则不存在单个掩码 $\mathbf{L}$ 乘以 $\mathbf{Q}\mathbf{K}^\top$。写出查询 $t$ 与键 $s$ 的衰减分数，并证明耦合两块的子块秩仍至多为 $d_k$。
    :exlabel:`ex_ms-rank-one`
 
 <!--en:1b22bd61-->
-1. **运算量统计**。 将一次乘加计为两次浮点运算，设 $d_k = d_v = d$，仅保留主导项。
+1. **运算量统计**。将一次乘加计为两次浮点运算，设 $d_k = d_v = d$，仅保留主导项。
     1. 统计长度为 $T$、块大小为 $m$ 时循环形式、对偶形式与分块形式的运算量，并将分块运算量拆分为算法的三个部分。
     1. 证明当 $m \le d$ 时，分块形式的运算量至多为循环形式的一个小常数倍；计算在 $T = 4096$、$d = 64$、$m = 256$ 时分块与对偶运算量之比。
     1. 将某种调度的运行时间建模为其运算量除以吞吐量 $P$，再加上每个顺序步骤的固定开销 $\tau$：循环形式有 $T$ 步，分块形式有 $T/m$ 步。求最小化分块时间的块大小，并在 $T = 4096$、$d = 64$、$P = 10^{13}$ 次运算/秒、$\tau = 5\,\mu\textrm{s}$ 下求值。该模型预测分块形式比循环形式快多少倍？
    :exlabel:`ex_ms-operations`
 
 <!--en:5f715f8d-->
-1. **相关键**。 ● `matrix_memory` 中 $\rho > 0$ 的键由 $\sqrt{1-\rho^2}\, \mathbf{g}_i + \rho\, \mathbf{c}$ 归一化得到，其中 $\mathbf{g}_i$ 为独立随机单位向量，$\mathbf{c}$ 为共享单位向量。正文公式将两不同键的重叠建模为 $\rho^2 + \epsilon_{ij}$（$\epsilon_{ij}$ 独立，均值为零、方差为 $(1-\rho^2)^2/d_k$），并假设值的均值为零。
+1. **相关键**。● `matrix_memory` 中 $\rho > 0$ 的键由 $\sqrt{1-\rho^2}\, \mathbf{g}_i + \rho\, \mathbf{c}$ 归一化得到，其中 $\mathbf{g}_i$ 为独立随机单位向量，$\mathbf{c}$ 为共享单位向量。正文公式将两不同键的重叠建模为 $\rho^2 + \epsilon_{ij}$（$\epsilon_{ij}$ 独立，均值为零、方差为 $(1-\rho^2)^2/d_k$），并假设值的均值为零。
     1. `matrix_memory` 的值取自 256 个随机向量组成的码本，其均值 $\bar{\mathbf{v}}$ 并不严格为零。证明这会给期望平方误差增加一项正比于 $(n-1)(n-2)\, \|\bar{\mathbf{v}}\|^2$ 的项，并将你的完整预测与实测误差比较。
     1. 将码本中心化（减去均值后再将每个条目重新归一化），验证曲线的上翘现象消失。
     1. 在 $d_k = 64$ 与 $d_k = 256$ 下测量 $\rho \in \{0, 0.25, 0.5, 0.75\}$ 的误差与召回率。对哪些 $\rho$ 增大键宽仍有帮助？误差在何处趋近 $(n-1) \rho^4$？
    :exlabel:`ex_ms-correlated-keys`
 
 <!--en:711ec0c7-->
-1. [code] **不同宽度的键与值**。 ● 为 `matrix_memory` 增加独立的值宽度参数 `d_v`，使码本包含 $\mathbb{R}^{d_v}$ 中的 256 个随机单位向量。
+1. [code] **不同宽度的键与值**。● 为 `matrix_memory` 增加独立的值宽度参数 `d_v`，使码本包含 $\mathbb{R}^{d_v}$ 中的 256 个随机单位向量。
     1. 保持 $n/(d_k d_v) = 1/32$，测量 $(d_k, d_v) = (64, 64)$、$(256, 16)$ 与 $(16, 256)$ 的召回率。召回率是否仅取决于乘积 $d_k d_v$？
     1. 证明期望平方读取误差不依赖于 $d_v$，因此无法解释你测得的现象。
     1. 每个码本条目大约存储在 $n/256$ 个键下。证明它们与读取键的重叠沿该条目贡献了约 $n/(256\, d_k)$ 的方差分量，并用它解释乘积律在哪些形状下失效。
    :exlabel:`ex_ms-value-width`
 
 <!--en:2c2e8660-->
-1. [code] **作为滑动窗口的衰减**。 ● 为 `matrix_memory` 加入常数衰减 $a$，使在末尾前 $\ell$ 步写入的键值对以权重 $a^\ell$ 进入最终记忆。
+1. [code] **作为滑动窗口的衰减**。● 为 `matrix_memory` 加入常数衰减 $a$，使在末尾前 $\ell$ 步写入的键值对以权重 $a^\ell$ 进入最终记忆。
     1. 在 $d_k = 64$ 且 $n = 256$ 下，针对 $a \in \{1, 0.99, 0.95, 0.9\}$ 分别测量最早四分之一与最新四分之一键值对的召回率。衰减给最新键值对带来了什么收益，又给最旧键值对造成了什么代价？
     1. 仿照命题的证明，证明任意键处的期望平方干扰至多为 $1 / ((1-a^2)\, d_k)$。证明无论 $a < 1$ 取何值，平方信号 $a^{2\ell}$ 超过该上界的键值对数目至多约为 $d_k / e$。
    :exlabel:`ex_ms-sliding-window`
@@ -267,7 +267,7 @@
 - **外积矩阵状态**：将 $\mathbf{h}_t \in \mathbb{R}^d$ 升级为 $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$，按键寻址写入秩-1 外积并通过 $\mathbf{S}_t \mathbf{q}_t$ 查询。
 
 <!--en:11907a2c-->
-::: {.slide title="二维玩具示例中的外积写入与串扰"}
+::: {.slide title="2 维示例中的外积写入与串扰"}
 
 <!--en:9914b045-->
 [几何直觉]{.kicker}
@@ -303,7 +303,7 @@
 - **一维码本投影**：沿任意错误码本向量 $\mathbf{c} \in \mathbb{R}^{d_v}$ 的投影方差降至 $(n - 1)/(d_k d_v)$。
 
 <!--en:41026ef0-->
-::: {.slide title="实测误差与码本召回率随键值对负载 n 的变化"}
+::: {.slide title="实测误差与召回率随负载 n 变化"}
 
 <!--en:fe59451a-->
 [理论容量与实测容量]{.kicker}
@@ -312,7 +312,7 @@
 实测平方误差与最近邻召回率（256 向量码本）同理论直线 $(n - 1)/d_k$ 的对比：
 
 <!--en:65db5244-->
-::: {.slide title="为何最近邻召回率随元素数 dk dv 缩放"}
+::: {.slide title="为何最近邻召回随 dk dv 缩放"}
 
 <!--en:7d5a514d-->
 [各向同性误差投影]{.kicker}
@@ -355,7 +355,7 @@
 - **有界稳态干扰**：权重平方和为 $\frac{1}{1 - a^2}$，使任意长度 $T$ 下的期望平方干扰均以 $\frac{1}{(1 - a^2)d_k}$ 为上界。
 
 <!--en:2259d6f9-->
-::: {.slide title="将 Mamba 与 Mamba-2 视为衰减矩阵状态循环"}
+::: {.slide title="Mamba 与衰减矩阵状态循环"}
 
 <!--en:aed72d15-->
 [统一 SSM 与线性注意力]{.kicker}
@@ -382,7 +382,7 @@
 | **Mamba-1（§{sec_mamba}）** | $\boldsymbol{\Delta}_t \odot \mathbf{x}_t \in \mathbb{R}^H$ | $\mathbf{B}_t, \mathbf{C}_t \in \mathbb{R}^N$ | 完整按元素矩阵 $\mathbf{E}_t = \exp(\textrm{diag}(\boldsymbol{\Delta}_t)\boldsymbol{\Lambda})$ |
 
 <!--en:4ebdb208-->
-::: {.slide title="状态空间对偶（SSD）：循环形式与掩码对偶"}
+::: {.slide title="状态空间对偶：循环与掩码对偶"}
 
 <!--en:37aa3886-->
 [原形式与对偶形式]{.kicker}
@@ -442,7 +442,7 @@
 [合成压力测试]{.kicker}
 
 <!--en:806ac4e2-->
-训练好的神经网络是否遵循针对随机单位键推导的 $O(d_k d_v)$ 容量律？我们在**多查询联想回忆**任务（Arora 等，2024）上进行测试：
+训练好的神经网络是否遵循针对随机单位键推导的 $O(d_k d_v)$ 容量律？在**多查询联想回忆**任务（Arora 等，2024）上测试：
 
 <!--en:a4f0b65c-->
 - **序列格式**：依次给出 $n$ 个键值对（取自 $128$ 个可能键的互异键词元，各后接取自 $4$ 个类别的值词元），接着为填充词元，最后以随机排列再次给出全部 $n$ 个键作为查询。
@@ -454,10 +454,10 @@
 [实验设计与结果]{.kicker}
 
 <!--en:7809603f-->
-我们固定宽度 $d = 32$ 的两块 `SeqLM`（约 $37{,}000$ 参数），将其划分为 $h \in \{8, 4, 2\}$ 个维度为 $d_h = 32/h \in \{4, 8, 16\}$ 的头。每个头维护 $d_h \times d_h$ 矩阵，使每层状态总元素数按 $h \cdot d_h^2 \in \{128, 256, 512\}$ 缩放，同时**参数量几乎完全一致**：
+固定宽度 $d = 32$ 的两块 `SeqLM`（约 $37{,}000$ 参数），将其划分为 $h \in \{8, 4, 2\}$ 个维度为 $d_h = 32/h \in \{4, 8, 16\}$ 的头。每个头维护 $d_h \times d_h$ 矩阵，使每层状态总元素数按 $h \cdot d_h^2 \in \{128, 256, 512\}$ 缩放，同时**参数量几乎完全一致**：
 
 <!--en:da2dcc75-->
-::: {.slide title="训练好的 GLA 遵循矩阵容量律——直到重绑定"}
+::: {.slide title="训练后的 GLA 遵循容量律直至重绑定"}
 
 <!--en:691c7277-->
 [解读召回结果与下一步]{.kicker}
@@ -472,7 +472,7 @@
 - **加性覆盖缺陷**：由于 $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{v}_t \mathbf{k}_t^\top$ 只能*累加*外积，将已有键 $\mathbf{k}$ 绑定至新值 $\mathbf{v}^{\text{new}}$ 会返回新旧值的叠加。教会矩阵状态**先读后写**是 §{sec_deltanet} 的目标。
 
 <!--en:3245cd82-->
-::: {.slide title="概念检验：容量、分块显存与对偶性"}
+::: {.slide title="概念自测：容量、分块显存与对偶性"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -490,13 +490,13 @@
 3. 在常数衰减 $a = 0.95$ 下，保留的有效历史键值对数 $1/(1 - a)$ 为多少？$d_k = 64$ 时的最大期望平方干扰 $1/((1 - a^2)d_k)$ 又是多少？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:803a563c-->
 1. $8$ 个 $32 \times 32$ 的头共保存 $8 \times 1{,}024 = \mathbf{8{,}192\text{ entries}}$；$4$ 个 $64 \times 64$ 的头共保存 $4 \times 4{,}096 = \mathbf{16{,}384\text{ entries}}$——在完全相同的 $W_{qkv}$ 参数量下，**状态元素数翻倍，键值对容量也达到 $\sim 2\times$**。
 
 <!--en:3b09942a-->
-2. 完整对偶矩阵：$4{,}096^2 \times 4\text{ B} = \mathbf{64\text{ MB}}$；分块形式（$64$ 个 $64 \times 64$ 掩码 + $64$ 个 $64 \times 64$ 块状态）：$2 \times 64 \times 64^2 \times 4\text{ B} = \mathbf{2\text{ MB}}$（缩小 $32\times$，且随 $T$ 线性缩放）。
+2. 完整对偶矩阵：$4{,}096^2 \times 4\text{ B} = \mathbf{64\text{ MB}}$；分块形式（$64$ 个 $64 \times 64$ 掩码 + $64$ 个 $64 \times 64$ 块状态）：$2 \times 64 \times 64^2 \times 4\text{ B} = \mathbf{2\text{ MB}}$（实现 $32\times$ 显存压缩，且随 $T$ 线性缩放）。
 
 <!--en:056b13fc-->
 3. 有效窗口：$1/(1 - 0.95) = \mathbf{20\text{ pairs}}$；稳态干扰上界：$1 / ((1 - 0.95^2) \times 64) \approx 1 / (0.0975 \times 64) \approx \mathbf{0.16}$。

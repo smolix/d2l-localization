@@ -11,3 +11,7 @@
 - 8ebfaa60: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
 - 58ecec7a: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
 - 73673680: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
+- `c8829ed8`: 消除冗余“进行”与多层“的”嵌套（§1.2）
+- `feb435c7`: 修复 CAPITALIZED_GLOSS：普通术语英文括注统一小写（§3.3/§11.3）
+- `2be32267`: 修复 COMMONMARK_CJK_FLANKING：全角冒号移出斜体星号外（§2.3/§12.3）
+- `378d2956`: 消除空洞轻动词“进行”（§1.2）

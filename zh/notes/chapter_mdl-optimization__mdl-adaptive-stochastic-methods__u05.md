@@ -1,0 +1,3 @@
+- `9896e968`: Unify bias correction -> 偏差校正 per glossary
+- `ddefe05e`: Tier-1 eponym Zipf -> 齐普夫 (§5.3) and explicit \ell_\infty 范数
+- `d7f40a1b`: Unify bias correction -> 偏差校正 per glossary

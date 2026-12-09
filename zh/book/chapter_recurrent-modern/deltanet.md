@@ -71,7 +71,7 @@
 1. **单位范数键防止不稳定**：当 $\|\mathbf{k}_t\| = 1$ 且 $\beta_t \in [0, 2]$ 时，转移矩阵的所有特征值均位于 $[-1, 1]$ 内，因此齐次记忆状态绝不会呈几何级数爆炸。
 
 <!--en:cbc20745-->
-2. **负特征值解锁模 2 计数（奇偶校验）**：当 $\beta_t \in [0, 1]$ 时，所有转移特征值均非负，在有限精度下无法在任意长度序列上追踪奇偶性 :cite:`Grazzi.Siems.Franke.ea.2025`。将 $\beta_t$ 扩展至 $2$ 允许引入反射（特征值 $-1$），每遇到一个被计数的词元就翻转存储的状态，从而在任意长度上计算精确奇偶性。:numref:`subsec_dn-state-tracking` 将检验训练好的网络层能否学到这一解法。
+2. **负特征值解锁模 2 计数（奇偶校验）**：当 $\beta_t \in [0, 1]$ 时，所有转移特征值均非负，在有限精度下无法在任意序列长度上追踪奇偶性 :cite:`Grazzi.Siems.Franke.ea.2025`。将 $\beta_t$ 扩展至 $2$ 允许引入反射（特征值 $-1$），每遇到一个被计数的词元就翻转存储的状态，从而在任意长度上计算精确奇偶性。:numref:`subsec_dn-state-tracking` 将检验训练好的网络层能否学到这一解法。
 
 <!--en:c0e1690e-->
 ### 修正的代价
@@ -167,7 +167,7 @@ GRU 像程序一样解决这一任务：它的门能看到前一状态 $\mathbf{
 这一构造固然存在，但训练过程能否找到它？我们采用 :citet:`Grazzi.Siems.Franke.ea.2025` 在该任务上的深度设定，在 64 比特随机串上训练宽度为 64 的两块 `d2l.SeqLM`，要求每步输出截至当前的比特奇偶性；随后在 256 比特串上测试，以区分真正学到规则的模型与仅拟合了训练长度的模型。四个混合器同台竞技：GRU、minGRU、`GatedDeltaNet` 以及将写入强度 sigmoid 翻倍（其余完全相同）的 `GatedDeltaNetReflect`。若上述论断正确，GRU 与 $\beta_t \in (0, 2)$ 的层应在所有位置（包括超出训练长度的位置）全部正确，而 minGRU 与 sigmoid Delta 法则应当失败，一旦序列超出训练长度便跌回随机猜测水平 $0.5$。
 
 <!--en:504dc123-->
-我们对每个混合器运行两次训练，并报告训练长度内位置 1–64 与长度外位置 65–256 的准确率：
+我们对每个混合器运行两次训练，并报告训练长度内位置 1～64 与长度外位置 65～256 的准确率：
 
 <!--en:89905f1c-->
 GRU 在两次运行中无论训练长度内外均在每个位置完全正确。minGRU 与 sigmoid Delta 法则则不然：在前 64 个位置上它们高于随机猜测（minGRU 略高于 $0.5$，门控 DeltaNet 约为 $0.75$ 到 $0.8$），但两者都未学到规则——超过位置 64 后两者均跌至 $0.50$，等同于抛硬币。将写入强度翻倍彻底改变了局面：`GatedDeltaNetReflect` 在训练长度上达到 $1.00$，并在延伸至 256 比特时保持这一准确率。这是典型结果而非侥幸：在另外约五十次运行中，除一次外其余全部实现了这种泛化，而那唯一一次例外在位置 64 之后仍取得了约 $0.9$ 的准确率。由此可见，线性本身并非障碍；线性循环放弃的是依赖状态的更新，而矩阵记忆能否照样追踪状态，取决于其转移矩阵的特征值范围。minGRU 既没有负特征值，也没有能看见状态的门，即使叠加第二个模块也补不上缺失的负号，因此模型失败。
@@ -197,7 +197,7 @@ GRU 在两次运行中无论训练长度内外均在每个位置完全正确。m
 精确拟合也可以逐对实时更新。每一对新键值仅以秩一项 $\mathbf{k}_t\mathbf{k}_t^\top$ 改变 $\mathbf{K}_t^\top \mathbf{K}_t$，因此 Sherman–Morrison 公式（:numref:`subsec_mdl-block-matrices`）无需重新求逆即可更新逆矩阵。这正是递推最小二乘，它在记忆矩阵之外额外携带一个大小为 $d_k \times d_k$ 的第二状态（练习 :exref:`ex_dn-rls`）。
 
 <!--en:c87f7ae0-->
-:将记忆视为对已读键值对的回归。
+: 将记忆视为对已读键值对的回归。
 
 <!--en:99d76f8d-->
 | 记忆 | 拟合对象 | 更新方式 | 状态 |
@@ -230,35 +230,35 @@ GRU 在两次运行中无论训练长度内外均在每个位置完全正确。m
 ## 练习
 
 <!--en:abdd1c3b-->
-1. **顺序无关性**。 证明一系列写入之后的加性记忆不依赖于写入顺序。由此得出结论：无论读出法则多么巧妙，都无法仅凭加性记忆恢复同一键下写入的 $R$ 个值中的最新值，并计算当这 $R$ 个值互不相同时最优法则所能达到的召回率。当码本从 32 个值扩大到 1,024 个值时，八次写入后的实测召回率会如何变化？为什么？
+1. **顺序无关性**。证明一系列写入之后的加性记忆不依赖于写入顺序。由此得出结论：无论读出法则多么巧妙，都无法仅凭加性记忆恢复同一键下写入的 $R$ 个值中的最新值，并计算当这 $R$ 个值互不相同时最优法则所能达到的召回率。当码本从 32 个值扩大到 1,024 个值时，八次写入后的实测召回率会如何变化？为什么？
    :exlabel:`ex_dn-order`
 
 <!--en:00fc44cb-->
-1. [code] **以衰减代替修正**。 为 `overwrite_recall` 的加性写入加入常数衰减 $\mathbf{S} \leftarrow a\mathbf{S} + \mathbf{v}\mathbf{k}^\top$。
+1. [code] **以衰减代替修正**。为 `overwrite_recall` 的加性写入加入常数衰减 $\mathbf{S} \leftarrow a\mathbf{S} + \mathbf{v}\mathbf{k}^\top$。
     1. 对 $R = 2, 4, 8$，求使最新值至少有 95% 概率被召回的最大衰减 $a$。为什么该答案取决于同一键两次写入之间相隔的写入次数？为什么在此测试中更小的衰减从不造成损害？
     1. 现在将标准正交键替换为宽度 64 下的 16 个随机单位键。像之前一样将其中 8 个键重写 $R$ 次，其余 8 个键在开头仅写入一次，并在末尾测量两类键的召回率。哪一种写入法则能同时兼顾两类键？
    :exlabel:`ex_dn-decay`
 
 <!--en:e3c84f91-->
-1. **隐式步**。 证明 $\tfrac{1}{2}\|\mathbf{S} - \mathbf{S}_{t-1}\|^2 + \tfrac{\beta}{2}\|\mathbf{S}\mathbf{k} - \mathbf{v}\|^2$ 的极小化器为 $\mathbf{S}_{t-1} - \frac{\beta}{1 + \beta\|\mathbf{k}\|^2} (\mathbf{S}_{t-1}\mathbf{k} - \mathbf{v})\mathbf{k}^\top$。（提示：令梯度为零，再右乘 $\mathbf{k}$ 先求出 $\mathbf{S}\mathbf{k}$。）给出其转移矩阵的特征值，并证明该步仅在 $\beta \to \infty$ 的极限下精确召回新键值对。
+1. **隐式步**。证明 $\tfrac{1}{2}\|\mathbf{S} - \mathbf{S}_{t-1}\|^2 + \tfrac{\beta}{2}\|\mathbf{S}\mathbf{k} - \mathbf{v}\|^2$ 的极小化器为 $\mathbf{S}_{t-1} - \frac{\beta}{1 + \beta\|\mathbf{k}\|^2} (\mathbf{S}_{t-1}\mathbf{k} - \mathbf{v})\mathbf{k}^\top$。（提示：令梯度为零，再右乘 $\mathbf{k}$ 先求出 $\mathbf{S}\mathbf{k}$。）给出其转移矩阵的特征值，并证明该步仅在 $\beta \to \infty$ 的极限下精确召回新键值对。
    :exlabel:`ex_dn-implicit`
 
 <!--en:8eea3d19-->
-1. [code] **递推最小二乘**。 当 $\lambda \to 0$ 时趋近于 :eqref:`eq_dn-least-squares` 的正则化最小二乘拟合，如果记忆同时维护 $\mathbf{P}_t = (\mathbf{K}_t^\top \mathbf{K}_t + \lambda\mathbf{I})^{-1}$，便可逐对更新。
+1. [code] **递推最小二乘**。当 $\lambda \to 0$ 时趋近于 :eqref:`eq_dn-least-squares` 的正则化最小二乘拟合，如果记忆同时维护 $\mathbf{P}_t = (\mathbf{K}_t^\top \mathbf{K}_t + \lambda\mathbf{I})^{-1}$，便可逐对更新。
     1. 利用 :numref:`subsec_mdl-block-matrices` 中的 Sherman–Morrison 公式推导新键值对到来后 $\mathbf{P}_t$ 与 $\mathbf{S}_t$ 的更新式，并证明 $\mathbf{S}_t$ 的更新是一种沿 $\mathbf{P}_t\mathbf{k}_t$ 而非 $\mathbf{k}_t$ 写入的 Delta 法则。与 Delta 法则的 $d_v d_k$ 相比，状态如今保存多少个数值？
     1. 实现该算法并在覆盖测试中与 Delta 法则比较。为什么对所有键值对拟合最优的递推最小二乘反而难以召回最新值？怎样可以修复？
    :exlabel:`ex_dn-rls`
 
 <!--en:78302446-->
-1. [code] **奇偶校验**。 ● `GatedDeltaNet` 的写入强度采用 sigmoid，因此其转移沿键方向的特征值 $1 - \beta_t$ 落在 $(0, 1)$ 内；将 $\sigma(\cdot)$ 换为 $2\sigma(\cdot)$ 后则落在 $(-1, 1)$ 内。
+1. [code] **奇偶校验**。● `GatedDeltaNet` 的写入强度采用 sigmoid，因此其转移沿键方向的特征值 $1 - \beta_t$ 落在 $(0, 1)$ 内；将 $\sigma(\cdot)$ 换为 $2\sigma(\cdot)$ 后则落在 $(-1, 1)$ 内。
     1. 即便如此，训练好的层也只能逼近 $\beta_t = 2$。在 :numref:`subsec_dn-state-tracking` 的奇偶构造中，设每个被计数词元上 $\beta = 2 - \epsilon$，证明经过 $n$ 个被计数词元后读出为 $\big(1 - (\epsilon - 1)^n\big)\mathbf{v}$。奇数次与偶数次计数后的读出之差衰减得有多快？当 $\epsilon = 0.01$ 时，经过多少个被计数词元后该差值低于 $\|\mathbf{v}\|$ 的 1%？这对有限精度读出意味着什么？
     1. :numref:`subsec_dn-state-tracking` 在训练长度的四倍上测试了模型。重新训练 `Gated DeltaNet, 2σ` 并在 1,024 比特与 4,096 比特串上测试。准确率从多长开始下降？该长度与你在第一部分的答案是否一致？
    :exlabel:`ex_dn-parity`
 
 <!--en:23506d47-->
-1. [code] **重绑定的其他途径**。 重绑定实验固定了三项设定，使得只有写入法则能够修正旧值。逐一放宽它们并解释每次的结果。
+1. [code] **重绑定的其他途径**。重绑定实验固定了三项设定，使得只有写入法则能够修正旧值。逐一放宽它们并解释每次的结果。
     1. 通过覆写门控线性注意力的 `decays` 方法（返回 $\log a_t$）使其返回同形状全零张量来关闭衰减（即全部 $a_t = 1$），然后重新训练。重写键与单次写入键的召回率分别如何变化？
-    1. 恢复衰减，并允许每次重写出现在之后的任意位置（在 `task` 中设 `gap=None`）。两层之间的差距是否缩小？结合两个值的年龄予以解释。
+    1. 恢复衰减，并允许每次重写出现在之后的任意位置（在 `task` 中设 `gap=None`）。两层之间的差距是否缩小？结合两个值的年龄解释原因。
     1. 将两层均改为两块而非单块后重新训练。两层加性模块如何协同修正一个值？
    :exlabel:`ex_dn-rebinding`
 
@@ -284,7 +284,7 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 即便维度是键数的 $8\times$，最新值的加性召回率在 $R = 2$ 时就跌至抛硬币水平（$0.51$），在 $R = 8$ 时跌至 $0.21$。全局衰减 $a_t < 1$ 只能通过无差别地使*所有*键衰老来淡化旧值。
 
 <!--en:046c7199-->
-::: {.slide title="Delta 法则：召回损失上的一步在线梯度下降"}
+::: {.slide title="Delta 法则：一步在线梯度下降"}
 
 <!--en:f42cfda6-->
 [先读后写]{.kicker}
@@ -320,7 +320,7 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 - **$\beta_t = 2$**：Householder 反射 $\mathbf{I} - 2\mathbf{k}_t\mathbf{k}_t^\top$（特征值 $-1$，翻转沿 $\mathbf{k}_t$ 的符号）。
 
 <!--en:c8f2b5b0-->
-::: {.slide title="单位键稳定性与 Householder 奇偶反射"}
+::: {.slide title="单位键稳定性与奇偶反射"}
 
 <!--en:add1fec0-->
 [谱性质]{.kicker}
@@ -353,13 +353,13 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 在宽度 $d = 64$ 下对比 `additive`、`delta, β = 1`、`delta, β = 0.5` 与离线 `least squares`（$\mathbf{S}^\star = \mathbf{V}^\top \mathbf{K}(\mathbf{K}^\top \mathbf{K})^+$，同时拟合所有键值对）：
 
 <!--en:f14e0e5a-->
-::: {.slide title="定向擦除何时有益——以及为何 βt 必须可学习"}
+::: {.slide title="定向擦除收益与可学习 βt"}
 
 <!--en:2cc16424-->
 [解读写入法则对比表]{.kicker}
 
 <!--en:ab32d595-->
-该基准揭示了三种截然不同的情形，促使我们学习输入依赖门 $\beta_t \in (0, 1)$：
+该基准揭示了三种截然不同的情形，说明需要学习输入依赖门 $\beta_t \in (0, 1)$：
 
 <!--en:ff529376-->
 1. **键重绑定（`8 orthonormal keys, 4 writes`）**：`delta`（$\beta = 1$ 或 $0.5$）对最新值达到 **$1.00$ 召回率**，而 `additive` 与无权 `least squares` 将绑定到每个键的 $4$ 个值取平均（$0.28$）。
@@ -371,7 +371,7 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 3. **拥挤的独立键（`128 keys`、`256 keys`）**：在 $n = 128$ 处，`delta, β = 1` 的平方误差*低于* `additive`（$1.06$ 对 $1.99$），但召回率却*更差*（$0.53$ 对 $0.96$），因为将旧读出向 $\mathbf{0}$ 收缩会把平方误差压在 $\|\mathbf{0} - \mathbf{v}_j\|^2 = 1$ 附近，同时侵蚀早期信号。将步长减半至 $\beta = 0.5$ 可恢复 **$0.82$ 召回率**与 **$0.67$ 平方误差**。
 
 <!--en:2141b3e2-->
-::: {.slide title="门控 DeltaNet：全局衰减与定向覆盖"}
+::: {.slide title="门控 DeltaNet：衰减与定向覆盖"}
 
 <!--en:3792beea-->
 [门控 DeltaNet 循环]{.kicker}
@@ -407,7 +407,7 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 - **均衡复杂度**：跨 $T/m$ 个块复合 $\mathbf{A}^{(c)}$ 耗费 $(T/m)d_k^3$ 次浮点运算——只要块大小 $m \approx d_k$，就与块内 $O(T d_k^2)$ GEMM 相匹配。
 
 <!--en:a0132ae6-->
-::: {.slide title="将 GatedDeltaNet 实现为 GLA 的即插即用子类"}
+::: {.slide title="继承 GLA 实现门控 DeltaNet"}
 
 <!--en:597bc086-->
 [简洁的面向对象设计]{.kicker}
@@ -425,7 +425,7 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 [重绑定基准结果]{.kicker}
 
 <!--en:c17b2812-->
-我们在 $16$ 对联想回忆任务上对比单块 `GatedLinearAttention` 与单块 `GatedDeltaNet`（$d = 64$，$4$ 个 $16 \times 16$ 的头），其中 $16$ 个键中的 $8$ 个在初次绑定仅 **`gap=2` 次写入后**就被重绑定为新值：
+在 $16$ 对联想回忆任务上对比单块 `GatedLinearAttention` 与单块 `GatedDeltaNet`（$d = 64$，$4$ 个 $16 \times 16$ 的头），其中 $16$ 个键中的 $8$ 个在初次绑定仅 **`gap=2` 次写入后**就被重绑定为新值：
 
 <!--en:81718780-->
 - **为何 `gap=2` 能隔离 Delta 法则**：当一个键在首次绑定仅 $2$ 对之后就被覆盖，两次绑定的年龄几乎相同——因此全局衰减 $a_t$ 无法在不擦除更早单次写入键的前提下淡化旧值。
@@ -434,7 +434,7 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 - **可靠覆盖**：增加含 $260$ 个参数的 `W_beta` 投影即可使重绑定键准确率在各次运行中升至 **$0.96$ 及以上**，领先于 `GatedLinearAttention`（约 $0.9$），并与单次写入准确率相差在约 $2$ 个百分点以内。
 
 <!--en:667d2e70-->
-::: {.slide title="为何测试单块：深度可近似一步 Delta 更新"}
+::: {.slide title="为何测 1 块：深度近似 Delta 步"}
 
 <!--en:ed9152e6-->
 [多层交互]{.kicker}
@@ -446,7 +446,7 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 - **层内 Delta 的优势**：`GatedDeltaNet` 在*每一单层内部*对任意次重绑定 $R$ 执行先读后写，从而释放更深层用于推理。
 
 <!--en:ac5f68bf-->
-::: {.slide title="隐式近端 Delta 步（Longhorn）"}
+::: {.slide title="隐式近端步（Longhorn）"}
 
 <!--en:63b3626e-->
 [无需键归一化的无条件稳定性]{.kicker}
@@ -500,13 +500,13 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 | **Softmax 注意力** | 非参数 Nadaraya–Watson 核回归 | 将 $(\mathbf{k}_t, \mathbf{v}_t)$ 追加进缓存；查询时求值 | $t \times (d_k + d_v)$ |
 
 <!--en:d9a85aa2-->
-::: {.slide title="概念检验：Delta 转移与分块求解"}
+::: {.slide title="概念自测：Delta 转移与分块求解"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:b1fef131-->
-用以下三个问题检验你对 Delta 法则的掌握：
+用以下三个问题检验对 Delta 法则的掌握：
 
 <!--en:88f4dcb5-->
 1. 假设 $\mathbf{S}_{t-1}\mathbf{k}_t = \hat{\mathbf{v}}_t$。若以单位键 $\|\mathbf{k}_t\| = 1$ 与写入强度 $\beta_t = 0.5$ 执行 Delta 法则，立即读出 $\mathbf{S}_t \mathbf{k}_t$ 返回什么？对于任意满足 $\mathbf{q} \perp \mathbf{k}_t$ 的查询，$\mathbf{S}_t \mathbf{q}$ 又会发生什么？
@@ -518,7 +518,7 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 3. 在 `chunked_delta_rule` 中，为什么块内方程组矩阵 $\mathbf{M} = \mathbf{I} + \textrm{diag}(\boldsymbol{\beta})\,\textrm{tril}_{-1}(\mathbf{L} \odot \mathbf{K}\mathbf{K}^\top)$ 是单位下三角矩阵？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:cf367c97-->
 1. $\mathbf{S}_t \mathbf{k}_t = (1 - 0.5)\hat{\mathbf{v}}_t + 0.5\mathbf{v}_t = \mathbf{\tfrac{1}{2}(\hat{\mathbf{v}}_t + \mathbf{v}_t)}$（折中混合）；对 $\mathbf{q} \perp \mathbf{k}_t$ 有 $\mathbf{k}_t^\top \mathbf{q} = 0$，因此 $\mathbf{S}_t \mathbf{q} = \mathbf{\mathbf{S}_{t-1}\mathbf{q}}$（**完全不变**）。
@@ -530,7 +530,7 @@ Delta 法则与门控 DeltaNet<br>**先读后写误差修正 · Householder 投�
 3. 因为因果性保证了第 $t$ 步的修正值 $\mathbf{u}_t$ 仅依赖块内更早的写入 $s < t$（$\textrm{tril}_{-1}$ 对角线及上方全为零，因此 $\mathbf{M}$ 对角线上全为 $1$）。
 
 <!--en:8c964813-->
-::: {.slide title="小结：Delta 法则与门控 DeltaNet"}
+::: {.slide title="小结：Delta 法则与门控变体"}
 
 <!--en:c5a222f8-->
 [核心要点]{.kicker}

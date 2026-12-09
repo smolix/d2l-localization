@@ -4,3 +4,20 @@
 - f91e45d9: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
 - 9811f373: Idiomatic Chinese word order / 万·亿 numeral conversion (numbers not found: 110).
 - a9ca0172: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
+- `4acad187`: Fix duplicated clause '是否可接受给定的句子在语法上是否可以接受' and move :cite: before 。 (§2.4, §7.3 #24)
+- `f1f72d97`: Add terminal period matching EN caption
+- `c4776e75`: Unify 特殊分类标记 -> 特殊分类词元 / 特殊分隔词元
+- `b8db0299`: Restore 'a pair of text' (一对文本) and add first-mention gloss
+- `d29c16c1`: Unify 语义文本相似度 across paragraph and preserve italic emphasis
+- `5046e294`: Replace half-width semicolon ';' with full-width '；' and curve quotes (§2.1)
+- `d77b3253`: Replace half-width semicolon ';' with full-width '；' and curve quotes (§2.1)
+- `e6b73354`: Curve quotes and harmonize parenthetical Chinese translation quotes with sibling items
+- `627817c3`: Add terminal period matching EN caption and harmonize 语义文本相似度
+- `7b11c2dd`: Remove space after ， before :numref: and harmonize 语义文本相似度
+- `f393cbb1`: Move full-width comma outside *...* to fix COMMONMARK_CJK_FLANKING
+- `66383afd`: Unify 文本标记/词性标记 -> 文本标注/词性标注
+- `a3a3b68f`: Unify 文本标记 -> 文本标注
+- `dcefac74`: Remove space after ） before :cite:, fix missing spaces and 'Who say' typo in quoted English
+- `53ce9701`: Add terminal period matching EN caption
+- `1c5ff52a`: Remove space after 。 before :numref: and tighten prose
+- `6f3a3de5`: Unify 单文本分类 / 语义文本相似度 / 文本标注 / 词性标注

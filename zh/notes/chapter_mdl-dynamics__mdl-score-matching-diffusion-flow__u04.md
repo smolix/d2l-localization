@@ -1,0 +1,14 @@
+- `897a729c`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `385f5529`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `0c5be765`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `bf738c32`: §3.3/§12.5 Deduplicate intra-file English gloss '（guidance）' (already glossed at #685ac24e)
+- `911bafa3`: §1.2 Fix '都就是' typo to '都是'
+- `60ed9f76`: §6 Replace 'vs.' in kicker
+- `9aea8e3c`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `54fd97ba`: §9.2 Canonical slide title '概念自测：'
+- `26a317d8`: §9.2 Canonical kicker '[概念自测]{.kicker}' for '[Concept Check]'
+- `00903f92`: §6 Drop second-person pronoun 你 on slide
+- `8dfdd261`: §6 Drop second-person pronoun 你 on slide
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'
+- `274f0faa`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `a38de083`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

@@ -1,0 +1,18 @@
+- `e8d4eee5`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `cd95b0ad`: d2l-zh glossary alignment: 'local minimum' -> '局部最小值'
+- `f2476681`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `7ade00dd`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `1cc82bdf`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `ec32a070`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `c83dc797`: d2l-zh glossary alignment: 'local minimum' -> '局部最小值'
+- `6a1d80b4`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `aca2846c`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `6c1d068c`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `bf70c3dc`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `1312c5d0`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `8248b32e`: §9.2 omit conversational '我们的' on slide
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `351a2bed`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `a57d0640`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `c5a222f8`: §9.2/§12.6 canonical kicker '核心要点'
+- `4e0e3516`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')

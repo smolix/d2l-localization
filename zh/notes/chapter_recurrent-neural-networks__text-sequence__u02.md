@@ -1,0 +1,4 @@
+- `cd91f443`: §2.1 GB/T 15834-2011 omit顿号 between adjacent quoted items
+- `869d223f`: §9.1 canonical heading 'Implementation' -> '实现'
+- `fb8b38f2`: §9.2 omit conversational '我们' on slide
+- `6abd8e1e`: glossary alignment: 'vocabulary slots' -> '词表名额'

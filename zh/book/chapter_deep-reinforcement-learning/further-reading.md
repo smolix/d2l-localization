@@ -35,7 +35,7 @@
 | 价值损失裁剪 | 对评论员改动设裁剪区间（部分实现采用，部分未采用） |
 
 <!--en:eadfa0d7-->
-| 基于近似 KL 的早停 | 一旦实测 KL 超过阈值便终止当前批次的遍历 |
+| 基于近似 KL 的早停 | 一旦实测 KL 超过阈值便终止当前批次的各轮遍历 |
 
 <!--en:daea6e43-->
 两项实证研究衡量了其中哪些真正关键。:citet:`Engstrom.Ilyas.Santurkar.ea.2020` 发现，去掉这些细节后 PPO 的比值会自由越出裁剪区间，而给 TRPO 配上同样细节后表现几乎与 PPO 不相上下，可见 PPO 的很大一部分优势来自目标函数之外的代码细节。:citet:`Andrychowicz.Raichuk.Stanczyk.ea.2021` 在此类选择的网格上训练了数十万个智能体并提炼出建议：观测规范化在多数任务上有帮助，但两项研究均未发现价值损失裁剪有效。对照 :numref:`sec_ppo` 阅读一份维护良好的单文件实现，便能把这张表落到代码上。
@@ -47,7 +47,7 @@ PPO 原论文还提供了第二种步幅约束方式 :cite:`Schulman.Wolski.Dhar
 在分布式训练中，多个演员进程使用滞后于学习器数次更新的策略副本采集数据。IMPALA 的 V-trace 目标 :cite:`Espeholt.Soyer.Munos.ea.2018` 用截断在 1 处的重要性比校正 :numref:`sec_actorcritic` 的 $n$ 步目标：截断控制住方差，代价是目标估计的是介于演员策略与学习器策略之间的某种策略的价值。
 
 <!--en:a0168576-->
-当仿真器本身运行在 GPU 上时，数千个环境并行推进，成本变成了挂钟时间而非样本数 :cite:`Makoviychuk.Wawrzyniak.Guo.ea.2021`。此时超大批量 PPO 配合域随机化成为足式与灵巧机器人的标准配方 :cite:`Rudin.Hoeller.Reist.ea.2022`，而下文的异轨策略与基于模型方法则更适合在真实硬件上采样。
+当仿真器本身运行在 GPU 上时，数千个环境并行推进，成本变成了挂钟时间而非样本数 :cite:`Makoviychuk.Wawrzyniak.Guo.ea.2021`。此时超大批量 PPO 配合域随机化成为足式与灵巧机器人的标准方案 :cite:`Rudin.Hoeller.Reist.ea.2022`，而下文的异轨策略与基于模型方法则更适合在真实硬件上采样。
 
 <!--en:af00877e-->
 ## DQN 之后的价值学习
@@ -56,7 +56,7 @@ PPO 原论文还提供了第二种步幅约束方式 :cite:`Schulman.Wolski.Dhar
 :numref:`sec_dqn` 中的 DQN 在 CartPole 上需要数万步，且对带噪估计取最大会引入高估。后续方法各自改动了一个部件：多步目标把 :numref:`sec_actorcritic` 的 $n$ 步回报嵌入 Q 学习目标，使奖励以更少更新回传到更早状态；优先经验回放 :cite:`Schaul.Quan.Antonoglou.ea.2016` 按 TD 误差比例采样转移，并用重要性权重消除由此引入的偏差；决斗网络（dueling network）:cite:`Wang.Schaul.Hessel.ea.2016` 将输出拆分为状态价值与逐动作优势，使共享的状态价值能从所有动作的转移中学习。
 
 <!--en:a747ee68-->
-分布式强化学习（distributional RL）学习回报的完整分布而非均值，建立在分布版本的贝尔曼方程之上 :cite:`Bellemare.Dabney.Munos.2017`。:citet:`Lyle.Castro.Bellemare.2019` 证明，在表格与线性设定下它学到的期望价值与普通更新完全一致，可见其收益来自更丰富的目标对深度网络表征的塑造。Rainbow :cite:`Hessel.Modayil.vanHasselt.ea.2018` 集成了其中六项改进（含 :numref:`sec_dqn` 的双重估计器）；其在 Atari 上的消融实验将优先回放与多步目标排在最重要位置，将双重估计器与决斗头排在最末。后来的发现与 Lyle 等人的观点遥相呼应：将标量目标分散到离散化回报的相邻分箱上、用交叉熵损失训练评论员，在平方损失失效的大网络上依然能够良好扩展 :cite:`Farebrother.Orbay.Vuong.ea.2024`。下文提及的 Dreamer 与 TD-MPC2 均采用此类损失训练价值函数。
+值分布强化学习（distributional RL）学习回报的完整分布而非均值，建立在分布版本的贝尔曼方程之上 :cite:`Bellemare.Dabney.Munos.2017`。:citet:`Lyle.Castro.Bellemare.2019` 证明，在表格与线性设定下它学到的期望价值与普通更新完全一致，可见其收益来自更丰富的目标对深度网络表示的塑造。Rainbow :cite:`Hessel.Modayil.vanHasselt.ea.2018` 集成了其中六项改进（含 :numref:`sec_dqn` 的双重估计器）；其在 Atari 上的消融实验将优先回放与多步目标排在最重要位置，将双重估计器与决斗头排在最末。后来的发现与 Lyle 等人的观点遥相呼应：将标量目标分散到离散化回报的相邻分箱上、用交叉熵损失训练评论员，在平方损失失效的大网络上依然能够良好扩展 :cite:`Farebrother.Orbay.Vuong.ea.2024`。下文提及的 Dreamer 与 TD-MPC2 均采用此类损失训练价值函数。
 
 <!--en:8ed574de-->
 :citet:`vanHasselt.Doron.Strub.ea.2018` 在大量配置下实测了 :numref:`sec_dqn` 致命三元组在深度 Q 网络中引发问题的频率：无界发散其实罕见，但估计值一度涨过任何可达回报的现象却很普遍，多步目标与目标网络能减少这类情形。两项较新设计干脆放弃了 :numref:`sec_dqn` 的两项修补：PQN :cite:`Gallici.Fellows.Ellis.ea.2025` 在许多并行环境的批次上训练并在网络中加入层规范化，既不用经验回放池也不用目标网络；流式方法 :cite:`Elsayed.Vasan.Mahmood.2024` 在规范化观测和奖励并限制单步幅度后，每条转移到达时仅学习一次。可见经验回放与冻结副本只是应对相关数据与移动目标的一种解法，并非唯一解法。
@@ -104,7 +104,7 @@ PETS :cite:`Chua.Calandra.McAllister.ea.2018` 拟合概率网络集成并用交�
 | CQL :cite:`Kumar.Zhou.Tucker.ea.2020` | 动作价值 | 损失项在策略动作上压低 $Q$、在日志动作上抬高它 |
 
 <!--en:6727e182-->
-| IQL :cite:`Kostrikov.Nair.Levine.2022` | 回溯所查询的动作 | 仅在日志动作上将 $V$ 拟合到 $Q$ 的高分位期望（upper expectile），再以优势加权回归提取策略 |
+| IQL :cite:`Kostrikov.Nair.Levine.2022` | 回溯所查询的动作 | 仅在日志动作上将 $V$ 拟合到 $Q$ 的高分位期望，再以优势加权回归提取策略 |
 
 <!--en:d4c9ebf6-->
 | TD3+BC :cite:`Fujimoto.Gu.2021` | 策略与数据的距离 | 在 TD3 演员损失中加入行为克隆项 |
@@ -116,7 +116,7 @@ PETS :cite:`Chua.Calandra.McAllister.ea.2018` 拟合概率网络集成并用交�
 上述多数方法拟合高斯或确定性策略，但人类示教往往并非这种形状：人类操作员会用多种方式完成同一任务，用单个高斯拟合两种做法会把它们平均成一个没人采取过的无效动作。扩散策略（diffusion policy）:cite:`Chi.Feng.Du.ea.2023` 借助 :numref:`chap_diffusion` 的生成模型克隆示教，能够同时表达多种模态，已成为机器人学中行为克隆的常规形式。离线方法进而以此类模型为策略并如上文那样将其约束在日志附近 :cite:`Wang.Hunt.Zhou.2023`，之后常衔接下文所述的在线微调。
 
 <!--en:136660bc-->
-许多实际应用既手握日志，也能再采集少量新数据。Cal-QL :cite:`Nakamoto.Zhai.Singh.ea.2023` 校准悲观价值使其不低于参考策略（如日志策略）的价值，从而消除过低估值在开启在线微调时引发的回报骤降。RLPD :cite:`Ball.Smith.Kostrikov.ea.2023` 则跳过离线阶段，从一开始就在线运行异轨策略学习器，每批数据一半抽自日志，并配上前述的规范化评论员。
+许多实际应用既手握日志，也能再采集少量新数据。Cal-QL :cite:`Nakamoto.Zhai.Singh.ea.2023` 校准悲观价值使其不低于参考策略（如日志策略）的价值，从而消除过低估值在开启在线微调时引发的回报骤降。RLPD :cite:`Ball.Smith.Kostrikov.ea.2023` 则跳过离线训练，从一开始就在线运行异轨策略学习器，每批数据一半抽自日志，并配上前述的规范化评论员。
 
 <!--en:9fa65a88-->
 ## 后训练变体
@@ -125,7 +125,7 @@ PETS :cite:`Chua.Calandra.McAllister.ea.2018` 拟合概率网络集成并用交�
 :numref:`sec_rl_sequences` 用 :numref:`sec_baselines` 的组权重、PPO 的裁剪概率比与 :numref:`sec_regularized` 的 KL 惩罚组装了后训练更新，并介绍了 DAPO、Dr. GRPO 与 GSPO。在推理模型规模上训练时 :cite:`Shao.Wang.Zhu.ea.2024,DeepSeekAI.2025`，该更新暴露出单词元任务看不见的问题，这些变体正是针对性的回应。DAPO :cite:`Yu.Zhang.Zhu.ea.2025` 还将损失直接在整批所有词元上取平均（而非先在每条回答内部平均），使长回答按长度比例计权，并对触及长度上限被截断的回答做奖励塑形。Dr. GRPO :cite:`Liu.Chen.Li.ea.2025` 将两类偏差追溯到它去掉的两个除法：除以回答长度会缩小长错误答案的逐词元惩罚，导致训练越写越长；除以组标准差则会把最大权重交给组内几乎全对或全错的提示。GSPO :cite:`Zheng.Liu.Li.ea.2025` 则是为稳定大型混合专家模型而提出，因为这类模型的逐词元概率比噪声尤为剧烈。
 
 <!--en:11549c34-->
-过程奖励改变了奖励的来源。:citet:`Lightman.Kosaraju.Burda.ea.2024` 在人类对每个推理步骤的标注上训练奖励模型，其评判解答的准确度胜过仅看最终答案的模型。学到的过程奖励像 :numref:`sec_rl_sequences` 的前缀价值那样为每一步分配独立信用，但同时也带来了 :numref:`sec_regularized` 测过的学习奖励可被投机利用的误差。
+过程奖励改变了奖励的来源。:citet:`Lightman.Kosaraju.Burda.ea.2024` 在人类对每个推理步骤的标签上训练奖励模型，其评判解答的准确度胜过仅看最终答案的模型。学到的过程奖励像 :numref:`sec_rl_sequences` 的前缀价值那样为每一步分配独立信用，但同时也带来了 :numref:`sec_regularized` 测过的学习奖励可被投机利用的误差。
 
 <!--en:9d0a786d-->
 ## 超越本章视野
@@ -170,13 +170,13 @@ PETS :cite:`Chua.Calandra.McAllister.ea.2018` 拟合概率网络集成并用交�
 2. **更新规则**。将 `grpo_step` 推广到双词元回答。对每个提示采样 16 条回答为一组，保存其词元对数概率，并在组内标准化奖励。随后在 $\epsilon_{\textrm{clip}} = 0.2$ 的逐词元裁剪替代目标（在组内所有词元上取平均）减去 $\beta$ 倍 :numref:`sec_rl_sequences` 的 $k_3$ 项上，以步长 1 执行 $E$ 轮梯度上升，并记录每轮的裁剪比例。
 
 <!--en:f1987787-->
-3. **基本校验**。第一轮中所有比值均等于 1 且裁剪比例为零，因此当 $E = 1$ 时该更新退化为带组标准化权重的 REINFORCE 步。
+3. **基本校验**。第一轮中所有比值均等于 1 且裁剪比例为零，因此当 $E = 1$ 时该更新退化为带组内标准化权重的 REINFORCE 步。
 
 <!--en:78a18370-->
 4. **复用达标线**。在 $\beta = 0$ 与相同步长下，每组遍历四轮应当在每个测试种子上都用约单轮一半的采样回答数达到 0.9 的成功率，同时裁剪比例从第一轮升至第四轮。
 
 <!--en:dd0af492-->
-5. **惩罚达标线**。在 :numref:`sec_rl_sequences` 的单词元宽松验证器任务上，采用 :numref:`sec_baselines` 的留一权重与 $\beta = 1/2$ 训练至策略收敛。在 $k_3$ 损失下，对冲回答在 `8*8` 上应保留约一半概率——即反向 KL 另一方向目标的最大化策略（练习 :exref:`ex_rl-sequences-kl-loss`）；而将惩罚折入奖励后，它应压低到 2% 以下——即倾斜最优解。解释为何需要留一权重才能精确得到这两个数字，以及改用组标准化会带来什么变化。
+5. **惩罚达标线**。在 :numref:`sec_rl_sequences` 的单词元宽松验证器任务上，采用 :numref:`sec_baselines` 的留一权重与 $\beta = 1/2$ 训练至策略收敛。在 $k_3$ 损失下，对冲回答在 `8*8` 上应保留约一半概率——即反向 KL 另一方向目标的最大化策略（练习 :exref:`ex_rl-sequences-kl-loss`）；而将惩罚折入奖励后，它应压低到 2% 以下——即倾斜最优解。解释为何需要留一权重才能精确得到这两个数字，以及改用组内标准化会带来什么变化。
 
 <!--en:829dcf23-->
 [讨论](https://d2l.discourse.group/t/36873)

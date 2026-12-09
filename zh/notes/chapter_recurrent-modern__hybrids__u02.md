@@ -1,0 +1,19 @@
+- `70047655`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `481c9327`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `7de36247`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `4d86a6c5`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `4ae70aed`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `cf8d94f5`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `c923c49f`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `ad38d092`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `f8393b56`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `2f3fd5d4`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `9e15ea00`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `234f6699`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `7b2a412f`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `b23b6c83`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `bb3f09ac`: §4 avoid 缩小 N×; §2.3 numeric range ～
+- `827315dd`: §4 avoid 缩小 N×; §2.3 numeric range ～
+- `448e0ba9`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `557b98b6`: §6 canonical Answers label on Concept Check slides -> **答案**：
+- `ec37e5bd`: §4 avoid 缩减 N×; §2.3 numeric range ～; harmonize chapter terminology, ranges (～), and prose concision

@@ -1,0 +1,12 @@
+- `baaf108c`: Eliminate empty dummy verb 进行 before 对比 per zh/style.md §1.1.
+- `3271f9db`: Harmonize scaling/Roofline 'regime' as 区间 across Chapter 13.
+- `8b28db30`: Replace empty dummy verb 进行检验 with 加以检验 per zh/style.md §1.1.
+- `2259d3b8`: Trim possessive calque 我们的 per zh/style.md §1.1.
+- `3664279c`: Drop gratuitous 被 in 当批量切分为 per zh/style.md §1.1.
+- `af35d421`: Replace empty dummy verb 进行基准测试 with 做基准测试 per zh/style.md §1.1.
+- `62688d4b`: Replace empty dummy verb 进行基准测试 with 做基准测试 per zh/style.md §1.1.
+- `e844cf9e`: Remove first-person pronoun 我们 from slide_text per zh/style.md §1.2 & §9.1.
+- `f803ccc6`: Use canonical glossary term 批量大小 for 'batch size' and remove 我们 from slide_text (§9.1).
+- `7d12281b`: Harmonize scaling/Roofline 'regimes' as 区间 across Chapter 13.
+- `692ecd07`: Use canonical slide title prefix 概念自测： for Concept Check slides per zh/style.md §9.2.
+- `e8e390cf`: Remove first-person possessive 我们的 from slide_text per zh/style.md §1.2 & §9.1.

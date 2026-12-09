@@ -1,0 +1,5 @@
+- `8f23c06c`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `9fba5b40`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `7dc766a7`: §3.2/§12.7 unify representation(s) to '表示' (never '表征')
+- `929b7671`: §9.2/§12.6 canonical kicker '检验理解'
+- `c5a222f8`: §9.2/§12.6 canonical kicker '核心要点'

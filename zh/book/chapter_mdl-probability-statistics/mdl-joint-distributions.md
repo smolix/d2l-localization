@@ -59,10 +59,10 @@
 给定 $Y=y$ 时，水平位置 $X$ 在高度 $y$ 对应的弦上均匀分布。因为弦长随 $|y|$ 增大而缩短，观测到 $Y$ 会改变 $X$ 的分布。
 
 <!--en:edaa42ce-->
-移项整理 :eqref:`eq_mdl-cond_density` 即得*链式法则* $p_{X,Y}(x,y)=p_{X\mid Y}(x\mid y)\,p_Y(y)$。用两种方式写出联合密度 $p_{X\mid Y}\,p_Y=p_{Y\mid X}\,p_X$ 并解出 $p_{X\mid Y}$，便得*密度的 贝叶斯法则*：
+移项整理 :eqref:`eq_mdl-cond_density` 即得*链式法则* $p_{X,Y}(x,y)=p_{X\mid Y}(x\mid y)\,p_Y(y)$。用两种方式写出联合密度 $p_{X\mid Y}\,p_Y=p_{Y\mid X}\,p_X$ 并解出 $p_{X\mid Y}$，便得*密度的贝叶斯法则*：
 
 <!--en:123add04-->
-正如 :numref:`sec_prob` 中离散变量的 贝叶斯定理一样，这一恒等式将“由 $X$ 生成 $Y$ 的模型”转化为“见到 $Y$ 之后关于 $X$ 的分布”。
+正如 :numref:`sec_prob` 中离散变量的贝叶斯定理一样，这一恒等式将“由 $X$ 生成 $Y$ 的模型”转化为“见到 $Y$ 之后关于 $X$ 的分布”。
 
 <!--en:ba1fbb35-->
 在特殊情形下，观测到 $Y$ 不提供任何关于 $X$ 的新信息，即只要 $p_Y(y)>0$ 就有 $p_{X\mid Y}(x\mid y)=p_X(x)$，此时我们称两变量*相互独立*，记作 $X\perp Y$。由链式法则，独立性等价于联合密度可因式分解为 $p_{X,Y}(x,y)=p_X(x)\,p_Y(y)$（至多相差概率为零的集合）：乘以 $p_Y(y)$ 推出一边，除以它推出另一边。
@@ -95,7 +95,7 @@
 直观上，把各条带的均值再求平均应当还原总体均值，而总体方差应当拆分为带内离散程度与带间离散程度之和。这两条结论都成立，其中第二条尤为实用。
 
 <!--en:9035992c-->
-**命题（全期望公式与全方差公式）**。*设 $X,Y$ 具有联合密度，且 $X$ 具有有限方差（对离散随机变量对，将积分替换为求和后恒等式照样成立）。则*
+**命题**（全期望公式与全方差公式）。*设 $X,Y$ 具有联合密度，且 $X$ 具有有限方差（对离散随机变量对，将积分替换为求和后恒等式照样成立）。则*
 
 <!--en:5037c2b1-->
 **证明**。对于第一个等式（又称*迭代期望法则*或*塔性质*），展开内层期望并利用链式法则 $p_{X\mid Y}(x\mid y)\,p_Y(y)=p_{X,Y}(x,y)$ 将各条切片重新拼回联合密度：
@@ -113,7 +113,7 @@
 第二个等式常被称为 *Eve 法则*，得名于其右端的字母顺序 E、V、V、E。它将 $X$ 的总方差拆为两部分：各条带内的平均方差（即使知道了 $Y$ 也无法消除），以及各条带均值本身的方差（即 $Y$ 所能解释的那部分变异）。统计学家以“方差分析”之名用这一分解将数据变异归因于不同分组。下面我们将证明，同一分解也彻底回答了我们的回归问题。
 
 <!--en:1ef63c3b-->
-**命题（条件均值是最优平方误差预测器）**。*设 $X$ 具有有限方差，$h$ 为任意满足 $\mathbb{E}[h(Y)^2]<\infty$ 的函数。则*
+**命题**（条件均值是最优平方误差预测器）。*设 $X$ 具有有限方差，$h$ 为任意满足 $\mathbb{E}[h(Y)^2]<\infty$ 的函数。则*
 
 <!--en:5a6743c0-->
 **证明**。记 $m(Y)=\mathbb{E}[X\mid Y]$，将预测误差拆成两部分：$X-h(Y)=(X-m(Y))+(m(Y)-h(Y))$。平方后得到两个平方项和一个交叉项，只需小心处理交叉项。由塔性质，第一个平方项的期望为 $\mathbb{E}[\textrm{Var}(X\mid Y)]$。交叉项 $2(X-m(Y))(m(Y)-h(Y))$ 的条件均值为零：因子 $m(Y)-h(Y)$ 仅依赖于 $Y$，可提出带内平均之外，剩下的 $\mathbb{E}[X-m(Y)\mid Y]=m(Y)-m(Y)=0$。再由塔性质，其总体期望同样为零。$\blacksquare$
@@ -185,7 +185,7 @@
 这一法则最重要的推论体现在对大量样本求平均时。同样展开 $n$ 个偏差之和的平方，可得 $\textrm{Var}(\sum_i X_i)=\sum_i\sum_j\textrm{Cov}(X_i,X_j)$。假设 $X_1,\ldots,X_n$ 相互独立且具有共同方差 $\sigma^2$。所有交叉项均为零，因此总和的方差为 $n\sigma^2$；再乘以缩放因子 $c=1/n$ 会使方差除以 $n^2$。于是样本均值 $\bar X_n=\frac1n\sum_{i=1}^n X_i$ 的方差为
 
 <!--en:863fd8b9-->
-对 $n$ 个独立样本求平均会把方差除以 $n$、把标准差除以 $\sqrt n$：要想把典型误差减半，需要四倍的样本量。这种 $\sigma/\sqrt n$ 的标度律支撑着每一种*蒙特卡洛*估计——即用模拟样本的平均值来代替期望（:numref:`subsec_mdl-monte-carlo`）。对我们的飞镖，$n$ 次独立投掷的平均距离方差为 $1/(18n)$，因此投掷 $556$ 支飞镖就足以将其标准差压低到 $0.01$。注意，$\sigma/\sqrt n$ 的收敛速率要求方差有限。而*大数定律*本身（断言 $\bar X_n$ 收敛到均值）只需要均值有限（:numref:`sec_mdl-statistics`）。Cauchy 分布二者皆无，无论 $n$ 多大，其样本均值都永远不会稳定下来。
+对 $n$ 个独立样本求平均会把方差除以 $n$、把标准差除以 $\sqrt n$：要想把典型误差减半，需要四倍的样本量。这种 $\sigma/\sqrt n$ 的标度律支撑着每一种*蒙特卡洛*估计——即用模拟样本的平均值来代替期望（:numref:`subsec_mdl-monte-carlo`）。对我们的飞镖，$n$ 次独立投掷的平均距离方差为 $1/(18n)$，因此投掷 $556$ 支飞镖就足以将其标准差压低到 $0.01$。注意，$\sigma/\sqrt n$ 的收敛速率要求方差有限。而*大数定律*本身（断言 $\bar X_n$ 收敛到均值）只需要均值有限（:numref:`sec_mdl-statistics`）。柯西分布二者皆无，无论 $n$ 多大，其样本均值都永远不会稳定下来。
 
 <!--en:41986c8e-->
 ### 相关性
@@ -197,7 +197,7 @@
 :numref:`sec_prob` 曾指出 $\rho$ 总位于 $-1$ 与 $1$ 之间。下面我们证明这个界，并看清等号究竟何时成立。
 
 <!--en:f64523fb-->
-**命题（相关系数界）**。*对任意具有有限非零方差的 $X,Y$，有 $-1\le\rho(X,Y)\le 1$。等号成立当且仅当存在常数 $c\ne0$ 与 $d$ 使 $Y=cX+d$ 以概率一成立，其中 $c>0$ 时 $\rho=1$，$c<0$ 时 $\rho=-1$。*
+**命题**（相关系数界）。*对任意具有有限非零方差的 $X,Y$，有 $-1\le\rho(X,Y)\le 1$。等号成立当且仅当存在常数 $c\ne0$ 与 $d$ 使 $Y=cX+d$ 以概率一成立，其中 $c>0$ 时 $\rho=1$，$c<0$ 时 $\rho=-1$。*
 
 <!--en:a6e1aa68-->
 **证明**。方差永不为负，因此对任意实数 $t$ 都有 $\textrm{Var}(tX+Y)\ge 0$。应用和的方差法则与仿射缩放法则，上式化为关于 $t$ 的二次多项式：
@@ -215,7 +215,7 @@
 ![相关系数度量线性关系的紧密程度与斜率符号，而非斜率大小：(a) 与 (b) 的斜率分别为 $0.5$ 和 $2$，却具有相同的 $\rho\approx0.9$。它还会漏掉非线性关系：在 (c) 中 $Y$ 是 $X$ 的确定函数，但 $\rho\approx0$。](../img/mdl-prob-correlation.svg)
 
 <!--en:0a865223-->
-注意上面的证明正是 Cauchy–Schwarz 不等式 $|\mathbf u^\top\mathbf v|\le\|\mathbf u\|\,\|\mathbf v\|$ 的经典证法，这绝非巧合：相关系数本质上就是一个余弦值。在有限方差零均值随机变量构成的空间中，乘积的期望充当内积（将以概率一相等的两个变量视为同一元素）。对中心化变量 $\tilde X$ 与 $\tilde Y$，该内积为 $\langle \tilde X,\tilde Y\rangle=\mathbb{E}[\tilde X\tilde Y]=\textrm{Cov}(X,Y)$，诱导长度即标准差 $\|\tilde X\|=\sqrt{\mathbb{E}[\tilde X^2]}=\sigma_X$，而相关系数正是余弦 $\langle \tilde X,\tilde Y\rangle/(\|\tilde X\|\,\|\tilde Y\|)$。从几何上看，不相关变量彼此正交，而 $\rho=\pm1$ 意味着它们彼此平行。
+注意上面的证明正是柯西–施瓦茨不等式 $|\mathbf u^\top\mathbf v|\le\|\mathbf u\|\,\|\mathbf v\|$ 的经典证法，这绝非巧合：相关系数本质上就是一个余弦值。在有限方差零均值随机变量构成的空间中，乘积的期望充当内积（将以概率一相等的两个变量视为同一元素）。对中心化变量 $\tilde X$ 与 $\tilde Y$，该内积为 $\langle \tilde X,\tilde Y\rangle=\mathbb{E}[\tilde X\tilde Y]=\textrm{Cov}(X,Y)$，诱导长度即标准差 $\|\tilde X\|=\sqrt{\mathbb{E}[\tilde X^2]}=\sigma_X$，而相关系数正是余弦 $\langle \tilde X,\tilde Y\rangle/(\|\tilde X\|\,\|\tilde Y\|)$。从几何上看，不相关变量彼此正交，而 $\rho=\pm1$ 意味着它们彼此平行。
 
 <!--en:886db974-->
 ### 协方差矩阵
@@ -248,7 +248,7 @@
 ![变量替换。$p_X$ 下方（底部）宽为 $\Delta x$ 的区间被 $g$ 映射到 $p_Y$ 左侧宽为 $\Delta y=g'(x)\,\Delta x$ 的区间。两块阴影区域的面积对应相同的概率，因此在 $g$ 拉伸之处（$\Delta y>\Delta x$），密度 $p_Y$ 必须按因子 $|g'(x)|$ 降低。此处 $X\sim\mathcal N(0,1)$ 且 $Y=e^X$。](../img/mdl-prob-change-of-variables.svg)
 
 <!--en:08601335-->
-**命题（一维变量替换）**。*设 $X$ 具有在开区间 $I$ 上连续的密度 $p_X$，且 $P(X\in I)=1$；设 $g:I\to\mathbb{R}$ 连续可微且在 $I$ 上 $g'\ne0$，从而 $g$ 严格单调且一一对应。则 $Y=g(X)$ 具有密度*
+**命题**（一维变量替换）。*设 $X$ 具有在开区间 $I$ 上连续的密度 $p_X$，且 $P(X\in I)=1$；设 $g:I\to\mathbb{R}$ 连续可微且在 $I$ 上 $g'\ne0$，从而 $g$ 严格单调且一一对应。则 $Y=g(X)$ 具有密度*
 
 <!--en:c5c32fc8-->
 *该式在区间 $g(I)$ 上成立，在区间外为 $0$。*
@@ -269,13 +269,13 @@
 只要 $y$ 仅有有限个原像且每个原像处都满足 $g'(x)\ne0$。对于 $Y=X^2$ 与 $y>0$，两个原像 $\pm\sqrt y$ 处都有 $|g'|=2\sqrt y$，因此 $p_Y(y)=[p_X(\sqrt y)+p_X(-\sqrt y)]/(2\sqrt y)$。条件 $g'\ne0$ 确实至关重要：ReLU 激活函数在整个负半轴 $(-\infty,0)$ 上都有 $g'=0$，把那里的全部质量折叠到单点 $0$ 上，产生一个点原子而非纯密度（练习 :exref:`ex_mdl-random-variables-rectified-gaussian`）。
 
 <!--en:de8b3d37-->
-举一个具体算例：设 $X\sim\mathcal N(0,1)$ 具有标准正态密度 $p_X(x)=e^{-x^2/2}/\sqrt{2\pi}$，令 $Y=e^X$。这里对 $y>0$ 有 $g^{-1}(y)=\log y$ 且 $|dg^{-1}/dy|=1/y$，因此变量替换法则给出*对数正态*密度：
+举一个具体算例：设 $X\sim\mathcal N(0,1)$ 具有标准正态分布密度 $p_X(x)=e^{-x^2/2}/\sqrt{2\pi}$，令 $Y=e^X$。这里对 $y>0$ 有 $g^{-1}(y)=\log y$ 且 $|dg^{-1}/dy|=1/y$，因此变量替换法则给出*对数正态*密度：
 
 <!--en:d034beba-->
 开头的因子 $1/y$ 正是变量替换修正项。令 $\log p_Y(y)=-\log y-\tfrac12(\log y)^2+\textrm{const}$ 的导数为零得 $\log y=-1$，因此真实密度的峰值在 $y=e^{-1}\approx0.368$。相比之下，朴素猜测 $p_X(\log y)$ 的峰值在 $y=1$，而且它甚至不是合法密度：作代换 $y=e^x$，其总面积为 $\int p_X(x)\,e^x\,dx=\mathbb{E}[e^X]=e^{1/2}\approx1.65$（配方得 $x-x^2/2=\tfrac12-\tfrac12(x-1)^2$）。
 
 <!--en:c2636c59-->
-同样的计算给出各阶矩 $\mathbb{E}[Y^k]=\mathbb{E}[e^{kX}]=e^{k^2/2}$，每一阶都是有限的。即便如此，上尾 $P(Y>t)=P(X>\log t)$ 仍比任何关于 $t$ 的指数函数衰减得更慢。因此，对数正态分布是重尾分布，但与 Cauchy 分布不同，它拥有全部有限阶矩。
+同样的计算给出各阶矩 $\mathbb{E}[Y^k]=\mathbb{E}[e^{kX}]=e^{k^2/2}$，每一阶都是有限的。即便如此，上尾 $P(Y>t)=P(X>\log t)$ 仍比任何关于 $t$ 的指数函数衰减得更慢。因此，对数正态分布是重尾分布，但与柯西分布不同，它拥有全部有限阶矩。
 
 <!--en:1320db2a-->
 让我们将 $10^5$ 个 $e^X$ 样本的直方图与这两条候选曲线画在一起。我们已经知道朴素曲线多围出了 $0.65$ 的面积；看图之前，不妨先猜猜这多出来的面积落在哪里。
@@ -290,7 +290,7 @@
 在高维空间中，变换拉伸的是面积和体积而非长度，因此拉伸因子变成了行列式。先看最简单的情形：线性映射 $\mathbf Y=\mathbf A\mathbf X$，其中 $\mathbf A=\operatorname{diag}(2,3)$。该映射把单位正方形变成面积为 $6=\det\mathbf A$ 的 $2\times3$ 矩形。由于矩形必须承载与原正方形相同的概率，$\mathbf Y$ 的密度在对应点处必须是 $\mathbf X$ 密度的六分之一：$p_{\mathbf Y}(\mathbf y)=p_{\mathbf X}(\mathbf A^{-1}\mathbf y)/6$。
 
 <!--en:38bbf485-->
-对非线性映射，局部拉伸因子逐点变化，多元积分的变量替换定理刻画了这一变化（:numref:`sec_mdl-integral_calculus`）。设 $g$ 是 $\mathbb{R}^n$ 中两个区域之间连续可微且逆映射也连续可微的双射，记 $J_{g^{-1}}$ 为逆映射偏导数组成的 Jacobian 矩阵。在局部，$g^{-1}$ 将体积按 $|\det J_{g^{-1}}|$ 缩放，因此在区域 $\mathcal D$ 的原像上的积分作代换 $\mathbf x=g^{-1}(\mathbf y)$ 得
+对非线性映射，局部拉伸因子逐点变化，多元积分的变量替换定理刻画了这一变化（:numref:`sec_mdl-integral_calculus`）。设 $g$ 是 $\mathbb{R}^n$ 中两个区域之间连续可微且逆映射也连续可微的双射，记 $J_{g^{-1}}$ 为逆映射偏导数组成的雅可比矩阵。在局部，$g^{-1}$ 将体积按 $|\det J_{g^{-1}}|$ 缩放，因此在区域 $\mathcal D$ 的原像上的积分作代换 $\mathbf x=g^{-1}(\mathbf y)$ 得
 
 <!--en:01b39b8d-->
 现在令 $\mathbf Y=g(\mathbf X)$。事件 $\mathbf Y\in\mathcal D$ 与事件 $\mathbf X\in g^{-1}(\mathcal D)$ 完全相同，于是取 $f=p_{\mathbf X}$ 应用该定理得
@@ -302,19 +302,19 @@
 第二行利用了 $J_{g^{-1}}(\mathbf y)=J_g(\mathbf x)^{-1}$。让样本通过映射 $g$，无非是从其对数密度中减去局部体积拉伸的对数。由于 $\log|\det(J_2 J_1)| = \log|\det J_1| + \log|\det J_2|$，多个映射复合时只需减去各自对数行列式之和。这正是*归一化流*计算精确似然的机制：它们堆叠对数行列式计算代价低廉的可逆层 :cite:`rezende2015variational`，而 :numref:`sec_mdl-continuous-normalizing-flows` 将构造一种以微分方程步进为层的归一化流。练习 :exref:`ex_mdl-random-variables-affine-coupling` 将从零实现一个耦合层。
 
 <!--en:7014b062-->
-我们的飞镖提供了最后一个例证。用极坐标——距离 $R$ 与角度 $\Theta$——通过 $(x,y)=(r\cos\theta,r\sin\theta)$ 描述落点位置。从 $(r,\theta)$ 到 $(x,y)$ 的映射的 Jacobian 行列式为 $\cos\theta\cdot r\cos\theta-(-r\sin\theta)\sin\theta=r$，因此多元法则给出
+我们的飞镖提供了最后一个例证。用极坐标——距离 $R$ 与角度 $\Theta$——通过 $(x,y)=(r\cos\theta,r\sin\theta)$ 描述落点位置。从 $(r,\theta)$ 到 $(x,y)$ 的映射的雅可比行列式为 $\cos\theta\cdot r\cos\theta-(-r\sin\theta)\sin\theta=r$，因此多元法则给出
 
 <!--en:592f35e2-->
-联合密度干脆利落地因式分解了：角度 $\Theta$ 在 $[0,2\pi)$ 上均匀分布，距离 $R$ 再次恢复密度 $2r$（这次直接来自 Jacobian），且两变量相互独立。在笛卡尔坐标系下，飞镖的 $X$ 与 $Y$ 相互依赖；换到恰当的坐标系后，完全相同的飞镖由两个独立变量描述。
+联合密度干脆利落地因式分解了：角度 $\Theta$ 在 $[0,2\pi)$ 上均匀分布，距离 $R$ 再次恢复密度 $2r$（这次直接来自雅可比行列式），且两变量相互独立。在笛卡尔坐标系下，飞镖的 $X$ 与 $Y$ 相互依赖；换到恰当的坐标系后，完全相同的飞镖由两个独立变量描述。
 
 <!--en:94f299eb-->
-本节留下了一个关于平均值的核心问题尚未解答。我们现在知道 $n$ 个独立样本均值的方差为 $\sigma^2/n$ :eqref:`eq_mdl-var_mean`，却还不知道它的分布。Chebyshev 不等式（:numref:`sec_mdl-random_variables`）将这一方差转化为样本均值误差达到或超过 $\epsilon$ 的概率上界 $\sigma^2/(n\epsilon^2)$，但对有界或高斯抽样而言，这一上界过于悲观：真实误差概率随 $n$ 呈指数级衰减。我们将在 :numref:`subsec_mdl-gaussian-clt` 确定样本均值逼近的分布，并在 :numref:`sec_mdl-concentration-generalization` 建立指数衰减速率。不过在此之前，我们需要一份比飞镖本身丰富得多的分布目录。
+本节留下了一个关于平均值的核心问题尚未解答。我们现在知道 $n$ 个独立样本均值的方差为 $\sigma^2/n$ :eqref:`eq_mdl-var_mean`，却还不知道它的分布。切比雪夫不等式（:numref:`sec_mdl-random_variables`）将这一方差转化为样本均值误差达到或超过 $\epsilon$ 的概率上界 $\sigma^2/(n\epsilon^2)$，但对有界或高斯抽样而言，这一上界过于悲观：真实误差概率随 $n$ 呈指数级衰减。我们将在 :numref:`subsec_mdl-gaussian-clt` 确定样本均值逼近的分布，并在 :numref:`sec_mdl-concentration-generalization` 建立指数衰减速率。不过在此之前，我们需要一份比飞镖本身丰富得多的分布目录。
 
 <!--en:30ac03ff-->
 ## 小结
 
 <!--en:7fb01995-->
-边缘密度通过积分消去不需要的变量得到，条件密度通过沿窄带切开联合密度并重新归一化得到。条件均值是平方误差下的最优预测器，全方差公式将变量的方差拆分为条件变量所能解释的部分与无法解释的部分。协方差和相关系数度量的是线性关联而非一般依赖关系，对 $n$ 个具有有限方差的独立样本求平均可将方差降至 $\sigma^2/n$。在光滑可逆映射下，密度要除以局部体积拉伸（由 Jacobian 行列式的绝对值给出）。我们的飞镖将这些概念集于一身：它的笛卡尔坐标相互依赖却不相关，而在极坐标系下它们变成了两个相互独立的变量。
+边缘密度通过积分消去不需要的变量得到，条件密度通过沿窄带切开联合密度并重新归一化得到。条件均值是平方误差下的最优预测器，全方差公式将变量的方差拆分为条件变量所能解释的部分与无法解释的部分。协方差和相关系数度量的是线性关联而非一般依赖关系，对 $n$ 个具有有限方差的独立样本求平均可将方差降至 $\sigma^2/n$。在光滑可逆映射下，密度要除以局部体积拉伸（由雅可比行列式的绝对值给出）。我们的飞镖将这些概念集于一身：它的笛卡尔坐标相互依赖却不相关，而在极坐标系下它们变成了两个相互独立的变量。
 
 <!--en:2294243a-->
 ## 练习
@@ -339,8 +339,8 @@
 <!--en:82ac0693-->
 1. [code] **高斯变量的 sigmoid 变换**。设 $X \sim \mathcal{N}(0, s^2)$ 是 sigmoid 单元的预激活值，令 $Y = \operatorname{sigmoid}(X)$，其反函数为 $\operatorname{logit}(y) = \log\bigl(y/(1-y)\bigr)$。
     1. 用 :eqref:`eq_mdl-cov_density_1d` 求 $(0, 1)$ 上的密度 $p_Y$。
-    1. 对哪些 $s$，$y = \tfrac12$ 是 $p_Y$ 的局部极小点？将 $\log p_Y$ 写成 $z = \operatorname{logit}(y)$ 的函数可简化计算。
-    1. 修改 `#random-variables-change-of-variables` 代码单元，对 $s \in \{1, \sqrt{2}, 3\}$ 比较 $Y$ 的直方图与 $p_Y$。$s = 3$ 时的直方图对反向传播流经这些单元时所乘的导数 $\operatorname{sigmoid}'(X) = Y(1 - Y)$ 意味着什么？
+    1. 对哪些 $s$，$y = \tfrac12$ 是 $p_Y$ 的局部最小值？将 $\log p_Y$ 写成 $z = \operatorname{logit}(y)$ 的函数可简化计算。
+    1. 修改 `#random-variables-change-of-variables` 代码单元，对 $s \in \{1, \sqrt{2}, 3\}$ 比较 $Y$ 的直方图与 $p_Y$。$s = 3$ 时的直方图对反向传播经由这些单元传递梯度时所乘的导数 $\operatorname{sigmoid}'(X) = Y(1 - Y)$ 意味着什么？
    :exlabel:`ex_mdl-random-variables-sigmoid-gaussian`
 
 <!--en:bcd94d31-->
@@ -355,17 +355,17 @@
    $$y_1 = x_1, \qquad y_2 = x_2\, e^{s(x_1)} + t(x_1),$$
 
    其中 $s$ 与 $t$ 是任意函数，例如小型神经网络。
-    1. 写出逆映射与 Jacobian $J_g(\mathbf{x})$。证明无论 $s$ 与 $t$ 多复杂，都有 $\log|\det J_g(\mathbf{x})| = s(x_1)$。
-    1. 设 $X_1$ 与 $X_2$ 为独立标准正态变量，取 $s(x_1) = \tanh(x_1)$、$t(x_1) = x_1^2/2$。用 :eqref:`eq_mdl-cov_density` 写出 $\log p_{\mathbf{Y}}(\mathbf{y})$ 的闭式表达式。用 NumPy 在 $[-6, 6] \times [-12, 24]$ 上以步长 $0.02$ 的网格求 $p_{\mathbf{Y}}$ 的值，检验其 Riemann 和接近 $1$。在若干随机点处，将对数行列式与有限差分 Jacobian 的行列式对比验证。
+    1. 写出逆映射与雅可比矩阵 $J_g(\mathbf{x})$。证明无论 $s$ 与 $t$ 多复杂，都有 $\log|\det J_g(\mathbf{x})| = s(x_1)$。
+    1. 设 $X_1$ 与 $X_2$ 为独立服从标准正态分布的变量，取 $s(x_1) = \tanh(x_1)$、$t(x_1) = x_1^2/2$。用 :eqref:`eq_mdl-cov_density` 写出 $\log p_{\mathbf{Y}}(\mathbf{y})$ 的闭式表达式。用 NumPy 在 $[-6, 6] \times [-12, 24]$ 上以步长 $0.02$ 的网格求 $p_{\mathbf{Y}}$ 的值，检验其 Riemann 和接近 $1$。在若干随机点处，将对数行列式与有限差分雅可比矩阵的行列式对比验证。
     1. 第一个坐标未经改变就通过了该层。无论 $s$ 和 $t$ 如何选择，$Y_1$ 的分布是什么？第二个耦合层应如何排布，才能使复合映射同时改变两个边缘分布，且复合映射的对数行列式是多少？
-    1. 流也可以从均匀噪声映射到高斯分布。设 $U_1, U_2$ 在 $(0, 1)$ 上独立均匀分布，令 $R = \sqrt{-2\log U_1}$、$\Theta = 2\pi U_2$ 以及 $(Z_1, Z_2) = (R\cos\Theta, R\sin\Theta)$。用一维法则求 $R$ 的密度，再求 $(R, \Theta)$ 的联合密度，最后利用正文中的极坐标 Jacobian 换回笛卡尔坐标，证明 $Z_1$ 与 $Z_2$ 是独立标准正态变量。这就是 Box–Muller 方法。用 $10^5$ 个样本检验 $(Z_1, Z_2)$ 的样本协方差矩阵接近单位矩阵。
+    1. 流也可以从均匀噪声映射到高斯分布。设 $U_1, U_2$ 在 $(0, 1)$ 上独立均匀分布，令 $R = \sqrt{-2\log U_1}$、$\Theta = 2\pi U_2$ 以及 $(Z_1, Z_2) = (R\cos\Theta, R\sin\Theta)$。用一维法则求 $R$ 的密度，再求 $(R, \Theta)$ 的联合密度，最后利用正文中的极坐标雅可比行列式换回笛卡尔坐标，证明 $Z_1$ 与 $Z_2$ 是独立服从标准正态分布的变量。这就是 Box–Muller 方法。用 $10^5$ 个样本检验 $(Z_1, Z_2)$ 的样本协方差矩阵接近单位矩阵。
    :exlabel:`ex_mdl-random-variables-affine-coupling`
 
 <!--en:b526d670-->
 [讨论](https://d2l.discourse.group/t/36880)
 
 <!--en:15cc7cd3-->
-联合分布与变换：条件化、协方差与 Jacobian<br>**联合与边缘密度 · 条件切片 · Eve 法则 · 最优 MSE 预测器 · 协方差与相关性 · Jacobian 变量替换**
+联合分布与变换：条件化、协方差与雅可比行列式<br>**联合与边缘密度 · 条件切片 · Eve 法则 · 最优 MSE 预测器 · 协方差与相关性 · 雅可比变量替换**
 
 <!--en:b0049432-->
 ::: {.slide title="依赖性、可预测性与相关性各不相同"}
@@ -374,13 +374,13 @@
 [动机]{.kicker}
 
 <!--en:4338afb3-->
-- **相互依赖（$p_{X,Y} \ne p_X p_Y$）**：在单位圆盘上，观测到 $Y = 0.9$ 将其限制在 $|X| \le \sqrt{1 - 0.9^2} \approx 0.44$ 之内。
+- **相互依赖**（$p_{X,Y} \ne p_X p_Y$）：在单位圆盘上，观测到 $Y = 0.9$ 将其限制在 $|X| \le \sqrt{1 - 0.9^2} \approx 0.44$ 之内。
 
 <!--en:fcc63a7c-->
-- **均值不可预测（$\mathbb{E}[X \mid Y = y] = 0$）**：每条水平弦都关于 $0$ 对称，因此知道 $Y$ 虽收窄了 $X$ 的范围，却不改变其中心。
+- **均值不可预测**（$\mathbb{E}[X \mid Y = y] = 0$）：每条水平弦都关于 $0$ 对称，因此知道 $Y$ 虽收窄了 $X$ 的范围，却不改变其中心。
 
 <!--en:3d6cf199-->
-- **不相关（$\mathrm{Cov}(X, Y) = 0$）**：独立推出 $\mathbb{E}[X \mid Y] = \mathbb{E}[X]$，进而推出 $\mathrm{Cov}(X, Y) = 0$，但**两个箭头都不可逆**。
+- **不相关**（$\mathrm{Cov}(X, Y) = 0$）：独立推出 $\mathbb{E}[X \mid Y] = \mathbb{E}[X]$，进而推出 $\mathrm{Cov}(X, Y) = 0$，但**两个箭头都不可逆**。
 
 <!--en:4e7f515e-->
 ::: {.slide title="联合密度：单位面积上的概率"}
@@ -434,7 +434,7 @@
 [因式分解与独立变量之和]{.kicker}
 
 <!--en:6610dcf4-->
-- **独立性（$X \perp Y$）**：当且仅当 $p_{X,Y}(x, y) = p_X(x)\,p_Y(y)$（例如 $[0, 1]^2$ 上的 $4xy = (2x)(2y)$，不同于圆盘上的 $1/\pi$）。
+- **独立性**（$X \perp Y$）：当且仅当 $p_{X,Y}(x, y) = p_X(x)\,p_Y(y)$（例如 $[0, 1]^2$ 上的 $4xy = (2x)(2y)$，不同于圆盘上的 $1/\pi$）。
 
 <!--en:54e15681-->
 - **和的卷积**：当 $X \perp Y$ 时，对 $(X, X+Y)$ 边缘化得到 $p_{X+Y}(s) = \int_{-\infty}^\infty p_X(x)\,p_Y(s - x)\,dx$。
@@ -453,7 +453,7 @@
   $$\mathbb{E}\bigl[h(Y)\,g(X, Y) \mid Y\bigr] = h(Y)\,\mathbb{E}\bigl[g(X, Y) \mid Y\bigr]$$
 
 <!--en:458ec80f-->
-- **全期望公式（塔性质）**：对各切片均值求平均可还原总体均值：
+- **全期望公式**（塔性质）：对各切片均值求平均可还原总体均值：
   $$\mathbb{E}\bigl[\mathbb{E}[X \mid Y]\bigr] = \int \left(\int x\,p_{X \mid Y}(x \mid y)\,dx\right) p_Y(y)\,dy = \iint x\,p_{X,Y}(x, y)\,dx\,dy = \mathbb{E}[X]$$
 
 <!--en:e9c045fd-->
@@ -463,10 +463,10 @@
 [将方差拆分为带内与带间两部分]{.kicker}
 
 <!--en:0b61eb6a-->
-- **未解释部分（带内）**：$\mathbb{E}[\mathrm{Var}(X \mid Y)] = \mathbb{E}[X^2] - \mathbb{E}[(\mathbb{E}[X \mid Y])^2]$ 度量每条切片 $Y = y$ 内部残余的平均离散度。
+- **未解释部分**（带内）：$\mathbb{E}[\mathrm{Var}(X \mid Y)] = \mathbb{E}[X^2] - \mathbb{E}[(\mathbb{E}[X \mid Y])^2]$ 度量每条切片 $Y = y$ 内部残余的平均离散度。
 
 <!--en:08cb816c-->
-- **已解释部分（带间）**：$\mathrm{Var}(\mathbb{E}[X \mid Y]) = \mathbb{E}[(\mathbb{E}[X \mid Y])^2] - (\mathbb{E}[X])^2$ 度量各切片中心随 $Y$ 移动的幅度。
+- **已解释部分**（带间）：$\mathrm{Var}(\mathbb{E}[X \mid Y]) = \mathbb{E}[(\mathbb{E}[X \mid Y])^2] - (\mathbb{E}[X])^2$ 度量各切片中心随 $Y$ 移动的幅度。
 
 <!--en:1c3ad360-->
 ::: {.slide title="条件均值最小化平方误差"}
@@ -487,11 +487,11 @@
 [解析与经验方差分解]{.kicker}
 
 <!--en:5516c273-->
-- **圆盘上的飞镖（解释 $0\%$）**：高度 $y$ 处的弦均对称（$\mathbb{E}[X \mid Y=y] = 0$），均匀方差为 $(1 - y^2)/3$。由 $\mathbb{E}[Y^2] = \frac{1}{2}\mathbb{E}[R^2] = \frac{1}{4}$：
+- **圆盘上的飞镖**（解释 $0\%$）：高度 $y$ 处的弦均对称（$\mathbb{E}[X \mid Y=y] = 0$），均匀方差为 $(1 - y^2)/3$。由 $\mathbb{E}[Y^2] = \frac{1}{2}\mathbb{E}[R^2] = \frac{1}{4}$：
   $$\mathrm{Var}(X) = \frac{1 - 1/4}{3} + \mathrm{Var}(0) = \frac{1}{4} + 0$$
 
 <!--en:c4671428-->
-- **双分量混合（解释 $72\%$）**：标签 $Z \sim \mathrm{Bernoulli}(0.2)$ 选择 $\mathcal{N}(3, 1)$ 或 $\mathcal{N}(-1, 1)$。组内方差为 $1$，组间方差为 $0.2(0.8)(3 - (-1))^2 = 2.56$（总计 $3.56$）。
+- **双分量混合**（解释 $72\%$）：标签 $Z \sim \mathrm{Bernoulli}(0.2)$ 选择 $\mathcal{N}(3, 1)$ 或 $\mathcal{N}(-1, 1)$。组内方差为 $1$，组间方差为 $0.2(0.8)(3 - (-1))^2 = 2.56$（总计 $3.56$）。
 
 <!--en:3ea5825c-->
 模拟 $10^6$ 次混合抽样证实 Eve 法则在经验样本本身上也*精确*成立：
@@ -522,10 +522,10 @@
 [为何求平均能降低噪声]{.kicker}
 
 <!--en:75c2caf3-->
-- **独立抽样（$\mathrm{Cov} = 0$）**：$\mathrm{Var}(\bar{X}_n) = \sigma^2/n \implies \sigma_{\bar{X}_n} = \sigma/\sqrt{n}$（误差减半需要 $4\times$ 样本量）。
+- **独立抽样**（$\mathrm{Cov} = 0$）：$\mathrm{Var}(\bar{X}_n) = \sigma^2/n \implies \sigma_{\bar{X}_n} = \sigma/\sqrt{n}$（误差减半需要 $4\times$ 样本量）。
 
 <!--en:03b7789d-->
-- **相关集成（$\mathrm{Corr} = \rho$）**：$\mathrm{Var}(\bar{Y}_n) = \sigma^2\bigl(\rho + \frac{1-\rho}{n}\bigr) \to \rho\sigma^2$，留下不可消除的相关性下限。
+- **相关集成**（$\mathrm{Corr} = \rho$）：$\mathrm{Var}(\bar{Y}_n) = \sigma^2\bigl(\rho + \frac{1-\rho}{n}\bigr) \to \rho\sigma^2$，留下不可消除的相关性下限。
 
 <!--en:ed0e8d0b-->
 ::: {.slide title="相关系数与余弦几何"}
@@ -538,7 +538,7 @@
   $$\rho(X, Y) = \frac{\mathrm{Cov}(X, Y)}{\sigma_X \sigma_Y} \in [-1, 1]$$
 
 <!--en:1baac071-->
-- **$|\rho| \le 1$ 的证明（Cauchy–Schwarz）**：对任意 $t \in \mathbb{R}$，
+- **$|\rho| \le 1$ 的证明**（柯西–施瓦茨不等式）：对任意 $t \in \mathbb{R}$，
   $$\mathrm{Var}(tX + Y) = \sigma_X^2 t^2 + 2\,\mathrm{Cov}(X, Y)t + \sigma_Y^2 \ge 0$$
   非负二次式的判别式 $\Delta \le 0$，给出 $\mathrm{Cov}(X,Y)^2 \le \sigma_X^2\sigma_Y^2$，且 $\rho = \pm 1 \iff Y = cX + d$。
 
@@ -573,7 +573,7 @@
 - **对称性**：因 $\mathrm{Cov}(X_i, X_j) = \mathrm{Cov}(X_j, X_i)$，有 $\boldsymbol{\Sigma}^\top = \boldsymbol{\Sigma}$。
 
 <!--en:4af6ccf7-->
-- **半正定性（$\boldsymbol{\Sigma} \succeq \mathbf{0}$）**：将 $\mathbf{X}$ 投影到任意固定方向向量 $\mathbf{a} \in \mathbb{R}^n$ 得到标量随机变量 $\mathbf{a}^\top \mathbf{X}$，其方差恰好是二次型：
+- **半正定性**（$\boldsymbol{\Sigma} \succeq \mathbf{0}$）：将 $\mathbf{X}$ 投影到任意固定方向向量 $\mathbf{a} \in \mathbb{R}^n$ 得到标量随机变量 $\mathbf{a}^\top \mathbf{X}$，其方差恰好是二次型：
   $$\mathrm{Var}(\mathbf{a}^\top \mathbf{X}) = \mathbb{E}\bigl[\mathbf{a}^\top (\mathbf{X} - \boldsymbol{\mu})(\mathbf{X} - \boldsymbol{\mu})^\top \mathbf{a}\bigr] = \mathbf{a}^\top \boldsymbol{\Sigma}\mathbf{a} \ge 0$$
 
 <!--en:e1903941-->
@@ -600,7 +600,7 @@
 ::: {.slide title="算例：对数正态密度与朴素代入对比"}
 
 <!--en:98f6229e-->
-[为何 Jacobian 因子 1/y 会移动峰值]{.kicker}
+[为何雅可比因子 1/y 会移动峰值]{.kicker}
 
 <!--en:42b21652-->
 - 设 $X \sim \mathcal{N}(0, 1)$ 且 $Y = e^X > 0$。这里 $g^{-1}(y) = \log y$，$\left|\frac{dg^{-1}}{dy}\right| = \frac{1}{y}$，得到**对数正态**密度：
@@ -616,19 +616,19 @@
 ::: {.slide title="多元变量替换与归一化流"}
 
 <!--en:bf9e1d7d-->
-[深度生成模型中的 Jacobian 行列式]{.kicker}
+[深度生成模型中的雅可比行列式]{.kicker}
 
 <!--en:93b71244-->
 - **局部体积拉伸**：可逆映射 $\mathbf{y} = g(\mathbf{x})$ 将体积放大 $|\det J_g(\mathbf{x})|$ 倍，因此堆叠 $L$ 层流会减去 $\sum_{\ell=1}^L \log|\det J_{g_\ell}|$。
 
 <!--en:6aec98ee-->
-- **三角仿射耦合（RealNVP）**：令 $y_1 = x_1$ 且 $y_2 = x_2 e^{s(x_1)} + t(x_1)$，使 $J_g$ 呈下三角阵，对数行列式 $s(x_1)$ 的计算代价为 $O(1)$。
+- **三角仿射耦合**（RealNVP）：令 $y_1 = x_1$ 且 $y_2 = x_2 e^{s(x_1)} + t(x_1)$，使 $J_g$ 呈下三角阵，对数行列式 $s(x_1)$ 的计算代价为 $O(1)$。
 
 <!--en:33f16e0f-->
 ::: {.slide title="坐标系选择：极坐标下的飞镖"}
 
 <!--en:0ba0afbc-->
-[借由 Jacobian 解开变量依赖]{.kicker}
+[借由雅可比行列式解开变量依赖]{.kicker}
 
 <!--en:cbf6bb36-->
 通过 $(x, y) = (r\cos\theta, r\sin\theta)$ 将飞镖的笛卡尔位置 $(x, y)$ 写成极坐标 $(r, \theta)$：
@@ -641,13 +641,13 @@
 - **分解为独立坐标**：在笛卡尔坐标系下，$X$ 与 $Y$ 被圆形边界耦合；在极坐标系下，联合密度干净地分解为 $R \perp \Theta$，其中 $p_R(r) = 2r$ 且 $\Theta \sim \mathrm{Unif}[0, 2\pi)$。
 
 <!--en:962322f8-->
-::: {.slide title="概念检验：条件化、方差与 Jacobian"}
+::: {.slide title="概念自测：条件化、方差与雅可比行列式"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:6486c975-->
-用三道题检验你对联合分布与密度变换的掌握：
+用三道题自测对联合分布与密度变换的掌握：
 
 <!--en:7fa350b5-->
 1. **可解释方差（$R^2$）上限**：利用 Eve 法则与最优预测器分解，当用 $Y$ 预测飞镖的 $X$ 时，任意模型 $h(Y)$ 所能达到的最大 $R^2 = 1 - \frac{\mathbb{E}[(X - h(Y))^2]}{\mathrm{Var}(X)}$ 是多少？
@@ -659,7 +659,7 @@
 3. **无界变换密度**：若 $U \sim \mathrm{Unif}(0, 1)$，求 $Y = U^2$ 在 $(0, 1)$ 上的密度 $p_Y(y)$。为何它在 $y = 0$ 附近发散却依然积分为 $1$？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:e7bfca7d-->
 1. $R^2 \le \frac{\mathrm{Var}(\mathbb{E}[X \mid Y])}{\mathrm{Var}(X)}$。对飞镖而言，$\mathbb{E}[X \mid Y] = 0$ 为常数，因此 $\mathrm{Var}(\mathbb{E}[X \mid Y]) = 0$，对*任意*预测器 $h(Y)$ 上限均为 **$R^2 = 0$**。
@@ -707,4 +707,4 @@
 | **协方差矩阵 $\boldsymbol{\Sigma}$** | $\boldsymbol{\Sigma} = \mathbb{E}[(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^\top]$；$\mathrm{Var}(\mathbf{a}^\top\mathbf{X}) = \mathbf{a}^\top\boldsymbol{\Sigma}\mathbf{a} \ge 0$ | 圆盘 $\boldsymbol{\Sigma} = \mathrm{diag}(1/4, 1/4)$ | PCA、特征白化与 Mahalanobis 度量 |
 
 <!--en:2997e9d5-->
-| **Jacobian 密度法则** | $\log p_{\mathbf{Y}}(\mathbf{y}) = \log p_{\mathbf{X}}(\mathbf{x}) - \log\|\det J_g(\mathbf{x})\|$ | 对数正态峰值 $e^{-1}$；极坐标 $p_{R,\Theta} = 2r \cdot \frac{1}{2\pi}$ | 归一化流与重参数化密度 |
+| **雅可比密度法则** | $\log p_{\mathbf{Y}}(\mathbf{y}) = \log p_{\mathbf{X}}(\mathbf{x}) - \log\|\det J_g(\mathbf{x})\|$ | 对数正态峰值 $e^{-1}$；极坐标 $p_{R,\Theta} = 2r \cdot \frac{1}{2\pi}$ | 归一化流与重参数化密度 |

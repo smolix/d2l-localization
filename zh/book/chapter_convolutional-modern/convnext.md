@@ -17,7 +17,7 @@
 :numref:`tab_convnext_roadmap` 梳理了 :citet:`liu2022convnet` 测试的完整改动序列。每一行都累积了此前全部修改，同时将计算量锚定在 Swin-T 的预算附近——每张图像约 45 亿次乘加（论文中记作 4.5 GFLOPs）。
 
 <!--en:539829c1-->
-:ConvNeXt 现代化改造路线图 :cite:`liu2022convnet`。在计算量大致恒定的条件下，随着设计改动逐步累积，ResNet-50 的 ImageNet top-1 准确率变化；每一行均包含上方所有改动。同等计算量的 Swin-T 达到 81.3%。
+: ConvNeXt 现代化改造路线图 :cite:`liu2022convnet`。在计算量大致恒定的条件下，随着设计改动逐步累积，ResNet-50 的 ImageNet top-1 准确率变化；每一行均包含上方所有改动。同等计算量的 Transformer 模型 Swin-T 达到 81.3%。
 
 <!--en:7514b4e5-->
 | 改动项 | 具体含义 | Top-1 |
@@ -65,7 +65,7 @@
 ### 宏观设计
 
 <!--en:831bbb6a-->
-接下来的两行重塑了网络的宏观结构。Swin-T 按 $1{:}1{:}3{:}1$ 的比例将模块分配到四个阶段，将深度集中在特征图紧凑、计算代价低的第 3 阶段；把 ResNet-50 的 $(3, 4, 6, 3)$ 布局改为 $(3, 3, 9, 3)$ 带来 0.6 个百分点的提升。接着是输入主干。ResNet 开头采用重叠的 $7 \times 7$ 步幅 2 卷积接最大汇聚来完成四倍下采样，而视觉 Transformer 将图像切分为互不重叠的图像块，并用共享线性层投影每个图像块——这在代数上完全等价于步幅 4 的非重叠 $4 \times 4$ 卷积（:numref:`sec_padding`）。换用这种*分块*（patchify）输入主干既保持了准确率（79.5%），又像 Transformer 一样为每个 $4 \times 4$ 图像块生成一个词元向量。
+接下来的两行重塑了网络的宏观结构。Swin-T 按 $1{:}1{:}3{:}1$ 的比例将模块分配到四个阶段，将深度集中在特征图紧凑、计算代价低的第 3 阶段；把 ResNet-50 的 $(3, 4, 6, 3)$ 布局改为 $(3, 3, 9, 3)$ 带来 0.6 个百分点的提升。接着是输入主干。ResNet 开头采用重叠的 $7 \times 7$ 步幅 2 卷积接最大汇聚来完成四倍下采样，而视觉 Transformer 将图像切分为互不重叠的图像块，并用共享线性层投影每个图像块——这在代数上完全等价于步幅 4 的非重叠 $4 \times 4$ 卷积（:numref:`sec_padding`）。换用这种*分块化*（patchify）输入主干既保持了准确率（79.5%），又像 Transformer 一样为每个 $4 \times 4$ 图像块生成一个词元向量。
 
 <!--en:e27dd1f8-->
 ### 深度卷积与倒置瓶颈
@@ -86,10 +86,10 @@ Transformer 模块将计算清晰分解为两步：注意力*跨空间位置*混
 最后一组改动精炼了块内的单个层。将 ReLU 替换为 Transformer 青睐的平滑激活函数 *GELU* :cite:`Hendrycks.Gimpel.2016`，单独改动时准确率不变（80.6%）。真正起效的是削减激活函数与规范化层的*数量*。经典 ResNet 瓶颈在全部三个卷积后都接规范化与激活，而 Transformer 模块仅在多层感知机内使用一个激活函数和更少的规范化层。删去三个 GELU 中的两个，仅保留两个 $1 \times 1$ 层之间的那一个，准确率跃升 0.7 个百分点，是表中最大的微观设计增益。（为何去掉两个非线性反而提升准确率目前尚无严谨的理论证明，最好将其视作一项干净的实证发现。）将三个规范化层缩减为一个再增 0.1 个百分点；再将这唯一一个规范化层从批量规范化换为逐位置跨通道的*层规范化*（:numref:`subsec_layer-normalization-in-bn`），又增 0.1 个百分点（81.5%）。:numref:`fig_resnet_vs_convnext_block` 对比了原始 ResNet 瓶颈与改造后的 ConvNeXt 块（包含下文介绍的可学习逐通道层缩放 $\boldsymbol{\gamma}$）。
 
 <!--en:bf78d4e3-->
-![ResNet-50 瓶颈块与路线图改造后的 ConvNeXt 块对比。三个规范化层和三个激活函数精简为各一个；压缩—处理—扩展瓶颈变为以 $7 \times 7$ 深度卷积打头的倒置瓶颈，残差分支在相加前乘以可学习的逐通道层缩放 $\boldsymbol{\gamma}$。](../img/arch-resnet-vs-convnext-block.svg)
+![ResNet-50 瓶颈块与路线图改造后的 ConvNeXt 块对比。三个规范化层和三个激活函数精简为各一个；压缩–处理–扩展瓶颈变为以 $7 \times 7$ 深度卷积打头的倒置瓶颈，残差分支在相加前乘以可学习的逐通道层缩放 $\boldsymbol{\gamma}$。](../img/arch-resnet-vs-convnext-block.svg)
 
 <!--en:42161037-->
-最后，ResNet 在每个阶段的首个块内用步幅 2 卷积下采样，而 Swin 在阶段之间插入专门的图像块合并层。改用独立下采样层（阶段间采用层规范化接 $2 \times 2$ 步幅 2 卷积，并在输入主干后与线性分类头前加入规范化以稳定训练）后，路线图以 82.0% 收官。:numref:`fig_convnext` 展示了组装完成的 ConvNeXt-T 主干网络：按经典的输入主干–主体–分类头布局（:numref:`sec_googlenet`），依次堆叠宽度为 $(96, 192, 384, 768)$ 的 $(3, 3, 9, 3)$ 个块。
+最后，ResNet 在每个阶段的首个块内用步幅 2 卷积下采样，而 Swin 在阶段之间插入专门的图像块合并层。改用独立下采样层（阶段间采用层规范化接 $2 \times 2$ 步幅 2 卷积，并在输入主干后与线性分类头前加入规范化以稳定训练）后，路线图以 82.0% 收官。:numref:`fig_convnext` 展示了组装完成的 ConvNeXt-T 骨干网络：按经典的输入主干–主体–分类头布局（:numref:`sec_googlenet`），依次堆叠宽度为 $(96, 192, 384, 768)$ 的 $(3, 3, 9, 3)$ 个块。
 
 <!--en:c73b5217-->
 ![ConvNeXt-T。分块输入主干取代卷积加汇聚；含 3、3、9、3 个块的四个阶段由独立的 LN 加 $2 \times 2$ 步幅 2 下采样层衔接；主体中不含任何汇聚层。](../img/arch-convnext.svg)
@@ -98,7 +98,7 @@ Transformer 模块将计算清晰分解为两步：注意力*跨空间位置*混
 在同等计算量下，ConvNeXt-T 未用任何注意力层就超越了 Swin-T。关键启示并非卷积天生优于注意力，而是 2021 年的准确率差距源于训练方案与架构设计细节，而非单纯由注意力造成——在同等调优下，两种范式的扩展能力旗鼓相当。
 
 <!--en:50c31334-->
-## 代码实现
+## 实现
 
 <!--en:956d50c7-->
 由于现代化路线图删去的层比新增的层还多，ConvNeXt 块的实现格外简洁。
@@ -131,7 +131,7 @@ Transformer 模块将计算清晰分解为两步：注意力*跨空间位置*混
 在 $64 \times 64$ 的 Fashion-MNIST 输入上，分块输入主干输出 $16 \times 16$ 网格，三个下采样层依次将分辨率降至 $8 \times 8$、$4 \times 4$ 和 $2 \times 2$，再做全局平均汇聚。下面检查输出形状并统计可训练参数量。
 
 <!--en:2bad9a37-->
-我们的 ConvNeXt-atto 模型共有恰好 3,376,450 个参数——约是 ResNet-18（1,120 万，:numref:`sec_resnet`）的三分之一。任何宽度或卷积核配置错误都会立刻改变这一精确数字，因此核对参数量是验证复现正确性的可靠手段。
+该 ConvNeXt-atto 模型共有恰好 3,376,450 个参数——约是 ResNet-18（1,120 万，:numref:`sec_resnet`）的三分之一。任何宽度或卷积核配置错误都会立刻改变这一精确数字，因此核对参数量是验证复现正确性的可靠手段。
 
 <!--en:d5dc597f-->
 ## Fashion-MNIST 上的精简路线图
@@ -155,7 +155,7 @@ Transformer 模块将计算清晰分解为两步：注意力*跨空间位置*混
 现在遍历 `results`，展示 `roadmap` 上每一步的参数量与 20 轮验证准确率。
 
 <!--en:91750d9c-->
-:Fashion-MNIST 上的精简路线图与原论文对比。最后一列是 $64 \times 64$ 分辨率下现代方案训练 20 轮的验证准确率（按多次重复运行的稳定性取整）；论文列累加了每一步对应 :numref:`tab_convnext_roadmap` 各行的 ImageNet top-1 增益。
+: Fashion-MNIST 上的精简路线图与原论文对比。最后一列是 $64 \times 64$ 分辨率下现代方案训练 20 轮的验证准确率（按多次重复运行的稳定性取整）；论文列累加了每一步对应 :numref:`tab_convnext_roadmap` 各行的 ImageNet top-1 增益。
 
 <!--en:dfbf7dc3-->
 | 步骤 | 对应论文行 | ImageNet 增益 | 参数量 | 验证准确率 |
@@ -173,7 +173,7 @@ Transformer 模块将计算清晰分解为两步：注意力*跨空间位置*混
 | 分块输入主干（本节 ConvNeXt） | 分块输入主干 | +0.1 | 3.38M | ≈ 92% |
 
 <!--en:df64c61a-->
-:numref:`tab_convnext_local` 的结果精准定位了哪些改动可迁移至 $64 \times 64$ Fashion-MNIST，哪些则不行。只要保留 ResNet 的重叠输入主干，ConvNeXt 的现代化块、阶段比例与层规范化就与参数量匹配的 `CompactResNet18` 打成平手（均约 94%，每张图像计算量约 43--46M 次乘加）。全部约 2 个百分点的跌幅（降至约 92%）都源自那步在 $224 \times 224$ ImageNet 上呈中性的改动：非重叠的 $4 \times 4$ 步幅 4 分块输入主干，它通过一次线性投影直接跳到了粗糙的 $16 \times 16$ 网格。在 ImageNet 分辨率上调优的架构决策不可盲目照搬到低分辨率领域，而累积消融能够立刻指明需要调整的组件。
+:numref:`tab_convnext_local` 的结果精准定位了哪些改动可迁移至 $64 \times 64$ Fashion-MNIST，哪些则不行。只要保留 ResNet 的重叠输入主干，ConvNeXt 的现代化块、阶段比例与层规范化就与参数量匹配的 `CompactResNet18` 打成平手（均约 94%，每张图像计算量约 43～46M 次乘加）。全部约 2 个百分点的跌幅（降至约 92%）都源自那步在 $224 \times 224$ ImageNet 上呈中性的改动：非重叠的 $4 \times 4$ 步幅 4 分块输入主干，它通过一次线性投影直接跳到了粗糙的 $16 \times 16$ 网格。在 ImageNet 分辨率上调优的架构决策不可盲目照搬到低分辨率领域，而累积消融能够立刻指明需要调整的组件。
 
 <!--en:89c23ea2-->
 ## 局限与开放问题
@@ -185,7 +185,7 @@ Transformer 模块将计算清晰分解为两步：注意力*跨空间位置*混
 1. **掩码自监督预训练**：像掩码自编码器 :cite:`he2022masked` 那样随机丢弃图像块，对图像块词元序列而言十分自然，但稠密滑动卷积会越过掩码空洞发生渗漏。*ConvNeXt V2* :cite:`woo2023convnextv2` 借助稀疏卷积与全局响应规范化（练习 :exref:`ex_convnext-global-response-normalization`）弥合了这一差距。
 
 <!--en:dacf6f37-->
-2. **全局上下文**：即便 $7 \times 7$ 深度滤波器仍是局部的，超大深度卷积核 :cite:`ding2022replknet`、可变形卷积以及卷积—注意力混合堆叠在前沿规模下孰优孰劣，仍是开放问题。
+2. **全局上下文**：即便 $7 \times 7$ 深度滤波器仍是局部的，超大深度卷积核 :cite:`ding2022replknet`、可变形卷积以及卷积–注意力混合堆叠在前沿规模下孰优孰劣，仍是开放问题。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -197,7 +197,7 @@ Transformer 模块将计算清晰分解为两步：注意力*跨空间位置*混
 ## 练习
 
 <!--en:c936467e-->
-1. **深度卷积前置与卷积核扩大的算术分析**。 在 :numref:`tab_convnext_roadmap` 的“大卷积核”一行之前，每个块先用 $1 \times 1$ 卷积将通道从 $c \to 4c$ 扩展，再用 $3 \times 3$ 深度卷积过滤这 $4c$ 个通道，最后用第二个 $1 \times 1$ 卷积将 $4c \to c$ 投影回原宽度。“大卷积核”步骤先将深度卷积移至块*首*（作用于 $c$ 通道而非 $4c$ 通道），再将其卷积核扩大至 $7 \times 7$。
+1. **深度卷积前置与卷积核扩大的算术分析**。在 :numref:`tab_convnext_roadmap` 的“大卷积核”一行之前，每个块先用 $1 \times 1$ 卷积将通道从 $c \to 4c$ 扩展，再用 $3 \times 3$ 深度卷积过滤这 $4c$ 个通道，最后用第二个 $1 \times 1$ 卷积将 $4c \to c$ 投影回原宽度。“大卷积核”步骤先将深度卷积移至块*首*（作用于 $c$ 通道而非 $4c$ 通道），再将其卷积核扩大至 $7 \times 7$。
     1. 计算深度卷积层在移动前（$4c$ 通道上的 $3 \times 3$）、移动后（$c$ 通道上的 $3 \times 3$）以及在 $c$ 通道上扩大至 $7 \times 7$ 后，每个空间像素的乘加次数。将净变化与*原地*在 $4c$ 通道上直接扩大至 $7 \times 7$ 的开销对比。
     1. 在 $c = 96$ 和 $c = 384$ 时，$7 \times 7$ 深度卷积占整个 `ConvNeXtBlock` 每像素乘加次数（$49c + 8c^2$）的比例各是多少？
 
@@ -207,19 +207,19 @@ Transformer 模块将计算清晰分解为两步：注意力*跨空间位置*混
     1. 将一个 `ConvNeXtBlock` 与一个两层 `Residual` 块（:numref:`sec_resnet`，不含 $1 \times 1$ 快捷连接）的参数量表示为宽度 $c$ 的函数。当 $c$ 很大时，`ConvNeXtBlock` 的参数效率渐近高出多少倍？是哪项设计选择带来了这一倍数？
 
 <!--en:d1bd7ee0-->
-1. [code] **层缩放对比随机深度**。 在 :numref:`tab_convnext_local` 的路线图训练方案下，分别使用默认层缩放初始化 $\gamma_0 = 10^{-6}$、$\gamma_0 = 1$ 以及彻底移除层缩放来训练 `ConvNeXt`，并对比它们的训练曲线。$10^{-6}$ 的层缩放与随机深度（:numref:`sec_training_recipes`）都能在训练初期让深层网络等效变浅：对比两种机制的工作原理、在训练的哪个阶段发挥作用，以及是否改变评估时的网络。
+1. [code] **层缩放对比随机深度**。在 :numref:`tab_convnext_local` 的路线图训练方案下，分别使用默认层缩放初始化 $\gamma_0 = 10^{-6}$、$\gamma_0 = 1$ 以及彻底移除层缩放来训练 `ConvNeXt`，并对比它们的训练曲线。$10^{-6}$ 的层缩放与随机深度（:numref:`sec_training_recipes`）都能在训练初期让深层网络等效变浅：对比两种机制的工作原理、在训练的哪个阶段发挥作用，以及是否改变评估时的网络。
 
 <!--en:cbfe078b-->
-1. [code] **全局响应规范化（ConvNeXt V2）**。 ConvNeXt V2 :cite:`woo2023convnextv2` 移除了层缩放，并在每个块的 GELU 之后紧接插入全局响应规范化（GRN）。对含 $C$ 个通道的特征图 $\mathbf{X}$，设 $g_c = \|\mathbf{X}_c\|_2$ 为通道 $c$ 的空间 $\ell_2$ 范数，$\bar{g} = \frac{1}{C}\sum_{c=1}^C g_c$。GRN 按各通道的相对响应重新缩放，并附加可学习的仿射变换与残差连接：
+1. [code] **全局响应规范化（ConvNeXt V2）**。ConvNeXt V2 :cite:`woo2023convnextv2` 移除了层缩放，并在每个块的 GELU 之后紧接插入全局响应规范化（GRN）。对含 $C$ 个通道的特征图 $\mathbf{X}$，设 $g_c = \|\mathbf{X}_c\|_2$ 为通道 $c$ 的空间 $\ell_2$ 范数，$\bar{g} = \frac{1}{C}\sum_{c=1}^C g_c$。GRN 按各通道的相对响应重新缩放，并附加可学习的仿射变换与残差连接：
    $$\mathrm{GRN}(\mathbf{X})_c = \gamma_c \frac{g_c}{\bar{g} + \epsilon} \mathbf{X}_c + \beta_c + \mathbf{X}_c,$$
    其中 $\epsilon = 10^{-6}$，$\boldsymbol{\gamma}, \boldsymbol{\beta}$ 初始化为零使 GRN 初始等同于恒等映射。用几行代码实现 GRN，替换 `ConvNeXtBlock` 中的层缩放，并在 :numref:`tab_convnext_local` 的路线图方案下对比验证准确率。
    :exlabel:`ex_convnext-global-response-normalization`
 
 <!--en:efc082d2-->
-1. [code] **深度卷积核尺寸扫描**。 ● 在 :numref:`tab_convnext_local` 的方案下，分别用 $3 \times 3$、$7 \times 7$ 和 $11 \times 11$ 深度卷积核（填充为 1、3、5）训练 `ConvNeXt`，比较参数量、乘加次数、单轮挂钟时间与验证准确率。为何从 $7 \times 7$ 增至 $11 \times 11$ 时，单轮挂钟时间的增幅远大于总乘加次数的增幅？
+1. [code] **深度卷积核尺寸扫描**。● 在 :numref:`tab_convnext_local` 的方案下，分别用 $3 \times 3$、$7 \times 7$ 和 $11 \times 11$ 深度卷积核（填充为 1、3、5）训练 `ConvNeXt`，比较参数量、乘加次数、单轮挂钟时间与验证准确率。为何从 $7 \times 7$ 增至 $11 \times 11$ 时，单轮挂钟时间的增幅远大于总乘加次数的增幅？
 
 <!--en:f083bf2d-->
-1. [code] **2×2 架构—方案消融**。 ● :numref:`tab_convnext_local` 的首尾两行在现代 AdamW/Mixup/标签平滑方案下对比了 `CompactResNet18` 与 `ModernConvNeXt`。在 :numref:`sec_training_recipes` 的方案 A（带动量的 SGD、阶梯衰减、无 Mixup 或标签平滑、重调峰值学习率）下训练这两种架构，补全 $2 \times 2$ 消融方阵。现代训练方案对两种架构的提升幅度相同吗？
+1. [code] **2×2 架构–方案消融**。● :numref:`tab_convnext_local` 的首尾两行在现代 AdamW/Mixup/标签平滑方案下对比了 `CompactResNet18` 与 `ModernConvNeXt`。在 :numref:`sec_training_recipes` 的方案 A（带动量的 SGD、阶梯衰减、无 Mixup 或标签平滑、重调峰值学习率）下训练这两种架构，补全 $2 \times 2$ 消融方阵。现代训练方案对两种架构的提升幅度相同吗？
 
 <!--en:edb361f4-->
 [讨论](https://d2l.discourse.group/t/36762)
@@ -252,13 +252,13 @@ ConvNeXt：一步步现代化改造 ResNet<br>**对照 Swin-T 消融 · $7\times
 - **第 1 步：300 轮现代方案（+2.7%）**：将原封不动的 ResNet-50 从 $76.1\% \to 78.8\%$（占总增益的 46%）。
 
 <!--en:a72818cf-->
-- **第 2–6 步 — 宏观结构与 $7 \times 7$ 倒置瓶颈（+1.8%）**：$(3,3,9,3)$ 阶段、$4 \times 4_{s4}$ 分块输入主干、$4\times$ 倒置瓶颈前置 $7 \times 7$ 深度卷积（$80.6\%$）。
+- **第 2–6 步：宏观结构与 $7 \times 7$ 倒置瓶颈（+1.8%）**：$(3,3,9,3)$ 阶段、$4 \times 4_{s4}$ 分块输入主干、$4\times$ 倒置瓶颈前置 $7 \times 7$ 深度卷积（$80.6\%$）。
 
 <!--en:ce2447a8-->
 - **第 7–11 步：微观精简（+1.4%）**：1 个 GELU、1 个 LayerNorm、层缩放与独立 $2 \times 2_{s2}$ 下采样层（**$82.0\%$**）。
 
 <!--en:70abae3c-->
-::: {.slide title="宏观设计：训练方案、1:1:3:1 阶段与分块输入主干"}
+::: {.slide title="宏观设计：训练方案、1:1:3:1 与分块主干"}
 
 <!--en:971aa8b6-->
 [第 1–3 步：宏观结构]{.kicker}
@@ -270,7 +270,7 @@ ConvNeXt：一步步现代化改造 ResNet<br>**对照 Swin-T 消融 · $7\times
 - **分块输入主干（在 $224^2$ 上 +0.1%）**：用非重叠 $4 \times 4$ 步幅 4 卷积取代重叠 $7 \times 7_{s2}$ + 最大汇聚（与 ViT 图像块嵌入等价，但对 $64 \times 64$ 缩略图过于粗糙）。
 
 <!--en:0c3eb298-->
-::: {.slide title="块几何结构：深度卷积 + 1×1 呼应 Transformer"}
+::: {.slide title="块几何：深度卷积 + 1×1 呼应 Transformer"}
 
 <!--en:c3eba31e-->
 [第 4–6 步：计算分解与 7×7 大核]{.kicker}
@@ -303,7 +303,7 @@ ConvNeXt：一步步现代化改造 ResNet<br>**对照 Swin-T 消融 · $7\times
 ::: {.slide title="独立下采样层与完整 ConvNeXt-T"}
 
 <!--en:ca6f2a60-->
-[完整主干拓扑]{.kicker}
+[完整骨干拓扑]{.kicker}
 
 <!--en:c2f554c2-->
 ResNet 在各阶段首个残差块*内部*用步幅 2 卷积下采样，而 ConvNeXt 在阶段*之间*放置专门的 $\textrm{LayerNorm} + 2\times 2\text{ stride-2 conv}$ 图像块合并层（$+0.5\%$）：
@@ -315,7 +315,7 @@ ResNet 在各阶段首个残差块*内部*用步幅 2 卷积下采样，而 Conv
 - **稳定训练的规范化**：在每个 $2\times 2$ 步幅 2 下采样卷积前、输入主干后以及全局平均汇聚后加入 `LayerNorm`，防止空间词元合并时激活尺度激增。
 
 <!--en:aef0235d-->
-- **最终 ImageNet 成绩**：**82.0%**（配合精调 EMA 为 82.1%），在同等 FLOPs 和更高吞吐下击败 Swin-T 的 81.3%。
+- **最终 ImageNet 成绩**：**82.0%**（配合精调 EMA 为 82.1%），在同等 FLOPs 和更高吞吐量下击败 Swin-T 的 81.3%。
 
 <!--en:9525227f-->
 ::: {.slide title="实现 ConvNeXt 块"}
@@ -327,7 +327,7 @@ ResNet 在各阶段首个残差块*内部*用步幅 2 卷积下采样，而 Conv
 ::: {.slide title="组装完整的 ConvNeXt 类"}
 
 <!--en:7fd9e4ea-->
-[主干网络实现]{.kicker}
+[骨干网络实现]{.kicker}
 
 <!--en:cdf6505c-->
 `ConvNeXt` 在阶段间下采样，并沿各块线性递增随机深度概率：

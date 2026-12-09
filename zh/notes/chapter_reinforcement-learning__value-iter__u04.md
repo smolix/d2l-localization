@@ -1,0 +1,2 @@
+- `770c4729`: 去除空泛“加以”（§1.1）
+- `0f52be98`: 忠实译出 single reward for entering the goal 并对齐术语表 reward -> 奖励

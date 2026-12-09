@@ -1,0 +1,7 @@
+- `1d67e654`: §8.1 Enforce canonical Part titles (基础篇、图像模型、深度学习数学基础、深度学习工具、进阶篇、语言模型)
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `6a5825f5`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `7de9ba80`: §2.3/§6 Move parenthetical outside **...** and replace 'vs.' with '与'
+- `ff9ba578`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `b2c2d310`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `ce36afce`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

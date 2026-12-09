@@ -1,0 +1,13 @@
+- `f30dd2a1`: d2l-zh Tier 1 Stratum A: ### 掩蔽 softmax 操作 (§3.1 lowercase softmax)
+- `f87fde03`: d2l-zh Stratum A: masked softmax -> 掩蔽 softmax
+- `639f1439`: glossary alignment: dropout -> 暂退法
+- `2cc0b42d`: glossary alignment: standard normal -> 标准正态分布
+- `4c759120`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `62edf891`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `1b29bfcf`: §9.1/§9.2 canonicalize and tighten slide title to <=20 chars
+- `21bc5566`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision
+- `929b7671`: §9.2 canonical kicker Check Your Understanding -> 检验理解
+- `5cdb4b26`: §9.1 concise impersonal slide register (omit 我们/你); harmonize chapter terminology, ranges (～), and prose concision
+- `d823655e`: §9.1 concise impersonal slide register (omit 我们/你)
+- `c5a222f8`: §9.2 canonical kicker Key Takeaways -> 核心要点
+- `a9850760`: harmonize terminology (回路/内核/评分/旋转位置编码/注意力汇点/logit/表示), ranges (～), and prose concision

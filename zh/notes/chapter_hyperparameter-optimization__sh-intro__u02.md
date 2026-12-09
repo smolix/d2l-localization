@@ -4,3 +4,4 @@
 - 8aa3543a: Idiomatic Chinese word order / 万·亿 numeral conversion (code tokens reordered).
 - ec2ca10a: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
 - f3cac09c: Idiomatic Chinese word order / 万·亿 numeral conversion (code tokens reordered).
+- `ca72d361`: 练习题使用直接祈使句，不加“请”（§1.1/§6）

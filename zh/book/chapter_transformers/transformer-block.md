@@ -11,10 +11,10 @@
 1. **规范化位置**：将规范化从残差流本身（**后置规范化**，post-norm）移至每个子层输入端（**前置规范化**，pre-norm），跨深度保留无衰减的恒等路径。
 
 <!--en:e85f95c2-->
-2. **规范化形式**：用均方根规范化（**`RMSNorm`**）替代均值中心化的 `LayerNorm`，并辅以可选的逐头**查询-键规范化（`QK-Norm`）**，以更低的内存带宽开销界定激活与注意力对数几率。
+2. **规范化形式**：用均方根层规范化（**`RMSNorm`**）替代均值中心化的 `LayerNorm`，并辅以可选的逐头**查询–键规范化**（`QK-Norm`），以更低的访存带宽开销界定激活与注意力 logit（对数几率，即未规范化分数）。
 
 <!--en:9135e9ae-->
-3. **门控前馈网络**：用门控 **`SwiGLU`** 网络（$d_{\textrm{ff}} \approx \frac{8}{3}d$）替代双矩阵 ReLU/GELU 多层感知机（$d_{\textrm{ff}} = 4d$），在完全相同的 $8d^2$ 参数与浮点运算预算下提升表征质量。
+3. **门控前馈网络**：用门控 **`SwiGLU`** 网络（$d_{\textrm{ff}} \approx \frac{8}{3}d$）替代双矩阵 ReLU/GELU 多层感知机（$d_{\textrm{ff}} = 4d$），在完全相同的 $8d^2$ 参数与浮点运算预算下提升表示质量。
 
 <!--en:36d515b2-->
 ## Transformer 块的组件
@@ -104,16 +104,16 @@ Transformer 块作用于共享的**残差流** $\mathbf{X} \in \mathbb{R}^{B \ti
 其中 $\boldsymbol{\gamma} \in \mathbb{R}^d$ 初始化为全一，$\epsilon = 10^{-5}$。由于 RMSNorm 对每个词元只需做一次平方均值归约 $\frac{1}{d}\sum_j x_j^2$ 而非同时求均值与方差，它减少了显存归约次数，同时保持与 LayerNorm 相当的精度：
 
 <!--en:cbbe1c47-->
-### 查询-键规范化（QK-Norm）
+### 查询–键规范化（QK-Norm）
 
 <!--en:beb09a8e-->
-前置规范化规范化了进入注意力子层的输入 $\mathbf{X}$，但在注意力内部，查询 $\mathbf{Q} = \textrm{Norm}(\mathbf{X})\mathbf{W}_q$ 与键 $\mathbf{K} = \textrm{Norm}(\mathbf{X})\mathbf{W}_k$ 还要乘以学得的投影矩阵 $\mathbf{W}_q, \mathbf{W}_k$。若训练中 $\mathbf{W}_q$ 与 $\mathbf{W}_k$ 的奇异值增长，缩放点积对数几率 $\mathbf{q}_i^\top \mathbf{k}_j / \sqrt{d_h}$ 会随权重尺度二次方增长，把 softmax 推入梯度消失的独热饱和区 :cite:`Henry.Dachapally.Pawar.ea.2020,Dehghani.Djolonga.Mustafa.ea.2023`。
+前置规范化规范化了进入注意力子层的输入 $\mathbf{X}$，但在注意力内部，查询 $\mathbf{Q} = \textrm{Norm}(\mathbf{X})\mathbf{W}_q$ 与键 $\mathbf{K} = \textrm{Norm}(\mathbf{X})\mathbf{W}_k$ 还要乘以学得的投影矩阵 $\mathbf{W}_q, \mathbf{W}_k$。若训练中 $\mathbf{W}_q$ 与 $\mathbf{W}_k$ 的奇异值增长，缩放点积 logit $\mathbf{q}_i^\top \mathbf{k}_j / \sqrt{d_h}$ 会随权重尺度二次方增长，把 softmax 推入梯度消失的独热饱和区 :cite:`Henry.Dachapally.Pawar.ea.2020,Dehghani.Djolonga.Mustafa.ea.2023`。
 
 <!--en:37339a69-->
-**QK-Norm** 在计算注意力得分前，对每个头的 $\mathbf{Q}$ 与 $\mathbf{K}$ 施加宽度为 $d_h$ 的 `RMSNorm`。由柯西-施瓦茨不等式，两个单位均方根向量的点积不超过 $d_h$，因此无论 $\|\mathbf{W}_q\|$ 与 $\|\mathbf{W}_k\|$ 长得多大，缩放对数几率 $\mathbf{q}_i^\top \mathbf{k}_j / \sqrt{d_h}$ 的幅值恒不超过 $\sqrt{d_h}$（且随机方向下保持单位方差）：
+**QK-Norm** 在计算注意力得分前，对每个头的 $\mathbf{Q}$ 与 $\mathbf{K}$ 施加宽度为 $d_h$ 的 `RMSNorm`。由柯西–施瓦茨不等式，两个单位均方根向量的点积不超过 $d_h$，因此无论 $\|\mathbf{W}_q\|$ 与 $\|\mathbf{W}_k\|$ 长得多大，缩放 logit $\mathbf{q}_i^\top \mathbf{k}_j / \sqrt{d_h}$ 的幅值恒不超过 $\sqrt{d_h}$（且随机方向下保持单位方差）：
 
 <!--en:3cc4f5fd-->
-无 QK-Norm 时，将 $Q$ 与 $K$ 放大 $\lambda = 4\times$ 和 $\lambda = 16\times$ 会使对数几率标准差二次方飙升（$\approx 16$ 与 $\approx 256$），softmax 熵坍缩趋零；对 $Q$ 与 $K$ 施加 `rms_norm` 后，对数几率离散度与注意力熵对权重尺度完全不变。
+无 QK-Norm 时，将 $Q$ 与 $K$ 放大 $\lambda = 4\times$ 和 $\lambda = 16\times$ 会使 logit 标准差二次方飙升（$\approx 16$ 与 $\approx 256$），softmax 熵坍缩趋零；对 $Q$ 与 $K$ 施加 `rms_norm` 后，logit 离散度与注意力熵对权重尺度完全不变。
 
 <!--en:ca6d3eb0-->
 ## 前馈网络：从 GELU 到 SwiGLU
@@ -146,7 +146,7 @@ Transformer 块作用于共享的**残差流** $\mathbf{X} \in \mathbb{R}^{B \ti
 ## 小结
 
 <!--en:d646c5ec-->
-**Transformer 块**将**词元混合**（跨序列位置的多头注意力）与**通道混合**（跨 $d$ 个特征的逐位置前馈网络）分离，并把两项更新都加回共享残差流。**前置规范化**（:eqref:`eq_preln-block`）仅规范化每个子层的输入，使残差流保持无阻断的恒等路径，而**后置规范化**（:eqref:`eq_postln-block`）直接规范化残差流本身；在 Xavier 尺度下，深层后置规范化堆叠会以指数速度丧失词元间差异（:eqref:`eq_collapse-rate`）并令上层块的查询与键梯度枯竭，而将每块残差输出投影（`W_o` 与 `W_2`）按 $1/\sqrt{2L}$ 缩放可在任意深度 $L$ 下保持前置规范化流方差为 $O(1)$。现代块将舍去 LayerNorm 减均值与加性偏置的 **RMSNorm**（:eqref:`eq_rmsnorm`）与逐头 **QK-Norm** 搭配，借助柯西-施瓦茨不等式在投影权重任意增长下界定注意力对数几率。最后，**SwiGLU**（:eqref:`eq_swiglu`）以宽度 $d_{\textrm{ff}} = \operatorname{round}(\frac{8}{3}d)$ 的三矩阵门控乘积取代双矩阵 $4d$ 前馈网络，匹配标准 FFN 的 $8d^2$ 参数与浮点运算预算。
+**Transformer 块**将**词元混合**（跨序列位置的多头注意力）与**通道混合**（跨 $d$ 个特征的逐位置前馈网络）分离，并把两项更新都加回共享残差流。**前置规范化**（:eqref:`eq_preln-block`）仅规范化每个子层的输入，使残差流保持无阻断的恒等路径，而**后置规范化**（:eqref:`eq_postln-block`）直接规范化残差流本身；在 Xavier 尺度下，深层后置规范化堆叠会以指数速度丧失词元间差异（:eqref:`eq_collapse-rate`）并令上层块的查询与键梯度枯竭，而将每块残差输出投影（`W_o` 与 `W_2`）按 $1/\sqrt{2L}$ 缩放可在任意深度 $L$ 下保持前置规范化流方差为 $O(1)$。现代块将舍去 LayerNorm 减均值与加性偏置的 **RMSNorm**（:eqref:`eq_rmsnorm`）与逐头 **QK-Norm** 搭配，借助柯西–施瓦茨不等式在投影权重任意增长下界定注意力 logit。最后，**SwiGLU**（:eqref:`eq_swiglu`）以宽度 $d_{\textrm{ff}} = \operatorname{round}(\frac{8}{3}d)$ 的三矩阵门控乘积取代双矩阵 $4d$ 前馈网络，匹配标准 FFN 的 $8d^2$ 参数与浮点运算预算。
 
 <!--en:2294243a-->
 ## 练习
@@ -200,7 +200,7 @@ Transformer 块：前置规范化、SwiGLU 与信号传播<br>**残差流 · 前
 [块解剖]{.kicker}
 
 <!--en:a9005933-->
-- **共享残差流 $\mathbf{X} \in \mathbb{R}^{B \times n \times d}$**：每个子层并非覆写表征，而是从流中读取、算出 $\mathbb{R}^{B \times n \times d}$ 中的更新再加回。
+- **共享残差流 $\mathbf{X} \in \mathbb{R}^{B \times n \times d}$**：每个子层并非覆写表示，而是从流中读取、算出 $\mathbb{R}^{B \times n \times d}$ 中的更新再加回。
 
 <!--en:b15b71b1-->
 - **多头注意力（词元混合）**：序列位置 $1, \dots, n$ 之间通信的*唯一*算子（$4d^2$ 参数）。
@@ -232,7 +232,7 @@ Transformer 块：前置规范化、SwiGLU 与信号传播<br>**残差流 · 前
 诊断模块 `MiniBlock` 对两种排布使用完全相同的权重，仅切换 `norm1` 与 `norm2` 包裹的是残差和还是分支输入：
 
 <!--en:45f2a54f-->
-由于未训练的 $L$ 块堆叠是一个确定性随机函数，我们可以在初始化（$t = 0$）处直接测量两种排布如何传播信号方差、词元间多样性与梯度。
+由于未训练的 $L$ 块堆叠是一个确定性随机函数，可在初始化（$t = 0$）处直接测量两种排布如何传播信号方差、词元间多样性与梯度。
 
 <!--en:8041dbf5-->
 ::: {.slide title="后置规范化为何随深度把词元挤到一起"}
@@ -266,7 +266,7 @@ Transformer 块：前置规范化、SwiGLU 与信号传播<br>**残差流 · 前
 ::: {.slide title="实测词元离散度与解析律吻合"}
 
 <!--en:63718f6d-->
-[实证验证]{.kicker}
+[实验验证]{.kicker}
 
 <!--en:0a5054d9-->
 - **后置规范化 + Xavier（`C0`）**：词元离散度随深度指数衰减，第 32 块跌至 $\sim 10^{-4}$（略低于纯注意力虚线，因为 `GELU` 的正均值在 FFN 中也添加了少量共享向量）。
@@ -328,20 +328,20 @@ Zhang 与 Sennrich（2019）证明，`LayerNorm` 的稳定性源于约束均方�
 **缩放对比平移不变性**：两者均对正缩放（$\mathbf{x} \mapsto 3\mathbf{x}$）不变，而加常数平移（$\mathbf{x} \mapsto \mathbf{x} + 10$）会改变 `RMSNorm` 但不改变 `LayerNorm`。舍去 $\mu$ 与 $\boldsymbol{\beta}$ 为每个词元省去一遍 HBM 归约。
 
 <!--en:36fa3566-->
-::: {.slide title="查询-键规范化（QK-Norm）界定对数几率"}
+::: {.slide title="查询–键规范化（QK-Norm）界定 Logit"}
 
 <!--en:0821ecab-->
 [注意力稳定性]{.kicker}
 
 <!--en:f7c75717-->
-- **对数几率二次方膨胀**：若训练中 $\mathbf{W}_q$ 与 $\mathbf{W}_k$ 的谱范数增长 $\lambda$ 倍，注意力对数几率 $\mathbf{q}_i^\top \mathbf{k}_j / \sqrt{d_h}$ 会按 **$\lambda^2$** 增长，导致 softmax 饱和。
+- **Logit 二次方膨胀**：若训练中 $\mathbf{W}_q$ 与 $\mathbf{W}_k$ 的谱范数增长 $\lambda$ 倍，注意力 logit $\mathbf{q}_i^\top \mathbf{k}_j / \sqrt{d_h}$ 会按 **$\lambda^2$** 增长，导致 softmax 饱和。
 
 <!--en:0d385a2e-->
-- **逐头 `QK-Norm`**：对查询与键施加宽度 $d_h$ 的 `RMSNorm` 强制 $\|\hat{\mathbf{q}}_i\|_2 = \|\hat{\mathbf{k}}_j\|_2 = \sqrt{d_h}$，由柯西-施瓦茨不等式施加硬上界：
+- **逐头 `QK-Norm`**：对查询与键施加宽度 $d_h$ 的 `RMSNorm` 强制 $\|\hat{\mathbf{q}}_i\|_2 = \|\hat{\mathbf{k}}_j\|_2 = \sqrt{d_h}$，由柯西–施瓦茨不等式施加硬上界：
   $$\frac{|\hat{\mathbf{q}}_i^\top \hat{\mathbf{k}}_j|}{\sqrt{d_h}} \le \sqrt{d_h}$$
 
 <!--en:71030f11-->
-::: {.slide title="QK-Norm 下对数几率与熵的实证不变性"}
+::: {.slide title="QK-Norm 下 Logit 与熵的实验不变性"}
 
 <!--en:7a0e5db5-->
 [QK-Norm 验证]{.kicker}
@@ -350,13 +350,13 @@ Zhang 与 Sennrich（2019）证明，`LayerNorm` 的稳定性源于约束均方�
 在 $n = 64$ 个随机词元（$d_h = 64$，均匀熵 $\ln 64 \approx 4.16$ 奈特）上将 $\mathbf{W}_q$ 与 $\mathbf{W}_k$ 放大 $\lambda \in \{1, 4, 16\}$ 倍，展示 softmax 坍缩与 `QK-Norm` 恢复：
 
 <!--en:1175030b-->
-::: {.slide title="QK-Norm 使对数几率离散度与熵保持固定"}
+::: {.slide title="QK-Norm 使 Logit 离散度与熵保持固定"}
 
 <!--en:7a0e5db5-2-->
 [QK-Norm 验证]{.kicker}
 
 <!--en:df5cff3c-->
-无 `QK-Norm` 时，$16\times$ 权重增长使对数几率标准差膨胀 $16^2 = 256\times$，注意力熵坍缩至 $\approx 0.01\text{--}0.03$ 奈特（独热）；启用 `QK-Norm` 后，对数几率离散度（$\approx 1.0$）与熵（$\approx 3.7$）完全不变。
+无 `QK-Norm` 时，$16\times$ 权重增长使 logit 标准差膨胀 $16^2 = 256\times$，注意力熵坍缩至 $\approx 0.01\text{--}0.03$ 奈特（独热）；启用 `QK-Norm` 后，logit 离散度（$\approx 1.0$）与熵（$\approx 3.7$）完全不变。
 
 <!--en:ef75e1ef-->
 ::: {.slide title="作为键值记忆的前馈网络"}
@@ -421,7 +421,7 @@ Zhang 与 Sennrich（2019）证明，`LayerNorm` 的稳定性源于约束均方�
 1. **不公平消融陷阱**：研究者在 $d = 768$ 处将 $4d$ `GELU` FFN 替换为 `SwiGLU` FFN，却忘了把隐藏宽度从 $4d = 3{,}072$ 改为 $\frac{8}{3}d = 2{,}048$。他们每块无意间多加了多少参数？
 
 <!--en:7a60198c-->
-2. **`QK-Norm` 缩放**：无 `QK-Norm` 时，将 $\mathbf{W}_q$ 与 $\mathbf{W}_k$ 乘以 $\lambda = 8$ 会把注意力对数几率标准差放大多少倍？启用 `QK-Norm` 后又是多少倍？
+2. **`QK-Norm` 缩放**：无 `QK-Norm` 时，将 $\mathbf{W}_q$ 与 $\mathbf{W}_k$ 乘以 $\lambda = 8$ 会把注意力 logit 标准差放大多少倍？启用 `QK-Norm` 后又是多少倍？
 
 <!--en:77c416a9-->
 3. **深度缩放**：在 32 块前置规范化模型中，GPT-2 将 $\mathbf{W}_o$ 与 $\mathbf{W}_2$ 的初始标准差乘以什么因子？
@@ -451,4 +451,4 @@ Zhang 与 Sennrich（2019）证明，`LayerNorm` 的稳定性源于约束均方�
 - **前置规范化 + $1/\sqrt{2L}$ 输出缩放**：保留恒等梯度高速公路，同时跨深度 $L$ 维持累积流方差 $O(1)$。
 
 <!--en:19742837-->
-- **`RMSNorm` 与 `QK-Norm`**：高速尺度规范化与柯西-施瓦茨对数几率界（$\le \sqrt{d_h}$）。
+- **`RMSNorm` 与 `QK-Norm`**：高速尺度规范化与柯西–施瓦茨 logit 界（$\le \sqrt{d_h}$）。

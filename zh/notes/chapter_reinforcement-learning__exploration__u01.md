@@ -1,0 +1,2 @@
+- `7645e53f`: 忠实译出 returns a reward 并对齐术语表 reward -> 奖励
+- `81dd77af`: 保留英文 10-armed 中的阿拉伯数字 10

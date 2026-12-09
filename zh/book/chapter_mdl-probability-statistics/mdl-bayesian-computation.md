@@ -5,10 +5,10 @@
 在本书“基础”部分中，我们一直把每个模型训练到单个参数向量——要么通过最大似然，要么加上正则化项求后验峰值处的最大后验（MAP）估计。在 :numref:`sec_mdl-maximum_likelihood` 中我们更进一步，为该估计加上了误差棒。即便如此，我们的预测仍然只来自那一个参数向量，尽管还有许多其他参数向量几乎同样出色地解释了训练数据。这些合情合理的模型之间分歧有多大，当它们分歧时我们又该如何预测？
 
 <!--en:a5eeb3dc-->
-来看一个具体例子：对输入落在 $0$ 与 $4$ 之间的二十个带标签点拟合带截距与斜率的 逻辑回归。在远离训练数据的测试输入 $-3$ 处，拟合出的 MAP 直线赋予标签 $1$ 约千分之四的概率。然而，其他几乎同样贴合这二十个点的参数向量在该处的预测却相差好几个数量级。如果我们按每个向量在给定数据下的合理程度加权平均它们的预测，所得概率几乎大了五倍。而在训练数据内部的输入 $2$ 处，单向量预测与加权平均预测相差不到 $0.01$。对于欺诈警报或医疗诊断这类罕见事件，预测概率相差五倍足以改变我们做出的决策。
+来看一个具体例子：对输入落在 $0$ 与 $4$ 之间的二十个带标签点拟合带截距与斜率的逻辑回归。在远离训练数据的测试输入 $-3$ 处，拟合出的 MAP 直线赋予标签 $1$ 约千分之四的概率。然而，其他几乎同样贴合这二十个点的参数向量在该处的预测却相差好几个数量级。如果我们按每个向量在给定数据下的合理程度加权平均它们的预测，所得概率几乎大了五倍。而在训练数据内部的输入 $2$ 处，单向量预测与加权平均预测相差不到 $0.01$。对于欺诈警报或医疗诊断这类罕见事件，预测概率相差五倍足以改变我们做出的决策。
 
 <!--en:f8a496ba-->
-这一加权平均正是贝叶斯预测，而计算它的问题与 贝叶斯法则本身一样古老。后验分布需要除以证据——一个遍及所有参数向量、极少有闭式解的积分。1774 年，Laplace 绕开积分，用匹配比例后验峰值的高斯分布替代它。1953 年，Metropolis 及其同事展示了如何让随机游走按比例访问未知归一化常数分布的各个状态 :cite:`Metropolis.Rosenbluth.Rosenbluth.ea.1953`。到了 1990 年代，研究者还将积分问题转化为优化问题。一条统一技巧贯穿所有这些方法：我们可以对仅知到归一化常数的分布求平均，因为每种方法都只依赖密度之比，未知常数在比值中自动消去。
+这一加权平均正是贝叶斯预测，而计算它的问题与贝叶斯法则本身一样古老。后验分布需要除以证据——一个遍及所有参数向量、极少有闭式解的积分。1774 年，Laplace 绕开积分，用匹配比例后验峰值的高斯分布替代它。1953 年，Metropolis 及其同事展示了如何让随机游走按比例访问未知归一化常数分布的各个状态 :cite:`Metropolis.Rosenbluth.Rosenbluth.ea.1953`。到了 1990 年代，研究者还将积分问题转化为优化问题。一条统一技巧贯穿所有这些方法：我们可以对仅知到归一化常数的分布求平均，因为每种方法都只依赖密度之比，未知常数在比值中自动消去。
 
 <!--en:dc8db4dd-->
 本节依次提出四个问题来展开四种方法。第一，能否用匹配峰值的高斯分布近似后验？第二，能否从更简单的分布抽样并校正每次抽样？第三，能否让随机游走按后验质量比例在各区域停留？第四，能否优化一个简单分布使其尽可能逼近后验？前三种方法依次弥补前一种的局限，而第四种用优化取代采样。低维后验是展示“仅知到常数之分布”的最清晰舞台，而这些思想将在全书反复重现；:numref:`sec_mdl-bayes-decision-map` 梳理了各自回归之处。四种方法共同瞄准的目标，是新输入 $\mathbf x_\star$ 处标签 $y_\star$ 的**后验预测**分布：
@@ -17,7 +17,7 @@
 它按给定数据 $\mathcal D$ 下的后验密度加权，平均了每个参数向量的预测。
 
 <!--en:50b3a1d0-->
-## 贝叶斯 逻辑回归的后验
+## 贝叶斯逻辑回归的后验
 
 <!--en:3c881b17-->
 要公平比较各种近似方法，我们需要一个没有闭式解、但仍能对照精确答案检验的后验。回想若后验与先验同属一族（正如硬币上的 Beta 先验在任意次抛掷后仍是 Beta，:numref:`sec_mdl-exponential-family`），就称该先验与似然*共轭*。高斯先验与 logistic 似然不共轭：我们可以在任意参数向量处计算未归一化后验，却无法解析积分。不过因为贯穿算例只有两个参数，精细的二维网格依然能提供精确基准，用来评判每一种近似。
@@ -26,10 +26,10 @@
 ### 模型及其未归一化后验
 
 <!--en:ec26581d-->
-在一维 逻辑回归中，每个二元标签 $y_i\in\{0,1\}$ 的概率由输入 $x_i$ 的线性函数决定：
+在一维逻辑回归中，每个二元标签 $y_i\in\{0,1\}$ 的概率由输入 $x_i$ 的线性函数决定：
 
 <!--en:782f71ac-->
-其中 $\mathbf z_i=(1,x_i)^\top$。预测概率在线性函数过零处（$x=-\theta_0/\theta_1$）穿过 $\tfrac12$，而斜率 $\theta_1$ 控制曲线在该处上升的陡峭程度。我们在截距与斜率上施加独立的高斯先验 $\theta_j\sim\mathcal N(0,\tau^2)$，先验标准差为 $\tau$。由 贝叶斯法则，后验正比于 $n$ 个标签的似然乘以先验：
+其中 $\mathbf z_i=(1,x_i)^\top$。预测概率在线性函数过零处（$x=-\theta_0/\theta_1$）穿过 $\tfrac12$，而斜率 $\theta_1$ 控制曲线在该处上升的陡峭程度。我们在截距与斜率上施加独立的高斯先验 $\theta_j\sim\mathcal N(0,\tau^2)$，先验标准差为 $\tau$。由贝叶斯法则，后验正比于 $n$ 个标签的似然乘以先验：
 
 <!--en:29d185d3-->
 方括号中的乘积是似然，指数因子是先验。缺失的归一化常数是**证据** $p(\mathcal D)=\int p(\mathcal D,\boldsymbol\theta)\,d\boldsymbol\theta$，这是一个遍及所有参数向量、没有闭式解的积分。我们将右端记为 $\widetilde p(\boldsymbol\theta)=p(\mathcal D,\boldsymbol\theta)$，即*未归一化后验*，于是归一化后验就是 $\widetilde p/p(\mathcal D)$。
@@ -38,64 +38,64 @@
 对于贯穿数据集，我们在 $[0,4]$ 上均匀抽取 $n=20$ 个输入，并用真实参数向量 $\boldsymbol\theta^\star=(-3,1.5)$ 生成标签——其概率曲线在 $x=2$ 处穿过 $\tfrac12$，从 $x=0$ 处的 $\operatorname{sigmoid}(-3)\approx0.05$ 上升到 $x=4$ 处的 $\operatorname{sigmoid}(3)\approx0.95$。我们将先验方差设为 $\tau^2=4$。二十个数据点让后验保持足够宽广，使本节的每种近似效应都清晰凸显。我们不每次重抽数据集，而是固定一份代表性的二十点样本（从 1,500 份模拟数据集中按后文测量的后验汇总选出最具代表性的一份），以便引用具体的基准数字。但我们运行的每个采样器仍使用新鲜随机数，因此采样器结果按典型范围报告。代码中 `log_joint` 计算 $\log\widetilde p$，并用 `logaddexp(0, z)` 计算 $\log(1+e^z)$ 以防大 logit 溢出。
 
 <!--en:2f12e9a6-->
-### 梯度与 Hessian
+### 梯度与海森矩阵
 
 <!--en:6d4ca8a0-->
-下文的几种方法都依赖 $\log\widetilde p$ 的斜率与曲率，值得先一次性推导出。对每项对数似然 $y_i\,\mathbf z_i^\top\boldsymbol\theta-\log(1+e^{\mathbf z_i^\top\boldsymbol\theta})$ 求导得 $(y_i-p_i)\,\mathbf z_i$（其中 $p_i=\operatorname{sigmoid}(\mathbf z_i^\top\boldsymbol\theta)$），而高斯先验贡献 $-\boldsymbol\theta/\tau^2$。将输入行向量 $\mathbf z_i^\top$ 堆叠为 $n\times2$ 矩阵 $\mathbf Z$，得梯度 $\nabla\log\widetilde p(\boldsymbol\theta)=\mathbf Z^\top(\mathbf y-\mathbf p)-\boldsymbol\theta/\tau^2$。其几何意义一目了然：每个训练点沿 $\mathbf z_i$ 按预测残差 $y_i-p_i$ 成比例地轻推 $\boldsymbol\theta$，而先验把参数温和地拉回原点。再求一次导即得负 Hessian：
+下文的几种方法都依赖 $\log\widetilde p$ 的斜率与曲率，值得先一次性推导出。对每项对数似然 $y_i\,\mathbf z_i^\top\boldsymbol\theta-\log(1+e^{\mathbf z_i^\top\boldsymbol\theta})$ 求导得 $(y_i-p_i)\,\mathbf z_i$（其中 $p_i=\operatorname{sigmoid}(\mathbf z_i^\top\boldsymbol\theta)$），而高斯先验贡献 $-\boldsymbol\theta/\tau^2$。将输入行向量 $\mathbf z_i^\top$ 堆叠为 $n\times2$ 矩阵 $\mathbf Z$，得梯度 $\nabla\log\widetilde p(\boldsymbol\theta)=\mathbf Z^\top(\mathbf y-\mathbf p)-\boldsymbol\theta/\tau^2$。其几何意义一目了然：每个训练点沿 $\mathbf z_i$ 按预测残差 $y_i-p_i$ 成比例地轻推 $\boldsymbol\theta$，而先验把参数温和地拉回原点。再求一次导即得负海森矩阵：
 
 <!--en:cffc8b91-->
-此处数据项是输入的加权 Gram 矩阵。由于每个权重 $p_i(1-p_i)\le\tfrac14$ 在 $p_i=\tfrac12$ 处达到峰值，模型最不确定的点贡献最大的曲率。加上先验项 $\tau^{-2}\mathbf I$ 将每个特征值至少抬升 $\tau^{-2}$，因此 $\mathbf H(\boldsymbol\theta)$ 处处严格正定。于是对数后验严格凹且存在唯一极大值。即便训练数据线性可分，该极大值仍保持有限，因为对数似然永不为正，而二次先验惩罚在每个方向上都无界下降。
+此处数据项是输入的加权格拉姆矩阵。由于每个权重 $p_i(1-p_i)\le\tfrac14$ 在 $p_i=\tfrac12$ 处达到峰值，模型最不确定的点贡献最大的曲率。加上先验项 $\tau^{-2}\mathbf I$ 将每个特征值至少抬升 $\tau^{-2}$，因此 $\mathbf H(\boldsymbol\theta)$ 处处严格正定。于是对数后验严格凹且存在唯一极大值。即便训练数据线性可分，该极大值仍保持有限，因为对数似然永不为正，而二次先验惩罚在每个方向上都无界下降。
 
 <!--en:8c12720e-->
-只有两个参数时，手写这些导数毫不费力；对更大的模型，只需实现 $\log\widetilde p$ 并交由自动微分提供梯度与 Hessian。
+只有两个参数时，手写这些导数毫不费力；对更大的模型，只需实现 $\log\widetilde p$ 并交由自动微分提供梯度与海森矩阵。
 
 <!--en:da52d37e-->
-注意，本节的每一种方法都仅通过 $\widetilde p$（其函数值、梯度或 Hessian）访问后验。
+注意，本节的每一种方法都仅通过 $\widetilde p$（其函数值、梯度或海森矩阵）访问后验。
 
 <!--en:7d140906-->
-### 后验众数与 Laplace 近似
+### 后验众数与拉普拉斯近似
 
 <!--en:26e0f3c2-->
-第一种也是最廉价的近似，直接建立在我们已经会跑的优化之上。后验峰值即 MAP 估计（:numref:`sec_mdl-maximum_likelihood` 中的带惩罚拟合），Newton 法 $\boldsymbol\theta\leftarrow\boldsymbol\theta+\mathbf H(\boldsymbol\theta)^{-1}\nabla\log\widetilde p(\boldsymbol\theta)$ 只需寥寥数步就能抵达。再多算一次 Hessian，就把这个点估计变成了一个高斯分布。
+第一种也是最廉价的近似，直接建立在我们已经会跑的优化之上。后验峰值即 MAP 估计（:numref:`sec_mdl-maximum_likelihood` 中的带惩罚拟合），牛顿法 $\boldsymbol\theta\leftarrow\boldsymbol\theta+\mathbf H(\boldsymbol\theta)^{-1}\nabla\log\widetilde p(\boldsymbol\theta)$ 只需寥寥数步就能抵达。再多算一次海森矩阵，就把这个点估计变成了一个高斯分布。
 
 <!--en:39b55646-->
 具体地，我们在众数 $\boldsymbol\theta_{\mathrm{MAP}}$ 处拟合一个高斯分布。记 $\mathbf H=\mathbf H(\boldsymbol\theta_{\mathrm{MAP}})$，在 $\boldsymbol\theta_{\mathrm{MAP}}$ 附近将 $\log\widetilde p$ 展开到二阶得
 
 <!--en:7036c38f-->
-因为众数处梯度为零，上式没有一次项。除去加性常数，右端正是均值 $\boldsymbol\theta_{\mathrm{MAP}}$、协方差 $\mathbf H^{-1}$ 的高斯对数密度。两边取指数即得 **Laplace 近似**：
+因为众数处梯度为零，上式没有一次项。除去加性常数，右端正是均值 $\boldsymbol\theta_{\mathrm{MAP}}$、协方差 $\mathbf H^{-1}$ 的高斯对数密度。两边取指数即得 **拉普拉斯近似**：
 
 <!--en:3b37f64c-->
-要使该近似良定义，$\log\widetilde p$ 必须在内部众数处二阶可微且负 Hessian $\mathbf H$ 正定——这两条在此均满足。直观上，尖锐峰值曲率大，因而产出方差小的窄高斯分布。该高斯分布仅匹配后验峰值的位置与局部曲率，其余一概不管。
+要使该近似良定义，$\log\widetilde p$ 必须在内部众数处二阶可微且负海森矩阵 $\mathbf H$ 正定——这两条在此均满足。直观上，尖锐峰值曲率大，因而产出方差小的窄高斯分布。该高斯分布仅匹配后验峰值的位置与局部曲率，其余一概不管。
 
 <!--en:faa0870f-->
-一个一维例子让这种特性立竿见影。考虑偏态后验 $\mathrm{Gamma}(4,1)$，其在 $\theta>0$ 上的未归一化密度为 $\theta^3e^{-\theta}$。其对数密度 $3\log\theta-\theta$ 的导数为 $3/\theta-1$，在众数 $\theta=3$ 处为零，且该处负二阶导数为 $3/\theta^2=\tfrac13$。因此 Laplace 近似为 $\mathcal N(3,3)$，标准差 $\sqrt{3}\approx1.73$。由于精确后验的均值是 $4$、方差是 $4$，该高斯分布偏左、偏窄，甚至把 $\Phi(-\sqrt3)\approx4.2\%$ 的质量放到了真实密度为零的 $\theta=0$ 左侧（:numref:`fig_mdl-prob-bayes-laplace`）。
+一个一维例子让这种特性立竿见影。考虑偏态后验 $\mathrm{Gamma}(4,1)$，其在 $\theta>0$ 上的未归一化密度为 $\theta^3e^{-\theta}$。其对数密度 $3\log\theta-\theta$ 的导数为 $3/\theta-1$，在众数 $\theta=3$ 处为零，且该处负二阶导数为 $3/\theta^2=\tfrac13$。因此拉普拉斯近似为 $\mathcal N(3,3)$，标准差 $\sqrt{3}\approx1.73$。由于精确后验的均值是 $4$、方差是 $4$，该高斯分布偏左、偏窄，甚至把 $\Phi(-\sqrt3)\approx4.2\%$ 的质量放到了真实密度为零的 $\theta=0$ 左侧（:numref:`fig_mdl-prob-bayes-laplace`）。
 
 <!--en:a1d53f64-->
-将同一计算套用于均匀先验下 9 正 4 反的硬币，恰好还原出 :numref:`subsec_mdl-coin-error-bar` 中的最大似然估计 $9/13$ 及其标准误 $0.128$。事实上，在平坦先验下，Laplace 近似就是 MLE 配上其渐近误差棒（练习 :exref:`ex_mdl-bayesian-computation-laplace-parameterization`）。
+将同一计算套用于均匀先验下 9 正 4 反的硬币，恰好还原出 :numref:`subsec_mdl-coin-error-bar` 中的最大似然估计 $9/13$ 及其标准误 $0.128$。事实上，在平坦先验下，拉普拉斯近似就是 MLE 配上其渐近误差棒（练习 :exref:`ex_mdl-bayesian-computation-laplace-parameterization`）。
 
 <!--en:414bf299-->
-![偏态一维后验（众数为 3 的 Gamma(4,1) 密度）的 Laplace 近似。左图：对数密度的二次拟合仅匹配众数处的函数值、斜率与曲率。右图：取指数后，Laplace 高斯 $\mathcal{N}(3,3)$ 匹配了峰值却忽略了偏斜，把 4.2% 的质量（橙色阴影）漏到了后验为零的支撑边界 $\theta=0$ 之外，同时低估了右尾；真实均值为 4。](../img/mdl-prob-bayes-laplace.svg)
+![偏态一维后验（众数为 3 的 Gamma(4,1) 密度）的拉普拉斯近似。左图：对数密度的二次拟合仅匹配众数处的函数值、斜率与曲率。右图：取指数后，拉普拉斯高斯 $\mathcal{N}(3,3)$ 匹配了峰值却忽略了偏斜，把 4.2% 的质量（橙色阴影）漏到了后验为零的支撑边界 $\theta=0$ 之外，同时低估了右尾；真实均值为 4。](../img/mdl-prob-bayes-laplace.svg)
 
 <!--en:1adf7a25-->
 注意未知证据从未进入计算：$\log p(\mathcal D)$ 在 $\log p(\boldsymbol\theta\mid\mathcal D)$ 中是加性常数，求导即消去。更妙的是，对 :eqref:`eq_mdl-bayes-laplace-taylor` 右端取指数再积分，在 $d$ 维中甚至能给出证据本身的估计：$p(\mathcal D)\approx\widetilde p(\boldsymbol\theta_{\mathrm{MAP}})(2\pi)^{d/2}\det(\mathbf H)^{-1/2}$（练习 :exref:`ex_mdl-bayesian-computation-evidence`）。
 
 <!--en:7f32260d-->
-由于 Laplace 近似只利用单个峰值处的局部导数，它对偏斜、重尾、参数边界及额外众数视而不见，且以众数而非均值为中心。扩展性也是难题：对含 $d$ 个参数的神经网络，$\mathbf H$ 有 $d^2$ 个元素，因此实际应用通常只保留对角线或仅限于最后一层。
+由于拉普拉斯近似只利用单个峰值处的局部导数，它对偏斜、重尾、参数边界及额外众数视而不见，且以众数而非均值为中心。扩展性也是难题：对含 $d$ 个参数的神经网络，$\mathbf H$ 有 $d^2$ 个元素，因此实际应用通常只保留对角线或仅限于最后一层。
 
 <!--en:a706f670-->
-代码中，从原点出发的十步 Newton 迭代定位众数，一次矩阵求逆即得 Laplace 协方差。
+代码中，从原点出发的十步牛顿迭代定位众数，一次矩阵求逆即得拉普拉斯协方差。
 
 <!--en:0e9551ad-->
-后验众数位于 $(-2.14,\,1.12)$，是一条比生成参数 $(-3,1.5)$ 更平缓的直线。Laplace 标准差在截距上为 $1.00$、在斜率上为 $0.46$，使真值在两个坐标上都落在距众数不到一个标准差之处。另请注意强烈的负相关 $-0.86$：要穿过同一团点，更陡的直线必须从更低的截距起步。
+后验众数位于 $(-2.14,\,1.12)$，是一条比生成参数 $(-3,1.5)$ 更平缓的直线。拉普拉斯标准差在截距上为 $1.00$、在斜率上为 $0.46$，使真值在两个坐标上都落在距众数不到一个标准差之处。此外注意强烈的负相关 $-0.86$：要穿过同一团点，更陡的直线必须从更低的截距起步。
 
 <!--en:7dc2464a-->
 ### 网格基准
 
 <!--en:615237fb-->
-为了看清 Laplace 近似究竟有多准，我们需要精确后验作为基准。由于只有两个参数，我们可以在精细的 $m\times m$ 网格上计算 $\log\widetilde p$，减去最大值以保数值稳定，取指数并归一化权重使其总和为一。在 $d$ 维空间中，这样的格点需要 $m^d$ 次求值，因此网格积分纯粹是低维参考。即便在二维中我们也必须知道方框放在哪里：我们以 $\boldsymbol\theta_{\mathrm{MAP}}$ 为中心、沿每个方向延伸七个 Laplace 标准差，框外仅剩可忽略的尾部。
+为了看清拉普拉斯近似究竟有多准，我们需要精确后验作为基准。由于只有两个参数，我们可以在精细的 $m\times m$ 网格上计算 $\log\widetilde p$，减去最大值以保证数值稳定性，取指数并归一化权重使其总和为一。在 $d$ 维空间中，这样的格点需要 $m^d$ 次求值，因此网格积分纯粹是低维参考。即便在二维中我们也必须知道方框放在哪里：我们以 $\boldsymbol\theta_{\mathrm{MAP}}$ 为中心、沿每个方向延伸七个拉普拉斯标准差，框外仅剩可忽略的尾部。
 
 <!--en:55ca50c1-->
-网格暴露了 Laplace 漏掉的偏斜。斜率的后验均值 $1.24$ 高出 MAP 估计 $1.12$ 达四分之一个后验标准差，而截距的均值 $-2.35$ 低于其 MAP 五分之一个标准差。Laplace 标准差偏窄 $4$ 到 $5\%$，相关系数则在两位有效数字上吻合。这些宽度误差尚算温和；更有影响的差异在于后验向更陡直线方向偏斜，导致均值与众数并不重合。
+网格暴露了拉普拉斯近似漏掉的偏斜。斜率的后验均值 $1.24$ 高出 MAP 估计 $1.12$ 达四分之一个后验标准差，而截距的均值 $-2.35$ 低于其 MAP 五分之一个标准差。拉普拉斯标准差偏窄 $4$ 到 $5\%$，相关系数则在两位有效数字上吻合。这些宽度误差尚算温和；更有影响的差异在于后验向更陡直线方向偏斜，导致均值与众数并不重合。
 
 <!--en:30e37a9b-->
 ### 代入预测与后验预测
@@ -143,7 +143,7 @@
 ## 拒绝采样与重要性采样
 
 <!--en:3279fdef-->
-Laplace 近似很快，但它以众数为中心且忽略了偏斜。如果我们能直接从精确后验中抽样，样本的经验平均就能干净地估计任意后验期望，自动捕捉偏斜与尾部。本节的两种方法仅借助比值 $\widetilde p/q$，就能把来自易于处理的*提议*分布 $q$ 的抽样转化为后验的精确抽样或加权抽样。
+拉普拉斯近似很快，但它以众数为中心且忽略了偏斜。如果我们能直接从精确后验中抽样，样本的经验平均就能干净地估计任意后验期望，自动捕捉偏斜与尾部。本节的两种方法仅借助比值 $\widetilde p/q$，就能把来自易于处理的*提议*分布 $q$ 的抽样转化为后验的精确抽样或加权抽样。
 
 <!--en:3095c9b8-->
 ### 拒绝采样
@@ -200,22 +200,22 @@ Laplace 近似很快，但它以众数为中心且忽略了偏斜。如果我们
 两条条件保证了重要性恒等式（:eqref:`eq_mdl-bayes-importance`）成立：凡 $\widetilde p(\boldsymbol\theta)>0$ 处均有 $q(\boldsymbol\theta)>0$，且 $\mathbb{E}_q|wh|<\infty$。要让中心极限定理（以及 $O(1/\sqrt N)$ 误差棒）成立，还需额外满足 $\mathbb{E}_q[w^2]$ 与 $\mathbb{E}_q[w^2h^2]$ 有限。即便这些条件全部满足，有限样本 ESS 依然可能危险地过于乐观，如 :numref:`fig_mdl-prob-bayes-importance` 所示。
 
 <!--en:351a090f-->
-![用两种不同提议分布对双峰目标做重要性采样；竖线显示 24 次抽样的归一化权重。左图：窄提议从未访问右侧众数，因此其权重看似近乎均匀（24 个中 ESS 达 23），尽管其估计错得离谱。右图：宽提议覆盖两个众数，权重均匀度略差（ESS 为 17），但估计准确得多。ESS 度量的是权重不均程度，而非提议是否找全了所有后验质量。](../img/mdl-prob-bayes-importance.svg)
+![用两种不同提议分布对双峰目标做重要性采样；竖线显示 24 次抽样的归一化权重。左图：窄提议从未访问右侧众数，因此其权重看似近乎均匀（24 个中 ESS 达 23），尽管其估计错得离谱。右图：宽提议覆盖两个众数，权重均匀度略差（24 个中 ESS 为 17），但估计准确得多。ESS 度量的是权重不均程度，而非提议是否找全了所有后验质量。](../img/mdl-prob-bayes-importance.svg)
 
 <!--en:0936512a-->
 ### 逻辑回归后验的提议分布
 
 <!--en:2fec1000-->
-我们该如何为 逻辑回归后验选择提议分布？下面比较两个高斯提议——抽样 20,000 次的先验与抽样 5,000 次的 Laplace 近似——记录 ESS 占抽样数的比例、最大归一化权重，以及估计后验均值相对网格基准的误差（以后验标准差为单位）。
+我们该如何为逻辑回归后验选择提议分布？下面比较两个高斯提议——抽样 20,000 次的先验与抽样 5,000 次的拉普拉斯近似——记录 ESS 占抽样数的比例、最大归一化权重，以及估计后验均值相对网格基准的误差（以后验标准差为单位）。
 
 <!--en:44f1d12f-->
-以先验作提议的 ESS 仅占抽样数的约 4%，因为大多数先验样本都落在似然可忽略的区域。用 Laplace 高斯瞄准后验后，ESS 飙升：通常 80% 到 90% 的抽样都是有效的，不过偶尔某次运行会骤降许多。两种提议通常都能将后验均值估计在网格基准的百分之几个后验标准差内，极少偏差超过 $0.15$。
+以先验作提议的 ESS 仅占抽样数的约 4%，因为大多数先验样本都落在似然可忽略的区域。用拉普拉斯高斯瞄准后验后，ESS 飙升：通常 80% 到 90% 的抽样都是有效的，不过偶尔某次运行会骤降许多。两种提议通常都能将后验均值估计在网格基准的百分之几个后验标准差内，极少偏差超过 $0.15$。
 
 <!--en:0b19c230-->
-然而，Laplace 提议暗藏着一个普通 ESS 输出绝不会暴露的微妙缺陷。远离原点时，后验的尾部由先验主宰：沿任意射线 $\boldsymbol\theta=t\mathbf v$，对数似然至多随 $t$ 线性衰减（练习 :exref:`ex_mdl-bayesian-computation-posterior-tails`），而对数先验按 $-t^2/(2\tau^2)$ 二次衰减。因此，对高斯提议 $\mathcal N(\mathbf m,\mathbf S)$，只要 $\mathbf S$ 的任意特征值低于 $\tau^2/2=2$，积分 $\mathbb{E}_q[w^2]=\int\widetilde p^2/q$ 就会发散。此处 Laplace 协方差的两个特征值（约 $1.17$ 与 $0.05$）都远低于 $2$，因此重要性权重在*每个*方向上都具有无穷方差，而不仅仅沿某一条窄轴。
+然而，拉普拉斯提议暗藏着一个普通 ESS 输出绝不会暴露的微妙缺陷。远离原点时，后验的尾部由先验主宰：沿任意射线 $\boldsymbol\theta=t\mathbf v$，对数似然至多随 $t$ 线性衰减（练习 :exref:`ex_mdl-bayesian-computation-posterior-tails`），而对数先验按 $-t^2/(2\tau^2)$ 二次衰减。因此，对高斯提议 $\mathcal N(\mathbf m,\mathbf S)$，只要 $\mathbf S$ 的任意特征值低于 $\tau^2/2=2$，积分 $\mathbb{E}_q[w^2]=\int\widetilde p^2/q$ 就会发散。此处拉普拉斯协方差的两个特征值（约 $1.17$ 与 $0.05$）都远低于 $2$，因此重要性权重在*每个*方向上都具有无穷方差，而不仅仅沿某一条窄轴。
 
 <!--en:d406ff38-->
-为何我们的 5,000 次抽样运行看起来如此健康？因为权重暴涨的区域位于许多倍 Laplace 标准差之外，大多数 5,000 次抽样根本撞不进去。但在百分之一的运行中，单个遥远抽样会吞噬总权重的巨大份额，令 ESS 断崖式暴跌。单次运行无法暴露这种不稳定性，唯有重复运行或尾部分析才能揭露它。两种简单修复可恢复有限权重方差：将高斯换为更重尾的 Student-$t$ 提议（练习 :exref:`ex_mdl-bayesian-computation-posterior-tails`），或使用*防御性混合*提议，例如 $q=0.9\,\mathcal N(\boldsymbol\theta_{\mathrm{MAP}},\mathbf H^{-1})+0.1\,\text{prior}$。由于混合密度永远不低于先验密度的十分之一，每个权重都被限制在十倍似然以内，永不超过 $1$。
+为何我们的 5,000 次抽样运行看起来如此健康？因为权重暴涨的区域位于许多倍拉普拉斯标准差之外，大多数 5,000 次抽样根本撞不进去。但在百分之一的运行中，单个遥远抽样会吞噬总权重的巨大份额，令 ESS 断崖式暴跌。单次运行无法暴露这种不稳定性，唯有重复运行或尾部分析才能揭露它。两种简单修复可恢复有限权重方差：将高斯换为更重尾的 Student-$t$ 提议（练习 :exref:`ex_mdl-bayesian-computation-posterior-tails`），或使用*防御性混合*提议，例如 $q=0.9\,\mathcal N(\boldsymbol\theta_{\mathrm{MAP}},\mathbf H^{-1})+0.1\,\text{prior}$。由于混合密度永远不低于先验密度的十分之一，每个权重都被限制在十倍似然以内，永不超过 $1$。
 
 <!--en:5b7007f1-->
 重要性采样自动消去了未知证据，但它仍要求单个全局提议 $q$ 覆盖整个后验。在高维空间中，没有任何简单全局分布能做到这一点。
@@ -257,7 +257,7 @@ Hastings :cite:`Hastings.1970` 将该法则推广到非对称提议：在密度�
 ### 细致平衡与平稳性
 
 <!--en:0b78695d-->
-:numref:`fig_mdl-prob-bayes-two-state` 捕捉了 Metropolis–Hastings 的核心机制：在一步之内，从状态 $1$ 流向状态 $2$ 的概率质量等于流回的概率质量，因此两个状态既不增也不减。当这种成对平衡对每一对状态都成立时，目标分布必然平稳。如果本节你只记住一条理论结论，请记住这一条。
+:numref:`fig_mdl-prob-bayes-two-state` 捕捉了 Metropolis–Hastings 的核心机制：在一步之内，从状态 $1$ 流向状态 $2$ 的概率质量等于流回的概率质量，因此两个状态既不增也不减。当这种成对平衡对每一对状态都成立时，目标分布必然平稳。如果本节你只记住一条理论结论，那就记住这一条。
 
 <!--en:973278d7-->
 **命题**。若转移规则满足*细致平衡*，
@@ -278,13 +278,13 @@ Hastings :cite:`Hastings.1970` 将该法则推广到非对称提议：在密度�
 单靠平稳性不足以保证链从任意起点收敛到 $\pi$：链还必须能够到达每个具有正后验质量的区域，且不能在区域间做确定性周期循环。在这两条温和条件下，链长期在任意区域停留的时间比例收敛于其后验概率。
 
 <!--en:d23f8352-->
-实现 Metropolis 只需寥寥数行。下面我们用 Laplace 协方差的 Cholesky 因子 $\mathbf L\mathbf L^\top=\mathbf H^{-1}$ 来塑造高斯提议的形状。
+实现 Metropolis 只需寥寥数行。下面我们用拉普拉斯协方差的 Cholesky 因子 $\mathbf L\mathbf L^\top=\mathbf H^{-1}$ 来塑造高斯提议的形状。
 
 <!--en:3f21c814-->
-我们从比 Laplace 高斯分散两倍的过分散起点 $\boldsymbol\theta_{\mathrm{MAP}}+2\mathbf L\boldsymbol\epsilon$ 启动四条独立链，每条跑 12,000 步，提议步长为 $1.1\,\mathbf L\boldsymbol\epsilon$。由于早期状态仍记得各自起点，在计算平均值前我们丢弃每条链的前 2,000 次迭代（*预热*期）。
+我们从比拉普拉斯高斯分散两倍的过分散起点 $\boldsymbol\theta_{\mathrm{MAP}}+2\mathbf L\boldsymbol\epsilon$ 启动四条独立链，每条跑 12,000 步，提议步长为 $1.1\,\mathbf L\boldsymbol\epsilon$。由于早期状态仍记得各自起点，在计算平均值前我们丢弃每条链的前 2,000 次迭代（*预热*期）。
 
 <!--en:6caf92ff-->
-每条链上大约一半的提议被接受。请记住，决定平稳分布的是 Metropolis 接受法则而非高斯提议，因此形状不佳的提议只会拖慢链的速度，而不会引入偏差。
+每条链上大约一半的提议被接受。记住，决定平稳分布的是 Metropolis 接受法则而非高斯提议，因此形状不佳的提议只会拖慢链的速度，而不会引入偏差。
 
 <!--en:b096b003-->
 ### 马尔可夫链混合的诊断
@@ -314,13 +314,13 @@ Hastings :cite:`Hastings.1970` 将该法则推广到非对称提议：在密度�
 *估计出的后验均值有多准确*？由马尔可夫链中心极限定理，估计后验均值的**蒙特卡洛标准误**（MCSE）等于后验标准差除以 $\sqrt{N_{\mathrm{eff}}}$。
 
 <!--en:e6ba25a8-->
-下面检验这些诊断指标。如果误差棒校准良好，四条链算出的 MCMC 均值应落在精确网格均值约一个 MCSE 之内。我们同时检查斜率实测自相关时间 $\kappa$ 与在一阶自相关 $\rho_1$ 处计算的 AR(1) 公式有多接近。
+下面检验这些诊断指标。如果误差棒校准良好，四条链算出的 MCMC 均值应落在精确网格均值约一个 MCSE 之内。我们同时检查斜率实测自相关时间 $\kappa$ 与在滞后 1 阶自相关 $\rho_1$ 处计算的 AR(1) 公式有多接近。
 
 <!--en:caddfb1c-->
 绘制斜率在预热后前 600 步的轨迹图，完成整套诊断检查。
 
 <!--en:f9785364-->
-诊断结果非常干净：分裂 $\widehat R$ 落在 $1$ 的 $0.01$ 以内，四条轨迹紧密交织。ESS 约为保留的 40,000 个状态的十分之一，对应 $\kappa\approx10$，与由一阶自相关 $\rho_1\approx0.8$ 给出的 AR(1) 预测完全一致。最令人放心的是，MCMC 均值与精确网格均值之差大约为一个 MCSE，证实我们的不确定性估计确实匹配真实估计误差。
+诊断结果非常干净：分裂 $\widehat R$ 落在 $1$ 的 $0.01$ 以内，四条轨迹紧密交织。ESS 约为保留的 40,000 个状态的十分之一，对应 $\kappa\approx10$，与由滞后 1 阶自相关 $\rho_1\approx0.8$ 给出的 AR(1) 预测完全一致。最令人放心的是，MCMC 均值与精确网格均值之差大约为一个 MCSE，证实我们的不确定性估计确实匹配真实估计误差。
 
 <!--en:6954678e-->
 ### 提议尺度与混合失败
@@ -329,7 +329,7 @@ Hastings :cite:`Hastings.1970` 将该法则推广到非对称提议：在密度�
 接受率是 Metropolis 运行中最容易打印的数字，但单靠它几乎说明不了什么。下面将提议尺度从 $1.1$ 分别改为 $0.05$ 与 $10$ 重跑四条链。看数字之前，先猜猜两个极端里哪一个产出的有效抽样更少。
 
 <!--en:29da28e0-->
-步长极小时（尺度 $0.05$），约 97% 的提议被接受，但因为每步几乎纹丝不动，$\widehat R$ 远超 $1.01$，40,000 次迭代仅换来区区几十个有效抽样。步长极大时（尺度 $10$），只有约 2% 的提议被接受，链长期卡在原地重复状态，但好歹还能产出几百个有效抽样。最优步长稳妥地落在这两个极端之间（练习 :exref:`ex_mdl-bayesian-computation-proposal-scale`）。更根本地，盲目随机游走只能靠运气往高密度处走，而由 $\log\widetilde p$ 梯度引导的提议则会主动朝高处漂移。这类梯度引导移动源自 Langevin 动力学（:numref:`sec_mdl-langevin-sampling`），其带 Metropolis 校正的版本将在练习 :exref:`ex_mdl-bayesian-computation-mala` 中展开。
+步长极小时（尺度 $0.05$），约 97% 的提议被接受，但因为每步几乎纹丝不动，$\widehat R$ 远超 $1.01$，40,000 次迭代仅换来区区几十个有效抽样。步长极大时（尺度 $10$），只有约 2% 的提议被接受，链长期卡在原地重复状态，但好歹还能产出几百个有效抽样。最优步长稳妥地落在这两个极端之间（练习 :exref:`ex_mdl-bayesian-computation-proposal-scale`）。更根本地，盲目随机游走只能靠运气往高密度处走，而由 $\log\widetilde p$ 梯度引导的提议则会主动朝高处漂移。这类梯度引导移动源自朗之万动力学（:numref:`sec_mdl-langevin-sampling`），其带 Metropolis 校正的版本将在练习 :exref:`ex_mdl-bayesian-computation-mala` 中展开。
 
 <!--en:90c551e8-->
 ## 变分推断
@@ -374,25 +374,25 @@ Hastings :cite:`Hastings.1970` 将该法则推广到非对称提议：在密度�
 **证明**。略去与 $q$ 无关的常数，$D_{\textrm{KL}}(q\|p)=-\sum_j\log s_j+\tfrac12\mathbb{E}_q[(\boldsymbol\theta-\boldsymbol\mu)^\top\boldsymbol\Lambda(\boldsymbol\theta-\boldsymbol\mu)]$。因为在 $q$ 下各坐标相互独立（均值 $m_j$、方差 $s_j^2$），波动中的所有交叉项期望均为零，留下 $\sum_j\Lambda_{jj}s_j^2+(\mathbf m-\boldsymbol\mu)^\top\boldsymbol\Lambda(\mathbf m-\boldsymbol\mu)$。由于 $\boldsymbol\Lambda$ 正定，关于 $\mathbf m$ 的二次型在 $\mathbf m=\boldsymbol\mu$ 处取极小值；令关于 $s_j$ 的导数为零（$-1/s_j+\Lambda_{jj}s_j=0$）得 $s_j^2=1/\Lambda_{jj}$。当 $d=2$ 时，求 $2\times2$ 协方差矩阵之逆得 $1/\Lambda_{jj}=\sigma_j^2(1-\rho^2)$，其中 $\sigma_j$ 为边缘标准差。$\blacksquare$
 
 <!--en:863a0819-->
-对角高斯无法旋转主轴去对齐相关的后验，而在反向 KL 下溢出到低密度角落会招致高昂惩罚，因此它收缩到穿过后验的条件切片宽度，而非完整边缘宽度（:numref:`fig_mdl-prob-bayes-mean-field`）。注意，这种收缩专门源于“因式分解族 + 反向 KL”的组合：用完全相同的 ELBO 目标对高斯目标拟合全协方差高斯可以零误差还原它。在我们的 逻辑回归算例中，$\rho=-0.86$，因此命题预测平均场标准差大约只有真实边缘标准差的 $\sqrt{1-0.86^2}=0.51$ 倍——几乎窄了一半。
+对角高斯无法旋转主轴去对齐相关的后验，而在反向 KL 下溢出到低密度角落会招致高昂惩罚，因此它收缩到穿过后验的条件切片宽度，而非完整边缘宽度（:numref:`fig_mdl-prob-bayes-mean-field`）。注意，这种收缩专门源于“因式分解族 + 反向 KL”的组合：用完全相同的 ELBO 目标对高斯目标拟合全协方差高斯可以零误差还原它。在我们的逻辑回归算例中，$\rho=-0.86$，因此命题预测平均场标准差大约只有真实边缘标准差的 $\sqrt{1-0.86^2}=0.51$ 倍——几乎窄了一半。
 
 <!--en:6e36d1c7-->
 ![对标准差为 $(1,0.5)$、相关系数为 $\rho=-0.85$ 的相关高斯后验拟合的对角高斯，以 2 倍标准差椭圆绘出。因为因式分解族无法倾斜，反向 KL（橙色）收缩到条件宽度，即边缘标准差的 $\sqrt{1-\rho^2}\approx0.53$ 倍；前向 KL（绿色）保留边缘宽度，但溢出到了低密度区域。](../img/mdl-prob-bayes-mean-field.svg)
 
 <!--en:dc890e46-->
-下面通过数值实验检验这一预测。我们从 Laplace 近似起步，用 :eqref:`eq_mdl-bayes-vi-gradients` 运行 3,000 步随机梯度上升，每步采用 256 个重参数化抽样，学习率按 $1/\sqrt t$ 衰减。对最后 1,000 步迭代取平均以平滑优化噪声，再将拟合出的标准差与由网格相关系数 $\rho$ 给出的命题预测直接对比。
+下面通过数值实验检验这一预测。我们从拉普拉斯近似起步，用 :eqref:`eq_mdl-bayes-vi-gradients` 运行 3,000 步随机梯度上升，每步采用 256 个重参数化抽样，学习率按 $1/\sqrt t$ 衰减。对最后 1,000 步迭代取平均以平滑优化噪声，再将拟合出的标准差与由网格相关系数 $\rho$ 给出的命题预测直接对比。
 
 <!--en:d364ff39-->
-平均场均值落在网格均值约十分之一个后验标准差之内，而其标准差则收缩到了真实宽度的一半左右，与解析预测（$0.54$ 与 $0.25$）吻合至 $2\%$ 以内。优化器已干净收敛，剩余差异完全来自过于受限的变分族。更丰富的分布族（如全协方差高斯、混合分布或归一化流）以更高的计算代价弥合这一差距。请牢记，ELBO 收敛只证实了优化已在*所选分布族内部*完成，单靠它绝不能保证该分布族真正贴合后验。
+平均场均值落在网格均值约十分之一个后验标准差之内，而其标准差则收缩到了真实宽度的一半左右，与解析预测（$0.54$ 与 $0.25$）吻合至 $2\%$ 以内。优化器已干净收敛，剩余差异完全来自过于受限的变分族。更丰富的分布族（如全协方差高斯、混合分布或归一化流）以更高的计算代价弥合这一差距。牢记，ELBO 收敛只证实了优化已在*所选分布族内部*完成，单靠它绝不能保证该分布族真正贴合后验。
 
 <!--en:d6c685d9-->
 ## 方法比较
 
 <!--en:b6570dc9-->
-现在，我们对完全相同的后验有了四种不同的近似。下面用一张图将它们在斜率 $\theta_1$ 的边缘密度上并排对比：精确网格曲线、Laplace 与平均场高斯分布，以及 Metropolis 样本直方图。
+现在，我们对完全相同的后验有了四种不同的近似。下面用一张图将它们在斜率 $\theta_1$ 的边缘密度上并排对比：精确网格曲线、拉普拉斯近似与平均场高斯分布，以及 Metropolis 样本直方图。
 
 <!--en:9720b015-->
-Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace 曲线以众数为中心，位于真实均值左侧，且略显偏窄。平均场高斯分布的宽度大约只有精确边缘分布的一半，而且按构造给出的相关性为零，而真实值为 $\rho=-0.86$。
+Metropolis 直方图忠实地追踪了精确后验，包括其偏度。拉普拉斯曲线以众数为中心，位于真实均值左侧，且略显偏窄。平均场高斯分布的宽度大约只有精确边缘分布的一半，而且按构造给出的相关性为零，而真实值为 $\rho=-0.86$。
 
 <!--en:6d216921-->
 | 方法 | 表示形式 | 主要诊断指标 | 典型失效模式 |
@@ -401,7 +401,7 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 | 网格 | 格点上的加权点 | 网格边缘的概率质量 | $d$ 维下的代价为 $m^d$ |
 
 <!--en:0a3449ff-->
-| Laplace | 众数处的单个高斯分布 | 与样本对比 | 偏度、尾部、边界、其他众数 |
+| 拉普拉斯近似 | 众数处的单个高斯分布 | 与样本对比 | 偏度、尾部、边界、其他众数 |
 
 <!--en:ae394a3e-->
 | 拒绝采样 | 独立精确抽样 | 接受率 | 接受率按 $n^{-d/2}$ 下降；需要上界 $M$ |
@@ -416,52 +416,52 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 | 变分推断 | 分布族中的优化成员 | 与样本对比 | 分布族过窄；分解形式 $q$ 过于自信 |
 
 <!--en:9ca29cf6-->
-在实践中应选用哪种方法？如果只有寥寥几个参数，就用网格法。对于光滑的单峰后验，Laplace 近似能给出快速的初步结果和优良的起始提议。当期望计算需要可靠的误差棒时，应使用配合三项诊断指标的 MCMC。当后验近似必须嵌入更大的优化循环中时，变分推断表现出色，但要记住分解族会低估不确定性。由于两种高斯近似都不具备自洽的精度检查机制，只要条件允许，都应借助采样器加以验证。
+在实践中应选用哪种方法？如果只有寥寥几个参数，就用网格法。对于光滑的单峰后验，拉普拉斯近似能给出快速的初步结果和优良的起始提议。当期望计算需要可靠的误差棒时，应使用配合三项诊断指标的 MCMC。当后验近似必须嵌入更大的优化循环中时，变分推断表现出色，但要记住分解族会低估不确定性。由于两种高斯近似都不具备自洽的精度检查机制，只要条件允许，都应借助采样器加以验证。
 
 <!--en:0793fe94-->
-关于可扩展性，我们应当实事求是：这四种方法都无法直接干净地扩展到大型神经网络的完整参数后验。随着维度升高，重要性权重会坍缩，随机游走 MCMC 每获得一次独立抽样所需的步数会不断攀升，完整 Hessian 矩阵有 $d^2$ 个元素，而平均场 $q$ 会按前文推导的相关系数因子低估不确定性。更棘手的是，神经网络的架构对称性会为隐藏单元的每一种排列和符号翻转复制出相同的后验众数（练习 :exref:`ex_mdl-bayesian-computation-two-modes`）。
+关于可扩展性，我们应当实事求是：这四种方法都无法直接干净地扩展到大型神经网络的完整参数后验。随着维度升高，重要性权重会坍缩，随机游走 MCMC 每获得一次独立抽样所需的步数会不断攀升，完整海森矩阵有 $d^2$ 个元素，而平均场 $q$ 会按前文推导的相关系数因子低估不确定性。更棘手的是，神经网络的架构对称性会为隐藏单元的每一种排列和符号翻转复制出相同的后验众数（练习 :exref:`ex_mdl-bayesian-computation-two-modes`）。
 
 <!--en:2a594ba3-->
-对于大型网络，回答本节开篇问题的最常用方案比这四种方法都要简单：从不同的随机初始化出发多次训练同一网络，并对预测概率取平均。这种*深度集成*（deep ensemble）:cite:`Lakshminarayanan.Pritzel.Blundell.2017` 是后验预测 :eqref:`eq_mdl-bayes-predictive` 的粗略 蒙特卡洛 估计，用若干独立训练的网络充当后验抽样。每次运行都会落入不同的众数，因此取平均能够覆盖多个众数，这是单一 Laplace 或平均场拟合所做不到的。在各成员意见分歧的地方（通常远离训练数据），平均预测的置信度会随之降低。然而，这些成员并非真正的后验样本，也没有任何保证说明应当给它们赋予相等的权重。它们的误差同样存在相关性，因此增加成员数量的收益存在上限：若成员间两两相关性为 $\rho$，平均结果的方差永远不会低于单个成员方差的 $\rho$ 倍（:numref:`sec_mdl-joint-distributions` 中的练习 :exref:`ex_mdl-random-variables-using-textrmvar-x-y`）。
+对于大型网络，回答本节开篇问题的最常用方案比这四种方法都要简单：从不同的随机初始化出发多次训练同一网络，并对预测概率取平均。这种*深度集成*（deep ensemble）:cite:`Lakshminarayanan.Pritzel.Blundell.2017` 是后验预测 :eqref:`eq_mdl-bayes-predictive` 的粗略蒙特卡洛估计，用若干独立训练的网络充当后验抽样。每次运行都会落入不同的众数，因此取平均能够覆盖多个众数，这是单一拉普拉斯近似或平均场拟合所做不到的。在各成员意见分歧的地方（通常远离训练数据），平均预测的置信度会随之降低。然而，这些成员并非真正的后验样本，也没有任何保证说明应当给它们赋予相等的权重。它们的误差同样存在相关性，因此增加成员数量的收益存在上限：若成员间两两相关性为 $\rho$，平均结果的方差永远不会低于单个成员方差的 $\rho$ 倍（:numref:`sec_mdl-joint-distributions` 中的练习 :exref:`ex_mdl-random-variables-using-textrmvar-x-y`）。
 
 <!--en:b69318d0-->
-尽管如此，每当分布仅在相差一个归一化常数的意义下已知时，本节的核心思想仍会反复出现在深度学习中。证据下界用于训练变分自编码器 :cite:`Kingma.Welling.2014`（:numref:`sec_diffusion-latent`，其中编码器网络输出 $q$）以及离散扩散模型（:numref:`sec_diffusion-discrete`）。重要性权重与有效样本量使策略梯度方法能够复用历史轨迹（:numref:`sec_ppo`）。而去掉接受–拒绝步骤的梯度引导提议，则演变为驱动基于得分的生成模型的 Langevin 采样器（:numref:`sec_diffusion-denoising`）。最后，每种采样方法返回的都是有限次抽样的经验均值；下一节将探讨当抽样相互独立时，这类有限样本均值会以多高的紧密程度集中在期望附近。
+尽管如此，每当分布仅在相差一个归一化常数的意义下已知时，本节的核心思想仍会反复出现在深度学习中。证据下界用于训练变分自编码器 :cite:`Kingma.Welling.2014`（:numref:`sec_diffusion-latent`，其中编码器网络输出 $q$）以及离散扩散模型（:numref:`sec_diffusion-discrete`）。重要性权重与有效样本量使策略梯度方法能够复用历史轨迹（:numref:`sec_ppo`）。而去掉接受–拒绝步骤的梯度引导提议，则演变为驱动基于得分的生成模型的朗之万采样器（:numref:`sec_diffusion-denoising`）。最后，每种采样方法返回的都是有限次抽样的经验均值；下一节将探讨当抽样相互独立时，这类有限样本均值会以多高的紧密程度集中在期望附近。
 
 <!--en:30ac03ff-->
 ## 小结
 
 <!--en:8a485d4e-->
-将模型训练到单个参数向量，相当于把这个点估计当成确切已知的真值。在远离训练数据的区域，合理的参数向量之间可能相差数个数量级，而在后验预测中对它们取平均，可能会把稀有事件的概率改变好几倍。计算这种平均需要对仅知其未归一化形式的后验求积分。本节介绍的四种方法都通过仅使用归一化常数会相互抵消的比值或差值来绕过这一未知常数：众数处的局部曲率（Laplace）、密度比 $\widetilde p/q$（拒绝采样与重要性采样）、接受率 $\widetilde p(\boldsymbol\theta')/\widetilde p(\boldsymbol\theta)$（Metropolis–Hastings），以及与反向 KL 散度仅差一个常数的优化目标（变分推断）。采样器自带诊断指标（重要性采样的权重 ESS，以及 MCMC 的分裂 $\widehat R$、自相关时间 $\kappa$ 和 MCSE），而高斯近似则必须通过样本加以检验。尽管完整贝叶斯推断对大型神经网络而言仍然难以处理，每当面对未归一化分布时，证据下界、重要性权重和 Langevin 动力学仍将在全书中反复出现。
+将模型训练到单个参数向量，相当于把这个点估计当成确切已知的真值。在远离训练数据的区域，合理的参数向量之间可能相差数个数量级，而在后验预测中对它们取平均，可能会把稀有事件的概率改变好几倍。计算这种平均需要对仅知其未归一化形式的后验求积分。本节介绍的四种方法都通过仅使用归一化常数会相互抵消的比值或差值来绕过这一未知常数：众数处的局部曲率（拉普拉斯近似）、密度比 $\widetilde p/q$（拒绝采样与重要性采样）、接受率 $\widetilde p(\boldsymbol\theta')/\widetilde p(\boldsymbol\theta)$（Metropolis–Hastings），以及与反向 KL 散度仅差一个常数的优化目标（变分推断）。采样器自带诊断指标（重要性采样的权重 ESS，以及 MCMC 的分裂 $\widehat R$、自相关时间 $\kappa$ 和 MCSE），而高斯近似则必须通过样本加以检验。尽管完整贝叶斯推断对大型神经网络而言仍然难以处理，每当面对未归一化分布时，证据下界、重要性权重和朗之万动力学仍将在全书中反复出现。
 
 <!--en:2294243a-->
 ## 练习
 
 <!--en:5840c830-->
 1. **Metropolis–Hastings 接受概率**。接受概率 :eqref:`eq_mdl-bayes-mh` 能将任意提议转化为以该后验为目标分布的马尔可夫链。
-    1. 在连续状态空间上，转移核包含密度部分 $g(\boldsymbol\theta'\mid\boldsymbol\theta)\alpha(\boldsymbol\theta,\boldsymbol\theta')$ 以及当前状态 $\boldsymbol\theta$ 处的原子（质量为 $r(\boldsymbol\theta)=1-\int g(\boldsymbol\theta'\mid\boldsymbol\theta)\alpha(\boldsymbol\theta,\boldsymbol\theta')\,d\boldsymbol\theta'$，即拒绝概率）。请考虑该原子项，证明后验分布是平稳分布。*提示*：该原子项对一步之后在 $\boldsymbol\theta'$ 处的密度贡献为 $\pi(\boldsymbol\theta')r(\boldsymbol\theta')$。
+    1. 在连续状态空间上，转移核包含密度部分 $g(\boldsymbol\theta'\mid\boldsymbol\theta)\alpha(\boldsymbol\theta,\boldsymbol\theta')$ 以及当前状态 $\boldsymbol\theta$ 处的原子（质量为 $r(\boldsymbol\theta)=1-\int g(\boldsymbol\theta'\mid\boldsymbol\theta)\alpha(\boldsymbol\theta,\boldsymbol\theta')\,d\boldsymbol\theta'$，即拒绝概率）。计入该原子项，证明后验分布是平稳分布。*提示*：该原子项对一步之后在 $\boldsymbol\theta'$ 处的密度贡献为 $\pi(\boldsymbol\theta')r(\boldsymbol\theta')$。
     1. 独立采样器无论当前状态如何都提出 $\boldsymbol\theta'\sim q$。证明其接受概率为 $\min(1,w(\boldsymbol\theta')/w(\boldsymbol\theta))$，其中 $w$ 是 :eqref:`eq_mdl-bayes-importance` 中的重要性权重。当马尔可夫链到达一个权重远大于典型提议权重的状态后，会发生什么？
-    1. Barker 规则以概率 $\widetilde p(\boldsymbol\theta')/(\widetilde p(\boldsymbol\theta)+\widetilde p(\boldsymbol\theta'))$ 接受对称提议。证明它满足细致平衡条件。写出它在正文二状态链上的转移矩阵，并证明 Metropolis 链从两个状态出发的移动频率都更高。对于二状态链，状态任意函数的自相关函数为 $\rho_k=\lambda^k$，其中 $\lambda$ 是转移矩阵的第二特征值。分别计算两种规则下的 $\lambda$ 和 $\kappa=(1+\lambda)/(1-\lambda)$。在相同步数下，哪一种给出的 蒙特卡洛 误差更小？*提示*：Barker 规则的非对角元素为 $3/4$ 和 $1/4$，而 Metropolis 规则为 $1$ 和 $1/3$。
+    1. Barker 规则以概率 $\widetilde p(\boldsymbol\theta')/(\widetilde p(\boldsymbol\theta)+\widetilde p(\boldsymbol\theta'))$ 接受对称提议。证明它满足细致平衡条件。写出它在正文二状态链上的转移矩阵，并证明 Metropolis 链从两个状态出发的移动频率都更高。对于二状态链，状态任意函数的自相关函数为 $\rho_k=\lambda^k$，其中 $\lambda$ 是转移矩阵的第二特征值。分别计算两种规则下的 $\lambda$ 和 $\kappa=(1+\lambda)/(1-\lambda)$。在相同步数下，哪一种给出的蒙特卡洛误差更小？*提示*：Barker 规则的非对角元素为 $3/4$ 和 $1/4$，而 Metropolis 规则为 $1$ 和 $1/3$。
    :exlabel:`ex_mdl-bayesian-computation-mh-acceptance`
 
 <!--en:dbfc9132-->
 1. [code] **提议尺度**。函数 `run_chains` 将 `laplace_cov` 的 Cholesky 因子乘以一个尺度因子（正文中取 $1.1$）。
     1. 在 $\{0.05,0.2,0.5,1.1,1.7,2.4,3,10\}$ 上扫描该尺度，保持每条链 12,000 步及相同的预热期。对每个取值，记录接受率、分裂 $\widehat R$，以及 `chain_ess` 的最小 ESS 除以四条链总共 $48{,}000$ 次对数联合密度求值的比值。绘制每次求值的 ESS 随接受率变化的曲线。在哪个接受率区间内，每次求值的 ESS 保持在最大值的二分之一以内？
-    1. 对于 $d$ 维标准高斯目标分布与提议 $\mathcal N(\boldsymbol\theta,(\ell^2/d)\mathbf I)$，:citet:`Roberts.Gelman.Gilks.1997` 证明当 $d\to\infty$ 时，效率在 $\ell\approx2.38$ 处达到最大，此时接受率约为 $0.234$。逻辑回归后验接近其 Laplace 近似，因此 Cholesky 因子使其近似标准化。这一结论对 $d=2$ 建议多大的尺度？你扫描得到的最优尺度及其接受率与之相比如何？
+    1. 对于 $d$ 维标准高斯目标分布与提议 $\mathcal N(\boldsymbol\theta,(\ell^2/d)\mathbf I)$，:citet:`Roberts.Gelman.Gilks.1997` 证明当 $d\to\infty$ 时，效率在 $\ell\approx2.38$ 处达到最大，此时接受率约为 $0.234$。逻辑回归后验接近其拉普拉斯近似，因此 Cholesky 因子使其近似标准化。这一结论对 $d=2$ 建议多大的尺度？你扫描得到的最优尺度及其接受率与之相比如何？
     1. 正文中的哪些诊断指标会标记尺度为 $0.05$ 的运行？接受率是其中之一吗？该次运行得到的后验均值与网格均值相差多少（以自身的 MCSE 为单位）？
    :exlabel:`ex_mdl-bayesian-computation-proposal-scale`
 
 <!--en:b3a197bb-->
-1. **Laplace 近似与参数化**。一枚硬币抛出了 9 次正面和 4 次反面。在均匀先验下，正面概率 $\theta$ 的后验分布为 $\mathrm{Beta}(10,5)$，均值为 $2/3$，标准差为 $0.118$，中心 $95\%$ 区间为 $[0.419,0.872]$。
-    1. 正文中在参数 $\theta$ 下计算的 Laplace 近似 :eqref:`eq_mdl-bayes-laplace` 均值为 $9/13$，标准差为 $0.128$。请给出其中心 $95\%$ 区间，以及它落在 $[0,1]$ 之外的概率。
-    1. 在对数几率 $\eta=\log(\theta/(1-\theta))$ 下，由于 Jacobian 行列式 $d\theta/d\eta=\theta(1-\theta)$ 为正反两面各增加了一次计数，后验密度正比于 $\operatorname{sigmoid}(\eta)^{10}(1-\operatorname{sigmoid}(\eta))^5$。证明其众数为 $\eta=\log2$，计算该处对数密度的曲率，并将该 Laplace 近似的中心 $95\%$ 区间映射回 $\theta$。
-    1. 这两种近似中哪一种更接近精确后验？为什么 Laplace 近似依赖于参数化方式，而诸如 $\theta>1/2$ 这类事件的精确后验概率却不依赖？
+1. **拉普拉斯近似与参数化**。一枚硬币抛出了 9 次正面和 4 次反面。在均匀先验下，正面概率 $\theta$ 的后验分布为 $\mathrm{Beta}(10,5)$，均值为 $2/3$，标准差为 $0.118$，中心 $95\%$ 区间为 $[0.419,0.872]$。
+    1. 正文中在参数 $\theta$ 下计算的拉普拉斯近似 :eqref:`eq_mdl-bayes-laplace` 均值为 $9/13$，标准差为 $0.128$。给出其中心 $95\%$ 区间，以及它落在 $[0,1]$ 之外的概率。
+    1. 在对数几率 $\eta=\log(\theta/(1-\theta))$ 下，由于雅可比行列式 $d\theta/d\eta=\theta(1-\theta)$ 为正反两面各增加了一次计数，后验密度正比于 $\operatorname{sigmoid}(\eta)^{10}(1-\operatorname{sigmoid}(\eta))^5$。证明其众数为 $\eta=\log2$，计算该处对数密度的曲率，并将该拉普拉斯近似的中心 $95\%$ 区间映射回 $\theta$。
+    1. 这两种近似中哪一种更接近精确后验？为什么拉普拉斯近似依赖于参数化方式，而诸如 $\theta>1/2$ 这类事件的精确后验概率却不依赖？
    :exlabel:`ex_mdl-bayesian-computation-laplace-parameterization`
 
 <!--en:66c19aae-->
-1. [code] **缓和预测**。● 在 Laplace 近似 :eqref:`eq_mdl-bayes-laplace` 下，测试输入 $\mathbf z_\star=(1,x_\star)^\top$ 处的对数几率 $a=\mathbf z_\star^\top\boldsymbol\theta$ 服从高斯分布，均值为 $\mu_a=\mathbf z_\star^\top\boldsymbol\theta_{\mathrm{MAP}}$，方差为 $s_a^2=\mathbf z_\star^\top\mathbf H^{-1}\mathbf z_\star$。借助 probit 近似 $\operatorname{sigmoid}(a)\approx\Phi(\lambda a)$（其中 $\lambda^2=\pi/8$，$\Phi$ 为标准正态 CDF），预测积分 :eqref:`eq_mdl-bayes-predictive` 可以写成闭式解 :cite:`MacKay.1992`。
-    1. 证明对 $a\sim\mathcal N(\mu_a,s_a^2)$，有 $\mathbb{E}[\Phi(\lambda a)]=\Phi\bigl(\lambda\mu_a/\sqrt{1+\lambda^2s_a^2}\bigr)$。*提示*：将 $\Phi(\lambda a)$ 写成 $P(U\le\lambda a)$，其中 $U$ 是独立的标准正态变量。由此推出缓和预测 $\operatorname{sigmoid}\bigl(\mu_a/\sqrt{1+\pi s_a^2/8}\bigr)$ 介于 $\operatorname{sigmoid}(\mu_a)$ 与 $1/2$ 之间。
+1. [code] **缓和预测**。● 在拉普拉斯近似 :eqref:`eq_mdl-bayes-laplace` 下，测试输入 $\mathbf z_\star=(1,x_\star)^\top$ 处的对数几率 $a=\mathbf z_\star^\top\boldsymbol\theta$ 服从高斯分布，均值为 $\mu_a=\mathbf z_\star^\top\boldsymbol\theta_{\mathrm{MAP}}$，方差为 $s_a^2=\mathbf z_\star^\top\mathbf H^{-1}\mathbf z_\star$。借助 probit 近似 $\operatorname{sigmoid}(a)\approx\Phi(\lambda a)$（其中 $\lambda^2=\pi/8$，$\Phi$ 为标准正态分布 CDF），预测积分 :eqref:`eq_mdl-bayes-predictive` 可以写成闭式解 :cite:`MacKay.1992`。
+    1. 证明对 $a\sim\mathcal N(\mu_a,s_a^2)$，有 $\mathbb{E}[\Phi(\lambda a)]=\Phi\bigl(\lambda\mu_a/\sqrt{1+\lambda^2s_a^2}\bigr)$。*提示*：将 $\Phi(\lambda a)$ 写成 $P(U\le\lambda a)$，其中 $U$ 独立服从标准正态分布。由此推出缓和预测 $\operatorname{sigmoid}\bigl(\mu_a/\sqrt{1+\pi s_a^2/8}\bigr)$ 介于 $\operatorname{sigmoid}(\mu_a)$ 与 $1/2$ 之间。
     1. 使用 `theta_map` 和 `laplace_cov` 计算 $x_\star\in\{-3,2,7\}$ 处的缓和预测，并与程序打印出的代入值和后验预测值比较。
-    1. 在相同输入处计算三个量：代入预测 $\operatorname{sigmoid}(\mathbf z_\star^\top\boldsymbol\theta_{\mathrm{MAP}})$、后验均值处的预测 $\operatorname{sigmoid}(\mathbf z_\star^\top\mathbb{E}[\boldsymbol\theta\mid\mathcal D])$，以及后验预测 $\mathbb{E}[\operatorname{sigmoid}(\mathbf z_\star^\top\boldsymbol\theta)\mid\mathcal D]$。从众数到均值、从均值到平均这两步中，哪一步将预测推离 $1/2$，哪一步将其拉向该值？为什么两步在 $x_\star=2$ 处都很小，而在 $x_\star=-3$ 或 $x_\star=7$ 处却不小？这对使用 Laplace 近似来缓和过度自信预测意味着什么？
+    1. 在相同输入处计算三个量：代入预测 $\operatorname{sigmoid}(\mathbf z_\star^\top\boldsymbol\theta_{\mathrm{MAP}})$、后验均值处的预测 $\operatorname{sigmoid}(\mathbf z_\star^\top\mathbb{E}[\boldsymbol\theta\mid\mathcal D])$，以及后验预测 $\mathbb{E}[\operatorname{sigmoid}(\mathbf z_\star^\top\boldsymbol\theta)\mid\mathcal D]$。从众数到均值、从均值到平均这两步中，哪一步将预测推离 $1/2$，哪一步将其拉向该值？为什么两步在 $x_\star=2$ 处都很小，而在 $x_\star=-3$ 或 $x_\star=7$ 处却不小？这对使用拉普拉斯近似来缓和过度自信预测意味着什么？
    :exlabel:`ex_mdl-bayesian-computation-moderated-predictions`
 
 <!--en:c3417d5d-->
@@ -473,44 +473,44 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
        而当 $s_q^2\le s_p^2/2$ 时该比值为无穷大。当 $\mu=\nu$ 时，哪个 $r$ 使该比值最小？
     1. 用具有网格均值和标准差的独立高斯分布近似后验（忽略相关性），使比值按坐标分解。预测 20,000 次先验提议抽样的 ESS，并与打印值比较。对 $\tau=0.5$ 和 $\tau=10$ 的先验提议重复这一过程：在模型代码单元中将 `prior_var` $=\tau^2$，重新运行至重要性采样单元，对比预测值与实测值。公式中的哪一因子导致过窄的先验成为糟糕的提议，哪一因子又导致过宽的先验成为糟糕的提议？
     1. 在同一近似下，对于你的运行结果，提议 $\mathcal N(\boldsymbol\theta_{\mathrm{MAP}},0.3\,\mathbf I)$ 在哪些坐标上具有无穷大的权重方差？以 5,000 次抽样运行十次，记录 ESS、最大归一化权重和估计的后验均值。为什么单次运行得出看似合理的估计值，并不能证明提议是合适的？
-    1. 从先验进行拒绝采样时，以概率 $L(\boldsymbol\theta)/\max L$ 保留抽样，其中 $L$ 是似然函数，$\max L$ 是其在最大似然估计处的取值（对线性可分数据，为其上确界 1）。分别在你的数据集和样本量扩大十倍的数据集上测量接受率。从后验体积的角度解释接受率随 $n$ 的衰减，并将其与同一先验下重要性采样的 ESS 比例相比较。
+    1. 从先验做拒绝采样时，以概率 $L(\boldsymbol\theta)/\max L$ 保留抽样，其中 $L$ 是似然函数，$\max L$ 是其在最大似然估计处的取值（对线性可分数据，为其上确界 1）。分别在你的数据集和样本量扩大十倍的数据集上测量接受率。从后验体积的角度解释接受率随 $n$ 的衰减，并将其与同一先验下重要性采样的 ESS 比例相比较。
    :exlabel:`ex_mdl-bayesian-computation-weight-ess`
 
 <!--en:36facba3-->
 1. [code] **估计证据**。● 设 $q$ 为归一化提议，令 $w=p(\mathcal D,\boldsymbol\theta)/q(\boldsymbol\theta)$，并对独立抽样 $\boldsymbol\theta_s\sim q$ 定义 $\hat Z_N=\frac1N\sum_{s=1}^Nw(\boldsymbol\theta_s)$。
     1. 证明 $\hat Z_N$ 是 $p(\mathcal D)$ 的无偏估计，且 $\mathbb{E}[\log\hat Z_N]\le\log p(\mathcal D)$。证明 $\mathbb{E}[\log\hat Z_1]$ 正是 $q$ 的 ELBO :eqref:`eq_mdl-bayes-vi-elbo`，且 $\mathbb{E}[\log\hat Z_N]$ 随 $N$ 单调不减 :cite:`Burda.Grosse.Salakhutdinov.2016`。
-    1. 函数 `log_joint` 省略了二维先验的归一化常数 $-\log(2\pi\tau^2)$。补上该常数，并用三种方式计算 $\log p(\mathcal D)$：将网格上的密度求和并乘以网格单元面积、用 5,000 次 Laplace 提议抽样计算 $\hat Z_N$，以及用 Laplace 证据公式 $\log\widetilde p(\boldsymbol\theta_{\mathrm{MAP}})+\log2\pi-\tfrac12\log\det\mathbf H$。Laplace 对 $p(\mathcal D)$ 的估计会偏低几个百分点（在 $\log p(\mathcal D)$ 上约低 $0.04$）。网格单元中看到的哪一后验特征解释了这一符号方向？
-    1. 分别用 $10^5$ 次抽样估计 Laplace 近似与平均场拟合的 ELBO，并报告各自估计的 MCSE。由 :eqref:`eq_mdl-bayes-elbo-gap`，$\log p(\mathcal D)$ 与 $q$ 的 ELBO 之差等于 $D_{\textrm{KL}}(q\|p(\cdot\mid\mathcal D))$。按这一散度比较两个高斯近似。
+    1. 函数 `log_joint` 省略了二维先验的归一化常数 $-\log(2\pi\tau^2)$。补上该常数，并用三种方式计算 $\log p(\mathcal D)$：将网格上的密度求和并乘以网格单元面积、用 5,000 次拉普拉斯提议抽样计算 $\hat Z_N$，以及用拉普拉斯证据公式 $\log\widetilde p(\boldsymbol\theta_{\mathrm{MAP}})+\log2\pi-\tfrac12\log\det\mathbf H$。拉普拉斯近似对 $p(\mathcal D)$ 的估计会偏低几个百分点（在 $\log p(\mathcal D)$ 上约低 $0.04$）。网格单元中看到的哪一后验特征解释了这一符号方向？
+    1. 分别用 $10^5$ 次抽样估计拉普拉斯近似与平均场拟合的 ELBO，并报告各自估计的 MCSE。由 :eqref:`eq_mdl-bayes-elbo-gap`，$\log p(\mathcal D)$ 与 $q$ 的 ELBO 之差等于 $D_{\textrm{KL}}(q\|p(\cdot\mid\mathcal D))$。按这一散度比较两个高斯近似。
    :exlabel:`ex_mdl-bayesian-computation-evidence`
 
 <!--en:7397c8b0-->
 1. [code] **双峰后验**。● 按 $y_i\sim\mathcal N(\theta^2,1)$（真值 $\theta=1$）抽取 50 个观测值，对 $\theta$ 施加先验 $\mathcal N(0,4)$。似然函数仅通过 $\theta^2$ 依赖 $\theta$，正如同 $\tanh$ 隐藏单元的输入权重、偏置和输出权重同时翻转符号时神经网络损失不变一样。因此后验在 $\theta\mapsto-\theta$ 下是对称的。
     1. 在一维网格上计算后验分布。报告 $\mathbb{E}[\theta\mid\mathcal D]$、$\mathbb{E}[\theta^2\mid\mathcal D]$，以及 $\theta=0$ 处后验密度与众数处后验密度的比值。
     1. 证明最小化前向散度 $D_{\textrm{KL}}(p\|q)$ 的高斯分布与 $p$ 具有相同的均值和方差。对于当前后验，该高斯分布把众数放在何处？该点在 $p$ 下有多合理？
-    1. 拟合三种局部近似：正众数处的 Laplace 近似、从 $m=0.5$ 出发通过变分单元 ELBO 上升拟合的一维高斯分布，以及从 $\theta\in\{0.5,1,1.5,2\}$ 出发、提议标准差为 $0.2$ 的四条 Metropolis 链。随后改从 $\theta\in\{-2,-0.5,0.5,2\}$ 重新运行这四条链。哪些方法只报告了单个众数？对于每次运行，哪些诊断指标（链的分裂 $\widehat R$ 与 ESS，变分拟合的 ELBO）暴露了这一问题？
+    1. 拟合三种局部近似：正众数处的拉普拉斯近似、从 $m=0.5$ 出发通过变分单元 ELBO 上升拟合的一维高斯分布，以及从 $\theta\in\{0.5,1,1.5,2\}$ 出发、提议标准差为 $0.2$ 的四条 Metropolis 链。随后改从 $\theta\in\{-2,-0.5,0.5,2\}$ 重新运行这四条链。哪些方法只报告了单个众数？对于每次运行，哪些诊断指标（链的分裂 $\widehat R$ 与 ESS，变分拟合的 ELBO）暴露了这一问题？
     1. 单峰近似仍然能正确估计哪些后验期望？具有 $h$ 个 $\tanh$ 隐藏单元的网络对每个单元都有本题的符号翻转对称性，此外还有隐藏单元的 $h!$ 种排列（练习 :exref:`ex_mdl-maximum-likelihood-relu-symmetries`）。在各向同性高斯先验下，其后验中一个众数有多少个等价副本？这对用本节任一方法近似神经网络后验有何启示？
    :exlabel:`ex_mdl-bayesian-computation-two-modes`
 
 <!--en:c17f3a86-->
-1. [code] **逻辑回归后验的尾部**。●● 重要性采样的中心极限定理要求权重具有有限二阶矩。重要性单元中的 Laplace 提议通常能达到很高的 ESS。全题中，设后验 :eqref:`eq_mdl-bayes-logistic-posterior` 中的先验方差为 $\tau^2=$ `prior_var` $=4$。
+1. [code] **逻辑回归后验的尾部**。●● 重要性采样的中心极限定理要求权重具有有限二阶矩。重要性单元中的拉普拉斯提议通常能达到很高的 ESS。全题中，设后验 :eqref:`eq_mdl-bayes-logistic-posterior` 中的先验方差为 $\tau^2=$ `prior_var` $=4$。
     1. 固定单位向量 $\mathbf v$，令 $\boldsymbol\theta=t\mathbf v$。证明当 $t\to\infty$ 时，:eqref:`eq_mdl-bayes-logistic-posterior` 中的对数似然等于 $-c(\mathbf v)t+O(1)$，其中 $c(\mathbf v)$ 是所有满足 $y_i=1$ 且 $\mathbf z_i^\top\mathbf v<0$，或 $y_i=0$ 且 $\mathbf z_i^\top\mathbf v>0$ 的观测上 $|\mathbf z_i^\top\mathbf v|$ 之和。对于哪些数据集，对任意 $\mathbf v$ 都有 $c(\mathbf v)>0$？
-    1. 由此推出：当高斯提议 $\mathcal N(\mathbf m,\mathbf S)$ 的矩阵 $\mathbf S$ 存在小于 $\tau^2/2$ 的特征值时，$\mathbb{E}_q[w^2]=\infty$；而当 $\mathbf S$ 的所有特征值都大于 $\tau^2/2$ 时，$\mathbb{E}_q[w^2]<\infty$。重要性单元中的两个提议哪一个具有有限方差的权重？将此结论与把后验近似为高斯分布时练习 :exref:`ex_mdl-bayesian-computation-weight-ess`a 公式对 Laplace 提议给出的结论作比较。
-    1. 沿 `laplace_cov` 的每个特征向量在两个方向上，找出从 $\boldsymbol\theta_{\mathrm{MAP}}$ 出发使 $\widetilde p^2/q$ 超过其在 $\boldsymbol\theta_{\mathrm{MAP}}$ 处取值所需的马氏距离。单次 Laplace 提议抽样落到那么远的概率有多大？请据此调和你刚才的结论与程序打印出的 ESS。
-    1. :citet:`Geweke.1989` 在后验众数处用多元 Student-$t$ 近似构造重要性密度。使用自由度为 $3$、位置为 $\boldsymbol\theta_{\mathrm{MAP}}$、尺度矩阵为 `laplace_cov` 的 Student-$t$ 提议，证明其权重方差有限。在 20 次运行中，将它与 Laplace 提议在 ESS 和尾部概率 $P(\theta_1>\bar\theta_1+3s_1\mid\mathcal D)$ 的估计上进行比较（其中 $\bar\theta_1$ 和 $s_1$ 是斜率的网格均值和标准差；参考真值可在加宽一倍的网格上计算）。也请尝试正文中的防御性混合提议，并解释为什么其权重是有界的。
+    1. 由此推出：当高斯提议 $\mathcal N(\mathbf m,\mathbf S)$ 的矩阵 $\mathbf S$ 存在小于 $\tau^2/2$ 的特征值时，$\mathbb{E}_q[w^2]=\infty$；而当 $\mathbf S$ 的所有特征值都大于 $\tau^2/2$ 时，$\mathbb{E}_q[w^2]<\infty$。重要性单元中的两个提议哪一个具有有限方差的权重？将此结论与把后验近似为高斯分布时练习 :exref:`ex_mdl-bayesian-computation-weight-ess`a 公式对拉普拉斯提议给出的结论作比较。
+    1. 沿 `laplace_cov` 的每个特征向量在两个方向上，找出从 $\boldsymbol\theta_{\mathrm{MAP}}$ 出发使 $\widetilde p^2/q$ 超过其在 $\boldsymbol\theta_{\mathrm{MAP}}$ 处取值所需的马氏距离。单次拉普拉斯提议抽样落到那么远的概率有多大？据此调和上述结论与程序打印出的 ESS。
+    1. :citet:`Geweke.1989` 在后验众数处用多元 Student-$t$ 近似构造重要性密度。使用自由度为 $3$、位置为 $\boldsymbol\theta_{\mathrm{MAP}}$、尺度矩阵为 `laplace_cov` 的 Student-$t$ 提议，证明其权重方差有限。在 20 次运行中，将它与拉普拉斯提议在 ESS 和尾部概率 $P(\theta_1>\bar\theta_1+3s_1\mid\mathcal D)$ 的估计上作比较（其中 $\bar\theta_1$ 和 $s_1$ 是斜率的网格均值和标准差；参考真值可在加宽一倍的网格上计算）。同时尝试正文中的防御性混合提议，并解释为什么其权重是有界的。
    :exlabel:`ex_mdl-bayesian-computation-posterior-tails`
 
 <!--en:fcb38077-->
-1. [code] **Langevin 提议**。●● Metropolis 调整的 Langevin 算法（MALA）提出 $\boldsymbol\theta'=\boldsymbol\theta+\tfrac{\epsilon^2}{2}\mathbf C\nabla\log\widetilde p(\boldsymbol\theta)+\epsilon\,\mathbf C^{1/2}\boldsymbol\xi$，其中 $\boldsymbol\xi\sim\mathcal N(\mathbf 0,\mathbf I)$，$\mathbf C$ 为预条件矩阵；取 $\mathbf C$ 为 Laplace 协方差 $\mathbf H^{-1}$，$\mathbf C^{1/2}$ 为其 Cholesky 因子。
+1. [code] **朗之万提议**。●● Metropolis 调整的朗之万算法（MALA）提出 $\boldsymbol\theta'=\boldsymbol\theta+\tfrac{\epsilon^2}{2}\mathbf C\nabla\log\widetilde p(\boldsymbol\theta)+\epsilon\,\mathbf C^{1/2}\boldsymbol\xi$，其中 $\boldsymbol\xi\sim\mathcal N(\mathbf 0,\mathbf I)$，$\mathbf C$ 为预条件矩阵；取 $\mathbf C$ 为拉普拉斯协方差 $\mathbf H^{-1}$，$\mathbf C^{1/2}$ 为其 Cholesky 因子。
     1. 写出提议密度 $g(\boldsymbol\theta'\mid\boldsymbol\theta)$ 以及接受规则 :eqref:`eq_mdl-bayes-mh` 中的 Hastings 因子。为什么该提议是不对称的？
     1. 利用 `grad_log_joint` 实现该采样器，并对 $\epsilon\in\{0.5,1,1.5\}$ 运行四条链。报告接受率、分裂 $\widehat R$ 和每次梯度求值的 ESS，并与随机游走每次对数联合密度求值的 ESS 比较。
-    1. 去掉接受步骤后，该链即成为未调整的 Langevin 算法。在 $\epsilon=1$ 下运行它，并将其均值和标准差与网格结果对比。在离散化偏差与 蒙特卡洛 误差这两种误差中，Metropolis 步骤消除的是哪一种？
+    1. 去掉接受步骤后，该链即成为未调整的朗之万算法。在 $\epsilon=1$ 下运行它，并将其均值和标准差与网格结果对比。在离散化偏差与蒙特卡洛误差这两种误差中，Metropolis 步骤消除的是哪一种？
    :exlabel:`ex_mdl-bayesian-computation-mala`
 
 <!--en:948b0387-->
 [讨论](https://d2l.discourse.group/t/36833)
 
 <!--en:814a7aa8-->
-贝叶斯计算：Laplace 近似、重要性采样、MCMC 与变分推断<br>**后验预测 · Laplace 近似 · 重要性采样与 ESS · Metropolis–Hastings · 混合诊断 · 变分推断**
+贝叶斯计算：拉普拉斯近似、重要性采样、MCMC 与变分推断<br>**后验预测 · 拉普拉斯近似 · 重要性采样与 ESS · Metropolis–Hastings · 混合诊断 · 变分推断**
 
 <!--en:97f05614-->
 ::: {.slide title="为何点估计在远离训练数据时失效"}
@@ -519,7 +519,7 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 [动机与核心问题]{.kicker}
 
 <!--en:62ca0561-->
-- **$n = 20$ 个点（$x_i \in [0, 4]$）上的一维 逻辑回归**：在训练范围内的 $x_\star = 2$ 处，MAP 代入预测（$0.524$）与后验平均（$0.529$）相差不到 $0.01$。
+- **$n = 20$ 个点（$x_i \in [0, 4]$）上的一维逻辑回归**：在训练范围内的 $x_\star = 2$ 处，MAP 代入预测（$0.524$）与后验平均（$0.529$）相差不到 $0.01$。
 
 <!--en:977be4ff-->
 - **数据之外相差数个数量级**：在 $x_\star = -3$ 处，合理参数向量的预测从 $4 \times 10^{-5}$ 横跨至 $0.09$。
@@ -534,19 +534,19 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 [积分难题]{.kicker}
 
 <!--en:251fba46-->
-- **未归一化联合密度**：在贝叶斯 逻辑回归中，$\widetilde{p}(\boldsymbol{\theta}) = p(\mathcal{D} \mid \boldsymbol{\theta})p(\boldsymbol{\theta})$ 及其导数 $\nabla \log \widetilde{p}, \mathbf{H}(\boldsymbol{\theta})$ 可在 $O(n)$ 时间内求值。
+- **未归一化联合密度**：在贝叶斯逻辑回归中，$\widetilde{p}(\boldsymbol{\theta}) = p(\mathcal{D} \mid \boldsymbol{\theta})p(\boldsymbol{\theta})$ 及其导数 $\nabla \log \widetilde{p}, \mathbf{H}(\boldsymbol{\theta})$ 可在 $O(n)$ 时间内求值。
 
 <!--en:bd975028-->
-- **$p(\mathcal{D})$ 如何消去**：因证据 $p(\mathcal{D}) = \int \widetilde{p}(\boldsymbol{\theta})\,d\boldsymbol{\theta}$ 不可解析求解，Laplace、重要性采样、MCMC 与 VI 全都只使用 $p(\mathcal{D})$ 自动约去的比值或差值。
+- **$p(\mathcal{D})$ 如何消去**：因证据 $p(\mathcal{D}) = \int \widetilde{p}(\boldsymbol{\theta})\,d\boldsymbol{\theta}$ 不可解析求解，拉普拉斯近似、重要性采样、MCMC 与 VI 全都只使用 $p(\mathcal{D})$ 自动约去的比值或差值。
 
 <!--en:cd58bbd6-->
 ::: {.slide title="对数后验的斜率与曲率"}
 
 <!--en:5d6bf713-->
-[梯度与负 Hessian]{.kicker}
+[梯度与负海森矩阵]{.kicker}
 
 <!--en:d1c04b43-->
-对 $\log \widetilde{p}(\boldsymbol{\theta})$ 关于 $\boldsymbol{\theta}$ 求导给出优化、Laplace 近似及梯度引导采样器所需的梯度与负 Hessian 矩阵：
+对 $\log \widetilde{p}(\boldsymbol{\theta})$ 关于 $\boldsymbol{\theta}$ 求导给出优化、拉普拉斯近似及梯度引导采样器所需的梯度与负海森矩阵：
 
 <!--en:7ef297a2-->
 - **残差驱动梯度**：每个观测 $i$ 沿 $\mathbf{z}_i$ 按预测误差 $y_i - p_i$ 成比例拉动 $\boldsymbol{\theta}$，而先验把 $\boldsymbol{\theta}$ 径向拉向原点。
@@ -558,35 +558,35 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 - **严格对数凹性**：先验加上 $\tau^{-2}\mathbf{I}$，把 $\mathbf{H}(\boldsymbol{\theta})$ 的每个特征值至少抬到 $\tau^{-2} > 0$，因此即使在线性可分数据上，后验也具有唯一有限全局众数 $\boldsymbol{\theta}_{\mathrm{MAP}}$。
 
 <!--en:1e3faa7b-->
-::: {.slide title="Laplace 近似：众数处的高斯分布"}
+::: {.slide title="拉普拉斯近似：众数处的高斯分布"}
 
 <!--en:026901f8-->
 [方法 1：局部二次拟合]{.kicker}
 
 <!--en:f7086e65-->
-- **在 $\boldsymbol{\theta}_{\mathrm{MAP}}$ 处二阶 Taylor 展开**：因 $\nabla \log \widetilde{p}(\boldsymbol{\theta}_{\mathrm{MAP}}) = \mathbf{0}$，记 $\mathbf{H} = \mathbf{H}(\boldsymbol{\theta}_{\mathrm{MAP}})$ 展开得：
+- **在 $\boldsymbol{\theta}_{\mathrm{MAP}}$ 处二阶泰勒展开**：因 $\nabla \log \widetilde{p}(\boldsymbol{\theta}_{\mathrm{MAP}}) = \mathbf{0}$，记 $\mathbf{H} = \mathbf{H}(\boldsymbol{\theta}_{\mathrm{MAP}})$ 展开得：
   $$\log \widetilde{p}(\boldsymbol{\theta}) \approx \log \widetilde{p}(\boldsymbol{\theta}_{\mathrm{MAP}}) - \frac{1}{2}(\boldsymbol{\theta} - \boldsymbol{\theta}_{\mathrm{MAP}})^\top \mathbf{H}(\boldsymbol{\theta} - \boldsymbol{\theta}_{\mathrm{MAP}})$$
 
 <!--en:b74c2367-->
 - **取指数得高斯分布**：$p(\boldsymbol{\theta} \mid \mathcal{D}) \approx \mathcal{N}\bigl(\boldsymbol{\theta}_{\mathrm{MAP}},\, \mathbf{H}^{-1}\bigr)$。
 
 <!--en:e2f8c750-->
-- **对偏斜与边界视而不见**：在 $\mathrm{Gamma}(4,1) \propto \theta^3 e^{-\theta}$（$\theta > 0$）上，Laplace 在众数 $\theta = 3$ 处拟合 $\mathcal{N}(3, 3)$，错过真均值 $4$ 且把 $4.2\%$ 质量漏到 $\theta = 0$ 以下。
+- **对偏斜与边界视而不见**：在 $\mathrm{Gamma}(4,1) \propto \theta^3 e^{-\theta}$（$\theta > 0$）上，拉普拉斯近似在众数 $\theta = 3$ 处拟合 $\mathcal{N}(3, 3)$，错过真均值 $4$ 且把 $4.2\%$ 质量漏到 $\theta = 0$ 以下。
 
 <!--en:3aeb3658-->
-::: {.slide title="用 Newton 法计算 Laplace 近似"}
+::: {.slide title="用牛顿法计算拉普拉斯近似"}
 
 <!--en:e94df919-->
 [代码求众数与曲率]{.kicker}
 
 <!--en:7c718fac-->
-从原点出发迭代十步 Newton 法 $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} + \mathbf{H}(\boldsymbol{\theta})^{-1}\nabla \log \widetilde{p}(\boldsymbol{\theta})$ 定位 $\boldsymbol{\theta}_{\mathrm{MAP}}$，一次矩阵求逆 $\mathbf{H}(\boldsymbol{\theta}_{\mathrm{MAP}})^{-1}$ 给出协方差：
+从原点出发迭代十步牛顿法 $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} + \mathbf{H}(\boldsymbol{\theta})^{-1}\nabla \log \widetilde{p}(\boldsymbol{\theta})$ 定位 $\boldsymbol{\theta}_{\mathrm{MAP}}$，一次矩阵求逆 $\mathbf{H}(\boldsymbol{\theta}_{\mathrm{MAP}})^{-1}$ 给出协方差：
 
 <!--en:5b033b47-->
 - **向原点收缩**：相比真实生成参数 $\boldsymbol{\theta}^\star = (-3.0, 1.5)$，先验把拟合众数 $\boldsymbol{\theta}_{\mathrm{MAP}} = (-2.14, 1.12)$ 拉向零。
 
 <!--en:cad30328-->
-- **强负相关（$\rho = -0.86$）**：由于全部训练输入 $x_i \in [0, 4]$ 为正，增大斜率 $\theta_1$ 必须降低截距 $\theta_0$，才能使决策边界 $-\theta_0/\theta_1 \approx 2$ 留在数据云内部。
+- **强负相关**（$\rho = -0.86$）：由于全部训练输入 $x_i \in [0, 4]$ 为正，增大斜率 $\theta_1$ 必须降低截距 $\theta_0$，才能使决策边界 $-\theta_0/\theta_1 \approx 2$ 留在数据云内部。
 
 <!--en:75d1c848-->
 ::: {.slide title="精确网格基准：偏斜令均值偏离众数"}
@@ -595,7 +595,7 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 [低维真值参考]{.kicker}
 
 <!--en:c3981d84-->
-当 $d = 2$ 时，在覆盖 $\boldsymbol{\theta}_{\mathrm{MAP}} \pm 7$ 倍 Laplace 标准差的 $241 \times 241$ 格点上计算 $\widetilde{p}(\boldsymbol{\theta})$ 可得精确基准：
+当 $d = 2$ 时，在覆盖 $\boldsymbol{\theta}_{\mathrm{MAP}} \pm 7$ 倍拉普拉斯标准差的 $241 \times 241$ 格点上计算 $\widetilde{p}(\boldsymbol{\theta})$ 可得精确基准：
 
 <!--en:9cbe6d37-->
 - **偏斜分离均值与众数**：一旦远离边界的点都以接近 $0$ 或 $1$ 的概率被分类，更陡的斜率依然合理，因此后验偏向更大斜率：真实均值斜率（$1.24$）比 MAP 斜率（$1.12$）高 $+0.25$ 个标准差。
@@ -622,10 +622,10 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 [剖析对数概率]{.kicker}
 
 <!--en:5591c3d6-->
-- **二次方差抬升（$+2.87$ 奈特）**：高斯 logit $a \sim \mathcal{N}(\mu, s^2)$ 满足 $\log \mathbb{E}[e^a] = \mu + s^2/2$，将对数概率从 $-6.06$ 抬至 $-3.19$。
+- **二次方差抬升**（$+2.87$ 奈特）：高斯 logit $a \sim \mathcal{N}(\mu, s^2)$ 满足 $\log \mathbb{E}[e^a] = \mu + s^2/2$，将对数概率从 $-6.06$ 抬至 $-3.19$。
 
 <!--en:893b8e82-->
-- **三项反向修正（合计 $-1.36$ 奈特）**：众数到均值的偏斜（$-0.57$）、较短的上尾（$-0.47$）以及 sigmoid 饱和 $\operatorname{sigmoid}(a) < e^a$（$-0.32$），共同得出净 $+1.51$ 奈特（$4.6\times$）的抬升。
+- **三项反向修正**（合计 $-1.36$ 奈特）：众数到均值的偏斜（$-0.57$）、较短的上尾（$-0.47$）以及 sigmoid 饱和 $\operatorname{sigmoid}(a) < e^a$（$-0.32$），共同得出净 $+1.51$ 奈特（$4.6\times$）的抬升。
 
 <!--en:3dd40e9e-->
 ::: {.slide title="拒绝采样与维度坍缩"}
@@ -661,7 +661,7 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 [诊断权重退化]{.kicker}
 
 <!--en:af76ffe2-->
-- **有效样本量（ESS）**：当单个样本独占几乎全部权重时，$N$ 个加权样本只顶一个。ESS 通过归一化权重 $\bar{w}_s$ 量化这一效应：
+- **有效样本量**（ESS）：当单个样本独占几乎全部权重时，$N$ 个加权样本只顶一个。ESS 通过归一化权重 $\bar{w}_s$ 量化这一效应：
   $$N_{\mathrm{eff}} = \frac{1}{\sum_{s=1}^N \bar{w}_s^2}$$
 
 <!--en:e9f691e7-->
@@ -677,13 +677,13 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 [逻辑回归上的提议尾部]{.kicker}
 
 <!--en:caac2a71-->
-在 logistic 后验上对比宽广的高斯先验（$N = 20{,}000$）与瞄准后验的 Laplace 高斯（$N = 5{,}000$），暴露出一条关键尾部隐患：
+在 logistic 后验上对比宽广的高斯先验（$N = 20{,}000$）与瞄准后验的拉普拉斯高斯（$N = 5{,}000$），暴露出一条关键尾部隐患：
 
 <!--en:6175c610-->
-- **为何 Laplace 提议的权重方差无穷大（$\mathbb{E}_q[w^2] = \infty$）**：沿任意射线 $\boldsymbol{\theta} = t\mathbf{v}$，logistic 对数似然仅随 $t$ 线性衰减，因此后验尾部呈带*先验*方差 $\tau^2 = 4$ 的高斯衰减。结果只要提议协方差 $\mathbf{S}$ 的最小特征值满足 $\lambda_{\min}(\mathbf{S}) \le \tau^2/2 = 2$，就有 $\int (\widetilde{p}^2 / q)\,d\boldsymbol{\theta} = \infty$。
+- **为何拉普拉斯提议的权重方差无穷大**（$\mathbb{E}_q[w^2] = \infty$）：沿任意射线 $\boldsymbol{\theta} = t\mathbf{v}$，logistic 对数似然仅随 $t$ 线性衰减，因此后验尾部呈带*先验*方差 $\tau^2 = 4$ 的高斯衰减。结果只要提议协方差 $\mathbf{S}$ 的最小特征值满足 $\lambda_{\min}(\mathbf{S}) \le \tau^2/2 = 2$，就有 $\int (\widetilde{p}^2 / q)\,d\boldsymbol{\theta} = \infty$。
 
 <!--en:5e3560f9-->
-- **防御性修复**：Laplace 的两个特征值（$1.17$ 与 $0.05$）均低于 $2$，会在重复运行中偶发灾难性 ESS 坍塌。改用更重尾的 **Student-$t$ 提议**或**防御性混合** $q = 0.9\,\mathcal{N}(\boldsymbol{\theta}_{\mathrm{MAP}}, \mathbf{H}^{-1}) + 0.1\,\text{prior}$ 可保证权重有界 $w \le 10$。
+- **防御性修复**：拉普拉斯协方差的两个特征值（$1.17$ 与 $0.05$）均低于 $2$，会在重复运行中偶发灾难性 ESS 坍塌。改用更重尾的 **Student-$t$ 提议**或**防御性混合** $q = 0.9\,\mathcal{N}(\boldsymbol{\theta}_{\mathrm{MAP}}, \mathbf{H}^{-1}) + 0.1\,\text{prior}$ 可保证权重有界 $w \le 10$。
 
 <!--en:0068e53c-->
 ::: {.slide title="马尔可夫链蒙特卡洛与 Metropolis 法则"}
@@ -736,7 +736,7 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 [Cholesky 缩放随机游走]{.kicker}
 
 <!--en:cf3d44b6-->
-用 Laplace 协方差的 Cholesky 因子 $\mathbf{L}\mathbf{L}^\top = \mathbf{H}^{-1}$ 塑造局部高斯提议 $\boldsymbol{\theta}' = \boldsymbol{\theta} + s\mathbf{L}\boldsymbol{\epsilon}$，使随机游走与后验的 $-0.86$ 相关性对齐：
+用拉普拉斯协方差的 Cholesky 因子 $\mathbf{L}\mathbf{L}^\top = \mathbf{H}^{-1}$ 塑造局部高斯提议 $\boldsymbol{\theta}' = \boldsymbol{\theta} + s\mathbf{L}\boldsymbol{\epsilon}$，使随机游走与后验的 $-0.86$ 相关性对齐：
 
 <!--en:38f91ca2-->
 从过分散起点 $\boldsymbol{\theta}_{\mathrm{MAP}} + 2\mathbf{L}\boldsymbol{\epsilon}$ 启动 $4$ 条链，尺度取 $s = 1.1$ 并丢弃 $2{,}000$ 步预热，接受率约为 $50\%$：
@@ -751,17 +751,17 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 由于马尔可夫链状态存在序列相关且起点偏离平衡态，每次 MCMC 运行都需要三项定量检查：
 
 <!--en:da5e69cc-->
-- **1. 分裂 $\widehat{R}$（潜在尺度缩减因子）**：将 $c$ 条长为 $N$ 的链各拆为两半得 $2c$ 条长为 $N/2$ 的半链，比较链间方差 $B$ 与平均链内方差 $W$：
+- **1. 分裂 $\widehat{R}$**（潜在尺度缩减因子）：将 $c$ 条长为 $N$ 的链各拆为两半得 $2c$ 条长为 $N/2$ 的半链，比较链间方差 $B$ 与平均链内方差 $W$：
   $$\widehat{R} = \sqrt{\frac{\frac{N-1}{N}W + \frac{1}{N}B}{W}} \qquad (\text{require } \widehat{R} < 1.01)$$
 
 <!--en:ff766be4-->
 - **2. 积分自相关时间 $\kappa$ 与 $N_{\mathrm{eff}}$**：以滞后 $k$ 自相关 $\rho_k$ 定义 $\kappa = 1 + 2\sum_{k \ge 1} \rho_k$，统计多少相关步折合一次独立抽样，得 $N_{\mathrm{eff}} = \frac{cN}{\kappa}$。对 AR(1) 链 $x_t = \phi x_{t-1} + \varepsilon_t$，$\rho_k = \phi^k \implies \kappa = \frac{1+\phi}{1-\phi}$（$\phi = 0.9 \implies \kappa = 19$；$\phi = 0.99 \implies \kappa = 199$）。
 
 <!--en:4cbf736e-->
-- **3. 蒙特卡洛标准误（MCSE）**：由马尔可夫链中心极限定理，链均值的标准误为 $\mathrm{MCSE} = \frac{\hat{\sigma}_{\mathrm{post}}}{\sqrt{N_{\mathrm{eff}}}}$。
+- **3. 蒙特卡洛标准误**（MCSE）：由马尔可夫链中心极限定理，链均值的标准误为 $\mathrm{MCSE} = \frac{\hat{\sigma}_{\mathrm{post}}}{\sqrt{N_{\mathrm{eff}}}}$。
 
 <!--en:c9233858-->
-::: {.slide title="在 逻辑回归后验上验证 MCMC 收敛"}
+::: {.slide title="在逻辑回归后验上验证 MCMC 收敛"}
 
 <!--en:961ad551-->
 [诊断与轨迹图实战]{.kicker}
@@ -782,13 +782,13 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 为何单看接受率永不足以认证收敛？在极端提议尺度 $s = 0.05$ 与 $s = 10$ 下重跑 $4$ 条链，暴露出两种失效模式：
 
 <!--en:048c27f1-->
-- **步长过小（$s = 0.05$，接受率 $97\%$）**：几乎每步都被接受，但随机游走扩散极慢，导致 $\widehat{R} > 1.04$ 且 $40{,}000$ 步仅产出 $\sim 40$ 个有效抽样。
+- **步长过小**（$s = 0.05$，接受率 $97\%$）：几乎每步都被接受，但随机游走扩散极慢，导致 $\widehat{R} > 1.04$ 且 $40{,}000$ 步仅产出 $\sim 40$ 个有效抽样。
 
 <!--en:0070a280-->
-- **步长过大（$s = 10$，接受率 $2\%$）**：提议几乎总跳进低密度尾部而被拒绝，使链连续几十步停留在同一状态。
+- **步长过大**（$s = 10$，接受率 $2\%$）：提议几乎总跳进低密度尾部而被拒绝，使链连续几十步停留在同一状态。
 
 <!--en:90fa679c-->
-- **高维缩放与 Langevin 动力学**：随机游走 Metropolis 需要 $O(1/d)$ 的提议方差（目标接受率 $23.4\%$），而 **Langevin 提议** $\boldsymbol{\theta}' = \boldsymbol{\theta} + \frac{\epsilon^2}{2}\mathbf{C}\nabla\log\widetilde{p}(\boldsymbol{\theta}) + \epsilon\mathbf{C}^{1/2}\boldsymbol{\xi}$ 借助梯度漂移主动上坡。
+- **高维缩放与朗之万动力学**：随机游走 Metropolis 需要 $O(1/d)$ 的提议方差（目标接受率 $23.4\%$），而 **朗之万提议** $\boldsymbol{\theta}' = \boldsymbol{\theta} + \frac{\epsilon^2}{2}\mathbf{C}\nabla\log\widetilde{p}(\boldsymbol{\theta}) + \epsilon\mathbf{C}^{1/2}\boldsymbol{\xi}$ 借助梯度漂移主动上坡。
 
 <!--en:23b839cc-->
 ::: {.slide title="变分推断：借优化完成积分"}
@@ -812,10 +812,10 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 [KL 散度的不对称性]{.kicker}
 
 <!--en:e3ada351-->
-- **反向 KL（$D_{\mathrm{KL}}(q \,\|\, p) = \int q \log\frac{q}{p}$，VI 所用）**：凡 $p(\boldsymbol{\theta} \mid \mathcal{D}) \approx 0$ 且 $q(\boldsymbol{\theta}) > 0$ 处均发散至 $+\infty$。这种**迫零**（寻峰）惩罚迫使 $q$ 锁定单一众数并低估支撑宽度。
+- **反向 KL**（$D_{\mathrm{KL}}(q \,\|\, p) = \int q \log\frac{q}{p}$，VI 所用）：凡 $p(\boldsymbol{\theta} \mid \mathcal{D}) \approx 0$ 且 $q(\boldsymbol{\theta}) > 0$ 处均发散至 $+\infty$。这种**迫零**（寻峰）惩罚迫使 $q$ 锁定单一众数并低估支撑宽度。
 
 <!--en:3615bacf-->
-- **前向 KL（$D_{\mathrm{KL}}(p \,\|\, q) = \int p \log\frac{p}{q}$）**：凡 $p > 0$ 且 $q \approx 0$ 处发散。这种**覆盖质量**惩罚迫使 $q$ 跨越所有众数（把峰值放在空谷中），且需要计算难处理的 $p$ 下期望。
+- **前向 KL**（$D_{\mathrm{KL}}(p \,\|\, q) = \int p \log\frac{p}{q}$）：凡 $p > 0$ 且 $q \approx 0$ 处发散。这种**覆盖质量**惩罚迫使 $q$ 跨越所有众数（把峰值放在空谷中），且需要计算难处理的 $p$ 下期望。
 
 <!--en:038c5e34-->
 ::: {.slide title="为何平均场 VI 会低估后验不确定性"}
@@ -837,16 +837,16 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 [并排对比]{.kicker}
 
 <!--en:28a3740b-->
-- **Metropolis（直方图）**：忠实还原精确网格边缘分布，包括右偏形态与真实宽度。
+- **Metropolis**（直方图）：忠实还原精确网格边缘分布，包括右偏形态与真实宽度。
 
 <!--en:2cfd0af2-->
-- **Laplace（橙色）**：中心位于 MAP 众数（$1.12$），处于后验均值（$1.24$）左侧，且偏窄 $4\%$。
+- **拉普拉斯近似**（橙色）：中心位于 MAP 众数（$1.12$），处于后验均值（$1.24$）左侧，且偏窄 $4\%$。
 
 <!--en:6c1b5082-->
-- **平均场 VI（绿色）**：准确捕捉后验均值（$1.22$），但将真实边缘宽度收缩了一半（$s_1 = 0.25$ 对比 $0.48$），并假设 $\rho = 0$。
+- **平均场 VI**（绿色）：准确捕捉后验均值（$1.22$），但将真实边缘宽度收缩了一半（$s_1 = 0.25$ 对比 $0.48$），并假设 $\rho = 0$。
 
 <!--en:d2a43501-->
-::: {.slide title="概念检验：贝叶斯计算"}
+::: {.slide title="概念自测：贝叶斯计算"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
@@ -861,13 +861,13 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 3. **平均场方差收缩**：一个 $2\text{D}$ 高斯后验的边缘标准差为 $(\sigma_1, \sigma_2) = (2.0, 1.0)$，相关性为 $\rho = -0.80$。平均场变分推断最终会收敛到怎样的标准差 $(s_1, s_2)$？
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:5fc2f7e8-->
-1. $\kappa = \frac{1 + \phi}{1 - \phi} = \frac{1.90}{0.10} = 19$，因此 $N_{\mathrm{eff}} = \frac{19{,}000}{19} = 1{,}000$ 个独立样本（将 蒙特卡洛 标准误缩减 $\sqrt{1000} \approx 31.6$ 倍，而非 $\sqrt{19000} \approx 137.8$ 倍）。
+1. $\kappa = \frac{1 + \phi}{1 - \phi} = \frac{1.90}{0.10} = 19$，因此 $N_{\mathrm{eff}} = \frac{19{,}000}{19} = 1{,}000$ 个独立样本（使蒙特卡洛标准误按因子 $\sqrt{1000} \approx 31.6$ 而非 $\sqrt{19000} \approx 137.8$ 缩减）。
 
 <!--en:c947eb0e-->
-2. $97\%$ 的接受率意味着提议步长极小（$s \ll 1$），链只能以扩散方式缓慢蠕动；**分裂 $\widehat{R} \gg 1.01$** 和极小的 **$N_{\mathrm{eff}}$** 会立刻暴露这种缓慢混合。
+2. $97\%$ 的接受率意味着提议步长极小（$s \ll 1$），链只能以扩散方式缓慢蠕动；**分裂 $\widehat{R} \gg 1.01$**和极小的 **$N_{\mathrm{eff}}$**会立刻暴露这种缓慢混合。
 
 <!--en:14803730-->
 3. 由 $s_j = \sigma_j\sqrt{1 - \rho^2}$ 及 $\sqrt{1 - (-0.80)^2} = \sqrt{0.36} = 0.60$，平均场 VI 收敛到 $(s_1, s_2) = (1.20, 0.60)$——将边缘不确定性低估了 $40\%$。
@@ -882,7 +882,7 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 | 方法 | 后验表示形式 | 归一化常数 $p(\mathcal{D})$ 如何抵消 | 主要诊断指标 | 典型失效模式 |
 
 <!--en:4222d812-->
-| **Laplace 近似** | 众数处的 $\mathcal{N}(\boldsymbol{\theta}_{\mathrm{MAP}}, \mathbf{H}^{-1})$ | 加性常数 $\log p(\mathcal{D})$ 在 $\nabla, \nabla^2$ 中消去 | 与 MCMC 样本对比 | 遗漏偏度、重尾、边界、多峰性 |
+| **拉普拉斯近似** | 众数处的 $\mathcal{N}(\boldsymbol{\theta}_{\mathrm{MAP}}, \mathbf{H}^{-1})$ | 加性常数 $\log p(\mathcal{D})$ 在 $\nabla, \nabla^2$ 中消去 | 与 MCMC 样本对比 | 遗漏偏度、重尾、边界、多峰性 |
 
 <!--en:bb29db69-->
 | **拒绝采样** | 独立精确抽样 | 仅出现在接受率 $p(\mathcal{D})/M$ 中 | 经验接受率 | 接受率按 $n^{-d/2}$ 坍缩；需全局上界 $M$ |

@@ -2,7 +2,7 @@
 # 用于预训练 BERT 的数据集
 
 <!--en:3f5f4adc-->
-为了预训练 :numref:`sec_bert` 中实现的 BERT 模型，我们需要以理想的格式生成数据集，以便于两个预训练任务：掩蔽语言模型和下一句预测。一方面，最初的 BERT 模型是在两个庞大的图书语料库和英语维基百科（参见 :numref:`subsec_bert_pretraining_tasks`）的合集上预训练的，但它很难吸引这本书的大多数读者。另一方面，现成的预训练 BERT 模型可能不适合医学等特定领域的应用。因此，在定制的数据集上对 BERT 进行预训练变得越来越流行。为了方便 BERT 预训练的演示，我们使用了较小的语料库 WikiText-2 :cite:`Merity.Xiong.Bradbury.ea.2016`。
+为了预训练 :numref:`sec_bert` 中实现的 BERT 模型，我们需要按理想格式生成数据集，以配合掩蔽语言模型和下一句预测这两项预训练任务。一方面，原始 BERT 模型是在 BookCorpus 和英文维基百科这两个庞大语料库的连结上预训练的（见 :numref:`subsec_bert_pretraining_tasks`），这使得本书大多数读者难以直接运行；另一方面，现成的预训练 BERT 模型未必适合医学等特定领域的应用，因此在自定义数据集上预训练 BERT 正变得越来越普遍。为便于演示 BERT 预训练，我们使用较小的语料库 WikiText-2 :cite:`Merity.Xiong.Bradbury.ea.2016`。
 
 <!--en:4952327e-->
 与 :numref:`sec_word2vec_data` 中用于预训练 word2vec 的 PTB 数据集相比，WikiText-2（1）保留了原来的标点符号，适合于下一句预测；（2）保留了原来的大小写和数字；（3）大了一倍以上。
@@ -14,7 +14,7 @@
 ## 为预训练任务定义辅助函数
 
 <!--en:df325583-->
-在下文中，我们首先为 BERT 的两个预训练任务实现辅助函数。这些辅助函数将在稍后将原始文本语料库转换为理想格式的数据集时调用，以预训练 BERT。
+下面，我们首先为 BERT 的两项预训练任务——下一句预测和掩蔽语言模型——实现辅助函数。稍后将原始文本语料库转换为预训练 BERT 所需的理想格式数据集时，将会调用这些辅助函数。
 
 <!--en:8a85daee-->
 ### 生成下一句预测任务的数据
@@ -23,13 +23,13 @@
 根据 :numref:`subsec_nsp` 的描述，`_get_next_sentence` 函数生成二分类任务的训练样本。
 
 <!--en:59770571-->
-下面的函数通过调用 `_get_next_sentence` 函数从输入 `paragraph` 生成用于下一句预测的训练样本。这里 `paragraph` 是句子列表，其中每个句子都是词元列表。自变量 `max_len` 指定预训练期间的 BERT 输入序列的最大长度。
+下面的函数通过调用 `_get_next_sentence` 函数从输入 `paragraph` 生成用于下一句预测的训练样本。这里 `paragraph` 是句子列表，其中每个句子都是词元列表。参数 `max_len` 指定预训练期间 BERT 输入序列的最大长度。
 
 <!--en:52bcf102-->
 ### 生成掩蔽语言模型任务的数据
 
 <!--en:c99c511e-->
-为了从 BERT 输入序列生成掩蔽语言模型的训练样本，我们定义了以下 `_replace_mlm_tokens` 函数。在其输入中，`tokens` 是表示 BERT 输入序列的词元的列表，`candidate_pred_positions` 是不包括特殊词元的 BERT 输入序列的词元索引的列表（特殊词元在掩蔽语言模型任务中不被预测），以及 `num_mlm_preds` 指示预测的数量（选择 15% 要预测的随机词元）。在 :numref:`subsec_mlm` 中定义掩蔽语言模型任务之后，在每个预测位置，输入可以由特殊的“掩蔽”词元或随机词元替换，或者保持不变。最后，该函数返回可能替换后的输入词元、发生预测的词元索引和这些预测的标签。
+为了从 BERT 输入序列生成掩蔽语言模型任务的训练样本，我们定义如下 `_replace_mlm_tokens` 函数。在其输入中，`tokens` 是表示 BERT 输入序列的词元列表，`candidate_pred_positions` 是不包含特殊词元的 BERT 输入序列词元索引列表（特殊词元在掩蔽语言模型任务中不参与预测），`num_mlm_preds` 则指示预测数量（回想一下随机选择 15% 的词元进行预测）。按照 :numref:`subsec_mlm` 中掩蔽语言模型任务的定义，在每个预测位置，输入可能被特殊词元“&lt;mask&gt;”或随机词元替换，也可能保持不变。最后，该函数返回可能替换后的输入词元、发生预测的词元索引以及这些预测对应的标签。
 
 <!--en:04a49e91-->
 通过调用前述的 `_replace_mlm_tokens` 函数，以下函数将 BERT 输入序列（`tokens`）作为输入，并返回输入词元的索引（在 :numref:`subsec_mlm` 中描述的可能的词元替换之后）、发生预测的词元索引以及这些预测的标签索引。
@@ -44,7 +44,7 @@
 将生成两项预训练任务训练样本的辅助函数与填充输入的辅助函数结合起来，我们定义如下 `_WikiTextDataset` 类作为预训练 BERT 所用的 WikiText-2 数据集。通过实现 `__getitem__ ` 方法，可以按索引任意访问由 WikiText-2 语料句子对生成的预训练（掩蔽语言模型与下一句预测）样本。
 
 <!--en:354947a8-->
-最初的 BERT 模型使用词表大小为 30000 的 WordPiece 嵌入 :cite:`Wu.Schuster.Chen.ea.2016`。WordPiece 的词元化方法是对 :numref:`subsec_Byte_Pair_Encoding` 中原有的字节对编码算法稍作修改。为简单起见，我们使用 `d2l.tokenize` 函数进行词元化。出现次数少于 5 次的不频繁词元将被过滤掉。
+原始 BERT 模型使用词表大小为 30000 的 WordPiece 嵌入 :cite:`Wu.Schuster.Chen.ea.2016`。WordPiece 的分词方法是对 :numref:`subsec_Byte_Pair_Encoding` 中原始字节对编码算法的略微修改。为简单起见，我们使用 `d2l.tokenize` 函数分词，并过滤掉出现少于五次的低频词元。
 
 <!--en:74bf3c55-->
 结合 `_read_wiki` 函数与 `_WikiTextDataset` 类，下面定义 `load_data_wiki` 函数下载 WikiText-2 数据集并从中生成预训练样本。
@@ -53,7 +53,7 @@
 将批量大小设为 512、BERT 输入序列最大长度设为 64，打印一个小批量的 BERT 预训练样本形状。注意，在每条 BERT 输入序列中，掩蔽语言模型任务共预测 $10$（$64 \times 0.15$）个位置。
 
 <!--en:b5e24907-->
-最后，我们来看一下词量。即使在过滤掉不频繁的词元之后，它仍然比 PTB 数据集的大两倍以上。
+最后来看一下词表大小：即使过滤掉低频词元之后，它依然比 PTB 数据集的词表大一倍以上。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -68,10 +68,10 @@
 ## 练习
 
 <!--en:5c1c0804-->
-1. 为简单起见，句号用作拆分句子的唯一分隔符。尝试其他的句子拆分技术，比如 Spacy 和 NLTK。以 NLTK 为例，需要先安装 NLTK：`pip install nltk`。在代码中先 `import nltk`。然后下载 Punkt 语句词元分析器：`nltk.download('punkt')`。要拆分句子，比如 `sentences = 'This is great ! Why not ?'`，调用 `nltk.tokenize.sent_tokenize(sentences)` 将返回两个句子字符串的列表：`['This is great !', 'Why not ?']`。
+1. 为简单起见，正文仅以句号作为切分句子的唯一分隔符。尝试其他分句技术，例如 spaCy 和 NLTK。以 NLTK 为例：先安装 NLTK（`pip install nltk`）；在代码中先 `import nltk`，再下载 Punkt 分句器（`nltk.download('punkt')`）。要切分如 `sentences = 'This is great ! Why not ?'` 这样的句子，调用 `nltk.tokenize.sent_tokenize(sentences)` 将返回包含两个句子字符串的列表：`['This is great !', 'Why not ?']`。
 
 <!--en:c2bff52d-->
-1. 如果我们不过滤出一些不常见的词元，词量会有多大？
+1. 如果不过滤任何低频词元，词表大小会是多少？
 
 <!--en:c227c09f-->
 1. `_get_nsp_data_from_paragraph` 会直接丢弃 BERT 输入序列长度超过 `max_len` 个词元的候选句子对，而不是将其截断。

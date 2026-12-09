@@ -1,0 +1,10 @@
+- `ec16afbb`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `9f86bada`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `5f110595`: Canonical Mainland eponym 蒙特卡罗 (§5.3)
+- `1ca47878`: Fix 缩小十倍/一百倍 -> 缩小为原来的十分之一/约百分之一 (§4); Canonical Mainland eponym 蒙特卡罗 (§5.3)
+- `f07bf119`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `b0ddb527`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `acabd28d`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `0dbd6b5d`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `96f818c0`: Canonical Mainland eponym 蒙特卡罗 (§5.3)
+- `d1fb8799`: Match glossary standard normal -> 标准正态分布

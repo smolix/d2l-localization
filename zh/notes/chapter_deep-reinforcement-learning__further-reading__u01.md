@@ -1,0 +1,3 @@
+- `eadfa0d7`: 自然对齐术语表 epochs -> 轮
+- `a0168576`: 统一 standard recipe 为“标准方案”（decisions.md）
+- `a747ee68`: 修正 distributional RL 术语碰撞（译为“值分布强化学习”以严格区分“分布式训练”），并统一“表征”为“表示”（§3.2/§7.1）

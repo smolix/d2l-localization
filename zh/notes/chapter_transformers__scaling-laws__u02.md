@@ -1,0 +1,3 @@
+- `ac4cdbb6`: Harmonize Chinchilla scaling law -> Chinchilla 缩放定律 per zh/decisions.md; acknowledge math order
+- `8e91ef28`: Remove unnecessary 我们的 in exercise prose; acknowledge code token order
+- `a47d04bb`: Harmonize Chinchilla law -> Chinchilla 缩放定律 and remove unnecessary 我们的/我们在

@@ -1,0 +1,7 @@
+- `b098ac35`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `6f2ced4d`: Capitalize Lasso (decisions.md)
+- `f75c9832`: Bare imperative in exercise without 请 (§6); Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `96f784cf`: Tier-1 eponym Jacobian -> 雅可比矩阵 (§5.3), 标准正态分布, and trim empty 加以
+- `4f2ce876`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `d77d2b57`: Translate group lasso -> 组 Lasso (decisions.md), move parens outside bold (§2.3), and note 2-D -> 二维 (§4)
+- `78145982`: Capitalize Lasso (decisions.md)

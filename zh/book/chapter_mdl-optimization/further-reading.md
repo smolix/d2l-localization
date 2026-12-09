@@ -2,7 +2,7 @@
 # 延伸阅读
 
 <!--en:02430e52-->
-本节指向本章之外的进一步内容，其中各个主题的紧迫程度并不相同。有五个主题直接关系到神经网络训练，因此我们将它们放在各自小节的最前面：稳定性边缘、迭代平均、插值、Fisher 矩阵以及鞍点方法。其余主题来自经典优化与数值分析，随后列出通用教材、课程与综述；:numref:`sec_optimization-further-reading` 综述了训练的实践层面。本书其余部分都不依赖本节，请按需选择性浏览。
+本节指向本章之外的进一步内容，其中各个主题的紧迫程度并不相同。有五个主题直接关系到神经网络训练，因此我们将它们放在各自小节的最前面：稳定性边缘、迭代平均、插值、费希尔矩阵以及鞍点方法。其余主题来自经典优化与数值分析，随后列出通用教材、课程与综述；:numref:`sec_optimization-further-reading` 综述了训练的实践层面。本书其余部分都不依赖本节，可按需选择性浏览。
 
 <!--en:7edc1d9b-->
 ## 梯度方法
@@ -17,7 +17,7 @@
 ### 最优多项式与共轭梯度
 
 <!--en:17086891-->
-考虑最小化特征值位于 $[\mu, L]$、极小值点为 $\mathbf{0}$ 的二次函数 $f = \tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$。任何第 $k$ 步停留在迄今所见梯度张成空间内的一阶方法，都会产出形如 $\mathbf{x}_k = p_k(\mathbf{A})\mathbf{x}_0$ 的迭代点，其中 $p_k$ 是次数不超过 $k$ 且满足 $p_k(0) = 1$ 的多项式。从这一视角看，在二次函数上设计快速梯度方法等价于挑选一个在整个区间 $[\mu, L]$ 上尽可能小的多项式。在整个区间上取到最小最大值的多项式是缩放后的 Chebyshev 多项式，其峰值为 $2\rho^k/(1 + \rho^{2k}) \approx 2\rho^k$，收缩因子恰好就是重球动量中出现过的 $\rho = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$（:numref:`subsec_mdl-momentum-acceleration`）。当维度 $d$ 远大于 $k$ 时，特征值可以铺满整个区间，因此该族中没有任何方法能超越这一最坏情况速率。共轭梯度法在实践中表现得还要更好：每一步它都会针对*实际的*矩阵 $\mathbf{A}$ 与起点 $\mathbf{x}_0$ 自动找到使 $f$ 最小的多项式，完全无需预先知道 $\mu$ 或 $L$，且在精确算术下至多 $d$ 步即终止。:citet:`Nocedal.Wright.2006`（第 5 章）推导了标准共轭梯度法及其预处理变体。
+考虑最小化特征值位于 $[\mu, L]$、最小值点为 $\mathbf{0}$ 的二次函数 $f = \tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$。任何第 $k$ 步停留在迄今所见梯度张成空间内的一阶方法，都会产出形如 $\mathbf{x}_k = p_k(\mathbf{A})\mathbf{x}_0$ 的迭代点，其中 $p_k$ 是次数不超过 $k$ 且满足 $p_k(0) = 1$ 的多项式。从这一视角看，在二次函数上设计快速梯度方法等价于挑选一个在整个区间 $[\mu, L]$ 上尽可能小的多项式。在整个区间上取到最小最大值的多项式是缩放后的切比雪夫多项式，其峰值为 $2\rho^k/(1 + \rho^{2k}) \approx 2\rho^k$，收缩因子恰好就是重球动量中出现过的 $\rho = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$（:numref:`subsec_mdl-momentum-acceleration`）。当维度 $d$ 远大于 $k$ 时，特征值可以铺满整个区间，因此该族中没有任何方法能超越这一最坏情况速率。共轭梯度法在实践中表现得还要更好：每一步它都会针对*实际的*矩阵 $\mathbf{A}$ 与起点 $\mathbf{x}_0$ 自动找到使 $f$ 最小的多项式，完全无需预先知道 $\mu$ 或 $L$，且在精确算术下至多 $d$ 步即终止。:citet:`Nocedal.Wright.2006`（第 5 章）推导了标准共轭梯度法及其预条件变体。
 
 <!--en:35b51398-->
 ### 半定规划认证的收敛速率
@@ -32,19 +32,19 @@
 ### 常步长下的迭代平均
 
 <!--en:34a54772-->
-正如我们在 :numref:`subsec_mdl-stochastic-gradients` 中所见，常步长 SGD 会停留在与步长 $\eta$ 成正比的噪声下限中。随时间衰减 $\eta$ 虽然消除了这一噪声下限，但也拖慢了后期进展并使调度对调参高度敏感。对迭代点取平均提供了一条更干净的出路：单个迭代点继续在极小值点附近跳动，而它们的运行平均则抵消了零均值噪声。:citet:`Polyak.Juditsky.1992` 证明，对衰减慢于 $1/k$ 的步长所得迭代点取平均可达到渐近最优协方差。对于最小二乘问题，:citet:`Bach.Moulines.2013` 更进一步证明，*常步长*本身就已经足够：即便没有强凸性，平均迭代点在经过 $n$ 个样本后仍能达到 $1/n$ 量级的误差。
+正如我们在 :numref:`subsec_mdl-stochastic-gradients` 中所见，常步长 SGD 会停留在与步长 $\eta$ 成正比的噪声下限中。随时间衰减 $\eta$ 虽然消除了这一噪声下限，但也拖慢了后期进展并使调度对调参高度敏感。对迭代点取平均提供了一条更干净的出路：单个迭代点继续在最小值点附近跳动，而它们的运行平均则抵消了零均值噪声。:citet:`Polyak.Juditsky.1992` 证明，对衰减慢于 $1/k$ 的步长所得迭代点取平均可达到渐近最优协方差。对于最小二乘问题，:citet:`Bach.Moulines.2013` 更进一步证明，*常步长*本身就已经足够：即便没有强凸性，平均迭代点在经过 $n$ 个样本后仍能达到 $1/n$ 量级的误差。
 
 <!--en:d7549745-->
 ### 插值
 
 <!--en:1535d3a4-->
-经典随机优化假设各个训练样本在最优点处朝相互冲突的方向拉扯参数，从而产生无法避免的噪声下限。现代过参数化神经网络往往运行在截然不同的机制下：当模型精确拟合每一个训练样本时，每个单样本梯度在极小值点处均归零。此时噪声下限消失，在强凸损失上常步长 SGD 无需任何方差缩减即可线性收敛（:numref:`sec_mdl-variance-reduction`）。:citet:`Ma.Bassily.Belkin.2018` 针对最小二乘分析了这一插值机制，并刻画了超过后增大批量不再加速训练的临界批量大小；耐人寻味的是，该阈值由单样本曲率与全批量曲率之比而非梯度噪声决定。在相关的*强增长条件*（梯度方差与全梯度平方范数成比例缩小）下，SGD 甚至可以加速到匹敌动量方法的速率 :cite:`Vaswani.Bach.Schmidt.2019`。
+经典随机优化假设各个训练样本在最优点处朝相互冲突的方向拉扯参数，从而产生无法避免的噪声下限。现代过参数化神经网络往往运行在截然不同的机制下：当模型精确拟合每一个训练样本时，每个单样本梯度在最小值点处均归零。此时噪声下限消失，在强凸损失上常步长 SGD 无需任何方差缩减即可线性收敛（:numref:`sec_mdl-variance-reduction`）。:citet:`Ma.Bassily.Belkin.2018` 针对最小二乘分析了这一插值机制，并刻画了超过后继续增大小批量不再加速训练的临界批量大小；耐人寻味的是，该阈值由单样本曲率与全批量曲率之比而非梯度噪声决定。在相关的*强增长条件*（梯度方差与全梯度平方范数成比例缩小）下，SGD 甚至可以加速到匹敌动量方法的速率 :cite:`Vaswani.Bach.Schmidt.2019`。
 
 <!--en:dda69add-->
-### Fisher 矩阵与 Gauss–Newton 矩阵
+### 费希尔矩阵与 Gauss–Newton 矩阵
 
 <!--en:a1e581a9-->
-K-FAC（:numref:`subsec_mdl-preconditioning-ladder`）等二阶近似方法旨在逼近 Fisher 信息矩阵 $\mathbf{F} = \mathbb{E}[\nabla\log p\,\nabla\log p^\top]$，其中期望从模型自身的预测分布中采样标签 :cite:`Amari.1998,Martens.Grosse.2015`。对于 softmax 交叉熵与平方误差等标准损失，$\mathbf{F}$ 与 Gauss–Newton 矩阵 $\mathbf{J}^\top\mathbf{H}_{\mathrm{out}}\mathbf{J}$ 完全重合，其中 $\mathbf{H}_{\mathrm{out}}$ 是损失关于网络输出的 Hessian 矩阵。更一般地，只要网络输出参数化了指数族似然的自然参数，这一恒等式就成立（:numref:`sec_mdl-exponential-family`）。实践中的一个常见陷阱是改用*经验* Fisher 矩阵——它在数据集真实标签而非模型采样标签上对同一外积取平均。虽然计算更便宜且在代码库中常被标作“Fisher”，但它一般既不等于真正的 Fisher 矩阵，也不等于 Gauss–Newton 矩阵 :cite:`Martens.2020`。
+K-FAC（:numref:`subsec_mdl-preconditioning-ladder`）等二阶近似方法旨在逼近费希尔信息矩阵 $\mathbf{F} = \mathbb{E}[\nabla\log p\,\nabla\log p^\top]$，其中期望从模型自身的预测分布中采样标签 :cite:`Amari.1998,Martens.Grosse.2015`。对于 softmax 交叉熵与平方误差等标准损失，$\mathbf{F}$ 与 Gauss–Newton 矩阵 $\mathbf{J}^\top\mathbf{H}_{\mathrm{out}}\mathbf{J}$ 完全重合，其中 $\mathbf{H}_{\mathrm{out}}$ 是损失关于网络输出的 Hessian 矩阵。更一般地，只要网络输出参数化了指数族似然的自然参数，这一恒等式就成立（:numref:`sec_mdl-exponential-family`）。实践中的一个常见陷阱是改用*经验*费希尔矩阵——它在数据集真实标签而非模型采样标签上对同一外积取平均。虽然计算更便宜且在代码库中常被标作“Fisher”，但它一般既不等于真正的费希尔矩阵，也不等于 Gauss–Newton 矩阵 :cite:`Martens.2020`。
 
 <!--en:afea960d-->
 ### 镜像下降
@@ -65,7 +65,7 @@ K-FAC（:numref:`subsec_mdl-preconditioning-ladder`）等二阶近似方法旨�
 ### 问题类别与内点法
 
 <!--en:f31a59a4-->
-我们在 :numref:`subsec_mdl-worked-duals` 中手工求解的对偶问题是二次规划，它位于凸优化问题类别的标准嵌套层级之中：线性规划、二次规划、二阶锥规划以及半定规划。现代内点法能够在多项式时间内将上述所有类别求解至高精度。它们不直接处理不等式 $g_i(\mathbf{x}) \le 0$，而是向目标添加光滑对数障碍 $-\tfrac1s\sum_i \log(-g_i(\mathbf{x}))$，随着 $s$ 增大追踪无约束极小值点，沿*中心路径*（central path）逼近边界。在这条路径的每一点上，量 $-1/(s\,g_i(\mathbf{x}))$ 自动构成对偶可行乘子，为 $m$ 条约束认证了 $m/s$ 的对偶间隙。这相当于 :numref:`sec_mdl-lagrangian-duality` 中我们手工构造的最优性凭证的自动化版本 :cite:`Boyd.Vandenberghe.2004,Nesterov.2018`。
+我们在 :numref:`subsec_mdl-worked-duals` 中手工求解的对偶问题是二次规划，它位于凸优化问题类别的标准嵌套层级之中：线性规划、二次规划、二阶锥规划以及半定规划。现代内点法能够在多项式时间内将上述所有类别求解至高精度。它们不直接处理不等式 $g_i(\mathbf{x}) \le 0$，而是向目标添加光滑对数障碍 $-\tfrac1s\sum_i \log(-g_i(\mathbf{x}))$，随着 $s$ 增大追踪无约束最小值点，沿*中心路径*（central path）逼近边界。在这条路径的每一点上，量 $-1/(s\,g_i(\mathbf{x}))$ 自动构成对偶可行乘子，为 $m$ 条约束认证了 $m/s$ 的对偶间隙。这相当于 :numref:`sec_mdl-lagrangian-duality` 中我们手工构造的最优性凭证的自动化版本 :cite:`Boyd.Vandenberghe.2004,Nesterov.2018`。
 
 <!--en:26a2b22f-->
 ### 算子分裂与 ADMM

@@ -1,0 +1,7 @@
+- `3c6efd83`: §1.1: remove empty 加以 wrapper
+- `163cbdaa`: decisions.md: rectified flow -> 矫正流
+- `f286d3e4`: §3.3: deduplicate intra-file English gloss (log-SNR already glossed at #43450d3c)
+- `4c3b244e`: §6/§12.2: table caption must begin with ASCII ': '
+- `b92badcf`: §1.1: trim calqued possessive 我们的
+- `54c11b0e`: §6: concise impersonal slide register (drop 我们)
+- `b689d64e`: decisions.md: rectified flow -> 矫正流

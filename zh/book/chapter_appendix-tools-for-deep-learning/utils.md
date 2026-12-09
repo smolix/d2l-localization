@@ -29,7 +29,7 @@
 ## 强化学习实用工具
 
 <!--en:699fc9ea-->
-`run_seeds` 按每个随机种子运行一次训练生成器，并将产出的曲线堆叠为形状 (seed, step, ...) 的单个数组，作为 `plot_curves` 的标准输入。离策略智能体每回合汇报一次，不同种子完成的回合数各不相同；`on_grid` 将这类按回合记录的数据插值到统一的环境步网格上，使其同样能够堆叠绘图。
+`run_seeds` 按每个随机种子运行一次训练生成器，并将产出的曲线堆叠为形状 (seed, step, ...) 的单个数组，作为 `plot_curves` 的标准输入。异轨策略智能体每回合汇报一次，不同种子完成的回合数各不相同；`on_grid` 将这类按回合记录的数据插值到统一的环境步网格上，使其同样能够堆叠绘图。
 
 <!--en:896c846c-->
 强化学习智能体的 JAX 实现每次只对单个状态采取动作，而在长度逐批变化的批量上执行更新。编译代码以网络结构、输入形状与优化器为键，因此我们用三个辅助工具将编译次数压到最低。`forward_np` 为每种网络结构只编译一次前向传播，每次调用读取网络当前参数，避免优化器更新触发重编译。`_pad` 与 `_bucket` 将批量填充到下一个 2 的幂（至少 64 行），使同一份编译更新可跨不同批量长度复用；`padded` 将同一批量的多个数组一起填充，并附带标记真实行的掩码，使更新在求均值时排除填充行。`shared_adam` 为每个学习率维护一个共享的 `optax.adam`，使相同学习率的智能体复用编译后的更新；`plain_sgd` 对部分实验用于替代 Adam 的朴素 SGD 做同样处理。
@@ -38,7 +38,7 @@
 ## 用于图像评分的特征网络
 
 <!--en:614c641d-->
-生成模型章节借助一个小型 CIFAR-10 分类器的特征为生成图像打分（:numref:`sec_dcgan`）。`load_cifar10_arrays` 返回缩放到 $[-1, 1]$ 的 CIFAR-10 训练集、测试集图像及其标签。`FeatureCNN` 是一个包含三个卷积块的分类器（每块含批量规范化、ReLU 与 $2 \times 2$ 最大汇聚），后接全局平均汇聚与线性输出头；其 `features` 方法返回汇聚后的特征，`resolution` 参数设定输入先缩放到的目标尺寸（缩小时自动做低通滤波）。`train_feature_cnn` 在随机水平翻转与可选随机平移增强下，使用 Adam 配合单周期学习率调度对其进行训练。
+生成模型章节借助一个小型 CIFAR-10 分类器的特征为生成图像打分（:numref:`sec_dcgan`）。`load_cifar10_arrays` 返回缩放到 $[-1, 1]$ 的 CIFAR-10 训练集、测试集图像及其标签。`FeatureCNN` 是一个包含三个卷积块的分类器（每块含批量规范化、ReLU 与 $2 \times 2$ 最大汇聚），后接全局平均汇聚与线性输出头；其 `features` 方法返回汇聚后的特征，`resolution` 参数设定输入先缩放到的目标尺寸（缩小时自动做低通滤波）。`train_feature_cnn` 在随机水平翻转与可选随机平移增广下，使用 Adam 配合单周期学习率调度训练该网络。
 
 <!--en:65ea0bc6-->
 ## 训练实用工具
@@ -74,16 +74,16 @@
 ::: {.slide title="为何存在 d2l 库以及它如何构建"}
 
 <!--en:e02fdbdc-->
-[研究动机]{.kicker}
+[动机]{.kicker}
 
 <!--en:ec2b78d6-->
 - **零黑箱魔法**：`d2l` 中的每个辅助组件（`plot`、`ProgressBoard`、`Trainer`、`FeatureCNN`、`Embed`）都定义在标有 `#@save` 的可执行 notebook 单元中。
 
 <!--en:12f8cbb3-->
-- **自动提取（`make lib`）**：直接从章节源文件生成 `d2l/torch.py`、`d2l/jax.py`、`d2l/tensorflow.py` 与 `d2l/mxnet.py`。
+- **自动提取**（`make lib`）：直接从章节源文件生成 `d2l/torch.py`、`d2l/jax.py`、`d2l/tensorflow.py` 与 `d2l/mxnet.py`。
 
 <!--en:b8f09b09-->
-- **活跃工具 vs. 旧版辅助**：§{sec_utils} 汇总核心 PyTorch/JAX 绘图、强化学习与视觉工具，并保留旧版 MXNet/TF 训练循环（`train_ch6`）。
+- **活跃工具与旧版辅助**：§{sec_utils} 汇总核心 PyTorch/JAX 绘图、强化学习与视觉工具，并保留旧版 MXNet/TF 训练循环（`train_ch6`）。
 
 <!--en:5b76091b-->
 ::: {.slide title="自动构造函数自省：HyperParameters"}
@@ -95,7 +95,7 @@
 每个 `d2l.Module`、`d2l.DataModule` 与 `d2l.Trainer` 都继承自 `d2l.HyperParameters`，使子类无需重复编写 `self.x = x` 样板代码即可绑定构造参数：
 
 <!--en:82a4415a-->
-- **栈帧自省（`inspect.currentframe().f_back`）**：
+- **栈帧自省**（`inspect.currentframe().f_back`）：
   - 通过 `inspect.getargvalues(frame)` 读取调用方 `__init__` 的局部变量字典。
   - 过滤掉 `'self'`、以 `'_'` 开头的私有名称以及 `ignore` 中列出的名称。
   - 将清洗后的字典存入 `self.hparams`，并用 `setattr(self, k, v)` 将每个键绑定为实例属性。
@@ -107,10 +107,10 @@
 [可视化原语]{.kicker}
 
 <!--en:e38d1696-->
-- **灵活的曲线规范化（`d2l.plot`）**：将共享 `X` 广播到多条 `Y` 曲线，在 `Y is None` 时自动推断索引横轴，并为 5 条及以上曲线在 `C0`–`C9` 间自动扩展默认线型。
+- **灵活的曲线规范化**（`d2l.plot`）：将共享 `X` 广播到多条 `Y` 曲线，在 `Y is None` 时自动推断索引横轴，并为 5 条及以上曲线在 `C0`–`C9` 间自动扩展默认线型。
 
 <!--en:8da75a69-->
-- **窄范围对数刻度（`set_log_ticks`）**：每当 $\text{hi} < 100 \cdot \text{lo}$ 时在每个数量级放置 **$1, 2, 5$** 主刻度，防止窄对数轴退化成孤零零一个刻度标签。
+- **窄范围对数刻度**（`set_log_ticks`）：每当 $\text{hi} < 100 \cdot \text{lo}$ 时在每个数量级放置 **$1, 2, 5$** 主刻度，防止窄对数轴退化成孤零零一个刻度标签。
 
 <!--en:5a8c1cba-->
 ::: {.slide title="实时流式曲线：ProgressBoard.show 与 _plot"}
@@ -119,10 +119,10 @@
 [训练遥测]{.kicker}
 
 <!--en:f7e294a5-->
-- **双轴损失与准确率（`_plot`）**：将损失画在左轴（`ax`），将所有以 `'acc'` 结尾的序列画在右侧次轴（`ax.twinx()`）并配顶部共享图例。
+- **双轴损失与准确率**（`_plot`）：将损失画在左轴（`ax`），将所有以 `'acc'` 结尾的序列画在右侧次轴（`ax.twinx()`）并配顶部共享图例。
 
 <!--en:b2003c72-->
-- **单点标记与构建闸门（`show`）**：对单点或 `val_*` 序列绘制 `marker='o'`，并在 `D2L_NB_CAPTURE=1` 时跳过中间重绘，确保全书构建只保存最终成图。
+- **单点标记与构建闸门**（`show`）：对单点或 `val_*` 序列绘制 `marker='o'`，并在 `D2L_NB_CAPTURE=1` 时跳过中间重绘，确保全书构建只保存最终成图。
 
 <!--en:1143ae47-->
 ::: {.slide title="二维优化轨迹与图像/热图网格" only="pytorch,jax"}
@@ -143,7 +143,7 @@
 [置信棒与阴影带]{.kicker}
 
 <!--en:77b9e6e4-->
-- **包含校验与双模式（`kind`）**：断言 $\text{lo} \le \text{mean} \le \text{hi}$；绘制半透明 `fill_between` 包络带（`kind='band'`）或在线性/对数空间水平错开的误差棒（`kind='errorbar'`）。
+- **包含校验与双模式**（`kind`）：断言 $\text{lo} \le \text{mean} \le \text{hi}$；绘制半透明 `fill_between` 包络带（`kind='band'`）或在线性/对数空间水平错开的误差棒（`kind='errorbar'`）。
 
 <!--en:c44b361c-->
 - **基线与辅助估计量**：支持虚线 `reference` 参照线、自动旋转的类别横轴标签以及次级 `marks` 叠加层。
@@ -155,10 +155,10 @@
 [强化学习章节工具]{.kicker}
 
 <!--en:f17039da-->
-- **多种子流水线（`run_seeds` $\to$ `on_grid` $\to$ `plot_curves`）**：执行 $K$ 组种子运行，将变长回合插值到统一环境步网格并做因果平滑，绘出**种子中位数**及 **IQR**（25–75%）或 **min–max** 带。
+- **多种子流水线**（`run_seeds` $\to$ `on_grid` $\to$ `plot_curves`）：执行 $K$ 组种子运行，将变长回合插值到统一环境步网格并做因果平滑，绘出**种子中位数**及 **IQR**（25–75%）或 **min–max** 带。
 
 <!--en:6dab85d5-->
-- **分布与网格世界**：`plot_hist` 叠加回报直方图，`show_grid` 渲染 $V(s)$ 热图与贪婪策略 $\pi(s)$ 动作箭头。
+- **分布与网格世界**：`plot_hist` 叠加回报直方图，`show_grid` 渲染 $V(s)$ 热图与贪心策略 $\pi(s)$ 动作箭头。
 
 <!--en:160241a2-->
 ::: {.slide title="在 JAX 强化学习中避免 XLA 重编译风暴" only="jax"}
@@ -167,10 +167,10 @@
 [JAX JIT 工程]{.kicker}
 
 <!--en:2b0f28ac-->
-- **零重编译 NumPy 推理（`forward_np`）**：将 `nnx.Module` 一次性拆分为 `(graph, tree)`，每步直接读取实时 `get_raw_value()` 叶节点。
+- **零重编译 NumPy 推理**（`forward_np`）：将 `nnx.Module` 一次性拆分为 `(graph, tree)`，每步直接读取实时 `get_raw_value()` 叶节点。
 
 <!--en:393009bd-->
-- **2 的幂次批量分桶（`_bucket`、`padded`）**：将变长回合批量零填充到 $\{64, 128, 256, 512, 1024\}$ 并配二值 float32 `mask`，**至多 5 个 XLA 核函数**即可服务全部长度 $1\dots 1{,}024$。
+- **2 的幂次批量分桶**（`_bucket`、`padded`）：将变长回合批量零填充到 $\{64, 128, 256, 512, 1024\}$ 并配二值 float32 `mask`，**至多 5 个 XLA 内核**即可服务全部长度 $1\dots 1{,}024$。
 
 <!--en:0280ddcc-->
 ::: {.slide title="FeatureCNN：CIFAR-10 上的感知图像评分" only="pytorch,jax"}
@@ -179,22 +179,22 @@
 [生成模型评估]{.kicker}
 
 <!--en:870baa3f-->
-- **经校验的 GPU 数据集（`load_cifar10_arrays`）**：校验 SHA-1 摘要、将像素缩放到 $[-1, 1]$，并按框架原生图像布局直接将 CIFAR-10 放入 GPU。
+- **经校验的 GPU 数据集**（`load_cifar10_arrays`）：校验 SHA-1 摘要、将像素缩放到 $[-1, 1]$，并按框架原生图像布局直接将 CIFAR-10 放入 GPU。
 
 <!--en:331fb100-->
-- **128 维感知特征（`FeatureCNN`）**：将输入缩放至 $32 \times 32$，经过 3 个 Conv-BN-ReLU-MaxPool 块（$[32, 64, 128]$），在隔离局部随机流下用单周期 Adam 训练 15 轮。
+- **128 维感知特征**（`FeatureCNN`）：将输入缩放至 $32 \times 32$，经过 3 个 Conv-BN-ReLU-MaxPool 块（$[32, 64, 128]$），在隔离局部随机流下用单周期 Adam 训练 15 轮。
 
 <!--en:f3935fd8-->
 ::: {.slide title="面向小词表的自定义 VJP 嵌入梯度" only="jax"}
 
 <!--en:7b6efe39-->
-[GPU 核函数争用修复]{.kicker}
+[GPU 内核争用修复]{.kicker}
 
 <!--en:2b8f960b-->
 - **原子 scatter-add 瓶颈**：在字节/字符模型（$V \le 1{,}024$）中，数千个 `' '` 或 `'e'` 词元在 `backward()` 期间原子争用同一嵌入行，使梯度慢 $10\text{--}50\times$。
 
 <!--en:02a0f8cf-->
-- **独热 GEMM 自定义 VJP（`d2l.Embed`）**：当 $V \le 1{,}024$ 时以并行稠密张量核收缩（`einsum`）取代原子 scatter-add；$V > 1{,}024$ 时退回标准 `nnx.Embed`。
+- **独热 GEMM 自定义 VJP**（`d2l.Embed`）：当 $V \le 1{,}024$ 时以并行稠密Tensor Core收缩（`einsum`）取代原子 scatter-add；$V > 1{,}024$ 时退回标准 `nnx.Embed`。
 
 <!--en:243bd110-->
 ::: {.slide title="数据缓存、序列掩码与旧版兼容"}
@@ -203,19 +203,19 @@
 [I/O 与框架覆盖]{.kicker}
 
 <!--en:bd9e0394-->
-- **原子 SHA-1 数据集缓存（`download_extract`）**：流式下载到 `tempfile.mkstemp`，按 1 MB 分块对照 `DATA_HUB` 校验 SHA-1，经 `os.replace` 原子切换并写入 `.extracted` 标记。
+- **原子 SHA-1 数据集缓存**（`download_extract`）：流式下载到 `tempfile.mkstemp`，按 1 MB 分块对照 `DATA_HUB` 校验 SHA-1，经 `os.replace` 原子切换并写入 `.extracted` 标记。
 
 <!--en:9a0bc8f2-->
 - **掩码与旧版循环**：`sequence_mask` 与 `MaskedSoftmaxCELoss` 将填充词元清零，旧版辅助函数（`train_ch6`、`train_seq2seq`）则维持早期 MXNet/TF 标签页的兼容。
 
 <!--en:5e0c30b8-->
-::: {.slide title="概念检验：d2l 实用工具内部机制" only="jax"}
+::: {.slide title="概念自测：d2l 实用工具内部机制" only="jax"}
 
 <!--en:929b7671-->
 [检验理解]{.kicker}
 
 <!--en:c15f1f46-->
-检验你对 `d2l` 内部系统与数值技巧的理解：
+检验对 `d2l` 内部系统与数值技巧的理解：
 
 <!--en:0c2f1323-->
 1. 在 `d2l.ProgressBoard.show()` 中，为何该方法要检查 `os.environ.get('D2L_NB_CAPTURE') == '1'` 并在 `final=False` 时跳过渲染？
@@ -227,37 +227,37 @@
 3. 为什么当词表大小超过 $1{,}024$ 时，`d2l.Embed` 会从独热矩阵乘法切回标准的 scatter-add `nnx.Embed`？
 
 <!--en:034be31e-->
-::: {.slide title="概念检验：d2l 实用工具内部机制（续）" only="jax"}
+::: {.slide title="概念自测：d2l 实用工具内部机制（续）" only="jax"}
 
 <!--en:929b7671-2-->
 [检验理解]{.kicker}
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:80b52324-->
 1. 交互式运行 notebook 时，`show(final=False)` 每隔若干小批量刷新一次实时 SVG 图像。而在全书自动构建期间（`D2L_NB_CAPTURE=1`），跳过中间重绘既避免了每轮调用数百次 matplotlib，也保证保存的 notebook 输出每个画板只留**一张干净的最终成图**。
 
 <!--en:b4e1bc19-->
-2. **仅 1 种形状（`size = 64`）**。因为 `_bucket(n) = 1 << max(6, (n - 1).bit_length())` 将所有 $n \in [1, 64]$ 向上取整为 $64$，XLA **只编译一次**更新步。二值 `mask`（真实行 $0 \dots n-1$ 为 1，填充行 $n \dots 63$ 为 0）确保零填充哑行不会污染批量均值或 TD 损失。
+2. **仅 1 种形状**（`size = 64`）。因为 `_bucket(n) = 1 << max(6, (n - 1).bit_length())` 将所有 $n \in [1, 64]$ 向上取整为 $64$，XLA **只编译一次**更新步。二值 `mask`（真实行 $0 \dots n-1$ 为 1，填充行 $n \dots 63$ 为 0）确保零填充哑行不会污染批量均值或 TD 损失。
 
 <!--en:3fc327ed-->
 3. 显式物化形状为 `(B, T, V)` 的独热张量 $\mathbf{O}$ 消耗 $O(BTV)$ 显存与 $O(BTVd)$ FLOPs：在 $V = 256\text{--}1024$（原子争用最严重处）开销很低，但在 $V = 32{,}000\text{--}128{,}000$（且词元频率分布更分散）时则代价过高。
 
 <!--en:6d3f6571-->
-::: {.slide title="概念检验：d2l 实用工具内部机制" except="jax"}
+::: {.slide title="概念自测：d2l 实用工具内部机制" except="jax"}
 
 <!--en:929b7671-3-->
 [检验理解]{.kicker}
 
 <!--en:c15f1f46-2-->
-检验你对 `d2l` 内部系统与数值技巧的理解：
+检验对 `d2l` 内部系统与数值技巧的理解：
 
 <!--en:ea8bb0fd-->
 在 `d2l.ProgressBoard.show()` 中，为何该方法要检查 `os.environ.get('D2L_NB_CAPTURE') == '1'` 并在 `final=False` 时跳过渲染？
 
 <!--en:b09bdd3e-->
-**解答**：交互式运行 notebook 时，`show(final=False)` 每隔若干小批量刷新一次实时 SVG 图像。而在全书自动构建期间（`D2L_NB_CAPTURE=1`），跳过中间重绘既避免了每轮调用数百次 matplotlib，也保证保存的 notebook 输出每个画板只留**一张干净的最终成图**。
+**答案**：交互式运行 notebook 时，`show(final=False)` 每隔若干小批量刷新一次实时 SVG 图像。而在全书自动构建期间（`D2L_NB_CAPTURE=1`），跳过中间重绘既避免了每轮调用数百次 matplotlib，也保证保存的 notebook 输出每个画板只留**一张干净的最终成图**。
 
 <!--en:9bf3fd5a-->
 ::: {.slide title="小结：第 §{num:sec_utils} 节的核心实用工具"}

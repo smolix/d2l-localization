@@ -1,0 +1,5 @@
+- `7e01987e`: d2l-zh glossary alignment: 'local minimum' -> '局部最小值'
+- `c2b5109c`: d2l-zh glossary alignment: 'local minimum' -> '局部最小值'
+- `83c657aa`: §6/§12.2 Quarto table caption leading ': '
+- `d08779fa`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `e5230551`: §9.2 omit conversational '我们' on slide

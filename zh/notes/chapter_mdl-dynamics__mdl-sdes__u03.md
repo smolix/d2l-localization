@@ -1,0 +1,16 @@
+- `64c36531`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `2fe0490c`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `aca2d67e`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `75cd536e`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `9ade3d15`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `1766f82f`: §6 Replace 'vs.' with '与' in slide_title
+- `9d52a2d8`: §6 Replace 'vs.' with '与' on slide
+- `980103ea`: §2.3/§6 Replace 'vs.' with '与' and move parentheticals outside **...**
+- `d4e551db`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `ff48566c`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `fba642dd`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `e949f841`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `34245be2`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `b3ec95de`: §6 Replace 'vs.' with '与' in slide_title
+- `003b6f63`: §2.3/§6 Replace 'vs.' with '对比' and move parenthetical outside **...**

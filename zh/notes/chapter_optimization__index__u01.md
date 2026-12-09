@@ -1,0 +1,5 @@
+- `02b01f48`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `26068e71`: decisions.md lock WSD / stable-then-decay schedule to '预热–稳定–衰减' / '稳定后衰减'
+- `80315afc`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理')
+- `46a6adb8`: decisions.md & §7.3 #17 disambiguate optimization preconditioning as '预条件' (never '预处理'); §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)
+- `3da22afa`: §3.1/§5.3 retain Tier-2 Latin eponyms & hardware names (Frobenius, Newton–Schulz, Kronecker, Krylov, Wigner, Tensor Core)

@@ -1,0 +1,9 @@
+- `27ce4ae6`: Layer 2: parallel d2l-zh H2 phrasing with ## 不带参数的层 / ## 带参数的层 and slide #f534a3d6
+- `03ff3ec5`: Layer 1: use canonical glossary term 标准正态分布 and drop calqued 一个
+- `3018e5db`: Layer 2: parallel H2 phrasing with ## 带参数的层 / ## 带固定状态的层 and exercise #9b142d6a
+- `78a559be`: Layer 1: eliminate repetitive 我们/我们的 calque (§1.2)
+- `c9a34505`: Layer 1: replace calqued 我们的 with Idiomatic 自定义的 (§1.2)
+- `47021609`: Layer 1: remove slide pronoun 我们 (§7.2)
+- `5dfdc939`: Layer 1: remove slide pronoun 我们 (§7.2)
+- `0976dd65`: Layer 1: remove slide pronoun 我们 (§7.2)
+- `8917d87d`: Layer 1+2: canonical glossary term 显存占用 for memory footprint (§7.1)

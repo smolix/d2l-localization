@@ -1,0 +1,1 @@
+- `ca4c1c48`: 统一 GRPO group-normalized weight 为“组内标准化权重”（避免与神经网络 GroupNorm 混淆，§3.2/§12.7）

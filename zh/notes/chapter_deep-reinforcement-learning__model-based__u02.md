@@ -1,0 +1,3 @@
+- `3f583262`: 忠实译出 promises reward 并对齐术语表 reward -> 奖励
+- `3fe68179`: 忠实译出 gradient step(s) per environment step 并对齐术语表 gradient -> 梯度
+- `bef7598e`: 中文加粗标记紧贴汉字，不留多余空格（§1.2/§2.3）

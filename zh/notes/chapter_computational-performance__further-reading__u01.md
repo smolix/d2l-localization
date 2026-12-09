@@ -1,0 +1,2 @@
+- `e06cf234`: Use canonical d2l-zh term 增广 for data augmentation instead of 增强 per zh/style.md §3.2 & decisions.md.
+- `342bd9f6`: Retain singular Latin hardware proper noun Tensor Core instead of calqued 张量核心 per zh/style.md §3.1 (with §2.2 spacing).

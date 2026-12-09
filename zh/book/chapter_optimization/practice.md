@@ -5,7 +5,7 @@
 在迄今为止的小型实验中，单次运行只需几秒，因此我们可以随意扫描学习率网格，遇到发散就推倒重来。生产级训练截然不同：当单次训练耗费数天乃至数周时，绝大多数设置必须提前敲定，一次未设防的梯度尖峰就可能毁掉数小时进展，最终检查点也不应取决于最后一个小批量抽样的运气。
 
 <!--en:39b19ec8-->
-即便在超大规模下（例如跨 $6{,}144$ 块 TPU 芯片训练的 $540$ 十亿参数 PaLM 模型，尽管启用了梯度裁剪，仍遭遇了约 $20$ 次突发损失尖峰 :cite:`chowdhery2022palm`），可靠训练依托三大运维支柱：
+即便在超大规模下（例如跨 $6{,}144$ 块 TPU 芯片训练的 $540$B（5400 亿）参数 PaLM 模型，尽管启用了梯度裁剪，仍遭遇了约 $20$ 次突发损失尖峰 :cite:`chowdhery2022palm`），可靠训练依托三大运维支柱：
 
 <!--en:01e4dbf6-->
 1. **防范瞬态失稳的护栏**：全局范数**梯度裁剪**（:numref:`sec_rnn-scratch`）限制 SGD 下的异常大步，并保护 AdamW 的二阶矩累积量 $\mathbf{v}_t$ 免受瞬态梯度尖峰冲击，同时配合检查点回退恢复。
@@ -14,10 +14,10 @@
 2. **迭代点平滑**：维护模型权重的**指数移动平均（EMA）**，无需将学习率完全衰减至零即可消除高频噪声球波动。
 
 <!--en:c96c8651-->
-3. **借助短代理运行系统标定**：依据设备吞吐量与 $b_{\text{noise}}$ 选定批量大小（:numref:`sec_batch_size`），采纳久经考验的优化器默认值，并在执行完整预热加衰减调度（:numref:`sec_scheduler`）前，于短运行（总步数的 $10\%$）上标定峰值学习率。
+3. **借助短代理运行系统校准**：依据设备吞吐量与 $b_{\text{noise}}$ 选定批量大小（:numref:`sec_batch_size`），采纳久经考验的优化器默认值，并在执行完整预热加衰减调度（:numref:`sec_scheduler`）前，于短运行（总步数的 $10\%$）上校准峰值学习率。
 
 <!--en:b4c5e360-->
-本节依次剖析这三大支柱，并将它们整合成一套面向未调优 $3.3$ 百万参数、$4$ 块 `TinyLM` 的完整端到端配置。
+本节依次剖析这三大支柱，并将它们整合成一套面向未调优 $3.3$M（330 万）参数、$4$ 块 `TinyLM` 的完整端到端配置。
 
 <!--en:87bd8eb7-->
 ## 梯度裁剪与尖峰恢复
@@ -50,13 +50,13 @@
 在 AdamW（:numref:`sec_adam`）下，单次异常梯度 $g \gg \sqrt{v_{t-1}}$ 本身就只会产生至多 $\eta(1-\beta_1)/\sqrt{1-\beta_2}$ 的有界步长（$\beta_2 = 0.999$ 时 $\approx 3.2\,\eta$，$\beta_2 = 0.95$ 时为 $0.45\,\eta$）。相比限制当前一步，**AdamW 下的裁剪保护的是二阶矩状态 $\mathbf{v}_t$**：一次未裁剪的 $100\times$ 梯度尖峰会向 $v_t$ 注入正常梯度平方的 $(1-\beta_2) \times 10^4$ 倍，抬高分母 $\sqrt{\hat{v}_t}$，令随后 $\sim 1/(1-\beta_2)$ 步的学习陷入瘫痪（$\beta_2 = 0.999$ 时为 $1{,}000$ 步；$\beta_2 = 0.95$ 时为 $20$ 步）。
 
 <!--en:a9c6171a-->
-若尽管启用了梯度裁剪（以及 PaLM 的 $z$-loss $10^{-4}\log^2(\sum_j e^{o_j})$ 等辅助对数几率正则项；见练习 :exref:`ex_practice-logit-drift`）仍出现突发损失尖峰，标准运维对策 :cite:`chowdhery2022palm,zhang2022opt` 是**回退到尖峰前 $\sim 100$ 步保存的检查点，并跳过触发点周围的 $200\text{--}500$ 个小批量**，这要求定期同步保存模型权重、优化器矩 $(\mathbf{m}_t, \mathbf{v}_t)$、调度器步数计数器与数据流游标。
+若尽管启用了梯度裁剪（以及 PaLM 的 $z$-loss $10^{-4}\log^2(\sum_j e^{o_j})$ 等辅助 logit 正则项；见练习 :exref:`ex_practice-logit-drift`）仍出现突发损失尖峰，标准运维对策 :cite:`chowdhery2022palm,zhang2022opt` 是**回退到尖峰前 $\sim 100$ 步保存的检查点，并跳过触发点周围的 $200\text{--}500$ 个小批量**，这要求定期同步保存模型权重、优化器矩 $(\mathbf{m}_t, \mathbf{v}_t)$、调度器步数计数器与数据流游标。
 
 <!--en:d7a7e8d2-->
 ## 权重平均（EMA）
 
 <!--en:6ff92b20-->
-在恒定或非零学习率下，随机迭代点在噪声球内围绕最优点持续波动（:numref:`sec_sgd`），其中曲率为 $\lambda_{\text{curv}}$ 的模态具有 $\sim 1/(\eta\lambda_{\text{curv}})$ 步的自相关时间。以衰减系数 $\alpha \in [0.99, 0.9999]$ 维护当前参数 $\mathbf{x}_t$ 的**指数移动平均**（EMA）$\bar{\mathbf{x}}_t$ :cite:`Polyak.Juditsky.1992`，
+在恒定或非零学习率下，随机迭代点在噪声球内围绕最优点持续波动（:numref:`sec_sgd`），其中曲率为 $\lambda_{\text{curv}}$ 的模态具有 $\sim 1/(\eta\lambda_{\text{curv}})$ 个时间步的自相关时间。以衰减系数 $\alpha \in [0.99, 0.9999]$ 维护当前参数 $\mathbf{x}_t$ 的**指数移动平均**（EMA）$\bar{\mathbf{x}}_t$ :cite:`Polyak.Juditsky.1992`，
 
 <!--en:c4f42261-->
 跨越最近 $1/(1-\alpha)$ 步窗口求平均，从而在不改变实时训练轨迹的前提下于评估时抵消噪声球波动。
@@ -89,10 +89,10 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 ## 端到端完整配置实例
 
 <!--en:a5efbb5a-->
-现在我们综合全章内容，为一个尚未调优的 $4$ 块、宽度 $256$、$4$ 头 `TinyLM`（$3.3$ 百万参数）配置一场 $3{,}000$ 步训练运行。:numref:`tab_practice_recipes` 汇总了四次前沿预训练运行公开的优化器配置，:numref:`tab_practice_symptoms` 则给出将训练日志症状映射至对策的诊断速查表。
+现在我们综合全章内容，为一个尚未调优的 $4$ 块、宽度 $256$、$4$ 头 `TinyLM`（$3.3$M，即 330 万参数）配置一场 $3{,}000$ 步训练运行。:numref:`tab_practice_recipes` 汇总了四次前沿预训练运行公开的优化器配置，:numref:`tab_practice_symptoms` 则给出将训练日志症状映射至对策的诊断速查表。
 
 <!--en:d46501c2-->
-:四次大语言模型预训练运行公开的优化器配置。
+: 四次大语言模型预训练运行公开的优化器配置。
 
 <!--en:34906255-->
 | 模型 | 优化器 | $\beta_1, \beta_2$ | 峰值学习率与调度 | 预热 | 裁剪 $\theta$ | 权重衰减 $\lambda$ | 批量大小 |
@@ -110,13 +110,13 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 | Kimi K2 :cite:`Kimi.Team.2025` | MuonClip | — | $2{\times}10^{-4}$，WSD 余弦降至 $2{\times}10^{-5}$ | 500 步 | — | 0.1 | 67M 词元 |
 
 <!--en:0d0dc48b-->
-:从日志指标（损失、裁剪前梯度范数、裁剪比例与相对步长 $\|\Delta\mathbf{W}\|_{\text{RMS}}/\|\mathbf{W}\|_{\text{RMS}}$）诊断优化故障。
+: 从日志指标（损失、裁剪前梯度范数、裁剪比例与相对步长 $\|\Delta\mathbf{W}\|_{\text{RMS}}/\|\mathbf{W}\|_{\text{RMS}}$）诊断优化故障。
 
 <!--en:4e72506d-->
 | 日志症状 | 诊断 | 首要对策 |
 
 <!--en:46cd5967-->
-| 前几步损失发散且梯度范数爆炸 | 步长超过初始局部锐度 $2/L$ | 加入线性预热或全局范数裁剪 |
+| 前几步损失发散且出现梯度爆炸（范数骤增） | 步长超过初始局部锐度 $2/L$ | 加入线性预热或全局范数裁剪 |
 
 <!--en:8cb1edae-->
 | Adam 下损失停在高位；初期相对权重更新 $>10\%$ | 冷启动步破坏初始化 | 加入线性预热（总步数的 $1\%\text{--}5\%$） |
@@ -143,7 +143,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 2. **优化器与护栏**：AdamW 取 $(\beta_1, \beta_2) = (0.9, 0.95)$，仅对二维隐藏矩阵施加解耦权重衰减 $\lambda = 0.1$（:numref:`subsec_adamw-what-not-to-decay`），全局范数梯度裁剪 $\theta = 1.0$，配合短窗口权重 EMA（$\alpha = 0.995$）。
 
 <!--en:c44b9075-->
-3. **峰值学习率标定**：在 $\eta \in \{10^{-3}, 3 \times 10^{-3}, 10^{-2}\}$ 上执行三次 $300$ 步（$10\%$ 视界）试运行，确定 $\eta_0 = 3 \times 10^{-3}$ 最优（裁剪触发率 $<5\%$，证实 $\theta = 1.0$ 纯粹充当护栏）。
+3. **峰值学习率校准**：在 $\eta \in \{10^{-3}, 3 \times 10^{-3}, 10^{-2}\}$ 上执行三次 $300$ 步（$10\%$ 视界）试运行，确定 $\eta_0 = 3 \times 10^{-3}$ 最优（裁剪触发率 $<5\%$，证实 $\theta = 1.0$ 纯粹充当护栏）。
 
 <!--en:7c368a3b-->
 4. **调度**：$60$ 步线性预热（占 $T = 3{,}000$ 的 $2\%$）接余弦衰减至零，使验证损失比恒定速率基线降低 $0.05\text{--}0.06$ 奈特（跨种子极差 $<0.01$ 奈特）。
@@ -164,7 +164,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 ## 小结
 
 <!--en:9fcc0871-->
-**全局范数梯度裁剪**（$\mathbf{g} \leftarrow \min(1, \theta/\|\mathbf{g}\|_2)\mathbf{g}$）仅在少数（$<5\%$）初期或异常步骤触发时扮演**护栏**，防止 SGD 初期爆炸并保护 AdamW 的二阶矩缓冲区 $\mathbf{v}_t$ 免受梯度尖峰冲击；而持续触发则表明 $\eta$ 过大、裁剪已沦为**刹车**。模型权重的**指数移动平均（EMA）**（$\bar{\mathbf{x}}_t = \alpha\bar{\mathbf{x}}_{t-1} + (1-\alpha)\mathbf{x}_t$）在不改变实时轨迹的前提下抹平稳态噪声球波动，在恒定速率运行上追平完整余弦衰减的准确率。可靠的大规模训练将硬件饱和且贴近 $b_{\text{noise}}$ 的批量大小、配 $(\beta_1, \beta_2) = (0.9, 0.95)$ 且仅衰减二维权重矩阵（$\lambda = 0.1$）的 AdamW、$\theta = 1.0$ 全局范数裁剪、短视界峰值学习率标定，以及线性预热加余弦或 WSD 冷却融为一体。
+**全局范数梯度裁剪**（$\mathbf{g} \leftarrow \min(1, \theta/\|\mathbf{g}\|_2)\mathbf{g}$）仅在少数（$<5\%$）初期或异常步骤触发时扮演**护栏**，防止 SGD 初期爆炸并保护 AdamW 的二阶矩缓冲区 $\mathbf{v}_t$ 免受梯度尖峰冲击；而持续触发则表明 $\eta$ 过大、裁剪已沦为**刹车**。模型权重的**指数移动平均（EMA）**（$\bar{\mathbf{x}}_t = \alpha\bar{\mathbf{x}}_{t-1} + (1-\alpha)\mathbf{x}_t$）在不改变实时轨迹的前提下抹平稳态噪声球波动，在恒定速率运行上追平完整余弦衰减的准确率。可靠的大规模训练将硬件饱和且贴近 $b_{\text{noise}}$ 的批量大小、配 $(\beta_1, \beta_2) = (0.9, 0.95)$ 且仅衰减二维权重矩阵（$\lambda = 0.1$）的 AdamW、$\theta = 1.0$ 全局范数裁剪、短视界峰值学习率校准，以及线性预热加余弦或 WSD 冷却融为一体。
 
 <!--en:2294243a-->
 ## 练习
@@ -174,7 +174,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
    :exlabel:`ex_practice-clipping-regimes`
 
 <!--en:49367563-->
-1. **Softmax 对数几率漂移与 PaLM 的 $z$-loss**。对输出对数几率 $\mathbf{o} \in \mathbb{R}^V$ 与配分函数 $Z = \sum_{j=1}^V e^{o_j}$，证明交叉熵梯度之和为零（$\mathbf{1}^\top \nabla_{\mathbf{o}}\ell_{\text{CE}} = 0$），而加入辅助惩罚 $10^{-4}\log^2 Z$ :cite:`chowdhery2022palm` 会引入恢复梯度 $2 \times 10^{-4}(\log Z)\,\mathbf{p}$，在不破坏 $\mathbf{p} = \operatorname{softmax}(\mathbf{o})$ 均匀平移不变性的前提下将 $\log Z$ 拉回 $0$。
+1. **softmax logit 漂移与 PaLM 的 $z$-loss**。对输出 logit $\mathbf{o} \in \mathbb{R}^V$ 与配分函数 $Z = \sum_{j=1}^V e^{o_j}$，证明交叉熵梯度之和为零（$\mathbf{1}^\top \nabla_{\mathbf{o}}\ell_{\text{CE}} = 0$），而加入辅助惩罚 $10^{-4}\log^2 Z$ :cite:`chowdhery2022palm` 会引入恢复梯度 $2 \times 10^{-4}(\log Z)\,\mathbf{p}$，在不破坏 $\mathbf{p} = \operatorname{softmax}(\mathbf{o})$ 均匀平移不变性的前提下将 $\log Z$ 拉回 $0$。
    :exlabel:`ex_practice-logit-drift`
 
 <!--en:d24be433-->
@@ -204,7 +204,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 - **2. 迭代点平滑（权重 EMA）**：对实时权重做指数平均，无需将 $\eta_t \to 0$ 即可消除后期噪声球抖动。
 
 <!--en:01eae6e3-->
-- **3. 短视界代理标定**：在启动完整运行前，用 $10\%$ 步数（$3{,}000$ 步中的 $300$ 步）标定峰值 $\eta_0$ 与 $b_{\text{noise}}$。
+- **3. 短视界代理校准**：在启动完整运行前，用 $10\%$ 步数（$3{,}000$ 步中的 $300$ 步）校准峰值 $\eta_0$ 与 $b_{\text{noise}}$。
 
 <!--en:c92723d8-->
 ::: {.slide title="全局范数梯度裁剪：保方向封顶"}
@@ -280,7 +280,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
   - 在 $\theta = 4\times$ 中位范数处裁剪可将注入压在 $2\%$ 以下，而 **$\beta_2 = 0.95$** 将恢复时间缩短 $20\times$（$\sim 120$ 步）。
 
 <!--en:a3db385c-->
-::: {.slide title="运维尖峰恢复与 Softmax z-Loss"}
+::: {.slide title="运维尖峰恢复与 softmax z-Loss"}
 
 <!--en:661cfd78-->
 [渡过中途失稳]{.kicker}
@@ -294,7 +294,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
   2. **跳过**尖峰周围的 $200\text{--}500$ 个小批量。
 
 <!--en:d11d8b7f-->
-- **Softmax $z$-loss（$10^{-4}\log^2 Z$）**：通过恢复梯度 $2{\times}10^{-4}(\log Z)\mathbf{p}$ 将 $\log Z \to 0$ 拉回，而不改变 $\mathbf{p}$。
+- **softmax $z$-loss（$10^{-4}\log^2 Z$）**：通过恢复梯度 $2{\times}10^{-4}(\log Z)\mathbf{p}$ 将 $\log Z \to 0$ 拉回，而不改变 $\mathbf{p}$。
 
 <!--en:1fbb1496-->
 ::: {.slide title="权重平均（EMA）：平滑噪声球"}
@@ -320,7 +320,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 [消除轮间抖动]{.kicker}
 
 <!--en:683d83ae-->
-- 在 `FashionCNN` 上以恒定学习率 $\eta = 0.3$ 运行朴素 SGD 共 $15$ 轮（$235$ 步/轮 $= 3{,}525$ 步）：
+- 以恒定学习率 $\eta = 0.3$ 的朴素 SGD 训练 `FashionCNN` 共 $15$ 轮（$235$ 步/轮 $= 3{,}525$ 步）：
   - **实时权重（蓝）**：在噪声球内上下跳动，最后五轮在 $\approx 91\%$ 下方**跨越数个百分点的测试准确率带宽**抖动，偶尔出现更深的单轮滑坡。
   - **权重 EMA（$\alpha = 0.999$，第 5 轮启动，橙）**：沿带宽顶端平滑攀升至**约 $91\%$ 测试准确率**，追平完整余弦衰减轨迹（绿）。
 
@@ -371,7 +371,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 [融会贯通全章 10 节]{.kicker}
 
 <!--en:abde942d-->
-我们为一个全新的 $4$ 块、宽度 $256$、$4$ 头 `TinyLM`（$3.3\text{M}$ 参数，比 $2$ 块模型大 $7\times$）配置 $3{,}000$ 步训练运行，且不在网格上重复跑完整 $3{,}000$ 步：
+为全新的 $4$ 块、宽度 $256$、$4$ 头 `TinyLM`（$3.3\text{M}$ 参数，比 $2$ 块模型大 $7\times$）配置 $3{,}000$ 步训练运行，且不在网格上重复跑完整 $3{,}000$ 步：
 
 <!--en:b9b8eaca-->
 1. **批量大小（$b = 256$ 条序列）**：选在 GPU 吞吐量饱和处，且与预热后的 $b_{\text{noise}} \sim 100$ 相当。
@@ -380,7 +380,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 2. **优化器与护栏**：AdamW 取 $(\beta_1, \beta_2) = (0.9, 0.95)$，仅对二维矩阵施加解耦权重衰减 $\lambda = 0.1$，全局范数裁剪 $\theta = 1.0$，权重 EMA（$\alpha = 0.995$）。
 
 <!--en:a90f6af5-->
-3. **短视界峰值学习率标定（$10\%$ 预算）**：在 $\eta \in \{10^{-3}, 3{\times}10^{-3}, 10^{-2}\}$ 上运行 $300$ 步扫描。
+3. **短视界峰值学习率校准（$10\%$ 预算）**：在 $\eta \in \{10^{-3}, 3{\times}10^{-3}, 10^{-2}\}$ 上运行 $300$ 步扫描。
 
 <!--en:39bc6a07-->
 4. **调度**：$60$ 步线性预热（$2\%$）+ 余弦衰减至零。
@@ -389,10 +389,10 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 ::: {.slide title="300 步代理标定峰值学习率与噪声尺度"}
 
 <!--en:d3df39b0-->
-[10% 视界标定]{.kicker}
+[10% 视界校准]{.kicker}
 
 <!--en:e567b1b3-->
-- 在启动 $3{,}000$ 步运行前，我们跨 $\eta \in \{10^{-3}, 3{\times}10^{-3}, 10^{-2}\}$ 执行三次 $300$ 步试运行（共 $900$ 步，占一次完整运行的 $30\%$）：
+- 在启动 $3{,}000$ 步运行前，跨 $\eta \in \{10^{-3}, 3{\times}10^{-3}, 10^{-2}\}$ 执行三次 $300$ 步试运行（共 $900$ 步，占一次完整运行的 $30\%$）：
   - **$\eta = 10^{-3}$**：偏慢（$\approx 1.88$ 奈特，裁剪 $2\text{--}3\%$）。
   - **$\eta = 3 \times 10^{-3}$**：**最优（$\approx 1.75$ 奈特，仅 $3\%$ 步裁剪，健康护栏）**。
   - **$\eta = 10^{-2}$**：停滞在 $\approx 2.5$ 奈特（裁剪 $6\%$）。
@@ -407,7 +407,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 [配置方案对比恒定速率基线]{.kicker}
 
 <!--en:f17a0e1d-->
-- 跨两个独立种子在标定峰值速率 $\eta_0 = 3 \times 10^{-3}$ 下运行完整 $3{,}000$ 步预热 + 余弦调度：
+- 跨两个独立种子在校准峰值速率 $\eta_0 = 3 \times 10^{-3}$ 下运行完整 $3{,}000$ 步预热 + 余弦调度：
   - **配置方案**：达到 **$\approx 1.25$ 验证奈特**，领先恒定速率基线（$\approx 1.30$）达 **$0.05\text{--}0.06$ 奈特**（数倍于 $<0.01$ 奈特的跨种子极差）。
   - **护栏验证**：裁剪仅在 **$0.5\text{--}0.6\%$ 的步骤**触发（$3{,}000$ 步中 $\sim 15\text{--}18$ 步）。
   - **衰减后 EMA**：与实时权重相差不到 $0.001$ 奈特，因余弦衰减已将 $\eta_T \to 0$。
@@ -416,7 +416,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 ::: {.slide title="概念自测：裁剪、尖峰恢复与权重 EMA"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:a2e0fcc8-->
 诊断并解决以下各实战训练场景：
@@ -434,7 +434,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 ::: {.slide title="概念自测：裁剪、尖峰恢复与权重 EMA（答案）"}
 
 <!--en:929b7671-2-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:557b98b6-->
 **答案**：
@@ -452,7 +452,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 ::: {.slide title="小结：实用优化诊断与方案"}
 
 <!--en:c5a222f8-->
-[本节要点]{.kicker}
+[核心要点]{.kicker}
 
 <!--en:7918086e-->
 | 运维支柱 | 数学规则 / 机制 | 健康遥测目标 | 生产作用 |
@@ -467,7 +467,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 | **权重平均（EMA）** | $\bar{\mathbf{x}}_t = \alpha\bar{\mathbf{x}}_{t-1} + (1-\alpha)\mathbf{x}_t$（$\alpha \in [0.995, 0.9999]$） | 窗口 $\frac{1}{1-\alpha} > \frac{1}{\eta\lambda_{\text{curv}}}$；初期下降后启动 | 在恒定速率轨迹上追平余弦衰减准确率 |
 
 <!--en:298f512f-->
-| **短运行标定** | 在 $10\%$ 视界（$3{,}000$ 中的 $300$ 步）扫描 $\eta_0$ | 取停滞阈值下方 $3\times$ 处的 $\eta_0$；校验 $b_{\text{noise}}$ | 以单次完整运行 $30\%$ 算力标定峰值学习率 |
+| **短运行校准** | 在 $10\%$ 视界（$3{,}000$ 中的 $300$ 步）扫描 $\eta_0$ | 取停滞阈值下方 $3\times$ 处的 $\eta_0$；校验 $b_{\text{noise}}$ | 以单次完整训练运行 $30\%$ 算力校准峰值学习率 |
 
 <!--en:c2525580-->
 | **现代默认方案** | AdamW $(0.9, 0.95)$、仅矩阵 $\lambda = 0.1$、裁剪 $1.0$ | $1\text{--}5\%$ 线性预热 + 余弦或 WSD 衰减至 $\le 0.1\eta_0$ | 跨 Transformer 与现代深度网络的可靠基线 |

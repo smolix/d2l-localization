@@ -179,13 +179,13 @@ TensorFlow 使用 `tf.gather(y_hat, y, batch_dims=1)` 来提取这些元素。
 在极端 logit `O = [[1000.0, 0.0, 0.0], [1000.0, 0.0, 0.0]]` 和真实标签 `y = [0, 1]` 上测试 `SoftmaxRegression.loss`，可以看到融合 LogSumExp 实现精确返回逐样本损失 `[0., 1000.]`，没有任何上溢或下溢：
 
 <!--en:10ed2efe-->
-（注意一个常见陷阱：由于 `Classifier.loss` 期望接收原始 logit 并在内部计算 log-softmax，如果在 `forward` 末尾误加了 softmax，就会施加*两次* softmax，使训练损失被困在一个正下界之上；见下文练习 :exref:`ex_softmax-double-softmax`。）
+（注意一个常见陷阱：由于 `Classifier.loss` 期望接收原始 logit 并在内部计算 log-softmax，如果在 `forward` 末尾误加了 softmax，就会施加*两次* softmax，使训练损失困在一个正下界之上；见下文练习 :exref:`ex_softmax-double-softmax`。）
 
 <!--en:70d292d9-->
 ### 训练
 
 <!--en:bb20c1d8-->
-用 `d2l.Trainer` 训练 `SoftmaxRegression` 只需四行代码，即可在稳健的数值稳定性下复现约 $\sim 83\%$ 的验证准确率：
+用 `d2l.Trainer` 训练 `SoftmaxRegression` 只需四行代码，即可在可靠的数值稳定性保障下复现 $\sim 83\%$ 的验证准确率：
 
 <!--en:30ac03ff-->
 ## 小结
@@ -246,7 +246,7 @@ TensorFlow 使用 `tf.gather(y_hat, y, batch_dims=1)` 来提取这些元素。
 softmax 回归的实现：从零开始到 LogSumExp<br>**按行 softmax · float32 上溢与下溢 · `Classifier` 基类 · 混淆矩阵 · 权重模板 · 融合 LogSumExp 损失**
 
 <!--en:9dcd72b1-->
-::: {.slide title="朴素 softmax 与交叉熵为何在 float32 中失效"}
+::: {.slide title="朴素 softmax 为何在 float32 中失效"}
 
 <!--en:b1a22a93-->
 [数值与系统动机]{.kicker}
@@ -276,7 +276,7 @@ softmax 回归的实现：从零开始到 LogSumExp<br>**按行 softmax · float
 ::: {.slide title="用测试 logit 验证按行 softmax"}
 
 <!--en:a7f9a231-->
-[合理性检查]{.kicker}
+[合理性检验]{.kicker}
 
 <!--en:6b6684c4-->
 用 §{sec_softmax} 的猫/鸡/狗 logit $(1.0, 2.2, 0.3)$ 及一行全零测试 `softmax`，可验证按行归一化：
@@ -403,7 +403,7 @@ softmax 回归的实现：从零开始到 LogSumExp<br>**按行 softmax · float
 [定性误差分析]{.kicker}
 
 <!--en:76a05556-->
-在首个 $256$ 张验证小批量中，约有 $35$ 到 $40$ 件服饰被误分。绘制前八个错误样本（`true → predicted`）可看到清晰的视觉规律：
+在首个 $256$ 张验证小批量中，约有 $35$ 到 $40$ 件服饰误判。绘制前八个错误样本（`true → predicted`）可看到清晰的视觉规律：
 
 <!--en:10c68a4f-->
 - **轮廓混淆**：几乎所有错误都在全局轮廓相近的两种上装（衬衫、套衫、外套、T 恤）或两种鞋类之间互混。
@@ -448,7 +448,7 @@ softmax 回归的实现：从零开始到 LogSumExp<br>**按行 softmax · float
 由于 $o_j = \mathbf{w}_j^\top\mathbf{x} + b_j$ 是图像 $\mathbf{x}$ 与 $\mathbf{W}$ 第 $j$ 列的内积，将 784 维列向量 $\mathbf{w}_j$ 重塑为 $28 \times 28$ 即得十张空间**模板**（红 $> 0$，蓝 $< 0$）：
 
 <!--en:57df574b-->
-**全局模板匹配**：裤腿间的蓝色负权重槽可惩罚连衣裙，而四种上装的红色躯干团块几乎一致。由于线性层对每类仅做*一次全局点积*，局部领口或纽扣细节难以克服整体轮廓重叠。
+**全局模板匹配**：裤腿间蓝色负权重区域惩罚连衣裙，四类上装红色躯干几乎一致。因线性层每类仅做*一次全局点积*，领口或纽扣细节难抵整体轮廓重叠。
 
 <!--en:d92976b8-->
 ::: {.slide title="简洁模型：返回原始 logit"}
@@ -490,7 +490,7 @@ softmax 回归的实现：从零开始到 LogSumExp<br>**按行 softmax · float
 [框架 logit 损失]{.kicker}
 
 <!--en:720ee151-->
-我们将框架的融合 LogSumExp 交叉熵安装到 `d2l.Classifier.loss`，并在极端 logit $(1000, 0, 0)$ 上测试：
+将框架的融合 LogSumExp 交叉熵安装到 `d2l.Classifier.loss`，并在极端 logit $(1000, 0, 0)$ 上测试：
 
 <!--en:d08f62de-->
 ::: {.slide title="Fashion-MNIST 上的简洁实现训练"}
@@ -499,7 +499,7 @@ softmax 回归的实现：从零开始到 LogSumExp<br>**按行 softmax · float
 [端到端验证]{.kicker}
 
 <!--en:6e151cf8-->
-用 `d2l.Trainer` 训练 `SoftmaxRegression` 仅需四行代码，即可在任意 logit 量级下稳定复现 $\sim 83\%$ 验证准确率：
+用 `d2l.Trainer` 训练 `SoftmaxRegression` 仅需四行代码，即可在任意 logit 量级下保持完备的数值稳定性并复现 $\sim 83\%$ 验证准确率：
 
 <!--en:dd51eff9-->
 - **相同的数学轨迹**：权重按 $\mathcal{N}(0, 0.01^2)$、偏置按 $0$ 初始化，简洁模型与 `SoftmaxRegressionScratch` 遵循完全一致的优化动力学。
@@ -514,7 +514,7 @@ softmax 回归的实现：从零开始到 LogSumExp<br>**按行 softmax · float
 [概念自测]{.kicker}
 
 <!--en:b57533e0-->
-检验你对数值稳定性与实现陷阱的理解：
+检验对数值稳定性与实现陷阱的理解：
 
 <!--en:6c7c51ec-->
 1. **极端负 logit**：在 `float32` 中，未平移的从零实现 `softmax` 对 $\mathbf{o} = (-1000, -1000, -1000)$ 返回什么？平移公式又返回什么？

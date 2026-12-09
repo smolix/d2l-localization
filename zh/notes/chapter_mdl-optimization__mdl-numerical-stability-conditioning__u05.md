@@ -1,0 +1,3 @@
+- `8cfb82fe`: Fix Stratum-B error 预处理 -> 预条件 for preconditioning (§7.1, §7.3 #17) and 标准正态分布; Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter
+- `4f1001d2`: Bare imperative in exercise without 请 (§6)
+- `7565325a`: Trim empty 加以合并 -> 合并 (§1.2/§7.2)

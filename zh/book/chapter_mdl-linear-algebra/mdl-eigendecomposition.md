@@ -26,7 +26,7 @@
 ### 特征向量与特征值
 
 <!--en:3fb5db39-->
-某些输入向量在 $\mathbf P$ 下仅被缩放，仿佛矩阵只是一个数字。将 $\mathbf P$ 作用于 $(1,2)$ 得 $\mathbf P(1,2)=(\tfrac12+\tfrac12,\ \tfrac12+\tfrac32)=(1,2)$，丝毫未变；将 $\mathbf P$ 作用于 $(1,-1)$ 得 $(\tfrac12-\tfrac14,\ \tfrac12-\tfrac34)=\tfrac14(1,-1)$。沿第一个方向 $\mathbf P$ 乘以 $1$，沿第二个方向乘以 $1/4$。
+某些输入向量在 $\mathbf P$ 作用下仅发生缩放，仿佛矩阵只是一个数字。将 $\mathbf P$ 作用于 $(1,2)$ 得 $\mathbf P(1,2)=(\tfrac12+\tfrac12,\ \tfrac12+\tfrac32)=(1,2)$，丝毫未变；将 $\mathbf P$ 作用于 $(1,-1)$ 得 $(\tfrac12-\tfrac14,\ \tfrac12-\tfrac34)=\tfrac14(1,-1)$。沿第一个方向 $\mathbf P$ 乘以 $1$，沿第二个方向乘以 $1/4$。
 
 <!--en:7547fdec-->
 一般地，称非零向量 $\mathbf v$ 为方阵 $\mathbf A$ 的*特征向量*，称 $\lambda$ 为对应的*特征值*，如果
@@ -38,7 +38,7 @@
 相反，特征值 $\lambda=0$ 完全合法：它表示存在非零 $\mathbf v$ 使 $\mathbf A\mathbf v=\mathbf 0$，因此方阵奇异当且仅当 $0$ 是它的特征值之一。还要注意，实矩阵未必拥有任何实特征向量：$90^\circ$ 旋转会转动平面上的每个非零方向。它的特征值是复数，我们将在 :numref:`subsec_mdl-complex-rotation` 专门讨论。
 
 <!--en:21f79e0e-->
-人们容易把特征向量与可逆 $2\times2$ 矩阵作用在单位圆上所成椭圆的主轴混为一谈。:numref:`fig_mdl-la-eig-ellipse` 阐明了两者的区别。对对称矩阵 $\mathbf S$，特征向量确实落在椭圆主轴上；然而对上三角矩阵 $\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)$ 却并非如此：它的特征向量是对应 $\lambda=1$ 的 $(1,0)$ 与对应 $\lambda=2$ 的 $(1,1)$，而椭圆主轴指向 $58^\circ$ 与 $-32^\circ$（:numref:`sec_mdl-svd-low-rank` 将展示如何计算它们）。椭圆主轴标示最大与最小拉伸方向，特征向量则标示完全不被旋转的方向。对对称矩阵，这两组方向永远重合（:numref:`subsec_mdl-spectral-theorem` 的谱定理将加以证明）；对一般矩阵则未必。
+人们容易把特征向量与可逆 $2\times2$ 矩阵作用在单位圆上所成椭圆的主轴混为一谈。:numref:`fig_mdl-la-eig-ellipse` 阐明了两者的区别。对对称矩阵 $\mathbf S$，特征向量确实落在椭圆主轴上；然而对上三角矩阵 $\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)$ 却并非如此：它的特征向量是对应 $\lambda=1$ 的 $(1,0)$ 与对应 $\lambda=2$ 的 $(1,1)$，而椭圆主轴指向 $58^\circ$ 与 $-32^\circ$（:numref:`sec_mdl-svd-low-rank` 将展示如何计算它们）。椭圆主轴标示最大与最小拉伸方向，特征向量则标示完全不发生旋转的方向。对对称矩阵，这两组方向永远重合（:numref:`subsec_mdl-spectral-theorem` 的谱定理将加以证明）；对一般矩阵则未必。
 
 <!--en:a18eae54-->
 ![单位圆（虚线）及其像（蓝色）。左：对对称矩阵 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$，单位特征向量（绿色）落在椭圆主轴上，它们的像（红色）分别缩放 3 倍与 1 倍（$\lambda=1$ 处两箭头重合）。右：对上三角矩阵 $\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)$，特征向量 $(1,0)$ 与 $(1,1)$ 并不与椭圆主轴（灰色）对齐。](../img/mdl-la-eig-ellipse.svg)
@@ -56,7 +56,7 @@
 对冲浪者矩阵执行这套步骤：
 
 <!--en:4c5c9a7c-->
-根为 $1$ 与 $1/4$，与前文看出的两个缩放因子完全吻合。由于 $\mathbf P-\lambda\mathbf I$ 在每个根处都奇异，仅凭一行即可解出特征向量。对 $\lambda=1$，$\mathbf P-\mathbf I$ 第一行给出 $-\tfrac12v_1+\tfrac14v_2=0$，即 $v_2=2v_1$，可取 $\mathbf v=(1,2)$；对 $\lambda=\tfrac14$，$\mathbf P-\tfrac14\mathbf I$ 第一行给出 $\tfrac14v_1+\tfrac14v_2=0$，得 $\mathbf v=(1,-1)$。请记住，每个特征向量都只唯一确定到非零标量倍：若 $\mathbf v$ 是特征向量，则对任意 $c\neq0$，$c\mathbf v$ 同样是特征向量，因为 :eqref:`eq_mdl-eigpair` 两端同乘 $c$。
+根为 $1$ 与 $1/4$，与前文看出的两个缩放因子完全吻合。由于 $\mathbf P-\lambda\mathbf I$ 在每个根处都奇异，仅凭一行即可解出特征向量。对 $\lambda=1$，$\mathbf P-\mathbf I$ 第一行给出 $-\tfrac12v_1+\tfrac14v_2=0$，即 $v_2=2v_1$，可取 $\mathbf v=(1,2)$；对 $\lambda=\tfrac14$，$\mathbf P-\tfrac14\mathbf I$ 第一行给出 $\tfrac14v_1+\tfrac14v_2=0$，得 $\mathbf v=(1,-1)$。注意，每个特征向量都只唯一确定到非零标量倍：若 $\mathbf v$ 是特征向量，则对任意 $c\neq0$，$c\mathbf v$ 同样是特征向量，因为 :eqref:`eq_mdl-eigpair` 两端同乘 $c$。
 
 <!--en:73bc5548-->
 实践中我们将这些代数交给数值库。NumPy 的 `eig` 返回特征值以及各列为对应特征向量的矩阵；下方末行一次性检验所有特征对是否满足 :eqref:`eq_mdl-eigpair`。
@@ -92,7 +92,7 @@
 这彻底解决了开篇问题。随着 $k$ 增大，第二项趋零，分布逼近 $\boldsymbol\pi=(1/3,2/3)$：从长远看，冲浪者在页面 2 停留的时间是页面 1 的两倍。剩余误差在每项上均为 $\tfrac23\,4^{-k}$，且始终指向特征向量 $(1,-1)$。每次点击将该误差除以 $4$，因此 10 次点击后误差降至 $6\times10^{-7}$，50 次点击后低于 $10^{-30}$。作个检验：取 $k=3$ 得 $(\tfrac13+\tfrac1{96},\ \tfrac23-\tfrac1{96})=(0.34375,0.65625)$，与开头算出的第三次迭代吻合。:numref:`fig_mdl-la-markov-iterates` 展示了几何图景：由于每个 $\mathbf p_k$ 的分量之和为 1，迭代点沿直线 $x+y=1$ 滑向 $\lambda=1$ 特征向量与该直线的交点。
 
 <!--en:2bf48901-->
-![冲浪者的分布 $\mathbf p_k$ 沿 $x+y=1$ 滑向 $\boldsymbol\pi=(1/3,2/3)$，即 $\lambda=1$ 的特征向量 $(1,2)$ 与该直线的交点。误差指向 $\lambda=1/4$ 的特征向量 $(1,-1)$，每次点击缩小为四分之一。](../img/mdl-la-markov-iterates.svg)
+![冲浪者的分布 $\mathbf p_k$ 沿 $x+y=1$ 滑向 $\boldsymbol\pi=(1/3,2/3)$，即 $\lambda=1$ 的特征向量 $(1,2)$ 与该直线的交点。误差指向 $\lambda=1/4$ 的特征向量 $(1,-1)$，每次点击缩小为原来的 1/4。](../img/mdl-la-markov-iterates.svg)
 
 <!--en:85118567-->
 下面验证五十次矩阵乘法与两项特征展开产出相同的 $\mathbf p_{50}$，并检查相邻误差之比。
@@ -110,7 +110,7 @@
 特别地，由 $\mathbf B\mathbf B^{-1}=\mathbf I$ 可得 $\det(\mathbf B^{-1})=1/\det\mathbf B$。
 
 <!--en:1b5c7c3c-->
-**命题（相似矩阵共享特征多项式）**。*对任意方阵 $\mathbf A$ 与任意可逆矩阵 $\mathbf B$，*
+**命题**（相似矩阵共享特征多项式）。*对任意方阵 $\mathbf A$ 与任意可逆矩阵 $\mathbf B$，*
 
 <!--en:8d49e44c-->
 **证明**。改写 $\lambda\mathbf I=\mathbf B(\lambda\mathbf I)\mathbf B^{-1}$ 并提出 $\mathbf B$ 与 $\mathbf B^{-1}$：$\det(\mathbf B\mathbf A\mathbf B^{-1}-\lambda\mathbf I)
@@ -146,7 +146,7 @@
 冲浪者矩阵有两个互异特征值，并给出了两个线性无关特征向量。这并非巧合：互异特征值永远产生线性无关的特征向量。
 
 <!--en:eee4e989-->
-**命题（互异特征值给出线性无关特征向量）**。*属于互异特征值的特征向量线性无关。特别地，具有 $n$ 个互异特征值的任意 $n\times n$ 矩阵均可对角化。*
+**命题**（互异特征值给出线性无关特征向量）。*属于互异特征值的特征向量线性无关。特别地，具有 $n$ 个互异特征值的任意 $n\times n$ 矩阵均可对角化。*
 
 <!--en:9d7aed42-->
 **证明**。反证法：设属于互异特征值 $\lambda_1,\ldots,\lambda_m$ 的特征向量 $\mathbf{v}_1,\ldots,\mathbf{v}_m$ 线性相关。在所有非平凡线性相关关系中，取非零系数最少的一条 $\sum_{i=1}^{m} c_i\mathbf{v}_i = \mathbf 0$，必要时重标号使 $c_m\neq0$。该关系必含至少两个非零系数，否则仅 $c_m\mathbf{v}_m=\mathbf 0$ 会迫使 $\mathbf{v}_m=\mathbf 0$。现对关系式施加 $\mathbf{A}$，再减去 $\lambda_m$ 倍原关系式：
@@ -254,7 +254,7 @@ Jordan 块代表实矩阵缺乏实特征基的第一种方式：特征向量根�
 由于特征向量矩阵 $\mathbf V$ 是正交矩阵（$\mathbf V^\top\mathbf V=\mathbf I$），其逆就是其转置。谱定理保证这对*每个*实对称矩阵均成立。它是本章的中心定理：正定性、Rayleigh 商以及整个 :numref:`sec_mdl-svd-low-rank` 皆立基其上。
 
 <!--en:87c242cf-->
-**定理（谱定理）**。*每个实对称矩阵 $\mathbf{A}$ 均具有实特征值与一组实的标准正交特征向量基。等价地，*
+**定理**（谱定理）。*每个实对称矩阵 $\mathbf{A}$ 均具有实特征值与一组实的标准正交特征向量基。等价地，*
 
 <!--en:aa852b09-->
 *其中 $\boldsymbol{\Lambda}=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$ 为实对角阵，$\mathbf{V}$ 为正交矩阵。*
@@ -263,19 +263,19 @@ Jordan 块代表实矩阵缺乏实特征基的第一种方式：特征向量根�
 我们分三步证明：第一，每个特征值均为实数；第二，不同特征值对应的特征向量正交；第三，完备的标准正交特征基恒存在。对复向量我们使用 Hermitian 内积 $\langle\mathbf x,\mathbf y\rangle=\mathbf x^*\mathbf y$，其中 $\mathbf x^*$ 为共轭转置（在实向量上退化为普通点积）。唯一借用的外部事实是特征多项式至少有一个复根（代数基本定理），确保在 $\mathbb{C}$ 上至少存在一对特征对。（i）与（ii）各只需两行，真正的工作在（iii）。
 
 <!--en:2231843f-->
-**证明（i）：特征值均为实数**。设 $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$（$\mathbf{v}\neq\mathbf 0$），暂允许复元素。因 $\mathbf{A}$ 实对称，有 $\mathbf A^*=\mathbf A^\top=\mathbf A$，于是
+**第（i）部分的证明：特征值均为实数**。设 $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$（$\mathbf{v}\neq\mathbf 0$），暂允许复元素。因 $\mathbf{A}$ 实对称，有 $\mathbf A^*=\mathbf A^\top=\mathbf A$，于是
 
 <!--en:55fb82c3-->
 因 $\mathbf{v}^*\mathbf{v}=\|\mathbf v\|^2>0$，两端同除以它得 $\lambda=\bar\lambda$，即特征值必为实数。随后特征向量也可选取为实的，因为它求解实齐次方程组 $(\mathbf A-\lambda\mathbf I)\mathbf v=\mathbf 0$。$\blacksquare$
 
 <!--en:7a35d955-->
-**证明（ii）：互异特征值的特征向量正交**。设 $\mathbf{A}\mathbf{u}=\lambda\mathbf{u}$、$\mathbf{A}\mathbf{v}=\mu\mathbf{v}$ 且 $\lambda\neq\mu$，由（i）知两者特征值与特征向量均为实的。利用 $\mathbf{A}=\mathbf{A}^\top$ 将 $\mathbf{A}$ 跨内积移至另一侧：
+**第（ii）部分的证明：互异特征值的特征向量正交**。设 $\mathbf{A}\mathbf{u}=\lambda\mathbf{u}$、$\mathbf{A}\mathbf{v}=\mu\mathbf{v}$ 且 $\lambda\neq\mu$，由（i）知两者特征值与特征向量均为实的。利用 $\mathbf{A}=\mathbf{A}^\top$ 将 $\mathbf{A}$ 跨内积移至另一侧：
 
 <!--en:ef744ba9-->
 于是 $(\lambda-\mu)\langle\mathbf{u},\mathbf{v}\rangle=0$。因 $\lambda\neq\mu$，必有 $\langle\mathbf{u},\mathbf{v}\rangle=0$。$\blacksquare$
 
 <!--en:4ca5174c-->
-**证明（iii）：存在标准正交特征基**。对 $n$ 施归纳法；$n=1$ 时结论显然。对 $n>1$，（i）提供一对单位实特征对 $(\lambda_1,\mathbf{v}_1)$（$\|\mathbf{v}_1\|=1$）。考察 $(n-1)$ 维正交补 $U=\mathbf{v}_1^{\perp}$。对称性确保 $\mathbf{A}$ 将 $U$ 映回自身：对任意 $\mathbf{x}\in U$，
+**第（iii）部分的证明：存在标准正交特征向量基**。对 $n$ 施归纳法；$n=1$ 时结论显然。对 $n>1$，（i）提供一对单位实特征对 $(\lambda_1,\mathbf{v}_1)$（$\|\mathbf{v}_1\|=1$）。考察 $(n-1)$ 维正交补 $U=\mathbf{v}_1^{\perp}$。对称性确保 $\mathbf{A}$ 将 $U$ 映回自身：对任意 $\mathbf{x}\in U$，
 
 <!--en:d5425b69-->
 任取 $U$ 的一组标准正交基，排作 $\mathbf Q\in\mathbb R^{n\times(n-1)}$ 的各列。因 $\mathbf A\mathbf Q$ 每列皆在 $U$ 中，可写作 $\mathbf A\mathbf Q=\mathbf Q\mathbf C$，其中 $\mathbf C=\mathbf Q^\top\mathbf A\mathbf Q$ 是 $\mathbf A$ 限制在 $U$ 上的矩阵表示。注意 $\mathbf C$ 对称（$\mathbf C^\top=\mathbf Q^\top\mathbf A^\top\mathbf Q=\mathbf C$）且尺寸为 $(n-1)\times(n-1)$。由归纳假设，存在正交矩阵 $\mathbf V'$ 使 $\mathbf C=\mathbf V'\boldsymbol\Lambda'\mathbf V'^\top$。考察 $\mathbf Q\mathbf V'$ 的各列：它们标准正交，因为 $(\mathbf Q\mathbf V')^\top\mathbf Q\mathbf V'=\mathbf V'^\top\mathbf V'=\mathbf I$；它们位于 $U$ 中，因而正交于 $\mathbf v_1$；它们还是 $\mathbf A$ 的特征向量，因为 $\mathbf A\mathbf Q\mathbf V'=\mathbf Q\mathbf C\mathbf V'=\mathbf Q\mathbf V'\boldsymbol\Lambda'$。将其拼到 $\mathbf v_1$ 之后即得正交矩阵 $\mathbf V=[\mathbf v_1\;\mathbf Q\mathbf V']$，满足 $\mathbf A\mathbf V=\mathbf V\boldsymbol\Lambda$。$\blacksquare$
@@ -296,7 +296,7 @@ Jordan 块代表实矩阵缺乏实特征基的第一种方式：特征向量根�
 若对所有非零 $\mathbf{x}$ 不等式严格成立，则称其为*正定*（PD），记作 $\mathbf{A}\succ0$。例如 $\mathbf x^\top\mathbf S\mathbf x=2x_1^2+2x_1x_2+2x_2^2=x_1^2+x_2^2+(x_1+x_2)^2$ 在 $\mathbf x\neq\mathbf 0$ 时严格为正，因此 $\mathbf S\succ0$；而 $\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ 既非 PD 也非 PSD，因为 $\mathbf e_2$ 给出 $-1$。高维下靠手算配方很快行不通，而特征值对任意对称矩阵都给出了利落的判据。
 
 <!--en:159f020a-->
-**命题（由特征值判定定性）**。*对对称矩阵 $\mathbf{A}$，*
+**命题**（由特征值判定定性）。*对对称矩阵 $\mathbf{A}$，*
 
 <!--en:0dbf8bc1-->
 **证明**。由谱定理写作 $\mathbf{A}=\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$，并切换至保持长度的正交特征向量坐标 $\mathbf{y}=\mathbf{V}^\top\mathbf{x}$，得
@@ -314,7 +314,7 @@ Jordan 块代表实矩阵缺乏实特征基的第一种方式：特征向量根�
 * **Gram 矩阵与协方差矩阵半正定**。对任意矩阵 $\mathbf{X}$，$\mathbf{x}^\top\mathbf{X}^\top\mathbf{X}\mathbf{x}=\|\mathbf{X}\mathbf{x}\|^2\ge0$，因此 $\mathbf X^\top\mathbf X\succeq0$；它严格正定当且仅当 $\mathbf{X}$ 列满秩（使 $\mathbf{X}\mathbf{x}=\mathbf 0$ 必有 $\mathbf{x}=\mathbf 0$）。中心化数据的样本协方差是 Gram 矩阵除以样本数，因此恒半正定。
 
 <!--en:0919117f-->
-* **正定 Hessian 保证严格局部极小值**。设 $f$ 二阶连续可微且 $\nabla f(\mathbf x^*)=\mathbf 0$，其 Hessian $\nabla^2 f(\mathbf x^*)$（二阶偏导构成的对称矩阵）正定。对任意小步长 $\boldsymbol\delta$，二阶泰勒展开（:numref:`subsec_mdl-second-order-taylor`）为 $f(\mathbf x^*+\boldsymbol\delta)=f(\mathbf x^*)+\tfrac12\boldsymbol\delta^\top\nabla^2 f(\mathbf x^*)\boldsymbol\delta+o(\|\boldsymbol\delta\|^2)$。由 :eqref:`eq_mdl-quadform`，二次项至少为 $\tfrac12\lambda_{\min}\|\boldsymbol\delta\|^2>0$，因此 $\mathbf x^*$ 是严格局部极小值点。注意这是充分而非必要条件：$f(x)=x^4$ 在 $0$ 处有严格极小值，尽管该处二阶导数为 $0$。
+* **正定 Hessian 保证严格局部极小值**。设 $f$ 二阶连续可微且 $\nabla f(\mathbf x^*)=\mathbf 0$，其 Hessian $\nabla^2 f(\mathbf x^*)$（二阶偏导数构成的对称矩阵）正定。对任意小步长 $\boldsymbol\delta$，二阶泰勒展开（:numref:`subsec_mdl-second-order-taylor`）为 $f(\mathbf x^*+\boldsymbol\delta)=f(\mathbf x^*)+\tfrac12\boldsymbol\delta^\top\nabla^2 f(\mathbf x^*)\boldsymbol\delta+o(\|\boldsymbol\delta\|^2)$。由 :eqref:`eq_mdl-quadform`，二次项至少为 $\tfrac12\lambda_{\min}\|\boldsymbol\delta\|^2>0$，因此 $\mathbf x^*$ 是严格局部极小值点。注意这是充分而非必要条件：$f(x)=x^4$ 在 $0$ 处有严格极小值，尽管该处二阶导数为 $0$。
 
 <!--en:c565d01d-->
 正定性还有一种快速算法检验——*Cholesky 分解*：$\mathbf{A}\succ0$ 当且仅当存在对角元全正的下三角矩阵 $\mathbf{L}$ 使 $\mathbf{A}=\mathbf{L}\mathbf{L}^\top$。其中一个方向立即可见：此类 $\mathbf{L}$ 可逆，因此对所有非零 $\mathbf{x}$ 有 $\mathbf{x}^\top\mathbf{A}\mathbf{x}=\|\mathbf{L}^\top\mathbf{x}\|^2>0$。尝试执行 Cholesky 分解是数值上检验正定性的标准方法，开销远低于求全部特征值。顺带收获是，同一个因子 $\mathbf{L}$ 可将独立标准高斯样本 $\mathbf z$ 变换为协方差为 $\mathbf L\mathbf L^\top=\mathbf A$ 的样本 $\mathbf L\mathbf z$。
@@ -341,7 +341,7 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 它度量单位平方长度上的二次型，每当 $\mathbf{x}$ 为特征向量时，$R(\mathbf{x})$ 等于其对应特征值。本小节全程按带符号大小排列特征值 $\lambda_1\ge\cdots\ge\lambda_n$，而非按模长排列。
 
 <!--en:b3fc5281-->
-**命题（Rayleigh）**。*对特征值为 $\lambda_1\ge\cdots\ge\lambda_n$ 的对称矩阵 $\mathbf{A}$，*
+**命题**（Rayleigh）。*对特征值为 $\lambda_1\ge\cdots\ge\lambda_n$ 的对称矩阵 $\mathbf{A}$，*
 
 <!--en:5bc1af9b-->
 *最大值与最小值分别在对应的特征向量处取得。*
@@ -468,14 +468,14 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 [核心定义]{.kicker}
 
 <!--en:16d1c86a-->
-- **特征对（$\mathbf{v} \neq \mathbf{0}$）**：称非零向量 $\mathbf{v}$ 为 $\mathbf{A}$ 的*特征向量*、$\lambda$ 为*特征值*，若 $\mathbf{A}$ 对 $\mathbf{v}$ 的作用仅为纯标量乘法：
+- **特征对**（$\mathbf{v} \neq \mathbf{0}$）：称非零向量 $\mathbf{v}$ 为 $\mathbf{A}$ 的*特征向量*、$\lambda$ 为*特征值*，若 $\mathbf{A}$ 对 $\mathbf{v}$ 的作用仅为纯标量乘法：
   $$\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$$
 
 <!--en:5700a82a-->
 - **冲浪者矩阵的特征对**：$\mathbf{P}(1, 2) = 1\cdot(1, 2)$（平稳方向，$\lambda_1 = 1$）与 $\mathbf{P}(1, -1) = \tfrac{1}{4}(1, -1)$（衰减误差方向，$\lambda_2 = 1/4$）。
 
 <!--en:66b1f7ef-->
-- **不旋转方向对比最大拉伸轴**：特征向量标示*不被旋转*的方向；对对称矩阵它们与单位圆像的椭圆主轴对齐，对一般矩阵则未必。
+- **不旋转方向对比最大拉伸轴**：特征向量标示*不发生旋转*的方向；对对称矩阵它们与单位圆像的椭圆主轴对齐，对一般矩阵则未必。
 
 <!--en:fc67d781-->
 ::: {.slide title="通过 det(A − λI) = 0 求特征值"}
@@ -503,7 +503,7 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 - **绝不直接求解 $p(\lambda) = 0$**：$n \ge 5$ 时无一般根式解，且多项式根对系数舍入极其敏感。
 
 <!--en:827cdce7-->
-- **迭代正交相似（QR / Schur）**：求解器通过 $\mathbf{A}_{k+1} = \mathbf{Q}_k^\top\mathbf{A}_k\mathbf{Q}_k$ 在保持特征值不变的同时将非对角元驱向零。
+- **迭代正交相似**（QR / Schur）：求解器通过 $\mathbf{A}_{k+1} = \mathbf{Q}_k^\top\mathbf{A}_k\mathbf{Q}_k$ 在保持特征值不变的同时将非对角元驱向零。
 
 <!--en:b023b24c-->
 - **三角读出**：化为上三角后，$\det(\mathbf{U} - \lambda\mathbf{I}) = \prod_i (u_{ii} - \lambda)$ 直接在对角线上展示全部特征值。
@@ -515,7 +515,7 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 [对角化]{.kicker}
 
 <!--en:75bae96a-->
-- **特征基分解（$\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$）**：将 $n$ 个线性无关特征向量堆叠为 $\mathbf{V}$ 得 $\mathbf{A}\mathbf{V} = \mathbf{V}\boldsymbol{\Lambda}$。
+- **特征基分解**（$\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$）：将 $n$ 个线性无关特征向量堆叠为 $\mathbf{V}$ 得 $\mathbf{A}\mathbf{V} = \mathbf{V}\boldsymbol{\Lambda}$。
 
 <!--en:b4aabba2-->
 - **幂的逐项抵消**：$\mathbf{A}^k = \mathbf{V}\boldsymbol{\Lambda}^k\mathbf{V}^{-1}$ 中内侧 $\mathbf{V}^{-1}\mathbf{V} = \mathbf{I}$ 抵消，因此 $\mathbf{A}^k\mathbf{x} = \sum_{i=1}^n c_i\lambda_i^k\mathbf{v}_i$（$\mathbf{c} = \mathbf{V}^{-1}\mathbf{x}$）。
@@ -533,7 +533,7 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 五十次矩阵乘法 $\mathbf{P}^{50}\mathbf{p}_0$ 与标量幂公式 $\sum_i c_i \lambda_i^{50}\mathbf{v}_i$ 吻合至机器精度，相邻误差每步除以 $4$：
 
 <!--en:e940118e-->
-**一般矩阵函数**：同一特征基配方定义了矩阵逆 $\mathbf{A}^{-1} = \mathbf{V}\boldsymbol{\Lambda}^{-1}\mathbf{V}^{-1}$（所有 $\lambda_i \neq 0$ 时）以及连续时间微分方程 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 的矩阵指数 $e^{\mathbf{A}t} = \mathbf{V}e^{\boldsymbol{\Lambda}t}\mathbf{V}^{-1}$。
+**一般矩阵函数**：同一特征基构造定义了矩阵逆 $\mathbf{A}^{-1} = \mathbf{V}\boldsymbol{\Lambda}^{-1}\mathbf{V}^{-1}$（所有 $\lambda_i \neq 0$ 时）以及连续时间微分方程 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 的矩阵指数 $e^{\mathbf{A}t} = \mathbf{V}e^{\boldsymbol{\Lambda}t}\mathbf{V}^{-1}$。
 
 <!--en:e9430aeb-->
 ::: {.slide title="相似不变量：迹与行列式"}
@@ -560,7 +560,7 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 - **互异特征值 $\implies$ 线性无关特征向量**：通过施加 $\mathbf{A} - \lambda_m\mathbf{I}$ 的极小相关证明表明，$n$ 个互异特征值必可对角化 $\mathbf{A}$。
 
 <!--en:76573358-->
-- **重数界（$1 \le g(\lambda) \le a(\lambda)$）**：几何重数 $g(\lambda) = \dim\ker(\mathbf{A} - \lambda\mathbf{I})$ 永不超过根重数 $a(\lambda)$。
+- **重数界**（$1 \le g(\lambda) \le a(\lambda)$）：几何重数 $g(\lambda) = \dim\ker(\mathbf{A} - \lambda\mathbf{I})$ 永不超过根重数 $a(\lambda)$。
 
 <!--en:989bd8ce-->
 - **可对角化判据**：$\mathbf{A}$ 在 $\mathbb{C}$ 上可对角化当且仅当对每个特征值 $\lambda$ 有 $g(\lambda) = a(\lambda)$。
@@ -572,10 +572,10 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 [当对角化失效时]{.kicker}
 
 <!--en:4f08bac6-->
-- **重根（$\lambda = 1$ 两次）**：对水平错切 $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$，$\det(\mathbf{T} - \lambda\mathbf{I}) = (1 - \lambda)^2 = 0$，代数重数 $a(1) = 2$。
+- **重根**（$\lambda = 1$ 两次）：对水平错切 $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$，$\det(\mathbf{T} - \lambda\mathbf{I}) = (1 - \lambda)^2 = 0$，代数重数 $a(1) = 2$。
 
 <!--en:78bf7c71-->
-- **单一特征方向（$g(1) = 1$）**：解 $(\mathbf{T} - \mathbf{I})\mathbf{v} = \left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\mathbf{v} = \mathbf{0}$ 迫使 $v_2 = 0$，仅剩水平轴 $\operatorname{span}\{(1, 0)\}$。
+- **单一特征方向**（$g(1) = 1$）：解 $(\mathbf{T} - \mathbf{I})\mathbf{v} = \left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\mathbf{v} = \mathbf{0}$ 迫使 $v_2 = 0$，仅剩水平轴 $\operatorname{span}\{(1, 0)\}$。
 
 <!--en:d8a2e493-->
 - **幂下的线性漂移**：因 $g(1) < a(1)$，$\mathbf{T}$ 是*亏损*的；尽管 $\lambda = 1$，其幂 $\mathbf{T}^k = \left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$ 随 $k$ 线性增长。
@@ -587,7 +587,7 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 [Jordan 标准形]{.kicker}
 
 <!--en:abd93422-->
-- **Jordan 块（$\mathbf{J}_m(\lambda) = \lambda\mathbf{I} + \mathbf{N}$）**：幂零移位 $\mathbf{N}^m = \mathbf{0}$ 给出 $\mathbf{J}_2(\lambda)^k = \lambda^k\mathbf{I} + k\lambda^{k-1}\mathbf{N}$。
+- **Jordan 块**（$\mathbf{J}_m(\lambda) = \lambda\mathbf{I} + \mathbf{N}$）：幂零移位 $\mathbf{N}^m = \mathbf{0}$ 给出 $\mathbf{J}_2(\lambda)^k = \lambda^k\mathbf{I} + k\lambda^{k-1}\mathbf{N}$。
 
 <!--en:cd5fe572-->
 - **瞬态放大**：在 $\lambda = 0.99$ 处，$k(0.99)^{k-1}$ 先在 $k = 100$ 攀升至 $37.0$ 再衰减。
@@ -653,13 +653,13 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 [对称矩阵]{.kicker}
 
 <!--en:934f22cc-->
-- **谱定理（$\mathbf{A} = \mathbf{A}^\top \implies \mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$）**：实特征值 $\boldsymbol{\Lambda}$ 与标准正交特征向量 $\mathbf{V}^\top\mathbf{V} = \mathbf{I}$。
+- **谱定理**（$\mathbf{A} = \mathbf{A}^\top \implies \mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$）：实特征值 $\boldsymbol{\Lambda}$ 与标准正交特征向量 $\mathbf{V}^\top\mathbf{V} = \mathbf{I}$。
 
 <!--en:2831ea0a-->
-- **（i）实特征值 $\lambda$**：$\lambda\|\mathbf{v}\|^2 = \mathbf{v}^*\mathbf{A}\mathbf{v} = \bar{\lambda}\|\mathbf{v}\|^2 \implies \lambda \in \mathbb{R}$。
+- **第（i）部分——实特征值 $\lambda$**：$\lambda\|\mathbf{v}\|^2 = \mathbf{v}^*\mathbf{A}\mathbf{v} = \bar{\lambda}\|\mathbf{v}\|^2 \implies \lambda \in \mathbb{R}$。
 
 <!--en:c65b9c45-->
-- **（ii）正交特征向量 $\mathbf{v}_i$**：对 $\lambda \neq \mu$，有 $(\lambda - \mu)\mathbf{u}^\top\mathbf{v} = 0 \implies \mathbf{u} \perp \mathbf{v}$。
+- **第（ii）部分——正交特征向量 $\mathbf{v}_i$**：对 $\lambda \neq \mu$，有 $(\lambda - \mu)\mathbf{u}^\top\mathbf{v} = 0 \implies \mathbf{u} \perp \mathbf{v}$。
 
 <!--en:15632d1d-->
 ::: {.slide title="谱定理的归纳证明与几何意义"}
@@ -668,7 +668,7 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 [对称矩阵]{.kicker}
 
 <!--en:061efea5-->
-- **证明（iii）——对正交补归纳**：给定 $\mathbf{A}$ 的单位特征向量 $\mathbf{v}_1$，对称性保持 $(n-1)$ 维子空间 $U = \mathbf{v}_1^\perp$ 不变，因为 $\mathbf{x} \perp \mathbf{v}_1 \implies (\mathbf{A}\mathbf{x})^\top\mathbf{v}_1 = \mathbf{x}^\top(\mathbf{A}\mathbf{v}_1) = \lambda_1(\mathbf{x}^\top\mathbf{v}_1) = 0$。
+- **第（iii）部分的证明——对正交补归纳**：给定 $\mathbf{A}$ 的单位特征向量 $\mathbf{v}_1$，对称性保持 $(n-1)$ 维子空间 $U = \mathbf{v}_1^\perp$ 不变，因为 $\mathbf{x} \perp \mathbf{v}_1 \implies (\mathbf{A}\mathbf{x})^\top\mathbf{v}_1 = \mathbf{x}^\top(\mathbf{A}\mathbf{v}_1) = \lambda_1(\mathbf{x}^\top\mathbf{v}_1) = 0$。
 
 <!--en:dc98e144-->
 - **限制到 $U$**：选取 $U$ 的标准正交基 $\mathbf{Q} \in \mathbb{R}^{n \times (n-1)}$ 得到更小的 $(n-1) \times (n-1)$ 对称矩阵 $\mathbf{C} = \mathbf{Q}^\top\mathbf{A}\mathbf{Q}$，其标准正交特征基补全 $\mathbf{V} = [\mathbf{v}_1\;\;\mathbf{Q}\mathbf{V}']$。
@@ -705,7 +705,7 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 - **正定与半正定矩阵在深度学习中的现身处**：
   - *Gram 与协方差矩阵*：对任意 $\mathbf{X}$，$\mathbf{x}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{x} = \|\mathbf{X}\mathbf{x}\|^2 \ge 0$，因此 $\mathbf{X}^\top\mathbf{X} \succeq 0$，且 $\mathbf{X}^\top\mathbf{X} \succ 0 \iff \mathbf{X}$ 列满秩。
   - *严格局部极小值*：在临界点 $\nabla f(\mathbf{x}^\star) = \mathbf{0}$ 处，正定 Hessian $\nabla^2 f(\mathbf{x}^\star) \succ 0$ 将二阶泰勒项下界为 $\tfrac{1}{2}\lambda_{\min}\|\boldsymbol{\delta}\|^2 > 0$。
-  - *Cholesky 分解（$\mathbf{A} = \mathbf{L}\mathbf{L}^\top$）*：检验是否存在对角元全正的下三角因子 $\mathbf{L}$ 是判定 $\mathbf{A} \succ 0$ 最快的数值方法，且可生成相关高斯样本 $\mathbf{L}\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{A})$。
+  - *Cholesky 分解*（$\mathbf{A} = \mathbf{L}\mathbf{L}^\top$）：检验是否存在对角元全正的下三角因子 $\mathbf{L}$ 是判定 $\mathbf{A} \succ 0$ 最快的数值方法，且可生成相关高斯样本 $\mathbf{L}\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{A})$。
 
 <!--en:ba99387b-->
 ::: {.slide title="Rayleigh 商界定二次拉伸"}
@@ -735,10 +735,10 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 - **信号检测**：唯有跃出 $(1 + \sqrt{c})^2$ 之上的特征值才反映真实数据结构。
 
 <!--en:ccc614e8-->
-::: {.slide title="概念检验：特征值、幂与定性"}
+::: {.slide title="概念自测：特征值、幂与定性"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:097cb772-->
 1. **由迹与行列式求特征值**：某 $2 \times 2$ 矩阵满足 $\operatorname{tr}\mathbf{A} = 8$ 且 $\det\mathbf{A} = 15$。它的特征值是什么？
@@ -750,10 +750,10 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 3. **$d > n$ 时的秩亏**：若由 $n = 256$ 个中心化嵌入构成的小批量计算 $512 \times 512$ 样本协方差矩阵 $\mathbf{C}$，$\mathbf{C}$ 至少有多少个零特征值？
 
 <!--en:349c6fac-->
-**解答**：
-**1.** 方程 $\lambda^2 - 8\lambda + 15 = (\lambda - 3)(\lambda - 5) = 0$ 的根，即 $\lambda_1 = 5$ 与 $\lambda_2 = 3$。
-**2.**（i）$\operatorname{tr}\mathbf{S} = 4 > 0$ 且 $\det\mathbf{S} = 3 > 0$，因此两个实特征值皆正；（ii）配方得 $\mathbf{x}^\top\mathbf{S}\mathbf{x} = x_1^2 + x_2^2 + (x_1 + x_2)^2 > 0$（对所有 $\mathbf{x} \neq \mathbf{0}$）。
-**3.** 将 $256$ 行中心化后秩至多为 $n - 1 = 255$，因此 $\mathbf{C}$ 至少有 $512 - 255 = 257$ 个零特征值，不加正则化无法求逆。
+**答案**：
+**1**. 方程 $\lambda^2 - 8\lambda + 15 = (\lambda - 3)(\lambda - 5) = 0$ 的根，即 $\lambda_1 = 5$ 与 $\lambda_2 = 3$。
+**2**. （i）$\operatorname{tr}\mathbf{S} = 4 > 0$ 且 $\det\mathbf{S} = 3 > 0$，因此两个实特征值皆正；（ii）配方得 $\mathbf{x}^\top\mathbf{S}\mathbf{x} = x_1^2 + x_2^2 + (x_1 + x_2)^2 > 0$（对所有 $\mathbf{x} \neq \mathbf{0}$）。
+**3**. 将 $256$ 行中心化后秩至多为 $n - 1 = 255$，因此 $\mathbf{C}$ 至少有 $512 - 255 = 257$ 个零特征值，不加正则化无法求逆。
 
 <!--en:b878817b-->
 ::: {.slide title="小结：特征分解"}

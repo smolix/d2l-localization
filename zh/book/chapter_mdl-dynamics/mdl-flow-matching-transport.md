@@ -47,7 +47,7 @@
 因此我们用可以手写出来的简单片段拼装出整条路径。设抽自分布 $q$ 的条件变量 $\mathbf{z}$ 是一个数据点，或者一对噪声点与数据点。对每个 $\mathbf{z}$，挑选一个移动的小概率团 $p_t(\mathbf{x} \mid \mathbf{z})$，它在 $t = 0$ 时落在数据点上、在 $t = 1$ 时终结于噪声（若 $\mathbf{z}$ 是数据点则铺满整个噪声分布，若 $\mathbf{z}$ 是样本对则落在其配对噪声点上）。每个小概率团都配有闭式已知的速度 $\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})$。整条路径就是这些小概率团的混合 $p_t(\mathbf{x}) = \int p_t(\mathbf{x} \mid \mathbf{z})\, q(\mathbf{z})\, d\mathbf{z}$，我们记 $\mathbf{x}_t$ 为其中的一个粒子：先从 $q$ 抽 $\mathbf{z}$，再从时刻 $t$ 对应的小概率团抽一点。究竟是哪个速度场在推动这一混合？本节的一切都建立在它的答案之上。
 
 <!--en:6a93b6e6-->
-**命题（边缘速度是后验均值）**。*假设对每个 $\mathbf{z}$，密度 $p_t(\cdot \mid \mathbf{z})$ 恒正且对 $(\mathbf{x}, t)$ 连续可微，与连续可微速度一起满足连续性方程 $\partial_t p_t(\mathbf{x} \mid \mathbf{z}) = -\nabla \cdot \left( p_t(\mathbf{x} \mid \mathbf{z})\, \mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \right)$，且下文积分允许在积分号下求导。在 $\{p_t > 0\}$ 上定义* **边缘速度**（marginal velocity）
+**命题**（边缘速度是后验均值）。*假设对每个 $\mathbf{z}$，密度 $p_t(\cdot \mid \mathbf{z})$ 恒正且对 $(\mathbf{x}, t)$ 连续可微，与连续可微速度一起满足连续性方程 $\partial_t p_t(\mathbf{x} \mid \mathbf{z}) = -\nabla \cdot \left( p_t(\mathbf{x} \mid \mathbf{z})\, \mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \right)$，且下文积分允许在积分号下求导。在 $\{p_t > 0\}$ 上定义* **边缘速度**（marginal velocity）
 
 <!--en:61b78b70-->
 *则 $(p_t, \mathbf{u}_t)$ 满足连续性方程。*
@@ -74,7 +74,7 @@
 它只需要 $(t, \mathbf{z}, \mathbf{x})$ 的抽样以及闭式条件速度。
 
 <!--en:49e2a7bf-->
-**定理（CFM 训练边缘向量场）**。*设 $\mathbf{u}_t$ 为边缘速度 :eqref:`eq_mdl-marginal-velocity`，并假设 $\mathbb{E}\|\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})\|^2 < \infty$。则*
+**定理**（CFM 训练边缘向量场）。*设 $\mathbf{u}_t$ 为边缘速度 :eqref:`eq_mdl-marginal-velocity`，并假设 $\mathbb{E}\|\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})\|^2 < \infty$。则*
 
 <!--en:7d3f7fea-->
 *其中 $C$ 与 $\boldsymbol{\theta}$ 无关。特别地，两个目标具有完全相同的梯度与极小值点* :cite:`Lipman.Chen.BenHamu.ea.2022,Tong.Fatras.Malkin.ea.2023`。
@@ -104,7 +104,7 @@
 先看最小算例：一维高斯数据 $x_0 \sim \mathcal{N}(0, s_0^2)$，走余弦路径 $\alpha_t = \cos\frac{\pi t}{2}$、$\sigma_t = \sin\frac{\pi t}{2}$。边缘分布是 $\mathcal{N}(0, s_t^2)$（$s_t^2 = \alpha_t^2 s_0^2 + \sigma_t^2$），分数为 $-x/s_t^2$，速度为 $u_t(x) = (\dot{s}_t/s_t)\, x$：高斯点云只做拉伸或收缩（练习 :exref:`ex_mdl-flow-matching-transport-kinetic-energy`）。取 $s_0 = 2$，在 $t = \tfrac12$ 时有 $s_t^2 = 2.5$，位于 $x$ 的粒子速度为 $-0.94\, x$。速度场指向内部，因为加噪将这团点云从 $t = 0$ 的宽度 $2$ 收缩到了 $t = 1$ 的宽度 $1$；采样器逆着它走，把点云重新拉回宽度 $2$。当 $s_0 = 1$ 时，每个 $p_t$ 都是标准高斯，点云纹丝不动：$u \equiv 0$。
 
 <!--en:794b3b72-->
-**命题（分数–速度恒等式）**。*对高斯路径 :eqref:`eq_mdl-gaussian-path`，在任意满足 $\alpha_t, \sigma_t > 0$ 的时刻 $t$ 以及 $\{p_t > 0\}$ 上，边缘速度是边缘分数的仿射函数：*
+**命题**（分数–速度恒等式）。*对高斯路径 :eqref:`eq_mdl-gaussian-path`，在任意满足 $\alpha_t, \sigma_t > 0$ 的时刻 $t$ 以及 $\{p_t > 0\}$ 上，边缘速度是边缘分数的仿射函数：*
 
 <!--en:0c7fccc5-->
 速度等于位置的倍数加上分数的倍数，且调度本身唯一决定了这两个倍数，数据只通过分数进入。分数前的括号等于 $\sigma_t^2\, \frac{d}{dt} \log(\sigma_t/\alpha_t)$，只要噪信比随时间增长（我们使用的每条路径都满足这一点），它就严格为正。因此该恒等式可以反解出分数，两个向量场互相唯一决定。
@@ -128,7 +128,7 @@
 实践中网络所训练的各种目标背后都是同一个后验均值（:numref:`tab_mdl-score-noise-velocity`）。
 
 <!--en:12301ce5-->
-:高斯路径上的网络预测目标。每一行给出网络预测的量、它估计的后验均值，以及从分数出发的换算公式。$\mathbf{v}$-预测之名沿用文献；在余弦路径上，其目标 $\alpha_t\boldsymbol\epsilon - \sigma_t\mathbf{x}_0$ 恰好是速度目标的 $2/\pi$ 倍。
+: 高斯路径上的网络预测目标。每一行给出网络预测的量、它估计的后验均值，以及从分数出发的换算公式。$\mathbf{v}$-预测之名沿用文献；在余弦路径上，其目标 $\alpha_t\boldsymbol\epsilon - \sigma_t\mathbf{x}_0$ 恰好是速度目标的 $2/\pi$ 倍。
 
 <!--en:ebe37e77-->
 | 网络预测目标 | 后验均值 | 由分数 $\mathbf{s} = \nabla \log p_t$ 换算 |
@@ -197,7 +197,7 @@
 两点示例使用了笔直的条件路径。在 $d$ 维中，同样的构造将数据样本 $\mathbf{x}_0$ 与独立抽取的噪声样本 $\boldsymbol{\epsilon}$ 配对，并用恒速直线将它们相连：
 
 <!--en:da05c4ed-->
-条件速度不依赖于 $t$，CFM 损失 :eqref:`eq_mdl-cfm-loss` 由此化为**矫正流**（rectified flow）目标 :cite:`Liu.Gong.Liu.2022,Lipman.Chen.BenHamu.ea.2022`：
+条件速度不依赖于 $t$，CFM 损失 :eqref:`eq_mdl-cfm-loss` 由此化为**矫正流**目标 :cite:`Liu.Gong.Liu.2022,Lipman.Chen.BenHamu.ea.2022`：
 
 <!--en:b2c0e0bd-->
 训练过程只需抽取数据与噪声、在两者之间插值，然后回归到两者的差值——这就是全部算法。它的名字着眼于下一步：*矫正*（rectified）意为“拉直”，而流要等到配对被修复之后才会真正变直。正如我们刚才所见，独立配对得到的流并不直。
@@ -272,7 +272,7 @@
 重新配对会有副作用吗？它会不会破坏端点分布，或把相距更远的点配到一起？答案是都不会。一个配对搬运点的距离由其*传输代价*（transport cost）$\mathbb{E}\, c(\mathbf{x}_1 - \mathbf{x}_0)$ 度量，即位移的某个凸函数 $c$（例如平方长度）在所有样本对上的均值。在下面的陈述中，大写字母表示随机路径：$\mathbf{X}_t$ 是样本对的直线段，$\mathbf{Z}_t$ 是从同一噪声点出发的流轨迹。
 
 <!--en:22dfd93f-->
-**命题（重流保持边缘分布并降低传输代价）**。*设数据点与噪声点的配对 $(\mathbf{X}_0, \mathbf{X}_1)$ 具有有限二阶矩，令 $\mathbf{X}_t = (1 - t) \mathbf{X}_0 + t \mathbf{X}_1$，$\mathbf{u}_t$ 为该直线路径的边缘速度，并设 $\mathbf{Z}_t$ 从噪声端 $\mathbf{Z}_1 = \mathbf{X}_1$ 出发沿时间反向求解 $\dot{\mathbf{Z}}_t = \mathbf{u}_t(\mathbf{Z}_t)$。假设对任意 $t > 0$，$\mathbf{X}_t$ 具有正密度，且 $\mathbf{u}_t$ 连续可微并关于 $\mathbf{x}$ 一致利普希茨（常数与 $t$ 无关），从而该流存在。则 (i) 对每个 $t$，$\mathbf{Z}_t$ 与 $\mathbf{X}_t$ 同分布，特别地 $\mathbf{Z}_0 \sim p_0$；(ii) 对任意凸函数 $c$，有*
+**命题**（重流保持边缘分布并降低传输代价）。*设数据点与噪声点的配对 $(\mathbf{X}_0, \mathbf{X}_1)$ 具有有限二阶矩，令 $\mathbf{X}_t = (1 - t) \mathbf{X}_0 + t \mathbf{X}_1$，$\mathbf{u}_t$ 为该直线路径的边缘速度，并设 $\mathbf{Z}_t$ 从噪声端 $\mathbf{Z}_1 = \mathbf{X}_1$ 出发沿时间反向求解 $\dot{\mathbf{Z}}_t = \mathbf{u}_t(\mathbf{Z}_t)$。假设对任意 $t > 0$，$\mathbf{X}_t$ 具有正密度，且 $\mathbf{u}_t$ 连续可微并关于 $\mathbf{x}$ 一致利普希茨（常数与 $t$ 无关），从而该流存在。则 (i) 对每个 $t$，$\mathbf{Z}_t$ 与 $\mathbf{X}_t$ 同分布，特别地 $\mathbf{Z}_0 \sim p_0$；(ii) 对任意凸函数 $c$，有*
 
 <!--en:f59a3811-->
 **证明**。(i) 由覆盖点质量的弱形式边缘速度命题（取 $\mathbf{z} = (\mathbf{X}_0, \mathbf{X}_1)$，见练习 :exref:`ex_mdl-flow-matching-transport-reflow-fixed-points`），$\mathbf{X}_t$ 的分布律与 $\mathbf{u}_t$ 满足连续性方程。由于 $\mathbf{Z}_t$ 沿 $\mathbf{u}_t$ 运动，$\mathbf{Z}_t$ 的分布律也满足同一方程。两者在 $t = 1$ 时均等于 $p_1$，而在这种速度场下，连续性方程在某一时刻相等的两个解在所有时刻都相等。（这步唯一性我们不完整证明：:numref:`sec_mdl-probability-flow-ode` 对光滑正密度给出了论证——沿每条轨迹两个对数密度以相同速率 $-\nabla \cdot \mathbf{u}_t$ 变化——此处直接沿用而不重做弱形式证明。）(ii) 将位移写成时间积分并两次应用 Jensen 不等式：
@@ -362,7 +362,7 @@
 三条流中最省力的那条代价恰好等于 $W_2^2$——最省力配对的代价。这并非高斯分布的巧合。连接任意两个分布的最省力流，其动能总是等于最省力配对的代价，而且正是把该最优配对中的每一对沿直线段恒速搬运的那条流。这是本节最深刻的结果：它把配对端点的静态问题 :eqref:`eq_mdl-w2`，与流匹配所训练的动态对象（流）直接连通了起来。
 
 <!--en:2fc42dfc-->
-**定理（Benamou–Brenier）**。*设 $p_0$ 与 $p_1$ 具有有限二阶矩，且其中之一（此处为噪声 $p_1$）具有概率密度。若 $\mathbf{u}_t$ 连续可微且关于 $\mathbf{x}$ 一致利普希茨（常数与 $t$ 无关），且该对满足端点为 $p_0$ 与 $p_1$ 的连续性方程，则称 $(p_t, \mathbf{u}_t)$ 是容许的（admissible）。(i) 任意容许对的动能都不小于 $W_2^2(p_0, p_1)$。(ii) 用直线段连接一个最优耦合的样本对；若该路径的边缘速度是容许的，则其动能等于 $W_2^2(p_0, p_1)$，从而在所有容许对上取最小值有* :cite:`Benamou.Brenier.2000`
+**定理**（Benamou–Brenier）。*设 $p_0$ 与 $p_1$ 具有有限二阶矩，且其中之一（此处为噪声 $p_1$）具有概率密度。若 $\mathbf{u}_t$ 连续可微且关于 $\mathbf{x}$ 一致利普希茨（常数与 $t$ 无关），且该对满足端点为 $p_0$ 与 $p_1$ 的连续性方程，则称 $(p_t, \mathbf{u}_t)$ 是容许的（admissible）。(i) 任意容许对的动能都不小于 $W_2^2(p_0, p_1)$。(ii) 用直线段连接一个最优耦合的样本对；若该路径的边缘速度是容许的，则其动能等于 $W_2^2(p_0, p_1)$，从而在所有容许对上取最小值有* :cite:`Benamou.Brenier.2000`
 
 <!--en:8a28541d-->
 当 Brenier 映射是导数与逆导数均有界的光滑微分同胚时，(ii) 的条件自然满足。没有该条件时等式依然成立，只需将最小值扩展到具有平方可积速度的连续性方程弱解上。此处不证明一般形式，尽管我们的示例需要它：两点分布的最优场斜率为 $1/t$，并非容许场。
@@ -494,13 +494,13 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
 [讨论](https://d2l.discourse.group/t/36869)
 
 <!--en:de8e941a-->
-流匹配、矫正流与最优传输<br>**概率路径 · 条件流匹配 · 分数–速度词典 · 重流（Reflow） · Wasserstein 最优传输**
+流匹配、矫正流与最优传输<br>**概率路径 · 条件流匹配 · 分数–速度词典 · 重流 · Wasserstein 最优传输**
 
 <!--en:b6ff0af8-->
 ::: {.slide title="为何扩散采样器需要这么多步？"}
 
 <!--en:e02fdbdc-->
-[研究动机]{.kicker}
+[动机]{.kicker}
 
 <!--en:4e7e144b-->
 - **弯曲的扩散路径**：继承自 OU / VP-SDE 加噪的概率流 ODE 轨迹随时间弯曲。在本节混合分布上，超过 $90\%$ 的路径长度挤在 $t = 0.5$ 以下，求解器需要 20–50 步才能跟住它们。
@@ -539,7 +539,7 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
 - **用条件概率团拼装 $p_t$**：设条件变量 $\mathbf{z} \sim q$（单个干净数据点 $\mathbf{x}_0$ 或配对 $(\mathbf{x}_0, \mathbf{x}_1)$），选定满足 $\partial_t p_t(\mathbf{x} \mid \mathbf{z}) = -\nabla\cdot\big(p_t(\mathbf{x} \mid \mathbf{z})\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})\big)$ 的易处理条件密度 $p_t(\mathbf{x} \mid \mathbf{z})$ 及其已知速度 $\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})$。
 
 <!--en:d5ed02ce-->
-- **命题（边缘速度即后验均值）**：混合密度 $p_t(\mathbf{x}) = \int p_t(\mathbf{x} \mid \mathbf{z})q(\mathbf{z})\,d\mathbf{z}$ 与**边缘速度**共同满足连续性方程 $\partial_t p_t + \nabla\cdot(p_t\mathbf{u}_t) = 0$：
+- **命题**（边缘速度即后验均值）：混合密度 $p_t(\mathbf{x}) = \int p_t(\mathbf{x} \mid \mathbf{z})q(\mathbf{z})\,d\mathbf{z}$ 与**边缘速度**共同满足连续性方程 $\partial_t p_t + \nabla\cdot(p_t\mathbf{u}_t) = 0$：
   $$\mathbf{u}_t(\mathbf{x}) = \mathbb{E}\!\left[\mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \,\middle|\, \mathbf{x}_t = \mathbf{x}\right] = \int \mathbf{u}_t(\mathbf{x} \mid \mathbf{z})\,\frac{p_t(\mathbf{x} \mid \mathbf{z})\,q(\mathbf{z})}{p_t(\mathbf{x})}\,d\mathbf{z}$$
 
 <!--en:2b3c177e-->
@@ -583,7 +583,7 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
   $$u_t(x) = \frac{x - a\tanh\!\big(\frac{(1-t)ax}{t^2}\big)}{t}$$
 
 <!--en:7442a4e5-->
-- **较晚的分叉决策（$t^* = 2\sqrt{2} - 2 \approx 0.83$）**：原点处斜率为 $\partial_x u_t(0) = \frac{1}{t}\big(1 - \frac{(1-t)a^2}{t^2}\big)$。从 $t = 1$ 降至 $t^* = 0.83$ 时，$\partial_x u_t(0) > 0$ 将粒子拉*向* $x = 0$；唯有降到 $t^* = 0.83$ 以下时，原点才将粒子推向 $\pm 2$。
+- **较晚的分叉决策**（$t^* = 2\sqrt{2} - 2 \approx 0.83$）：原点处斜率为 $\partial_x u_t(0) = \frac{1}{t}\big(1 - \frac{(1-t)a^2}{t^2}\big)$。从 $t = 1$ 降至 $t^* = 0.83$ 时，$\partial_x u_t(0) > 0$ 将粒子拉*向* $x = 0$；唯有降到 $t^* = 0.83$ 以下时，原点才将粒子推向 $\pm 2$。
 
 <!--en:974f7053-->
 ::: {.slide title="为何一步欧拉法将独立配对全部坍缩到 0"}
@@ -604,7 +604,7 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
 **矫正流**沿恒速直线段 $\mathbf{x}_t = (1-t)\mathbf{x}_0 + t\boldsymbol{\epsilon}$ 配对 $\mathbf{x}_0 \sim p_0$ 与 $\boldsymbol{\epsilon} \sim p_1$，并用最小二乘将 $\mathbf{u}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)$ 回归到常差值 $\boldsymbol{\epsilon} - \mathbf{x}_0$：
 
 <!--en:96f0d904-->
-- **相交的线段 vs. 不相交的 ODE 流**：当两条直线段 $(\mathbf{x}_0, \boldsymbol{\epsilon})$ 与 $(\mathbf{x}_0', \boldsymbol{\epsilon}')$ 在 $(\mathbf{x}, t)$ 处相交时，它们要求两个不同的速度。
+- **相交的线段与不相交的 ODE 流**：当两条直线段 $(\mathbf{x}_0, \boldsymbol{\epsilon})$ 与 $(\mathbf{x}_0', \boldsymbol{\epsilon}')$ 在 $(\mathbf{x}, t)$ 处相交时，它们要求两个不同的速度。
 
 <!--en:fc2ebf4f-->
 - **取平均导致弯曲**：边缘场 $\mathbf{u}_t(\mathbf{x})$ 对相交速度取平均。由于利普希茨 ODE 过每一点只有唯一轨迹，积分路径无法相交——它们只能**彼此拐开**并互换终点。
@@ -616,7 +616,7 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
 [评估二维样本质量]{.kicker}
 
 <!--en:48748b9e-->
-为在 $\mathbb{R}^2$ 中评测流匹配，我们将双月分布的 $8{,}192$ 个训练点标准化，并用**平方能量距离**度量其与 $2{,}048$ 个留出点之间的分布距离：
+为在 $\mathbb{R}^2$ 中评测流匹配，将双月分布的 $8{,}192$ 个训练点标准化，并用**平方能量距离**度量其与 $2{,}048$ 个留出点之间的分布距离：
 
 <!--en:4d073528-->
 - **指标校准**：来自真实数据分布的两批独立 $2{,}048$ 样本得分在零的千分之几以内；而把所有样本坍缩到数据均值 $\mathbf{0}$（精确独立场一步欧拉的结果）得分 $\approx 0.9$。
@@ -628,7 +628,7 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
 [交叉方差下界]{.kicker}
 
 <!--en:87bead3e-->
-在训练任何神经网络之前，我们可以通过在 $8{,}192$ 个训练点上平均 $\mathbf{x}_0$ 的后验方差，算出精确的每坐标不可约 CFM 损失下界 $C = \frac{1}{2}\mathbb{E}_{t, \mathbf{x}_t}\big[\operatorname{Var}(\boldsymbol{\epsilon} - \mathbf{x}_0 \mid \mathbf{x}_t)\big]$：
+在训练任何神经网络之前，可通过在 $8{,}192$ 个训练点上平均 $\mathbf{x}_0$ 的后验方差，算出精确的每坐标不可约 CFM 损失下界 $C = \frac{1}{2}\mathbb{E}_{t, \mathbf{x}_t}\big[\operatorname{Var}(\boldsymbol{\epsilon} - \mathbf{x}_0 \mid \mathbf{x}_t)\big]$：
 
 <!--en:9116056d-->
 - **近 70% 的目标总方差都是下界**：由于双月与 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 之间的独立直线段大量交叉，每坐标 $2.00$ 的总目标二阶矩中有 $C \approx 1.37$ 是不可约的交叉分歧。
@@ -640,7 +640,7 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
 [抵达交叉平台]{.kicker}
 
 <!--en:e8475b34-->
-用 Adam 与余弦学习率衰减在 $10{,}000$ 个批次（每批 $2{,}048$ 对独立 $(\mathbf{x}_0, \boldsymbol{\epsilon})$）上训练两层隐藏层（每层 256 单元）的 `tanh` MLP：
+用 Adam 与余弦学习率衰减在 $10{,}000$ 个小批量（每批 $2{,}048$ 对独立 $(\mathbf{x}_0, \boldsymbol{\epsilon})$）上训练两层隐藏层（每层 256 单元）的 `tanh` MLP：
 
 <!--en:bb537e50-->
 - **为何 $1.4$ 的损失反而是好拟合**：由 CFM 定理，$\mathcal{L}_{\text{CFM}}(\boldsymbol{\theta}) = \mathcal{L}_{\text{FM}}(\boldsymbol{\theta}) + C$。网络终态损失 $\approx 1.40$ 仅比总体下界 $C \approx 1.37$ 高出百分之几，意味着每坐标 $\mathcal{L}_{\text{FM}}(\boldsymbol{\theta}) \approx 0.03$。
@@ -649,22 +649,22 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
 ::: {.slide title="双月分布上采样质量随欧拉步数的变化"}
 
 <!--en:86481fc6-->
-[离散化误差 vs. 向量场误差]{.kicker}
+[离散化误差与向量场误差]{.kicker}
 
 <!--en:69b78d3c-->
 在 $2{,}048$ 个噪声点上以 $K \in \{1, 2, 4, 8, 16, 32, 64\}$ 步欧拉法将学得速度场 $\mathbf{u}_{\boldsymbol{\theta}}(\mathbf{x}, t)$ 从 $t = 1$ 反向积分至 $t = 0$：
 
 <!--en:8d70307b-->
-- **单步坍缩（$K = 1$，$\mathcal{E}^2 \approx 0.7$）**：重现了理论上向数据均值 $\mathbf{0}$ 的坍缩。
+- **单步坍缩**（$K = 1$，$\mathcal{E}^2 \approx 0.7$）：重现了理论上向数据均值 $\mathbf{0}$ 的坍缩。
 
 <!--en:03452278-->
-- **弯曲代价（$K = 16\text{–}32$，$\mathcal{E}^2 \le 0.01$）**：跟随独立配对诱发的弯曲轨迹需要每个样本 16–32 次网络求值。
+- **弯曲代价**（$K = 16\text{–}32$，$\mathcal{E}^2 \le 0.01$）：跟随独立配对诱发的弯曲轨迹需要每个样本 16–32 次网络求值。
 
 <!--en:eccfed89-->
 ::: {.slide title="可视化双月分布上 1、2、8 与 32 步欧拉采样"}
 
 <!--en:f84d987b-->
-[求解器误差 vs. 网络误差]{.kicker}
+[求解器误差与网络误差]{.kicker}
 
 <!--en:8bc0d1c0-->
 绘出不同步数下的生成点云，将求解器的离散化误差与网络的逼近误差清晰分离：
@@ -679,7 +679,7 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
 [矫正流重新配对]{.kicker}
 
 <!--en:1788e907-->
-**重流**（Reflow）从噪声 $\mathbf{Z}_1 = \mathbf{X}_1 \sim p_1$ 将训练好的 ODE 积分至 $t = 0$ 得到确定性样本对 $(\mathbf{Z}_0, \mathbf{Z}_1)$，再在它们的直线弦上重新训练：
+**重流**从噪声 $\mathbf{Z}_1 = \mathbf{X}_1 \sim p_1$ 将训练好的 ODE 积分至 $t = 0$ 得到确定性样本对 $(\mathbf{Z}_0, \mathbf{Z}_1)$，再在它们的直线弦上重新训练：
 
 <!--en:8763b38d-->
 - **边缘保持与代价下降**：对时间与后验 $\mathbb{E}[\mathbf{X}_1 - \mathbf{X}_0 \mid \mathbf{X}_t]$ 应用 Jensen 不等式，保证凸传输代价下降并消除线段交叉（$C \to 0$）。
@@ -730,7 +730,7 @@ $32$ 步 ODE 轨迹偏离连接其噪声起点 $\mathbf{Z}_1$ 与生成数据终
 **耦合** $\pi \in \Pi(p_0, p_1)$ 是以 $p_0$ 与 $p_1$ 为边缘分布的联合分布，平方 **2-Wasserstein 距离**是所有耦合中的最小均方位移：
 
 <!--en:af709b4f-->
-- **一维单调排序 vs. 二维四分之一圈旋转木马**：在一维中，无交叉保序即足以最优（对 $m=0, s=2$，$W_2^2(\mathcal{N}(0, 1), \mathcal{N}(m, s^2)) = m^2 + (s - 1)^2 = 1$，对比独立配对的 $5$）。
+- **一维单调排序对比二维四分之一圈旋转木马**：在一维中，无交叉保序即足以最优（对 $m=0, s=2$，$W_2^2(\mathcal{N}(0, 1), \mathcal{N}(m, s^2)) = m^2 + (s - 1)^2 = 1$，对比独立配对的 $5$）。
 
 <!--en:88bed06c-->
 - **为何在 $\mathbb{R}^d$（$d \ge 2$）中无交叉还不够**：将 $\mathbf{x}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 与其 $90^\circ$ 旋转 $\mathbf{R}\mathbf{x}_0$ 配对产生永不相交的直线段 $((1-t)\mathbf{I} + t\mathbf{R})\mathbf{x}_0$（$C = 0$，重流的不动点），但代价 $\mathbb{E}\|\mathbf{R}\mathbf{x}_0 - \mathbf{x}_0\|^2 = 4$，而 $W_2^2 = 0$。由 **Brenier 定理**，最优映射必须是凸函数的梯度 $\nabla\psi$（对称雅可比矩阵），而 $\mathbf{R} \ne \mathbf{R}^\top$ 具有旋度。
@@ -745,15 +745,15 @@ $32$ 步 ODE 轨迹偏离连接其噪声起点 $\mathbf{Z}_1$ 与生成数据终
 静态 Wasserstein 距离 $W_2^2(p_0, p_1)$ 与流匹配所学习的连续速度场 $\mathbf{u}_t(\mathbf{x})$ 之间有何联系？
 
 <!--en:d9071ba9-->
-**定理（Benamou–Brenier，2000）**：在所有满足连续性方程 $\partial_t p_t + \nabla\cdot(p_t\mathbf{u}_t) = 0$ 且连接 $p_0$ 与 $p_1$ 的容许对 $(p_t, \mathbf{u}_t)$ 中，最小**动能**恰好等于 $W_2^2(p_0, p_1)$：
+**定理**（Benamou–Brenier，2000）：在所有满足连续性方程 $\partial_t p_t + \nabla\cdot(p_t\mathbf{u}_t) = 0$ 且连接 $p_0$ 与 $p_1$ 的容许对 $(p_t, \mathbf{u}_t)$ 中，最小**动能**恰好等于 $W_2^2(p_0, p_1)$：
 $$W_2^2(p_0, p_1) = \min_{(p_t, \mathbf{u}_t)} \int_0^1 \int_{\mathbb{R}^d} \|\mathbf{u}_t(\mathbf{x})\|^2\,p_t(\mathbf{x})\,d\mathbf{x}\,dt$$
 并由沿恒速直线搬运最优 Brenier 耦合 $\pi^\star$ 的每对 $(\mathbf{x}_0, \mathbf{x}_1)$ 达到（$C = 0$，仅需 $1$ 步欧拉即精确）。
 
 <!--en:687e3afa-->
-::: {.slide title="等预算下求解器阶数 vs. 时间网格布置"}
+::: {.slide title="等预算下求解器阶数与时间网格布置"}
 
 <!--en:f1752f58-->
-[概率流 ODE 上的欧拉 vs. Heun]{.kicker}
+[概率流 ODE 上的欧拉与 Heun]{.kicker}
 
 <!--en:79c06b55-->
 在 $10$ 至 $80$ 次函数求值（NFE）的紧凑预算下对弯曲的概率流 ODE 采样时，二阶 **Heun**（$2$ NFE/步）一定胜过一阶 **欧拉**（$1$ NFE/步）吗？
@@ -777,13 +777,13 @@ $$W_2^2(p_0, p_1) = \min_{(p_t, \mathbf{u}_t)} \int_0^1 \int_{\mathbb{R}^d} \|\m
 - **偶发的符号抵消**：欧拉的绝对步误差 $\sum_k |c_k|$ 在两套网格上都达到 Heun 的约 $2\times$ 以上，但在均匀网格上异号误差抵消了 $88\%$（留存比例 $0.12$）。将步长向 $t = 0$ 加密后，Heun 的 $O(h^2)$ 精度便占据主导。
 
 <!--en:774f5804-->
-::: {.slide title="概念检验：流匹配、重流与最优传输"}
+::: {.slide title="概念自测：流匹配、重流与最优传输"}
 
 <!--en:26a317d8-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:250ced7e-->
-检验你对条件流匹配、重流与最优传输的理解：
+检验对条件流匹配、重流与最优传输的理解：
 
 <!--en:20923ef6-->
 1. **独立配对下的一步欧拉**：对 $\mathbb{R}^d$ 中均值为 $\boldsymbol{\mu} = (3, -1)$ 的数据集，将其与 $\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 独立配对并沿 $\mathbf{x}_t = (1-t)\mathbf{x}_0 + t\boldsymbol{\epsilon}$ 连接。用精确边缘速度 $\mathbf{u}_1(\mathbf{x})$ 从 $t = 1$ 到 $t = 0$ 走单步欧拉，会把每个噪声点送到哪里？
@@ -795,13 +795,13 @@ $$W_2^2(p_0, p_1) = \min_{(p_t, \mathbf{u}_t)} \int_0^1 \int_{\mathbb{R}^d} \|\m
 3. **二维重流的不动点**：举出一个 $p_0 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 与 $p_1 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 之间的二维耦合，其直线段永不相交（$C = 0$，因此重流不会改变它），但传输代价严格大于 $W_2^2(p_0, p_1) = 0$。
 
 <!--en:fa6dac62-->
-::: {.slide title="概念检验：流匹配、重流与最优传输（续）"}
+::: {.slide title="概念自测：流匹配、重流与最优传输（续）"}
 
 <!--en:26a317d8-2-->
-[检验理解]{.kicker}
+[概念自测]{.kicker}
 
 <!--en:557b98b6-->
-**解答**：
+**答案**：
 
 <!--en:0c1d6ab0-->
 1. 在 $t = 1$ 处，$\mathbf{u}_1(\mathbf{x}) = \mathbb{E}[\boldsymbol{\epsilon} - \mathbf{x}_0 \mid \boldsymbol{\epsilon} = \mathbf{x}] = \mathbf{x} - \mathbb{E}[\mathbf{x}_0] = \mathbf{x} - \boldsymbol{\mu}$。单步欧拉 $\mathbf{x} - 1 \cdot \mathbf{u}_1(\mathbf{x}) = \boldsymbol{\mu} = (3, -1)$ 将每个点全部坍缩到数据均值。

@@ -1,0 +1,10 @@
+- `2d2f0dd9`: §1.2 Direct verb 验证手机号 instead of 进行手机号验证
+- `fb2f00a4`: §6/§12.2 Quarto table caption leading ': '
+- `4a55d993`: §3.2/§12.7 Unify '掩码语言模型' -> '掩蔽语言模型'
+- `74ddeed9`: §3.2/§12.7 Unify '墙钟时间' -> '挂钟时间'; §5.3 Unify '蒙特卡洛' -> canonical '蒙特卡罗'
+- `cf7ab39f`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `3b6b8e04`: §9.2 Canonical slide title '概念自测：'
+- `cc705585`: §6 Drop second-person pronoun 你的 on slide
+- `348705b4`: §6 Drop second-person pronoun 你/你的 on slide
+- `652606f7`: §6 Drop second-person pronoun 你 on slide
+- `557b98b6`: §6 Canonical '**答案**：' for '**Answers:**'

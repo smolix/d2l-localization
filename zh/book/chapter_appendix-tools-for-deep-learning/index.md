@@ -17,7 +17,7 @@
 自动生成的实用工具与 `d2l` API 文档作为可检索的 HTML 参考页面保留，不属于教学主线或 PDF 版本的一部分。
 
 <!--en:5dd576ec-->
-## 参考资源与延伸阅读 {.unnumbered}
+## 资源与延伸阅读 {.unnumbered}
 
 <!--en:71077584-->
 以下资源与本章各节配套，涵盖从单机开发到大规模训练与服务的全过程，均可在线免费获取。
@@ -26,7 +26,7 @@
 **系统与扩展**
 
 <!--en:3474c6d3-->
-- [How to Scale Your Model — Austin et al., Google DeepMind (2025)](https://jax-ml.github.io/scaling-book/)：一部教你在实测之前先预测性能的在线教材，涵盖屋顶线模型、TPU 与 GPU 架构剖析、各类并行策略及带具体数字的推理算术，对应 :numref:`sec_hardware_buyers`、:numref:`sec_training_systems` 与 :numref:`sec_model_serving`。
+- [How to Scale Your Model — Austin et al., Google DeepMind (2025)](https://jax-ml.github.io/scaling-book/)：一部教你在实测之前先预测性能的在线教材，涵盖 Roofline 模型、TPU 与 GPU 架构剖析、各类并行策略及带具体数字的推理算术，对应 :numref:`sec_hardware_buyers`、:numref:`sec_training_systems` 与 :numref:`sec_model_serving`。
 
 <!--en:783b25e3-->
 - [The Ultra-Scale Playbook — Hugging Face (2025)](https://huggingface.co/spaces/nanotron/ultrascale-playbook)：基于多达 512 块 GPU 上逾 4,000 次实测运行编写的 GPU 集群训练指南，以详尽的显存预算与并行权衡拓展了 :numref:`sec_training_systems`。
@@ -35,7 +35,7 @@
 - [Stanford CS336: Language Modeling from Scratch](https://cs336.stanford.edu/)：YouTube 课程视频与 GitHub 编程作业，从分词一直做到分布式训练与推理，端到端构建语言模型，可作为 :numref:`sec_training_systems` 与 :numref:`sec_model_serving` 的配套课程。
 
 <!--en:98115f0f-->
-- [GPU MODE lectures](https://github.com/gpu-mode/lectures)：从 CUDA 基础一路讲到 FlashAttention 与量化的视频、幻灯片与 notebook，适合想亲手编写核函数以逼近 :numref:`sec_hardware_buyers` 所估算硬件极限的读者。
+- [GPU MODE lectures](https://github.com/gpu-mode/lectures)：从 CUDA 基础一路讲到 FlashAttention 与量化的视频、幻灯片与 notebook，适合想亲手编写内核以逼近 :numref:`sec_hardware_buyers` 所估算硬件极限的读者。
 
 <!--en:38908ea7-->
 **性能思维**
@@ -71,16 +71,16 @@
 - [Pro Git — Chacon and Straub](https://git-scm.com/book/en/v2)：免费在线书籍，其中第 1–3 章与第 6 章涵盖了 :numref:`sec_developers_guide` 所假定的 Git 与拉取请求工作流。
 
 <!--en:e76fff19-->
-深度学习工具：从本地 Notebook 到分布式集群与模型服务<br>**可复现内核 · 托管运行时 · 云端经济学 · 硬件屋顶线 · 开放权重产物 · 分布式训练 · 推理引擎**
+深度学习工具：从本地 Notebook 到分布式集群与模型服务<br>**可复现内核 · 托管运行时 · 云端经济学 · 硬件 Roofline · 开放权重产物 · 分布式训练 · 推理引擎**
 
 <!--en:c169e67c-->
 ::: {.slide title="每项工具选型背后的四个系统问题"}
 
 <!--en:e02fdbdc-->
-[研究动机]{.kicker}
+[动机]{.kicker}
 
 <!--en:6a02baab-->
-- **1. 能否装入显存？** 训练需在显存中保存参数、梯度、优化器矩（$16N$）与激活值；显存溢出（OOM）会在 FLOP/s 发挥作用前就让运行中止。
+- **1. 能否装入显存？** 训练需在显存中保存参数、梯度、优化器矩（$16N$）与激活值；显存溢出（OOM）会在 FLOP/s 发挥作用前就中止运行。
 
 <!--en:d07db932-->
 - **2. 什么限制了吞吐量？** 训练与提示词预填充受计算限制，而批量大小为 1 的自回归解码受显存带宽限制。
@@ -95,22 +95,22 @@
 [定量法则]{.kicker}
 
 <!--en:7fd2b1d8-->
-- **训练状态与计算量（§{sec_hosted_notebooks}、§{sec_hardware_buyers}、§{sec_training_systems}）**：混合精度 Adam 占用 $16\text{ B/param}$，在 $N$ 个参数与 $D$ 个词元上消耗 $C \approx 6ND\text{ FLOPs}$。
+- **训练状态与计算量**（§{sec_hosted_notebooks}、§{sec_hardware_buyers}、§{sec_training_systems}）：混合精度 Adam 占用 $16\text{ B/param}$，在 $N$ 个参数与 $D$ 个词元上消耗 $C \approx 6ND\text{ FLOPs}$。
 
 <!--en:50b9507a-->
-- **解码与检查点间隔（§{sec_hosted_notebooks}–§{num:sec_model_serving}）**：批量大小为 1 的解码以带宽 $\beta$ 流式读取 $B_w + B_{\text{kv}}$，Young 定律每隔 $\tau^* = \sqrt{2\delta M}$ 保存一次检查点。
+- **解码与检查点间隔**（§{sec_hosted_notebooks}–§{num:sec_model_serving}）：批量大小为 1 的解码以带宽 $\beta$ 流式读取 $B_w + B_{\text{kv}}$，Young 定律每隔 $\tau^* = \sqrt{2\delta M}$ 保存一次检查点。
 
 <!--en:d694597f-->
 ::: {.slide title="第 §{num:chap_appendix_tools} 章路线图：从笔记本电脑到生产环境"}
 
 <!--en:00be04d1-->
-[章节架构]{.kicker}
+[本章架构]{.kicker}
 
 <!--en:ad3d532b-->
 - **§{sec_interactive_development}–§{num:sec_cloud_instances} Notebook、托管虚拟机与云计算**：内核状态纪律、`uv` 锁文件、Colab/Kaggle 持久化以及按完成结果计价的云端成本。
 
 <!--en:46b2f579-->
-- **§{sec_hardware_buyers}–§{num:sec_software_ecosystem} 硬件与生态**：容量与带宽屋顶线、面向 MoE 的统一内存、Arena Elo 分辨率以及 `safetensors`/SHA 锁定。
+- **§{sec_hardware_buyers}–§{num:sec_software_ecosystem} 硬件与生态**：容量与带宽 Roofline、面向 MoE 的统一内存、Arena Elo 分辨率以及 `safetensors`/SHA 锁定。
 
 <!--en:931e7f99-->
 - **§{sec_training_systems}–§{num:sec_utils} 扩展、服务与 D2L 内部机制**：DDP/FSDP2、3D 并行、连续批处理、PagedAttention 以及 D2L 单源构建系统。
@@ -122,13 +122,13 @@
 [教学主线]{.kicker}
 
 <!--en:06cebc8a-->
-- **可复现环境与经济学（§{sec_interactive_development}–§{num:sec_cloud_instances}）**：`uv pip sync`、环境指纹以及覆盖 4090 / A100 / H100 且计入工程师时间的云端成本模型。
+- **可复现环境与经济学**（§{sec_interactive_development}–§{num:sec_cloud_instances}）：`uv pip sync`、环境指纹以及覆盖 4090 / A100 / H100 且计入工程师时间的云端成本模型。
 
 <!--en:f26e36ed-->
-- **容量估算与核验（§{sec_hardware_buyers}–§{num:sec_software_ecosystem}）**：7B 训练状态（全量 $78\text{ GiB}$ 对比 QLoRA $\sim 4\text{ GiB}$）、解码带宽上界、Bradley-Terry 标准误（$347/\sqrt{v}$）与冻结清单。
+- **容量估算与核验**（§{sec_hardware_buyers}–§{num:sec_software_ecosystem}）：7B 训练状态（全量 $78\text{ GiB}$ 对比 QLoRA $\sim 4\text{ GiB}$）、解码带宽上界、Bradley-Terry 标准误（$347/\sqrt{v}$）与冻结清单。
 
 <!--en:e6bc6299-->
-- **分布式训练、服务与构建（§{sec_training_systems}–§{num:sec_developers_guide}）**：8 卡 FSDP2（$22\text{ GiB}$ 对比 DDP $95\text{ GiB}$）、连续批处理模拟器与前缀输出哈希。
+- **分布式训练、服务与构建**（§{sec_training_systems}–§{num:sec_developers_guide}）：8 卡 FSDP2（$22\text{ GiB}$ 对比 DDP $95\text{ GiB}$）、连续批处理模拟器与前缀输出哈希。
 
 <!--en:5ec7fbd8-->
 ::: {.slide title="如何研读本章并紧跟前沿"}
@@ -137,16 +137,16 @@
 [学习指南]{.kicker}
 
 <!--en:33b7fe08-->
-- **立即上手（§{sec_interactive_development}–§{num:sec_hosted_notebooks}）**：从这里开始，用 `uv` 在本地或借助 Colab 与 Kaggle 运行本书 notebook，避免临时会话丢失工作成果。
+- **立即上手**（§{sec_interactive_development}–§{num:sec_hosted_notebooks}）：从这里开始，用 `uv` 在本地或借助 Colab 与 Kaggle 运行本书 notebook，避免临时会话丢失工作成果。
 
 <!--en:50ebd20b-->
-- **基础设施决策（§{sec_cloud_instances}–§{num:sec_software_ecosystem}）**：在租用云端 GPU、组装工作站或采用 Hugging Face 开放权重检查点之前先读这几节。
+- **基础设施决策**（§{sec_cloud_instances}–§{num:sec_software_ecosystem}）：在租用云端 GPU、组装工作站或采用 Hugging Face 开放权重检查点之前先读这几节。
 
 <!--en:ecb18b1a-->
-- **扩展与贡献（§{sec_training_systems}–§{num:sec_utils}）**：将 §{sec_training_systems}–§{num:sec_model_serving} 与第 §{num:chap_performance} 章（*计算性能*）配合学习多 GPU 训练与大语言模型服务；读 §{sec_developers_guide} 参与 D2L 贡献，读 §{sec_utils} 查阅 `d2l` 实用工具。
+- **扩展与贡献**（§{sec_training_systems}–§{num:sec_utils}）：将 §{sec_training_systems}–§{num:sec_model_serving} 与第 §{num:chap_performance} 章（*计算性能*）配合学习多 GPU 训练与大语言模型服务；读 §{sec_developers_guide} 参与 D2L 贡献，读 §{sec_utils} 查阅 `d2l` 实用工具。
 
 <!--en:c10e68dc-->
 - **配套参考**：结合 DeepMind 的《How to Scale Your Model》、Hugging Face 的《Ultra-Scale Playbook》与 Stanford CS336 一起阅读。
 
 <!--en:05480b67-->
-**下一节（§{sec_interactive_development} Notebook）**：Jupyter 内核的执行模型如何运作、隐蔽状态为何会破坏可复现性，以及如何用 `uv` 配置确定性的本地环境。
+**下一节**（§{sec_interactive_development} Notebook）：Jupyter 内核的执行模型如何运作、隐蔽状态为何会破坏可复现性，以及如何用 `uv` 配置确定性的本地环境。

@@ -2,10 +2,10 @@
 # 自注意力与多头注意力
 
 <!--en:cc5898f1-->
-在 :numref:`sec_attention-scoring-functions` 的示例中，查询来自一条序列，键与值来自另一条序列。仅解码器语言模型只有一条序列：为了给每个词元注入上下文，查询、键与值都必须从该序列自身派生。
+在 :numref:`sec_attention-scoring-functions` 的示例中，查询来自一条序列，键与值来自另一条序列。仅解码器语言模型只有一条序列：为了给每个词元注入上下文，查询、键和值都必须从该序列自身派生。
 
 <!--en:8d797dd7-->
-考虑句子“*Alice gave Bob the book*”。理解 *gave* 需要识别施事者（*Alice*）、受事者（*Bob*）与宾语（*book*）。在*自注意力* :cite:`Cheng.Dong.Lapata.2016,Lin.Feng.Santos.ea.2017,Vaswani.Shazeer.Parmar.ea.2017` 中，每个词元都将自身表征投影为一个查询、一个键与一个值，使 *gave* 得以查询句中其余单词并聚合它们的值。
+考虑句子“*Alice gave Bob the book*”。理解 *gave* 需要识别施事者（*Alice*）、受事者（*Bob*）与宾语（*book*）。在*自注意力* :cite:`Cheng.Dong.Lapata.2016,Lin.Feng.Santos.ea.2017,Vaswani.Shazeer.Parmar.ea.2017` 中，每个词元都将自身表示投影为一个查询、一个键与一个值，使 *gave* 得以查询句中其余单词并聚合它们的值。
 
 <!--en:1a0dcb62-->
 然而，单次注意力查找对每个查询只生成*一个*概率分布，只返回单个混合向量。一个词元如何在不把多个不同论元塌缩成单一平均的前提下同时检索它们？我们首先在五词例句上追踪单头自注意力，接着证明一个信息论下界，阐明为何单头无法恢复两个独立值，最后构建*多头注意力*与*分组查询注意力*（GQA）。
@@ -14,7 +14,7 @@
 ## 自注意力
 
 <!--en:3f14d969-->
-在自注意力中，每个词元表征 $\mathbf{x}_i \in \mathbb{R}^d$（$\mathbf{X} \in \mathbb{R}^{n \times d}$ 的第 $i$ 行）通过学得的线性投影 $\mathbf{W}_q, \mathbf{W}_k \in \mathbb{R}^{d \times d_h}$ 与 $\mathbf{W}_v \in \mathbb{R}^{d \times d_v}$ 扮演三种不同角色：*查询* $\mathbf{x}_i\mathbf{W}_q$ 刻画词元寻找什么，*键* $\mathbf{x}_i\mathbf{W}_k$ 刻画它向其他查询提供什么，*值* $\mathbf{x}_i\mathbf{W}_v$ 刻画被选中时返回的内容。施加缩放点积注意力即得宽度为 $d_h$ 的单个注意力*头*：
+在自注意力中，每个词元表示 $\mathbf{x}_i \in \mathbb{R}^d$（$\mathbf{X} \in \mathbb{R}^{n \times d}$ 的第 $i$ 行）通过学得的线性投影 $\mathbf{W}_q, \mathbf{W}_k \in \mathbb{R}^{d \times d_h}$ 与 $\mathbf{W}_v \in \mathbb{R}^{d \times d_v}$ 扮演三种不同角色：*查询* $\mathbf{x}_i\mathbf{W}_q$ 刻画词元寻找什么，*键* $\mathbf{x}_i\mathbf{W}_k$ 刻画它向其他查询提供什么，*值* $\mathbf{x}_i\mathbf{W}_v$ 刻画被选中时返回的内容。施加缩放点积注意力即得宽度为 $d_h$ 的单个注意力*头*：
 
 <!--en:2f2a914f-->
 ### 单头作用于单句
@@ -50,7 +50,7 @@
 ### 查询与键的独立映射
 
 <!--en:2c869620-->
-为何要使用独立的矩阵 $\mathbf{W}_q$ 与 $\mathbf{W}_k$？若单一投影 $\mathbf{u}_i = \mathbf{x}_i\mathbf{W}$ 同时充当查询与键，得分矩阵 $s_{ij} = \mathbf{u}_i^\top \mathbf{u}_j / \sqrt{d_h}$ 将是对称半正定的，由柯西–施瓦茨不等式满足 $s_{ij} \le \sqrt{s_{ii}\, s_{jj}} \le \max(s_{ii}, s_{jj})$。这将导致两件事不可能成立：由于 $s_{ij} = s_{ji}$，动词无法比名词寻找动词更强烈地寻找名词；而且两个词元永远无法彼此把对方打分排在自己之上——动词只有在名词范数更大时才能更偏好名词而非自身，而此时名词又会更偏好自身而非动词。独立的查询、键与值投影解耦了*谁在看*、*谁被找到*以及*传递何种内容*。
+为何要使用独立的矩阵 $\mathbf{W}_q$ 与 $\mathbf{W}_k$？若单一投影 $\mathbf{u}_i = \mathbf{x}_i\mathbf{W}$ 同时充当查询与键，得分矩阵 $s_{ij} = \mathbf{u}_i^\top \mathbf{u}_j / \sqrt{d_h}$ 将是对称半正定的，由柯西–施瓦茨不等式满足 $s_{ij} \le \sqrt{s_{ii}\, s_{jj}} \le \max(s_{ii}, s_{jj})$。这将导致两件事不可能成立：由于 $s_{ij} = s_{ji}$，动词无法比名词寻找动词更强烈地寻找名词；而且两个词元永远无法彼此把对方打分排在自己之上——动词只有在名词范数更大时才能更偏好名词而非自身，而此时名词又会更偏好自身而非动词。独立的查询、键和值投影解耦了*谁在看*、*谁被找到*以及*传递何种内容*。
 
 <!--en:99a0ff66-->
 ## 单头的局限
@@ -62,10 +62,10 @@
 由于键仅依赖位置，单头分配固定的 softmax 权重 $(\alpha_1, \alpha_2)$（$\alpha_1 + \alpha_2 = 1$），并向线性读出传入单一混合向量 $\mathbf{m} = \alpha_1 \mathbf{v}_1 + \alpha_2 \mathbf{v}_2 \in \mathbb{R}^{d_v}$。
 
 <!--en:859946c7-->
-**命题**：对于单个注意力头、两个固定纯位置键、独立标准高斯值 $\mathbf{v}_1, \mathbf{v}_2 \in \mathbb{R}^{d_v}$ 以及线性读出，无论 softmax 权重对 $(\alpha_1, \alpha_2)$ 如何取值，双复制任务上可达到的最小相对平方误差均为 $1/2$。
+**命题**。对于单个注意力头、两个固定纯位置键、独立标准高斯值 $\mathbf{v}_1, \mathbf{v}_2 \in \mathbb{R}^{d_v}$ 以及线性读出，无论 softmax 权重对 $(\alpha_1, \alpha_2)$ 如何取值，双复制任务上可达到的最小相对平方误差均为 $1/2$。
 
 <!--en:ece735db-->
-**证明**：给定 $\mathbf{m} = \alpha_1 \mathbf{v}_1 + \alpha_2 \mathbf{v}_2$，$\mathbf{v}_1$ 的最小均方误差估计量是条件期望 $\mathbb{E}[\mathbf{v}_1 \mid \mathbf{m}] = \tfrac{\alpha_1}{\alpha_1^2 + \alpha_2^2}\, \mathbf{m}$，它是 $\mathbf{m}$ 的线性函数，每个坐标留下的残差方差为 $1 - \tfrac{\alpha_1^2}{\alpha_1^2
+**证明**。给定 $\mathbf{m} = \alpha_1 \mathbf{v}_1 + \alpha_2 \mathbf{v}_2$，$\mathbf{v}_1$ 的最小均方误差估计量是条件期望 $\mathbb{E}[\mathbf{v}_1 \mid \mathbf{m}] = \tfrac{\alpha_1}{\alpha_1^2 + \alpha_2^2}\, \mathbf{m}$，它是 $\mathbf{m}$ 的线性函数，每个坐标留下的残差方差为 $1 - \tfrac{\alpha_1^2}{\alpha_1^2
 
 <!--en:50fc153a-->
 + \alpha_2^2} = \tfrac{\alpha_2^2}{\alpha_1^2 + \alpha_2^2}$。由对称性，估计 $\mathbf{v}_2$ 在每个坐标留下的残差方差为 $\tfrac{\alpha_1^2}{\alpha_1^2 + \alpha_2^2}$。两者之和在每个坐标上为 $1$，占目标总方差 $2$ 的一半，因此无论 $(\alpha_1, \alpha_2)$ 为何，相对平方误差均为 $1/2$。$\blacksquare$
@@ -83,13 +83,13 @@
 ### 投影多头
 
 <!--en:2d09fb9b-->
-*多头注意力* :cite:`Vaswani.Shazeer.Parmar.ea.2017` 并行运行 $H$ 个独立的注意力头，每个头拥有各自的查询、键与值投影 $\mathbf{W}_i^{(q)}, \mathbf{W}_i^{(k)}, \mathbf{W}_i^{(v)} \in \mathbb{R}^{d \times d_h}$：
+*多头注意力* :cite:`Vaswani.Shazeer.Parmar.ea.2017` 并行运行 $H$ 个独立的注意力头，每个头拥有各自的查询、键和值投影 $\mathbf{W}_i^{(q)}, \mathbf{W}_i^{(k)}, \mathbf{W}_i^{(v)} \in \mathbb{R}^{d \times d_h}$：
 
 <!--en:212ce8a9-->
 并在施加最终线性投影 $\mathbf{W}_o \in \mathbb{R}^{H d_h \times d}$ 之前连结它们的输出（:numref:`fig_multi-head-attention`）：
 
 <!--en:498d5312-->
-![多头注意力。每个头读取相同的查询、键与值，将其投影到各自的子空间并在其中计算注意力；各头输出随后连结，并经一次输出投影重新组合。](../img/mdl-attention-multi-head.svg)
+![多头注意力。每个头读取相同的查询、键和值，将其投影到各自的子空间并在其中计算注意力；各头输出随后连结，并经一次输出投影重新组合。](../img/mdl-attention-multi-head.svg)
 
 <!--en:4a9bfc4f-->
 ### 参数量与浮点运算数
@@ -104,13 +104,13 @@
 ### 与卷积及循环的对比
 
 <!--en:87722c23-->
-:numref:`fig_cnn-rnn-self-attention` 与 :numref:`tab_cnn-rnn-attn` 将一维卷积（:numref:`chap_cnn`）、循环（:numref:`sec_rnn`）与自注意力作为处理 $n$ 个宽度为 $d$ 的词元的序列到序列层进行对比。
+:numref:`fig_cnn-rnn-self-attention` 与 :numref:`tab_cnn-rnn-attn` 将一维卷积（:numref:`chap_cnn`）、循环（:numref:`sec_rnn`）与自注意力作为处理 $n$ 个宽度为 $d$ 的词元的序列到序列层作对比。
 
 <!--en:7facde17-->
 ![五个词元上的序列层连通性。高亮边显示输入如何在单层内抵达第三个输出：核大小 $k = 3$ 的卷积仅看到近邻，循环沿链条逐步传递信息，自注意力则直接连接所有位置。每幅图下方标出远距词元间的路径长度以及输出能否并行计算。](../img/mdl-attention-cnn-rnn-self-attention.svg)
 
 <!--en:59403698-->
-:将 $n$ 个维度为 $d$ 的词元映射为 $n$ 个维度为 $d$ 的词元的单层开销。
+: 将 $n$ 个维度为 $d$ 的词元映射为 $n$ 个维度为 $d$ 的词元的单层开销。
 
 <!--en:83a8eff7-->
 | 层类型 | 复杂度 | 顺序操作数 | 最大路径长度 |
@@ -155,7 +155,7 @@
 ### 共享键与值
 
 <!--en:464dc5de-->
-在自回归生成期间，过去的键与值会缓存在显存中，使每个新词元无需重算投影即可关注此前所有位置（:numref:`sec_kv-cache`）。*分组查询注意力*（GQA）:cite:`Ainslie.Lee-Thorp.Jong.ea.2023` 让每组 $H / H_\textrm{kv}$ 个查询头共享一个键值头，将该缓存缩小 $H / H_\textrm{kv}$ 倍；令 $H_\textrm{kv} = 1$ 即得*多查询注意力*（MQA）:cite:`Shazeer.2019`。
+在自回归生成期间，过去的键与值会缓存在显存中，使每个新词元无需重算投影即可关注此前所有位置（:numref:`sec_kv-cache`）。*分组查询注意力*（GQA）:cite:`Ainslie.Lee-Thorp.Jong.ea.2023` 让每组 $H / H_\textrm{kv}$ 个查询头共享一个键值头，按因子 $H / H_\textrm{kv}$ 压缩该缓存；令 $H_\textrm{kv} = 1$ 即得*多查询注意力*（MQA）:cite:`Shazeer.2019`。
 
 <!--en:bd0eb6e6-->
 在双复制任务上，共享值头对每个值至多张成 $H_\textrm{kv} d_h$ 个坐标，因此恢复 $d_v$ 维值需要 $H_\textrm{kv} d_h \ge d_v$（练习 :exref:`ex_multihead-sharing-keys-and-values`）。在 $d = 16$、$d_v = 8$ 下，布局 $(H, H_\textrm{kv}) = (2, 1)$ 与 $(4, 2)$ 满足 $H_\textrm{kv} d_h = 8$，可将任务求解至 fp32 精度；而 $(4, 1)$ 的 $H_\textrm{kv} d_h = 4$，尽管四个查询头学得了不同权重，仍退回到 $0.71$ 瓶颈：
@@ -164,7 +164,7 @@
 ## 交叉注意力
 
 <!--en:55b15d40-->
-自注意力将同一序列 $\mathbf{X}$ 作为查询、键与值传入（`attention(X, X, X)`），而*交叉注意力*从目标序列 $\mathbf{A}$ 取查询、从源序列 $\mathbf{B}$ 取键与值（`attention(A, B, B)`），为 $\mathbf{A}$ 的每个词元产生一行输出。编码器–解码器 Transformer 在翻译时用交叉注意力读取编码后的源句，多模态模型则用它让文本词元查询视觉特征 :cite:`alayrac2022flamingo`。
+自注意力将同一序列 $\mathbf{X}$ 作为查询、键和值传入（`attention(X, X, X)`），而*交叉注意力*从目标序列 $\mathbf{A}$ 取查询、从源序列 $\mathbf{B}$ 取键与值（`attention(A, B, B)`），为 $\mathbf{A}$ 的每个词元产生一行输出。编码器-解码器 Transformer 在翻译时用交叉注意力读取编码后的源句，多模态模型则用它让文本词元查询视觉特征 :cite:`alayrac2022flamingo`。
 
 <!--en:69f61a19-->
 然而，即便引入多头，自注意力对词序依然视而不见：将“*Alice gave Bob the book*”中的 *Alice* 与 *Bob* 互换，*gave* 处的输出纹丝不动。注入序列顺序正是 :numref:`sec_positional-information` 的主题。
@@ -173,7 +173,7 @@
 ## 小结
 
 <!--en:656c96ac-->
-自注意力将序列中的每个词元投影为查询、键与值，以 $O(1)$ 顺序步数、$O(1)$ 路径长度和 $O(nd^2 + n^2d)$ 浮点运算连接所有位置对。由于单头对每个查询只形成值的一个凸混合，在同时检索两个独立值的任务上，任何单头的相对平方误差都至少为 $1/2$。多头注意力通过并行运行 $H$ 个宽度 $d_h = d/H$ 的子空间头并经 $\mathbf{W}_o$ 组合其输出突破了这一瓶颈，耗费与 $H$ 无关的 $4d^2$ 参数与 $8nd^2 + 4n^2d$ 浮点运算。分组查询注意力与多查询注意力在查询组间共享 $H_\textrm{kv} < H$ 个键值头，将生成缓存缩小 $H/H_\textrm{kv}$ 倍，只要共享值宽度 $H_\textrm{kv} d_h$ 足以容纳待检索特征即可保持检索能力。
+自注意力将序列中的每个词元投影为查询、键和值，以 $O(1)$ 顺序步数、$O(1)$ 路径长度和 $O(nd^2 + n^2d)$ 浮点运算连接所有位置对。由于单头对每个查询只形成值的一个凸混合，在同时检索两个独立值的任务上，任何单头的相对平方误差都至少为 $1/2$。多头注意力通过并行运行 $H$ 个宽度 $d_h = d/H$ 的子空间头并经 $\mathbf{W}_o$ 组合其输出突破了这一瓶颈，耗费与 $H$ 无关的 $4d^2$ 参数与 $8nd^2 + 4n^2d$ 浮点运算。分组查询注意力与多查询注意力在查询组间共享 $H_\textrm{kv} < H$ 个键值头，按因子 $H/H_\textrm{kv}$ 压缩生成缓存，只要共享值宽度 $H_\textrm{kv} d_h$ 足以容纳待检索特征即可保持检索能力。
 
 <!--en:2294243a-->
 ## 练习
@@ -183,12 +183,12 @@
     1. 对 $d_h = 1$ 与互异标量键，证明每个查询的权重均关于 $k_j$ 单调。由此推出，此类头的查询只能在最大或最小的键上锐利。
     1. 证明当 $d_h = 2$ 时，总可以选取键与查询，使 $n$ 个查询中的每一个都各自在任意指定的一个键上锐利（对查询到键的任意指派均成立）。
     1. 结合这两项结果，说明当 $H$ 逼近 $d$ 时，注意力层放弃了哪些注意力模式。
-    1. 在 $8$ 条序列的小批量上，对暂退率为 0、$d = 256$、$n = 512$ 的 `MultiHeadAttention` 自注意力前向传播就 $H \in \{1, 2, 4, 8, 16, 32, 64\}$ 计时。先执行一次预热调用，并在停止计时前等待结果就绪。报告最慢与最快配置之比，指出 :eqref:`eq_multihead-flops` 遗漏且随 $H$ 增长的开销，并检验它是否解释了所测趋势。
+    1. 在 $8$ 条序列的小批量上，对暂退法比率为 0、$d = 256$、$n = 512$ 的 `MultiHeadAttention` 自注意力前向传播就 $H \in \{1, 2, 4, 8, 16, 32, 64\}$ 计时。先执行一次预热调用，并在停止计时前等待结果就绪。报告最慢与最快配置之比，指出 :eqref:`eq_multihead-flops` 遗漏且随 $H$ 增长的开销，并检验它是否解释了所测趋势。
    :exlabel:`ex_multihead-narrow-heads`
 
 <!--en:2bd25bf1-->
-1. [code] **作为切片的多头**。`MultiHeadAttention` 为查询、键与值各计算一次宽度 $d$ 的投影，再用 `split_heads` 将其切分为多个头。
-    1. 头 $i$ 拥有 `W_q`、`W_k` 与 `W_v` 输出特征的一个切片。确定 `W_o` 的哪些输入特征接收该头的输出。编写一个遍历各头、施加切片投影并逐头调用 `d2l.DotProductAttention` 的前向传播。在带填充掩码的随机输入上验证其与暂退率为 0 的 `MultiHeadAttention` 一致，并将循环扩展至 `num_kv_heads < num_heads`。
+1. [code] **作为切片的多头**。`MultiHeadAttention` 为查询、键和值各计算一次宽度 $d$ 的投影，再用 `split_heads` 将其切分为多个头。
+    1. 头 $i$ 拥有 `W_q`、`W_k` 与 `W_v` 输出特征的一个切片。确定 `W_o` 的哪些输入特征接收该头的输出。编写一个遍历各头、施加切片投影并逐头调用 `d2l.DotProductAttention` 的前向传播。在带填充掩码的随机输入上验证其与暂退法比率为 0 的 `MultiHeadAttention` 一致，并将循环扩展至 `num_kv_heads < num_heads`。
     1. 将 `split_heads` 的函数体替换为 `X.reshape(X.shape[0], num_heads, X.shape[1], -1)`，它返回相同形状的张量。描述每个“头”此时存有哪些数，在随机输入上展示输出已改变，并解释为何形状检查抓不到这一错误。若存在，哪些输入长度与宽度会使两个版本一致？
 
 <!--en:88289fc0-->
@@ -200,7 +200,7 @@
 <!--en:eb00465c-->
 1. [code] **近乎相同的头**。● 权重为 $(0.5 + \epsilon, 0.5 - \epsilon)$ 与 $(0.5 - \epsilon, 0.5 + \epsilon)$ 的两个头提供两组不同混合，因此对任意 $\epsilon > 0$ 线性读出都能精确求逆。
     1. 写出该 $2 \times 2$ 混合矩阵，计算其特征值与特征向量，并将其条件数表示为 $\epsilon$ 的函数。
-    1. 向两个混合向量加入标准差 $\sigma = 0.01$ 的独立高斯噪声，在 $\epsilon \in \{0.4, 0.1, 0.03, 0.01, 0.003, 0.001\}$ 上用 `readout_error` 测量误差。在双对数坐标上绘制误差随 $\epsilon$ 的变化，读出直线段的斜率，并用 (a) 中的条件数加以解释。
+    1. 向两个混合向量加入标准差 $\sigma = 0.01$ 的独立高斯噪声，在 $\epsilon \in \{0.4, 0.1, 0.03, 0.01, 0.003, 0.001\}$ 上用 `readout_error` 测量误差。在双对数坐标上绘制误差随 $\epsilon$ 的变化，读出直线段的斜率，并用 (a) 中的条件数解释。
     1. 刚初始化的层中每个头对双复制任务两个位置的权重都接近 $(0.5, 0.5)$。修改 `train_copy_both` 以每 20 步记录一次相对误差与各头权重，并绘制 $H = 2$ 的两条曲线。借助混合矩阵的条件数解释前几百步误差曲线的形状。对 $H = 8$ 重复实验，将最终各头归类为近乎独热、软但互异以及近乎重复另一头三类。
    :exlabel:`ex_multihead-nearly-identical-heads`
 
@@ -265,7 +265,7 @@
 [查找的非对称性]{.kicker}
 
 <!--en:75e169c3-->
-- **对称半正定陷阱（$\mathbf{W}_q = \mathbf{W}_k = \mathbf{W}$）**：令 $\mathbf{u}_i = \mathbf{x}_i \mathbf{W}$ 会使得分矩阵 $s_{ij} = \mathbf{u}_i^\top \mathbf{u}_j / \sqrt{d_h}$ 对称且半正定。
+- **对称半正定陷阱（$\mathbf{W}_q = \mathbf{W}_k = \mathbf{W}$）**：令 $\mathbf{u}_i = \mathbf{x}_i \mathbf{W}$ 会使得分矩阵 $s_{ij} = \mathbf{u}_i^\top \mathbf{u}_j / \sqrt{d_h}$ 对称且是半正定的。
 
 <!--en:cd99b9cb-->
 - **柯西–施瓦茨自亲和上界**：
@@ -305,7 +305,7 @@
 - **缩放与 Softmax**：除以 $\sqrt{2}$ 后三个名词得分 $1.41$、其余为 $0$，权重为每个名词 $e^{1.41}/(3e^{1.41}+2) \approx \mathbf{0.29}$，*gave* 与 *the* 各 $\mathbf{0.07}$。
 
 <!--en:ea20b190-->
-::: {.slide title="可视化“Alice gave Bob the book”上的单头自注意力"}
+::: {.slide title="示例句上的单头自注意力可视化"}
 
 <!--en:064c597f-->
 [几何与因果掩码]{.kicker}
@@ -314,7 +314,7 @@
 ![单头自注意力将“gave”与全部五个词打分。](../img/mdl-attention-self-attention.svg){.nostretch width=90%}
 
 <!--en:e9abe0bc-->
-::: {.slide title="计算“Alice gave Bob the book”上的单头自注意力"}
+::: {.slide title="示例句上的单头自注意力计算"}
 
 <!--en:064c597f-2-->
 [几何与因果掩码]{.kicker}
@@ -356,7 +356,7 @@
 ::: {.slide title="双头将混合矩阵求逆至机器精度"}
 
 <!--en:63718f6d-->
-[实证验证]{.kicker}
+[实验验证]{.kicker}
 
 <!--en:4b35ed12-->
 具有不同权重的双头（哪怕是 $(0.88, 0.12)$ 与 $(0.12, 0.88)$ 这类软权重）提供两个线性无关的混合向量 $[\mathbf{m}_1; \mathbf{m}_2] \in \mathbb{R}^{2d_v}$，线性读出可将其求逆至 `float32` 精度：
@@ -428,10 +428,10 @@
 [批量头轴]{.kicker}
 
 <!--en:ddaf6310-->
-- 我们不在 Python 循环中发起 $H$ 次独立矩阵乘法，而是一次性将所有头投影到 `(batch, n, H * d_h)`。
+- 不在 Python 循环中发起 $H$ 次独立矩阵乘法，而是一次性将所有头投影到 `(batch, n, H * d_h)`。
 
 <!--en:55afb9a1-->
-- **`split_heads`**：将特征轴重塑为 `(batch, n, H, d_h)` 并交换轴 `1` 与 `2` 得到 `(batch, H, n, d_h)`，使 `H` 充当批量维度。
+- **`split_heads`**：将特征轴重塑为 `(batch, n, H, d_h)` 并将轴 `1` 与 `2` 转置 得到 `(batch, H, n, d_h)`，使 `H` 充当批量维度。
 
 <!--en:334952a6-->
 - **`merge_heads`**：将轴 `1` 与 `2` 换回并在送入 $\mathbf{W}_o$ 前把 `(H, d_h)` 展平为 `H * d_h`。
@@ -440,7 +440,7 @@
 ![将投影后的 (n, d) 张量切分为 H 个宽度 d_h = d/H 的头。](../img/mdl-attention-head-split.svg){.nostretch width=100%}
 
 <!--en:ce33121d-->
-::: {.slide title="实现 MultiHeadAttention"}
+::: {.slide title="多头注意力模块实现"}
 
 <!--en:f18ec381-->
 [模块实现]{.kicker}
@@ -449,7 +449,7 @@
 单个模块同时覆盖多头（`num_kv_heads = num_heads`）与分组查询注意力（`num_kv_heads < num_heads`）。构造函数按 `num_kv_heads` 确定键与值投影的尺寸：
 
 <!--en:df85fa8b-->
-::: {.slide title="实现 MultiHeadAttention（续）"}
+::: {.slide title="多头注意力模块实现（续）"}
 
 <!--en:f18ec381-2-->
 [模块实现]{.kicker}
@@ -458,7 +458,7 @@
 前向传播切分多头，将每个键值头沿其查询组重复，随后执行注意力：
 
 <!--en:9c538dbd-->
-::: {.slide title="陷阱：直接重塑为 (B, H, n, d_h)"}
+::: {.slide title="陷阱：误重塑为 (B,H,n,d_h)"}
 
 <!--en:8d193ffc-->
 [隐蔽张量缺陷]{.kicker}
@@ -476,10 +476,10 @@
 ::: {.slide title="双复制任务上的训练多头层"}
 
 <!--en:63718f6d-2-->
-[实证验证]{.kicker}
+[实验验证]{.kicker}
 
 <!--en:34c1f832-->
-我们在双复制任务上以 $2{,}000$ 步 Adam 训练 `MultiHeadAttention`（$d = 16$，值 $d_v = 8$ 补零至 $16$，所有模型均含 $4 \times 16^2 = 1{,}024$ 个参数）：
+在双复制任务上以 $2{,}000$ 步 Adam 训练 `MultiHeadAttention`（$d = 16$，值 $d_v = 8$ 补零至 $16$，所有模型均含 $4 \times 16^2 = 1{,}024$ 个参数）：
 
 <!--en:b7a9f3b2-->
 - **$H = 1$ 头**：停滞在相对误差 $0.71 \approx \sqrt{1/2}$，注意力权重停在 $(0.50, 0.50)$ 附近，与定理吻合。
@@ -488,7 +488,7 @@
 - **$H \in \{2, 4\}$ 头**：自动分工（一个头把 $> 0.80$ 权重放在 $\mathbf{v}_1$ 上，另一个把 $< 0.20$ 放在 $\mathbf{v}_1$ 上），将相对误差压至 `float32` 舍入级别（$\sim 10^{-7}$）。
 
 <!--en:6e99c590-->
-::: {.slide title="分组查询（GQA）与多查询注意力（MQA）"}
+::: {.slide title="分组查询 GQA 与多查询 MQA"}
 
 <!--en:88e40e22-->
 [键值头共享]{.kicker}
@@ -497,7 +497,7 @@
 - **生成瓶颈**：自回归解码将过去的键与值缓存在 GPU 显存中（每层每词元 $2 \cdot H \cdot d_h$ 个浮点数）。
 
 <!--en:5e53a177-->
-- **GQA（$H_{\textrm{kv}} < H$）与 MQA（$H_{\textrm{kv}} = 1$）**：每组 $H / H_{\textrm{kv}}$ 个查询头共享一个键值头，将 KV 缓存缩减 $H / H_{\textrm{kv}}$ 倍（如 16 位 GPT-2 small 上从 $12 \to 4$ 时，每词元缓存由 $36\text{ KiB} \to 12\text{ KiB}$）。
+- **GQA（$H_{\textrm{kv}} < H$）与 MQA（$H_{\textrm{kv}} = 1$）**：每组 $H / H_{\textrm{kv}}$ 个查询头共享一个键值头，按因子 $H / H_{\textrm{kv}}$ 压缩 KV 缓存（如 16 位 GPT-2 small 上从 $12 \to 4$ 时，每词元缓存由 $36\text{ KiB} \to 12\text{ KiB}$）。
 
 <!--en:e79e3c2e-->
 - **子空间容量条件**：共享值头对每个词元张成 $H_{\textrm{kv}} d_h$ 个坐标，因此复制 $d_v$ 维值需要 $H_{\textrm{kv}} d_h \ge d_v$：
@@ -527,7 +527,7 @@
 [输入路由]{.kicker}
 
 <!--en:2bb81190-->
-- **自注意力（`attention(X, X, X)`）**：查询、键与值均来自同一序列 $\mathbf{X} \in \mathbb{R}^{n \times d}$，生成 $n \times n$ 得分矩阵。
+- **自注意力（`attention(X, X, X)`）**：查询、键和值均来自同一序列 $\mathbf{X} \in \mathbb{R}^{n \times d}$，生成 $n \times n$ 得分矩阵。
 
 <!--en:1a3e9b40-->
 - **交叉注意力（`attention(A, B, B)`）**：查询来自目标 $\mathbf{A} \in \mathbb{R}^{n \times d}$，键与值来自源 $\mathbf{B} \in \mathbb{R}^{m \times d}$，生成 $n \times m$ 得分矩阵。
@@ -539,10 +539,10 @@
 ::: {.slide title="概念自测：多头、浮点运算与 GQA 容量"}
 
 <!--en:929b7671-->
-[概念自测]{.kicker}
+[检验理解]{.kicker}
 
 <!--en:805ea78e-->
-检验你对多头缩放与容量下界的理解：
+检验对多头缩放与容量下界的理解：
 
 <!--en:5f1d915c-->
 1. **浮点运算交叉点**：对于隐藏宽度 $d = 4{,}096$、$H = 32$ 头（$d_h = 128$）的层，在什么序列长度 $n$ 处二次方打分与混合浮点运算（$4n^2 d$）等于线性 QKVO 投影浮点运算（$8nd^2$）？将 $H$ 改为 $64$ 会改变这一交叉点吗？
@@ -569,7 +569,7 @@
 ::: {.slide title="小结：自注意力与多头注意力"}
 
 <!--en:c5a222f8-->
-[本节要点]{.kicker}
+[核心要点]{.kicker}
 
 <!--en:f1d94201-->
 | 概念 / 变体 | 数学形式 / 维度 | 参数量与浮点运算 | 核心能力 / 瓶颈 |
@@ -584,7 +584,7 @@
 | **多头（MHA）** | $[\mathbf{Z}_1, \ldots, \mathbf{Z}_H]\mathbf{W}_o$，$d_h = d/H$ | **$4d^2$ 参数；$8nd^2 + 4n^2d$ 浮点运算** | 以与 $H$ 无关的开销为每查询提供 $H$ 组混合 |
 
 <!--en:3d0b6926-->
-| **分组查询（GQA）** | $H$ 个查询头共享 $H_{\textrm{kv}}$ 个键值头 | $(2 + 2 H_{\textrm{kv}}/H)d^2$ 参数 | 生成 KV 缓存缩减 $H/H_{\textrm{kv}}$ 倍；需 $H_{\textrm{kv}}d_h \ge d_v$ |
+| **分组查询（GQA）** | $H$ 个查询头共享 $H_{\textrm{kv}}$ 个键值头 | $(2 + 2 H_{\textrm{kv}}/H)d^2$ 参数 | 按因子 $H/H_{\textrm{kv}}$ 压缩生成 KV 缓存；需 $H_{\textrm{kv}}d_h \ge d_v$ |
 
 <!--en:a1ea2100-->
 | **多查询（MQA）** | 全部 $H$ 个查询头共享 $H_{\textrm{kv}} = 1$ 个键值头 | $(2 + 2/H)d^2$ 参数 | 最大化 $H\times$ KV 缓存缩减 |

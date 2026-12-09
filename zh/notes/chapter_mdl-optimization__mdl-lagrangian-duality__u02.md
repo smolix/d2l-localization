@@ -1,0 +1,4 @@
+- `ca1f9704`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `84ceb212`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `165d5173`: Move parenthetical outside bold theorem header (§2.3, §5.4)
+- `a84c9e43`: Harmonize minimum/minimizer/maximum -> 最小值/最小值点/最大值 across chapter

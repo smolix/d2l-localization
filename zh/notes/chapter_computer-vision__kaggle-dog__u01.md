@@ -1,0 +1,8 @@
+- `4e50af36`: Apply exact style.md §1.2 exemplar fix ('是 ImageNet 数据集的子集；提交结果需注册 Kaggle 账号')
+- `34c47c22`: Keep actual English UI tab label 'Data' matching kaggle-cifar10.md#676eb275
+- `61ab0a61`: Fix mistranslation '竞争网页' -> '竞赛网页' and keep actual English UI labels 'Data' / 'Download All'
+- `1dd2e451`: Fix '两个完全连接的图层' -> '两个全连接层' and '梯度下降的时间' -> '训练时间'
+- `077820cb`: Fix '学习速率将在每 2 个迭代后' -> '学习率每过 2 轮'
+- `bdfa3900`: Fix typo '提在 Kaggle 上提交' -> '提交至 Kaggle'
+- `ca4843a1`: Fix 其它 -> 其他 (§1.2), awkward '设计...超参数', and '，和'
+- `0f0129e9`: Unify 表征 -> 表示 per style.md §3.2 & §12.7

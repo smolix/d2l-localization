@@ -7,3 +7,17 @@
 - bd732060: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
 - 33635419: Idiomatic Chinese word order / 万·亿 numeral conversion (math tokens reordered).
 - 4c88e208: Idiomatic Chinese word order / 万·亿 numeral conversion (numbers not found: 3).
+- `2c1487d6`: Add terminal period matching EN caption
+- `b8faca67`: Add terminal period matching EN caption
+- `3e8bfbac`: Harmonize 3 step names ('注意、比较和聚合') with ### headings and slides across the section
+- `6a5c5c52`: Strip unprompted English gloss （Attending） from ### heading per style.md §3.3 & §11.1
+- `8bdbb278`: Keep English example tokens consistent with #824dacee and fig_nli_attention, remove space after ， before :numref:
+- `cdb936e0`: Fix misparsed '词元的连结...和...对齐的词元'
+- `4e772744`: Fix half-width period '200.然后' -> '200。随后', remove space after 。 before :eqref:, drop gratuitous 被
+- `edfce4d3`: Fix '可分解注意模型' -> '可分解注意力模型'
+- `b2e26dd1`: Unify 准确度 -> 准确率 (§7.1)
+- `3c75a748`: Fix '可分解注意模型' -> '可分解注意力模型'
+- `7e0c8805`: Strip English glosses on slide_text per style.md §3.3
+- `03ab6f63`: Strip unprompted English gloss （Attend） from slide_title per style.md §3.3 & §11.1
+- `1503a27a`: Strip unprompted English gloss （Compare） from slide_title per style.md §3.3 & §11.1
+- `951dfc9b`: Strip unprompted English gloss （Aggregate） from slide_title per style.md §3.3 & §11.1

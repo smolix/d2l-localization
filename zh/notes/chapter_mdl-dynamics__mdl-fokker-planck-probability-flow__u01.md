@@ -1,0 +1,13 @@
+- `cf23432a`: §2.3/§5.4 Move parenthetical outside **...** on theorem-like header
+- `edc9233c`: §4 Avoid ungrammatical '缩小了四倍'; write '缩小为原来的四分之一'
+- `e02fdbdc`: §9.2 Canonical kicker '[动机]{.kicker}' for '[Motivation]'
+- `6d088baf`: §6 Drop authorial 我们 on slide
+- `66198edd`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `b59cbca8`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `6d56de9e`: §6 Replace 'vs.' with '对比' in slide_title
+- `118e9e58`: §2.3/§3.2 Move parenthetical outside **...** and translate 'probability mass' as '概率质量'
+- `fa237b86`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `bee3c388`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `07c60fda`: §2.3/§6 Place parenthetical outside **...** on bold lead-in
+- `fb066839`: §3.3/§12.5 Strip duplicate English gloss '（score）' on slide
+- `30f4e3e3`: §2.3/§6 Place parenthetical outside **...** on bold lead-in

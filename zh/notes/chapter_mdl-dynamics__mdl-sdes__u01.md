@@ -1,0 +1,2 @@
+- `59b3439d`: §3.3/§12.5 Deduplicate intra-file English gloss '（Brownian motion）' (already glossed at #0538cde5)
+- `c5870210`: §3.2 Align 'standard normal' to canonical '标准正态分布'
